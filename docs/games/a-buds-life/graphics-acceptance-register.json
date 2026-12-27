@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D14",
   "programme": "ABL-GFX",
-  "status": "foundation-qualified-pending-pr-integration",
+  "status": "foundation-closed",
   "baselineSourceCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
   "authority": {
     "roadmap": "docs/games/a-buds-life/graphics-roadmap.md",
@@ -35,7 +35,8 @@
       "qualified-pending-merge",
       "merged-pending-closure",
       "closed",
-      "blocked"
+      "blocked",
+      "planned-ready"
     ],
     "gateStates": [
       "pending",
@@ -53,7 +54,7 @@
       "title": "Master visual style guide",
       "primaryArtifact": "docs/games/a-buds-life/art-direction.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Written house style, canonical scope and eight reference identities; resolve conflicts in favour of approved written design.",
       "productionCommit": "846b887c461faa390c51367d1d757da9f5b01cd0",
       "evidence": [
@@ -74,6 +75,12 @@
           "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
           "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
           "kind": "independent-checksum-readback"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/link-correction.json",
+          "verifiedAtCommit": "941633e43dc89d1df601325b53c02aa2761923d6",
+          "gitBlob": "6ea739ecb9cb579cc7e0bddd278cf6562cb92171",
+          "kind": "targeted-documentation-link-qualification"
         }
       ],
       "technicalEvidenceState": "pass-exact-source-structural-scope",
@@ -93,7 +100,7 @@
       "title": "Master colour palette",
       "primaryArtifact": "docs/games/a-buds-life/colour-palette.json",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "24 canonical sRGB anchors, six stage palettes, functional contrast pairs; rendered contrast remains downstream.",
       "productionCommit": "cde96ab212f0c810e80875e01f520b1cb3d23d92",
       "evidence": [
@@ -130,7 +137,7 @@
       "title": "Typography guide",
       "primaryArtifact": "docs/games/a-buds-life/typography-guide.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Typeface and text-role baseline, readable typography and accessibility requirements; actual licensed binary/glyph and specimen adoption pending.",
       "productionCommit": "343df7cdf5179fbd6528e77775a757a3a0e2ce12",
       "evidence": [
@@ -166,7 +173,7 @@
       "title": "Character illustration conventions",
       "primaryArtifact": "docs/games/a-buds-life/character-style-guide.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "12 canonical identities, six stages, eight poses, ageing/anchor/scale guidance; Mortimer mouse, Prairie Dawn confirmation and exact model sheets pending.",
       "productionCommit": "6c29eb9ddd8151963f3cd48ee83a730a8c7c595b",
       "evidence": [
@@ -202,7 +209,7 @@
       "title": "Environmental perspective and lighting",
       "primaryArtifact": "docs/games/a-buds-life/environment-style-guide.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Projection/lighting, discrete squares, seam and layer contract; exact topology and renderer calibration pending.",
       "productionCommit": "776e238eabec357842a1c44f2fc8639909b0307c",
       "evidence": [
@@ -239,7 +246,7 @@
       "title": "Texture, shading and outline standards",
       "primaryArtifact": "docs/games/a-buds-life/illustration-standards.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Line-weight, shading, texture and material guidance; visual production specimens not produced.",
       "productionCommit": "f452e8cbb2d56cc7aad7bf6c1ed1b083a0729da2",
       "evidence": [
@@ -275,7 +282,7 @@
       "title": "Master asset specifications",
       "primaryArtifact": "docs/games/a-buds-life/asset-specifications.json",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "33-category PNG/dimensions/alpha/encoding/anchor/manifest and source/runtime specification; specialized dimensions and budgets pending.",
       "productionCommit": "491698fbbe2f7758e84f975fa51944d646a5cb2d",
       "evidence": [
@@ -313,7 +320,7 @@
       "title": "Artwork naming conventions",
       "primaryArtifact": "docs/games/a-buds-life/asset-naming-conventions.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "33 category paths, stable IDs, revision and derivative grammar; exact content IDs and runtime profiles pending.",
       "productionCommit": "e56d403ce45f9adc44a615f6b6ef9fd038cb4987",
       "evidence": [
@@ -349,7 +356,7 @@
       "title": "Environmental Storytelling Standard",
       "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-standard.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Mandatory storytelling and proposed 566-unit plan, continuity and protected corridor requirements.",
       "productionCommit": "7c6a7885f3791971c918371ca49e90469071cba0",
       "evidence": [
@@ -385,7 +392,7 @@
       "title": "Environmental storytelling registry",
       "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-registry.json",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "24 narratives, 144 beats, 566 distinct proposed details, 566 placements, 102 discovery candidates; no art, geography or individual approvals claimed.",
       "productionCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
       "evidence": [
@@ -421,7 +428,7 @@
       "title": "Eight master artistic reference plates qualification",
       "primaryArtifact": "qualification/abl-gfx01/d11/reference-plates.json",
       "productionState": "technically-qualified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "All eight native PNGs fully decoded, hashes and Git identity matched; independent main readback and archive SHA-256 matched. Untagged RGB preserved; no new artistic approval or deployment test.",
       "productionCommit": "93477bd0ba0385831172b19565507ba7780803f9",
       "evidence": [
@@ -463,7 +470,7 @@
       "title": "Master artwork inventory",
       "primaryArtifact": "docs/games/a-buds-life/artwork-inventory.json",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Complete current artwork directory reconciled, eight actual files and 33 categories; 29 plans and 566 regional links; one non-artwork placeholder excluded.",
       "productionCommit": "53062b12987ff04ea857839bd735f4bc530a2515",
       "evidence": [
@@ -499,7 +506,7 @@
       "title": "Canonical graphics roadmap",
       "primaryArtifact": "docs/games/a-buds-life/graphics-roadmap.md",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "All 40 milestone scopes, prerequisites, deliverables, acceptance criteria and closure gates; 14 foundation deliverables and six storytelling packages reconciled.",
       "productionCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
       "evidence": [
@@ -520,6 +527,12 @@
           "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
           "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
           "kind": "independent-checksum-readback"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/link-correction.json",
+          "verifiedAtCommit": "941633e43dc89d1df601325b53c02aa2761923d6",
+          "gitBlob": "6ea739ecb9cb579cc7e0bddd278cf6562cb92171",
+          "kind": "targeted-documentation-link-qualification"
         }
       ],
       "technicalEvidenceState": "pass-exact-source-structural-scope",
@@ -542,7 +555,7 @@
       "title": "Graphics acceptance register",
       "primaryArtifact": "docs/games/a-buds-life/graphics-acceptance-register.json",
       "productionState": "produced-readback-verified",
-      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
+      "formalAcceptanceState": "accepted",
       "acceptanceCriteria": "Machine-readable register of 14 deliverables, 40 milestones, common gates, scoped evidence and explicit pending/deferred states. Exact committed readback required before marking production verified.",
       "productionCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
       "evidence": [
@@ -578,7 +591,7 @@
       "milestoneId": "GFX-01",
       "title": "Master art direction and governance",
       "sequence": 1,
-      "status": "qualified-pending-merge",
+      "status": "closed",
       "predecessor": null,
       "additionalDependencies": [],
       "allPriorMilestonesMustBeClosed": true,
@@ -663,47 +676,77 @@
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx01/final/pr-scope-preflight.json"
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
           ],
-          "approvalRef": null,
-          "notes": "Exact path scope preflight recorded; actual PR checks outstanding."
+          "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
+          "notes": "Five final corrective PR scope gates passed, 116 unrelated jobs skipped. Earlier push scope deviation and automatic main-push/external workflows recorded separately."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+          ],
+          "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
+          "notes": "Normal GitHub merge enforcement accepted PR #1861; unrelated external checks not claimed passed."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+          ],
+          "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
+          "notes": "PR #1861 merged into main."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+          ],
+          "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
+          "notes": "26/26 merged paths verified; targeted link correction qualified and closure recorded. Global MkDocs not claimed green."
         }
       ],
       "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
       "archiveRefs": [
-        "qualification/abl-gfx01/final/exact-source.json"
+        "qualification/abl-gfx01/final/exact-source.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx01/final/independent-readback.json"
+        "qualification/abl-gfx01/final/independent-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json"
       ],
-      "pullRequest": null,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
-      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+      "pullRequest": 1861,
+      "mergeCommit": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "closureReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json",
+      "acceptedAt": "2026-12-27",
+      "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
       "openIssues": [],
       "deferredRequirementRefs": [
         "DEF-01",
@@ -714,13 +757,14 @@
         "DEF-06",
         "DEF-07",
         "DEF-08"
-      ]
+      ],
+      "closureScope": "Foundation design only; global MkDocs failure tracked separately; no live publication or gameplay qualification."
     },
     {
       "milestoneId": "GFX-02",
       "title": "Brand identity and title artwork",
       "sequence": 2,
-      "status": "planned-blocked-by-predecessor",
+      "status": "planned-ready",
       "predecessor": "GFX-01",
       "additionalDependencies": [
         "GFX-01"
@@ -4793,7 +4837,12 @@
       "status": "pass",
       "evidenceRefs": [
         "qualification/abl-gfx01/final/exact-source.json",
-        "qualification/abl-gfx01/final/independent-readback.json"
+        "qualification/abl-gfx01/final/independent-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ]
     },
     {
@@ -4802,7 +4851,12 @@
       "status": "pass",
       "evidenceRefs": [
         "qualification/abl-gfx01/final/exact-source.json",
-        "qualification/abl-gfx01/final/independent-readback.json"
+        "qualification/abl-gfx01/final/independent-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ]
     },
     {
@@ -4811,7 +4865,12 @@
       "status": "pass",
       "evidenceRefs": [
         "qualification/abl-gfx01/final/exact-source.json",
-        "qualification/abl-gfx01/final/independent-readback.json"
+        "qualification/abl-gfx01/final/independent-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ]
     },
     {
@@ -4820,28 +4879,50 @@
       "status": "pass",
       "evidenceRefs": [
         "qualification/abl-gfx01/final/exact-source.json",
-        "qualification/abl-gfx01/final/independent-readback.json"
+        "qualification/abl-gfx01/final/independent-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ]
     },
     {
       "id": "CLOSE-05",
       "title": "Establish and verify exact-source PR CI restrictions without unrelated tests",
-      "status": "pending",
+      "status": "pass",
       "evidenceRefs": [
-        "qualification/abl-gfx01/final/pr-scope-preflight.json"
+        "qualification/abl-gfx01/final/pr-scope-preflight.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
       ]
     },
     {
       "id": "CLOSE-06",
       "title": "Create scoped pull request and verify required checks and merge eligibility",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+      ]
     },
     {
       "id": "CLOSE-07",
       "title": "Merge into main, independently verify integration, and formally close GFX-01",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+      ]
     }
   ],
   "retainedEvidence": {
@@ -4865,9 +4946,9 @@
     "currentDeliverableAuthored": 0,
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
-    "milestonesClosed": 0,
+    "milestonesClosed": 1,
     "milestonesPlanned": 39,
-    "milestonesInProgress": 1,
+    "milestonesInProgress": 0,
     "physicalArtwork": 8,
     "technicallyQualifiedArtwork": 8,
     "sourceOnlyArtwork": 8,
@@ -4879,7 +4960,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "14 foundation deliverables accepted at baseline qualification scope; integration and closure pending."
+    "acceptanceBoundary": "14 accepted foundation deliverables; GFX-01 formally closed. All later production and artistic acceptance gates retained."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -4899,8 +4980,8 @@
     "condition": "GFX-01 formally closed and verified on main; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 2,
-    "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+    "revision": 3,
+    "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
     "history": [
       {
         "revision": 1,
@@ -4915,8 +4996,28 @@
           "qualification/abl-gfx01/final/independent-readback.json"
         ],
         "disposition": "Foundation structural and inventory qualification passed; integration pending."
+      },
+      {
+        "revision": 3,
+        "sourceCommit": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+        "disposition": "PR #1861 merged and independently verified; ten external-to-docs links corrected; global MkDocs failures separately documented; formal GFX-01 closure.",
+        "evidenceRefs": [
+          "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+          "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+          "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+          "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+          "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+        ]
       }
     ],
     "policy": "Record exact evidence references, approval, date, revision and issue disposition when status changes. Do not edit historical qualified evidence; archive receipts with independently verified checksums. Reconcile main before merging."
+  },
+  "repositoryDocumentationDisposition": {
+    "status": "open-outside-gfx01",
+    "warningOccurrences": 45,
+    "evidenceRef": "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+    "globalMkDocsBuild": "failed at last observation; not rerun",
+    "affectedLinkQualification": "pass",
+    "policy": "No unrelated documentation changes or publication success asserted."
   }
 }

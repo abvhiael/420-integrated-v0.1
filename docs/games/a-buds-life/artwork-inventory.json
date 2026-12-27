@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "foundation-inventory-qualified-pending-integration",
+  "status": "foundation-inventory-qualified-closed",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
@@ -2154,7 +2154,6 @@
     "runtimeProfiles": [],
     "exceptions": [],
     "pending": [
-      "Formal GFX-01 PR integration and closure",
       "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
       "Actual build/publication exclusion qualification at applicable integration milestones"
     ]
@@ -2163,7 +2162,15 @@
     "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
     "reportRef": "qualification/abl-gfx01/final/exact-source.json",
     "independentVerificationRef": "qualification/abl-gfx01/final/independent-readback.json",
-    "status": "pass; formal integration pending",
-    "policy": "Only eight original reference PNGs technically qualified; planned assets and individual concepts unchanged."
+    "status": "pass; GFX-01 formally closed",
+    "policy": "Only eight original reference PNGs technically qualified; planned assets and individual concepts unchanged.",
+    "mergeCommit": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+    "closureEvidenceRefs": [
+      "https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json",
+      "https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+      "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
+      "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
+      "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+    ]
   }
 }

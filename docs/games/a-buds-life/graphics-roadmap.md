@@ -1,6 +1,6 @@
 # A Bud's Life — Canonical graphics roadmap
 **Programme:** ABL-GFX · **Deliverable:** GFX-01-D13 · **House style:** Little Critters Underground  
-**Revision:** 1.1 foundation baseline qualified; PR integration and formal closure pending.  
+**Revision:** 1.2 — GFX-01 closed; GFX-02 eligible to start.  
 **Scope:** Graphics production, content/visual design and isolated artwork qualification only. No gameplay implementation, runtime activation, unrelated application changes or automatic deployment.
 
 ## 1. Authority and sequencing
@@ -8,7 +8,7 @@ This roadmap consolidates the established 40-milestone graphics programme. [Art 
 
 **Sequential closure is mandatory:** each GFX milestone is produced, qualified, independently archived, reconciled, merged into main and formally closed before the next milestone starts. All predecessor milestones must be closed; the dependency column below identifies additional substantive input relationships, not permission for parallel milestone execution. Future milestones may use accepted design templates and reference files but must not treat proposed downstream assets as produced. No gameplay implementation begins before GFX-40 is merged and formally closed. Isolated visual/layout/calibration prototypes and asset packaging checks may be authorized within graphics scope; they are not a playable game or live deployment. Any proposed application/runtime change must be separately scoped, approved and deferred when unnecessary for artwork qualification.
 
-D01–D14 produced and foundation-specific exact-source qualification passed at `9a02dfd706be241cfbef78d20ec42da0bd6a4802`. D11 retains eight technically qualified original PNGs (32,837,003 bytes); zero production masters and zero runtime-approved assets. Final [qualification report](../../../qualification/abl-gfx01/final/exact-source.json) and [independent readback](../../../qualification/abl-gfx01/final/independent-readback.json) are archived. GFX-01 is qualified pending PR integration and closure. GFX-02–40 remain planned; D14 controls acceptance.
+D01–D14 produced and foundation-specific exact-source qualification passed at `9a02dfd706be241cfbef78d20ec42da0bd6a4802`. D11 retains eight technically qualified original PNGs (32,837,003 bytes); zero production masters and zero runtime-approved assets. Final [qualification report](https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/qualification/abl-gfx01/final/exact-source.json) and [independent readback](https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/qualification/abl-gfx01/final/independent-readback.json) are archived. GFX-01 is formally closed following PR #1861, independently verified integration of all 26 paths and targeted documentation-link correction. GFX-02 is eligible to start; GFX-03–40 remain planned and predecessor-blocked. D14 controls acceptance. Global MkDocs publication remains separately affected by 45 unrelated warning occurrences; no successful global build is claimed.
 
 ## 2. Immutable design scope and planning assumptions
 - Twelve playable Little Critters, six life stages (Germination 18–25; Taking Root 25–35; Vegetative Growth 35–45; Flowering 45–55; Ripening 55–65; Harvest 65+), eight standard poses. Mortimer is a mouse. Prairie Dawn's species confirmation remains GFX-03. No mechanical character restrictions.
@@ -128,3 +128,13 @@ For each milestone, define an exact-source, milestone-specific acceptance checkl
 Exact fonts/licences/binaries, character model sheet approvals and Prairie Dawn's species, supporting-character count, vehicle directions and accessories, final event/career/housing/business content, currency denominations, topology, region capacity, tile bleed, rendering budgets, runtime profiles, special interface and achievement inventories all remain assigned to their owning milestones. Numerical targets marked proposed in D01–D12 are not automatically individually approved. Do not invent missing IDs, effects, image files or completed evidence.
 
 D14 establishes the acceptance register; subsequent milestones update both register and inventory. The final freeze at GFX-40 is graphics completion only, with exact qualified source/artwork manifests and independent evidence. Gameplay implementation, multiplayer, backend, wallet/profile integration, deployment and live game activation require a separate subsequent programme and explicit authorization. A roadmap entry alone never proves a milestone completed.
+
+## GFX-01 closure evidence
+
+- [Corrective qualification (five scope gates; 116 skipped jobs)](https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json)
+- [Independent corrective archive verification](https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json)
+- [Verified main integration](https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json)
+- [Ten-link targeted qualification](https://github.com/abvhiael/420-integrated-v0.1/blob/941633e43dc89d1df601325b53c02aa2761923d6/qualification/abl-gfx01/final/link-correction.json)
+- [Unrelated MkDocs warning disposition](https://github.com/abvhiael/420-integrated-v0.1/blob/41f03667789c844d00ba9c1f49c714ebe1965601/qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json)
+
+All 14 foundational deliverables are accepted for their defined scope. Global documentation publication is not a graphics production gate; the 45 unrelated warnings remain open outside this milestone. No gameplay or live A Bud's Life publication is authorized. Existing downstream qualification requirements remain in force.

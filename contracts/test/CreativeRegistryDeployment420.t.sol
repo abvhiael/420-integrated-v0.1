@@ -3,9 +3,11 @@ pragma solidity ^0.8.24;
 
 import "../script/CreativeDeployment420.s.sol";
 import "../src/apps/ProtocolRegistry.sol";
+import "../src/governance/GovernanceTimelock.sol";
 
 interface VmHZR02 {
     function prank(address) external;
+    function warp(uint256) external;
     function expectRevert(bytes4) external;
     function expectRevert(bytes calldata) external;
 }
@@ -20,6 +22,24 @@ contract HZR02GovernanceHarness {
     }
 }
 
+contract HZR02DiscoveryAdversary {
+    CreativeProtocolRegistry420 immutable registry;
+    bytes32 immutable expectedManifest;
+    constructor(CreativeProtocolRegistry420 registry_, bytes32 manifest_) {
+        registry = registry_; expectedManifest = manifest_;
+    }
+    function probe(bytes32 key, uint32 version, bytes32 manifest, address implementation) external {
+        (bool ok,) = address(registry).call(abi.encodeCall(registry.registerModule, (key, implementation, version, manifest)));
+        require(!ok, "unauthorized registry write");
+        (bool resolved, bytes memory result) = address(registry).staticcall(
+            abi.encodeCall(registry.resolveActiveModule, (key, version, manifest)));
+        if (resolved) {
+            CreativeProtocolRegistry420.ModuleRef memory ref = registry.module(key);
+            require(version == 1 && manifest == expectedManifest && abi.decode(result,(address)) == ref.implementation, "unexpected resolution");
+        }
+    }
+}
+
 contract CreativeRegistryDeployment420Test {
     VmHZR02 private constant vm = VmHZR02(address(uint160(uint256(keccak256("hevm cheat code")))));
     bytes32 private constant MANIFEST = keccak256("HZ-R02/local-only/manifest");
@@ -29,6 +49,7 @@ contract CreativeRegistryDeployment420Test {
     HZR02GovernanceHarness private governance;
     CreativeDeployment420.Kernel private k;
     ProtocolRegistry private canonical;
+    HZR02DiscoveryAdversary private adversary;
 
     function setUp() public {
         governance = new HZR02GovernanceHarness(address(this));
@@ -36,6 +57,7 @@ contract CreativeRegistryDeployment420Test {
         k = CreativeDeployment420.deploy(address(governance), TREASURY);
         CreativeDeployment420.GovernanceCall[] memory calls = CreativeDeployment420.governanceCalls(k, MANIFEST);
         for (uint256 i; i < calls.length; ++i) governance.execute(calls[i].target, calls[i].data);
+        adversary = new HZR02DiscoveryAdversary(k.protocol, MANIFEST);
     }
 
     function testAll17ModulesAndConstructorBindings() public view {
@@ -104,7 +126,33 @@ contract CreativeRegistryDeployment420Test {
         k.protocol.resolveActiveModule(keccak256("WORK_REGISTRY"), 1, wrong);
     }
 
-    function testDeploymentManifestInvariant() public view {
+    function targetContracts() public view returns (address[] memory targets) {
+        targets = new address[](1);
+        targets[0] = address(adversary);
+    }
+
+    function invariant_AllModulesRemainBoundToExactManifest() public view {
         CreativeDeployment420.verify(k, address(governance), TREASURY, MANIFEST);
+    }
+}
+
+contract CreativeRegistryTimelock420Test {
+    VmHZR02 private constant vm = VmHZR02(address(uint160(uint256(keccak256("hevm cheat code")))));
+
+    function testRealTimelockDelayAndAuthority() public {
+        GovernanceTimelock timelock = new GovernanceTimelock(address(this));
+        CreativeProtocolRegistry420 registry = new CreativeProtocolRegistry420(address(timelock));
+        bytes32 key = keccak256("CREATIVE_PROTOCOL_REGISTRY");
+        bytes32 manifest = keccak256("local-manifest");
+        bytes memory callData = abi.encodeCall(registry.registerModule, (key, address(registry), uint32(1), manifest));
+        vm.expectRevert(bytes4(keccak256("Unauthorized()")));
+        registry.registerModule(key, address(registry), 1, manifest);
+        bytes32 operation = keccak256("local-registration");
+        timelock.schedule(operation, address(registry), 0, callData, GovernanceTimelock.Class.G1);
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "timelocked"));
+        timelock.execute(operation);
+        vm.warp(block.timestamp + timelock.G1_DELAY());
+        timelock.execute(operation);
+        require(registry.resolveActiveModule(key, 1, manifest) == address(registry), "timelock registration");
     }
 }

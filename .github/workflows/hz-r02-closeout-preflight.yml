@@ -1,0 +1,94 @@
+name: HZ-R02 exact integration scope preflight
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-closeout-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+      HEAD: '47d294a6311ea6cda22c48d9b4677dcc5facfc61'
+      BASE: '03a12d5305bfba5a514754e5da065fe52e0cf9d0'
+      EVENT: pull_request
+      REF: refs/pull/preflight/merge
+    steps:
+      - name: Validate workflow YAML, unchanged qualification source, scope control and fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hz-r02-preflight
+          python3 - <<'PY'
+          import base64,json,os,subprocess,pathlib,re
+          repo=os.environ["REPOSITORY"];head=os.environ["HEAD"];base=os.environ["BASE"]
+          p=pathlib.Path("/tmp/hz-r02-preflight")
+          def api(s):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+s]))
+          def file(path,ref):
+              return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])
+          diff=api("compare/"+base+"..."+head)
+          files=sorted(x["filename"] for x in diff["files"])
+          assert len(files)==20
+          changes=api("compare/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635..."+head)
+          assert changes["merge_base_commit"]["sha"]=="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
+          assert all(x["filename"].startswith(".github/workflows/") or x["filename"].startswith("docs/audit/") for x in changes["files"])
+          workflows=[x for x in files if x.startswith(".github/workflows/")]
+          for path in workflows:
+              name=path.rsplit("/",1)[-1]
+              (p/("new-"+name)).write_bytes(file(path,head))
+              if name!="hz-r02-closeout-scope.yml":(p/("old-"+name)).write_bytes(file(path,base))
+          guard=(p/"new-hz-r02-closeout-scope.yml").read_text()
+          script=guard.split("          python3 - <<'PY'\n",1)[1].rsplit("          PY",1)[0]
+          script="\n".join(x[10:] for x in script.splitlines())+"\n"
+          compile(script,"guard","exec")
+          (p/"scope.py").write_text(script)
+          record=json.loads(file("docs/audit/420hz-r01/acceptance-register.json",head))
+          assert record["milestones"][1]["qualificationSha"]=="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
+          assert record["milestones"][1]["evidence"]["tests"]==58
+          assert not any(record["readiness"].values())
+          (p/"paths.json").write_text(json.dumps(files,indent=2))
+          PY
+          ruby -ryaml -rjson - <<'RB'
+          p="/tmp/hz-r02-preflight"
+          Dir.glob("#{p}/new-*.yml").each do |f|
+            y=YAML.load_file(f)
+            raise f unless y.is_a?(Hash) && y["jobs"].is_a?(Hash)
+            next if f.end_with?("hz-r02-closeout-scope.yml")
+            old=YAML.load_file(f.sub("/new-","/old-"))
+            raise "trigger changed #{f}" unless (y["on"]||y[true])==(old["on"]||old[true])
+            raise "job inventory #{f}" unless y["jobs"].keys.sort==(old["jobs"].keys+["hz-r02-scope"]).sort
+            raise "scope job missing #{f}" unless y["jobs"]["hz-r02-scope"]["uses"]=="./.github/workflows/hz-r02-closeout-scope.yml"
+            old["jobs"].each do |name,job|
+              now=y["jobs"][name]
+              raise "needs lost #{f}:#{name}" unless Array(now["needs"]).sort==(Array(job["needs"])+["hz-r02-scope"]).sort
+              raise "gate missing #{f}:#{name}" unless now["if"].include?("needs.hz-r02-scope.result")
+              if f.end_with?("creative-indexer.yml")
+                raise "indexer test removed" unless now["steps"].any?{|s|s["run"]=="npm test"}
+              else
+                raise "isolation check missing" unless now["if"].include?("needs.hz-r02-scope.outputs.isolated != 'true'")
+                raise "old condition lost" if job["if"] && !now["if"].include?(job["if"].sub(/^\$\{\{\s*/,"").sub(/\s*\}\}$/,""))
+                raise "unrelated workflow changed" unless now.reject{|k,_|["if","needs"].include?(k)}==job.reject{|k,_|["if","needs"].include?(k)}
+              end
+            end
+            puts "VALIDATED #{File.basename(f)}: #{old['jobs'].size} original jobs preserved"
+          end
+          RB
+          export GITHUB_OUTPUT=/tmp/hz-r02-preflight/guard-output
+          python3 /tmp/hz-r02-preflight/scope.py
+          grep -qx 'isolated=true' "$GITHUB_OUTPUT"
+          # Verify a nonmatching diff preserves ordinary qualification, using a different real commit.
+          HEAD='11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635' GITHUB_OUTPUT=/tmp/hz-r02-preflight/fallback-output python3 /tmp/hz-r02-preflight/scope.py
+          grep -qx 'isolated=false' /tmp/hz-r02-preflight/fallback-output
+          echo "HZ-R02 preflight PASS: 20 exact paths; 13 original workflow configurations preserved; fallback verified; no Foundry rerun"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: hz-r02-closeout-preflight
+          path: |
+            /tmp/hz-r02-preflight/paths.json
+            /tmp/hz-r02-preflight/guard-output
+            /tmp/hz-r02-preflight/fallback-output
+          if-no-files-found: error

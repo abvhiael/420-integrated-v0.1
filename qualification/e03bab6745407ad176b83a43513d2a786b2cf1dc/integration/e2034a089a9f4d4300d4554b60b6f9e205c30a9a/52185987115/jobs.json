@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374314517",
+      "completed_at": "2026-12-27T23:10:11Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T23:09:21Z",
+      "head_branch": "qualification/hz-r04-media",
+      "head_sha": "57364ad7fb91813f6cce3d0d9fe9167a4259bb16",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52185987115/job/161374314517",
+      "id": 161374314517,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkqigFQ",
+      "run_attempt": 1,
+      "run_id": 52185987115,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52185987115",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220698,
+      "runner_name": "GitHub Actions 1000220698",
+      "started_at": "2026-12-27T23:09:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T23:09:24Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T23:09:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:09:26Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "started_at": "2026-12-27T23:09:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:09:30Z",
+          "conclusion": "success",
+          "name": "Fetch exact base and validate workflow policy",
+          "number": 3,
+          "started_at": "2026-12-27T23:09:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:09Z",
+          "conclusion": "success",
+          "name": "Verify exact trigger closure and positive/negative reusable scope",
+          "number": 4,
+          "started_at": "2026-12-27T23:09:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:10Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 8,
+          "started_at": "2026-12-27T23:10:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:10Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "started_at": "2026-12-27T23:10:10Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374314517",
+      "workflow_name": "HZ-R04 integration scope preflight only"
+    }
+  ],
+  "total_count": 1
+}

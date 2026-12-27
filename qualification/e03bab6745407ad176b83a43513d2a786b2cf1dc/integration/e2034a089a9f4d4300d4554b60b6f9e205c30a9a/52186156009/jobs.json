@@ -1,0 +1,100 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374860946",
+      "completed_at": "2026-12-27T23:10:55Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T23:10:45Z",
+      "head_branch": "implementation/hz-r04-media",
+      "head_sha": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52186156009/job/161374860946",
+      "id": 161374860946,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "hz-r02-scope / scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkrD2kg",
+      "run_attempt": 1,
+      "run_id": 52186156009,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52186156009",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220702,
+      "runner_name": "GitHub Actions 1000220702",
+      "started_at": "2026-12-27T23:10:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T23:10:47Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T23:10:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:53Z",
+          "conclusion": "success",
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "number": 2,
+          "started_at": "2026-12-27T23:10:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:53Z",
+          "conclusion": "skipped",
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "number": 3,
+          "started_at": "2026-12-27T23:10:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:53Z",
+          "conclusion": "skipped",
+          "name": "Verify exact qualified source and restricted integration diff",
+          "number": 4,
+          "started_at": "2026-12-27T23:10:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:10:53Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 5,
+          "started_at": "2026-12-27T23:10:53Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374860946",
+      "workflow_name": "Creative Reference Indexer"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374926231",
+      "completed_at": "2026-12-27T23:10:55Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-27T23:10:55Z",
+      "head_branch": "implementation/hz-r04-media",
+      "head_sha": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52186156009/job/161374926231",
+      "id": 161374926231,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "rebuild",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkrH1lw",
+      "run_attempt": 1,
+      "run_id": 52186156009,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52186156009",
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-27T23:10:55Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374926231",
+      "workflow_name": "Creative Reference Indexer"
+    }
+  ],
+  "total_count": 2
+}

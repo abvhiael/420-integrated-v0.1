@@ -1,0 +1,915 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374838912",
+      "completed_at": "2026-12-27T23:12:44Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-27T23:10:41Z",
+      "head_branch": "implementation/hz-r04-media",
+      "head_sha": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52186149411/job/161374838912",
+      "id": 161374838912,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "verify-bong-goggles-web",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkrCggA",
+      "run_attempt": 1,
+      "run_id": 52186149411,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52186149411",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220699,
+      "runner_name": "GitHub Actions 1000220699",
+      "started_at": "2026-12-27T23:10:43Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T23:10:45Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T23:10:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "started_at": "2026-12-27T23:10:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact CA-01 artwork and rules foundation",
+          "number": 3,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-1 publication change",
+          "number": 4,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-2 tabletop change",
+          "number": 5,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.2 deck qualification",
+          "number": 6,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.3 bidding qualification",
+          "number": 7,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:57Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.4 trick qualification",
+          "number": 8,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.5 scoring qualification",
+          "number": 9,
+          "started_at": "2026-12-27T23:11:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.6 Nil qualification",
+          "number": 10,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.7 hand completion qualification",
+          "number": 11,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.8 match lifecycle qualification",
+          "number": 12,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-3.9 cross-engine parity qualification",
+          "number": 13,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-4 local gameplay qualification",
+          "number": 14,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-5 computer strategy qualification",
+          "number": 15,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:11:58Z",
+          "conclusion": "success",
+          "name": "Classify exact SP-6 authenticated multiplayer qualification",
+          "number": 16,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:02Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 17,
+          "started_at": "2026-12-27T23:11:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:05Z",
+          "conclusion": "success",
+          "name": "Install web build dependencies",
+          "number": 18,
+          "started_at": "2026-12-27T23:12:02Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:05Z",
+          "conclusion": "success",
+          "name": "Static web checks",
+          "number": 19,
+          "started_at": "2026-12-27T23:12:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "cancelled",
+          "name": "Web unit tests",
+          "number": 20,
+          "started_at": "2026-12-27T23:12:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Public social feed HTTP route regression tests",
+          "number": 21,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-1 runtime verifier regression",
+          "number": 22,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-2 focused projection and authority tests",
+          "number": 23,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.2 JavaScript deck and canonical vectors",
+          "number": 24,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 25,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.2 Go deck and canonical vectors",
+          "number": 26,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.3 JavaScript bidding and canonical vectors",
+          "number": 27,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 28,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.3 Go bidding and canonical vectors",
+          "number": 29,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.4 JavaScript trick and canonical vectors",
+          "number": 30,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 31,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.4 Go trick and canonical vectors",
+          "number": 32,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.5 JavaScript scoring and canonical vectors",
+          "number": 33,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 34,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.5 Go scoring and canonical vectors",
+          "number": 35,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.6 JavaScript Nil and canonical settlement vectors",
+          "number": 36,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 37,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.6 Go Nil and canonical settlement vectors",
+          "number": 38,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.7 JavaScript settlement and affected tabletop regression",
+          "number": 39,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 40,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.7 Go settlement and original hand review",
+          "number": 41,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.8 JavaScript match lifecycle and shared parity",
+          "number": 42,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 43,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.8 Go match lifecycle and concurrent command qualification",
+          "number": 44,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-4 focused local persistence and affected tabletop/match regression",
+          "number": 45,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-5 focused computer strategy and local persistence regression",
+          "number": 46,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-5 seeded six-match tournament and bounded decisions",
+          "number": 47,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 focused web adapter and affected tabletop regression",
+          "number": 48,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 49,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 canonical durable restore and server strategy qualification",
+          "number": 50,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 browser-only corrective scope and syntax",
+          "number": 51,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Default web build (browser retry reconstructs previously qualified dist)",
+          "number": 52,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Explicit Cloudflare account-social activation build",
+          "number": 53,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Main-branch Pages production activation build (dashboard variables absent)",
+          "number": 54,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "BG-19.13 static asset and accessibility qualification",
+          "number": 55,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-1 exact source and build publication qualification",
+          "number": 56,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 57,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-2 install isolated Chromium tooling",
+          "number": 58,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-2 published browser and command adapter",
+          "number": 59,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 60,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Frontend secret scan",
+          "number": 61,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.2 evidence and published deck identity",
+          "number": 62,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 63,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.3 evidence and published bidding identity",
+          "number": 64,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 65,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.4 evidence and published trick identity",
+          "number": 66,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 67,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.5 evidence and published score identity",
+          "number": 68,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 69,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.6 qualification evidence and unchanged engine identity",
+          "number": 70,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 71,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.7 install isolated Chromium tooling",
+          "number": 72,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.7 published automatic settlement modal and card review",
+          "number": 73,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.7 qualification evidence and published module identity",
+          "number": 74,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 75,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.8 published match module identity and evidence",
+          "number": 76,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 77,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.9 exact fixture and production source identity",
+          "number": 78,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.9 JavaScript actual canonical output",
+          "number": 79,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-go@v5",
+          "number": 80,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.9 Go actual canonical output",
+          "number": 81,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-3.9 strict complete-result cross-engine comparison",
+          "number": 82,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 83,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-4 isolated Chromium tooling",
+          "number": 84,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-4 actual published wallet-free route and offline recovery",
+          "number": 85,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-4 exact publication and unchanged prior rules identity",
+          "number": 86,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 87,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-5 isolated Chromium tooling",
+          "number": 88,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-5 published difficulty selection and offline worker qualification",
+          "number": 89,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-5 exact publication, offline worker cache and unchanged canonical rules",
+          "number": 90,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 91,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 isolated PostgreSQL and authenticated browser tooling",
+          "number": 92,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 authenticated complete matches, durable recovery and Chromium",
+          "number": 93,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 exact publication identity",
+          "number": 94,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "SP-6 cleanup isolated PostgreSQL",
+          "number": 95,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 96,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-node@v4",
+          "number": 97,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "CA-01 exact source, rules, catalogue and publication",
+          "number": 98,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Seal all available CA-01 evidence",
+          "number": 99,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 100,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "CA-01 integration source and archive reconciliation (no application rerun)",
+          "number": 101,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:42Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 201,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 202,
+          "started_at": "2026-12-27T23:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T23:12:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 203,
+          "started_at": "2026-12-27T23:12:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374838912",
+      "workflow_name": "Bong Goggles Web Verification"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374840139",
+      "completed_at": "2026-12-27T23:10:41Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-27T23:10:41Z",
+      "head_branch": "implementation/hz-r04-media",
+      "head_sha": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52186149411/job/161374840139",
+      "id": 161374840139,
+      "labels": [],
+      "name": "ca07-scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkrClSw",
+      "run_attempt": 1,
+      "run_id": 52186149411,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52186149411",
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-27T23:10:41Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374840139",
+      "workflow_name": "Bong Goggles Web Verification"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161374840432",
+      "completed_at": "2026-12-27T23:10:41Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-27T23:10:41Z",
+      "head_branch": "implementation/hz-r04-media",
+      "head_sha": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52186149411/job/161374840432",
+      "id": 161374840432,
+      "labels": [],
+      "name": "ca08-scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkrCmcA",
+      "run_attempt": 1,
+      "run_id": 52186149411,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52186149411",
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-27T23:10:41Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161374840432",
+      "workflow_name": "Bong Goggles Web Verification"
+    }
+  ],
+  "total_count": 3
+}

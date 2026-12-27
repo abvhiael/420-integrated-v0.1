@@ -1,0 +1,9 @@
+{
+  "apiError": "",
+  "apiExitCode": 0,
+  "attempted": true,
+  "conclusionAfter": "cancelled",
+  "run": 52186149411,
+  "statusAfter": "completed",
+  "statusBefore": "in_progress"
+}

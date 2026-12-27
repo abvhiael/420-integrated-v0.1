@@ -1,0 +1,24 @@
+{
+  "creativeIndexerEvidenceReused": true,
+  "integrationHead": "e2034a089a9f4d4300d4554b60b6f9e205c30a9a",
+  "pr": 1867,
+  "preflightRuns": [
+    52185739013,
+    52185987115
+  ],
+  "pushScopeRun": 52186149469,
+  "qualifiedSource": "e03bab6745407ad176b83a43513d2a786b2cf1dc",
+  "resourceFunctionalJobsExecuted": 0,
+  "scopeReceipts": 14,
+  "skippedOriginalJobs": 179,
+  "successfulPrWorkflows": 15,
+  "unrelatedPush": {
+    "apiError": "",
+    "apiExitCode": 0,
+    "attempted": true,
+    "conclusionAfter": "cancelled",
+    "run": 52186149411,
+    "statusAfter": "completed",
+    "statusBefore": "in_progress"
+  }
+}

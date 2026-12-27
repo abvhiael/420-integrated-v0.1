@@ -1,0 +1,103 @@
+name: HZ-R04 retain exact PR receipts and dispose of unrelated push
+on:
+  push:
+    branches: ['qualification/hz-r04-media']
+    paths: ['.github/workflows/hz-r04-pr-receipts.yml']
+permissions:
+  contents: write
+  actions: write
+  pull-requests: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only unintended push run if active and retain independently verified receipts
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib,time
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="e03bab6745407ad176b83a43513d2a786b2cf1dc"
+          head="e2034a089a9f4d4300d4554b60b6f9e205c30a9a"
+          prefix="qualification/"+candidate+"/integration/"+head+"/"
+          ids=[52186155988,52186156107,52186156271,52186156055,52186156006,52186156150,52186156177,52186156429,52186156372,52186156091,52186156163,52186156009,52186156473,52186156298,52186156306]
+          extra=[52185739013,52185987115,52186149469]
+          def api(path,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+path]
+              if raw:args+=["--allow-escape-sequences"]
+              if data is not None:args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,indent=2,sort_keys=True)+"\n").encode()
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          # Only the unrelated branch-creation push caused by this assignment may be cancelled.
+          unwanted=52186149411
+          r=api("actions/runs/"+str(unwanted))
+          assert r["head_sha"]==head and r["event"]=="push" and r["head_branch"]=="implementation/hz-r04-media"
+          cancel={"run":unwanted,"statusBefore":r["status"],"attempted":False}
+          if r["status"]!="completed":
+              cancel["attempted"]=True
+              result=subprocess.run(["gh","api","--method","POST",root+"/actions/runs/"+str(unwanted)+"/cancel"],capture_output=True,text=True)
+              cancel["apiExitCode"]=result.returncode
+              cancel["apiError"]=result.stderr
+              for _ in range(15):
+                  r=api("actions/runs/"+str(unwanted))
+                  if r["status"]=="completed":break
+                  time.sleep(2)
+          cancel["statusAfter"]=r["status"]
+          cancel["conclusionAfter"]=r["conclusion"]
+          print("UNRELATED_PUSH_DISPOSITION="+json.dumps(cancel),flush=True)
+          pr=api("pulls/1867")
+          assert pr["head"]["sha"]==head and pr["base"]["sha"]=="0b12e65f59410b4acb1f0afaa2d21a8b2ababa98"
+          payload={"pull-request.json":jb(pr),"unrelated-push-disposition.json":jb(cancel),"unrelated-push-jobs.json":jb(api("actions/runs/"+str(unwanted)+"/jobs?per_page=100"))}
+          skips=scope=0
+          for rid in ids+extra:
+              r=api("actions/runs/"+str(rid))
+              for _ in range(30):
+                  if r["status"]=="completed":break
+                  time.sleep(2)
+                  r=api("actions/runs/"+str(rid))
+              assert r["status"]=="completed" and r["conclusion"]=="success",rid
+              if rid in ids:assert r["head_sha"]==head and r["event"]=="pull_request",rid
+              jobs=api("actions/runs/"+str(rid)+"/jobs?per_page=100")
+              assert jobs["total_count"]==len(jobs["jobs"])
+              payload[f"{rid}/run.json"]=jb(r)
+              payload[f"{rid}/jobs.json"]=jb(jobs)
+              for j in jobs["jobs"]:
+                  assert j["conclusion"] in ("success","skipped"),j["name"]
+                  if j["conclusion"]=="skipped":
+                      if rid in ids:skips+=1
+                      continue
+                  log=api("actions/jobs/"+str(j["id"])+"/logs",raw=True)
+                  assert log
+                  payload[f"{rid}/job-{j['id']}.log"]=log
+                  if rid in ids and (j["name"].startswith("hz-r02-scope") or j["name"].startswith("grow-r10-scope")):
+                      assert ("Verified exact HZ-R04 integration scope "+head).encode() in log
+                      scope+=1
+          assert scope==14 and skips==179,(scope,skips)
+          payload["integration-summary.json"]=jb({"qualifiedSource":candidate,"integrationHead":head,"pr":1867,"scopeReceipts":scope,"skippedOriginalJobs":skips,"successfulPrWorkflows":len(ids),"creativeIndexerEvidenceReused":True,"resourceFunctionalJobsExecuted":0,"preflightRuns":extra[:2],"pushScopeRun":extra[2],"unrelatedPush":cancel})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          base=api("git/commits/"+parent)["tree"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":base,"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"Retain exact HZ-R04 integration receipts "+head,"tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate,"integration",head):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api("git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob":yield name,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("SCOPE_RECEIPTS="+str(scope))
+          print("SKIPPED_ORIGINAL_JOBS="+str(skips))
+          PY

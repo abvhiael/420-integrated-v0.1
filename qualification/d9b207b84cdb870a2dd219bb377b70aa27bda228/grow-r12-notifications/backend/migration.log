@@ -1,0 +1,6 @@
+PASS: ordered R12 migration manifest
+PASS: exact R09 schema prefix
+PASS: rollback preserves prior attestation
+PASS: R12 fingerprint
+PASS: legacy acceptance not falsely upgraded to delivered
+PASS: all migration checksums replayed

@@ -1,0 +1,18 @@
+BEGIN
+   set_config    
+-----------------
+ grow_r12_worker
+(1 row)
+
+              set_config              
+--------------------------------------
+ aaaaaaaa-1111-4111-8111-111111111111
+(1 row)
+
+DO
+REVOKE
+GRANT
+GRANT
+GRANT
+INSERT 0 1
+COMMIT

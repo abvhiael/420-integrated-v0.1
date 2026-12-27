@@ -1,0 +1,8 @@
+{"Time":"2026-12-27T05:45:08.697255504Z","Action":"start","Package":"github.com/420integrated/420-integrated/notifications/runtime"}
+{"Time":"2026-12-27T05:45:08.714783811Z","Action":"run","Package":"github.com/420integrated/420-integrated/notifications/runtime","Test":"TestR12GrowNoticeRouteFailClosed"}
+{"Time":"2026-12-27T05:45:08.714831921Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/runtime","Test":"TestR12GrowNoticeRouteFailClosed","Output":"=== RUN   TestR12GrowNoticeRouteFailClosed\n"}
+{"Time":"2026-12-27T05:45:08.715488447Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/runtime","Test":"TestR12GrowNoticeRouteFailClosed","Output":"--- PASS: TestR12GrowNoticeRouteFailClosed (0.00s)\n"}
+{"Time":"2026-12-27T05:45:08.715504737Z","Action":"pass","Package":"github.com/420integrated/420-integrated/notifications/runtime","Test":"TestR12GrowNoticeRouteFailClosed","Elapsed":0}
+{"Time":"2026-12-27T05:45:08.715562811Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/runtime","Output":"PASS\n"}
+{"Time":"2026-12-27T05:45:09.718091923Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/runtime","Output":"ok  \tgithub.com/420integrated/420-integrated/notifications/runtime\t1.021s\n"}
+{"Time":"2026-12-27T05:45:09.71813316Z","Action":"pass","Package":"github.com/420integrated/420-integrated/notifications/runtime","Elapsed":1.021}

@@ -41,3 +41,5 @@ The [local GROW-R07 qualification](420GROW-R07-OBSERVATION.md) is CLOSED. The [s
 ## R08 inventory reconciliation
 
 [Local GROW-R08](420GROW-R08-INVENTORY.md) is CLOSED. Real provider/production data migration and reconciliation remain dependent on R16 acceptance. Forecasts cannot create stock. No release GO is implied.
+
+[Local GROW-R09](420GROW-R09-DASHBOARD.md) is CLOSED. Commercial fixture and three viewport qualification do not certify production capacity, external delivery, live providers or deployment. R15 and R16 retain their respective reliability/capacity and live acceptance gates. Release NO_GO.

@@ -45,3 +45,5 @@ GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://git
 **Subsequent R07 reconciliation:** [GROW-R07](420GROW-R07-OBSERVATION.md) closed the private authenticated telemetry and read-only equipment observation remediation after the historical V2-06/V2-07 qualification. Prior exact-source evidence remains historical; [physical hardware acceptance](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) remains NOT EXECUTED. No physical control authority or live qualification is implied.
 
 **Subsequent R08 reconciliation:** [GROW-R08](420GROW-R08-INVENTORY.md) closed local harvest and inventory conservation, traceability and analytics remediation. Historical qualifications remain exact-source evidence; no live inventory or release authorization is implied.
+
+**Subsequent R09 reconciliation:** [GROW-R09](420GROW-R09-DASHBOARD.md) is CLOSED (PR #1845); all 14 private sections, representative commercial-scale pagination, exports, local consent and notifications, and three Chromium viewports qualified. Historical V2 qualifications remain exact-source evidence. R15 capacity/reliability and R16 live acceptance remain outstanding; V2-16 blocked, release NO_GO.

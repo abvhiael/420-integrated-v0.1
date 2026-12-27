@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R08 closed; GROW-R09 assigned",
+  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 proposed, not initiated",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -770,8 +770,8 @@
     {
       "id": "GROW-R09",
       "title": "Dashboard completeness, accessibility and scaling",
-      "status": "IN_PROGRESS",
-      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "status": "CLOSED",
+      "qualification_status": "PASS",
       "qualified_sha": "6eedc9e0f567018b8ace779d340ac3098dd2538d",
       "qualified_on": "2026-12-26",
       "qualification_run": 52034059172,
@@ -802,10 +802,86 @@
         "initial_entries": 26,
         "corrective_archive": "bd1924a63bec0eb13a7022815bf0136e31ed713d",
         "corrective_entries": 14,
-        "manifest_entries_verified": 40
+        "manifest_entries_verified": 49,
+        "original_manifest_entries_verified": 40,
+        "pr_manifest_entries_verified": 9,
+        "total_manifest_entries_verified": 49,
+        "pr_archive_commit": "c4d9faba1cd190a4e39e808456d1c6464506d04b",
+        "pr_archive_path": "qualification/17ab354af7a5ac71e269490791c3cc4a6708d020/grow-r09-pr-closeout",
+        "pr_manifest_sha256": "434d9f9a7e8083381d958d44f535bb75e9c3b958dd3229fe19fed6fa040aa005",
+        "qualification_manifest_entries_verified": 40
       },
-      "integration": "PENDING",
-      "release": "NO_GO"
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "closed_on": "2026-12-26",
+      "merge_sha": "845064fdcda2e85ced38bf2c0e43dc79540dda78",
+      "pull_request": 1845,
+      "manifest_entries_verified": 49,
+      "original_manifest_entries_verified": 40,
+      "pr_manifest_entries_verified": 9,
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "ci": {
+        "initial_backend_failure": "Inventory scale fixture lacked transaction-local tenant context; two Go formatting discrepancies.",
+        "corrective_disposition": "Corrected fixture and gofmt; retained successful original unit, migration and browser evidence; completed commercial and gateway qualification.",
+        "successful_application_suites_repeated": 0,
+        "unrelated_application_jobs_executed": 0
+      },
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1845,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1845",
+        "merge_sha": "845064fdcda2e85ced38bf2c0e43dc79540dda78",
+        "exact_pr_head": "17ab354af7a5ac71e269490791c3cc4a6708d020",
+        "qualification_base": "40735adc9aba987f55d1f4c7901b3b3feabecf29",
+        "integration_base": "6d93a43e5f4496fe89a70c7b4f4c4fa25d67b4ac",
+        "qualified_source": "6eedc9e0f567018b8ace779d340ac3098dd2538d",
+        "qualification_run": 52034059172,
+        "merged_tree": "fc17d9f28425de17c9b15eda5eb86847a846211b",
+        "merge_pr_paths_match_exactly": true,
+        "concurrent_reconciliation": {
+          "paths": 25,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0,
+          "concurrent_paths_preserved": 25
+        },
+        "ci": {
+          "exact_pr_changed_paths": 34,
+          "workflow_owners": 8,
+          "scope_jobs_passed": 8,
+          "existing_jobs_skipped": 139,
+          "reused_historical_scope_slots": 8,
+          "successful_application_suites_repeated": 0,
+          "unrelated_application_jobs_executed": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52034446772,
+            52034446582,
+            52034446743,
+            52034446722,
+            52034446574,
+            52034446723,
+            52034446605,
+            52034446802
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Legacy combined status pending with zero contexts; no enforced status checks; all eight exact-source Actions scope runs passed."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 40,
+          "pr_manifest_entries_verified": 9,
+          "total_manifest_entries_verified": 49,
+          "pr_archive_commit": "c4d9faba1cd190a4e39e808456d1c6464506d04b",
+          "pr_archive_path": "qualification/17ab354af7a5ac71e269490791c3cc4a6708d020/grow-r09-pr-closeout",
+          "pr_manifest_sha256": "434d9f9a7e8083381d958d44f535bb75e9c3b958dd3229fe19fed6fa040aa005"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R10",
@@ -934,9 +1010,13 @@
         "GROW-R06",
         "GROW-R09"
       ],
-      "status": "OPEN",
+      "status": "CLOSED",
       "r05_disposition": "TENANT_AND_HIERARCHY_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R06 and R09",
-      "r06_disposition": "LIFECYCLE_GENETICS_CULTIVATION_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R09"
+      "r06_disposition": "LIFECYCLE_GENETICS_CULTIVATION_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R09",
+      "r09_disposition": "LOCAL_SERVICE_API_UI_COVERAGE_QUALIFIED_MERGED_AND_CLOSED",
+      "closed_on": "2026-12-26",
+      "pull_request": 1845,
+      "merge_sha": "845064fdcda2e85ced38bf2c0e43dc79540dda78"
     },
     {
       "id": "GROW-AUD-009",
@@ -993,7 +1073,8 @@
         "GROW-R09",
         "GROW-R15"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r09_disposition": "LOCAL_PAGINATION_AND_REPRESENTATIVE_COMMERCIAL_SCALE_QUALIFIED_MERGED_AND_CLOSED; remaining R15 reliability, concurrency, recovery and capacity qualification"
     },
     {
       "id": "GROW-AUD-015",

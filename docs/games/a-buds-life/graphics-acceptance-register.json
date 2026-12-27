@@ -1,0 +1,4692 @@
+{
+  "schemaVersion": 1,
+  "deliverable": "GFX-01-D14",
+  "programme": "ABL-GFX",
+  "status": "acceptance-register-authored-pending-exact-readback-and-foundation-closeout",
+  "baselineSourceCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+  "authority": {
+    "roadmap": "docs/games/a-buds-life/graphics-roadmap.md",
+    "inventory": "docs/games/a-buds-life/artwork-inventory.json",
+    "specifications": "docs/games/a-buds-life/asset-specifications.json",
+    "storytellingRegistry": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+    "sourceBlobs": {
+      "docs/games/a-buds-life/art-direction.md": "05943ccaa959e965efd3206e679df028d7ea8af1",
+      "docs/games/a-buds-life/colour-palette.json": "d0571d37867fb50a358bf14c438e8bd1965591bc",
+      "docs/games/a-buds-life/typography-guide.md": "17068ce2042cec313661ea6fb3591ecb5ab57904",
+      "docs/games/a-buds-life/character-style-guide.md": "4723e849ff3f1ded1fc73977499023b0d88dee18",
+      "docs/games/a-buds-life/environment-style-guide.md": "961c4781354fdca0003568a9a249923032c182c3",
+      "docs/games/a-buds-life/illustration-standards.md": "b748c870823b4f3e8068ff8a31ec164a06a12319",
+      "docs/games/a-buds-life/asset-specifications.json": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
+      "docs/games/a-buds-life/asset-naming-conventions.md": "010bc25107dce74a90150e272b64477840e93b96",
+      "docs/games/a-buds-life/environmental-storytelling-standard.md": "64a48ea4c99d53ae9eb963b716877bcba893c929",
+      "docs/games/a-buds-life/environmental-storytelling-registry.json": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1",
+      "docs/games/a-buds-life/artwork-inventory.json": "0374acbbde2c16992902c1dbeed9a46e1a65920a",
+      "docs/games/a-buds-life/graphics-roadmap.md": "ba74a0b7099bbd5b12b78f53b2fe77c90dac1493",
+      "qualification/abl-gfx01/d11/reference-plates.json": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+      "qualification/abl-gfx01/d11/independent-readback.json": "4d77154e93c288cae25d68f70fa05a9595dd8c24"
+    },
+    "policy": "Register tracks evidence and acceptance, not automatic approval. Explicit user decisions govern; proposed values require approval at owning milestone. This register is itself D14; subsequent qualification receipt pins its exact commit/blob/hash to avoid self-reference."
+  },
+  "lifecycle": {
+    "milestoneStates": [
+      "planned-blocked-by-predecessor",
+      "in-progress",
+      "in-progress-closeout-pending",
+      "qualified-pending-merge",
+      "merged-pending-closure",
+      "closed",
+      "blocked"
+    ],
+    "gateStates": [
+      "pending",
+      "partial-scope-known-exact-source-pending",
+      "partial-d14-readback-pending",
+      "pass",
+      "fail",
+      "not-applicable-approved"
+    ],
+    "policy": "Never mark pass without evidence. Not-applicable requires explicit justification and approval. Closed requires all mandatory gates satisfied, qualified source, evidence verification, merge identity and formal closure receipt. A downstream deferral is not accepted until recorded approval; no unresolved mandatory blocker may be waived. All prior milestones must close before next starts."
+  },
+  "deliverables": [
+    {
+      "deliverableId": "GFX-01-D01",
+      "title": "Master visual style guide",
+      "primaryArtifact": "docs/games/a-buds-life/art-direction.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Written house style, canonical scope and eight reference identities; resolve conflicts in favour of approved written design.",
+      "productionCommit": "846b887c461faa390c51367d1d757da9f5b01cd0",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/art-direction.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "05943ccaa959e965efd3206e679df028d7ea8af1",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-01",
+        "DEF-02",
+        "DEF-03",
+        "DEF-04",
+        "DEF-05"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D02",
+      "title": "Master colour palette",
+      "primaryArtifact": "docs/games/a-buds-life/colour-palette.json",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "24 canonical sRGB anchors, six stage palettes, functional contrast pairs; rendered contrast remains downstream.",
+      "productionCommit": "cde96ab212f0c810e80875e01f520b1cb3d23d92",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/colour-palette.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "d0571d37867fb50a358bf14c438e8bd1965591bc",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-02",
+        "DEF-05"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D03",
+      "title": "Typography guide",
+      "primaryArtifact": "docs/games/a-buds-life/typography-guide.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Typeface and text-role baseline, readable typography and accessibility requirements; actual licensed binary/glyph and specimen adoption pending.",
+      "productionCommit": "343df7cdf5179fbd6528e77775a757a3a0e2ce12",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/typography-guide.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "17068ce2042cec313661ea6fb3591ecb5ab57904",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-01"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D04",
+      "title": "Character illustration conventions",
+      "primaryArtifact": "docs/games/a-buds-life/character-style-guide.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "12 canonical identities, six stages, eight poses, ageing/anchor/scale guidance; Mortimer mouse, Prairie Dawn confirmation and exact model sheets pending.",
+      "productionCommit": "6c29eb9ddd8151963f3cd48ee83a730a8c7c595b",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/character-style-guide.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "4723e849ff3f1ded1fc73977499023b0d88dee18",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-03"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D05",
+      "title": "Environmental perspective and lighting",
+      "primaryArtifact": "docs/games/a-buds-life/environment-style-guide.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Projection/lighting, discrete squares, seam and layer contract; exact topology and renderer calibration pending.",
+      "productionCommit": "776e238eabec357842a1c44f2fc8639909b0307c",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/environment-style-guide.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "961c4781354fdca0003568a9a249923032c182c3",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-04",
+        "DEF-05"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D06",
+      "title": "Texture, shading and outline standards",
+      "primaryArtifact": "docs/games/a-buds-life/illustration-standards.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Line-weight, shading, texture and material guidance; visual production specimens not produced.",
+      "productionCommit": "f452e8cbb2d56cc7aad7bf6c1ed1b083a0729da2",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/illustration-standards.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "b748c870823b4f3e8068ff8a31ec164a06a12319",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-02"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D07",
+      "title": "Master asset specifications",
+      "primaryArtifact": "docs/games/a-buds-life/asset-specifications.json",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "33-category PNG/dimensions/alpha/encoding/anchor/manifest and source/runtime specification; specialized dimensions and budgets pending.",
+      "productionCommit": "491698fbbe2f7758e84f975fa51944d646a5cb2d",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/asset-specifications.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-04",
+        "DEF-05",
+        "DEF-06"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D08",
+      "title": "Artwork naming conventions",
+      "primaryArtifact": "docs/games/a-buds-life/asset-naming-conventions.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "33 category paths, stable IDs, revision and derivative grammar; exact content IDs and runtime profiles pending.",
+      "productionCommit": "e56d403ce45f9adc44a615f6b6ef9fd038cb4987",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/asset-naming-conventions.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "010bc25107dce74a90150e272b64477840e93b96",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-06"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D09",
+      "title": "Environmental Storytelling Standard",
+      "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-standard.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Mandatory storytelling and proposed 566-unit plan, continuity and protected corridor requirements.",
+      "productionCommit": "7c6a7885f3791971c918371ca49e90469071cba0",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/environmental-storytelling-standard.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "64a48ea4c99d53ae9eb963b716877bcba893c929",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-07"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D10",
+      "title": "Environmental storytelling registry",
+      "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "24 narratives, 144 beats, 566 distinct proposed details, 566 placements, 102 discovery candidates; no art, geography or individual approvals claimed.",
+      "productionCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-07"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D11",
+      "title": "Eight master artistic reference plates qualification",
+      "primaryArtifact": "qualification/abl-gfx01/d11/reference-plates.json",
+      "productionState": "technically-qualified",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "All eight native PNGs fully decoded, hashes and Git identity matched; independent main readback and archive SHA-256 matched. Untagged RGB preserved; no new artistic approval or deployment test.",
+      "productionCommit": "93477bd0ba0385831172b19565507ba7780803f9",
+      "evidence": [
+        {
+          "path": "qualification/abl-gfx01/d11/reference-plates.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+          "kind": "archived-technical-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/d11/independent-readback.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
+          "kind": "archived-technical-qualification"
+        }
+      ],
+      "technicalEvidenceState": "pass-archived-and-independently-verified",
+      "deferredRequirementRefs": [
+        "DEF-08"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "D11 report and receipt already archived; preserve without repeating successful image tests."
+    },
+    {
+      "deliverableId": "GFX-01-D12",
+      "title": "Master artwork inventory",
+      "primaryArtifact": "docs/games/a-buds-life/artwork-inventory.json",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Complete current artwork directory reconciled, eight actual files and 33 categories; 29 plans and 566 regional links; one non-artwork placeholder excluded.",
+      "productionCommit": "53062b12987ff04ea857839bd735f4bc530a2515",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/artwork-inventory.json",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "0374acbbde2c16992902c1dbeed9a46e1a65920a",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-08"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D13",
+      "title": "Canonical graphics roadmap",
+      "primaryArtifact": "docs/games/a-buds-life/graphics-roadmap.md",
+      "productionState": "produced",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "All 40 milestone scopes, prerequisites, deliverables, acceptance criteria and closure gates; 14 foundation deliverables and six storytelling packages reconciled.",
+      "productionCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/graphics-roadmap.md",
+          "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
+          "gitBlob": "ba74a0b7099bbd5b12b78f53b2fe77c90dac1493",
+          "kind": "source-document"
+        }
+      ],
+      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "deferredRequirementRefs": [
+        "DEF-01",
+        "DEF-02",
+        "DEF-03",
+        "DEF-04",
+        "DEF-05",
+        "DEF-06",
+        "DEF-07",
+        "DEF-08"
+      ],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
+    },
+    {
+      "deliverableId": "GFX-01-D14",
+      "title": "Graphics acceptance register",
+      "primaryArtifact": "docs/games/a-buds-life/graphics-acceptance-register.json",
+      "productionState": "authored-readback-pending",
+      "formalAcceptanceState": "pending",
+      "acceptanceCriteria": "Machine-readable register of 14 deliverables, 40 milestones, common gates, scoped evidence and explicit pending/deferred states. Exact committed readback required before marking production verified.",
+      "productionCommit": null,
+      "evidence": [],
+      "technicalEvidenceState": "pending-exact-readback",
+      "deferredRequirementRefs": [],
+      "approvalRef": null,
+      "issues": [],
+      "notes": "Self-referential commit/blob/checksum intentionally omitted. Verify exact committed D14 artifact in subsequent evidence receipt."
+    }
+  ],
+  "milestones": [
+    {
+      "milestoneId": "GFX-01",
+      "title": "Master art direction and governance",
+      "sequence": 1,
+      "status": "in-progress-closeout-pending",
+      "predecessor": null,
+      "additionalDependencies": [],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "D01–D14: style, palette, typography, character/environment/illustration standards, specifications, naming, storytelling standard/registry, eight original reference plates, inventory, roadmap, acceptance register.",
+      "specificAcceptance": "All 14 deliverables reconciled; 8/8 source PNGs technically qualified; 566 editorial details structurally validated; exact-source scoped qualification, evidence and merge. D03 exact font binaries and production specimens remain explicit downstream gates, not silently waived.",
+      "deliverableRefs": [
+        "GFX-01-D01",
+        "GFX-01-D02",
+        "GFX-01-D03",
+        "GFX-01-D04",
+        "GFX-01-D05",
+        "GFX-01-D06",
+        "GFX-01-D07",
+        "GFX-01-D08",
+        "GFX-01-D09",
+        "GFX-01-D10",
+        "GFX-01-D11",
+        "GFX-01-D12",
+        "GFX-01-D13",
+        "GFX-01-D14"
+      ],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "First milestone: no predecessor; final exact-source qualification still outstanding."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "partial-d14-readback-pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "D01–D13 produced; D11 technical scope qualified; D14 authored in this artifact."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-01",
+        "DEF-02",
+        "DEF-03",
+        "DEF-04",
+        "DEF-05",
+        "DEF-06",
+        "DEF-07",
+        "DEF-08"
+      ]
+    },
+    {
+      "milestoneId": "GFX-02",
+      "title": "Brand identity and title artwork",
+      "sequence": 2,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-01",
+      "additionalDependencies": [
+        "GFX-01"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Original primary logo and approved variants, title-screen wallpaper, working tagline review, accessible title lockup.",
+      "specificAcceptance": "Approved original lettering, transparent PNG logo and native wallpaper, visual identity and scale review; no catalogue activation.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-03",
+      "title": "Little Critters master character roster",
+      "sequence": 3,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-02",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-02"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "12 identity-locked model sheets, base bodies, portraits and required views; reconcile prior Hearts/Potopoly art and confirm Prairie Dawn's species. Mortimer is a mouse; preserve Jack's orange tabby unless approved redesign.",
+      "specificAcceptance": "12/12 identity review, scale chart, anatomy, markings, approved model sheets, clean alpha and anchors; register aliases rather than duplicating masters.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-03"
+      ]
+    },
+    {
+      "milestoneId": "GFX-04",
+      "title": "Character ageing system",
+      "sequence": 4,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-03",
+      "additionalDependencies": [
+        "GFX-03"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "12 progression sheets, 72 neutral age-specific bodies and 72 age-specific portraits across six stages.",
+      "specificAcceptance": "12 × 6 age matrix, recognizable continuity, no age-stage swaps; approved contact anchors and independent transparent files.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-05",
+      "title": "Character poses and expressions",
+      "sequence": 5,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-04",
+      "additionalDependencies": [
+        "GFX-03",
+        "GFX-04"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "504 additional non-neutral pose combinations; eight standard poses including 72 retained neutrals, 576 total. Expression studies and necessary modular props.",
+      "specificAcceptance": "Complete 12 × 6 × 8 matrix, pose compatibility and scale; avoid double-counting neutrals, verify scene reuse.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-06",
+      "title": "Supporting characters and world inhabitants",
+      "sequence": 6,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-05",
+      "additionalDependencies": [
+        "GFX-03",
+        "GFX-04",
+        "GFX-05"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Proposed 96 supporting-character assets; families, friends, shopkeepers, background inhabitants, recurring supporting figures, pets and appropriate age variants. Approve exact inventory first.",
+      "specificAcceptance": "Distinct identities and source references, coherent species, poses and anchors; no inferred player relationships; age-appropriate scenes and storytelling support.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-06"
+      ]
+    },
+    {
+      "milestoneId": "GFX-07",
+      "title": "Vehicle master artwork",
+      "sequence": 7,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-06",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-02",
+        "GFX-03",
+        "GFX-04",
+        "GFX-05",
+        "GFX-06"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "16 vehicle identities, approved directional views, consistent three-quarter projection, selection views and independently compositable shadows where needed.",
+      "specificAcceptance": "16/16 identities; scale, wheel contact, readable silhouettes and asymmetric markings; directional coverage and later board fit qualification explicitly tracked.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-08",
+      "title": "Vehicle accessories and customization artwork",
+      "sequence": 8,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-07",
+      "additionalDependencies": [
+        "GFX-07"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approved modular roof loads, decals, luggage and other accessories; dynamic ownership indicators separate from base vehicle.",
+      "specificAcceptance": "Registered compatibility/attachment matrix; clean alpha, scale, occlusion and no baked player ownership or gameplay advantage.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-09",
+      "title": "Event card design and content registry",
+      "sequence": 9,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-08",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-02",
+        "GFX-03",
+        "GFX-04",
+        "GFX-05",
+        "GFX-06",
+        "GFX-07",
+        "GFX-08"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve canonical 512 event identities, eight decks × 64, effects/copy and titles through authorized content review; card layout, backs, readable transcripts, static scene plan and illustration template.",
+      "specificAcceptance": "Exactly 512 registered event IDs, deck counts, no unapproved effects; one background coverage requirement per event; prototype art, contrast and content consistency. No game engine.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-10",
+      "title": "Good Karma deck artwork",
+      "sequence": 10,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-09",
+      "additionalDependencies": [
+        "GFX-09"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-11",
+      "title": "Bad Trips deck artwork",
+      "sequence": 11,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-10",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-10"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-12",
+      "title": "Green Opportunities deck artwork",
+      "sequence": 12,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-11",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-11"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-13",
+      "title": "Life Happens deck artwork",
+      "sequence": 13,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-12",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-12"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-14",
+      "title": "Munchies deck artwork",
+      "sequence": 14,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-13",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-13"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-15",
+      "title": "Midlife Crisis deck artwork",
+      "sequence": 15,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-14",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-14"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-16",
+      "title": "Cosmic Encounters deck artwork",
+      "sequence": 16,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-15",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-15"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-17",
+      "title": "Golden Years deck artwork",
+      "sequence": 17,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-16",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-16"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "64 individual illustrated card faces, one deck back, 64 card-linked reusable static background coverage records; approved text and required scene layers.",
+      "specificAcceptance": "64/64 registered faces, one matching back, 64/64 background links, full decode/alpha/size and visual copy review. Shared background only with explicit approved scene compatibility; no selectable protagonist baked into reusable scene.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-18",
+      "title": "Career artwork",
+      "sequence": 18,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-17",
+      "additionalDependencies": [
+        "GFX-09",
+        "GFX-10",
+        "GFX-11",
+        "GFX-12",
+        "GFX-13",
+        "GFX-14",
+        "GFX-15",
+        "GFX-16",
+        "GFX-17"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Proposed 20 career identities; confirm approved registry and values before card production. Independent Musician ($50,000) and Industry Signed Musician ($105,000) mandatory; occupational props and matching card family artwork.",
+      "specificAcceptance": "Approved career identity/copy and values, readable illustrations, career-neutral character compatibility, no invented salary/mechanic.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-19",
+      "title": "Housing artwork",
+      "sequence": 19,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-18",
+      "additionalDependencies": [
+        "GFX-18"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve housing identities, house cards and matching building/landmark art, variants and appropriate scene/prop references.",
+      "specificAcceptance": "Exact approved housing inventory, consistent building projection/anchors, legible card copy and reusable environment artwork.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-20",
+      "title": "Business artwork",
+      "sequence": 20,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-19",
+      "additionalDependencies": [
+        "GFX-18",
+        "GFX-19"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve gameplay business identities and related card/building/landmark artwork; distinguish 100 decorative fictional establishments.",
+      "specificAcceptance": "Approved gameplay business inventory and values; no automatic purchase rights for decorative storefronts; approved asset cross-links.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-21",
+      "title": "Bud Bucks financial artwork",
+      "sequence": 21,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-20",
+      "additionalDependencies": [
+        "GFX-18",
+        "GFX-19",
+        "GFX-20"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve denomination inventory, note dimensions/aspect ratio, faces and backs as applicable; original engraved comic styling.",
+      "specificAcceptance": "Correct approved denominations, readable amounts, consistent family and transparent framing; virtual currency only; no values inferred from ART-08.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-22",
+      "title": "Canonical board topology and placement plan",
+      "sequence": 22,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-21",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-02",
+        "GFX-03",
+        "GFX-04",
+        "GFX-05",
+        "GFX-06",
+        "GFX-07",
+        "GFX-08",
+        "GFX-09",
+        "GFX-10",
+        "GFX-11",
+        "GFX-12",
+        "GFX-13",
+        "GFX-14",
+        "GFX-15",
+        "GFX-16",
+        "GFX-17",
+        "GFX-18",
+        "GFX-19",
+        "GFX-20",
+        "GFX-21"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "840 unique spaces; stage counts and typical journey targets; 27 planned roads, five Harvest destinations, directed connections, explicit stops, exact coordinates, projected polygons and connector IDs. Assign all 566 storytelling detail placements and 102 discovery candidate locations subject to approval, protected corridors and capacity.",
+      "specificAcceptance": "Exact graph uniqueness, connectivity, reachability and stage boundaries; road/space IDs and matched entry/exit connections, no unintended dead ends; reconcile 376 typical journey target (not a verified average), regional detail coverage and no extra spaces. Resolve or explicitly approve allocation changes before regional art.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-04",
+        "DEF-07"
+      ]
+    },
+    {
+      "milestoneId": "GFX-23",
+      "title": "Board rendering architecture and calibration",
+      "sequence": 23,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-22",
+      "additionalDependencies": [
+        "GFX-22"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve projection/lighting, scale grid, tile logical bounds, bleed, seams, layer/occlusion contract, vehicle footprint, zoom/minimap and protected corridor templates; provisional 48 tiles (24 × 2), 48,000 × 2,400 canvas; isolated non-gameplay visual specimens and measured renderer/texture budgets.",
+      "specificAcceptance": "Calibrated visual previews, seam tests, viewport and scale review, marker/vehicle readability, loading/cache budget evidence where demonstrable; document deferred engine integration explicitly. No final regional art before accepted topology and templates.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-02",
+        "DEF-05"
+      ]
+    },
+    {
+      "milestoneId": "GFX-24",
+      "title": "Germination regional artwork",
+      "sequence": 24,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-23",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "120 canonical playable spaces; 60 typical route target; region tiles and layers based on approved topology. 102 storytelling details: 24 recurring scenes, 22 jokes, 18 establishments, 8 Easter eggs, 12 hidden appearances, 18 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "102/102 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-25",
+      "title": "Taking Root regional artwork",
+      "sequence": 25,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-24",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-24"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "168 canonical playable spaces; 80 typical route target; region tiles and layers based on approved topology. 112 storytelling details: 24 recurring scenes, 24 jokes, 22 establishments, 8 Easter eggs, 12 hidden appearances, 22 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "112/112 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-26",
+      "title": "Vegetative Growth regional artwork",
+      "sequence": 26,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-25",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-25"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "192 canonical playable spaces; 78 typical route target; region tiles and layers based on approved topology. 116 storytelling details: 24 recurring scenes, 26 jokes, 24 establishments, 8 Easter eggs, 12 hidden appearances, 22 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "116/116 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-27",
+      "title": "Flowering regional artwork",
+      "sequence": 27,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-26",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-26"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "192 canonical playable spaces; 78 typical route target; region tiles and layers based on approved topology. 108 storytelling details: 24 recurring scenes, 24 jokes, 20 establishments, 8 Easter eggs, 12 hidden appearances, 20 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "108/108 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-28",
+      "title": "Ripening regional artwork",
+      "sequence": 28,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-27",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-27"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "156 canonical playable spaces; 76 typical route target; region tiles and layers based on approved topology. 83 storytelling details: 24 recurring scenes, 18 jokes, 12 establishments, 7 Easter eggs, 8 hidden appearances, 14 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "83/83 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-29",
+      "title": "Harvest regional artwork",
+      "sequence": 29,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-28",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-28"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "12 canonical playable spaces; 4 typical route target; region tiles and layers based on approved topology. 45 storytelling details: 24 recurring scenes, 6 jokes, 4 establishments, 3 Easter eggs, 4 hidden appearances, 4 advertisements/posters. Produce individual vignettes, signs, props, characters and storefronts wherever practical; retain explicit approved composite/reuse links.",
+      "specificAcceptance": "45/45 accepted logical detail coverage or explicitly approved reconciled revision; corresponding artwork, placement/rights/continuity references, native PNG/alpha/scale checks, visual contact sheets, exact graph/space and seam reconciliation, protected roads and accessible discovery metadata. No invented roads or placement on interactive squares.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-30",
+      "title": "Seamless world assembly and continuity",
+      "sequence": 30,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-29",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-24",
+        "GFX-25",
+        "GFX-26",
+        "GFX-27",
+        "GFX-28",
+        "GFX-29"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Assemble all six regions and approved logical tiles/overlays, connector and object ownership, 24 six-stage story arcs, 566 total detail placements, 102 discovery candidates.",
+      "specificAcceptance": "All joins, corners and graph continuity; 840 unique spaces, 566 distinct placement coverage, six-stage narrative contact sheets, no duplication at seams; representative overview and desktop/tablet/mobile visual navigation specimens, actual publication exclusion when applicable.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-31",
+      "title": "Lifetime-history event environments",
+      "sequence": 31,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-30",
+      "additionalDependencies": [
+        "GFX-10",
+        "GFX-11",
+        "GFX-12",
+        "GFX-13",
+        "GFX-14",
+        "GFX-15",
+        "GFX-16",
+        "GFX-17",
+        "GFX-30"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Reconcile all 512 card-to-static-background links and additional approved non-card recorded events; reusable backgrounds, foregrounds, anchor/pose/occlusion metadata; produce missing environment art.",
+      "specificAcceptance": "Complete event coverage against approved registry, no baked selectable protagonist, multi-character and age composition specimens, no unsupported inference of outcomes.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-32",
+      "title": "The Story of Your Life presentation artwork",
+      "sequence": 32,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-31",
+      "additionalDependencies": [
+        "GFX-04",
+        "GFX-05",
+        "GFX-31"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Personalized comic-book layout, chapter artwork, caption-safe templates, history foregrounds and export/print templates; independent text, selected characters, chronology and achievement presentation.",
+      "specificAcceptance": "Representative multi-character/age/event composite previews; accurate chronology, readable captions, print and display scale review; no history engine implementation.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-33",
+      "title": "Lifetime measures and statistics artwork",
+      "sequence": 33,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-32",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-32"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Five canonical measure icons: Wealth, Happiness, Health, Karma, Freedom; readable meter/score artwork and graphic state treatments.",
+      "specificAcceptance": "Five identities, 0–100 each/500 combined preserved; legibility and non-colour state distinction, no new scoring rules.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-34",
+      "title": "Board navigation and space-marker artwork",
+      "sequence": 34,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-33",
+      "additionalDependencies": [
+        "GFX-22",
+        "GFX-23",
+        "GFX-24",
+        "GFX-25",
+        "GFX-26",
+        "GFX-27",
+        "GFX-28",
+        "GFX-29",
+        "GFX-30",
+        "GFX-33"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approved space-type signs, route/destination signs, Crossroads markers, minimap icons, legal-choice and selection/focus visuals; exact marker registry.",
+      "specificAcceptance": "Match approved graph and marker types, protected corridors and accessible labels; no assumption of 840 unique files.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-35",
+      "title": "Spin the Leaf movement device",
+      "sequence": 35,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-34",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-23",
+        "GFX-34"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Original 1–10 spinner assembly, separate dial/pointer/layers, shared pivot, readable values and reduced-motion-compatible artwork.",
+      "specificAcceptance": "Values 1–10 exactly, pivot/alpha/scale and visual state review; no dice or gameplay RNG implementation.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-36",
+      "title": "Complete game interface artwork",
+      "sequence": 36,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-35",
+      "additionalDependencies": [
+        "GFX-02",
+        "GFX-03",
+        "GFX-04",
+        "GFX-05",
+        "GFX-06",
+        "GFX-07",
+        "GFX-08",
+        "GFX-09",
+        "GFX-10",
+        "GFX-11",
+        "GFX-12",
+        "GFX-13",
+        "GFX-14",
+        "GFX-15",
+        "GFX-16",
+        "GFX-17",
+        "GFX-18",
+        "GFX-19",
+        "GFX-20",
+        "GFX-21",
+        "GFX-22",
+        "GFX-23",
+        "GFX-24",
+        "GFX-25",
+        "GFX-26",
+        "GFX-27",
+        "GFX-28",
+        "GFX-29",
+        "GFX-30",
+        "GFX-31",
+        "GFX-32",
+        "GFX-33",
+        "GFX-34",
+        "GFX-35"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approved buttons, panels, icons, card views, player indicators, navigation, help/rules, chat, stats and history mockups; responsive component and state registry; obtain and verify exact font binaries, licences, glyphs and specimens before adoption.",
+      "specificAcceptance": "Desktop/tablet/mobile visual review, text/contrast/zoom and state distinctions, exact font hashes/licences and fallback specimens; no gameplay or live UI activation.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-01"
+      ]
+    },
+    {
+      "milestoneId": "GFX-37",
+      "title": "Collectible achievement artwork",
+      "sequence": 37,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-36",
+      "additionalDependencies": [
+        "GFX-30",
+        "GFX-32",
+        "GFX-33",
+        "GFX-34",
+        "GFX-35",
+        "GFX-36"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approve achievement identity registry and badge designs; optional discovery candidate links only where approved; BongGoggles/profile and optional 420Wallet display art.",
+      "specificAcceptance": "Correct badge IDs, readable silhouettes and provenance; 102 candidates do not imply 102 badges; no wallet requirement or reward engine.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-38",
+      "title": "Promotional artwork and presentation",
+      "sequence": 38,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-37",
+      "additionalDependencies": [
+        "GFX-02",
+        "GFX-30",
+        "GFX-31",
+        "GFX-32",
+        "GFX-33",
+        "GFX-34",
+        "GFX-35",
+        "GFX-36",
+        "GFX-37"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Approved promotional illustrations, wallpaper variants, catalogue icon/thumbnail and platform-specific crops; original visual identity.",
+      "specificAcceptance": "Correct dimensions and safe zones, provenance, accurate representation, no misleading live-play or availability claims; source-only promotional masters and explicit later derivatives.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    },
+    {
+      "milestoneId": "GFX-39",
+      "title": "Comprehensive graphics qualification",
+      "sequence": 39,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-38",
+      "additionalDependencies": [
+        "GFX-01",
+        "GFX-02",
+        "GFX-03",
+        "GFX-04",
+        "GFX-05",
+        "GFX-06",
+        "GFX-07",
+        "GFX-08",
+        "GFX-09",
+        "GFX-10",
+        "GFX-11",
+        "GFX-12",
+        "GFX-13",
+        "GFX-14",
+        "GFX-15",
+        "GFX-16",
+        "GFX-17",
+        "GFX-18",
+        "GFX-19",
+        "GFX-20",
+        "GFX-21",
+        "GFX-22",
+        "GFX-23",
+        "GFX-24",
+        "GFX-25",
+        "GFX-26",
+        "GFX-27",
+        "GFX-28",
+        "GFX-29",
+        "GFX-30",
+        "GFX-31",
+        "GFX-32",
+        "GFX-33",
+        "GFX-34",
+        "GFX-35",
+        "GFX-36",
+        "GFX-37",
+        "GFX-38"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Complete physical inventory, all 33 category dispositions, technical decode and checksums, artistic consistency, content coverage, actual visual specimens, source/runtime separation and measured asset/texture budgets; independent archive verification.",
+      "specificAcceptance": "Zero unresolved mandatory graphics defects; approved exceptions recorded; exact counts/links reconciled, allowlist and package integrity proven where applicable. Do not run unrelated game suites or claim gameplay readiness.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-08"
+      ]
+    },
+    {
+      "milestoneId": "GFX-40",
+      "title": "Graphics freeze and final handoff",
+      "sequence": 40,
+      "status": "planned-blocked-by-predecessor",
+      "predecessor": "GFX-39",
+      "additionalDependencies": [
+        "GFX-39"
+      ],
+      "allPriorMilestonesMustBeClosed": true,
+      "requiredDeliverables": "Freeze exact qualified artwork/registry revisions, record release manifest and approved derivatives, close acceptance register and canonical roadmap, archive independently verified evidence and merge final graphics milestone.",
+      "specificAcceptance": "All 40 graphics milestones merged and closed, immutable qualified source and inventory hashes, no unqualified assets or unresolved mandatory graphics gates. Gameplay implementation begins only after explicit graphics closure. No automatic live activation.",
+      "deliverableRefs": [],
+      "gateResults": [
+        {
+          "gateId": "GATE-01",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-02",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-03",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-04",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-05",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-06",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-07",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-08",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-09",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        },
+        {
+          "gateId": "GATE-10",
+          "status": "pending",
+          "evidenceRefs": [],
+          "approvalRef": null,
+          "notes": "No gate completion asserted."
+        }
+      ],
+      "qualifiedSourceCommit": null,
+      "archiveRefs": [],
+      "independentVerificationRefs": [],
+      "pullRequest": null,
+      "mergeCommit": null,
+      "closureReceipt": null,
+      "acceptedAt": null,
+      "approvalRef": null,
+      "openIssues": [],
+      "deferredRequirementRefs": []
+    }
+  ],
+  "commonGates": [
+    {
+      "gateId": "GATE-01",
+      "title": "Predecessor closure and exact source scope",
+      "criteria": "Confirm predecessor(s) merged/closed and approved scope, affected paths and exact source before qualification."
+    },
+    {
+      "gateId": "GATE-02",
+      "title": "Deliverable production and content reconciliation",
+      "criteria": "All applicable deliverables produced and actual inventory/registry references reconciled to the approved milestone scope."
+    },
+    {
+      "gateId": "GATE-03",
+      "title": "Technical and applicable visual qualification",
+      "criteria": "Applicable PNG/hash/metadata/anchor checks and actual visual/contact-sheet review; record exceptions and unresolved items; never infer PASS from plans."
+    },
+    {
+      "gateId": "GATE-04",
+      "title": "Permanent evidence archival",
+      "criteria": "Archive exact source, reports, hashes, visual specimens and applicable CI receipts; preserve successful prior evidence."
+    },
+    {
+      "gateId": "GATE-05",
+      "title": "Independent archived evidence verification",
+      "criteria": "Read back archived files and independently check hashes and references."
+    },
+    {
+      "gateId": "GATE-06",
+      "title": "Acceptance and canonical roadmap reconciliation",
+      "criteria": "Reconcile inventory, register and roadmap; record approval and explicitly owned deferrals; no unresolved mandatory blockers."
+    },
+    {
+      "gateId": "GATE-07",
+      "title": "Exact-source PR CI scope",
+      "criteria": "Establish only applicable required checks; verify actual runs/skips without bypassing protections or triggering unrelated suites."
+    },
+    {
+      "gateId": "GATE-08",
+      "title": "Pull request and merge eligibility",
+      "criteria": "Create scoped PR against current main, verify diff, required checks and merge eligibility."
+    },
+    {
+      "gateId": "GATE-09",
+      "title": "Merge into main",
+      "criteria": "Merge authorized qualified milestone and retain final main commit identity."
+    },
+    {
+      "gateId": "GATE-10",
+      "title": "Independent integration and formal closure",
+      "criteria": "Verify merged artifacts and final acceptance record; close milestone before next begins."
+    }
+  ],
+  "deferredRequirements": [
+    {
+      "requirementId": "DEF-01",
+      "title": "Exact font binaries, licence files, glyph coverage and actual rendering specimens",
+      "ownerMilestone": "GFX-36",
+      "criteria": "D03 family choices documented only. Verify actual files before any earlier milestone uses them in production; GFX-36 final adoption gate.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-02",
+      "title": "Production ink, texture, contrast and scale calibration specimens",
+      "ownerMilestone": "GFX-23",
+      "criteria": "Representative class-specific specimens also required at GFX-03–39; final review GFX-39. No actual specimen qualification claimed.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-03",
+      "title": "Character model sheet approval, Prairie Dawn species confirmation and identity/scale reconciliation",
+      "ownerMilestone": "GFX-03",
+      "criteria": "Mortimer mouse and established Catastrophe Jack markings preserved; age and pose assets follow GFX-04/05.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-04",
+      "title": "Exact board topology, space/route assignments, regional capacity and storytelling geography",
+      "ownerMilestone": "GFX-22",
+      "criteria": "840 unique spaces, 376 typical target, 27 planned roads, five Harvest destinations and proposed 566 placements. No fabricated coordinates.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-05",
+      "title": "Projection calibration, tile bleed, actual rendering/texture budgets, vehicle fit and display scale",
+      "ownerMilestone": "GFX-23",
+      "criteria": "Provisional dimensions/angles not qualified; final review GFX-39.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-06",
+      "title": "Specialized content, dimensions, component states and runtime profiles",
+      "ownerMilestone": "GFX-06",
+      "criteria": "Resolve applicable supporting characters at GFX-06, vehicle/accessory counts GFX-07/08, event registry GFX-09, career/housing/business/currency GFX-18–21, rendering profiles GFX-23, UI/navigation/spinner/badges GFX-34–37.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-07",
+      "title": "Individual environmental concept approvals, rights and placement, production and continuity",
+      "ownerMilestone": "GFX-22",
+      "criteria": "Approve concepts/rights before relevant production; GFX-24–29 actual art, GFX-30 world continuity. All 566 remain proposed; 102 discovery candidates not activated.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    },
+    {
+      "requirementId": "DEF-08",
+      "title": "Actual runtime allowlist/package source-only exclusion and final release-art integrity",
+      "ownerMilestone": "GFX-39",
+      "criteria": "Verify at any earlier authorized packaging/integration milestone as applicable (including GFX-30). Reference images remain untagged RGB by native-preservation rule; no runtime publication authorized.",
+      "status": "pending-owning-milestone",
+      "approvalRef": null,
+      "evidenceRefs": [],
+      "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
+    }
+  ],
+  "foundationCloseout": [
+    {
+      "id": "CLOSE-01",
+      "title": "Verify D14 exact committed readback and register integrity",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-02",
+      "title": "Qualify complete GFX-01 exact-source documentation, registry consistency, inventory, and scoped changed paths; retain D11 evidence",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-03",
+      "title": "Archive final GFX-01 qualification evidence and independently verify checksums",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-04",
+      "title": "Reconcile acceptance register, inventory, roadmap and explicit downstream deferrals; confirm required approvals",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-05",
+      "title": "Establish and verify exact-source PR CI restrictions without unrelated tests",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-06",
+      "title": "Create scoped pull request and verify required checks and merge eligibility",
+      "status": "pending",
+      "evidenceRefs": []
+    },
+    {
+      "id": "CLOSE-07",
+      "title": "Merge into main, independently verify integration, and formally close GFX-01",
+      "status": "pending",
+      "evidenceRefs": []
+    }
+  ],
+  "retainedEvidence": {
+    "d11": {
+      "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+      "qualificationArchiveCommit": "93477bd0ba0385831172b19565507ba7780803f9",
+      "qualificationArchiveSha256": "a988dc36b1791ec1ef7d9cda78ea74a3d35bdd07551a8c60c2307ee8ee2bdfcc",
+      "reportPath": "qualification/abl-gfx01/d11/reference-plates.json",
+      "reportBlob": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+      "independentReceiptPath": "qualification/abl-gfx01/d11/independent-readback.json",
+      "independentReceiptBlob": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
+      "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+      "verifiedReferenceCount": 8,
+      "status": "pass"
+    },
+    "scope": "No new PNG decoding or artistic review required solely to create D14; retain D11 independently verified evidence."
+  },
+  "baselineMetrics": {
+    "foundationDeliverablesTotal": 14,
+    "foundationDeliverablesPreviouslyProduced": 13,
+    "currentDeliverableAuthored": 1,
+    "formalDeliverablesAccepted": 0,
+    "milestonesTotal": 40,
+    "milestonesClosed": 0,
+    "milestonesPlanned": 39,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 8,
+    "technicallyQualifiedArtwork": 8,
+    "sourceOnlyArtwork": 8,
+    "productionMasters": 0,
+    "runtimeApprovedArtwork": 0,
+    "artworkBytes": 32837003,
+    "nonArtworkExcluded": 1,
+    "assetCategories": 33,
+    "proposedEnvironmentalDetails": 566,
+    "acceptedEnvironmentalDetails": 0,
+    "proposedDiscoveryCandidates": 102
+  },
+  "ciPolicy": {
+    "affectedScopeOnly": true,
+    "evidenceOnlyApplicationCi": false,
+    "unrelatedSuites": [
+      "ResourceProtocol",
+      "Resource 8a8",
+      "AUTH",
+      "Runtime Slice"
+    ],
+    "policy": "No unrelated application tests, broad builds or deployment. Exact-source restrictions must preserve required checks and branch protection. Actual run results and skipped jobs recorded only after observed. Preserve successful evidence and retest only affected scope."
+  },
+  "releaseBoundary": {
+    "gameplayImplementationAuthorized": false,
+    "livePublicationAuthorized": false,
+    "nextMilestone": "GFX-02",
+    "condition": "GFX-01 formally closed and verified on main; gameplay begins only after GFX-40 formally closed and separately authorized."
+  },
+  "changeControl": {
+    "revision": 1,
+    "approvalRef": null,
+    "history": [],
+    "policy": "Record exact evidence references, approval, date, revision and issue disposition when status changes. Do not edit historical qualified evidence; archive receipts with independently verified checksums. Reconcile main before merging."
+  }
+}

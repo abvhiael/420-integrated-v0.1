@@ -1244,7 +1244,43 @@
     {
       "id": "GROW-R13",
       "title": "Ecosystem-wide interaction and privacy qualification",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "404929b53edeac41d880d70d39c292255b4c4dc1",
+      "qualification_run": 52145949209,
+      "qualification": {
+        "functional_results_passed": 31,
+        "functional_failures": 0,
+        "private_runtime_vet_build": "PASS_RETAINED",
+        "ecosystem_interactions": 14,
+        "ast_public_privacy": "PASS_RETAINED",
+        "format": "PASS",
+        "successful_application_suites_repeated": 0
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "86972416ed551a0744de4abde623d32a5088fb20",
+            "run": 52143653317,
+            "archive": "0b0162d093246b2b624c43a893ced7e72e0bd313",
+            "entries": 14,
+            "disposition": "All functional, security, vet/build and matrix qualification passed; single formatting alignment defect."
+          },
+          {
+            "source": "404929b53edeac41d880d70d39c292255b4c4dc1",
+            "run": 52145949209,
+            "archive": "73428f2d81d8d6dc400419a8152f852f3c06ed4a",
+            "entries": 8,
+            "disposition": "Formatting-only correction passed; retained all successful functional evidence."
+          }
+        ],
+        "manifest_entries_expected": 22,
+        "manifest_entries_verified": 22,
+        "independent_verification": "PASS"
+      },
+      "integration": "PENDING_EXACT_SOURCE_PR",
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "release": "NO_GO"
     },
     {
       "id": "GROW-R14",

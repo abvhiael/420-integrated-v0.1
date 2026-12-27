@@ -1,0 +1,35 @@
+{
+  "baseline": "92242e9a22cade997bc52f8757ac6be33444beb8",
+  "source": "7a901c51b1bf8fdd251db6de44a54dbb6f67cc49",
+  "pins": {
+    ".github/workflows/bong-goggles-web.yml": "334f1a21e3a966b931fa31dce7a8fceefed3ef8c",
+    "bong-goggles/web/core/canasta-release.js": "6c6909be6693d49681d88485ab0d86f21459858c",
+    "bong-goggles/web/core/classics-ui.js": "8476dd423322ec4015c94ae5f427104f75e29d6e",
+    "bong-goggles/web/core/classics.js": "9a3c79cf1652733044959fd7417fbcd6b8c012f9",
+    "bong-goggles/web/core/games-ui.js": "ed1bf034020f7ce5e6c28f438695d5d29d0c1836",
+    "bong-goggles/web/scripts/build.mjs": "477879cc798459ca9bab02326e4e14c8b4bbd4aa",
+    "bong-goggles/web/scripts/ca09-pages.mjs": "cee7a00a6a23ba7db93ecda2851fbbd11a332a0c",
+    "bong-goggles/web/scripts/canasta-online-locked.html": "912daa75395a988c9abab09ac54ef1cfe7e9fae6",
+    "bong-goggles/web/scripts/qualify-ca09-browser.mjs": "0fb80f90088674d570b50a0087ca6a456f56bbdf",
+    "bong-goggles/web/scripts/qualify-ca09-package.mjs": "8d6eedec4e961568c3643dd9fa21f87b752d296c",
+    "bong-goggles/web/scripts/qualify-web.mjs": "13462d6b40ced3d6be23291e68eea31940b66919",
+    "bong-goggles/web/test/canasta-foundation.test.js": "854a38a54cdec0f05d8c1acde3c043e87c63ffc0",
+    "bong-goggles/web/scripts/qualify-ca09-overlay.mjs": "468a8d07b40cb8022c47370656318d12d9947abf"
+  },
+  "retained": [
+    "packages/canasta",
+    "services/bong-goggles-account-social",
+    "bong-goggles/web/assets/games/canasta",
+    "bong-goggles/web/core/canasta-rules.js",
+    "bong-goggles/web/core/canasta-engine.js",
+    "bong-goggles/web/core/canasta-ai.js",
+    "bong-goggles/web/core/canasta-ai-authority.js",
+    "bong-goggles/web/core/canasta-table.js",
+    "bong-goggles/web/core/canasta-table.html",
+    "bong-goggles/web/core/canasta-local.js",
+    "bong-goggles/web/core/canasta-accessibility.js",
+    "bong-goggles/web/package-lock.json",
+    "qualification/ca08"
+  ],
+  "productionMultiplayer": false
+}

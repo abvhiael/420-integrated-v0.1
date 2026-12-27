@@ -47,3 +47,5 @@ jobs:
 # Activate the corrected deterministic job-count verification.
 
 # Reuse eight existing gate slots; preserve every application job.
+
+# Activate only exact-source integration verification for R10.

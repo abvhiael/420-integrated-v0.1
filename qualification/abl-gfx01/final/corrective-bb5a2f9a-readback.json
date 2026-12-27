@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "archiveCommit": "52159a833b1002470a409a26adeffd428f13cc4c",
+  "archivePath": "qualification/abl-gfx01/final/corrective-bb5a2f9a.json",
+  "archiveSha256": "ffa49d2ec34a0308ec7b5abaac2d29b54a14844bef4ff747dc265e86946a211b",
+  "archiveBlob": "6e60c91c892c66d0e9df2336781883f91e6b0b38",
+  "validatorBlob": "72813632dc99b92ad87859f26f221c0139e2ead0",
+  "priorCorrective": "bb5a2f9a1fb828a0fa49b2f435b0752ea95e865d",
+  "finalScopeCandidate": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+  "method": "Fresh raw-byte readback and independent SHA-256 implementation with known-answer vector; compare exact validator bytes across corrective scope extension.",
+  "checks": {
+    "archive": true,
+    "validatorUnchanged": true
+  },
+  "status": "PASS"
+}

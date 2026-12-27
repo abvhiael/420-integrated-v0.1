@@ -44,6 +44,7 @@ BEGIN
 END $fn$;
 REVOKE ALL ON FUNCTION grow_private.dashboard_local_workflow(text,text,uuid,uuid,uuid,uuid,uuid,text) FROM PUBLIC;
 -- Index access paths for scoped chronological history and reference navigation.
+CREATE INDEX dashboard_r09_observation_scope ON grow_private.observations(tenant_id,facility_id,zone_id,kind,measured_at,observation_id);
 CREATE INDEX dashboard_r09_plant_scope ON grow_private.plants(tenant_id,facility_id,zone_id,plant_id);
 CREATE INDEX dashboard_r09_advice_jobs ON grow_private.ai_advice_jobs(tenant_id,requested_by,facility_id,zone_id,requested_at,job_id);
 CREATE INDEX dashboard_r09_advice_consents ON grow_private.ai_consents(tenant_id,actor_subject,facility_id,zone_id,consent_id);

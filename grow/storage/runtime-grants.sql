@@ -57,6 +57,8 @@ SELECT format('GRANT SELECT ON grow_private.harvest_records TO %I', :'runtime_ro
 SELECT format('GRANT SELECT ON grow_private.inventory_lots_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.inventory_ledger_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.dashboard_local_workflow(text,text,uuid,uuid,uuid,uuid,uuid,text) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.audit_events TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.ai_consent_events TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.ai_consents TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.ai_advice_jobs TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.integration_opt_ins TO %I', :'runtime_role') \gexec

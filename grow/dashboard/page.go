@@ -125,7 +125,7 @@ func parsePageQuery(raw string, session Session, section string) (pageQuery, err
 			}
 			p.mode = "history"
 		case "harvests":
-			if !containsString([]string{"analytics", "production", "calendar"}, p.kind) {
+			if !containsString([]string{"analytics", "production", "calendar", "plan_history"}, p.kind) {
 				return p, ErrPageQuery
 			}
 			p.mode = p.kind
@@ -349,6 +349,9 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
  UNION ALL SELECT 'cultivar:'||coalesce(cultivar_id::text,'UNSPECIFIED'),'Cultivar: '||coalesce(cultivar_id::text,'Unspecified'),count(*),sum(weight_grams),'2' FROM observed GROUP BY 1,2
  UNION ALL SELECT 'plant:'||plant_id::text,'Plant: '||plant_id::text,count(*),sum(weight_grams),'3' FROM observed GROUP BY 1,2
  ) SELECT id,title,n::text||' records | '||grams::text||' g' summary,'OBSERVED' state,'Observed dry weight, not predicted yield' detail,stamp FROM groups`, args, nil
+	case section == "harvests" && p.mode == "plan_history":
+		args = append(args, p.from, p.to)
+		return cols("event_id::text", "'Harvest plan revision'", "'Plant: '||plant_id::text||' | Actor: '||actor_subject||' | Changed UTC: '||"+utc("changed_at"), "'PLAN_HISTORY'", "'Previous: '||coalesce("+utc("old_start_at")+",'None')||' – '||coalesce("+utc("old_end_at")+",'None')||' | New: '||"+utc("new_start_at")+"||' – '||"+utc("new_end_at")+"||' | Source: '||source", utc("changed_at"), "grow_private.harvest_plan_events", scope+" AND changed_at >= $4 AND changed_at < $5"), args, nil
 	case section == "harvests" && p.mode == "calendar":
 		args = append(args, p.from, p.to)
 		return cols("p.plant_id::text", "'Planned harvest'", "'Plant: '||p.plant_id::text||' | Start UTC: '||"+utc("p.start_at")+"||' | End UTC: '||"+utc("p.end_at")+"||' | Actor: '||p.actor_subject", "'PLAN'", "'Planning only; not observed stock'", utc("p.start_at"), "grow_private.harvest_plans p", "p."+strings.ReplaceAll(scope[1:],"facility_id","p.facility_id")+" AND p.start_at<$5 AND p.end_at>$4 AND EXISTS(SELECT 1 FROM grow_private.plants x WHERE x.tenant_id=p.tenant_id AND x.plant_id=p.plant_id AND x.state IN ('SEED','CLONE','VEGETATIVE','FLOWERING'))"), args, nil
@@ -366,6 +369,16 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
 	case section == "plant_history":
 		args = append(args, p.entity)
 		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"), args, nil
+	case section == "administration":
+		base, err := sectionQuery(section)
+		if err != nil {
+			return "", nil, err
+		}
+		base = base[:strings.LastIndex(base, " ORDER BY ")]
+		return `SELECT id,title,summary,state,''::text detail,''::text stamp FROM (`+base+`) AS hierarchy(id,title,summary,state)
+ UNION ALL
+ SELECT 'audit:'||event_id::text,'Administrative audit event','Actor: '||actor_subject||' | Action: '||action||' | Resource: '||resource_id||' | Revision: '||revision::text,outcome,'Recorded UTC: '||`+utc("event_at")+","+utc("event_at")+`
+ FROM grow_private.audit_events WHERE tenant_id=$1::uuid`, args[:1], nil
 	case section == "advice":
 		args = append(args, p.entity, subject)
 		return `SELECT id,title,summary,state,detail,stamp FROM (
@@ -379,6 +392,10 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
  UNION ALL
  SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,'Local reference only; no external analysis implied',`+utc("requested_at")+`
  FROM grow_private.ai_advice_jobs WHERE `+scope+` AND $4='' AND requested_by=$5
+ UNION ALL
+ SELECT 'consent-event:'||e.event_id::text,'My consent history','Consent ID: '||e.consent_id::text||' | Changed UTC: '||`+utc("e.changed_at")+`,CASE WHEN e.new_granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Immutable consent change',`+utc("e.changed_at")+`
+ FROM grow_private.ai_consent_events e JOIN grow_private.ai_consents c ON c.tenant_id=e.tenant_id AND c.consent_id=e.consent_id
+ WHERE e.tenant_id=$1::uuid AND ($2='' OR c.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR c.zone_id=NULLIF($3,'')::uuid) AND $4='' AND e.actor_subject=$5
  ) advice`, args, nil
 	case section == "notifications":
 		args = append(args, subject)

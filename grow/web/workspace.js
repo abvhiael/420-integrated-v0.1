@@ -79,7 +79,7 @@ export function validatePaged(payload,section,session){
  const items=validatePage(payload,section,session);
  const page=payload.page;
  if(!page||!Number.isInteger(page.size)||page.size<1||page.size>100||items.length>page.size||
-    !["list","history","trace","monitor","analytics","production","calendar"].includes(page.mode)||
+    !["list","history","trace","monitor","analytics","production","calendar","plan_history"].includes(page.mode)||
     typeof page.next!=="string"||page.next.length>2048||page.next&&!/^[A-Za-z0-9_-]+$/.test(page.next)||
     page.next&&items.length!==page.size)throw Error("Private page metadata rejected");
  return {items,page};
@@ -276,7 +276,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    let input;
    if(field==="kind"){
     input=doc.createElement("select");
-    for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:section==="harvests"?["analytics","production","calendar"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
+    for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:section==="harvests"?["analytics","production","calendar","plan_history"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
    }else{input=doc.createElement("input");input.type=field==="from"||field==="to"?"datetime-local":"text";}
    input.name=field;input.required=true;
    const bound=field==="facilityId"?api.session.facilityId:field==="zoneId"?api.session.zoneId:"";if(bound){input.value=bound;input.readOnly=true;}
@@ -304,7 +304,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   const prior=new URLSearchParams(query),form=doc.createElement("form");form.className="workspace-search";
   const title=doc.createElement("h3");title.textContent="Search and filter records";form.append(title);
   const fields=["search","state"];
-  if(!["administration","genetics"].includes(section)&&!["history","trace","calendar","production"].includes(mode))fields.push("facilityId","zoneId");
+  if(!["administration","genetics"].includes(section)&&!["history","trace","calendar","production","plan_history"].includes(mode))fields.push("facilityId","zoneId");
   for(const field of fields){
    const label=doc.createElement("label");label.textContent=field==="search"?"Search ID, name or record text":field==="state"?"Exact status or type":field==="facilityId"?"Facility ID":"Zone ID";
    const input=doc.createElement("input");input.name=field;input.type=field==="search"?"search":"text";input.maxLength=field==="search"?120:field==="state"?60:36;

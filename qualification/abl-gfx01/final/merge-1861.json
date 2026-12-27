@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "status": "PASS verified merge; canonical record closure pending",
+  "pullRequest": 1861,
+  "qualifiedCorrectiveHead": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+  "mergeCommit": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+  "actualMainParent": "34965d3b184cc9141a09523bec82f36c2ea67b1d",
+  "mergedAt": "2026-12-27T20:43:12Z",
+  "files": [
+    {
+      "path": ".github/workflows/420grow-r10-closeout-scope.yml",
+      "qualifiedBlob": "142760b24f4210b7377565f2d9ddc0d8eeae40b4",
+      "mergedBlob": "142760b24f4210b7377565f2d9ddc0d8eeae40b4",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/420indexer.yml",
+      "qualifiedBlob": "3e46a9cbd1859d5acfe80a1343e67018006eaa2d",
+      "mergedBlob": "3e46a9cbd1859d5acfe80a1343e67018006eaa2d",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "qualifiedBlob": "794ff6d858805822b617ff150f63af9f7da9ca34",
+      "mergedBlob": "794ff6d858805822b617ff150f63af9f7da9ca34",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/explorer-exp-2-1.yml",
+      "qualifiedBlob": "e3ce52bcdf7bbaff1a364a60b2a2d097e317c9cb",
+      "mergedBlob": "e3ce52bcdf7bbaff1a364a60b2a2d097e317c9cb",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "qualifiedBlob": "afb0fa0f1a002f5798c50dd64f13c7ab5ddd7874",
+      "mergedBlob": "afb0fa0f1a002f5798c50dd64f13c7ab5ddd7874",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "qualifiedBlob": "5d3bdb32da918ec7a42d7c719a89403cd1818332",
+      "mergedBlob": "5d3bdb32da918ec7a42d7c719a89403cd1818332",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/art-direction.md",
+      "qualifiedBlob": "05943ccaa959e965efd3206e679df028d7ea8af1",
+      "mergedBlob": "05943ccaa959e965efd3206e679df028d7ea8af1",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/artwork-inventory.json",
+      "qualifiedBlob": "70b935bd04962be0f6e347644c203efdc0cf3f91",
+      "mergedBlob": "70b935bd04962be0f6e347644c203efdc0cf3f91",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/asset-naming-conventions.md",
+      "qualifiedBlob": "010bc25107dce74a90150e272b64477840e93b96",
+      "mergedBlob": "010bc25107dce74a90150e272b64477840e93b96",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/asset-specifications.json",
+      "qualifiedBlob": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
+      "mergedBlob": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/character-style-guide.md",
+      "qualifiedBlob": "4723e849ff3f1ded1fc73977499023b0d88dee18",
+      "mergedBlob": "4723e849ff3f1ded1fc73977499023b0d88dee18",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/colour-palette.json",
+      "qualifiedBlob": "d0571d37867fb50a358bf14c438e8bd1965591bc",
+      "mergedBlob": "d0571d37867fb50a358bf14c438e8bd1965591bc",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/environment-style-guide.md",
+      "qualifiedBlob": "961c4781354fdca0003568a9a249923032c182c3",
+      "mergedBlob": "961c4781354fdca0003568a9a249923032c182c3",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+      "qualifiedBlob": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1",
+      "mergedBlob": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/environmental-storytelling-standard.md",
+      "qualifiedBlob": "64a48ea4c99d53ae9eb963b716877bcba893c929",
+      "mergedBlob": "64a48ea4c99d53ae9eb963b716877bcba893c929",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-acceptance-register.json",
+      "qualifiedBlob": "abb3f127ff480e501d2d62b61c3b491f4d982412",
+      "mergedBlob": "abb3f127ff480e501d2d62b61c3b491f4d982412",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-roadmap.md",
+      "qualifiedBlob": "7028fb0b89a3e940913af4db345e9eca9d981d1c",
+      "mergedBlob": "7028fb0b89a3e940913af4db345e9eca9d981d1c",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/illustration-standards.md",
+      "qualifiedBlob": "b748c870823b4f3e8068ff8a31ec164a06a12319",
+      "mergedBlob": "b748c870823b4f3e8068ff8a31ec164a06a12319",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/typography-guide.md",
+      "qualifiedBlob": "17068ce2042cec313661ea6fb3591ecb5ab57904",
+      "mergedBlob": "17068ce2042cec313661ea6fb3591ecb5ab57904",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/d11/independent-readback.json",
+      "qualifiedBlob": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
+      "mergedBlob": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/d11/reference-plates.json",
+      "qualifiedBlob": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+      "mergedBlob": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/final/exact-source.json",
+      "qualifiedBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+      "mergedBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/final/independent-readback.json",
+      "qualifiedBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+      "mergedBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/final/pr-scope-preflight.json",
+      "qualifiedBlob": "15879488687a666801746e12a5ab1494ecafd2e4",
+      "mergedBlob": "15879488687a666801746e12a5ab1494ecafd2e4",
+      "match": true
+    },
+    {
+      "path": "scripts/abl-gfx/verify-gfx01-closeout.py",
+      "qualifiedBlob": "c67f9d09f41570febe762fff641d901ee910afa7",
+      "mergedBlob": "c67f9d09f41570febe762fff641d901ee910afa7",
+      "match": true
+    },
+    {
+      "path": "scripts/validate-doc-pages-publication.py",
+      "qualifiedBlob": "72813632dc99b92ad87859f26f221c0139e2ead0",
+      "mergedBlob": "72813632dc99b92ad87859f26f221c0139e2ead0",
+      "match": true
+    }
+  ],
+  "concurrentMainDisposition": "Concurrent Tarabish artwork uploads; zero overlap with qualified paths. All 26 merged path blob identities match exact qualified head.",
+  "foundationArchive": "qualification/abl-gfx01/final/exact-source.json",
+  "correctiveArchiveCommit": "9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d",
+  "correctiveArchiveSha256": "b8db05c230071ceed2dda5f007c3a4a32bb161a81328a69c5b037972b6ff2324",
+  "independentCorrectiveReceipt": "2cf621880c64c066e3c8fed0c1e15b5a86929656",
+  "ci": {
+    "fiveScopedWorkflows": "PASS",
+    "unrelatedJobsSkipped": 116,
+    "externalChecks": "Out-of-scope Cloudflare checks not asserted passed; normal merge enforcement accepted PR.",
+    "postMerge": "Repository main-push workflows may run automatically; no claim of production publication qualification."
+  }
+}

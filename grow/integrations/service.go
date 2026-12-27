@@ -12,6 +12,8 @@ var (
 	ErrDenied   = errors.New("integration permission denied")
 	ErrInvalid  = errors.New("invalid integration request")
 	ErrConflict = errors.New("integration replay or state conflict")
+	ErrIdle = errors.New("no eligible notification")
+	ErrRetry = errors.New("notification delivery not confirmed")
 )
 
 type Scope struct {
@@ -31,6 +33,9 @@ type Event struct {
 }
 
 type Delivery struct {
+	RequestedBy string
+	ClaimToken string
+	LeaseUntil time.Time
 	TenantID   string
 	FacilityID string
 	ZoneID     string
@@ -41,12 +46,22 @@ type Delivery struct {
 
 type Store interface {
 	Queue(context.Context, Event, string) error
-	Claim(context.Context, string, string, time.Time) (Delivery, error)
-	Complete(context.Context, string, string, string, bool, time.Time) error
+}
+
+type Receipt struct {
+	Status string
+	ID string
+	Proof string
+	Signature string
+}
+
+type WorkerStore interface {
+	Claim(context.Context, string, string) (Delivery, error)
+	Deliver(context.Context, Delivery, func(context.Context) (Receipt, error)) error
 }
 
 type Notifier interface {
-	Send(context.Context, Delivery) error
+	Send(context.Context, Delivery) (Receipt, error)
 }
 
 type OptInStore interface {
@@ -102,26 +117,26 @@ func (s Service) Queue(ctx context.Context, scope Scope, event Event, now time.T
 
 // Dispatch is a trusted worker operation, not exposed through user scopes.
 // A failed or absent adapter cannot turn a queued item into successful delivery.
-func (s Service) Dispatch(ctx context.Context, tenant, worker string, now time.Time) error {
-	if s.Store == nil || s.Notifier == nil || s.Worker == nil || tenant == "" || worker == "" {
+func (s Service) Dispatch(ctx context.Context, tenant, worker string, _ time.Time) error {
+	store, ok := s.Store.(WorkerStore)
+	if !ok || s.Notifier == nil || s.Worker == nil || tenant == "" || worker == "" {
 		return ErrDenied
 	}
 	if err := s.Worker.VerifyWorker(ctx, tenant, worker); err != nil {
 		return ErrDenied
 	}
-	delivery, err := s.Store.Claim(ctx, tenant, worker, now)
+	delivery, err := store.Claim(ctx, tenant, worker)
 	if err != nil {
 		return err
 	}
 	if delivery.TenantID != tenant || delivery.EventID == "" || delivery.FacilityID == "" ||
-		delivery.ZoneID == "" || delivery.SourceID == "" || !allowedKind(delivery.Kind) {
+		delivery.ZoneID == "" || delivery.SourceID == "" || delivery.RequestedBy == "" ||
+		delivery.ClaimToken == "" || delivery.LeaseUntil.IsZero() || !allowedKind(delivery.Kind) {
 		return ErrDenied
 	}
-	err = s.Notifier.Send(ctx, delivery)
-	if doneErr := s.Store.Complete(ctx, tenant, delivery.EventID, worker, err == nil, now); doneErr != nil {
-		return doneErr
-	}
-	return err
+	return store.Deliver(ctx, delivery, func(sendCtx context.Context) (Receipt, error) {
+		return s.Notifier.Send(sendCtx, delivery)
+	})
 }
 
 func (s Service) SetOptIn(ctx context.Context, scope Scope, facility, zone string, enabled bool) error {

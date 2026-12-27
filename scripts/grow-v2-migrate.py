@@ -15,7 +15,7 @@ NAMES = (
     "0008_harvest_plans", "0009_inventory_ledger", "0010_ai_assistance",
     "0011_ecosystem_outbox", "0012_dashboard_sessions",
     "0013_dashboard_certificates", "0014_dashboard_dual_identity",
-    "0015_database_isolation", "0016_tenant_administration", "0017_lifecycle_provenance", "0018_authenticated_observations", "0019_harvest_inventory_reconciliation", "0020_dashboard_local_workflows",
+    "0015_database_isolation", "0016_tenant_administration", "0017_lifecycle_provenance", "0018_authenticated_observations", "0019_harvest_inventory_reconciliation", "0020_dashboard_local_workflows", "0021_notification_delivery",
 )
 
 def connection_environment(dsn):
@@ -55,7 +55,7 @@ def manifest(directory=DIR):
     for name in NAMES:
         data = (directory / (name + ".up.sql")).read_bytes()
         sql = data.decode("utf-8")
-        if not sql.startswith(("-- GROW-V2-", "-- GROW-R03", "-- GROW-R04", "-- GROW-R05", "-- GROW-R06", "-- GROW-R07", "-- GROW-R08", "-- GROW-R09")) or not sql.rstrip().endswith("COMMIT;"):
+        if not sql.startswith(("-- GROW-V2-", "-- GROW-R03", "-- GROW-R04", "-- GROW-R05", "-- GROW-R06", "-- GROW-R07", "-- GROW-R08", "-- GROW-R09", "-- GROW-R12")) or not sql.rstrip().endswith("COMMIT;"):
             raise SystemExit("migration must be explicitly transactional")
         records.append((name, hashlib.sha256(data).hexdigest(), sql))
     return records

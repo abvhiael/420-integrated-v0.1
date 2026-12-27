@@ -76,7 +76,7 @@ permissions:
   contents: read
 jobs:
   grow-r10-scope:
-    if: github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r08-inventory' || github.head_ref == 'implementation/grow-r09-dashboard' || github.head_ref == 'implementation/grow-r10-discovery' || github.head_ref == 'implementation/grow-r11-provider-boundaries')
+    if: github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r08-inventory' || github.head_ref == 'implementation/grow-r09-dashboard' || github.head_ref == 'implementation/grow-r10-discovery' || github.head_ref == 'implementation/grow-r11-provider-boundaries' || github.head_ref == 'implementation/grow-r12-notifications')
     permissions:
       contents: read
       actions: read

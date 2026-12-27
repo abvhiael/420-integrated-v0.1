@@ -94,3 +94,5 @@ GROW-R04 formally closed through [PR #1834](https://github.com/abvhiael/420-inte
 GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://github.com/abvhiael/420-integrated-v0.1/pull/1835), merge `7954b15f46a0f7091c7024b550a06fe2de669b6b`; 52 independently verified manifest entries and eight passing scope checks. See [canonical acceptance register](420GROW-ACCEPTANCE-REGISTER.json), [pre-testnet roadmap](420GROW-PRE-TESTNET-ROADMAP.md) and [administration implementation and qualification](420GROW-R05-ADMINISTRATION.md). GROW-AUD-006 local implementation is closed; remaining coverage and live acceptance gates are unchanged. Release NO_GO.
 
 GROW-AUD-009 local sensor/equipment observation integration closed by [GROW-R07](420GROW-R07-OBSERVATION.md), PR #1840. Separate [physical hardware acceptance](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) remains NOT EXECUTED; no actuation is permitted.
+
+GROW-AUD-010 local reconciliation closed by [GROW-R08](420GROW-R08-INVENTORY.md), PR #1843. Live production reconciliation not executed; R16 acceptance remains required.

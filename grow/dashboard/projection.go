@@ -9,6 +9,8 @@ import (
 
 	"github.com/420integrated/420-integrated/grow/cultivation"
 	"github.com/420integrated/420-integrated/grow/equipment"
+	"github.com/420integrated/420-integrated/grow/harvest"
+	"github.com/420integrated/420-integrated/grow/inventory"
 	"github.com/420integrated/420-integrated/grow/security"
 	"github.com/420integrated/420-integrated/grow/telemetry"
 )
@@ -86,9 +88,11 @@ func sectionQuery(section string) (string, error) {
 	case "cultivation":
 		return "SELECT event_id::text,metric,amount::text||' '||unit||' | Occurred UTC: '||to_char(occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Recorded UTC: '||to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Actor: '||actor_subject||' | Source: '||source,kind,notes FROM grow_private.cultivation_events" + where + " ORDER BY occurred_at DESC,event_id LIMIT 100", nil
 	case "harvests":
-		return "SELECT harvest_id::text,'Observed harvest',weight_grams::text||' g dry at '||harvested_at::text,'OBSERVED' FROM grow_private.harvest_records" + where + " ORDER BY harvested_at DESC,harvest_id LIMIT 100", nil
+		return `SELECT h.harvest_id::text,'Observed harvest',h.weight_grams::text||' g dry | Plant: '||h.plant_id::text||' | Lot: '||l.lot_id::text||' | Cultivar: '||coalesce(p.cultivar_id::text,'Unspecified')||' | Facility: '||h.facility_id::text||' | Zone: '||h.zone_id::text||' | Occurred UTC: '||to_char(h.harvested_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')||' | Recorded UTC: '||to_char(h.recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')||' | Actor: '||h.actor_subject,'OBSERVED'
+ FROM grow_private.harvest_records h JOIN grow_private.inventory_lots_v2 l ON l.tenant_id=h.tenant_id AND l.harvest_id=h.harvest_id JOIN grow_private.plants p ON p.tenant_id=h.tenant_id AND p.plant_id=h.plant_id
+ WHERE h.tenant_id=$1::uuid AND ($2='' OR h.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR h.zone_id=NULLIF($3,'')::uuid) ORDER BY h.harvested_at DESC,h.harvest_id LIMIT 100`, nil
 	case "inventory":
-		return "SELECT lot_id::text,label,balance::text||' '||unit,kind FROM grow_private.inventory_lots_v2" + where + " ORDER BY lot_id LIMIT 100", nil
+		return "SELECT lot_id::text,label,balance::text||' '||unit||' | Lot: '||lot_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Harvest: '||coalesce(harvest_id::text,'None'),kind FROM grow_private.inventory_lots_v2" + where + " ORDER BY lot_id LIMIT 100", nil
 	case "advice":
 		return "SELECT recommendation_id::text,'Human review required',text,confidence FROM grow_private.ai_recommendations" + where + " ORDER BY created_at DESC,recommendation_id LIMIT 100", nil
 	case "notifications":
@@ -215,6 +219,13 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 		}
 		return items, nil
 	}
+	if (section == "harvests" || section == "inventory") && r.URL.RawQuery != "" {
+		if err = tx.Commit(); err != nil {
+			return nil, err
+		}
+		return s.stockReport(r, session, section, security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID,
+			FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)})
+	}
 	args := []any{session.TenantID, facility, zone}
 	if section == "lineage" || section == "plant_history" {
 		id := r.URL.Query().Get("plantId")
@@ -256,6 +267,86 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 	}
 	if err = tx.Commit(); err != nil {
 		return nil, err
+	}
+	return items, nil
+}
+
+// stockReport never returns an incomplete aggregate as a complete report.
+// All windows and lot queries remain tenant- and membership-scoped.
+func (s SQLReader) stockReport(r *http.Request, session Session, section string, grant security.Grant) ([]Item, error) {
+	q := r.URL.Query()
+	fid, zid := q.Get("facilityId"), q.Get("zoneId")
+	if !tenantUUID.MatchString(fid) || !tenantUUID.MatchString(zid) {
+		return nil, errors.New("invalid report scope")
+	}
+	principal := security.Principal{SubjectID: session.SubjectID, Authenticated: true}
+	items := []Item{}
+	add := func(id, title, summary, state, detail string) {
+		items = append(items, Item{ID: id, Title: title, Summary: summary, State: state, Detail: detail, TenantID: session.TenantID})
+	}
+	if section == "inventory" {
+		if len(q) != 3 || len(q["facilityId"]) != 1 || len(q["zoneId"]) != 1 || len(q["lotId"]) != 1 || !tenantUUID.MatchString(q.Get("lotId")) {
+			return nil, errors.New("invalid trace query")
+		}
+		snap, err := inventory.New(inventory.SQLStore{DB: s.DB}).Snapshot(r.Context(), inventory.Scope{TenantID: session.TenantID, Principal: principal, Grant: grant}, fid, zid, q.Get("lotId"), 499)
+		if err != nil {
+			return nil, err
+		}
+		add("lot:"+snap.Lot.ID, snap.Lot.Label, fmt.Sprintf("%s %s | Harvest: %s | Plant: %s | Cultivar: %s | Observed dry grams: %s | Created by: %s", snap.BalanceText, snap.Lot.Unit, snap.Lot.HarvestID, snap.Lot.PlantID, snap.Lot.CultivarID, snap.Lot.HarvestWeightText, snap.Lot.CreatedBy), "RECONCILED", "")
+		for _, e := range snap.Entries {
+			add(e.ID, e.Kind, fmt.Sprintf("%s %s | Actor: %s | Source: %s | Occurred UTC: %s | Recorded UTC: %s", e.QuantityText, snap.Lot.Unit, e.Actor, e.Source, e.OccurredAt.UTC().Format(time.RFC3339Nano), e.RecordedAt.UTC().Format(time.RFC3339Nano)), "LEDGER", "Event ID: "+e.ID+" | Reference: "+e.ReferenceID+" | Reason: "+e.Reason)
+		}
+		return items, nil
+	}
+	for key, values := range q {
+		if (key != "facilityId" && key != "zoneId" && key != "kind" && key != "from" && key != "to") || len(values) != 1 {
+			return nil, errors.New("invalid harvest report")
+		}
+	}
+	from, e1 := time.Parse(time.RFC3339Nano, q.Get("from"))
+	to, e2 := time.Parse(time.RFC3339Nano, q.Get("to"))
+	if e1 != nil || e2 != nil {
+		return nil, errors.New("invalid harvest interval")
+	}
+	svc := harvest.New(harvest.SQLStore{DB: s.DB})
+	scope := harvest.Scope{TenantID: session.TenantID, Principal: principal, Grant: grant}
+	switch q.Get("kind") {
+	case "analytics":
+		sum, forecast, err := svc.Analytics(r.Context(), scope, fid, zid, from, to, 500)
+		if err != nil {
+			return nil, err
+		}
+		add("observed", "Observed dry harvest", fmt.Sprintf("%d records | Total: %.6f g | Mean: %.6f g", sum.Count, sum.TotalGrams, sum.MeanGrams), "OBSERVED", "")
+		detail := fmt.Sprintf("%d samples | %s", forecast.SampleCount, forecast.Method)
+		if forecast.Available {
+			detail += fmt.Sprintf(" | Estimate: %.6f g | Range: %.6f–%.6f g", forecast.EstimateGrams, forecast.LowerGrams, forecast.UpperGrams)
+		}
+		add("estimate", "Historical estimate — not inventory", detail, forecast.Status, "Estimate only; no stock credit or guaranteed yield.")
+	case "production":
+		report, err := svc.Production(r.Context(), scope, fid, zid, from, to, 500)
+		if err != nil {
+			return nil, err
+		}
+		add("total", "Observed production", fmt.Sprintf("%d records | %.6f g", report.Count, report.TotalGrams), "OBSERVED", "")
+		for _, period := range report.Periods {
+			add("month:"+period.Month, period.Month, fmt.Sprintf("%d harvests | %.6f g", period.Count, period.Grams), "OBSERVED", "")
+		}
+		for _, d := range report.ByCultivar {
+			add("cultivar:"+d.ID, "Cultivar: "+d.ID, fmt.Sprintf("%d harvests | %.6f g", d.Count, d.Grams), "OBSERVED", "")
+		}
+		if len(items) > 500 {
+			return nil, errors.New("report exceeds complete result limit")
+		}
+	case "calendar":
+		plans, err := svc.Calendar(r.Context(), scope, fid, zid, from, to, 500)
+		if err != nil {
+			return nil, err
+		}
+		for _, p := range plans {
+			add(p.PlantID, "Planned harvest", fmt.Sprintf("Plant: %s | Start UTC: %s | End UTC: %s | Actor: %s", p.PlantID, p.Start.UTC().Format(time.RFC3339Nano), p.End.UTC().Format(time.RFC3339Nano), p.Actor), "PLAN", "Planning only; not an observation or stock.")
+		}
+	default:
+		return nil, errors.New("unsupported report")
 	}
 	return items, nil
 }

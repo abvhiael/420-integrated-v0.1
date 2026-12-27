@@ -1,0 +1,43 @@
+name: GROW-R08 exact PR scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/workflows/
+            /scripts/grow-stock/
+            /scripts/grow-observation/
+            /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source, retained qualification and scheduler-only integration
+        id: scope
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            implementation/grow-r07-observation) python3 scripts/grow-observation/verify-closeout.py ;;
+            implementation/grow-r08-inventory) python3 scripts/grow-stock/verify-closeout.py ;;
+            *) exit 1 ;;
+          esac
+# PR-only scope and permanent evidence readback; no runtime suite repetition.
+# Activate exact-source pull-request scope; no application tests are repeated.
+# Verify the corrected bounded gate topology on the exact pull-request head.
+# Activate the corrected deterministic job-count verification.

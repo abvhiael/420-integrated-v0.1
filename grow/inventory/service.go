@@ -30,16 +30,19 @@ type Lot struct {
 	Opening                                                        float64
 	CreatedBy                                                      string
 	CreatedAt                                                      time.Time
+	PlantID, CultivarID, HarvestWeightText                         string
 }
 type Entry struct {
 	TenantID, FacilityID, ZoneID, LotID, ID, Kind, Reason, Actor, Source, IdempotencyKey, ReferenceID string
 	Quantity                                                                                          float64
-	OccurredAt                                                                                        time.Time
+	OccurredAt, RecordedAt                                                                            time.Time
+	QuantityText                                                                                      string
 }
 type Snapshot struct {
-	Lot     Lot
-	Balance float64
-	Entries []Entry
+	Lot         Lot
+	Balance     float64
+	BalanceText string
+	Entries     []Entry
 }
 type Store interface {
 	Create(context.Context, Lot, string) error
@@ -87,7 +90,7 @@ func (s Service) Create(ctx context.Context, scope Scope, l Lot) error {
 	if s.Store == nil || l.TenantID != scope.TenantID || !allow(scope, l.FacilityID, l.ZoneID, security.InventoryAdjust) {
 		return ErrDenied
 	}
-	if !validLot(l) {
+	if !validLot(l) || l.Kind == "HARVEST" {
 		return ErrInvalid
 	}
 	return s.Store.Create(ctx, l, scope.Principal.SubjectID)
@@ -173,18 +176,30 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 	if !snap.Lot.CreatedAt.IsZero() {
 		createdAt = snap.Lot.CreatedAt.UTC().Format(time.RFC3339Nano)
 	}
+	balance := snap.BalanceText
+	if balance == "" {
+		balance = strconv.FormatFloat(snap.Balance, 'f', -1, 64)
+	}
 	for _, row := range [][]string{
-		{"record_type", "jurisdiction_template", "lot_id", "kind", "unit", "balance", "event_id", "event_type", "quantity", "reason", "actor", "source", "occurred_at_utc", "reference_id", "harvest_id", "audit_status", "schema_version", "lot_created_at_utc", "lot_created_by"},
-		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, strconv.FormatFloat(snap.Balance, 'f', -1, 64), "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-V2-10-1", createdAt, cell(snap.Lot.CreatedBy)},
+		{"record_type", "jurisdiction_template", "lot_id", "kind", "unit", "balance", "event_id", "event_type", "quantity", "reason", "actor", "source", "occurred_at_utc", "reference_id", "harvest_id", "audit_status", "schema_version", "lot_created_at_utc", "lot_created_by", "plant_id", "cultivar_id", "observed_harvest_grams", "recorded_at_utc"},
+		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, balance, "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, ""},
 	} {
 		if err = w.Write(row); err != nil {
 			return Export{}, err
 		}
 	}
 	for _, e := range snap.Entries {
+		quantity := e.QuantityText
+		if quantity == "" {
+			quantity = strconv.FormatFloat(e.Quantity, 'f', -1, 64)
+		}
+		recorded := ""
+		if !e.RecordedAt.IsZero() {
+			recorded = e.RecordedAt.UTC().Format(time.RFC3339Nano)
+		}
 		row := []string{"LEDGER", jurisdiction, lot, snap.Lot.Kind, snap.Lot.Unit, "", e.ID, e.Kind,
-			strconv.FormatFloat(e.Quantity, 'f', -1, 64), cell(e.Reason), cell(e.Actor), cell(e.Source),
-			e.OccurredAt.UTC().Format(time.RFC3339Nano), cell(e.ReferenceID), snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-V2-10-1", createdAt, cell(snap.Lot.CreatedBy)}
+			quantity, cell(e.Reason), cell(e.Actor), cell(e.Source),
+			e.OccurredAt.UTC().Format(time.RFC3339Nano), cell(e.ReferenceID), snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, recorded}
 		if err = w.Write(row); err != nil {
 			return Export{}, err
 		}
@@ -193,7 +208,7 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 	if err = w.Error(); err != nil {
 		return Export{}, fmt.Errorf("inventory export: %w", err)
 	}
-	return Export{Jurisdiction: jurisdiction, Filename: "grow-inventory-" + lot + ".csv", SchemaVersion: "GROW-V2-10-1", Certified: false, CSV: []byte(output.String())}, nil
+	return Export{Jurisdiction: jurisdiction, Filename: "grow-inventory-" + lot + ".csv", SchemaVersion: "GROW-R08-1", Certified: false, CSV: []byte(output.String())}, nil
 }
 
 var _ io.Writer = (*strings.Builder)(nil)
@@ -213,7 +228,7 @@ func (s Service) Transfer(ctx context.Context, scope Scope, from, to Entry, now 
 	if from.LotID == "" || to.LotID == "" || from.LotID == to.LotID ||
 		from.ID == "" || to.ID == "" || from.ID == to.ID ||
 		from.Kind != "TRANSFER_OUT" || to.Kind != "TRANSFER_IN" ||
-		from.ReferenceID == "" || from.ReferenceID != to.ReferenceID ||
+		from.ReferenceID == "" || from.ReferenceID != to.ReferenceID || len(from.ReferenceID) > 128 ||
 		from.IdempotencyKey == "" || to.IdempotencyKey == "" || from.IdempotencyKey == to.IdempotencyKey ||
 		len(from.IdempotencyKey) > 128 || len(to.IdempotencyKey) > 128 ||
 		from.Quantity <= 0 || from.Quantity != to.Quantity || math.IsNaN(from.Quantity) ||
@@ -221,6 +236,7 @@ func (s Service) Transfer(ctx context.Context, scope Scope, from, to Entry, now 
 		from.Actor != scope.Principal.SubjectID || to.Actor != scope.Principal.SubjectID ||
 		from.Reason == "" || to.Reason == "" || len(from.Reason) > 500 || len(to.Reason) > 500 ||
 		from.Source == "" || to.Source == "" || len(from.Source) > 128 || len(to.Source) > 128 ||
+		from.Source != to.Source || from.Reason != to.Reason || !from.OccurredAt.Equal(to.OccurredAt) ||
 		from.OccurredAt.IsZero() || to.OccurredAt.IsZero() ||
 		from.OccurredAt.After(now.Add(5*time.Minute)) || to.OccurredAt.After(now.Add(5*time.Minute)) ||
 		from.OccurredAt.Before(now.AddDate(-2, 0, 0)) || to.OccurredAt.Before(now.AddDate(-2, 0, 0)) {

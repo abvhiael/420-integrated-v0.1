@@ -195,12 +195,12 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 		switch role {
 		case "OWNER", "MANAGER":
 			s.Actions = []string{"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link",
-				"environment.register", "environment.revoke", "environment.record", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
+				"environment.register", "environment.revoke", "environment.record", "cultivation.record", "harvests.record", "harvests.plan", "harvests.export", "inventory.create", "inventory.adjust", "inventory.transfer",
 				"inventory.export", "advice.review"}
 		case "TECHNICIAN":
-			s.Actions = []string{"plants.create", "plants.transition", "plants.clone", "plants.link", "environment.record", "cultivation.record", "harvests.record", "advice.review"}
+			s.Actions = []string{"plants.create", "plants.transition", "plants.clone", "plants.link", "environment.record", "cultivation.record", "harvests.record", "harvests.plan", "advice.review"}
 		case "REVIEWER":
-			s.Actions = []string{"inventory.export"}
+			s.Actions = []string{"inventory.export", "harvests.export"}
 		}
 	}
 	if (role == "OWNER" || role == "MANAGER" || role == "TECHNICIAN") && !facility.Valid && !zone.Valid {

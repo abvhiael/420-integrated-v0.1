@@ -1,5 +1,5 @@
 {
-  "status": "qualified-awaiting-live-publication",
+  "status": "wallet-free-publication-qualified-live-closed-effective-on-verified-main-merge",
   "baseline": "482d3d7d50a00c79fc2dae8fa3612a25b71e7bf8",
   "originalSource": "8f020d200e6bee64c094131da78120a4ddbfda2f",
   "correctiveSource": "b238b825624d45361448813dd37167fcda7c1a1a",
@@ -66,5 +66,54 @@
     "qualification/pt16/run-52023426779/retained.log": "00ec8dceac0ee249c7eb6e9a1c5bb67cf1f081ba",
     "qualification/pt16/run-52023426779/staged-browser.log": "f534de8400e764034e1ea72eed05763b732c990e"
   },
-  "productionMultiplayer": false
+  "productionMultiplayer": false,
+  "publication": {
+    "source": "73d61f8015fa1c9748de72a3cf802cf73dc77e2a",
+    "run": 52026835230,
+    "archiveCommit": "1043ab5fe075994dcaece9e2948682b0be0cc8bd",
+    "archivePath": "qualification/pt16/publication-52026835230/",
+    "archiveChecksums": 20,
+    "combinedChecksums": 54,
+    "evidenceArtifact": 17942846969,
+    "evidenceArtifactSHA256": "eff2e779ce9a7444704e87b2f7d3ab86dfacc2f948daa0e70363661b2c8c34fc",
+    "deployment": "95017705-2506-4c2f-8919-7fe69dd391b5",
+    "previousDeployment": "0eb0bfc3-ea06-434e-816c-dc7d61c3e5cf",
+    "artwork": 181,
+    "runtime": 28,
+    "browserScenarios": 2,
+    "catalogue": "pass",
+    "runtimeConfigUnchanged": true,
+    "rebuilt": false,
+    "productionMultiplayer": false,
+    "productionPins": {
+      "qualification/pt16/publication-52026835230/FINAL-STATUS.txt": "c32ce705ea1cd6446d58dfd1b56f6ba57a7f1547",
+      "qualification/pt16/publication-52026835230/LIVE-CATALOGUE.json": "5a615f88eab47407847254a1d7e9e1ecdf983c75",
+      "qualification/pt16/publication-52026835230/LIVE-CONFIG.json": "8f7a1bcb2de089b9bd601e9cdbf963b34103ddac",
+      "qualification/pt16/publication-52026835230/PACKAGE-RECEIPT.json": "d7ac1b60f86e119dd07c61b9f2c05392f5dd2659",
+      "qualification/pt16/publication-52026835230/PACKAGE.json": "1afab8fbbced6dfd83e976d3a9bdef2b8e9db823",
+      "qualification/pt16/publication-52026835230/PUBLIC.json": "556f438037cb71f4fe91ebc89d185b656f31d9d8",
+      "qualification/pt16/publication-52026835230/RECEIPT.json": "d3380ab7ca91bcfe73ff1c3a1609b8a6a1d32f59",
+      "qualification/pt16/publication-52026835230/RETAINED-STAGED-BROWSER.json": "c9ccd4bc3d4ea69b563d30e3a152d2a59a6d9253",
+      "qualification/pt16/publication-52026835230/RUN-ID": "4b2bdda9fff7f19549782d10a0df1ceb139ad5f9",
+      "qualification/pt16/publication-52026835230/SHA256SUMS": "2d7dd57060cf3ae0327ea3805f505b1a6b7f68bd",
+      "qualification/pt16/publication-52026835230/SOURCE-SHA": "274748bd04cf4c3ed70fd9b06b643243696dfcde",
+      "qualification/pt16/publication-52026835230/deploy.log": "ba329cda8c152aabf454c7e04e21e1c8ab9484c3",
+      "qualification/pt16/publication-52026835230/downloaded-package.sha256": "98fac418d6465e0394be4b368dc80b660c4915b6",
+      "qualification/pt16/publication-52026835230/integration.log": "53d1b0401689650228697545a3d77152e18d29f5",
+      "qualification/pt16/publication-52026835230/package-verification.log": "ac169336ffb9009f7ceb7015d6171eca13ce1048",
+      "qualification/pt16/publication-52026835230/package.sha256": "98fac418d6465e0394be4b368dc80b660c4915b6",
+      "qualification/pt16/publication-52026835230/pages-after.json": "eef28355d332ad591d7c5a0244544eb60b91f9c7",
+      "qualification/pt16/publication-52026835230/pages-before.json": "42fd461c3774c11d32dde41f073b0e65abdcffe8",
+      "qualification/pt16/publication-52026835230/previous-runtime.json": "5268b8264516c75b5183787d6fcf5b3172950cfe",
+      "qualification/pt16/publication-52026835230/production-source.txt": "274748bd04cf4c3ed70fd9b06b643243696dfcde",
+      "qualification/pt16/publication-52026835230/public.log": "b08d4e839c43ee7bd9b0c56a5735ca5c5558f3b5"
+    }
+  },
+  "closeout": {
+    "baseline": "40735adc9aba987f55d1f4c7901b3b3feabecf29",
+    "concurrentPaths": 39,
+    "overlap": 0,
+    "scope": "wallet-free publication only",
+    "fullProgrammeClosed": false
+  }
 }

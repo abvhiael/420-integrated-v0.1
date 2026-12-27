@@ -1,6 +1,6 @@
 # PT-16 — Final publication and production activation
 
-**Wallet-free release candidate QUALIFIED; publication and live acceptance pending. Full programme remains open.**
+**Wallet-free publication scope QUALIFIED, LIVE AND CLOSED — effective upon verified evidence integration into main, 2026-12-26. Full authenticated production activation remains open.**
 
 PT-15 qualified security and 10,000 computer-only Classic matches. AI difficulty ordering and starting-seat limitations are retained, not silently corrected or certified. No approved canonical rule, card, deed, or AI strategy changes.
 
@@ -15,3 +15,13 @@ Original source `8f020d200e6bee64c094131da78120a4ddbfda2f`, run [52021756863](ht
 Corrective source `b238b825624d45361448813dd37167fcda7c1a1a`, run [52023426779](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52023426779): desktop 1440x900 and mobile 390x844 browser qualification, exact recovery, property purchase, rules dialog, zero genuine HTTP/JS errors and zero backend calls. Both token requests returned net::ERR_ABORTED during reload and were independently fetched and decoded against exact manifest hashes. All 2,125 package files reconstructed byte-for-byte; artifact 17942320027, ZIP SHA-256 0ae6904ec229d57b8b2a5b709cbaa29d7dc9bfe247466309a9915d6dbfc7777a. All 16 corrective archived checksums independently verified.
 
 Integration baseline `482d3d7d50a00c79fc2dae8fa3612a25b71e7bf8`: 41 concurrent paths, zero overlap or publication dependency changes. Five unrelated external Workers builds failed on corrective push despite skip directive. Exact owner-only comment on merged PT-16 PR authorizes scoped publication without another source push, with immutable artifact and canonical source/configuration gates. No release claim before live verification and archival. Neon HTTP 402 remains a separate blocker; no production multiplayer activation.
+
+## Final live publication acceptance and closure
+
+[Publication run #52026835230](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52026835230) succeeded at exact merged production source `73d61f8015fa1c9748de72a3cf802cf73dc77e2a` (PR #1842). Recovered immutable artifact 17942320027 was ZIP-hash verified and all 2,125 package file hashes matched; deployed without rebuilding. Cloudflare Pages canonical deployment `95017705-2506-4c2f-8919-7fe69dd391b5`, previous deployment `0eb0bfc3-ea06-434e-816c-dc7d61c3e5cf`. Canonical domain https://bonggoggles.420integrated.org verified before and after live checks; runtime configuration unchanged.
+
+Live integrity: all 181 artwork files and 28 runtime paths passed. Desktop 1440x900 and mobile 390x844 Chromium both initialized a local match, rolled dice, purchased property 3, exactly recovered saved state after reload, opened rules, and passed without genuine HTTP failures, missing artwork, JS errors or backend requests. Reload image cancellations independently recovered with exact manifest hashes and browser decoding. Live catalogue link opened the ready wallet-free game. No account or wallet needed. Publication scope is not unrestricted gameplay balance certification.
+
+Permanent [production archive](../../qualification/pt16/publication-52026835230/) at `1043ab5fe075994dcaece9e2948682b0be0cc8bd`: all 20 archived member SHA-256 values independently recalculated from repository readback and matched; together with original 18 and corrective 16, 54/54 total. All 21 production archive blobs including SHA256SUMS preserved exactly during integration. Publication evidence artifact 17942846969; digest eff2e779ce9a7444704e87b2f7d3ab86dfacc2f948daa0e70363661b2c8c34fc. Final administrative integration baseline `40735adc9aba987f55d1f4c7901b3b3feabecf29`, 39 concurrent paths, zero overlaps; no application tests, rebuild or redeployment needed. Closure effective upon verified integration into main.
+
+**Deferred:** authenticated production multiplayer is not active. Previously confirmed Neon HTTP 402 quota restriction requires restored access and production migration/grant/runtime and real-account acceptance; no live DB migration or backend deployment claimed. PT-15 AI difficulty and starting-seat limitations remain recorded. This closes the wallet-free publication scope only, not the full Potopoly programme.

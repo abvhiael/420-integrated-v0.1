@@ -1126,7 +1126,56 @@
     {
       "id": "GROW-R12",
       "title": "420Notifications and durable event delivery",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "d9b207b84cdb870a2dd219bb377b70aa27bda228",
+      "qualification_run": 52064227095,
+      "qualification": {
+        "receipt_idempotency": "PASS",
+        "historical_authority_regression": "PASS",
+        "grow_unit": "PASS",
+        "format": "PASS",
+        "runtime_route": "PASS",
+        "dependency_inventory": "PASS",
+        "go_vet_build": "PASS",
+        "postgresql_migration_rollback_replay": "PASS",
+        "restricted_roles": "PASS",
+        "durable_delivery_scenarios_passed": 5,
+        "external_provider_receipts": "PASS_AUTHENTICATED_TLS_FIXTURE",
+        "successful_application_suites_repeated": 0
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "6bce613d2b937fad0aabd282e738ba064256659f",
+            "run": 52049765072,
+            "archive": "fa6044ed38ec1af2831d580ee36190d0c2727808",
+            "entries": 9,
+            "disposition": "Owner receipt and idempotency package passed; historical spy interface and format failed."
+          },
+          {
+            "source": "6b39688a36cd3e5d187a25d9cd214c0c71d4b52a",
+            "run": 52060501961,
+            "archive": "ef31e0231ce8caa6e7399c3312e3b5f0c9d048a1",
+            "entries": 10,
+            "disposition": "Grow regression and formatting passed; Notifications runtime checkout dependency missing."
+          },
+          {
+            "source": "d9b207b84cdb870a2dd219bb377b70aa27bda228",
+            "run": 52064227095,
+            "archive": "4ca6c28b1ff586d34097ce5a770434ccd34838ed",
+            "entries": 19,
+            "disposition": "Complete transitive dependency inventory, runtime route, vet/build, PostgreSQL upgrade/rollback/replay, restricted roles and five durable delivery scenarios passed."
+          }
+        ],
+        "manifest_entries_expected": 38,
+        "manifest_entries_verified": 38,
+        "independent_verification": "PASS"
+      },
+      "integration": "PENDING_EXACT_SOURCE_PR",
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "release": "NO_GO",
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_R16_AND_PROVIDER_ACTIVATION_REQUIRED"
     },
     {
       "id": "GROW-R13",
@@ -1289,7 +1338,9 @@
       "remediation": [
         "GROW-R12"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "local_disposition": "QUALIFIED_INTEGRATION_PENDING",
+      "remaining": "Live canonical Notifications owner, independent consent authority, provider delivery and provider durable idempotency qualification remain outstanding; R16 and applicable activation required."
     },
     {
       "id": "GROW-AUD-013",
@@ -1298,7 +1349,9 @@
       "remediation": [
         "GROW-R12"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "local_disposition": "QUALIFIED_INTEGRATION_PENDING",
+      "remaining": "Exact-source integration and formal closeout remain outstanding."
     },
     {
       "id": "GROW-AUD-014",

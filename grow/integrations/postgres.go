@@ -72,56 +72,82 @@ ON CONFLICT DO NOTHING`, event.TenantID, event.ID, event.FacilityID, event.ZoneI
 	})
 }
 
-func (s SQLStore) Claim(ctx context.Context, tenant, worker string, now time.Time) (Delivery, error) {
+// Claim uses the database clock and a fresh fencing token per attempt.
+// The no-work path commits terminal expiry cleanup instead of rolling it back.
+func (s SQLStore) Claim(ctx context.Context, tenant, worker string) (Delivery, error) {
 	var out Delivery
-	err := s.tx(ctx, tenant, func(tx *sql.Tx) error {
-		if _, err := tx.ExecContext(ctx, `UPDATE grow_private.integration_outbox
-SET state='DEAD',claim_token='',lease_until=NULL
-WHERE tenant_id=$1::uuid AND state='IN_FLIGHT' AND attempts>=4
-AND lease_until<$2`, tenant, now); err != nil {
-			return err
-		}
-		return tx.QueryRowContext(ctx, `WITH picked AS(
- SELECT tenant_id,event_id FROM grow_private.integration_outbox
- WHERE tenant_id=$1::uuid AND ((state='QUEUED' AND next_attempt_at<=$3)
- OR (state='IN_FLIGHT' AND lease_until<$3))
- AND attempts<4
- ORDER BY next_attempt_at,event_id FOR UPDATE SKIP LOCKED LIMIT 1
-)
-UPDATE grow_private.integration_outbox o
-SET state='IN_FLIGHT',attempts=attempts+1,claim_token=$2,lease_until=$3+interval '5 minutes'
-FROM picked p WHERE o.tenant_id=p.tenant_id AND o.event_id=p.event_id
-RETURNING o.tenant_id::text,o.facility_id::text,o.zone_id::text,
-o.event_id::text,o.kind,o.source_id::text`, tenant, worker, now).
-			Scan(&out.TenantID, &out.FacilityID, &out.ZoneID, &out.EventID, &out.Kind, &out.SourceID)
-	})
-	if errors.Is(err, sql.ErrNoRows) {
-		return Delivery{}, ErrConflict
+	if worker == "" {
+		return out, ErrDenied
 	}
-	return out, err
+	err := s.tx(ctx, tenant, func(tx *sql.Tx) error {
+		err := tx.QueryRowContext(ctx, `SELECT tenant_id,facility_id,zone_id,event_id,kind,source_id,requested_by,claim_token,lease_until
+FROM grow_private.notification_claim()`).Scan(&out.TenantID, &out.FacilityID, &out.ZoneID, &out.EventID,
+			&out.Kind, &out.SourceID, &out.RequestedBy, &out.ClaimToken, &out.LeaseUntil)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil
+		}
+		return err
+	})
+	if err != nil {
+		return Delivery{}, err
+	}
+	if out.EventID == "" {
+		return Delivery{}, ErrIdle
+	}
+	return out, nil
 }
 
-func (s SQLStore) Complete(ctx context.Context, tenant, eventID, worker string, successful bool, now time.Time) error {
-	return s.tx(ctx, tenant, func(tx *sql.Tx) error {
-		result, err := tx.ExecContext(ctx, `UPDATE grow_private.integration_outbox
-SET state=CASE WHEN $4 THEN 'ACCEPTED'
- WHEN attempts>=4 THEN 'DEAD' ELSE 'QUEUED' END,
- next_attempt_at=CASE WHEN $4 THEN next_attempt_at
- ELSE $5+(attempts*attempts)*interval '1 minute' END,
- accepted_at=CASE WHEN $4 THEN $5 ELSE NULL END,
- claim_token='',lease_until=NULL
-WHERE tenant_id=$1::uuid AND event_id=$2::uuid AND claim_token=$3
-AND state='IN_FLIGHT' AND lease_until>=$5`, tenant, eventID, worker, successful, now)
-		if err != nil {
+// Deliver holds the current membership and consent locks for a bounded send.
+// A crashed process releases the transaction; the durable lease and stable
+// downstream idempotency key permit recovery without a second delivery.
+func (s SQLStore) Deliver(ctx context.Context, d Delivery, send func(context.Context) (Receipt, error)) error {
+	if send == nil {
+		return ErrDenied
+	}
+	var outcome error
+	err := s.tx(ctx, d.TenantID, func(tx *sql.Tx) error {
+		var admitted bool
+		if err := tx.QueryRowContext(ctx, `SELECT grow_private.notification_begin($1::uuid,$2,$3::uuid,$4::uuid,$5,$6::uuid,$7)`,
+			d.EventID, d.ClaimToken, d.FacilityID, d.ZoneID, d.Kind, d.SourceID, d.RequestedBy).Scan(&admitted); err != nil {
 			return err
 		}
-		n, err := result.RowsAffected()
-		if err != nil {
+		if !admitted {
+			outcome = ErrDenied
+			return nil
+		}
+		sendCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+		defer cancel()
+		receipt, sendErr := send(sendCtx)
+		if sendErr != nil || !validReceipt(receipt) {
+			receipt = Receipt{Status: "retry"}
+			outcome = ErrRetry
+		} else if receipt.Status != "delivered" {
+			outcome = ErrRetry
+			if receipt.Status == "suppressed" {
+				outcome = ErrDenied
+			}
+		}
+		var completed bool
+		if err := tx.QueryRowContext(ctx, `SELECT grow_private.notification_complete($1::uuid,$2,$3,$4,$5,$6)`,
+			d.EventID, d.ClaimToken, receipt.Status, receipt.ID, receipt.Proof, receipt.Signature).Scan(&completed); err != nil {
 			return err
 		}
-		if n != 1 {
+		if !completed {
 			return ErrConflict
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
+	return outcome
+}
+
+func validReceipt(r Receipt) bool {
+	switch r.Status {
+	case "delivered", "pending", "permanent_failure", "suppressed":
+		return len(r.ID) > 0 && len(r.ID) <= 128 && len(r.Proof) > 0 && len(r.Proof) <= 8192 && len(r.Signature) > 0 && len(r.Signature) <= 128
+	default:
+		return false
+	}
 }

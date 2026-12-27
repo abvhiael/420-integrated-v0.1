@@ -23,7 +23,7 @@ var migrationNames = []string{
 	"0008_harvest_plans", "0009_inventory_ledger", "0010_ai_assistance",
 	"0011_ecosystem_outbox", "0012_dashboard_sessions",
 	"0013_dashboard_certificates", "0014_dashboard_dual_identity", "0015_database_isolation",
-	"0016_tenant_administration", "0017_lifecycle_provenance", "0018_authenticated_observations", "0019_harvest_inventory_reconciliation", "0020_dashboard_local_workflows",
+	"0016_tenant_administration", "0017_lifecycle_provenance", "0018_authenticated_observations", "0019_harvest_inventory_reconciliation", "0020_dashboard_local_workflows", "0021_notification_delivery",
 }
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
@@ -131,7 +131,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 		return errors.New("unsafe Grow migration readiness view grants")
 	}
 	var current, recorded string
-	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=20").Scan(&recorded, &current)
+	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=21").Scan(&recorded, &current)
 	if err != nil || recorded == "" || recorded != current {
 		return errors.New("Grow schema fingerprint mismatch")
 	}

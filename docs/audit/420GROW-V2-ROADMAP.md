@@ -52,3 +52,5 @@ GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://git
 
 
 **Subsequent R11 reconciliation:** [GROW-R11](420GROW-R11-PROVIDER-BOUNDARIES.md) local qualification passed, exact-source integration merged (PR #1850); GROW-R11 closed. Local advice provenance, scoped consent, atomic result admission and read-only human review qualified; canonical provider and private media/Storage remain explicitly DEFERRED_FAIL_CLOSED. V2-16 blocked; release NO_GO.
+
+**Subsequent R12 reconciliation:** [GROW-R12](420GROW-R12-NOTIFICATION-DELIVERY.md) local qualification passed at `d9b207b84cdb870a2dd219bb377b70aa27bda228` (run 52064227095). All 38 original and corrective manifest entries independently verified. Durable lease fencing, consent, crash recovery, bounded retries and authenticated receipts qualified against real PostgreSQL and controlled TLS owner/provider fixtures; no false delivery acknowledgement. External owner/consent authority/provider live activation and durable idempotency acceptance remain DEFERRED_FAIL_CLOSED; no live delivery or release authorization. Exact-source PR integration pending. Release NO_GO. V2-16 remains blocked.

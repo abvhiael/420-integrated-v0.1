@@ -33,25 +33,26 @@ func (f *fakeStore) Queue(_ context.Context, e Event, _ string) error {
 	f.queued[e.ID] = e
 	return nil
 }
-func (f *fakeStore) Claim(_ context.Context, tenant, _ string, _ time.Time) (Delivery, error) {
+func (f *fakeStore) Claim(_ context.Context, tenant, _ string) (Delivery, error) {
 	if !f.enabled {
 		return Delivery{}, ErrDenied
 	}
 	for _, e := range f.queued {
 		if e.TenantID == tenant {
 			return Delivery{TenantID: e.TenantID, FacilityID: e.FacilityID, ZoneID: e.ZoneID,
-				EventID: e.ID, Kind: e.Kind, SourceID: e.SourceID}, nil
+				EventID: e.ID, Kind: e.Kind, SourceID: e.SourceID, RequestedBy: "operator", ClaimToken: "claim", LeaseUntil: time.Now().Add(time.Minute)}, nil
 		}
 	}
 	return Delivery{}, ErrConflict
 }
-func (f *fakeStore) Complete(_ context.Context, _, _, worker string, success bool, _ time.Time) error {
-	if worker == "" {
+func (f *fakeStore) Deliver(ctx context.Context, _ Delivery, send func(context.Context) (Receipt, error)) error {
+	if !f.enabled {
 		return ErrDenied
 	}
-	f.sent = success
-	f.failed = !success
-	return nil
+	r, err := send(ctx)
+	f.sent = err == nil && validReceipt(r) && r.Status == "delivered"
+	f.failed = !f.sent
+	return err
 }
 
 type fakeWorker struct{}
@@ -67,11 +68,11 @@ type fakeNotifier struct {
 	err error
 }
 
-func (n fakeNotifier) Send(_ context.Context, event Delivery) error {
+func (n fakeNotifier) Send(_ context.Context, event Delivery) (Receipt, error) {
 	if event.EventID == "" {
-		return ErrInvalid
+		return Receipt{}, ErrInvalid
 	}
-	return n.err
+	return Receipt{Status: "delivered", ID: "receipt", Proof: "proof", Signature: "signature"}, n.err
 }
 func owner(tenant string, role security.Role) Scope {
 	return Scope{TenantID: tenant,

@@ -1,0 +1,62 @@
+{
+  "pr": 1845,
+  "head": "17ab354af7a5ac71e269490791c3cc4a6708d020",
+  "base": "6d93a43e5f4496fe89a70c7b4f4c4fa25d67b4ac",
+  "qualified_source": "6eedc9e0f567018b8ace779d340ac3098dd2538d",
+  "qualification_entries": 40,
+  "scope_runs": [
+    {
+      "run_id": 52034446772,
+      "job_id": 160888399110,
+      "conclusion": "success",
+      "skipped": 27
+    },
+    {
+      "run_id": 52034446582,
+      "job_id": 160888397787,
+      "conclusion": "success",
+      "skipped": 8
+    },
+    {
+      "run_id": 52034446743,
+      "job_id": 160888398783,
+      "conclusion": "success",
+      "skipped": 25
+    },
+    {
+      "run_id": 52034446722,
+      "job_id": 160888399345,
+      "conclusion": "success",
+      "skipped": 20
+    },
+    {
+      "run_id": 52034446574,
+      "job_id": 160888398021,
+      "conclusion": "success",
+      "skipped": 7
+    },
+    {
+      "run_id": 52034446723,
+      "job_id": 160888398405,
+      "conclusion": "success",
+      "skipped": 20
+    },
+    {
+      "run_id": 52034446605,
+      "job_id": 160888397618,
+      "conclusion": "success",
+      "skipped": 8
+    },
+    {
+      "run_id": 52034446802,
+      "job_id": 160888399300,
+      "conclusion": "success",
+      "skipped": 24
+    }
+  ],
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 139,
+  "concurrent_disjoint_paths": 25,
+  "unrelated_application_jobs_executed": 0,
+  "release": "NO_GO"
+}

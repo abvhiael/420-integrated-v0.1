@@ -14,13 +14,20 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   dependency-scope:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: labyrinth-final
   complete-325-rule-and-bot-matrix:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
@@ -39,8 +46,8 @@ jobs:
           go test -race -count=1 -timeout=20m -run '^(TestBC23FullBotAndMixedHumanMatchesEveryFormat|TestBC23RejectHiddenAndForgedViewsActionsAndBudget|TestBC22HeelsCanImmediatelyWin325|TestBC22SevenCardShowFlushRunsAndPegging)$' -v ./services/bong-goggles-account-social
           go vet ./services/bong-goggles-account-social
   real-postgres-two-human-325-finish:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 28
     services:
@@ -72,8 +79,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED"
           go test -race -count=1 -tags account420_integration -timeout=26m -run '^TestBC27TwoHumanFull325MatchColdRecoveryAndSocialLedger$' -v ./services/bong-goggles-account-social
   two-isolated-chromium-and-accessibility:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 19
     steps:

@@ -13,13 +13,20 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   dependency-scope:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: salad-web
   responsive-browser:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     defaults:
@@ -55,10 +62,8 @@ jobs:
           path: bong-goggles/web/bc442-browser-evidence/
           retention-days: 90
   live-authenticated:
-    needs: dependency-scope
-    # Never expose secrets to fork code. Require opt-in and a protected environment
-    # with reviewers before supplying dedicated, short-lived test credentials.
-    if: needs.dependency-scope.outputs.required == 'true' && (vars.BC442_LIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push'))
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true' && (vars.BC442_LIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')))) }}
     environment: bc442-live-acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 15

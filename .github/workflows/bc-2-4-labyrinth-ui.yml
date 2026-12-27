@@ -25,7 +25,14 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   scoped-interface-and-rule-replay:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -53,6 +60,8 @@ jobs:
           node --check bong-goggles/web/core/labyrinth-session.js
           node --check bong-goggles/web/core/labyrinth-cribbage-ui.js
   original-art-provenance:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -72,9 +81,10 @@ jobs:
           assert git_blob=='db3f4e88a87bdb1ce9c6f202484bacfbb653cdc2', 'committed board differs from user-approved upload'
           PY
   ordered-physical-peg-map:
+    needs: [tb01-scope, original-art-provenance]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.original-art-provenance.result == 'success') && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
-    needs: original-art-provenance
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,6 +97,8 @@ jobs:
         run: node bong-goggles/web/scripts/verify-labyrinth-peg-map.mjs
 
   browser-board-device-qualification:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:

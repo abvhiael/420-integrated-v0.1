@@ -21,13 +21,20 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   dependency-scope:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: cribbage
   frontend-room-and-recovery:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -48,8 +55,8 @@ jobs:
           node --check core/classic-cribbage-multiplayer.js
           node --test test/cribbage-multiplayer.test.js test/cribbage-frontend.test.js
   startup-safety:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -66,8 +73,8 @@ jobs:
           go vet ./cmd/bong-goggles-social
           go build -o /tmp/bc15-social ./cmd/bong-goggles-social
   distinct-browser-accounts:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 17
     steps:
@@ -91,8 +98,8 @@ jobs:
         working-directory: bong-goggles/web
         run: node test/cribbage-live-browser.mjs
   two-account-postgres:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

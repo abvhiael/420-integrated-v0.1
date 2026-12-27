@@ -33,7 +33,9 @@ type adviceFake struct {
 
 func (f *adviceFake) Authenticate(context.Context) error { return f.authErr }
 
-func (f *adviceFake) VerifyExchange(_ context.Context, _ AdvisoryRequest, _ AdvisoryResponse) error { return f.proofErr }
+func (f *adviceFake) VerifyExchange(_ context.Context, _ AdvisoryRequest, _ AdvisoryResponse) error {
+	return f.proofErr
+}
 
 func (f *adviceFake) Analyze(_ context.Context, request AdvisoryRequest) (AdvisoryResponse, error) {
 	input := request.Data

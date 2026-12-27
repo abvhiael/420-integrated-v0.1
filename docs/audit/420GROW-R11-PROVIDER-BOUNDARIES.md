@@ -1,6 +1,6 @@
 # GROW-R11 — 420AI, 420Compute and private media
 
-Local implementation candidate; qualification pending. Overall release NO_GO.
+Local qualification passed; exact-source PR integration and independent evidence readback pending. Overall release NO_GO.
 
 ## Authority and capability disposition
 
@@ -17,3 +17,14 @@ The actual canonical 420AI worker (`services/420ai-provider`) requires a canonic
 ## Qualification scope
 
 Only assistance, affected private HTTP/auth/action/projection/startup, real PostgreSQL runtime permissions and consent/result/review, browser contract and Chromium notice; local fixtures are not live providers. No unrelated service or private domain suites.
+
+## Qualification results and evidence
+
+Qualified source `0437a749a36a52de3d4af662e262a7ca3aadee57`. 49 Go tests and subtests passed without failure or skip; 16 distinct JavaScript tests passed across the initial and corrective runs. Real PostgreSQL, private-server compilation, static publication, owner desktop and mobile Chromium, read-only reviewer authorization and invalid-capability rejection passed. Go formatting passed after the sole formatting-only test adapter correction. Historical failed job conclusions are retained, not represented as passing.
+
+- [Run 52045678539](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52045678539), [archive 8f90e1d744e2](https://github.com/abvhiael/420-integrated-v0.1/commit/8f90e1d744e209f5caeba655b320f44d2bf2c9e2): 25 manifest entries. Retained 49 passing Go tests/subtests; 15 passing JavaScript tests; formatting and obsolete public fixture initially failed.
+- [Run 52045818208](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52045818208), [archive 3a80eb08cfd4](https://github.com/abvhiael/420-integrated-v0.1/commit/3a80eb08cfd4928b22483f0fe477d77b54ade8f5): 10 manifest entries. Corrected public fixture, static build and owner mobile/desktop Chromium passed; reviewer assertion initially failed.
+- [Run 52047026889](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52047026889), [archive 2e0bd52ae751](https://github.com/abvhiael/420-integrated-v0.1/commit/2e0bd52ae7510fdbd697d0f387dc1777b4f4fc8c): 8 manifest entries. Reviewer assertions completed; reload polling failed subsequently; formatting passed; separate original execution receipt retained.
+- [Run 52047138930](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52047138930), [archive 473e9554f62e](https://github.com/abvhiael/420-integrated-v0.1/commit/473e9554f62e3ee8218d97ed63f6b06dc85ddfd2): 7 manifest entries. Outstanding invalid-capability rejection passed; no repeated successful qualification.
+
+[Reviewer execution receipt](https://github.com/abvhiael/420-integrated-v0.1/commit/799641954809160c1c13c1a573b75f967e920670) records the original job's progression past reviewer assertions and subsequent reload failure; the final corrective run qualifies only invalid-capability rejection. Fifty qualification manifest entries require independent readback. No successful tests repeated.

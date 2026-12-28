@@ -1,0 +1,82 @@
+name: HZ-R09 isolated native Wallet and Compute qualification
+on:
+  push:
+    branches: [qualification/hz-r09-native]
+    paths:
+      - 'qualification/hz-r09-native/**'
+      - '.github/workflows/hz-r09-native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            contracts/src
+            contracts/test
+            contracts/foundry.toml
+            hz/service/src
+            hz/generate/src
+            hz/generate/package.json
+            hz/config
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            wallet/web/core
+            wallet/web/package.json
+            qualification/hz-r09-native
+          sparse-checkout-cone-mode: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact source and toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p hz-r09-native-evidence
+          git rev-parse HEAD > hz-r09-native-evidence/source-sha.txt
+          git ls-files -s contracts/src contracts/test/ComputeVerifiedEntitlement420.t.sol contracts/test/AIComputeIntegration420.t.sol hz/service/src hz/generate/src hz/config wallet/web/core qualification/hz-r09-native > hz-r09-native-evidence/source-blobs.txt
+          forge --version > hz-r09-native-evidence/toolchain.txt
+          anvil --version >> hz-r09-native-evidence/toolchain.txt
+          node --version >> hz-r09-native-evidence/toolchain.txt
+          npm install --prefix qualification/hz-r09-native --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+          node --check qualification/hz-r09-native/native.mjs
+      - name: Compile only native qualification contract closure
+        id: compile
+        working-directory: contracts
+        run: |
+          set -o pipefail
+          forge build test/ComputeVerifiedEntitlement420.t.sol src/compute/ComputeRouter420.sol src/ai/AIRouter420.sol src/ai/AIPolicyRegistry420.sol src/ai/AIRequestRegistry420.sol src/ai/AIResultRegistry420.sol src/apps/ProtocolRegistry.sol src/accounts/SmartAccountFactory420.sol src/accounts/EntryPoint420.sol 2>&1 | tee ../hz-r09-native-evidence/build.txt
+      - name: Run disposable chain and actual Wallet and 420Hz authority
+        env:
+          HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > /tmp/hz-r09-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
+          node qualification/hz-r09-native/native.mjs 2>&1 | tee hz-r09-native-evidence/native.txt
+      - name: Focused real EVM settlement accounting reference
+        if: always() && steps.compile.outcome != 'failure'
+        working-directory: contracts
+        run: |
+          set -o pipefail
+          forge test --match-path test/ComputeVerifiedEntitlement420.t.sol --match-test '^testE2ERealFundedVerifiedSettledAndResidualRefundTranscript$' -vv 2>&1 | tee ../hz-r09-native-evidence/settlement-reference.txt
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          cd hz-r09-native-evidence
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r09-native-${{ github.sha }}
+          path: hz-r09-native-evidence/

@@ -1,4 +1,5 @@
-import {createHash} from "node:crypto";
+import {createHash,createHmac,createCipheriv,createDecipheriv} from "node:crypto";
+import {canonicalJson420} from "../../generate/src/schema.js";
 const fail=()=>{throw Object.assign(Error("PRIVATE_STORAGE_INTEGRITY_OR_AUTHORITY"),{status:503,code:"DEPENDENCY_UNAVAILABLE"})};
 const digest=b=>"sha256:"+createHash("sha256").update(b).digest("hex");
 const need=(o,k)=>{if(typeof o?.[k]!=="function")fail();return o[k].bind(o)};
@@ -17,6 +18,7 @@ export function createResourcePrivateStorage420({config,transport,authority}){
   async put(x){const body=Buffer.from(x.content),expected={...context(x),kind:x.kind,label:x.label??null,integrity:digest(body),bytes:body.length,idempotencyKey:x.idempotencyKey,expiresAt:x.expiresAt??null};if(!token(x.idempotencyKey)||!body.length)fail();const r=await checked(await put({...expected,content:body}),expected,"PUT");if(r.integrity!==expected.integrity||r.bytes!==expected.bytes||r.idempotencyKey!==expected.idempotencyKey||r.kind!==expected.kind||r.expiresAt!==expected.expiresAt)fail();return {storageRef:r.storageRef,integrity:r.integrity,bytes:r.bytes};},
   async get(x){const expected={...context(x),storageRef:x.storageRef,integrity:x.integrity,bytes:x.bytes};const r=await get(expected);await checked(r?.receipt,expected,"GET");if(!Buffer.isBuffer(r.content)||r.content.length!==x.bytes||digest(r.content)!==x.integrity||r.receipt.integrity!==x.integrity||r.receipt.bytes!==x.bytes)fail();return {metadata:r.receipt,content:r.content};},
   async delete(x){const expected={...context(x),storageRef:x.storageRef,idempotencyKey:"delete:"+createHash("sha256").update(x.storageRef).digest("hex")};const r=await checked(await del(expected),expected,"DELETE");if(r.tombstoned!==true||r.servingRevoked!==true)fail();return r;},
+  async revokeIntent(x){const expected={...context(x),intentIdempotencyKey:x.idempotencyKey,idempotencyKey:"delete-intent:"+createHash("sha256").update(x.idempotencyKey).digest("hex")};const r=await del(expected);if(!r||r.intentIdempotencyKey!==expected.intentIdempotencyKey||r.idempotencyKey!==expected.idempotencyKey||r.accountRef!==expected.accountRef||r.projectId!==expected.projectId||r.tombstoned!==true||r.servingRevoked!==true||await verify({receipt:r,expected,action:"DELETE_INTENT"})!==true)fail();return r;},
   async has(x){try{await this.get(x);return true}catch{return false}}
  });
 }
@@ -59,16 +61,49 @@ export function createResourceStorageTransport420({port,reader,authority,clock=D
   },
   getArtifact,
   async requestApplicationDeletion(expected){
-   const r=await remove(expected);if(!verifyScope(r,expected)||r.tombstoned!==true||r.servingRevoked!==true||await verifyReceipt({receipt:r,expected,action:"DELETE"})!==true)fail();return r;
+   const r=await remove(expected),action=expected.intentIdempotencyKey?"DELETE_INTENT":"DELETE";if(!verifyScope(r,expected)||r.tombstoned!==true||r.servingRevoked!==true||expected.intentIdempotencyKey&&r.intentIdempotencyKey!==expected.intentIdempotencyKey||await verifyReceipt({receipt:r,expected,action})!==true)fail();return r;
   }
  });
 }
 
-export function bindResourcePrivateStorage420(config,bindings,readers){
+
+// Application-level authenticated encryption: Resource commits to ciphertext,
+// while the workspace independently checks the original provider byte digest.
+// Domain-separated per-project key and content/intent-bound nonce preserve
+// idempotent writes across process restarts without nonce reuse for different bytes.
+export function createEncryptedResourceStorage420({storage,key}){
+ if(!Buffer.isBuffer(key)||key.length!==32||key.every(x=>x===0)||storage?.canonicalPrivateStorage!==true)fail();
+ const master=Buffer.from(key),mac=(label,v)=>createHmac("sha256",master).update(label+"\\0"+canonicalJson420(v)).digest();
+ const scope=x=>[x.accountRef,x.projectId],derive=x=>mac("420hz-resource-project-key-v1",scope(x));
+ const aad=(x,integrity,bytes)=>Buffer.from(canonicalJson420(["420hz-resource-ciphertext-v1",...scope(x),integrity,bytes]));
+ return Object.freeze({canonicalPrivateStorage:true,encrypted:true,checkReady:()=>storage.checkReady(),
+  async put(x){
+   const body=Buffer.from(x.content),integrity=digest(body),bytes=body.length;
+   if(!bytes||bytes>33554400)fail();
+   const iv=mac("420hz-resource-object-nonce-v1",[...scope(x),x.idempotencyKey,x.kind,x.label??null,x.expiresAt??null,integrity]).subarray(0,12);
+   const enc=createCipheriv("aes-256-gcm",derive(x),iv);enc.setAAD(aad(x,integrity,bytes));
+   const ciphertext=Buffer.concat([iv,enc.update(body),enc.final(),enc.getAuthTag()]);
+   const stored=await storage.put({...x,content:ciphertext});
+   return {storageRef:stored.storageRef,integrity,bytes,ciphertext:{integrity:stored.integrity,bytes:stored.bytes}};
+  },
+  async get(x){
+   if(!x.ciphertext||!/^sha256:[0-9a-f]{64}$/.test(x.ciphertext.integrity)||x.ciphertext.bytes!==x.bytes+28)fail();
+   const stored=await storage.get({...x,integrity:x.ciphertext.integrity,bytes:x.ciphertext.bytes});
+   const b=stored.content;let body;
+   try{const dec=createDecipheriv("aes-256-gcm",derive(x),b.subarray(0,12));dec.setAAD(aad(x,x.integrity,x.bytes));dec.setAuthTag(b.subarray(-16));body=Buffer.concat([dec.update(b.subarray(12,-16)),dec.final()]);}catch{fail()}
+   if(body.length!==x.bytes||digest(body)!==x.integrity)fail();
+   return {metadata:{...stored.metadata,integrity:x.integrity,bytes:x.bytes},content:body};
+  },
+  delete:x=>storage.delete(x),revokeIntent:x=>storage.revokeIntent(x),
+  async has(x){try{await this.get(x);return true}catch{return false}}
+ });
+}
+
+export function bindResourcePrivateStorage420(config,bindings,readers,key){
  if(!config.production)return bindings;
  const authority=bindings.resourceStorageAuthority;
  const transport=createResourceStorageTransport420({port:bindings.resourceStoragePort,reader:readers?.storage,authority});
- const storage=createResourcePrivateStorage420({config,transport,authority});
+ const storage=createEncryptedResourceStorage420({storage:createResourcePrivateStorage420({config,transport,authority}),key});
  const deps=bindings.domainDependencies,ready=need(deps,"checkReady");
  return Object.freeze({...bindings,domainDependencies:Object.freeze({...deps,privateStorage:storage,checkReady:async c=>await ready(c)===true&&await storage.checkReady()})});
 }

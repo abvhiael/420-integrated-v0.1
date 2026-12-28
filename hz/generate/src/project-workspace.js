@@ -173,7 +173,7 @@ export class ProjectWorkspace420 {
     const artifacts=[];
     for(const [i,{source,body}] of pending.entries()){
       const stored=await this.storage.put({accountRef:actorRef,projectId,kind:source.kind,label:source.label,content:body,idempotencyKey:"hzartifact:"+digest420([takeId,i])});
-      artifacts.push({...artifactFromProvider(source),storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,storageClass:"HZ_PRIVATE_PRIMARY"});
+      artifacts.push({...artifactFromProvider(source),storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,...(stored.ciphertext?{ciphertext:stored.ciphertext}:{}),storageClass:"HZ_PRIVATE_PRIMARY"});
     }
     for(const a of artifacts){p.storageRefs.add(a.storageRef);p.usage.privatePrimaryBytes+=a.bytes;p.usage.objectCount++;}
     const take={takeId,jobId:job.jobId,requestDigest:job.requestDigest,status:"COMPLETE",createdAt:this.now(),saved:false,selected:false,favorite:false,artifacts,retentionExpiresAt:this.now()+30*DAY,failureCode:null};
@@ -193,7 +193,7 @@ export class ProjectWorkspace420 {
   async readArtifact(projectId,actorRef,takeId,index){
     const p=this.#project(projectId,actorRef),t=this.#take(p,takeId),a=t.artifacts[index];
     if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=this.now()||t.retentionExpiresAt!==null&&t.retentionExpiresAt<=this.now()&&!t.saved&&!t.favorite&&!t.selected||!a?.storageRef)throw new GenerationError420("INVALID_REQUEST","artifact unavailable");
-    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:a.storageRef,integrity:a.integrity,bytes:a.bytes});
+    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:a.storageRef,integrity:a.integrity,bytes:a.bytes,ciphertext:a.ciphertext});
     return {kind:a.kind,label:a.label,integrity:a.integrity,bytes:a.bytes,contentBase64:x.content.toString("base64")};
   }
   async exportPrivate(projectId,actorRef,idempotencyKey){
@@ -204,13 +204,13 @@ export class ProjectWorkspace420 {
     const payload={schemaVersion:1,project:projectSummary(p),versions:[...p.versions.values()],takes:[...p.takes.values()],canonicalRefsOnly:true,secretsIncluded:false,createdAt:now,expiresAt:now+DAY};
     const body=Buffer.from(JSON.stringify(payload));this.#assertQuota(p,body.length);
     const stored=await this.storage.put({accountRef:actorRef,projectId,kind:"EXPORT",label:"project-export",content:body,idempotencyKey:exportId,expiresAt:now+DAY});
-    const e={exportId,projectId,ownerRef:actorRef,storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,createdAt:now,expiresAt:now+DAY};
+    const e={exportId,projectId,ownerRef:actorRef,storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,...(stored.ciphertext?{ciphertext:stored.ciphertext}:{}),createdAt:now,expiresAt:now+DAY};
     this.exports.set(exportId,e);return clone(e);
   }
   async readPrivateExport(projectId,actorRef,exportId){
     const p=this.#project(projectId,actorRef);if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=this.now())throw new GenerationError420("INVALID_REQUEST","export unavailable");const e=this.exports.get(exportId);
     if(!e||e.projectId!==projectId||e.ownerRef!==actorRef||e.expiresAt<=this.now())throw new GenerationError420("INVALID_REQUEST","export unavailable");
-    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:e.storageRef,integrity:e.integrity,bytes:e.bytes});
+    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:e.storageRef,integrity:e.integrity,bytes:e.bytes,ciphertext:e.ciphertext});
     return JSON.parse(x.content.toString("utf8"));
   }
   async deletePrivate(projectId,actorRef){
@@ -218,18 +218,19 @@ export class ProjectWorkspace420 {
     for(const [id,e] of this.exports)if(e.projectId===projectId){p.storageRefs.add(e.storageRef);this.exports.delete(id);}
     const deletedAt=this.now();
     this.deletedProjectIds.add(projectId);
-    this.projects.set(projectId,{projectId,ownerRef:actorRef,status:"DELETED",deletedAt,tombstone:true,storageRefs:p.storageRefs,usage:p.usage});
+    this.projects.set(projectId,{projectId,ownerRef:actorRef,status:"DELETED",deletedAt,tombstone:true,storageRefs:p.storageRefs,cleanupIntents:p.pendingStorage?.intentKeys??[],usage:p.usage});
     return {projectId,deletedAt,tombstoned:true,servingRevoked:true,indexingRevoked:true,cleanupPending:p.storageRefs.size>0};
   }
   async sweepPrivate(){
     const now=this.now();let removed=0;
     for(const p of [...this.projects.values()]){
       if(p.status==="DELETED"){
+        for(const idempotencyKey of p.cleanupIntents??[])await this.storage.revokeIntent({accountRef:p.ownerRef,projectId:p.projectId,idempotencyKey});
         for(const ref of p.storageRefs)await this.storage.delete({accountRef:p.ownerRef,projectId:p.projectId,storageRef:ref});
         this.projects.delete(p.projectId);removed++;continue;
       }
-      if(p.pendingStorage)continue;
       if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=now){await this.deletePrivate(p.projectId,p.ownerRef);removed++;continue;}
+      if(p.pendingStorage)continue;
       if(p.status==="ACTIVE"&&p.lastActivityAt+365*DAY<=now)this.archive(p.projectId,p.ownerRef);
       for(const [id,t] of p.takes)if(t.retentionExpiresAt!==null&&t.retentionExpiresAt<=now&&!t.saved&&!t.favorite&&!t.selected){
         for(const a of t.artifacts)if(a.storageRef){await this.storage.delete({accountRef:p.ownerRef,projectId:p.projectId,storageRef:a.storageRef});p.storageRefs.delete(a.storageRef);const k=p.status==="ARCHIVED"?"archivedBytes":"privatePrimaryBytes";p.usage[k]-=a.bytes;p.usage.objectCount--;}

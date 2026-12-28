@@ -138,6 +138,7 @@ export class CanonicalComputeGenerationProvider420 extends ComputeMarketGenerati
   // A local timeout is not a canonical expiry/refund. Funded jobs remain
   // observable until real terminal evidence, including residual refunds.
   if(success.has(o.status)){
+   if(job.privateRevoked===true){next.state="SUCCEEDED";next.outputManifest=null;next.lastError=null;return next;}
    if(job.request.referenceAudio&&generation.verifyReferenceRights({actor:job.actor,proof:job.rightsProof,scope:"GENERATION_REFERENCE",action:"RESULT",resource:job.request.referenceAudio.sourceRecordingId,storageRef:job.request.referenceAudio.storageRef,authorizationRef:job.request.referenceAudio.authorizationRef,requestDigest:job.requestDigest,jobId:job.jobId,at:now})!==true){next.state="FAILED";next.outputManifest=null;next.lastError={code:"REFERENCE_AUDIO_NOT_AUTHORIZED",retryable:false};return next}
    try{next.outputManifest=await this.compute.result(binding.expected,o,this);next.state="SUCCEEDED";next.lastError=null}catch(e){next.state="FAILED";next.outputManifest=null;next.lastError={code:e.code??"PROVIDER_UNAVAILABLE",retryable:false,providerCode:"RESULT_UNAVAILABLE_OR_UNVERIFIED"};next.executionEvidence={...next.executionEvidence,resultVerificationPending:true};}
   }else if(o.status==="CANCELLED"||failure.has(o.status)){

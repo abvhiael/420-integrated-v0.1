@@ -324,6 +324,20 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   const r=await c.query("SELECT request_key FROM hz_runtime_receipt WHERE namespace=$1 AND resource_scope=$2 AND state='IN_DOUBT'",[ns,scope(ctx)]);
   if(r.rowCount)fail(409,"RECONCILIATION_REQUIRED");
  }
+ async function redactRevoked(c,state,projectId,actorRef){
+  const jobIds=[];
+  for(const j of state.jobs.values())if(j.projectId===projectId&&j.actor===actorRef){
+   jobIds.push(j.jobId);j.privateRevoked=true;j.request={mode:j.request?.mode??"VOCAL"};j.rightsProof=null;j.outputManifest=null;
+  }
+  const accountScope=scope({domain:"workspace",resourceRef:actorRef}),scopes=[accountScope,scope({domain:"workspace",resourceRef:projectId}),scope({domain:"generation",resourceRef:projectId}),...jobIds.map(resourceRef=>scope({domain:"generation",resourceRef}))];
+  const rows=(await c.query("SELECT request_key,material_digest,resource_scope,response FROM hz_runtime_receipt WHERE namespace=$1 AND state='DONE' AND resource_scope=ANY($2::text[])",[ns,scopes])).rows;
+  for(const r of rows){
+   const aad=r.request_key+":"+r.material_digest,prior=crypt.open(r.response,"receipt",aad);
+   if(r.resource_scope===accountScope&&prior.data?.projectId!==projectId||prior.data?.tombstoned===true)continue;
+   const safe={status:"REJECTED",source:prior.source,sourceVersion:prior.sourceVersion,data:{projectId,revoked:true}};
+   await c.query("UPDATE hz_runtime_receipt SET response=$3,updated_at=now() WHERE namespace=$1 AND request_key=$2",[ns,r.request_key,crypt.seal(safe,"receipt",aad)]);
+  }
+ }
  async function save(c,row,after){
   await persistRecords(c,row,after,crypt,key,ns);
  }
@@ -419,7 +433,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    for(const ctx of pending)try{
     await transaction(pool,async c=>{
      const row=await lockedState(c),p=row.state.workspace.projects.get(ctx.resourceRef);
-     if(!p||p.pendingStorage?.key!==ctx.key)return;
+     if(!p||p.status==="DELETED"||p.pendingStorage?.key!==ctx.key)return;
      const d=makeDomains(row.state,ctx,surfaces,dependencies),w=d.tx.workspace;
      const data=ctx.operation==="ingest"?await w.ingestGeneration(p.projectId,p.ownerRef,row.state.jobs.get(ctx.material.payload.jobId),d.tx.loadGenerationArtifact):await w.exportPrivate(p.projectId,p.ownerRef,ctx.material.idempotencyKey);
      delete p.pendingStorage;await save(c,row,d.snapshot());
@@ -428,7 +442,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    }catch{/* retain the durable claim for bounded retry */}
    return recovered;
   },
-  async sweepPrivate({surfaces}){return transaction(pool,async c=>{const row=await lockedState(c),d=makeDomains(row.state,{domain:"workspace",operation:"retention"},surfaces,dependencies);if(d.tx.workspace.storage.canonicalPrivateStorage!==true)fail(503,"DEPENDENCY_UNAVAILABLE");const n=await d.tx.workspace.sweepPrivate();await save(c,row,d.snapshot());return n})},
+  async sweepPrivate({surfaces}){return transaction(pool,async c=>{const row=await lockedState(c),d=makeDomains(row.state,{domain:"workspace",operation:"retention"},surfaces,dependencies);if(d.tx.workspace.storage.canonicalPrivateStorage!==true)fail(503,"DEPENDENCY_UNAVAILABLE");const priorProjects=[...row.state.workspace.projects.values()].filter(p=>p.status!=="DELETED").map(p=>({id:p.projectId,owner:p.ownerRef}));const n=await d.tx.workspace.sweepPrivate();const snapshot=d.snapshot();for(const x of priorProjects)if(snapshot.workspace.deletedProjectIds.has(x.id))await redactRevoked(c,snapshot,x.id,x.owner);await save(c,row,snapshot);return n})},
   async resetChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c);const removed=row.state.charts.history.size;row.state.charts.history.clear();await save(c,row,row.state);return removed})},
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
@@ -453,7 +467,13 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
       if(project.pendingStorage.key!==ctx.key||project.pendingStorage.materialDigest!==ctx.materialDigest)fail(409,"RECONCILIATION_REQUIRED");
       return null;
      }
-     project.pendingStorage={key:ctx.key,materialDigest:ctx.materialDigest,createdAt:Date.now(),context:ctx};
+     const intentKeys=ctx.operation==="export"?["hzexport:"+digest420([project.projectId,ctx.actorRef,ctx.material.idempotencyKey])]:(()=>{
+      const job=row.state.jobs.get(payload.jobId);
+      if(job.state!=="SUCCEEDED")return [];
+      const takeId="hztake:"+digest420({projectId:project.projectId,jobId:job.jobId,requestDigest:job.requestDigest,status:"COMPLETE"});
+      return (job.outputManifest?.artifacts??[]).map((_,i)=>"hzartifact:"+digest420([takeId,i]));
+     })();
+     project.pendingStorage={key:ctx.key,materialDigest:ctx.materialDigest,createdAt:Date.now(),context:ctx,intentKeys};
      await save(c,row,row.state);return null;
     });
     if(priorResult)return priorResult;
@@ -479,13 +499,14 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     else{if(existing)return decodeReceipt(existing,ctx,row.state);await fence(c,ctx)}
     const state=row.state;
     const project=state.workspace.projects.get(ctx.resourceRef);
-    if(ctx.mutation&&ctx.domain==="workspace"&&project?.pendingStorage&&project.pendingStorage.key!==ctx.key)fail(409,"RECONCILIATION_REQUIRED");
+    if(ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&project?.pendingStorage&&project.pendingStorage.key!==ctx.key)fail(409,"RECONCILIATION_REQUIRED");
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
     if(ctx.mutation){
      if(storageEffect){const project=domain.tx.workspace.projects.get(ctx.resourceRef);if(project)delete project.pendingStorage;}
-     await save(c,row,domain.snapshot());
+     const snapshot=domain.snapshot();if(ctx.domain==="workspace"&&ctx.operation==="delete")await redactRevoked(c,snapshot,ctx.resourceRef,ctx.actorRef);
+     await save(c,row,snapshot);
      // A failed/partial external response is not proof that the side effect did
      // not happen. Keep its durable fence until canonical reconciliation.
      if(!owner||["OK","ACCEPTED","PENDING"].includes(result.status)){await complete(c,ctx,owner,result);if(owner)await c.query("DELETE FROM hz_runtime_effect WHERE namespace=$1 AND request_key=$2",[ns,ctx.key]);}

@@ -86,7 +86,7 @@ export function createRegistry420(config,options,{fetcher=fetch}={}){
    if(words(genesisId,1)[0]!==word(0)||"0x"+words(descriptor,1)[0]!==options.descriptorHash)fail();
   }
   if(await codeHash(expected.ref,block)!=="0x"+registeredCode)fail();
-  return Object.freeze({id:request.id,ref:expected.ref,commitment:expected.commitment,version:expected.version,active:true,chainId:config.chainId,networkId:config.networkId});
+  return Object.freeze({id:request.id,ref:expected.ref,commitment:expected.commitment,version:expected.version,active:true,chainId:config.chainId,networkId:config.networkId,sourceCheckpoint:block.blockHash,manifestHash:"0x"+manifest,runtimeCodeHash:"0x"+registeredCode});
  }});
 }
 export function bindProductionRegistry(config,bindings,env){

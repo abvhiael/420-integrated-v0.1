@@ -321,18 +321,39 @@
     {
       "id": "HZ-R07",
       "title": "Database schema, persistence and distributed consistency",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "bb21e260c875838a15ae61d42b1518256b55f8cb",
+      "evidence": {
+        "archiveCommit": "5b2995b42fed19129ba46c90f98a658a58565299",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/5b2995b42fed19129ba46c90f98a658a58565299/qualification/71372cdba9eaf9a3c17d21eed0081aa920578172/closeout/RECEIPT.json",
+        "mergeCommit": "71372cdba9eaf9a3c17d21eed0081aa920578172",
+        "pr": 1880,
+        "initialRun": 52237639872,
+        "initialPassed": 12,
+        "initialFailed": 1,
+        "correctiveRun": 52237994432,
+        "correctivePassed": 2,
+        "correctiveFailed": 0,
+        "uniquePassingTests": 14,
+        "sourceBlobCount": 73,
+        "internalChecksums": 12,
+        "originalArchiveCommit": "631e7301c826efc4efb1cc7b7143afe1f132be90",
+        "scope": "Real PostgreSQL 16 local qualification of atomic normalized record migration, independent pool concurrent requests, transaction and replay enforcement, durable state and recovery, private projects, generation jobs and Compute bindings, publication journal, community state, award lifecycle and prize plans, separate projections, backup and fresh-schema restoration."
+      },
       "disposition": {
-        "status": "NEXT_ACTIVE_MILESTONE",
+        "status": "CLOSED_LOCAL_PERSISTENCE",
         "baseline": "a3df3f879793cf5e030684698c34f6bcd7995d60",
         "retainedEvidence": [
           "26600da76d6149c54bad03e7e3b360655bb9c425",
           "7c2c2d9df155c6e0926bc5d929bc8e317a69c1dd",
           "52880086d27412d2097de400ac00f4675ab91ff5"
         ],
-        "scope": "Original HZ-R07: durable transactional persistence for authoritative domain state; normalized schema, migrations, integrity/uniqueness constraints, indexes, atomic replay and revision/authorization enforcement, concurrent multi-instance execution, interrupted-operation recovery, backup/restore and separation of disposable projections. Existing single-row encrypted PostgreSQL driver is retained as qualified baseline, not commercial-scale R07 completion. Qualify only changed database and distributed-consistency behavior."
+        "scope": "Original HZ-R07: durable transactional persistence for authoritative domain state; normalized schema, migrations, integrity/uniqueness constraints, indexes, atomic replay and revision/authorization enforcement, concurrent multi-instance execution, interrupted-operation recovery, backup/restore and separation of disposable projections. Existing single-row encrypted PostgreSQL driver is retained as qualified baseline, not commercial-scale R07 completion. Qualify only changed database and distributed-consistency behavior.",
+        "acceptance": "No loss of committed state following restart; concurrent and multi-instance requests preserve uniqueness, authorization and transactional integrity.",
+        "implementation": "Per-record authenticated encryption and keyed identifiers; namespace-wide database serialization protects cross-domain consistency. Canonical row and projection roots verified. Original receipts and uncertain effects preserved; normalized v1 migration and encrypted backup/restore verified.",
+        "limitations": "Namespace-wide serialization and bounded records/backups are retained; no commercial-scale throughput claim. Canonical remote storage, Compute execution, Creative publication and prize payout authorities remain HZ-R09/R10/R11/R14; live activation is not claimed.",
+        "ciScope": "Only affected PostgreSQL qualification and targeted corrective tests. Temporary qualification and archive workflows excluded from PR. One unrelated BongGoggles verification triggered by new-branch ancestry; cancellation requested through exact-run workflow 52238767155, disposition recorded in closeout receipt. Future integration branch creation must start at current main with a single-parent scoped source commit. No ResourceProtocol or Resource 8A8 qualification.",
+        "mergeReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/5b2995b42fed19129ba46c90f98a658a58565299/qualification/71372cdba9eaf9a3c17d21eed0081aa920578172/closeout/RECEIPT.json"
       }
     },
     {
@@ -340,7 +361,12 @@
       "title": "Wallet, Identity and production authorization",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "NEXT_ACTIVE_MILESTONE",
+        "baseline": "71372cdba9eaf9a3c17d21eed0081aa920578172",
+        "scope": "Original HZ-R08 Wallet, Identity and production authorization. Preserve HZ-R06 and HZ-R07 qualified evidence; qualify only changed authorization boundaries. Actual unique-human awards eligibility remains HZ-R14."
+      }
     },
     {
       "id": "HZ-R09",
@@ -519,6 +545,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R07"
+    "nextActiveMilestone": "HZ-R08"
   }
 }

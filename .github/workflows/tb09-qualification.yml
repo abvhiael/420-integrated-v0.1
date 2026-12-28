@@ -79,7 +79,13 @@ jobs:
             webkit) job=161919004315 ;;
             *) exit 1 ;;
           esac
-          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$TB08_EVIDENCE/original-browser.log"
+          cp "qualification/tb09/original/$TB09_BROWSER.log" "$TB08_EVIDENCE/original-browser.log"
+          case "$TB09_BROWSER" in
+            chromium) expected=19f249f4585d85fd00bb8cfbe21a757b2e84603e ;;
+            firefox) expected=d44efdff4dfe1690664758ee4a7b9d6b4c1bd3fe ;;
+            webkit) expected=e9991f26e047f35fa1463b52197acf00964ae984 ;;
+          esac
+          test "$(git hash-object "$TB08_EVIDENCE/original-browser.log")" = "$expected"
           test "$(grep -c 'TB09 LAYOUT PASS' "$TB08_EVIDENCE/original-browser.log")" -eq 8
           grep -F "TB09 BROWSER PASS $TB09_BROWSER" "$TB08_EVIDENCE/original-browser.log"
           printf '%s\n' "Original run 52351194725; exact source d2b4aad85a661e9823173f355f35f8a802519d2c; job $job; no original screenshot archive because upload path was wrong." > "$TB08_EVIDENCE/original-source.txt"

@@ -10,6 +10,7 @@ COPY --chown=node:node hz/service/package-lock.json hz/service/package-lock.json
 COPY --chown=node:node hz/service/sql/ hz/service/sql/
 COPY --chown=node:node hz/service/src/ hz/service/src/
 COPY --chown=node:node contracts/config/predeploy/ProtocolRegistry-predeploy-state.json contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+COPY --chown=node:node contracts/config/creative-deployment-v1.json contracts/config/creative-deployment-v1.json
 WORKDIR /app/hz/service
 RUN npm ci --omit=dev --ignore-scripts && npm run build
 USER node

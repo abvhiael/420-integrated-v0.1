@@ -1,0 +1,48 @@
+name: HZ-R06 Creative authority adapter qualification
+on:
+  push:
+    branches: [implementation/hz-r06-creative]
+    paths:
+      - 'hz/service/**'
+      - '.github/workflows/hz-r06-creative.yml'
+permissions:
+  contents: read
+jobs:
+  creative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Qualify changed Registry and Creative reader only
+        run: |
+          set -o pipefail
+          mkdir -p hz-creative-evidence
+          npm --prefix hz/service run build 2>&1 | tee hz-creative-evidence/build.txt
+          node --test hz/service/test/registry.test.mjs hz/service/test/creative-reader.test.mjs 2>&1 | tee hz-creative-evidence/creative.txt
+      - name: Verify changed production package and startup rejection
+        run: |
+          set -o pipefail
+          docker build -f hz/service/Dockerfile -t hz-r06-creative:qualification . 2>&1 | tee hz-creative-evidence/container.txt
+          set +e
+          docker run --rm hz-r06-creative:qualification > hz-creative-evidence/unsafe-start.txt 2>&1
+          code=$?
+          set -e
+          test "$code" -eq 1
+          grep -q 'startup rejected' hz-creative-evidence/unsafe-start.txt
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p hz-creative-evidence
+          git rev-parse HEAD > hz-creative-evidence/source-sha.txt
+          (cd hz-creative-evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r06-creative-${{ github.sha }}
+          path: hz-creative-evidence/

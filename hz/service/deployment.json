@@ -34,11 +34,13 @@
       "HZ_SERVICE_REF",
       "HZ_SERVICE_DESCRIPTOR_HASH",
       "HZ_DATABASE_URL",
-      "HZ_STATE_KEY"
+      "HZ_STATE_KEY",
+      "HZ_CREATIVE_BINDINGS_JSON"
     ],
     "registryAnchorSource": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
     "migration": "npm run migrate",
-    "persistence": "PostgreSQL encrypted application-owned state and idempotency receipt transactions; single namespace row lock; externally uncertain effects fenced"
+    "persistence": "PostgreSQL encrypted application-owned state and idempotency receipt transactions; single namespace row lock; externally uncertain effects fenced",
+    "creativeAuthority": "Finalized direct Creative Registry extension and 20 active module code/manifest checks"
   },
   "authority": "Built-in read-only Registry discovery and concrete route composition; requires an operator-qualified durable domain transaction driver, authority adapters and playback/worker bindings. No live deployment asserted.",
   "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"

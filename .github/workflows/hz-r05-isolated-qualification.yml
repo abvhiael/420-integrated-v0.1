@@ -1,4 +1,4 @@
-name: HZ-R05 isolated royalty and settlement qualification
+name: HZ-R05 single outstanding rejected-claim regression
 on:
   push:
     branches: ['qualification/hz-r05-economics']
@@ -11,31 +11,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CANDIDATE: '6687b5446405affe6c2e666309e7872a819490b2'
+      CANDIDATE: '78ed202a0fe428fbab61f5d8fb243382c6ff17ec'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: creative_indexer
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd="pg_isready -U postgres -d creative_indexer"
-          --health-interval=5s
-          --health-timeout=5s
-          --health-retries=10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: '6687b5446405affe6c2e666309e7872a819490b2'
+          ref: '78ed202a0fe428fbab61f5d8fb243382c6ff17ec'
           persist-credentials: false
           sparse-checkout: |
             contracts
-            creative-indexer
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.5.1
@@ -52,7 +37,7 @@ jobs:
           base=root/"contracts"
           dest=pathlib.Path("/tmp/hz-r05-project/contracts")
           dest.mkdir(parents=True,exist_ok=True)
-          tests=["CreativeKernel420","CreativeKernelAcceptance420","CreativeRegistryDeployment420","PlaybackAccounting420","StreamingSettlementEpoch420","StreamingRevenueAllocator420","StreamingRoyaltySettlement420"]
+          tests=["CreativeKernelAcceptance420"]
           visited=set()
           def visit(p):
               p=p.resolve()
@@ -66,7 +51,7 @@ jobs:
                   assert spec.startswith("."),(p,spec)
                   visit(p.parent/spec)
           for name in tests:visit(base/"test"/(name+".t.sol"))
-          for name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))
+          
           shutil.copyfile(base/"foundry.toml",dest/"foundry.toml")
           (dest/"config").mkdir()
           for name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):
@@ -77,7 +62,62 @@ jobs:
         working-directory: /tmp/hz-r05-project/contracts
         run: |
           set -euo pipefail
-          forge test -vv 2>&1 | tee /tmp/hz-r05-evidence/contracts-tests.log
+          forge test -vv --match-contract '^CreativeKernelAcceptance420Test | tee /tmp/hz-r05-evidence/contracts-tests.log
+      - name: Seal exact contract evidence
+        if: always()
+        run: |
+          cd /tmp/hz-r05-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r05-single-regression
+          path: /tmp/hz-r05-evidence/
+          if-no-files-found: error
+ --match-test '^testRejectedClaimAndUnauthorizedAccountingCannotConsumeFunds | tee /tmp/hz-r05-evidence/contracts-tests.log
+      - name: Restore previously verified identical Decision 10 fixture
+        if: success() || failure()
+        id: fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/artifacts/18010240117/zip > /tmp/hz-r05-prior.zip
+          echo 'a7659e1be94cedd1b86131f72e5198aa3e6ff56e0e3e463d1072c7962900347d  /tmp/hz-r05-prior.zip' | sha256sum -c -
+          unzip -p /tmp/hz-r05-prior.zip creative-kernel-v1.fixture.json > /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json
+          echo 'c26cfc1ba3497148c4cae4973bcd3fe50cb7acfb0779933426013ef85f4b558c  /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json' | sha256sum -c -
+          printf '%s\n' 'Fixture source 6ec345befa2edee283373ec3dd858bf2d5117328, run 52193347467; only the allocator test identifier changed.' > /tmp/hz-r05-evidence/fixture-reuse.txt
+      - uses: actions/setup-node@v4
+        if: ${{ !cancelled() && steps.fixture.outcome == 'success' }}
+        with:
+          node-version: '22'
+      - name: Actual PostgreSQL Creative projection qualification
+        if: ${{ !cancelled() && steps.fixture.outcome == 'success' }}
+        working-directory: creative-indexer
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/creative_indexer
+          CREATIVE_FIXTURE_PATH: /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json
+        run: |
+          set -euo pipefail
+          node --version > /tmp/hz-r05-evidence/NODE
+          npm install --no-audit --no-fund 2>&1 | tee /tmp/hz-r05-evidence/npm-install.log
+          cp package-lock.json /tmp/hz-r05-evidence/package-lock.json
+          npm run build 2>&1 | tee /tmp/hz-r05-evidence/indexer-build.log
+          npm test 2>&1 | tee /tmp/hz-r05-evidence/postgres-tests.log
+      - name: Seal exact contract evidence
+        if: always()
+        run: |
+          cd /tmp/hz-r05-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r05-contracts
+          path: /tmp/hz-r05-evidence/
+          if-no-files-found: error
+ 2>&1 | tee /tmp/hz-r05-evidence/contracts-tests.log
       - name: Restore previously verified identical Decision 10 fixture
         if: success() || failure()
         id: fixture

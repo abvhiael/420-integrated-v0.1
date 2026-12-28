@@ -130,7 +130,7 @@ function unpackRows(rows,crypt,key,ns,meta){
   else if(v instanceof Set){if(value!==true||v.has(id))fail(503,"INTEGRITY_MISMATCH");v.add(id)}
   else if(Array.isArray(v)){if(id!==String(v.length))fail(503,"INTEGRITY_MISMATCH");v.push(value)}
   else{if(id!=="value"||positions.get(collection)!==1)fail(503,"INTEGRITY_MISMATCH");const [d,n]=collection.split(".");state[d][n]=value}
-  row.entry=entry;
+  row.entry=clone(entry);
  }
  if(positions.get("community.sequence")!==1)fail(503,"INTEGRITY_MISMATCH");
  return validateState(state);

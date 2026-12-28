@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "deployment": "c73d9986-78b2-402f-9db2-928ac2977774",
+    "url": "https://c73d9986.bonggoggles.pages.dev",
+    "source": "c23a616ea8757526429cc625e503a69aff3f1a2a",
+    "domains": [
+      "bonggoggles.pages.dev",
+      "bonggoggles.420integrated.org"
+    ],
+    "productionBranch": "main",
+    "environmentNames": [
+      "BG_ACCOUNT_SOCIAL_ACTIVATION",
+      "BG_BACKGAMMON_ACTIVATION",
+      "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+      "BG_GO_ACTIVATION",
+      "BG_HEARTS_ACTIVATION",
+      "BG_HEARTS_RELEASE_AUTHORIZATION",
+      "BG_SOCIAL_API_URL",
+      "NODE_VERSION"
+    ]
+  },
+  "source": "76d93e02040b22dae26bf13798dc075381d63b1a",
+  "previousFiles": 2225,
+  "files": 2235,
+  "changed": [
+    "core/games-ui.js",
+    "core/tarabish-release.js",
+    "games/tarabish/ai.mjs",
+    "games/tarabish/engine.mjs",
+    "games/tarabish/online/index.html",
+    "games/tarabish/play/art.mjs",
+    "games/tarabish/play/entry.mjs",
+    "games/tarabish/play/index.html",
+    "games/tarabish/play/local-session.mjs",
+    "games/tarabish/play/rules.html",
+    "games/tarabish/play/table.css",
+    "games/tarabish/play/table.mjs"
+  ],
+  "removed": [],
+  "unchanged": 2223,
+  "unrelatedDifferences": 0,
+  "art": {
+    "sourceCount": 94,
+    "count": 90,
+    "total": 9783558
+  }
+}

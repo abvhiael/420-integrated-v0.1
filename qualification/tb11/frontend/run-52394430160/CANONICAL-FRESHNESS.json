@@ -1,0 +1,46 @@
+{
+  "pinned": {
+    "deployment": "c73d9986-78b2-402f-9db2-928ac2977774",
+    "url": "https://c73d9986.bonggoggles.pages.dev",
+    "source": "c23a616ea8757526429cc625e503a69aff3f1a2a",
+    "domains": [
+      "bonggoggles.pages.dev",
+      "bonggoggles.420integrated.org"
+    ],
+    "productionBranch": "main",
+    "environmentNames": [
+      "BG_ACCOUNT_SOCIAL_ACTIVATION",
+      "BG_BACKGAMMON_ACTIVATION",
+      "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+      "BG_GO_ACTIVATION",
+      "BG_HEARTS_ACTIVATION",
+      "BG_HEARTS_RELEASE_AUTHORIZATION",
+      "BG_SOCIAL_API_URL",
+      "NODE_VERSION"
+    ]
+  },
+  "observed": {
+    "deployment": "c73d9986-78b2-402f-9db2-928ac2977774",
+    "url": "https://c73d9986.bonggoggles.pages.dev",
+    "source": "c23a616ea8757526429cc625e503a69aff3f1a2a",
+    "domains": [
+      "bonggoggles.pages.dev",
+      "bonggoggles.420integrated.org"
+    ],
+    "productionBranch": "main",
+    "environmentNames": [
+      "BG_ACCOUNT_SOCIAL_ACTIVATION",
+      "BG_BACKGAMMON_ACTIVATION",
+      "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+      "BG_GO_ACTIVATION",
+      "BG_HEARTS_ACTIVATION",
+      "BG_HEARTS_RELEASE_AUTHORIZATION",
+      "BG_SOCIAL_API_URL",
+      "NODE_VERSION"
+    ]
+  },
+  "canonicalChanged": false,
+  "canonicalWitnesses": 14,
+  "publicationAllowed": false,
+  "recheckRequiredBeforePublication": true
+}

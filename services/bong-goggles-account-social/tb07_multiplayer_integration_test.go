@@ -6,6 +6,8 @@ import (
  "bytes"
  "context"
  "encoding/json"
+ "errors"
+ "sync"
  "net/http"
  "testing"
  "os"
@@ -88,3 +90,30 @@ func TestTB07AuthenticatedPostgresCompositionMatrix(t *testing.T){
 }
 var _ = time.Second
 var _ = tb.RulesVersion
+
+func TestTB07ConcurrentAuthenticatedActions(t *testing.T){
+ if os.Getenv("ACCOUNT420_TEST_DSN")==""{t.Fatal("PostgreSQL required")}
+ store,h,host,peer,broker:=bg81IsolatedFixture(t,"198.51.100.211")
+ third:=bc05Login(t,h,broker,extraThird,"198.51.100.212")
+ fourth:=bc05Login(t,h,broker,tb07Fourth,"198.51.100.213")
+ outsider:=bc05Login(t,h,broker,tb07Outsider,"198.51.100.214")
+ cookies:=[]*http.Cookie{host,peer,third,fourth};subjects:=[]string{memberA,memberB,extraThird,tb07Fourth}
+ a:=tb07Service(t,store,h);ctx:=context.Background()
+ room:=tb07Public(t,store,h,cookies,15,false,subjects,outsider);m:=bc06Start(t,h,host,room.ID)
+ var raw json.RawMessage;if e:=store.DB.QueryRow("SELECT engine_state FROM bg_account_social.classic_sessions WHERE id=$1",m.ID).Scan(&raw);e!=nil{t.Fatal(e)}
+ seat:=*m.TurnSeat;legal,e:=a.LegalActions(raw,seat);if e!=nil||len(legal)<1{t.Fatal("legal",e)}
+ // Invalid card and foreign actor must not consume a version.
+ if _,e=h.Sessions.Act(ctx,subjects[seat],m.ID,ClassicSessionAction{Action:"move",ExpectedSequence:m.Sequence+1,RequestID:bc06ActionID(t),Move:json.RawMessage(`{"type":"play","card":"XX"}`)});e==nil{t.Fatal("invalid command accepted")}
+ if _,e=h.Sessions.Act(ctx,subjects[(seat+1)%4],m.ID,ClassicSessionAction{Action:"move",ExpectedSequence:m.Sequence+1,RequestID:bc06ActionID(t),Move:legal[0]});e==nil{t.Fatal("wrong seat accepted")}
+ requests:=[]ClassicSessionAction{{Action:"move",ExpectedSequence:m.Sequence+1,RequestID:bc06ActionID(t),Move:legal[0]},{Action:"move",ExpectedSequence:m.Sequence+1,RequestID:bc06ActionID(t),Move:legal[0]}}
+ var wg sync.WaitGroup;start:=make(chan struct{});results:=make(chan error,2)
+ for _,x:=range requests{wg.Add(1);go func(action ClassicSessionAction){defer wg.Done();<-start;_,e:=h.Sessions.Act(ctx,subjects[seat],m.ID,action);results<-e}(x)}
+ close(start);wg.Wait();close(results)
+ successes,conflicts:=0,0
+ for e:=range results{if e==nil{successes++}else if errors.Is(e,ErrConflict){conflicts++}else{t.Fatal("unexpected race error",e)}}
+ if successes!=1||conflicts!=1{t.Fatal("race",successes,conflicts)}
+ end:=tb07Get(t,h,host,m.ID);if end.Sequence!=m.Sequence+1{t.Fatal("double mutation")}
+ var count int;if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_rule_moves WHERE session_id=$1",m.ID).Scan(&count);e!=nil||count!=1{t.Fatal("journal",count,e)}
+ if e=h.Sessions.VerifyRules(ctx,m.ID);e!=nil{t.Fatal(e)}
+ t.Log("TB07 CONCURRENT ACTION PASS")
+}

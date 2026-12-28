@@ -1,0 +1,102 @@
+name: TB-08 targeted social and catalogue qualification
+on:
+  push:
+    branches: [implementation/tb-08-social]
+    paths: ['.github/workflows/tb08-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  social:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tb08
+          POSTGRES_PASSWORD: tb08_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U tb08 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://tb08:tb08_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Confirm scope and compile focused implementation
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/tb08-social
+          git rev-parse HEAD > evidence/tb08-social/SOURCE
+          git diff --check 19a294e38c4311064e8784875ae14e65e5a12805 HEAD
+          git diff --name-only 19a294e38c4311064e8784875ae14e65e5a12805 HEAD > evidence/tb08-social/changed-paths.txt
+          git diff --exit-code 19a294e38c4311064e8784875ae14e65e5a12805 HEAD -- packages/tarabish/engine.mjs packages/tarabish/ai.mjs packages/tarabish/*.go services/bong-goggles-account-social/classic_tarabish.go
+          go build ./cmd/bong-goggles-social
+      - name: Tarabish social grants, history, moderation and rematch
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestTB08(SettledStatistics|SocialHistoryModeration|ModerationGrants)$' 2>&1 | tee evidence/tb08-social/social.log
+      - name: Record evidence checksums
+        if: always()
+        run: cd evidence/tb08-social && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb08-social-${{ github.sha }}
+          path: evidence/tb08-social/
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tb08
+          POSTGRES_PASSWORD: tb08_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U tb08 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://tb08:tb08_ci@localhost:5432/account420_test?sslmode=disable
+      TB08_DIST: ${{ runner.temp }}/tb08-dist
+      TB08_EVIDENCE: ${{ github.workspace }}/evidence/tb08-browser
+      TB08_PLAYWRIGHT: ${{ runner.temp }}/tb08-tools/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated publication and browser dependencies
+        run: |
+          mkdir -p "$TB08_EVIDENCE"
+          git rev-parse HEAD > "$TB08_EVIDENCE/SOURCE"
+          npm ci --prefix bong-goggles/web --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/tb08-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node "$RUNNER_TEMP/tb08-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Validate actual restricted catalogue publication
+        run: |
+          set -euo pipefail
+          node --check bong-goggles/web/core/tarabish-online.js
+          node bong-goggles/web/scripts/qualify-tb08-publication.mjs 2>&1 | tee "$TB08_EVIDENCE/publication.log"
+      - name: Browser against authenticated Go and PostgreSQL service
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB08BrowserRestrictedSocial$' 2>&1 | tee "$TB08_EVIDENCE/browser.log"
+      - name: Record evidence checksums
+        if: always()
+        run: cd "$TB08_EVIDENCE" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb08-browser-${{ github.sha }}
+          path: evidence/tb08-browser/

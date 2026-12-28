@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "tarabish-cb-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    42,
+    123456,
+    4294967295
+  ],
+  "matchSeeds": [
+    1,
+    2,
+    3,
+    4,
+    42,
+    99,
+    100,
+    12345
+  ],
+  "maxHands": [
+    [
+      "HJ",
+      "HQ",
+      "HK",
+      "HA",
+      "C10",
+      "CJ",
+      "CQ",
+      "CK",
+      "CA"
+    ],
+    [
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "DJ",
+      "DQ",
+      "DK",
+      "DA"
+    ],
+    [
+      "H6",
+      "H7",
+      "H8",
+      "H9",
+      "H10",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    [
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "SJ",
+      "SQ",
+      "SK",
+      "SA"
+    ]
+  ],
+  "settlements": [
+    {
+      "id": "requested-made",
+      "raw": [
+        97,
+        65
+      ],
+      "callerTeam": 0,
+      "award": [
+        97,
+        65
+      ],
+      "outcome": "made"
+    },
+    {
+      "id": "requested-bate",
+      "raw": [
+        72,
+        90
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        162
+      ],
+      "outcome": "bate"
+    },
+    {
+      "id": "requested-half",
+      "raw": [
+        81,
+        81
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        81
+      ],
+      "outcome": "half-bate"
+    },
+    {
+      "id": "requested-made-bonuses",
+      "raw": [
+        132,
+        100
+      ],
+      "callerTeam": 0,
+      "award": [
+        132,
+        100
+      ],
+      "outcome": "made"
+    },
+    {
+      "id": "requested-bate-bonuses",
+      "raw": [
+        102,
+        130
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        232
+      ],
+      "outcome": "bate"
+    },
+    {
+      "id": "requested-half-bella",
+      "raw": [
+        91,
+        91
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        91
+      ],
+      "outcome": "half-bate"
+    }
+  ]
+}

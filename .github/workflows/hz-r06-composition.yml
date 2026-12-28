@@ -14,21 +14,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
       - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
       - name: Verify retained Registry evidence applicability
         id: scope
-        env:
-          GH_${{ github.token }}: TOKEN
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/compare/f19ededa017bbea4f0eb5333d4a730a8ef7db663...$GITHUB_SHA" > /tmp/hz-r06-composition-diff.json
           python3 - <<'PY'
-          import json,os
-          r=json.load(open("/tmp/hz-r06-composition-diff.json"))
+          import os,subprocess
+          base="f19ededa017bbea4f0eb5333d4a730a8ef7db663"
           allowed={"hz/service/src/host.mjs","hz/service/src/domains.mjs","hz/service/test/domains.test.mjs","hz/service/README.md",".github/workflows/hz-r06-composition.yml"}
-          ok=r["merge_base_commit"]["sha"]=="f19ededa017bbea4f0eb5333d4a730a8ef7db663" and len(r["files"])<300 and all(f["filename"] in allowed and f["status"] in ("added","modified") for f in r["files"])
+          ancestor=subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"],capture_output=True).returncode==0
+          paths=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines()) if ancestor else set()
+          ok=ancestor and paths<=allowed
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("retained="+str(ok).lower()+"\n")
           PY
       - name: Qualify changed Registry and route composition only
@@ -59,6 +61,7 @@ jobs:
       - name: Seal exact source evidence
         if: always()
         run: |
+          mkdir -p hz-r06-evidence
           git rev-parse HEAD > hz-r06-evidence/source-sha.txt
           (cd hz-r06-evidence && sha256sum *.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

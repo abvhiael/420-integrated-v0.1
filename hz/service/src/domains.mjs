@@ -18,7 +18,7 @@ const boolean=v=>{if(typeof v!=="boolean")fail(400,"INVALID_ARGUMENT");return v}
 const ref=v=>{if(!token(v))fail(400,"INVALID_ARGUMENT");return v};
 const accountResource=(r,a)=>{if(r!==a)fail(403,"FORBIDDEN")};
 const ownedJob=(g,id,actor)=>{const job=g.get(id);if(!job||job.actor!==actor)fail(404,"NOT_FOUND");return job};
-const jobView=j=>({jobId:j.jobId,state:j.state,requestDigest:j.requestDigest,createdAt:j.createdAt,updatedAt:j.updatedAt,deadlineAt:j.deadlineAt,provider:j.provider,quote:j.quote,outputManifest:j.outputManifest,lastError:j.lastError?{code:j.lastError.code,retryable:j.lastError.retryable}:null});
+const jobView=j=>({jobId:j.jobId,state:j.state,requestDigest:j.requestDigest,createdAt:j.createdAt,updatedAt:j.updatedAt,deadlineAt:j.deadlineAt,provider:j.provider,quote:j.quote,outputManifest:j.outputManifest,executionEvidence:j.executionEvidence??null,lastError:j.lastError?{code:j.lastError.code,retryable:j.lastError.retryable}:null});
 const jobStatus=j=>["SUBMITTED","RUNNING"].includes(j.state)?"PENDING":j.state==="FAILED"?"FAILED":"OK";
 const jobResult=j=>({status:jobStatus(j),data:jobView(j)});
 const ensure=(obj,Class,production=false)=>{

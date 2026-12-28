@@ -514,13 +514,50 @@
     {
       "id": "HZ-R10",
       "title": "Generate Studio and private workspace",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+      "evidence": {
+        "status": "CLOSED_ON_MAIN_INTEGRATION",
+        "pr": 1888,
+        "mergeCommit": "3220e6d51c371e9fcfc4b2dbf56eb6651507273d",
+        "qualifiedPrHead": "be7d3ea8add2e25df5b19f95176ad73bb00c2b17",
+        "qualifiedSource": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+        "archiveCommit": "1c11cf1e2ed9eb69ee0fa454a7c08f389309d469",
+        "targeted": {
+          "distinctPassed": 46,
+          "retainedUnaffected": 43,
+          "correctivePassed": 3,
+          "latestFailures": 0
+        },
+        "adversarial": {
+          "run": 52382594833,
+          "job": 162026664143,
+          "passed": 117,
+          "failed": 0,
+          "skipped": 0
+        },
+        "exactScopeRuns": [
+          52382594838,
+          52382594899,
+          52382594868,
+          52382594887
+        ],
+        "cancelledUnrelatedRuns": [
+          52382596868,
+          52382595023
+        ],
+        "cancellationRun": 52382957960,
+        "scope": "Repository-local HZ-R10 implementation and qualified private workspace; actual PostgreSQL, browser, generated audio, encrypted bytes, TLS retrieval and isolated independent signed Resource authority fixtures. No deployed operator-approved Resource placement or live Wallet/testnet claim.",
+        "limitations": "HZ-TN-02/03 retain live authority, binding and execution acceptance. HZ-F09/HZ-F17 shared owners retain outstanding live and other-domain scope. No claim of physical erasure of provider backups. GitHub aggregate unstable due to cancelled unrelated Resource runs; merge accepted.",
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r10-workspace-archive/pr-1888/RECEIPT.json"
+      },
       "disposition": {
-        "status": "ACTIVE",
+        "status": "CLOSED_REPOSITORY_LOCAL_QUALIFICATION",
         "baseline": "15e231aed835c9d1b9ee736107da05d1fea47ace",
-        "scope": "Original HZ-R10 Generate Studio and private workspace; qualify Resource Protocol private artifact upload, retrieval, integrity, owner/controller authorization, privacy/retention and application deletion, and address HZ-F09/HZ-F17 within original ownership. Preserve prior HZ-R07–R09 evidence. No production promotion."
+        "scope": "Original HZ-R10 Generate Studio and private workspace; qualify Resource Protocol private artifact upload, retrieval, integrity, owner/controller authorization, privacy/retention and application deletion, and address HZ-F09/HZ-F17 within original ownership. Preserve prior HZ-R07–R09 evidence. No production promotion.",
+        "implementation": "Authenticated service-backed Studio; owner/project-scoped draft, generation, actual audio/stem retrieval, version management, export/archive, encrypted private Resource custody, durable intent recovery, logical deletion/revocation and receipt redaction.",
+        "limitations": "HZ-TN-02/03 retain live authority, binding and execution acceptance. HZ-F09/HZ-F17 shared owners retain outstanding live and other-domain scope. No claim of physical erasure of provider backups. GitHub aggregate unstable due to cancelled unrelated Resource runs; merge accepted.",
+        "resourceAuthority": "Repository-owned canonical transport validates approved v1 plans, scoped grants, independent signed receipts, exact TLS readback and application revocation; qualification uses isolated independently signed authority and actual TLS, not deployed Resource placement or a production Wallet binding."
       }
     },
     {
@@ -528,7 +565,12 @@
       "title": "Canonical Register & Publish integration",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "ACTIVE",
+        "baseline": "3220e6d51c371e9fcfc4b2dbf56eb6651507273d",
+        "scope": "Original HZ-R11 canonical Register & Publish integration; preserve HZ-R01–R10 evidence and live gates."
+      }
     },
     {
       "id": "HZ-R12",
@@ -686,6 +728,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R10"
+    "nextActiveMilestone": "HZ-R11"
   }
 }

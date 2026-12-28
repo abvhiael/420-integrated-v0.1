@@ -429,7 +429,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
-  async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);return work(Object.freeze({read:viewer=>community.projection(viewer),allow:req=>community.projectionAllowed(req)}))})},
+  async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},
   async recoverPublications({limit=8}={}){
    if(!dependencies.canonicalPublication)return 0;
    if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");

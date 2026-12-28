@@ -37,7 +37,7 @@ export class HzCrossService420 {
    if(["RELEASE_PUBLISHED","AWARD_WON","PRIZE_SETTLEMENT_STATUS"].includes(x.type))explorer.push({objectId:x.objectId,type:x.type,commitment:x.commitment,sourceCheckpoint:checkpoint,status:x.status});
   }
   // Public Analytics never exposes a private audience or individual recording.
-  const pub=eligible.filter(publicEvent);
+  const pub=eligible.filter(x=>publicEvent(x)&&(!this.production||!["FOLLOW_ACTIVITY","COMMUNITY_ACTIVITY"].includes(x.type)||!x.recipientAccount));
   const aggregate={generation:{completed:pub.filter(x=>x.type==="GENERATION_COMPLETED").length,failed:pub.filter(x=>x.type==="GENERATION_FAILED").length},community:{activities:pub.filter(x=>["FOLLOW_ACTIVITY","COMMUNITY_ACTIVITY"].includes(x.type)).length},awards:{nominations:pub.filter(x=>x.type==="NOMINATION_RECEIVED").length,wins:pub.filter(x=>x.type==="AWARD_WON").length,prizeStatuses:pub.filter(x=>x.type==="PRIZE_SETTLEMENT_STATUS").length}};
   const result={checkpoint,notifications,search,explorer,publicAnalytics:aggregate,sourceStatus:"FINALIZED"};
   return {...clean(result),resultCommitment:hash(result)};

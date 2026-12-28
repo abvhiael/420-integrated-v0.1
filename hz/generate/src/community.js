@@ -42,6 +42,7 @@ export class CommunityStore420 {
   creator(id,viewer=null,interaction=false,presentation=false) { const x = this.source.creator(requireId(id)); if (this.moderation?.strictSources&&(!x||!this.accountOf(x)))throw Error("SOURCE_UNAVAILABLE"); if (!x || x.status !== "ACTIVE" || x.visibility !== "PUBLIC"||!this.allowed("CREATOR",id,{viewer,owner:this.accountOf(x)??id,interaction,presentation})) throw new Error("SOURCE_UNAVAILABLE"); return x; }
   recording(id, allowUnlisted = false, viewer=null, interaction=false, presentation=false) {
     const x = this.source.recording(requireId(id));
+    if(x?.creatorId){const creator=this.source.creator(x.creatorId);if(!creator||creator.status!=="ACTIVE"||creator.visibility!=="PUBLIC"||this.accountOf(x)&&this.accountOf(creator)&&this.accountOf(x)!==this.accountOf(creator))throw Error("SOURCE_UNAVAILABLE")}
     if(this.moderation?.strictSources&&(!x||!this.accountOf(x)&&!(x.creatorId&&this.accountOf(this.source.creator(x.creatorId)))))throw Error("SOURCE_UNAVAILABLE");
     if (!x || x.status !== "ACTIVE" || !["PUBLIC", ...(allowUnlisted ? ["UNLISTED"] : [])].includes(x.visibility) || x.rightsBlocked || !this.allowed("RECORDING",id,{viewer,owner:this.accountOf(x)??(x.creatorId?this.accountOf(this.source.creator(x.creatorId)):null),interaction,presentation}) || x.creatorId&&!this.allowed("CREATOR",x.creatorId,{viewer,owner:this.accountOf(this.source.creator(x.creatorId)),interaction,presentation})) throw new Error("SOURCE_UNAVAILABLE");
     return x;
@@ -49,7 +50,7 @@ export class CommunityStore420 {
   relation(map, session, id, enabled, kind) {
     const actor = this.actor(session); requireId(id);
     if(typeof enabled!=="boolean")throw Error("INVALID_ARGUMENT");
-    if(enabled){if (kind === "follow") this.creator(id,actor,true); else this.recording(id, true,actor,true);}
+    if(enabled){if(!this.allowed("ACCOUNT",actor,{viewer:actor,owner:actor,interaction:true}))throw Error("FORBIDDEN");if (kind === "follow") this.creator(id,actor,true); else this.recording(id, true,actor,true);}
     const key = JSON.stringify([actor,id]);
     const previous = map.get(key); if (previous?.enabled === enabled) return {...previous};
     const record = {actor,id,enabled,revision:(previous?.revision || 0)+1,kind};
@@ -107,7 +108,7 @@ export class CommunityStore420 {
   }
   notificationEligible(account,kind) {return this.preferences.get(account)?.[kind]===true;}
   share(session,recordingId,shareId) {
-    const actor=this.actor(session);this.recording(recordingId,true,actor,true);requireId(shareId);
+    const actor=this.actor(session);if(!this.allowed("ACCOUNT",actor,{viewer:actor,owner:actor,interaction:true}))throw Error("FORBIDDEN");this.recording(recordingId,true,actor,true);requireId(shareId);
     const old=this.shares.get(shareId);
     if(old) {if(old.actor!==actor||old.recordingId!==recordingId)throw new Error("IDEMPOTENCY_CONFLICT");return {...old};}
     const value={id:shareId,actor,recordingId};this.shares.set(shareId,value);return {...value};
@@ -177,7 +178,7 @@ export class CommunityStore420 {
     if(visibility!=="PUBLIC"||!["FOLLOW_ACTIVITY","COMMUNITY_ACTIVITY"].includes(type)||!Number.isSafeInteger(sourceRevision))return false;
     const event=this.projection(recipientAccount??null).activity.find(x=>x.sourceId===objectId&&x.sourceRevision===sourceRevision&&(creatorId??null)===(x.creatorId??null)&&(recordingId??null)===(x.recordingId??null));
     if(!event)return false;
-    if(recipientAccount){const k=event.type==="FOLLOW"?"follows":event.type==="PLAYLIST"?"playlists":null;if(!k||!this.notificationEligible(recipientAccount,k))return false}
+    if(recipientAccount&&!this.notifications(recipientAccount).some(n=>n.type===event.type&&n.id===event.id&&n.revision===event.revision))return false
     return true;
   }
   accountState(viewer){

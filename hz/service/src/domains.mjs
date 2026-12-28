@@ -50,6 +50,7 @@ function awardContext(actor,a){
 }
 const revised=(t,i,a)=>{const w=workspace(t),p=w.getProject(i.resourceRef,a);if(!token(i.expectedRevision)||p.versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return w};
 const community=t=>ensure(t.community,CommunityStore420,true);
+const playlistResult=(c,p,a)=>{try{return c.readPlaylist(p.id,{viewer:a})}catch{return {id:p.id,revision:p.revision,unavailable:true}}};
 const revision=i=>{if(typeof i.expectedRevision!=="string"||!/^\d{1,12}$/.test(i.expectedRevision)||Number(i.expectedRevision)<1)fail(400,"INVALID_ARGUMENT");return Number(i.expectedRevision)};
 const communityRevision=(store,s,i,cleanup=false)=>{if(store.owned(s,i.resourceRef,{cleanup}).revision!==revision(i))fail(409,"STALE_STATE")};
 const communityError=e=>{if(e.status)throw e;const code=e.message;const map={UNAUTHORIZED:[403,"FORBIDDEN"],SESSION_UNVERIFIED:[403,"FORBIDDEN"],FORBIDDEN:[403,"FORBIDDEN"],NOT_FOUND:[404,"NOT_FOUND"],SOURCE_UNAVAILABLE:[404,"NOT_FOUND"],STALE_REVISION:[409,"STALE_STATE"],PLAYLIST_EXISTS:[409,"CONFLICT"],DUPLICATE_RECORDING:[409,"CONFLICT"],IDEMPOTENCY_CONFLICT:[409,"REPLAY_DETECTED"],QUOTA_EXCEEDED:[429,"RATE_LIMITED"]};if(map[code])fail(...map[code]);if(/^(INVALID_|SELF_)/.test(code))fail(400,"INVALID_ARGUMENT");throw e};
@@ -114,10 +115,10 @@ const registry=Object.freeze({
   follow:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).follow(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
   favorite:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).favorite(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
   createPlaylist:{mutation:true,run:(t,i,a,actor)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","visibility","id"],["title","visibility","id"]);return {data:community(t).createPlaylist(communitySession(actor,a),{title:p.title,visibility:p.visibility,id:ref(p.id)})}}},
-  updatePlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["title","visibility"]);return {data:community(t).updatePlaylist(communitySession(actor,a),i.resourceRef,revision(i),p)}}},
-  addItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["recordingId","itemId"],["recordingId","itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i);return {data:c.addItem(s,i.resourceRef,ref(p.recordingId),ref(p.itemId))}}},
-  removeItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemId"],["itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i,true);return {data:c.removeItem(s,i.resourceRef,ref(p.itemId))}}},
-  reorderPlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemIds"],["itemIds"]);return {data:community(t).reorder(communitySession(actor,a),i.resourceRef,revision(i),p.itemIds)}}},
+  updatePlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["title","visibility"]);const c=community(t);return {data:playlistResult(c,c.updatePlaylist(communitySession(actor,a),i.resourceRef,revision(i),p),a)}}},
+  addItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["recordingId","itemId"],["recordingId","itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i);return {data:playlistResult(c,c.addItem(s,i.resourceRef,ref(p.recordingId),ref(p.itemId)),a)}}},
+  removeItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemId"],["itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i,true);return {data:playlistResult(c,c.removeItem(s,i.resourceRef,ref(p.itemId)),a)}}},
+  reorderPlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemIds"],["itemIds"]);const c=community(t);return {data:playlistResult(c,c.reorder(communitySession(actor,a),i.resourceRef,revision(i),p.itemIds),a)}}},
   deletePlaylist:{mutation:true,run:(t,i,a,actor)=>{fields(i.payload,[]);const s=communitySession(actor,a),c=community(t);communityRevision(c,s,i,true);return {data:c.deletePlaylist(s,i.resourceRef)}}},
   share:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["shareId"],["shareId"]);return {data:community(t).share(communitySession(actor,a),i.resourceRef,ref(p.shareId))}}},
   setPreferences:{mutation:true,run:(t,i,a,actor)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["follows","favorites","playlists"],["follows","favorites","playlists"]);return {data:community(t).preference(communitySession(actor,a),p)}}},

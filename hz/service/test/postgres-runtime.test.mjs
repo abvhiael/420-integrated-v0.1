@@ -9,6 +9,8 @@ import {AwardsDomain420} from "../../generate/src/awards.js";
 import {digest420} from "../../generate/src/schema.js";
 import {createHost420} from "../src/host.mjs";
 import {serialize} from "node:v8";
+import {localCompute420,owner} from "./local-compute-fixture.mjs";
+import {bindComputeDomain420,financialClosed420} from "../src/compute-execution.mjs";
 import {ComputeMarketGenerationProvider420,DeterministicDevelopmentComputeClient420} from "../../generate/src/compute-adapter.js";
 import {DeterministicMockGenerationProvider420} from "../../generate/src/provider.js";
 const url=process.env.HZ_TEST_DATABASE_URL;
@@ -277,4 +279,27 @@ test("R07 publication journal and nested ordered state survive restart without l
   await assert.rejects(write(r,"rollback",tx=>{tx.publication.attempts.get(requestId).status="PUBLISHED";throw Error("rollback")}),/rollback/);
   assert.equal((await read(r2)).data.attempt.status,"FAILED");
  }finally{await p2.end()}
+});
+
+test("R09 PostgreSQL interrupted accepted submission restores canonical binding without duplicate funding across pools",async()=>{
+ const f=await fixture(),local=await localCompute420(f.config),p2=new pg.Pool({connectionString:url,max:3});
+ const bound=bindComputeDomain420(f.config,{domainDependencies:{...f.dependencies,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false},checkDependencies:async()=>true},local.client,local.computeGraphHash,"500");
+ const resolve=bound.domainDependencies.resolveGenerationProvider,dependencies={...bound.domainDependencies,async resolveGenerationProvider(req,ctx){const p=await resolve(req,ctx);p.authorizeIntent=local.authorize;return p}};
+ const make=pool=>f.make({pool,dependencies}),route=(runtime,i)=>f.route(runtime,{...i,actorRef:owner});
+ try{
+  const r=make(pool),project=(await route(r,input("workspace","create",owner,{title:"qualification"}))).data;
+  const job=(await route(r,input("generation","create",project.projectId,{request:{prompt:"durable interrupted compute",durationSec:15,mode:"INSTRUMENTAL"}},{idempotencyKey:"job"}))).data;
+  const q=(await route(r,input("generation","quote",job.jobId,{modelId:local.capability.modelId,modelVersion:local.capability.modelVersion},{idempotencyKey:"quote"}))).data;assert.equal(q.state,"QUOTED");
+  const submit=input("generation","submit",job.jobId,{}, {idempotencyKey:"submit"});
+  local.loseResponse();await assert.rejects(route(r,submit));assert.equal(local.submissions,1);assert.equal(local.money().escrow,420n);
+  const restarted=make(p2);await assert.rejects(route(restarted,submit),/RECONCILIATION_REQUIRED/);
+  await pool.query("UPDATE hz_runtime_receipt SET updated_at=now()-interval '2 minutes' WHERE namespace=$1 AND state='IN_DOUBT'",[f.ns]);
+  local.hide(true);assert.deepEqual(await restarted.recoverEffects(),{resolved:0,pending:1});local.hide(false);
+  assert.deepEqual(await restarted.recoverEffects(),{resolved:1,pending:0});assert.equal(local.submissions,1);
+  const replay=await route(restarted,submit);assert.equal(replay.data.state,"SUBMITTED");const native=replay.data.executionEvidence.computeJobId;
+  assert.equal((await pool.query("SELECT count(*)::int n FROM hz_runtime_record WHERE namespace=$1 AND collection='compute.bindings'",[f.ns])).rows[0].n,1);
+  await local.execute(native);await restarted.pollGeneration({surfaces:f.s});local.verify(native,400n);local.settle(native);await restarted.pollGeneration({surfaces:f.s});
+  let status=(await route(make(pool),input("generation","getStatus",job.jobId))).data;assert.equal(status.state,"SUCCEEDED");assert.equal(financialClosed420(status.executionEvidence),false);
+  local.refund(native);await make(pool).pollGeneration({surfaces:f.s});status=(await route(restarted,input("generation","getStatus",job.jobId))).data;assert.ok(financialClosed420(status.executionEvidence));assert.equal(status.executionEvidence.refundAmount,"20");assert.equal(local.submissions,1);assert.equal(local.money().total,100000n);
+ }finally{await p2.end();await local.close()}
 });

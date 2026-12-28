@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r11-retained"
-          parent="9739c0bd14787606ab86aa3cb2fd5cf61e6b1aca"
-          source="7c4798b65bb470b4088f660a86225f2f9d558082"
-          runid=52390843964
-          artifactid=18088563788
-          expected="435d3c663d20543785e01a9489c695a8e3ab7dfdd96b6a316a204122655158c6"
+          parent="17dc219e994ac8c100968cf8062d9eac3b1271f0"
+          source="58c0df8bc5071e2eabe2b1b9d008bdd962068512"
+          runid=52391623802
+          artifactid=18090986264
+          expected="029330111f78bd4999aae99626ae6efd13683f06ada46750a90ccca7bd5427f8"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -49,10 +49,10 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              for name,n in [("native.txt",1),("routes.txt",4)]:
+              for name,n in [("browser.txt",1)]:
                   log=z.read(name).decode()
                   assert f"# pass {n}\n" in log and "# fail 0\n" in log
-              assert "R11 canonical IDs, exact rights versions, public media/provenance bytes and no duplicate registrations after native response loss" in z.read("native.txt").decode()
+              assert "R11 browser explicit consent, native publication, cross-device journal resume and disconnect privacy verified" in z.read("browser.txt").decode()
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -64,7 +64,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":5,"failed":0,"scope":"Actual Creative and SmartAccount contracts, isolated signer/media authority, real PostgreSQL recovery; four affected route and journal regressions","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":0,"scope":"Authenticated Chromium desktop, tablet and mobile publication handoff, journal resume and finalized Creative release on disposable chain, with isolated signer and media authority","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R11: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -76,5 +76,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",5,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",1,"CHECKSUMS",len(checks))
           PY

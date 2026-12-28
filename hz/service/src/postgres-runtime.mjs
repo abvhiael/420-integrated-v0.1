@@ -520,7 +520,15 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    return transaction(pool,async c=>{
     const row=await lockedState(c),existing=await prior(c,ctx);
     if(owner){if(existing?.state!=="IN_DOUBT"||existing.owner!==owner)fail(409,"RECONCILIATION_REQUIRED")}
-    else{if(existing){const result=decodeReceipt(existing,ctx,row.state);if(ctx.domain==="community"&&["createPlaylist","updatePlaylist","addItem","removeItem","reorderPlaylist"].includes(ctx.operation)){const community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);try{result.data=community.readPlaylist(result.data.id,{viewer:ctx.actorRef})}catch{fail(404,"NOT_FOUND")}}return result}await fence(c,ctx)}
+    else{if(existing){const result=decodeReceipt(existing,ctx,row.state);if(ctx.domain==="community"){
+      const community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);
+      try{
+       if(["createPlaylist","updatePlaylist","addItem","removeItem","reorderPlaylist"].includes(ctx.operation))result.data=community.readPlaylist(result.data.id,{viewer:ctx.actorRef});
+       else if(ctx.operation==="share")community.readShare(result.data.id,ctx.actorRef);
+       else if(["report","appeal"].includes(ctx.operation))result.data=community.readCase(ctx.resourceRef,ctx.actorRef);
+       else if(ctx.operation==="moderate")result.data=community.reviewCase(ctx.resourceRef,ctx.actorRef);
+      }catch{fail(404,"NOT_FOUND")}
+     }return result}await fence(c,ctx)}
     const state=row.state;
     const project=state.workspace.projects.get(ctx.resourceRef);
     if(dependencies.canonicalPublication&&ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&[...state.publication.attempts.values()].some(a=>a.projectId===ctx.resourceRef&&a.status==="RUNNING"))fail(409,"RECONCILIATION_REQUIRED");

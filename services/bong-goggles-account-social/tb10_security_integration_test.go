@@ -71,8 +71,7 @@ func TestTB10SecurityBoundary(t *testing.T) {
 		t.Helper();before,count:=snapshot()
 		if id==""{id=bc06ActionID(t)}
 		var w *httptest.ResponseRecorder
-		if who==nil {w=request(h,"POST",path+"/action",body(map[string]any{"action":"move","expectedSequence":seq,"requestId":id,"move":json.RawMessage(move)}))}
-		else {w=bc06Act(t,h,who,m.ID,"move",seq,json.RawMessage(move),id)}
+		if who==nil {w=request(h,"POST",path+"/action",body(map[string]any{"action":"move","expectedSequence":seq,"requestId":id,"move":json.RawMessage(move)}))} else {w=bc06Act(t,h,who,m.ID,"move",seq,json.RawMessage(move),id)}
 		if w.Code<400||w.Code>=500{t.Fatal(label,w.Code,w.Body.String())}
 		after,n:=snapshot();if !bytes.Equal(before,after)||count!=n{t.Fatal(label,"mutation despite rejection")}
 		t.Logf("TB10 REJECTION PASS %s status=%d",label,w.Code)

@@ -1,4 +1,4 @@
-name: TB-10 targeted security, actual-engine parity and endurance qualification
+name: TB-10 corrective security and outstanding endurance qualification
 on:
   push:
     branches: [implementation/tb-10-security-parity-endurance]
@@ -6,43 +6,35 @@ on:
 permissions:
   contents: read
 jobs:
-  preflight:
+  retained:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Qualify shared frozen rule fixtures, secure entropy and corpus harness
+          fetch-depth: 0
+      - name: Verify only test syntax and qualification orchestration changed
         run: |
           set -euo pipefail
-          export TB10_EVIDENCE="$GITHUB_WORKSPACE/evidence/tb10-preflight"
-          mkdir -p "$TB10_EVIDENCE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD > "$TB10_EVIDENCE/SOURCE"
-          export TB03_CORPUS="$TB10_EVIDENCE/frozen-corpus.json" TB03_GO_RECEIPT="$TB10_EVIDENCE/frozen-go.json"
-          node packages/tarabish/testdata/verify-tb03.mjs "$TB03_CORPUS" | tee "$TB10_EVIDENCE/frozen-js.log"
-          go test -count=1 -timeout=5m -v ./packages/tarabish -run '^TestTB03(Parity|FrozenHands|SecureEntropy)$' | tee "$TB10_EVIDENCE/frozen-go.log"
-          export TB10_SHARD=0 TB10_SMOKE=1
-          go test -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestTB10(Endurance|SecureShuffle)$' | tee "$TB10_EVIDENCE/smoke-go.log"
-          node packages/tarabish/testdata/verify-tb10-endurance.mjs "$TB10_EVIDENCE" | tee "$TB10_EVIDENCE/smoke-js.log"
-      - name: Seal preflight evidence
-        if: always()
-        run: cd evidence/tb10-preflight && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb10-preflight
-          path: evidence/tb10-preflight/
-          if-no-files-found: error
+          old=67f88c735eb3c8359d041b81be12798e640ceadb
+          git merge-base --is-ancestor "$old" HEAD
+          git diff --exit-code "$old" HEAD -- . ':!.github/workflows/tb10-qualification.yml' ':!services/bong-goggles-account-social/tb10_security_integration_test.go' ':!qualification/tb10/archive-evidence.py'
+          git show "$old:services/bong-goggles-account-social/tb10_security_integration_test.go" > "$RUNNER_TEMP/original-security.go"
+          python3 - <<'PY'
+          import pathlib,re,os
+          old=pathlib.Path(os.environ["RUNNER_TEMP"],"original-security.go").read_text()
+          new=pathlib.Path("services/bong-goggles-account-social/tb10_security_integration_test.go").read_text()
+          assert re.sub(r"\}\n\s*else \{w=bc06Act","} else {w=bc06Act",old)==new
+          PY
+      - name: Permanently archive and independently verify prior passing artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 qualification/tb10/archive-evidence.py retained
   security:
-    needs: preflight
+    needs: retained
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
@@ -72,7 +64,42 @@ jobs:
           mkdir -p evidence/tb10-security
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/tb10-security/SOURCE
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB10SecurityBoundary$' | tee evidence/tb10-security/security.log
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB10SecurityBoundary evidence/tb10-security/security.log
+      - name: Assemble restricted browser fixture for stored-XSS verification only
+        run: |
+          set -euo pipefail
+          echo "TB08_DIST=$RUNNER_TEMP/tb10-dist" >> "$GITHUB_ENV"
+          echo "TB08_PLAYWRIGHT=$RUNNER_TEMP/tb10-tools/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+          export TB08_DIST="$RUNNER_TEMP/tb10-dist"
+          npm ci --prefix bong-goggles/web --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/tb10-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node "$RUNNER_TEMP/tb10-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          node --input-type=module <<'JS'
+          import {mkdir,cp,writeFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          import {publishTarabishLocal} from './bong-goggles/web/scripts/tarabish-local-publish.mjs';
+          import {publishTarabishArt} from './bong-goggles/web/scripts/tarabish-art-publish.mjs';
+          const web=resolve('bong-goggles/web'),out=resolve(process.env.TB08_DIST);
+          await mkdir(out,{recursive:true});
+          await cp(resolve(web,'core'),resolve(out,'core'),{recursive:true});
+          await writeFile(resolve(out,'package.json'),'{"type":"module"}');
+          await publishTarabishArt(web,out);
+          await publishTarabishLocal(web,out,{activation:'restricted-acceptance'});
+          JS
+      - name: Verify stored XSS on actual authenticated Tarabish chat
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS evidence/tb10-security/chat-xss.log
+      - name: Seal focused security evidence
+        if: always()
+        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb10-security
+          path: evidence/tb10-security/
+          if-no-files-found: error
+ 2>&1 | tee evidence/tb10-security/security.log
       - name: Assemble restricted browser fixture for stored-XSS verification only
         run: |
           set -euo pipefail
@@ -107,46 +134,53 @@ jobs:
           name: tb10-security
           path: evidence/tb10-security/
           if-no-files-found: error
-  dependency-scan:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Scan relevant dependency graphs and Go reachable vulnerabilities
-        run: |
-          set -uo pipefail
-          mkdir -p evidence/tb10-dependencies
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || exit 1
-          git rev-parse HEAD > evidence/tb10-dependencies/SOURCE
-          go version > evidence/tb10-dependencies/go-version.txt
-          go list -m -json all > evidence/tb10-dependencies/go-modules.json || exit 1
-          npm audit --prefix bong-goggles/web --omit=dev --audit-level=high --json > evidence/tb10-dependencies/npm-audit.json
-          npm_status=$?
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4 || exit 1
-          "$(go env GOPATH)/bin/govulncheck" ./packages/tarabish ./services/bong-goggles-account-social ./cmd/bong-goggles-social 2>&1 | tee evidence/tb10-dependencies/govulncheck.log
-          go_status=$?
-          printf '{"npmExit":%s,"goExit":%s}\n' "$npm_status" "$go_status" > evidence/tb10-dependencies/status.json
-          test "$npm_status" -eq 0 && test "$go_status" -eq 0
-      - name: Seal dependency evidence
+ 2>&1 | tee evidence/tb10-security/chat-xss.log
+      - name: Seal focused security evidence
         if: always()
-        run: cd evidence/tb10-dependencies && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tb10-dependencies
-          path: evidence/tb10-dependencies/
+          name: tb10-security
+          path: evidence/tb10-security/
+          if-no-files-found: error
+ 2>&1 | tee evidence/tb10-security/security.log
+      - name: Assemble restricted browser fixture for stored-XSS verification only
+        run: |
+          set -euo pipefail
+          echo "TB08_DIST=$RUNNER_TEMP/tb10-dist" >> "$GITHUB_ENV"
+          echo "TB08_PLAYWRIGHT=$RUNNER_TEMP/tb10-tools/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+          export TB08_DIST="$RUNNER_TEMP/tb10-dist"
+          npm ci --prefix bong-goggles/web --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/tb10-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node "$RUNNER_TEMP/tb10-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          node --input-type=module <<'JS'
+          import {mkdir,cp,writeFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          import {publishTarabishLocal} from './bong-goggles/web/scripts/tarabish-local-publish.mjs';
+          import {publishTarabishArt} from './bong-goggles/web/scripts/tarabish-art-publish.mjs';
+          const web=resolve('bong-goggles/web'),out=resolve(process.env.TB08_DIST);
+          await mkdir(out,{recursive:true});
+          await cp(resolve(web,'core'),resolve(out,'core'),{recursive:true});
+          await writeFile(resolve(out,'package.json'),'{"type":"module"}');
+          await publishTarabishArt(web,out);
+          await publishTarabishLocal(web,out,{activation:'restricted-acceptance'});
+          JS
+      - name: Verify stored XSS on actual authenticated Tarabish chat
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS$' | tee evidence/tb10-security/chat-xss.log
+      - name: Seal focused security evidence
+        if: always()
+        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb10-security
+          path: evidence/tb10-security/
           if-no-files-found: error
   endurance:
-    needs: [preflight, security, dependency-scan]
+    needs: [retained, security]
     strategy:
       fail-fast: false
       matrix:
@@ -212,3 +246,18 @@ jobs:
           name: tb10-aggregate
           path: evidence/tb10-aggregate/
           if-no-files-found: error
+  archive:
+    needs: [retained, security, aggregate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Permanently archive all successful corrective qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 qualification/tb10/archive-evidence.py final

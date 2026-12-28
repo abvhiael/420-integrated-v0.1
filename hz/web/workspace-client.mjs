@@ -33,3 +33,21 @@ export async function createWorkspaceClient420({config,wallet,fetcher=fetch,now=
  }
  return Object.freeze({account,call});
 }
+
+// Existing 420 Wallet EIP-1193 personal_sign approval path; server verifies
+// factory derivation, ERC-1271 signature and current authorization epoch.
+export function createEip1193OwnerWallet420(provider,readContext){
+ if(typeof provider?.request!=="function"||typeof readContext!=="function")return null;
+ return Object.freeze({
+  on:(event,fn)=>provider.on?.(event,fn),
+  async connect(config){
+   const chain=await provider.request({method:"eth_chainId"});if(BigInt(chain)!==BigInt(config.chainId))throw Error("Wrong Wallet network");
+   const accounts=await provider.request({method:"eth_requestAccounts"});if(!Array.isArray(accounts)||!addr(String(accounts[0]).toLowerCase()))throw Error("Wallet account unavailable");
+   const context=readContext();return {...context,owner:String(accounts[0]).toLowerCase()};
+  },
+  async signMessage({message,owner,chainId}){
+   if(BigInt(await provider.request({method:"eth_chainId"}))!==BigInt(chainId))throw Error("Wrong Wallet network");
+   return provider.request({method:"personal_sign",params:[message,owner]});
+  }
+ });
+}

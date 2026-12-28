@@ -1,8 +1,9 @@
-import {createWorkspaceClient420} from "./workspace-client.mjs";
+import {createWorkspaceClient420,createEip1193OwnerWallet420} from "./workspace-client.mjs";
 const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONFIG,wallet=globalThis.HZ420_WALLET,fetcher=fetch}={}){
  const root=doc.querySelector("#generateStudio");if(!root)return null;
  const q=id=>root.querySelector("#"+id),status=q("studioStatus");
+ wallet??=createEip1193OwnerWallet420(globalThis.ethereum,()=>({account:q("workspaceAccount").value.trim().toLowerCase(),initialOwner:q("workspaceInitialOwner").value.trim().toLowerCase(),recoveryAuthority:q("workspaceRecoveryAuthority").value.trim().toLowerCase(),salt:q("workspaceSalt").value.trim().toLowerCase(),epoch:Number(q("workspaceEpoch").value)}));
  let api=null,p=null,job=null,busy=false,urls=[],pending=new Map(),epoch=0;
  const say=s=>{status.textContent=s};
  const revoke=()=>{for(const u of urls)URL.revokeObjectURL(u);urls=[]};
@@ -10,7 +11,7 @@ export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONF
  const reset=()=>{api=null;clear();say("Wallet disconnected. Private workspace locked.")};
  wallet?.on?.("accountsChanged",reset);wallet?.on?.("chainChanged",reset);wallet?.on?.("disconnect",reset);
  globalThis.addEventListener?.("pagehide",reset,{once:true});
- const run=fn=>async()=>{if(busy)return;busy=true;try{await fn()}catch(e){say(e.message)}finally{busy=false;renderButtons()}};
+ const run=fn=>async()=>{if(busy)return;busy=true;renderButtons();try{await fn()}catch(e){say(e.message)}finally{busy=false;renderButtons()}};
  const bind=(id,fn)=>q(id)?.addEventListener("click",run(fn));
  const call=async(domain,op,id,data={},options={})=>{if(!api)throw Error("Connect the verified Wallet first");const activeEpoch=epoch,value=await api.call(domain,op,id,data,options);if(activeEpoch!==epoch)throw Error("Wallet context changed");return value};
  const mutate=async(domain,op,id,data={},rev=null)=>{
@@ -21,7 +22,7 @@ export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONF
  const controls=["Genres","Styles","Moods","Instrumentation"];
  const fields=()=>({title:q("workspaceTitle").value,promptDraft:q("songPrompt").value,lyricsDraft:q("songLyrics").value,metadataDraft:{...JSON.parse(q("workspaceMetadata").value||"{}"),mode:q("songMode").value,durationSec:Number(q("songDuration").value),controls:Object.fromEntries(controls.map(x=>[x.toLowerCase(),q("song"+x).value.split(",").map(y=>y.trim()).filter(Boolean)]))}});
  function fill(){const m=p.metadataDraft??{};q("workspaceTitle").value=p.title;q("songPrompt").value=p.promptDraft??"";q("songLyrics").value=p.lyricsDraft??"";q("workspaceMetadata").value=JSON.stringify(m);q("songMode").value=m.mode??"VOCAL";q("songDuration").value=String(m.durationSec??180);for(const k of controls)q("song"+k).value=(m.controls?.[k.toLowerCase()]??[]).join(", ")}
- function renderButtons(){const active=p?.status==="ACTIVE",selected=p?.takes?.some(t=>t.takeId===p.selectedTakeId&&t.status==="COMPLETE");for(const id of ["workspaceSaveDraft","generateSongButton","regenerateButton","workspaceArchive"])q(id).disabled=busy||!active;q("saveTakeButton").disabled=busy||!active||!selected;q("remixTakeButton").disabled=busy||!active||!selected;q("workspaceRestore").disabled=busy||p?.status!=="ARCHIVED";q("workspaceDelete").disabled=busy||!p;q("workspaceExport").disabled=busy||!p;q("workspaceSubmit").disabled=busy||job?.state!=="QUOTED";q("workspaceQuote").disabled=busy||!["DRAFT","QUOTED"].includes(job?.state)||!q("workspaceModel").options.length;q("cancelGenerationButton").disabled=busy||!job||!["DRAFT","QUOTED","SUBMITTED","RUNNING"].includes(job.state);q("registerPublishButton").disabled=true}
+ function renderButtons(){const active=p?.status==="ACTIVE",selected=p?.takes?.some(t=>t.takeId===p.selectedTakeId&&t.status==="COMPLETE");for(const id of ["workspaceSaveDraft","generateSongButton","regenerateButton","workspaceArchive"])q(id).disabled=busy||!active;q("saveTakeButton").disabled=busy||!active||!selected;q("remixTakeButton").disabled=busy||!active||!selected;q("workspaceRestore").disabled=busy||p?.status!=="ARCHIVED";q("workspaceDelete").disabled=busy||!p;q("workspaceExport").disabled=busy||!p;q("workspaceSubmit").disabled=busy||job?.state!=="QUOTED";q("workspaceQuote").disabled=busy||!["DRAFT","QUOTED"].includes(job?.state)||!q("workspaceModel").options.length;q("cancelGenerationButton").disabled=busy||!job||!["DRAFT","QUOTED","SUBMITTED","RUNNING"].includes(job.state);q("registerPublishButton").disabled=true;q("workspaceRefresh").disabled=busy||!job}
  async function projects(){const list=await call("workspace","list",api.account);q("workspaceProjects").replaceChildren(...list.map(x=>{const b=el(doc,"button",x.title+" ("+x.status.toLowerCase()+")");b.type="button";b.addEventListener("click",run(async()=>open(x.projectId)));return b}));q("workspacePanel").hidden=false;q("studioLanding").hidden=true}
  async function refresh(fillDraft=false){p=await w("get");if(fillDraft)fill();q("studioComposer").hidden=false;q("studioComparison").hidden=false;q("studioLanding").hidden=true;revoke();q("workspaceExportResult").replaceChildren();
   const takes=p.takes??[];q("takeCards").replaceChildren(...takes.map((t,i)=>{

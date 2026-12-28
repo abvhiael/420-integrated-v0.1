@@ -79,7 +79,7 @@
         <section id="studioLanding" class="studio-panel" aria-labelledby="studioLandingHeading">
           <h3 id="studioLandingHeading">start a private generation project</h3>
           <p>Connect your verified Wallet, open a private project and request an authoritative generation quote.</p>
-          <button id="startGenerateButton" class="button primary" type="button">connect verified Wallet</button>
+          <details id="workspaceWalletContext"><summary>ECDSA owner context (if not supplied by Wallet)</summary><label>Smart account <input id="workspaceAccount" autocomplete="off"></label><label>Initial owner <input id="workspaceInitialOwner" autocomplete="off"></label><label>Recovery authority <input id="workspaceRecoveryAuthority" autocomplete="off"></label><label>Account salt <input id="workspaceSalt" autocomplete="off"></label><label>Authorization epoch <input id="workspaceEpoch" type="number" min="1" step="1"></label><p class="fine-print">Public deployment identifiers only. Never enter a private key or seed phrase. The service independently verifies the owner signature, account identity and current epoch.</p></details><button id="startGenerateButton" class="button primary" type="button">connect verified Wallet</button>
         </section>
 
         <section id="workspacePanel" class="studio-panel" hidden aria-label="Private projects"><label>New project title <input id="workspaceNewTitle" maxlength="256"></label><button id="workspaceCreate" type="button">Create private project</button><button id="workspaceDisconnect" type="button">Disconnect</button><div id="workspaceProjects"></div></section>
@@ -109,6 +109,7 @@
             </label>
             <label class="field">duration
               <select id="songDuration" class="studio-input">
+                <option value="15">0:15</option>
                 <option value="120">2:00</option>
                 <option value="180" selected>3:00</option>
                 <option value="240">4:00</option>

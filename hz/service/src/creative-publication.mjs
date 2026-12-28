@@ -135,7 +135,7 @@ export function createCanonicalPublication420({config,reader,wallet,media,mediaA
    a={requestId:key,requestKey:ctx.key,materialDigest:ctx.materialDigest,actorRef:ctx.actorRef,projectId:project.projectId,projectRevision:ctx.expectedRevision,takeId:take.takeId,jobId:job.jobId,metadata:m,metadataDigest:md,provenance,provenanceCommitment:hash(provenance),masterHash,bytes:mix[0].bytes,durationMs,createdAt:clock(),status:"RUNNING",refs:{},steps:[],completedStages:[],pending:null};
    attempts.set(key,a);return result(a);
   }
-  if(a.status==="PUBLISHED"||a.status==="REVERTED")return result(a);
+  if(a.status==="PUBLISHED"||a.status==="REVERTED"||a.status==="REVOKED")return result(a);
   if(verifyRights({creator:{ownerRef:a.actorRef},recording:{recordingClass:"ORIGINAL"},provenance:a.provenance,action:"PUBLISH"})!==true)fail(403,"FORBIDDEN");
   if(!a.mediaPlan){
    const p=await prepareMedia({...bound(),requestId:key,actorRef:a.actorRef,projectId:a.projectId,masterHash:a.masterHash,bytes:a.bytes,durationMs:a.durationMs});
@@ -182,7 +182,8 @@ export function createCanonicalPublication420({config,reader,wallet,media,mediaA
   const receipt=await reader.confirm(a.pending.intent,a.pending.txHash);if(!receipt)return false;
   await observe(a,receipt);return true;
  }
- return Object.freeze({advance,recover,async checkReady(){return await reader.ready()===true&&await need(mediaAuthority,"checkReady")()===true&&await need(wallet,"checkReady")()===true}});
+ function status(attempts,actorRef,projectId,takeId){const a=attempts.get("hzpublish:"+digest420([actorRef,projectId,takeId]));return a?{...result(a),metadata:clone(a.metadata),projectRevision:a.projectRevision}:null}
+ return Object.freeze({advance,recover,status,async checkReady(){return await reader.ready()===true&&await need(mediaAuthority,"checkReady")()===true&&await need(wallet,"checkReady")()===true}});
 }
 export function bindCanonicalPublication420(config,bindings,readers,creative){
  if(!config.production)return bindings;

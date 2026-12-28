@@ -11,7 +11,7 @@ const routes=Object.freeze([
  ["workspace","list",false,false],["workspace","get",false,false],["workspace","create",false,true],["workspace","update",false,true],
  ...["jobs","artifact","readExport"].map(o=>["workspace",o,false,false]),
  ...["ingest","select","favorite","save","restoreVersion","export","archive","restore","delete"].map(o=>["workspace",o,false,true]),
- ["publication","publish",false,true],["community","readPlaylist",false,false],["community","follow",false,true],["community","favorite",false,true],
+ ["publication","publish",false,true],["publication","status",false,false],["community","readPlaylist",false,false],["community","follow",false,true],["community","favorite",false,true],
  ["charts","discover",true,false],["charts","snapshot",false,false],["awards","nominate",false,true],["awards","vote",false,true]
 ].map(Object.freeze));
 export const routeTable=routes;

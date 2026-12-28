@@ -9,6 +9,7 @@ import {bindCanonicalPlayback420} from "./playback-adapter.mjs";
 import {bindCanonicalAuthorization420} from "./authorization.mjs";
 import {bindCanonicalCompute420} from "./compute-execution.mjs";
 import {bindResourcePrivateStorage420} from "./resource-private-storage.mjs";
+import {bindCanonicalPublication420} from "./creative-publication.mjs";
 let host;
 try{
  const config=readConfig(process.env);
@@ -20,7 +21,7 @@ try{
  const authorizationBound=bindCanonicalAuthorization420(config,computeBound,readers,process.env);
  const playbackBound=config.production?bindCanonicalPlayback420(config,authorizationBound,readers,creativeReader):authorizationBound;
  const qualified=config.production?Object.freeze({...playbackBound,checkDependencies:async c=>{await creativeReader.verifyDeployment();return await creativeReader.verifyPlaybackAttestor(supplied.playback.attestorRef)===true&&await playbackBound.checkDependencies(c)===true}}):supplied;
- const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindResourcePrivateStorage420(config,qualified,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),process.env),process.env));
+ const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,qualified,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();
  console.log("420Hz service listening");

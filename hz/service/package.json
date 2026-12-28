@@ -7,7 +7,7 @@
     "node": ">=22 <23"
   },
   "scripts": {
-    "build": "node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs",
+    "build": "node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs && node --check src/registry.mjs",
     "start": "node src/start.mjs",
     "test": "node --test test/*.test.mjs",
     "qualify": "npm run build && npm test"

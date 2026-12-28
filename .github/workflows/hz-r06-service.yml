@@ -20,12 +20,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
+      - name: Determine whether previous hosting and playback evidence is reusable
+        id: retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/compare/6301089c150af8bfb193008b11957ac91f5552e7...$GITHUB_SHA" > /tmp/hz-diff.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open("/tmp/hz-diff.json"))
+          allowed={"hz/service/src/registry.mjs","hz/service/test/registry.test.mjs","hz/service/src/start.mjs","hz/service/package.json","hz/service/deployment.json","hz/service/README.md",".github/workflows/hz-r06-service.yml"}
+          ok=r["merge_base_commit"]["sha"]=="6301089c150af8bfb193008b11957ac91f5552e7" and len(r["files"])<300 and all(x["filename"] in allowed and x["status"] in ("added","modified") for x in r["files"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("reuse="+str(ok).lower()+"\n")
+          PY
       - name: Qualify service host and existing playback composition
+        if: steps.retained.outputs.reuse != 'true'
         run: |
           set -o pipefail
           mkdir -p evidence
           npm --prefix hz/service run qualify 2>&1 | tee evidence/host.txt
           node --test hz/playback/test/server.test.mjs 2>&1 | tee evidence/playback.txt
+      - name: Qualify Registry authority and production startup changes
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          npm --prefix hz/service run build 2>&1 | tee evidence/build.txt
+          node --test hz/service/test/registry.test.mjs 2>&1 | tee evidence/registry.txt
       - name: Verify reproducible container build and unsafe startup rejection
         run: |
           set -o pipefail

@@ -27,9 +27,13 @@
       "HZ_INTERFACE_COMMITMENT",
       "HZ_BINDINGS_MODULE",
       "HZ_BINDINGS_SHA256",
-      "HZ_DEPENDENCIES_JSON"
+      "HZ_DEPENDENCIES_JSON",
+      "HZ_RPC_URL",
+      "HZ_GENESIS_HASH",
+      "HZ_REGISTRY_CODE_HASH",
+      "HZ_SERVICE_REF"
     ]
   },
-  "authority": "Operator-provided qualified adapter bundle; no live binding or deployment asserted",
+  "authority": "Built-in read-only ProtocolRegistry adapter plus operator-provided qualified domain adapter bundle; no live binding or deployment asserted",
   "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"
 }

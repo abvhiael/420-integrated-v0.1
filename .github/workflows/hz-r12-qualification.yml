@@ -1,0 +1,92 @@
+name: HZ-R12 focused community and moderation qualification
+on:
+  push:
+    branches: [qualification/hz-r12-community]
+    paths: ['.github/workflows/hz-r12-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  community:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            hz/service
+            hz/generate
+            hz/config
+            hz/playback
+            hz/web
+            wallet/web/core
+            wallet/web/package.json
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            services/420ai-provider
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact source and changed JavaScript syntax
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          for file in hz/generate/src/{community,cross-service,production-surfaces}.js hz/service/src/{domains,host,authorization,postgres-runtime,start}.mjs hz/web/community-studio.mjs hz/service/test/r12-community.test.mjs; do node --check "$file"; done
+          echo 'Affected syntax passed' > evidence/syntax.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+      - name: Affected community and projection regressions
+        run: |
+          set -euo pipefail
+          node --test hz/generate/test/community.test.js hz/generate/test/cross-service.test.js hz/generate/test/production-surfaces.test.js | tee evidence/core.txt
+          grep -F '# pass 11' evidence/core.txt
+          grep -F '# fail 0' evidence/core.txt
+      - name: Affected route and Wallet authorization regressions
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='every host route|community follows|every enabled route|identity policy uses server-selected' hz/service/test/domains.test.mjs hz/service/test/authorization.test.mjs | tee evidence/routes.txt
+          grep -F '# pass 4' evidence/routes.txt
+          grep -F '# fail 0' evidence/routes.txt
+      - name: Persistent community and moderation integration
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='R12 real PostgreSQL' hz/service/test/r12-community.test.mjs | tee evidence/postgres.txt
+          grep -F '# pass 1' evidence/postgres.txt
+          grep -F '# fail 0' evidence/postgres.txt
+      - name: Authenticated Chromium community only
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx --prefix hz/service playwright install --with-deps chromium
+          node --test --test-name-pattern='R12 authenticated Chromium' hz/service/test/r12-community.test.mjs | tee evidence/browser.txt
+          grep -F '# pass 1' evidence/browser.txt
+          grep -F '# fail 0' evidence/browser.txt
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r12-community-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

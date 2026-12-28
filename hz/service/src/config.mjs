@@ -33,11 +33,11 @@ export function readConfig(env){
  }
  return Object.freeze({mode,production,port,host,chainId,networkId,registry,serviceId,commitment,bindingPath,bindingHash,dependencies:Object.freeze(bindings)});
 }
-export async function loadBindings(config){
+export async function loadBindings(config,canonicalReaders=Object.freeze({})){
  const bytes=await readFile(config.bindingPath);
  if(createHash("sha256").update(bytes).digest("hex")!==config.bindingHash)fail("HZ_BINDINGS_SHA256");
  // The operator owns the read-only, reviewed adapter bundle and all its imports.
  const module=await import(pathToFileURL(config.bindingPath).href);
  if(typeof module.createBindings420!=="function")fail("createBindings420");
- return module.createBindings420(config);
+ return module.createBindings420(config,canonicalReaders);
 }

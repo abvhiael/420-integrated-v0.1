@@ -45,7 +45,7 @@ test("real JSON-RPC HTTP transport decodes Registry ABI and rejects incorrect au
  try{
   const client=createRegistry420(config,{...registryOptions(config,env),registryCodeHash:codeHash},{fetcher:(_url,init)=>fetch("http://127.0.0.1:"+server.address().port,init)});
   const req={id:serviceId,commitment,version:1,registry,chainId:420,networkId:config.networkId};
-  assert.equal((await client.resolve(req)).ref,serviceRef);
+  const resolved=await client.resolve(req);assert.equal(resolved.ref,serviceRef);assert.equal(resolved.sourceCheckpoint,block.blockHash);assert.equal(resolved.manifestHash,"0x"+word(1));assert.equal(resolved.runtimeCodeHash,codeHash);
   const dep={...req,...config.dependencies.wallet};assert.equal((await client.resolve(dep)).ref,dep.ref);
   assert.ok(calls.some(q=>q.method==="eth_call"&&q.params[0].data==="0xda47d856"+"2a018c7d44d4feee60ef33e9ba98d01546cf82b2e26ca996785d16612cae42f8"));
   for(const [k,v] of Object.entries({chain:"0x1a5",genesis:hex(64,"3"),active:0,approved:0,genesisCanonical:1,descriptor:hex(64,"8"),iface:hex(64,"3"),ref:hex(40,"3"),code:"0x6000",version:2,failRPC:true})){

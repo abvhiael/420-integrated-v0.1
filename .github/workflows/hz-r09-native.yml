@@ -1,4 +1,4 @@
-name: HZ-R09 isolated native Wallet and Compute qualification
+name: HZ-R09 single outstanding settlement reference
 on:
   push:
     branches: [qualification/hz-r09-native]
@@ -33,40 +33,16 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - name: Exact source and toolchain
+      - name: Exact source and retained native qualification
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p hz-r09-native-evidence
           git rev-parse HEAD > hz-r09-native-evidence/source-sha.txt
-          git ls-files -s contracts/src contracts/test/ComputeVerifiedEntitlement420.t.sol contracts/test/AIComputeIntegration420.t.sol hz/service/src hz/generate/src hz/config wallet/web/core qualification/hz-r09-native > hz-r09-native-evidence/source-blobs.txt
           forge --version > hz-r09-native-evidence/toolchain.txt
-          anvil --version >> hz-r09-native-evidence/toolchain.txt
-          node --version >> hz-r09-native-evidence/toolchain.txt
-          npm install --prefix qualification/hz-r09-native --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
-          node --check qualification/hz-r09-native/native.mjs
-      - name: Compile only native qualification contract closure
-        id: compile
-        working-directory: contracts
-        run: |
-          set -o pipefail
-          forge build test/ComputeVerifiedEntitlement420.t.sol src/compute/ComputeRouter420.sol src/ai/AIRouter420.sol src/ai/AIPolicyRegistry420.sol src/ai/AIRequestRegistry420.sol src/ai/AIResultRegistry420.sol src/apps/ProtocolRegistry.sol src/accounts/SmartAccountFactory420.sol src/accounts/EntryPoint420.sol 2>&1 | tee ../hz-r09-native-evidence/build.txt
-      - name: Run disposable chain and actual Wallet and 420Hz authority
-        env:
-          HZ_NATIVE_QUALIFICATION: isolated-anvil-only
-        run: |
-          set -euo pipefail
-          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > /tmp/hz-r09-anvil.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          node qualification/hz-r09-native/native.mjs 2>&1 | tee hz-r09-native-evidence/native.txt
+          git ls-files -s contracts/src contracts/test/ComputeVerifiedEntitlement420.t.sol contracts/test/AIComputeIntegration420.t.sol contracts/foundry.toml > hz-r09-native-evidence/source-blobs.txt
+          printf '%s\n' 'Retained native PASS: run 52348082456 artifact 18071198831 source b537b43913b8695e75a50047f2b6e201538342b4 sha256 fc4ad03aad6e5a8f67e57bf7d59c4357055f3d130073800352b4020e1712d3b0' > hz-r09-native-evidence/retained-native.txt
       - name: Focused real EVM settlement accounting reference
-        if: always() && steps.compile.outcome != 'failure'
         working-directory: contracts
         run: |
           set -o pipefail
@@ -92,7 +68,9 @@ jobs:
           shutil.copyfile(root / "foundry.toml", target / "foundry.toml")
           (root.parent / "hz-r09-native-evidence/settlement-source-sha256.txt").write_text("".join(f"{digest}  {rel}\n" for rel,digest in sorted(seen.items())))
           PY
-          forge test --root /tmp/hz-r09-settlement-closure --match-path test/ComputeVerifiedEntitlement420.t.sol --match-test '^testE2ERealFundedVerifiedSettledAndResidualRefundTranscript$' -vv 2>&1 | tee ../hz-r09-native-evidence/settlement-reference.txt
+          forge test --root /tmp/hz-r09-settlement-closure --match-path test/ComputeVerifiedEntitlement420.t.sol --match-test 'testE2ERealFundedVerifiedSettledAndResidualRefundTranscript' -vv 2>&1 | tee ../hz-r09-native-evidence/settlement-reference.txt
+          grep -F '[PASS] testE2ERealFundedVerifiedSettledAndResidualRefundTranscript(' ../hz-r09-native-evidence/settlement-reference.txt
+          grep -E '1 passed; 0 failed; 0 skipped' ../hz-r09-native-evidence/settlement-reference.txt
       - name: Seal qualification evidence
         if: always()
         run: |

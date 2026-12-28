@@ -7,7 +7,7 @@ import subprocess
 import zipfile
 
 BASELINE = "16e5ce305486b774144a09ab8a79a6e786f963df"
-INTEGRATION = "6dc6a745fe51f0bbe71f838f9ec2fb47b7954d08"
+INTEGRATION = "1594b8401e33e50347403d04fc639df052243b54"
 QUALIFIED = "d69c3c787d5061c8392cdc42c6994040d0c427fd"
 ADAPTER = "da29371ce00782736fe57429fa3017628198ac9b"
 ARCHIVED = "ca73c478d95b5a21a063fcb555b5c3e2c967eccb"
@@ -42,8 +42,8 @@ def verify():
     ancestor(BASELINE, base)
     merge_base = git("merge-base", base, head).decode().strip()
     ancestor(BASELINE, merge_base)
-    expected = changes(BASELINE, INTEGRATION)
-    assert len(expected) == 79, expected
+    expected = changes(BASELINE, INTEGRATION) - {VERIFIER}
+    assert len(expected) == 81, expected
     assert changes(merge_base, head) == expected | {VERIFIER}
     advanced = changes(BASELINE, base)
     assert not advanced & (expected | {VERIFIER}), advanced & expected
@@ -104,7 +104,7 @@ def verify():
                     assert "TB07 " + marker in log
                 assert "--- PASS: TestTB07ActivationFailClosed" in z.read("activation.log").decode()
     assert not specs
-    print("TB-07 PASS: 79 integration paths, 50 guarded workflows, two original ZIPs and 12 checksums; retained backend and JS parity qualification")
+    print("TB-07 PASS: 81 integration paths, 50 guarded workflows, two original ZIPs and 12 checksums; retained backend and JS parity qualification")
 
 if __name__ == "__main__":
     verify()

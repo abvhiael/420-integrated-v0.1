@@ -1,0 +1,23 @@
+{
+  "run": 52171892123,
+  "artifact": 18001975425,
+  "source": "4b846d1f7bc2b0cb5ac90aa4fcb8d8a8d6c25df3",
+  "zipSha256": "2fbf661d7a377eda4c184ec27e6ae460fa354bb4067c0639234520d837da2f2f",
+  "memberChecksumsIndependentlyVerified": 9,
+  "workflowConclusion": "failure",
+  "retained": {
+    "tarabishLaunch": "1/1 passed",
+    "frontendBuild": "passed",
+    "tarabishPublished": {
+      "sourceCount": 94,
+      "count": 90,
+      "total": 9783558
+    }
+  },
+  "failure": {
+    "gate": "PT-02 published shell identity/budget core/potopoly-table.css",
+    "mainBlob": "879d07eaf46504501d47cc9d4f8cb709b1334197",
+    "actualBytes": 12939,
+    "oldCap": 12288
+  }
+}

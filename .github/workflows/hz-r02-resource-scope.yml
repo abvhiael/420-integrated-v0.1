@@ -209,6 +209,7 @@ jobs:
             /docs/publication/publication-health.json
             /scripts/grow-observation/
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+            /qualification/tb01/
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
         if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media'
@@ -217,6 +218,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_REF: ${{ github.head_ref }}
+          EVENT: ${{ github.event_name }}
         run: |
           case "$HEAD_REF" in
             implementation/grow-r07-observation) python3 scripts/grow-observation/verify-closeout.py ;;
@@ -232,6 +234,7 @@ jobs:
               "$RUNNER_TEMP/abl-gfx-venv/bin/pip" install --disable-pip-version-check 'PyYAML==6.0.2'
               "$RUNNER_TEMP/abl-gfx-venv/bin/python" scripts/abl-gfx/verify-gfx01-closeout.py
               ;;
+            implementation/tb-01-artwork) python3 qualification/tb01/verify-closeout.py ;;
             *) exit 1 ;;
           esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.

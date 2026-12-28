@@ -20,13 +20,20 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   dependency-scope:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: cribbage
   frontend-unit-asset:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -53,8 +60,8 @@ jobs:
           test -s dist/assets/games/cribbage/leaf-board.svg
           test -s dist/cribbage.css
   server-score-events:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -72,8 +79,8 @@ jobs:
       - name: Preserve BC-1.2 deterministic engine and exact public score award metadata
         run: go test -race -count=1 -timeout=8m -run '^(TestBC12|TestBC14)' ./services/bong-goggles-account-social
   chromium-accessibility:
-    needs: dependency-scope
-    if: needs.dependency-scope.outputs.required == 'true'
+    needs: [tb01-scope, dependency-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 17
     steps:

@@ -5,9 +5,9 @@ Status: QUALIFIED AND CLOSED (effective upon main merge, 2026-12-25); engine onl
 Parent BC-16; depends on closed [FH-01](FH-01-FOUNDATION.md). Preserve the frozen Canadian rules profile. No UI, AI, room authority, transport, wagering or wallet changes in this milestone.
 
 ## Implementation
-- JavaScript: [five-hundred-engine.js](../../../bong-goggles/web/core/five-hundred-engine.js)
-- Go: [fivehundred package](../../../packages/fivehundred/engine.go)
-- Shared [canonical scenarios and independent expected vectors](../../../packages/fivehundred/testdata/fh02-vectors.json).
+- JavaScript: [five-hundred-engine.js](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/bong-goggles/web/core/five-hundred-engine.js)
+- Go: [fivehundred package](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/packages/fivehundred/engine.go)
+- Shared [canonical scenarios and independent expected vectors](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/packages/fivehundred/testdata/fh02-vectors.json).
 
 Both implementations expose trusted in-memory match controllers with defensive snapshot copies and seat-specific projections. The caller supplies authorized seat and version; authorization, persistence, serialized concurrency and transport are FH-05 scope. Secure creation uses OS/browser entropy and unbiased Fisher–Yates; seeded fixtures are qualification-only. Deal providers are trusted and errors are atomic. Commands enforce phase, current seat, expected version, legal bid, hand ownership, distinct discard and effective-suit obligations. All-pass redeals and hand advance rotate dealers. Nullo uses a private one-card partner exchange with inactive seat skipping and immediate failure on a won trick. Score allocation is exact, with no deduction or defensive extras. Match terminates on the awarded team reaching 1,000; creation of a new match does not accept previous scores.
 

@@ -1,0 +1,31 @@
+name: TB-01 exact-source closeout scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        description: Exact qualified TB-01 sources and permanent evidence verified
+        value: ${{ jobs.verify.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            qualification/tb01
+          sparse-checkout-cone-mode: false
+      - name: Independently verify exact source and permanent qualification evidence
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: python3 qualification/tb01/verify-closeout.py

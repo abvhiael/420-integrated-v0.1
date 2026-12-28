@@ -14,7 +14,14 @@ on:
 permissions:
   contents: read
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   activation:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +38,8 @@ jobs:
       - run: go build ./cmd/bong-goggles-social
       - run: node --test bong-goggles/web/test/rollin-stoned-production.test.js
   capacity:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:

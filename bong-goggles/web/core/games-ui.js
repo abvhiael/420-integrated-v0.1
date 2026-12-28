@@ -1,3 +1,4 @@
+import {TB_LOGO} from './tarabish-art.js';
 import {renderCanastaRelease} from './canasta-release.js';
 import {FH_LOGO} from './five-hundred-art.js';
 import {MAHJONG_LOGO} from './mahjong-art.js';
@@ -25,6 +26,7 @@ const gameLogo=game=>game.id==='500'?'<img class="gf-catalogue-logo" src="'+FH_L
 // Reuse the exact game artwork already published by the individual art pipelines.
 const catalogueLogos=Object.freeze({
  "canasta": "canasta/canasta-logo.png",
+ "tarabish": TB_LOGO.slice("/assets/games/".length),
  "cribbage": "cribbage/cribbage-logo.png",
  "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
  "chess": "chess/chess-logo.webp",

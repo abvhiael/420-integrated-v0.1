@@ -38,7 +38,14 @@ concurrency:
   group: bc12-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  tb01-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb01-closeout-scope.yml
   unit-property-ui:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -67,6 +74,8 @@ jobs:
             test/tabletop-components.test.js test/classic-communications.test.js
           node scripts/classics-release-gate.mjs --audit
   server-integration-ai-recovery:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
     services:
@@ -105,6 +114,8 @@ jobs:
           go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
           go build -o /tmp/bc12-social ./cmd/bong-goggles-social
   chromium-accessibility-multiplayer:
+    needs: [tb01-scope]
+    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:

@@ -36,4 +36,4 @@ GROW-R10 and live PT-UX01 changes are retained; shared web CI configuration reco
 
 Two unrelated Grow workflow runs (#52045292713 and #52045292785) triggered by the reconciliation push failed during scope classification; application jobs were skipped. Neither is represented as successful. The exact-source Canasta guard passed. Existing repository protections remain unchanged. The dedicated security-plugin environment was unavailable; actual scoped npm and Go vulnerability checks passed, not a comprehensive third-party penetration test. Broader CA-06 achievement/statistics qualification remains separately recorded. CA-09 next; CA-10 planned.
 
-[Integration manifest](../../../qualification/ca08/INTEGRATION.json) · [Independent verification receipt](../../../qualification/ca08/closeout/RECEIPT.json)
+[Integration manifest](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/qualification/ca08/INTEGRATION.json) · [Independent verification receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/qualification/ca08/closeout/RECEIPT.json)

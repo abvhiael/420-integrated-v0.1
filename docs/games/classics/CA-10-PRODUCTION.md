@@ -41,6 +41,6 @@ The restricted [CA-06](CA-06-SOCIAL.md) acceptance is preserved: broader individ
 
 ## Evidence custody
 
-Baseline `78e8b693b0a8fb09643cc07dd76919f57ab74024`. [Machine-readable deferral and resumption register](../../../qualification/ca10/DEFERRAL.json) inventories nine existing CA-01–CA-09 archive trees, 573 tracked files, their manifest blob identities and the current activation/schema/source pins. This is an exact Git-object inventory, not a new independent SHA-256 rehash of every archived file. Preserve the original qualification receipts and unsuccessful historical attempts. Final comprehensive archive verification remains CA-10.4.
+Baseline `78e8b693b0a8fb09643cc07dd76919f57ab74024`. [Machine-readable deferral and resumption register](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/qualification/ca10/DEFERRAL.json) inventories nine existing CA-01–CA-09 archive trees, 573 tracked files, their manifest blob identities and the current activation/schema/source pins. This is an exact Git-object inventory, not a new independent SHA-256 rehash of every archived file. Preserve the original qualification receipts and unsuccessful historical attempts. Final comprehensive archive verification remains CA-10.4.
 
 No application tests, deployment rehearsals or unrelated workflow runs are necessary to record the authorized deferral. **CA-10 is open/deferred; BC-17 is not formally closed.**

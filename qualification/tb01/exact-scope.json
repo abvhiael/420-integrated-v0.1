@@ -1,0 +1,308 @@
+{
+  "qualifiedSource": "581819aa19d335d4255f57d4afc48a431c5f2c6a",
+  "archiveCommit": "0fb335b9d5cf50bc345f354f7f0a0a763983510c",
+  "integrationBase": "03a12d5305bfba5a514754e5da065fe52e0cf9d0",
+  "preScopeCommit": "2a6a4b9e74b6fe5da53352f9cb3dc8bdde0c698b",
+  "qualifiedSourcePaths": [
+    "bong-goggles/web/assets/games/tarabish/asset-manifest.json",
+    "bong-goggles/web/core/games-ui.js",
+    "bong-goggles/web/core/tarabish-art.js",
+    "bong-goggles/web/scripts/build.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/scripts/tarabish-art-publish.mjs",
+    "bong-goggles/web/scripts/tarabish-card-repair.mjs",
+    "bong-goggles/web/test/classics-menu.test.js",
+    "bong-goggles/web/test/tarabish-art.test.js"
+  ],
+  "paths": [
+    ".github/workflows/420grow-r10-closeout-scope.yml",
+    ".github/workflows/auth-8-wallet-independent-social.yml",
+    ".github/workflows/bc-0-12-classics-qualification.yml",
+    ".github/workflows/bc-0-5-classic-rooms.yml",
+    ".github/workflows/bc-1-1-cribbage-rules.yml",
+    ".github/workflows/bc-1-2-cribbage-engine.yml",
+    ".github/workflows/bc-1-3-cribbage-bots.yml",
+    ".github/workflows/bc-1-4-cribbage-frontend.yml",
+    ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+    ".github/workflows/bc-1-7-cribbage-qualification.yml",
+    ".github/workflows/bc-1-8-public-target.yml",
+    ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+    ".github/workflows/bc-2-3-labyrinth-bots.yml",
+    ".github/workflows/bc-2-4-labyrinth-ui.yml",
+    ".github/workflows/bc-2-6-labyrinth-social.yml",
+    ".github/workflows/bc-2-7-labyrinth-final.yml",
+    ".github/workflows/bc-3-4-chess-ui.yml",
+    ".github/workflows/bc-3-5-chess-multiplayer.yml",
+    ".github/workflows/bc-3-6-chess-history.yml",
+    ".github/workflows/bc-3-7-chess-adversarial.yml",
+    ".github/workflows/bc-4-2-word-salad.yml",
+    ".github/workflows/bc-4-4-2-browser.yml",
+    ".github/workflows/bg-backgammon-qualification.yml",
+    ".github/workflows/bg-cribbage-catalogue-logos.yml",
+    ".github/workflows/bong-goggles-games.yml",
+    ".github/workflows/bong-goggles-media.yml",
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/bonggoggles-memory-qualification.yml",
+    ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+    ".github/workflows/ce6-crazy-eights-release.yml",
+    ".github/workflows/ck-4-1-checkers-board.yml",
+    ".github/workflows/ck-4-2-checkers-players.yml",
+    ".github/workflows/ck-4-3-checkers-accessibility.yml",
+    ".github/workflows/ck-5-1-checkers-creation.yml",
+    ".github/workflows/dm-dominoes-art-qualification.yml",
+    ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+    ".github/workflows/dm-dominoes-ui-qualification.yml",
+    ".github/workflows/eu5-euchre-local.yml",
+    ".github/workflows/gf2-visual.yml",
+    ".github/workflows/gf7-lifecycle.yml",
+    ".github/workflows/go3-rules.yml",
+    ".github/workflows/hr10-production.yml",
+    ".github/workflows/hz-r02-resource-scope.yml",
+    ".github/workflows/resource-8a8-capacity-manifest.yml",
+    ".github/workflows/resource-protocol-audit.yml",
+    ".github/workflows/rs10-production-authorization.yml",
+    ".github/workflows/rs2-rollin-stoned-artwork.yml",
+    ".github/workflows/rs3-rules.yml",
+    ".github/workflows/rs4-bots.yml",
+    ".github/workflows/rs7-lifecycle.yml",
+    ".github/workflows/tb01-closeout-scope.yml",
+    "bong-goggles/web/assets/games/tarabish/asset-manifest.json",
+    "bong-goggles/web/core/games-ui.js",
+    "bong-goggles/web/core/tarabish-art.js",
+    "bong-goggles/web/scripts/build.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/scripts/tarabish-art-publish.mjs",
+    "bong-goggles/web/scripts/tarabish-card-repair.mjs",
+    "bong-goggles/web/test/classics-menu.test.js",
+    "bong-goggles/web/test/tarabish-art.test.js",
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+    "docs/BONG-GOGGLES-ROADMAP.md",
+    "docs/commerce/HSM-R16-FREEZE.md",
+    "docs/games/PT-01-ARTWORK.md",
+    "docs/games/PT-02-TABLETOP.md",
+    "docs/games/PT-03-ENGINE.md",
+    "docs/games/PT-04-CARDS.md",
+    "docs/games/PT-05-JACKPOT.md",
+    "docs/games/PT-06-DICE.md",
+    "docs/games/PT-08-BOARD.md",
+    "docs/games/PT-10-LOCAL.md",
+    "docs/games/PT-11-MULTIPLAYER.md",
+    "docs/games/PT-12-SOCIAL.md",
+    "docs/games/PT-15-SECURITY-ECONOMICS.md",
+    "docs/games/classics/CA-01-FOUNDATION.md",
+    "docs/games/classics/CA-06-SOCIAL.md",
+    "docs/games/classics/CA-08-SECURITY-ENDURANCE.md",
+    "docs/games/classics/CA-09-PRODUCTION.md",
+    "docs/games/classics/CA-10-PRODUCTION.md",
+    "docs/games/classics/FH-01-FOUNDATION.md",
+    "docs/games/classics/FH-02-ENGINE.md",
+    "docs/games/classics/FH-08-PRODUCTION.md",
+    "docs/games/classics/TB-01-ARTWORK.md",
+    "docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md",
+    "docs/shutterbud/SHUTTERBUD-ROADMAP.md",
+    "qualification/tb01/exact-scope.json",
+    "qualification/tb01/run-52170740898/RECEIPT.json",
+    "qualification/tb01/run-52170740898/SHA256SUMS",
+    "qualification/tb01/run-52170740898/SOURCE",
+    "qualification/tb01/run-52170740898/ZIP-SHA256SUMS",
+    "qualification/tb01/run-52170740898/original.zip",
+    "qualification/tb01/run-52171892123/RECEIPT.json",
+    "qualification/tb01/run-52171892123/SHA256SUMS",
+    "qualification/tb01/run-52171892123/SOURCE",
+    "qualification/tb01/run-52171892123/ZIP-SHA256SUMS",
+    "qualification/tb01/run-52171892123/original.zip",
+    "qualification/tb01/run-52173495514/ARTWORK-SHA256SUMS",
+    "qualification/tb01/run-52173495514/RECEIPT.json",
+    "qualification/tb01/run-52173495514/SHA256SUMS",
+    "qualification/tb01/run-52173495514/SOURCE",
+    "qualification/tb01/run-52173495514/ZIP-SHA256SUMS",
+    "qualification/tb01/run-52173495514/original.zip",
+    "qualification/tb01/run-52173495514/runtime-asset-manifest.json",
+    "qualification/tb01/verify-closeout.py"
+  ],
+  "schedulerBlobs": {
+    ".github/workflows/420grow-r10-closeout-scope.yml": "cab4ef236222545981ba1a5b27ea6c58347e953f",
+    ".github/workflows/auth-8-wallet-independent-social.yml": "c865a82004e68cbee78d8ff01d19fc63ed9155ee",
+    ".github/workflows/bc-0-12-classics-qualification.yml": "7b4ec3d166e7f11f3a49bde4ac7e4bf4d8d3822c",
+    ".github/workflows/bc-0-5-classic-rooms.yml": "c625351095429240d2ea2786819ecd71eb2aa7a2",
+    ".github/workflows/bc-1-1-cribbage-rules.yml": "b90e6a26139e13e4a00bfbe5fd0823e3f608fb2b",
+    ".github/workflows/bc-1-2-cribbage-engine.yml": "a0294ab83ac375a93b2dc669d69e3a5bc23f876e",
+    ".github/workflows/bc-1-3-cribbage-bots.yml": "26c4d844f564e3fa374c81c8e1818802749ee1e7",
+    ".github/workflows/bc-1-4-cribbage-frontend.yml": "a7a412fef3d142fc8b179e4dc5bf178817960390",
+    ".github/workflows/bc-1-5-cribbage-multiplayer.yml": "c24804ffc5f528b97d1a36fa03c13f5e83369ccd",
+    ".github/workflows/bc-1-7-cribbage-qualification.yml": "ad41aac55b9c806b4f9b4439751d2cfdec4049c3",
+    ".github/workflows/bc-1-8-public-target.yml": "9bda88bd3d7503b211fa01a94abcc3c32dd7a6c4",
+    ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml": "edcad31de19be7094d2de1d58beb4cd480d58617",
+    ".github/workflows/bc-2-3-labyrinth-bots.yml": "bfb5468f852e39daf61bdfa6545d644bb2ef37a2",
+    ".github/workflows/bc-2-4-labyrinth-ui.yml": "43fc5da375e07fc9bde09eb677cc0e121da6b77d",
+    ".github/workflows/bc-2-6-labyrinth-social.yml": "3b1c0c09ad052631783016429b2993987abf9715",
+    ".github/workflows/bc-2-7-labyrinth-final.yml": "d114e99fef44e09605f9ee8fd84eb1e708e70b29",
+    ".github/workflows/bc-3-4-chess-ui.yml": "5df669db9a7b0af223f9a00240983da23c4bffc1",
+    ".github/workflows/bc-3-5-chess-multiplayer.yml": "fe36f54c9c4eae05d87bba4ab06f331f79f347dc",
+    ".github/workflows/bc-3-6-chess-history.yml": "5563154d4bdb89841235b7918064def172bf0484",
+    ".github/workflows/bc-3-7-chess-adversarial.yml": "de02e28ba14f1c642abdbafef785329777759ef9",
+    ".github/workflows/bc-4-2-word-salad.yml": "ac57c7a8fdb88f69e9ff2f4bfa5d2a6c30fa7214",
+    ".github/workflows/bc-4-4-2-browser.yml": "70bbccfc796c5b9696b83dcf0267ba064941533a",
+    ".github/workflows/bg-backgammon-qualification.yml": "5b2e1d576d030af01f4a29c09df306eab4826ec2",
+    ".github/workflows/bg-cribbage-catalogue-logos.yml": "4b4a5fbf151eac926319bd2a768a9942cff8755a",
+    ".github/workflows/bong-goggles-games.yml": "d1a251cba7367220f5c41a58379a4a1e10796512",
+    ".github/workflows/bong-goggles-media.yml": "d79967019555f20cd2e02ca80977279233ac0b7e",
+    ".github/workflows/bong-goggles-web.yml": "350b2868e84731e8dc0290dc2fadeb2ba00150e2",
+    ".github/workflows/bonggoggles-memory-qualification.yml": "7c8cdc14d6067a8f8942f7035c3373001c0b66ce",
+    ".github/workflows/ce5-crazy-eights-multiplayer.yml": "41eebfc45b4c7df8b87f8bbefa8f1fb92e1da2bb",
+    ".github/workflows/ce6-crazy-eights-release.yml": "ea2442f7174163512c42fa5d5a18b7128928a3b5",
+    ".github/workflows/ck-4-1-checkers-board.yml": "567baf3ddde39546f668c2e8931403648585f013",
+    ".github/workflows/ck-4-2-checkers-players.yml": "386a5876bb80a6a38b677ecb66e7b9d113a8a6ba",
+    ".github/workflows/ck-4-3-checkers-accessibility.yml": "58ca2463f6a46334a0cdabc4277ed49c0fea45d4",
+    ".github/workflows/ck-5-1-checkers-creation.yml": "1d0011fcf776c23cadffd5261b7dfac59784e17b",
+    ".github/workflows/dm-dominoes-art-qualification.yml": "6801434f96af4c05844c9d29600e886c6d217ce9",
+    ".github/workflows/dm-dominoes-multiplayer-qualification.yml": "8c76f44699c877df3213b2ac666f17df9bc997a3",
+    ".github/workflows/dm-dominoes-ui-qualification.yml": "0f77ba38d9c1d70ac4297fca974a65213de937f9",
+    ".github/workflows/eu5-euchre-local.yml": "1ad3b5672d5ab36831500886812ed05b110a183e",
+    ".github/workflows/gf2-visual.yml": "518988c1c0edeff95f4c7284cd7321eff8f7569b",
+    ".github/workflows/gf7-lifecycle.yml": "719f9e400e0d3154e5f41e7cf7aff2615648c1d2",
+    ".github/workflows/go3-rules.yml": "30fbd370edcc14f160eff62d9d95b5bed2f480a6",
+    ".github/workflows/hr10-production.yml": "e659bf501e7999785a560afe969ac8629773efae",
+    ".github/workflows/hz-r02-resource-scope.yml": "a84b98e2970cb4a863dbcc719d2fe8b1a95bef6b",
+    ".github/workflows/resource-8a8-capacity-manifest.yml": "d73d2e518ce3a7e9773d1ca9accc3c0c450bb026",
+    ".github/workflows/resource-protocol-audit.yml": "54f7252fd51337cfb8fe90e0c57348a43f2c1426",
+    ".github/workflows/rs10-production-authorization.yml": "d120b469b2a56a9690fc8df5c17564d3d3c7e384",
+    ".github/workflows/rs2-rollin-stoned-artwork.yml": "76382bc52209a67142e7dc09d8a17d2c90a39b45",
+    ".github/workflows/rs3-rules.yml": "11848b8a46a11f8cc464f5ad64200b8230210336",
+    ".github/workflows/rs4-bots.yml": "8fd5454d82d6769512f8ea9d40d443fb1f4cdd05",
+    ".github/workflows/rs7-lifecycle.yml": "e4d3cd6d8acf702ad6afbb1da36ee6d34eab4975",
+    ".github/workflows/tb01-closeout-scope.yml": "a537f6f287c46d61f3b1236d0410f172b31d1e60",
+    "qualification/tb01/verify-closeout.py": "e73ea2ba0e520ae66e59e47efe473bd7c1c070bb"
+  },
+  "unmodifiedMatchingWorkflows": [
+    ".github/workflows/docs-pages.yml",
+    ".github/workflows/docs-qualify.yml"
+  ],
+  "documentationLinkCorrections": {
+    "base": "5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6",
+    "failedRun": 52177863481,
+    "warningCount": 49,
+    "documents": {
+      "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": [
+        "../qualification/pt15/run-52018137729/ECONOMICS.json",
+        "../qualification/ca10/DEFERRAL.json",
+        "../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/BONG-GOGGLES-ROADMAP.md": [
+        "../qualification/pt15/run-52018137729/ECONOMICS.json",
+        "../qualification/ca10/DEFERRAL.json",
+        "../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/commerce/HSM-R16-FREEZE.md": [
+        "../../qualification/hsm-r16/FREEZE-MANIFEST.json",
+        "../../qualification/hsm-r16/EVIDENCE-CHAIN.json",
+        "../../qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
+      ],
+      "docs/games/PT-01-ARTWORK.md": [
+        "../../qualification/pt01/repository-inventory.json",
+        "../../qualification/pt01/visual-token-currency-review.json",
+        "../../qualification/pt01/INTEGRATION.json"
+      ],
+      "docs/games/PT-02-TABLETOP.md": [
+        "../../qualification/pt02/INTEGRATION.json"
+      ],
+      "docs/games/PT-03-ENGINE.md": [
+        "../../qualification/pt03/run-51876360643/PARITY.json",
+        "../../qualification/pt03/INTEGRATION.json"
+      ],
+      "docs/games/PT-04-CARDS.md": [
+        "../../qualification/pt04/run-51878635809/PARITY.json",
+        "../../qualification/pt04/INTEGRATION.json"
+      ],
+      "docs/games/PT-05-JACKPOT.md": [
+        "../../qualification/pt05/run-51889578574/PARITY.json",
+        "../../qualification/pt05/INTEGRATION.json"
+      ],
+      "docs/games/PT-06-DICE.md": [
+        "../../qualification/pt06/INTEGRATION.json"
+      ],
+      "docs/games/PT-08-BOARD.md": [
+        "../../qualification/pt08/INTEGRATION.json"
+      ],
+      "docs/games/PT-10-LOCAL.md": [
+        "../../qualification/pt10/INTEGRATION.json"
+      ],
+      "docs/games/PT-11-MULTIPLAYER.md": [
+        "../../qualification/pt11/INTEGRATION.json",
+        "../../deployments/bong-goggles-potopoly/README.md"
+      ],
+      "docs/games/PT-12-SOCIAL.md": [
+        "../../qualification/pt12/INTEGRATION.json"
+      ],
+      "docs/games/PT-15-SECURITY-ECONOMICS.md": [
+        "../../qualification/pt15/run-52018137729/ECONOMICS.json"
+      ],
+      "docs/games/classics/CA-01-FOUNDATION.md": [
+        "../../../bong-goggles/web/core/canasta-rules.js"
+      ],
+      "docs/games/classics/CA-06-SOCIAL.md": [
+        "../../../qualification/ca06/CLOSEOUT-SCOPE.json"
+      ],
+      "docs/games/classics/CA-08-SECURITY-ENDURANCE.md": [
+        "../../../qualification/ca08/INTEGRATION.json",
+        "../../../qualification/ca08/closeout/RECEIPT.json"
+      ],
+      "docs/games/classics/CA-09-PRODUCTION.md": [
+        "../../../qualification/ca09/INTEGRATION.json"
+      ],
+      "docs/games/classics/CA-10-PRODUCTION.md": [
+        "../../../qualification/ca10/DEFERRAL.json"
+      ],
+      "docs/games/classics/FH-01-FOUNDATION.md": [
+        "../../../bong-goggles/web/core/five-hundred-art.json"
+      ],
+      "docs/games/classics/FH-02-ENGINE.md": [
+        "../../../bong-goggles/web/core/five-hundred-engine.js",
+        "../../../packages/fivehundred/engine.go",
+        "../../../packages/fivehundred/testdata/fh02-vectors.json"
+      ],
+      "docs/games/classics/FH-08-PRODUCTION.md": [
+        "../../../qualification/fh-local-pacing/INDEPENDENT-VERIFICATION.json"
+      ],
+      "docs/games/classics/TB-01-ARTWORK.md": [
+        "../../../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md": [
+        "../../shutterbud/mobile/README.md",
+        "../../qualification/sb19/static-dispositions.json",
+        "../../qualification/sb19/security-inventory.json",
+        "../../qualification/sb19/corrective-inventory.json",
+        "../../qualification/sb19/android-final-inventory.json",
+        "../../qualification/sb19/android-retry-inventory.json",
+        "../../qualification/sb20/corrective/sb20-package-corrective/release-candidate.json",
+        "../../qualification/sb20/recovery-inventory.json"
+      ],
+      "docs/shutterbud/SHUTTERBUD-ROADMAP.md": [
+        "../../qualification/sb20/corrective/sb20-package-corrective/release-candidate.json"
+      ]
+    }
+  },
+  "mainReconciliation": {
+    "base": "1929a7b4e8f2cd72e05a521a7122f46fb129f708",
+    "passedHead": "92bd64a8e7637943345482e20c508b56dde29266",
+    "schedulerPaths": [
+      ".github/workflows/bg-backgammon-qualification.yml",
+      ".github/workflows/hz-r02-resource-scope.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml",
+      ".github/workflows/resource-protocol-audit.yml"
+    ]
+  },
+  "latestReconciliation": {
+    "base": "32cffd30a264d657cefae072cce13e539b7a7f51",
+    "passedHead": "7114c3604866d3e9f631cb42715a355d6e76ebaa",
+    "schedulerPaths": [
+      ".github/workflows/bc-4-2-word-salad.yml",
+      ".github/workflows/bc-4-4-2-browser.yml",
+      ".github/workflows/bg-backgammon-qualification.yml",
+      ".github/workflows/bong-goggles-web.yml",
+      ".github/workflows/hz-r02-resource-scope.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml",
+      ".github/workflows/resource-protocol-audit.yml"
+    ]
+  }
+}

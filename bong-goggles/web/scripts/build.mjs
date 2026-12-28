@@ -1,3 +1,4 @@
+import {publishTarabishArt} from './tarabish-art-publish.mjs';
 import {publishCanastaArt,caPrintPath} from './canasta-art-publish.mjs';
 import {canastaRulesHTML} from '../core/canasta-rules.js';
 import {compactGoEngine} from './go-publication-code.mjs';
@@ -179,6 +180,7 @@ await publishSpadesArt(root,out);
 await publishFiveHundredArt(root,out);
 await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
+await publishTarabishArt(root,out);
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});
 await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');
 // CA-09: real wallet-free production route; preserve restricted preview for qualification.

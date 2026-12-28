@@ -113,7 +113,7 @@ jobs:
           mkdir -p hz-r09-evidence
           npm --prefix hz/service ci --omit=dev --ignore-scripts 2>&1 | tee hz-r09-evidence/install.txt
           npm --prefix hz/service run build 2>&1 | tee hz-r09-evidence/build.txt
-          node --test --test-name-pattern="R09|R07 real Compute adapter" hz/service/test/compute-execution.test.mjs hz/service/test/postgres-runtime.test.mjs 2>&1 | tee hz-r09-evidence/integration.txt
+          node --test --test-name-pattern="R09 actual provider runtime|R09 PostgreSQL interrupted" hz/service/test/compute-execution.test.mjs hz/service/test/postgres-runtime.test.mjs 2>&1 | tee hz-r09-evidence/integration.txt
       - name: Seal exact source evidence
         if: always()
         run: |

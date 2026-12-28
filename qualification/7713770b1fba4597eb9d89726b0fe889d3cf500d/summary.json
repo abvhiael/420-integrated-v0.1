@@ -1,0 +1,11 @@
+{
+  "source": "7713770b1fba4597eb9d89726b0fe889d3cf500d",
+  "run": 52215292719,
+  "job": 161468392074,
+  "artifact": 18017378234,
+  "passed": 5,
+  "digest": "4cd4fccf0bb391ebefe3879e3f37f4725a98fbef43023b019c501213742fed32",
+  "blob": "c8fbe11e217a96e9b3ece63079c019dc6d4db541",
+  "checksums": 5,
+  "scope": "Creative finalized module and authority reader and Registry regression qualification; local HTTP fixture, no live network claim."
+}

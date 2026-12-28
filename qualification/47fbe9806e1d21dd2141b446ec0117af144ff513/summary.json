@@ -1,0 +1,11 @@
+{
+  "source": "47fbe9806e1d21dd2141b446ec0117af144ff513",
+  "run": 52215719740,
+  "job": 161469734895,
+  "artifact": 18018461124,
+  "passed": 2,
+  "digest": "37343f17318dd810fda364a513e1951dd17b65969aab1b52f76a633ac5ceef65",
+  "blob": "8b94c4086f972527581739d70ccf199c2ffe9938",
+  "checksums": 4,
+  "scope": "Actual PostgreSQL external-effect ownership and preflight regression; no external live mutation claim."
+}

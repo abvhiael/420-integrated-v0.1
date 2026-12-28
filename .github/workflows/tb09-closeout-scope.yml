@@ -1,0 +1,29 @@
+name: TB-09 exact-source integration gate
+on:
+  pull_request:
+    paths:
+      - 'qualification/tb09/**'
+      - '.github/workflows/tb09-closeout-scope.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'implementation/tb-09-browser-accessibility'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qualification/tb09
+      - name: Verify exact source and permanent evidence
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          EVENT: ${{ github.event_name }}
+        run: python3 qualification/tb09/verify-closeout.py

@@ -13,7 +13,7 @@ const same=(a,b)=>digest420(a)===digest420(b);
 const stable=c=>Object.fromEntries(["deploymentId","aiProviderId","nativeModelVersionId","offerId","offerRevision","computeProviderId","workerId","workerOperator","nodeId","resourceId","modelId","modelVersion","privacyPolicyId","verificationProfileId","computeRequirementId","outputSchemaCommitment","quotedPrice","quoteAsset","maxDurationSec","modes","supportsLyrics","supportsReferenceAudio","referenceAudioPaths","outputKinds"].map(k=>[k,c[k]]));
 const canonicalStates=new Set(["ACCEPTED","RUNNING","RESULT_COMMITTED","VERIFIED","SETTLED","CANCELLED","EXPIRED","FAILED","DISPUTED","REFUNDED"]);
 const success=new Set(["VERIFIED","SETTLED"]),failure=new Set(["EXPIRED","FAILED","REFUNDED"]);
-const financialFields=["aiRequestId","computeRequestId","computeJobId","acceptedMatchRef","fundingRef","acceptedPrice","fundedAmount","maximumPrice","earnedAmount","payer","beneficiary","assignmentRef","resultCommitment","verificationRef","verificationVerdict","entitlementRef","settlementRef","refundRef","refundAmount","residualRefundRef","residualObligationRef","sourceCheckpoint","finality","status"];
+const financialFields=["aiRequestId","computeRequestId","computeJobId","acceptedMatchRef","fundingRef","acceptedPrice","fundedAmount","maximumPrice","earnedAmount","payer","beneficiary","assignmentRef","resultCommitment","outputManifestCommitment","providerReceiptHash","verificationRef","verificationVerdict","entitlementRef","settlementRef","refundRef","refundAmount","residualRefundRef","residualObligationRef","sourceCheckpoint","finality","status"];
 export const financialEvidence420=o=>Object.fromEntries(financialFields.map(k=>[k,o[k]??null]));
 export const financialClosed420=e=>Boolean(!e?.resultVerificationPending&&(e?.status==="REFUNDED"||e?.status==="SETTLED"&&e.settlementRef&&e.earnedAmount!==null&&(BigInt(e.fundedAmount)===BigInt(e.earnedAmount)||e.residualRefundRef&&BigInt(e.refundAmount??0)+BigInt(e.earnedAmount)===BigInt(e.fundedAmount))));
 export function createComputeExecutionClient420({config,authority,projection,transport,graph,clock=Date.now}){
@@ -35,7 +35,7 @@ export function createComputeExecutionClient420({config,authority,projection,tra
  function check(expected,o){
   if(o?.authoritative!==true||o.finality!=="FINALIZED"||!canonicalStates.has(o.status)||o.aiRequestId!==expected.aiRequestId||o.payer!==expected.actor||o.computeProviderId!==expected.candidate.computeProviderId||o.resourceId!==expected.candidate.resourceId||o.workerId!==expected.candidate.workerId||String(o.acceptedPrice)!==expected.candidate.quotedPrice||String(o.maximumPrice)!==expected.maximumPrice||!o.fundingRef||!o.acceptedMatchRef||!o.computeRequestId||!o.computeJobId||!/^0x[0-9a-f]{64}$/.test(o.sourceCheckpoint))fail();
   const funded=BigInt(o.fundedAmount),accepted=BigInt(o.acceptedPrice),max=BigInt(o.maximumPrice);if(accepted<=0n||funded<accepted||funded>max)fail();
-  if(success.has(o.status)){if(o.verificationVerdict!=="PASS"||!o.entitlementRef||!o.verificationRef||!o.resultCommitment||o.earnedAmount===null||BigInt(o.earnedAmount)<0n||BigInt(o.earnedAmount)>accepted||o.status==="SETTLED"&&!o.settlementRef)fail()}
+  if(success.has(o.status)){if(o.verificationVerdict!=="PASS"||!o.entitlementRef||!o.verificationRef||!o.resultCommitment||!o.outputManifestCommitment||!o.providerReceiptHash||o.earnedAmount===null||BigInt(o.earnedAmount)<0n||BigInt(o.earnedAmount)>accepted||o.status==="SETTLED"&&!o.settlementRef)fail()}
   if(o.status==="REFUNDED"&&(!o.refundRef||BigInt(o.refundAmount??0)!==funded))fail();
   if(o.residualRefundRef&&(o.status!=="SETTLED"||BigInt(o.refundAmount??0)+BigInt(o.earnedAmount)!==funded))fail();
   return o;
@@ -58,7 +58,7 @@ export function createComputeExecutionClient420({config,authority,projection,tra
   if(!success.has(o.status))fail();
   const raw=await manifest({aiRequestId:o.aiRequestId,computeJobId:o.computeJobId,resultCommitment:o.resultCommitment,actorRef:expected.actor});
   const out=validateOutputManifest420(raw,{providerId:provider.providerId,providerRevision:provider.providerRevision,modelId:expected.candidate.modelId,modelVersion:expected.candidate.modelVersion,providerJobRef:o.computeJobId});
-  if("0x"+digest420(out)!==o.resultCommitment||out.artifacts.length>32)fail("MALFORMED_RESULT","manifest is not the verified result");
+  if("0x"+digest420(out)!==o.outputManifestCommitment||out.artifacts.length>32)fail("MALFORMED_RESULT","manifest is not the verified result");
   const seen=new Set();let size=0;
   for(const item of out.artifacts){
    if(seen.has(item.storageRef)||!expected.candidate.outputKinds.includes(item.kind)||!/^sha256:[0-9a-f]{64}$/.test(item.integrity)||expected.mode==="INSTRUMENTAL"&&item.kind==="LYRICS_TIMING")fail("MALFORMED_RESULT","unsupported result artifact");seen.add(item.storageRef);

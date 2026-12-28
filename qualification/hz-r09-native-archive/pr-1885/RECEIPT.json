@@ -1,0 +1,80 @@
+{
+  "pr": 1885,
+  "head": "6f4911bc0a63f765541b66133d161eb7d01d3646",
+  "base": "060d764d6f5aff857033b567ff6de380adf3d479",
+  "passedWorkflows": 11,
+  "scopeReceipts": 9,
+  "skippedJobs": 157,
+  "source": "GitHub connector job-log text and run metadata; not raw HTTP log bytes",
+  "files": [
+    "qualification/hz-r09-native-archive/pr-1885/161942981706-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942948881-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942950842-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942951173-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942948645-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942949612-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942949955-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942949204-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942949374-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942968826-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/161942991261-job.log",
+    "qualification/hz-r09-native-archive/pr-1885/RUNS.json"
+  ],
+  "runs": [
+    {
+      "run": 52358170129,
+      "job": 161942981706,
+      "type": "scope"
+    },
+    {
+      "run": 52358169779,
+      "job": 161942948881,
+      "type": "scope"
+    },
+    {
+      "run": 52358170232,
+      "job": 161942950842,
+      "type": "scope"
+    },
+    {
+      "run": 52358170127,
+      "job": 161942951173,
+      "type": "scope"
+    },
+    {
+      "run": 52358169810,
+      "job": 161942948645,
+      "type": "scope"
+    },
+    {
+      "run": 52358169894,
+      "job": 161942949612,
+      "type": "scope"
+    },
+    {
+      "run": 52358169958,
+      "job": 161942949955,
+      "type": "scope"
+    },
+    {
+      "run": 52358169870,
+      "job": 161942949204,
+      "type": "scope"
+    },
+    {
+      "run": 52358169787,
+      "job": 161942949374,
+      "type": "scope"
+    },
+    {
+      "run": 52358170010,
+      "job": 161942968826,
+      "type": "explorer-regression"
+    },
+    {
+      "run": 52358170241,
+      "job": 161942991261,
+      "type": "documentation"
+    }
+  ]
+}

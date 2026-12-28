@@ -1,0 +1,16 @@
+{
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
+  "pr": 1885,
+  "mergeCommit": "15e231aed835c9d1b9ee736107da05d1fea47ace",
+  "mergedAt": "2026-12-28T18:53:17Z",
+  "qualifiedPrHead": "6f4911bc0a63f765541b66133d161eb7d01d3646",
+  "qualifiedSource": "1ea72f8492c155374000b20ce1ef909aebe3d722",
+  "prArchiveCommit": "d52d8179ec6d1cb6764808fc45474f20b84ac1eb",
+  "prArchiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/d52d8179ec6d1cb6764808fc45474f20b84ac1eb/qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+  "prWorkflowPassed": 11,
+  "exactSourceScopeReceipts": 9,
+  "skippedJobs": 157,
+  "readbackVerified": true,
+  "scope": "Original HZ-R09 isolated non-production integrated native audio integrity and Wallet/Compute settlement; public-testnet and production gates remain open.",
+  "limitations": "PR receipt archive contains GitHub connector log text and run metadata, independently read back; raw HTTP log archival failed. Native artifacts remain original verified ZIP bytes. Unrelated Explorer regression ran and passed. GitHub aggregate unstable, mergeable true, merge accepted."
+}

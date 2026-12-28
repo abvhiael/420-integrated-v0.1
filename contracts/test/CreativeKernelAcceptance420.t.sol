@@ -15,6 +15,10 @@ import "../src/creative/catalog/CatalogRegistry420.sol";
 import "../src/creative/media/MediaManifestRegistry420.sol";
 import "../src/creative/media/StorageSourceRegistry420.sol";
 import "../src/creative/media/PlaybackAccounting420.sol";
+import "../src/creative/economics/StreamingSettlementEpoch420.sol";
+import "../src/creative/economics/StreamingRevenueAllocator420.sol";
+import "../src/creative/economics/StreamingRoyaltySettlement420.sol";
+import "../src/creative/economics/HzStreamEconomicsPlan420.sol";
 
 interface VmAcceptance420 {
     function deal(address who, uint256 newBalance) external;
@@ -433,6 +437,180 @@ contract CreativeKernelAcceptance420Test {
         vm.expectRevert(CreativeErrors420.MissingAuthorization.selector); resolver.resolvePublished(releaseId, id);
     }
 
+    function testFractionalRightsTransfersClaimsAndConservation() public {
+        RecordingId id = _createActiveOriginalWithContributors(_createActiveWorkWithContributors());
+        _registerOriginalDirectSaleSchedule();
+        bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(id));
+        uint256 scale = vault.ACC_SCALE();
+        router.route{value: 1}(id, RevenueType.DIRECT_SALE, keccak256("rounding1"));
+        vm.prank(ALICE);
+        uint256 transfer = rights.proposeTransfer(CreativeAssetType.RECORDING, RecordingId.unwrap(id),
+            CreatorId.unwrap(aliceId), CreatorId.unwrap(carolId), 3000, 0);
+        vm.prank(CAROL); rights.acceptTransfer(transfer);
+        router.route{value: 1}(id, RevenueType.DIRECT_SALE, keccak256("rounding2"));
+        require(vault.scaledEntitlement(key, CreatorId.unwrap(aliceId)) == 11 * scale / 10, "alice exact fraction");
+        require(vault.scaledEntitlement(key, CreatorId.unwrap(producerId)) == 6 * scale / 10, "producer exact fraction");
+        require(vault.scaledEntitlement(key, CreatorId.unwrap(carolId)) == 3 * scale / 10, "carol exact fraction");
+        vm.prank(ALICE);
+        require(vault.claim(key, aliceId, payable(ALICE)) == 1, "claim whole wei");
+        vm.prank(ALICE);
+        require(vault.claim(key, aliceId, payable(ALICE)) == 0, "no replay");
+        vm.prank(CAROL);
+        transfer = rights.proposeTransfer(CreativeAssetType.RECORDING, RecordingId.unwrap(id),
+            CreatorId.unwrap(carolId), CreatorId.unwrap(aliceId), 3000, 0);
+        vm.prank(ALICE); rights.acceptTransfer(transfer);
+        for (uint256 i; i < 8; ++i) {
+            router.route{value: 1}(id, RevenueType.DIRECT_SALE, keccak256(abi.encode("rounding3", i)));
+        }
+        vm.prank(ALICE);
+        require(vault.claim(key, aliceId, payable(ALICE)) == 5, "fraction carried");
+        vm.prank(PRODUCER);
+        require(vault.claim(key, producerId, payable(PRODUCER)) == 3, "producer whole entitlement");
+        require(vault.poolPaid(key) == 9 && vault.accountedBalance() == 1, "one wei fraction retained");
+        uint256 fractions = vault.scaledEntitlement(key, CreatorId.unwrap(aliceId))
+            + vault.scaledEntitlement(key, CreatorId.unwrap(producerId))
+            + vault.scaledEntitlement(key, CreatorId.unwrap(carolId));
+        require(fractions == scale && address(vault).balance == 1, "exact scaled conservation");
+    }
+
+    function testRejectedClaimAndUnauthorizedAccountingCannotConsumeFunds() public {
+        RecordingId id = _createActiveOriginalWithContributors(_createActiveWorkWithContributors());
+        _registerOriginalDirectSaleSchedule();
+        router.route{value: 100 ether}(id, RevenueType.DIRECT_SALE, keccak256("claim-source"));
+        bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(id));
+        HZR05RejectingRecipient bad = new HZR05RejectingRecipient();
+        vm.expectRevert(CreativeErrors420.TransferFailed.selector);
+        vm.prank(ALICE); vault.claim(key, aliceId, payable(address(bad)));
+        require(vault.pending(key, CreatorId.unwrap(aliceId)) == 59.5 ether, "failed claim lost funds");
+        require(vault.poolPaid(key) == 0 && vault.accountedBalance() == 100 ether, "failed claim altered ledger");
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(BOB); vault.claim(key, aliceId, payable(BOB));
+        vm.expectRevert(CreativeErrors420.OnlyRoyaltyRouter.selector);
+        vault.depositPool{value: 1}(key);
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(BOB); vault.claimTreasury();
+        vm.prank(ALICE);
+        require(vault.claim(key, aliceId, payable(ALICE)) == 59.5 ether, "claim recovery");
+        require(vault.claimTreasury() == 2.5 ether, "treasury claim");
+        require(vault.totalPoolReceived() + vault.totalTreasuryReceived() == router.totalRouted(), "funded");
+        require(vault.totalPoolPaid() + vault.totalTreasuryPaid() + vault.accountedBalance() == 100 ether, "conserved");
+        require(address(vault).balance == vault.accountedBalance() && address(router).balance == 0, "actual balances");
+    }
+
+    function testPaidLicenseReceiptRollbackRetryAndDerivativeSale() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        RecordingId original = _createActiveOriginalWithContributors(workId);
+        uint256 mask = CreativePermissions420.CREATE_REMIX | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE;
+        vm.prank(ALICE);
+        uint256 offer = licenses.createRecordingOffer(original, mask, 20 ether, 0, 0, 1, keccak256("paid"));
+        bytes32 nonce = keccak256("payer-purchase");
+        bytes32 purchaseId = keccak256(abi.encode("420/LICENSE_PURCHASE", block.chainid, address(licenses), remixerId, nonce));
+        uint256 payerBefore = REMIXER.balance;
+        vm.expectRevert(CreativeErrors420.NotFound.selector);
+        vm.prank(REMIXER); licenses.acceptOfferWithReceipt{value: 20 ether}(offer, remixerId, nonce);
+        require(REMIXER.balance == payerBefore && address(vault).balance == 0, "failed settlement kept value");
+        require(LicenseId.unwrap(licenses.purchasedLicense(purchaseId)) == 0, "failed receipt consumed");
+        require(licenses.offer(offer).issuedCount == 0, "failed issuance consumed");
+        _registerSchedule(RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE, 1250, 0, 8500, 250, 1);
+        vm.expectRevert(abi.encodeWithSelector(CreativeErrors420.InvalidPayment.selector, 20 ether, 19 ether));
+        vm.prank(REMIXER); licenses.acceptOfferWithReceipt{value: 19 ether}(offer, remixerId, nonce);
+        vm.prank(REMIXER);
+        LicenseId issued = licenses.acceptOfferWithReceipt{value: 20 ether}(offer, remixerId, nonce);
+        require(LicenseId.unwrap(issued) == LicenseId.unwrap(licenses.purchasedLicense(purchaseId)), "purchase receipt");
+        vm.expectRevert(abi.encodeWithSelector(CreativeErrors420.RevenueAlreadyProcessed.selector, purchaseId));
+        vm.prank(REMIXER); licenses.acceptOfferWithReceipt{value: 20 ether}(offer, remixerId, nonce);
+        require(REMIXER.balance == payerBefore - 20 ether && address(vault).balance == 20 ether, "no double charge");
+        RecordingId remix = _registerRemixWithFinalizedRights(workId, original, remixerId, REMIXER);
+        vm.prank(REMIXER); recordings.activateRecording(remix, issued);
+        _registerSchedule(RecordingClass.REMIX, RevenueType.DIRECT_SALE, 1000, 1500, 7250, 250, 1);
+        router.route{value: 100 ether}(remix, RevenueType.DIRECT_SALE, keccak256("derivative-purchase"));
+        bytes32 originalKey = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(original));
+        bytes32 remixKey = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(remix));
+        require(vault.pool(originalKey).totalReceived == 32 ether, "one hop original source");
+        require(vault.pool(remixKey).totalReceived == 72.5 ether, "remix current");
+        require(vault.treasuryClaimable() == 3 ether && router.totalRouted() == 120 ether, "gross");
+        require(vault.accountedBalance() == 120 ether && address(vault).balance == 120 ether, "balance");
+    }
+
+    function testStreamingSealedEpochRoutesOriginalAndRemix() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        RecordingId original = _createActiveOriginalWithContributors(workId);
+        vm.prank(ALICE);
+        uint256 offer = licenses.createRecordingOffer(original,
+            CreativePermissions420.CREATE_REMIX | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE,
+            0, 0, 0, 1, keccak256("stream-source"));
+        vm.prank(REMIXER); LicenseId grant = licenses.acceptOffer(offer, remixerId);
+        RecordingId remix = _registerRemixWithFinalizedRights(workId, original, remixerId, REMIXER);
+        vm.prank(REMIXER); recordings.activateRecording(remix, grant);
+        CatalogRegistry420 catalog = new CatalogRegistry420(address(profiles), address(recordings));
+        MediaManifestRegistry420 media = new MediaManifestRegistry420(address(recordings), address(profiles));
+        StorageSourceRegistry420 sources = new StorageSourceRegistry420(address(recordings), address(profiles));
+        PlaybackResolver420 resolver = new PlaybackResolver420(address(media), address(sources), address(catalog));
+        PlaybackAccounting420 accounting = new PlaybackAccounting420(address(this), address(recordings), address(resolver));
+        accounting.setAttestor(address(this), true);
+        accounting.setSubmitter(address(this), true);
+        uint256 first = _publishEconomicTrack(catalog, media, sources, original, aliceId, ALICE,
+            keccak256("media-manifest"), keccak256("master-original"), keccak256("recording-prov"));
+        uint256 second = _publishEconomicTrack(catalog, media, sources, remix, remixerId, REMIXER,
+            keccak256("remix-media"), keccak256(abi.encode("remix-master", CreatorId.unwrap(remixerId))), keccak256("remix-prov"));
+        vm.warp(86400);
+        bytes32[] memory events = new bytes32[](2);
+        events[0] = keccak256("original-event"); events[1] = keccak256("remix-event");
+        accounting.openSession(events[0], keccak256("original-listener"), first, original);
+        accounting.openSession(events[1], keccak256("remix-listener"), second, remix);
+        vm.warp(block.timestamp + 30);
+        accounting.closeSession(events[0], 30000); accounting.closeSession(events[1], 30000);
+        uint64 epoch = uint64(block.timestamp / 1 days + 1);
+        accounting.submitQualifiedEvents(keccak256("economic-batch"), epoch, keccak256(abi.encode(events)), events);
+        (uint256 plays, uint256 msPlayed, bytes32 root, bool closed) = accounting.epochCommitments(epoch);
+        require(plays == 2 && msPlayed == 60000 && !closed, "canonical aggregate");
+        StreamingSettlementEpoch420 epochs = new StreamingSettlementEpoch420(address(this), address(accounting));
+        StreamingRevenueAllocator420 allocator = new StreamingRevenueAllocator420(address(epochs), address(accounting));
+        StreamingRoyaltySettlement420 stream = new StreamingRoyaltySettlement420(address(allocator), address(router));
+        epochs.setSubmitter(address(this), true);
+        bytes32 settlementId = keccak256("epoch-revenue");
+        bytes32 revenueRoot = keccak256("verified native receipts");
+        vm.expectRevert(CreativeErrors420.InvalidSource.selector);
+        epochs.commitSettlementEpoch(settlementId, epoch, root, revenueRoot, plays, msPlayed, 100 ether);
+        vm.warp(uint256(epoch) * 1 days);
+        accounting.sealEpoch(epoch);
+        epochs.commitSettlementEpoch(settlementId, epoch, root, revenueRoot, plays, msPlayed, 100 ether);
+        epochs.finalizeSettlementEpoch(settlementId);
+        RecordingId[] memory tracks = new RecordingId[](2);
+        tracks[0] = original; tracks[1] = remix;
+        allocator.allocate(settlementId, tracks);
+        require(allocator.allocation(settlementId, original).revenue == 50 ether, "original allocation");
+        require(allocator.allocation(settlementId, remix).revenue == 50 ether, "remix allocation");
+        schedules.registerSchedule(RecordingClass.ORIGINAL, RevenueType.STREAM, HzStreamEconomicsPlan420.originalSchedule());
+        schedules.registerSchedule(RecordingClass.REMIX, RevenueType.STREAM, HzStreamEconomicsPlan420.remixSchedule());
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        router.route{value: 50 ether}(original, RevenueType.STREAM, keccak256("stream bypass"));
+        router.bindStreamingSettlement(address(stream));
+        router.setSettlementSource(address(stream), true);
+        stream.routeRecording{value: 50 ether}(settlementId, original);
+        stream.routeRecording{value: 50 ether}(settlementId, remix);
+        require(stream.routedRevenueOf(settlementId) == 100 ether, "stream routed total");
+        require(vault.pool(CreativeAssetKeys420.key(CreativeAssetType.WORK, WorkId.unwrap(workId))).totalReceived == 11.25 ether, "work");
+        require(vault.pool(CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(original))).totalReceived == 50 ether, "source plus current");
+        require(vault.pool(CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(remix))).totalReceived == 36.25 ether, "remix");
+        require(vault.treasuryClaimable() == 2.5 ether && vault.accountedBalance() == 100 ether, "gross conserved");
+        require(address(vault).balance == 100 ether && address(stream).balance == 0 && address(router).balance == 0, "real value");
+        vm.expectRevert(CreativeErrors420.AlreadyExists.selector);
+        stream.routeRecording{value: 50 ether}(settlementId, remix);
+    }
+
+    function _publishEconomicTrack(CatalogRegistry420 catalog, MediaManifestRegistry420 media,
+        StorageSourceRegistry420 sources, RecordingId id, CreatorId owner, address account,
+        bytes32 manifest, bytes32 master, bytes32 provenance) internal returns (uint256 releaseId)
+    {
+        vm.prank(account);
+        releaseId = catalog.createRelease(owner, CatalogRegistry420.ReleaseType.SINGLE, keccak256("meta"), keccak256("art"));
+        vm.prank(account); catalog.addTrack(releaseId, id);
+        vm.prank(account); media.publishMediaManifest(id, manifest, master, keccak256("tech"), keccak256("locator"), provenance, 60000);
+        vm.prank(account); sources.addSource(id, keccak256("storage"), keccak256("locator"), master, keccak256("proof"), 1);
+        vm.prank(account); catalog.publishRelease(releaseId);
+    }
+
     function _registerWorkOnly() internal returns (WorkId workId) {
         vm.prank(ALICE);
         workId = works.registerWork(
@@ -633,6 +811,10 @@ contract CreativeKernelAcceptance420Test {
     }
 
     receive() external payable {}
+}
+
+contract HZR05RejectingRecipient {
+    receive() external payable { revert("reject"); }
 }
 
 contract RoyaltyRouterHarness420 is RoyaltyRouter420 {

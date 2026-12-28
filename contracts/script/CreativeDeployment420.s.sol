@@ -18,6 +18,10 @@ import "../src/creative/media/MediaManifestRegistry420.sol";
 import "../src/creative/media/StorageSourceRegistry420.sol";
 import "../src/creative/media/PlaybackResolver420.sol";
 import "../src/creative/media/PlaybackAccounting420.sol";
+import "../src/creative/economics/StreamingSettlementEpoch420.sol";
+import "../src/creative/economics/StreamingRevenueAllocator420.sol";
+import "../src/creative/economics/StreamingRoyaltySettlement420.sol";
+import "../src/creative/economics/HzStreamEconomicsPlan420.sol";
 
 /// @notice Deployment and governance-call plan; no embedded private keys or implicit governance powers.
 /// @dev Execute deployment on the intended chain, then submit the returned calls through the real timelock.
@@ -41,6 +45,9 @@ library CreativeDeployment420 {
         StorageSourceRegistry420 sources;
         PlaybackResolver420 resolver;
         PlaybackAccounting420 playback;
+        StreamingSettlementEpoch420 streamEpoch;
+        StreamingRevenueAllocator420 streamAllocator;
+        StreamingRoyaltySettlement420 streamSettlement;
     }
     struct GovernanceCall { address target; bytes data; }
 
@@ -63,9 +70,12 @@ library CreativeDeployment420 {
         k.sources = new StorageSourceRegistry420(address(k.recordings), address(k.profiles));
         k.resolver = new PlaybackResolver420(address(k.manifests), address(k.sources), address(k.catalog));
         k.playback = new PlaybackAccounting420(governance, address(k.recordings), address(k.resolver));
+        k.streamEpoch = new StreamingSettlementEpoch420(governance, address(k.playback));
+        k.streamAllocator = new StreamingRevenueAllocator420(address(k.streamEpoch), address(k.playback));
+        k.streamSettlement = new StreamingRoyaltySettlement420(address(k.streamAllocator), address(k.router));
     }
 
-    function modules(Kernel memory k) internal pure returns (bytes32[17] memory keys, address[17] memory implementations) {
+    function modules(Kernel memory k) internal pure returns (bytes32[20] memory keys, address[20] memory implementations) {
         keys[0] = keccak256("CREATIVE_PROTOCOL_REGISTRY"); implementations[0] = address(k.protocol);
         keys[1] = keccak256("CREATOR_PROFILE_REGISTRY"); implementations[1] = address(k.profiles);
         keys[2] = keccak256("WORK_REGISTRY"); implementations[2] = address(k.works);
@@ -83,13 +93,16 @@ library CreativeDeployment420 {
         keys[14] = keccak256("STORAGE_SOURCE_REGISTRY"); implementations[14] = address(k.sources);
         keys[15] = keccak256("PLAYBACK_RESOLVER"); implementations[15] = address(k.resolver);
         keys[16] = keccak256("PLAYBACK_ACCOUNTING"); implementations[16] = address(k.playback);
+        keys[17] = keccak256("STREAMING_SETTLEMENT_EPOCH"); implementations[17] = address(k.streamEpoch);
+        keys[18] = keccak256("STREAMING_REVENUE_ALLOCATOR"); implementations[18] = address(k.streamAllocator);
+        keys[19] = keccak256("STREAMING_ROYALTY_SETTLEMENT"); implementations[19] = address(k.streamSettlement);
     }
 
     function governanceCalls(Kernel memory k, bytes32 manifestHash)
         internal pure returns (GovernanceCall[] memory calls)
     {
         if (manifestHash == bytes32(0)) revert CreativeErrors420.InvalidId();
-        calls = new GovernanceCall[](24);
+        calls = new GovernanceCall[](34);
         calls[0] = GovernanceCall(address(k.works), abi.encodeCall(k.works.setRightsRegistry, (address(k.rights))));
         calls[1] = GovernanceCall(address(k.recordings), abi.encodeCall(k.recordings.configureDependencies, (address(k.rights), address(k.authorization))));
         calls[2] = GovernanceCall(address(k.rights), abi.encodeCall(k.rights.setRoyaltyAccounting, (address(k.vault))));
@@ -97,16 +110,23 @@ library CreativeDeployment420 {
         calls[4] = GovernanceCall(address(k.licenses), abi.encodeCall(k.licenses.setRoyaltyRouter, (address(k.router))));
         calls[5] = GovernanceCall(address(k.vault), abi.encodeCall(k.vault.setRoyaltyRouter, (address(k.router))));
         calls[6] = GovernanceCall(address(k.router), abi.encodeCall(k.router.setSettlementSource, (address(k.licenses), true)));
-        (bytes32[17] memory keys, address[17] memory implementations) = modules(k);
+        calls[7] = GovernanceCall(address(k.router), abi.encodeCall(k.router.bindStreamingSettlement, (address(k.streamSettlement))));
+        calls[8] = GovernanceCall(address(k.router), abi.encodeCall(k.router.setSettlementSource, (address(k.streamSettlement), true)));
+        calls[9] = GovernanceCall(address(k.schedules), abi.encodeCall(k.schedules.registerSchedule, (RecordingClass.ORIGINAL, RevenueType.STREAM, HzStreamEconomicsPlan420.originalSchedule())));
+        calls[10] = GovernanceCall(address(k.schedules), abi.encodeCall(k.schedules.registerSchedule, (RecordingClass.REMIX, RevenueType.STREAM, HzStreamEconomicsPlan420.remixSchedule())));
+        calls[11] = GovernanceCall(address(k.schedules), abi.encodeCall(k.schedules.registerSchedule, (RecordingClass.ORIGINAL, RevenueType.DIRECT_SALE, HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.DIRECT_SALE))));
+        calls[12] = GovernanceCall(address(k.schedules), abi.encodeCall(k.schedules.registerSchedule, (RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE, HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE))));
+        calls[13] = GovernanceCall(address(k.schedules), abi.encodeCall(k.schedules.registerSchedule, (RecordingClass.REMIX, RevenueType.DIRECT_SALE, HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.REMIX, RevenueType.DIRECT_SALE))));
+        (bytes32[20] memory keys, address[20] memory implementations) = modules(k);
         for (uint256 i; i < keys.length; ++i) {
-            calls[i + 7] = GovernanceCall(
+            calls[i + 14] = GovernanceCall(
                 address(k.protocol), abi.encodeCall(k.protocol.registerModule, (keys[i], implementations[i], uint32(1), manifestHash))
             );
         }
     }
 
     function verify(Kernel memory k, address governance, address treasury, bytes32 manifestHash) internal view {
-        (bytes32[17] memory keys, address[17] memory implementations) = modules(k);
+        (bytes32[20] memory keys, address[20] memory implementations) = modules(k);
         for (uint256 i; i < keys.length; ++i) {
             require(implementations[i].code.length != 0, "missing runtime");
             require(k.protocol.resolveActiveModule(keys[i], 1, manifestHash) == implementations[i], "registry mismatch");
@@ -141,5 +161,14 @@ library CreativeDeployment420 {
         require(k.rights.royaltyAccounting() == address(k.vault) && k.authorization.licenseRegistry() == address(k.licenses), "rights wiring");
         require(k.licenses.royaltyRouter() == address(k.router) && k.vault.royaltyRouter() == address(k.router), "royalty wiring");
         require(k.router.settlementSource(address(k.licenses)), "license settlement");
+        require(k.streamEpoch.governanceTimelock() == governance && k.streamEpoch.playbackAccounting() == address(k.playback), "stream epoch");
+        require(address(k.streamAllocator.settlements()) == address(k.streamEpoch) && address(k.streamAllocator.playbackAccounting()) == address(k.playback), "stream allocation");
+        require(address(k.streamSettlement.allocator()) == address(k.streamAllocator) && address(k.streamSettlement.royaltyRouter()) == address(k.router), "stream settlement");
+        require(k.router.streamingSettlement() == address(k.streamSettlement) && k.router.settlementSource(address(k.streamSettlement)), "stream authority");
+        require(keccak256(abi.encode(k.schedules.schedule(RecordingClass.ORIGINAL, RevenueType.STREAM, 1))) == keccak256(abi.encode(HzStreamEconomicsPlan420.originalSchedule())), "original STREAM");
+        require(keccak256(abi.encode(k.schedules.schedule(RecordingClass.REMIX, RevenueType.STREAM, 1))) == keccak256(abi.encode(HzStreamEconomicsPlan420.remixSchedule())), "remix STREAM");
+        require(keccak256(abi.encode(k.schedules.schedule(RecordingClass.ORIGINAL, RevenueType.DIRECT_SALE, 1))) == keccak256(abi.encode(HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.DIRECT_SALE))), "ORIGINAL DIRECT_SALE");
+        require(keccak256(abi.encode(k.schedules.schedule(RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE, 1))) == keccak256(abi.encode(HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE))), "ORIGINAL REMIX_LICENSE");
+        require(keccak256(abi.encode(k.schedules.schedule(RecordingClass.REMIX, RevenueType.DIRECT_SALE, 1))) == keccak256(abi.encode(HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.REMIX, RevenueType.DIRECT_SALE))), "REMIX DIRECT_SALE");
     }
 }

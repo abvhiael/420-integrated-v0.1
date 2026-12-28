@@ -41,7 +41,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   hz-r02-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r02-creative-registry') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r02-creative-registry' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R02:')))) || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r04-media') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r04-media' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R04:'))))
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r02-creative-registry') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r02-creative-registry' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R02:')))) || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r04-media') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r04-media' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R04:')))) || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r05-economics') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r05-economics' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R05:'))))
     permissions:
       contents: read
     uses: ./.github/workflows/hz-r02-closeout-scope.yml

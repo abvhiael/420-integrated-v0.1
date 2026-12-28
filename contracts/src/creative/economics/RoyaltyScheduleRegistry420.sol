@@ -17,10 +17,11 @@ contract RoyaltyScheduleRegistry420 is SystemAccess, CreativeEvents420 {
         RoyaltySchedule420 calldata schedule
     ) external onlyGovernance {
         uint256 total = uint256(schedule.workBps) + schedule.sourceBps + schedule.currentRecordingBps + schedule.protocolBps;
-        if (schedule.version == 0 || total != CreativeConstants420.BPS_DENOMINATOR) revert CreativeErrors420.InvalidSchedule();
+        if (schedule.version == 0 || schedule.termsHash == bytes32(0) || total != CreativeConstants420.BPS_DENOMINATOR) revert CreativeErrors420.InvalidSchedule();
         if (schedule.protocolBps > CreativeConstants420.MAX_PROTOCOL_FEE_BPS) {
             revert CreativeErrors420.ProtocolFeeTooHigh(schedule.protocolBps);
         }
+        if (recordingClass == RecordingClass.ORIGINAL && schedule.sourceBps != 0) revert CreativeErrors420.InvalidSchedule();
         bytes32 key = scheduleKey(recordingClass, revenueType, schedule.version);
         if (_schedules[key].version != 0) revert CreativeErrors420.AlreadyExists();
         _schedules[key] = schedule;

@@ -280,6 +280,51 @@
       "address": null,
       "runtimeCodeHash": null,
       "abiHash": null
+    },
+    {
+      "order": 18,
+      "field": "streamEpoch",
+      "contract": "StreamingSettlementEpoch420",
+      "source": "contracts/src/creative/economics/StreamingSettlementEpoch420.sol",
+      "moduleKeyPreimage": "STREAMING_SETTLEMENT_EPOCH",
+      "constructor": [
+        "governance",
+        "playback"
+      ],
+      "version": 1,
+      "address": null,
+      "runtimeCodeHash": null,
+      "abiHash": null
+    },
+    {
+      "order": 19,
+      "field": "streamAllocator",
+      "contract": "StreamingRevenueAllocator420",
+      "source": "contracts/src/creative/economics/StreamingRevenueAllocator420.sol",
+      "moduleKeyPreimage": "STREAMING_REVENUE_ALLOCATOR",
+      "constructor": [
+        "streamEpoch",
+        "playback"
+      ],
+      "version": 1,
+      "address": null,
+      "runtimeCodeHash": null,
+      "abiHash": null
+    },
+    {
+      "order": 20,
+      "field": "streamSettlement",
+      "contract": "StreamingRoyaltySettlement420",
+      "source": "contracts/src/creative/economics/StreamingRoyaltySettlement420.sol",
+      "moduleKeyPreimage": "STREAMING_ROYALTY_SETTLEMENT",
+      "constructor": [
+        "streamAllocator",
+        "router"
+      ],
+      "version": 1,
+      "address": null,
+      "runtimeCodeHash": null,
+      "abiHash": null
     }
   ],
   "governanceCalls": [
@@ -333,15 +378,75 @@
         "licenses",
         true
       ]
+    },
+    {
+      "target": "router",
+      "method": "bindStreamingSettlement",
+      "arguments": [
+        "streamSettlement"
+      ]
+    },
+    {
+      "target": "router",
+      "method": "setSettlementSource",
+      "arguments": [
+        "streamSettlement",
+        true
+      ]
+    },
+    {
+      "target": "schedules",
+      "method": "registerSchedule",
+      "arguments": [
+        "ORIGINAL",
+        "STREAM",
+        "HzStreamEconomicsPlan420.originalSchedule()"
+      ]
+    },
+    {
+      "target": "schedules",
+      "method": "registerSchedule",
+      "arguments": [
+        "REMIX",
+        "STREAM",
+        "HzStreamEconomicsPlan420.remixSchedule()"
+      ]
+    },
+    {
+      "target": "schedules",
+      "method": "registerSchedule",
+      "arguments": [
+        "ORIGINAL",
+        "DIRECT_SALE",
+        "HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.DIRECT_SALE)"
+      ]
+    },
+    {
+      "target": "schedules",
+      "method": "registerSchedule",
+      "arguments": [
+        "ORIGINAL",
+        "REMIX_LICENSE",
+        "HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.ORIGINAL, RevenueType.REMIX_LICENSE)"
+      ]
+    },
+    {
+      "target": "schedules",
+      "method": "registerSchedule",
+      "arguments": [
+        "REMIX",
+        "DIRECT_SALE",
+        "HzStreamEconomicsPlan420.nativePurchaseSchedule(RecordingClass.REMIX, RevenueType.DIRECT_SALE)"
+      ]
     }
   ],
   "registration": {
     "method": "registerModule",
     "version": 1,
-    "allModules": 17,
+    "allModules": 20,
     "manifestCommitmentRequired": true,
     "canonicalDiscovery": "Governed ProtocolRegistry extension approval and publishRegisteredService only after explicit approved service identity and deployment binding. Do not allocate a frozen Genesis ID.",
-    "activation": "Verify all 17 code hashes, constructor bindings, governance wiring and manifest before publication; no operator or deployer settlement/submitter permission granted by default."
+    "activation": "Verify all 20 code hashes, constructor bindings, governance wiring and manifest before publication; no operator or deployer settlement/submitter permission granted by default."
   },
   "historicalFixture": {
     "path": "contracts/script/Decision10DeploySeed420.s.sol",

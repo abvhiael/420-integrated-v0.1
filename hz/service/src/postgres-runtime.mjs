@@ -225,10 +225,10 @@ function coordinatorStore(jobs){
 function makeDomains(state,ctx,surfaces,deps){
  const storage=deps.privateStorage;
  if(!storage||storage instanceof DeterministicPrivateStorage420||!["get","put","delete","has"].every(k=>typeof storage[k]==="function"))fail(503,"DEPENDENCY_UNAVAILABLE");
- if(!deps.creativeKernel||deps.creativeKernel instanceof DeterministicCreativeKernel420)fail(503,"DEPENDENCY_UNAVAILABLE");
+ if(!deps.canonicalPublication&&(!deps.creativeKernel||deps.creativeKernel instanceof DeterministicCreativeKernel420))fail(503,"DEPENDENCY_UNAVAILABLE");
  const workspace=hydrate(new ProjectWorkspace420({storage}),state.workspace,fields.workspace);
  const generation=surfaces.createJobManager({store:coordinatorStore(state.jobs)});
- const publication=hydrate(new RegisterPublishCoordinator420({kernel:deps.creativeKernel,production:true,verifyCreativeRights:surfaces.security.verifyCreative}),state.publication,fields.publication);
+ const publication=deps.canonicalPublication?{attempts:state.publication.attempts}:hydrate(new RegisterPublishCoordinator420({kernel:deps.creativeKernel,production:true,verifyCreativeRights:surfaces.security.verifyCreative}),state.publication,fields.publication);
  const community=hydrate(surfaces.createCommunity(),state.community,fields.community);
  const charts=hydrate(surfaces.createCharts(),state.charts,fields.charts);
  const awards=hydrate(surfaces.createAwards(),state.awards,fields.awards);
@@ -261,6 +261,7 @@ function makeDomains(state,ctx,surfaces,deps){
    if(!binding)fail(503,"DEPENDENCY_UNAVAILABLE");
    return fn(deps,"loadGenerationArtifact")(job,item,binding.expected);
   },
+  ...(deps.canonicalPublication?{canonicalPublish:async({project,take,metadata})=>deps.canonicalPublication.advance({attempts:publication.attempts,ctx,project,take,metadata,job:state.jobs.get(take.jobId),verifyRights:surfaces.security.verifyCreative,loadMaster:async index=>Buffer.from((await workspace.readArtifact(project.projectId,ctx.actorRef,take.takeId,index)).contentBase64,"base64")}),publicationStatus:({projectId,takeId})=>deps.canonicalPublication.status(publication.attempts,ctx.actorRef,projectId,takeId)}:{}),
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
   resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
  return {tx,snapshot:()=>{
@@ -275,10 +276,10 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  if(!pool||typeof pool.connect!=="function")fail(503,"DEPENDENCY_UNAVAILABLE");
  const ns=runtimeNamespace(config),crypt=codec(key,ns);
  const ready=fn(dependencies,"checkReady");
- if(!dependencies.privateStorage||dependencies.privateStorage instanceof DeterministicPrivateStorage420||!dependencies.creativeKernel||dependencies.creativeKernel instanceof DeterministicCreativeKernel420)fail(503,"DEPENDENCY_UNAVAILABLE");
+ if(!dependencies.privateStorage||dependencies.privateStorage instanceof DeterministicPrivateStorage420||!dependencies.canonicalPublication&&(!dependencies.creativeKernel||dependencies.creativeKernel instanceof DeterministicCreativeKernel420))fail(503,"DEPENDENCY_UNAVAILABLE");
  for(const k of ["get","put","delete","has"])fn(dependencies.privateStorage,k);
- for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);
- for(const k of ["resolveGenerationProvider","preparePublication","resolveChartCheckpoint"])fn(dependencies,k);
+ if(dependencies.canonicalPublication){for(const k of ["advance","recover","status","checkReady"])fn(dependencies.canonicalPublication,k)}else{for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);fn(dependencies,"preparePublication")}
+ for(const k of ["resolveGenerationProvider","resolveChartCheckpoint"])fn(dependencies,k);
  const scope=ctx=>digest420([ns,ctx.domain==="publication"?"workspace":ctx.domain,ctx.resourceRef]);
  const receiptAAD=(ctx)=>ctx.key+":"+ctx.materialDigest;
  function validateContext(ctx){
@@ -326,6 +327,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  async function redactRevoked(c,state,projectId,actorRef){
   const jobIds=[];
+  for(const a of state.publication.attempts.values())if(a.projectId===projectId&&a.actorRef===actorRef&&a.status==="RUNNING"){a.revoked=true;if(!a.pending)a.status="REVOKED"}
   for(const j of state.jobs.values())if(j.projectId===projectId&&j.actor===actorRef){
    jobIds.push(j.jobId);j.privateRevoked=true;j.request={mode:j.request?.mode??"VOCAL"};j.rightsProof=null;j.outputManifest=null;
   }
@@ -427,6 +429,12 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async recoverPublications({limit=8}={}){
+   if(!dependencies.canonicalPublication)return 0;
+   if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
+   const ids=await transaction(pool,async c=>{const row=await lockedState(c);return [...row.state.publication.attempts.values()].filter(a=>a.status==="RUNNING"&&a.pending).map(a=>a.requestId).slice(0,limit)});
+   let count=0;for(const id of ids)try{await transaction(pool,async c=>{const row=await lockedState(c),a=row.state.publication.attempts.get(id);if(a&&await dependencies.canonicalPublication.recover(a)){if(a.revoked&&a.status==="RUNNING")a.status="REVOKED";await save(c,row,row.state);count++}})}catch{/* no new transaction or fabricated outcome */}return count;
+  },
   async recoverWorkspace({surfaces,limit=4}={}){
    const pending=await transaction(pool,async c=>{const row=await lockedState(c);return [...row.state.workspace.projects.values()].map(p=>p.pendingStorage?.context).filter(Boolean).slice(0,limit)});
    let recovered=0;
@@ -451,12 +459,26 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   async withTransaction(ctx,work,{surfaces}={}){
    validateContext(ctx);if(typeof work!=="function"||!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");
    let owner=null;
+   if(dependencies.canonicalPublication&&ctx.domain==="publication"&&ctx.operation==="publish"){
+    return transaction(pool,async c=>{
+     const row=await lockedState(c),state=row.state,p=externalOwner(state,ctx),priorReceipt=await prior(c,ctx);
+     if(priorReceipt)return decodeReceipt(priorReceipt,ctx,state);
+     externalPreflight(p,ctx);await fence(c,ctx);
+     if(p.pendingStorage||p.selectedTakeId!==ctx.material?.payload?.takeId)fail(409,"RECONCILIATION_REQUIRED");
+     const domain=makeDomains(state,ctx,surfaces,dependencies),result=await work(domain.tx);
+     if(result.source!=="420hz:publication"||result.sourceVersion!=="1"||!["OK","PENDING","FAILED"].includes(result.status))fail(503,"DEPENDENCY_MISMATCH");
+     await save(c,row,domain.snapshot());
+     if(result.status==="OK"||result.status==="FAILED")await complete(c,ctx,null,result);
+     return result;
+    });
+   }
    const storageEffect=ctx.mutation&&ctx.domain==="workspace"&&["ingest","export"].includes(ctx.operation);
    if(storageEffect){
     const priorResult=await transaction(pool,async c=>{
      const row=await lockedState(c),project=row.state.workspace.projects.get(ctx.resourceRef);
      const existing=await prior(c,ctx);if(existing)return decodeReceipt(existing,ctx,row.state);
      if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED")fail(404,"NOT_FOUND");
+     if(dependencies.canonicalPublication&&[...row.state.publication.attempts.values()].some(a=>a.projectId===ctx.resourceRef&&a.status==="RUNNING"))fail(409,"RECONCILIATION_REQUIRED");
      if(project.versionHeadId!==ctx.expectedRevision)fail(409,"STALE_STATE");
      const payload=ctx.material?.payload;
      if(ctx.operation==="ingest"){
@@ -500,6 +522,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     else{if(existing)return decodeReceipt(existing,ctx,row.state);await fence(c,ctx)}
     const state=row.state;
     const project=state.workspace.projects.get(ctx.resourceRef);
+    if(dependencies.canonicalPublication&&ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&[...state.publication.attempts.values()].some(a=>a.projectId===ctx.resourceRef&&a.status==="RUNNING"))fail(409,"RECONCILIATION_REQUIRED");
     if(ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&project?.pendingStorage&&project.pendingStorage.key!==ctx.key)fail(409,"RECONCILIATION_REQUIRED");
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
@@ -568,5 +591,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

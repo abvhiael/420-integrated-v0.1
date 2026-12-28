@@ -27,8 +27,8 @@ function authorities(){
  return ({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:id=>({id,status:"ACTIVE",visibility:"PUBLIC"}),recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
 }
 function surfaces(){return createProductionSurfaces420(authorities())}
-async function fixture({initialize=true}={}){
- const config={production:true,chainId:420,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
+async function fixture({initialize=true,chainId=420}={}){
+ const config={production:true,chainId,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
  const make=(overrides={})=>createPostgresDomainRuntime420({pool,config,key,dependencies,...overrides});
  if(initialize)await migrateRuntime420({pool,config,key});
  const route=(runtime,i)=>composeProductionDomains420({config,runtime,surfaces:s})[i.domain][i.operation]({input:i,actor:{actorRef:i.actorRef,authorized:true,audience:config.serviceId,authorizationRef:"wallet-proof",expiresAt:Date.now()+60000,materialDigest:authorizationDigest(i,config),communitySession:{accountRef:i.actorRef,verified:true,scope:"420hz:community:write",domain:"420hz",expiresAt:Date.now()+60000}}});
@@ -353,4 +353,54 @@ test("R10 PostgreSQL actual provider bytes, signed Resource receipts, interrupte
   await assert.rejects(route(r,pendingExport),/NOT_FOUND/);
   await assert.rejects(route(r,{...create,idempotencyKey:"other"}),/NOT_FOUND/);
  }finally{await p2.end();await local.close()}
+});
+
+test("R11 native Creative publication, independent holder acceptance and PostgreSQL checkpoint recovery", {timeout:180000},async()=>{
+ const {nativeCreative420}=await import("./r11-native-creative-fixture.mjs"),{resourceFixture420}=await import("./r10-storage-fixture.mjs");
+ const f=await fixture({chainId:31337}),native=await nativeCreative420(f.config),local=await localCompute420(f.config,{actor:native.actorRef}),p2=new pg.Pool({connectionString:url,max:3});
+ const owner=native.actorRef,storage=resourceFixture420(local.config,local.dir+"/private");
+ const bound=bindComputeDomain420(f.config,{domainDependencies:{...f.dependencies,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false},checkDependencies:async()=>true},local.client,local.computeGraphHash,"500");
+ const resolve=bound.domainDependencies.resolveGenerationProvider;
+ const make=pool=>f.make({pool,dependencies:{...bound.domainDependencies,creativeKernel:null,canonicalPublication:native.make(),privateStorage:storage.storage(),async resolveGenerationProvider(req,ctx){const p=await resolve(req,ctx);p.authorizeIntent=local.authorize;return p}}});
+ const route=(runtime,i)=>f.route(runtime,{...i,actorRef:owner});
+ try{
+  const r=make(pool),r2=make(p2),project=(await route(r,input("workspace","create",owner,{title:"private generated recording",lyricsDraft:"private lyrics must never be public"},{idempotencyKey:"project"}))).data;
+  const j=(await route(r,input("generation","create",project.projectId,{request:{prompt:"private qualification recording",durationSec:15,mode:"VOCAL",lyrics:"private lyrics must never be public"}},{idempotencyKey:"job"}))).data;
+  await route(r,input("generation","quote",j.jobId,{modelId:local.capability.modelId,modelVersion:local.capability.modelVersion},{idempotencyKey:"quote"}));
+  const submitted=(await route(r,input("generation","submit",j.jobId,{},{idempotencyKey:"submit"}))).data;
+  await local.execute(submitted.providerJobRef);local.verify(submitted.providerJobRef);local.settle(submitted.providerJobRef);await r2.pollGeneration({surfaces:f.s});
+  const take=(await route(r2,input("workspace","ingest",project.projectId,{jobId:j.jobId},{idempotencyKey:"ingest",expectedRevision:project.versionHeadId}))).data;
+  let p=(await route(r2,input("workspace","get",project.projectId))).data;
+  for(const op of ["select","save"]){await route(r2,input("workspace",op,project.projectId,{takeId:take.takeId},{idempotencyKey:op,expectedRevision:p.versionHeadId}));p=(await route(r2,input("workspace","get",project.projectId))).data}
+  const H=x=>"0x"+digest420(x),art=take.artifacts.find(x=>x.kind==="ARTWORK"),mix=take.artifacts.find(x=>x.kind==="MIX");
+  const publication={title:"Native qualification release",creatorMetadataHash:H("profile"),compositionHash:H("composition"),workMetadataHash:H("work metadata"),recordingMetadataHash:H("recording metadata"),artworkHash:art.integrity,royaltyScheduleVersion:1,declarationCommitment:H("explicit declaration"),workCredits:[{profileRef:"SELF",roleCode:1},{profileRef:"1",roleCode:2}],recordingCredits:[{profileRef:"SELF",roleCode:1},{profileRef:"1",roleCode:2}],workRightsSplit:[{profileRef:"SELF",bps:7000},{profileRef:"1",bps:3000}],recordingRightsSplit:[{profileRef:"SELF",bps:6000},{profileRef:"1",bps:4000}]};
+  const command=input("publication","publish",p.projectId,{takeId:take.takeId,publication},{expectedRevision:p.versionHeadId,idempotencyKey:"publish"});
+  const status=()=>route(r2,input("publication","status",p.projectId,{takeId:take.takeId}));
+  await assert.rejects(f.route(r2,{...command,actorRef:native.otherRef}));
+  await assert.rejects(route(r2,{...command,payload:{takeId:take.takeId,publication:{...publication,workRightsSplit:[{profileRef:"SELF",bps:10000,accepted:true}]}}}));
+  const begun=await route(r,command);assert.equal(begun.status,"PENDING");assert.equal(native.signed,0);
+  await assert.rejects(route(r2,{...command,payload:{takeId:take.takeId,publication:{...publication,title:"substitution"}},idempotencyKey:"new-key"}),/REPLAY_DETECTED/);
+  await assert.rejects(route(r2,input("workspace","update",p.projectId,{title:"interference"},{expectedRevision:p.versionHeadId,idempotencyKey:"blocked"})),/RECONCILIATION_REQUIRED/);
+  native.deny(true);await assert.rejects(route(r2,command));assert.equal(native.signed,0);native.deny(false);
+  let done=null,interrupted=false;
+  for(let i=0;i<100;i++){
+   const before=(await status()).data;
+   if(before.pendingStage==="work"&&!interrupted){native.lose();await assert.rejects(route(r,command),/interrupted response/);const signed=native.signed,submitted=native.submitted;assert.equal((await status()).data.pendingStage,"work");assert.equal(await r2.recoverPublications(),1);assert.equal(native.signed,signed);assert.equal(native.submitted,submitted);interrupted=true;continue}
+   const out=await route(i%2?r:r2,command);if(out.data.status==="PUBLISHED"){done=out.data;break}assert.equal(out.status,"PENDING");
+  }
+  assert.ok(interrupted&&done,"native publication must reach PUBLISHED");assert.deepEqual(done.completedStages,["PROFILE_READY","WORK_REGISTERED","WORK_RIGHTS_FINALIZED","WORK_ACTIVE","RECORDING_REGISTERED","RECORDING_RIGHTS_FINALIZED","RECORDING_ACTIVE","MEDIA_PUBLISHED","PROVENANCE_FINALIZED","RELEASE_DRAFT","RELEASE_PUBLISHED"]);
+  const refs=done.refs;assert.equal(refs.creatorId,"2");assert.equal(refs.workId,"1");assert.equal(refs.recordingId,"1");assert.equal(refs.releaseId,"1");assert.equal(refs.workRightsVersion,"1");assert.equal(refs.recordingRightsVersion,"1");assert.equal(native.placements,1);assert.equal(native.docs,1);assert.equal(native.reads,2);
+  assert.equal((await native.contracts.works.work(1)).registrantProfileId,2n);
+  assert.equal((await native.contracts.recordings.recording(1)).masterHash,"0x"+mix.integrity.replace("sha256:",""));
+  assert.equal((await native.contracts.catalog.release(1)).metadataHash,refs.releaseMetadataHash);
+  assert.equal((await native.contracts.catalog.release(1)).status,1n);
+  assert.equal((await native.contracts.resolver.resolvePublished(1,1)).masterContentHash,"0x"+mix.integrity.replace("sha256:",""));
+  const document=await native.readDocument(refs.releaseMetadataHash);assert.equal(document.creatorId,refs.creatorId);assert.equal(document.provenance.publication.recordingId,refs.recordingId);assert.equal(document.media.manifestHash,refs.mediaManifestHash);assert.equal(JSON.stringify(document).includes("private lyrics"),false);assert.equal(JSON.stringify(document).includes("private qualification recording"),false);
+  const count=native.submitted;assert.deepEqual((await route(r2,command)).data.refs,refs);assert.deepEqual((await route(r,{...command,idempotencyKey:"new-replay"})).data.refs,refs);assert.equal(native.submitted,count);
+  assert.equal((await native.contracts.works.queryFilter(native.contracts.works.filters.WorkRegistered())).length,1);
+  assert.equal((await native.contracts.recordings.queryFilter(native.contracts.recordings.filters.RecordingRegistered())).length,1);
+  assert.equal((await native.contracts.catalog.queryFilter(native.contracts.catalog.filters.ReleaseCreated())).length,1);
+  assert.equal(native.signed,native.submitted);
+  console.log("R11 canonical IDs, exact rights versions, public media/provenance bytes and no duplicate registrations after native response loss");
+ }finally{await p2.end();await local.close();await native.close()}
 });

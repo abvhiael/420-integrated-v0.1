@@ -1,0 +1,11 @@
+{
+  "source": "4285fdf0de021c34caa268e3d8d37ff3c2172d5c",
+  "run": 52386668144,
+  "artifact": 18086489518,
+  "sha256": "0ed30bcaa37a6596c58f62e94c35a3369e6f82cda34d1677583c5204ec6a4af5",
+  "internalChecksums": 4,
+  "passed": 0,
+  "failed": 1,
+  "scope": "Successful service syntax and native contract compilation; integration blocked at module loading by omitted playback source; no functional result asserted",
+  "readbackVerified": true
+}

@@ -28,7 +28,8 @@ const capability={schema:"420hz-music-capabilities-v1",modelVersionId,modelId:"q
 const manifest=JSON.stringify(capability),quote=420n;
 const waveform=(seconds,frequency,amplitude=0.25)=>{const s=new Int16Array(seconds*8000);for(let i=0;i<s.length;i++)s[i]=Math.round(32767*amplitude*Math.sin(2*Math.PI*frequency*i/8000));return s};
 function wav(samples){const bytes=Buffer.alloc(44+samples.length*2);bytes.write("RIFF");bytes.writeUInt32LE(bytes.length-8,4);bytes.write("WAVEfmt ",8);bytes.writeUInt32LE(16,16);bytes.writeUInt16LE(1,20);bytes.writeUInt16LE(1,22);bytes.writeUInt32LE(8000,24);bytes.writeUInt32LE(16000,28);bytes.writeUInt16LE(2,32);bytes.writeUInt16LE(16,34);bytes.write("data",36);bytes.writeUInt32LE(samples.length*2,40);for(let i=0;i<samples.length;i++)bytes.writeInt16LE(samples[i],44+i*2);return bytes}
-export async function localCompute420(baseConfig={}){
+export async function localCompute420(baseConfig={}, {actor=owner}={}){
+ const owner=actor,payer=actor;
  const aiRoot=A("AI router"),cmpRoot=A("Compute router"),requestAuthority=A("signed request authority");
  const ap=Object.fromEntries(apNames.map(k=>[k,A("ai:"+k)])),cp=Object.fromEntries(cpNames.map(k=>[k,A("cmp:"+k)]));
  const config={production:true,chainId:420,networkId:"local-music",serviceId:H("hz service"),...baseConfig,registry:canonicalRegistryAnchor.address,commitment,dependencies:Object.fromEntries(Object.entries(dependencyIds).map(([k,id])=>[k,{id,ref:k==="protocolRegistry"?canonicalRegistryAnchor.address:k==="ai"?aiRoot:k==="computeMarket"?cmpRoot:A(k),version:1,commitment}]))};

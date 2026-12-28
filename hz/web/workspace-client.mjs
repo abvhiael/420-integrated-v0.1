@@ -28,7 +28,7 @@ export async function createWorkspaceClient420({config,wallet,fetcher=fetch,now=
   const body={schemaVersion:1,requestId,domain,operation,resourceRef,payload,actorRef:account,chainId:config.chainId,networkId:config.networkId,...(idempotencyKey?{idempotencyKey}:{}),...(expectedRevision?{expectedRevision}:{})};
   const response=await fetcher(new URL("/v1/"+domain+"/"+operation,endpoint),{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+bearer},body:JSON.stringify(body),cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(30000)});
   const result=await response.json();
-  if(result.requestId!==requestId||result.schemaVersion!==1||result.source!=="420hz:"+domain||result.sourceVersion!=="1"||(!response.ok&&!(result.status==="FAILED"&&result.data?.jobId))||!["OK","ACCEPTED","PENDING","FAILED"].includes(result.status))throw Error(result.error??"Workspace request rejected");
+  if(result.requestId!==requestId||result.schemaVersion!==1||result.source!=="420hz:"+domain||result.sourceVersion!=="1"||(!response.ok&&!(result.status==="FAILED"&&(result.data?.jobId||domain==="publication"&&result.data?.requestId)))||!["OK","ACCEPTED","PENDING","FAILED"].includes(result.status))throw Error(result.error??"Workspace request rejected");
   return result.data;
  }
  return Object.freeze({account,call});

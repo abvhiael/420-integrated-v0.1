@@ -184,7 +184,14 @@
         <section id="registerPublishPanel" class="studio-panel publish-handoff" hidden aria-labelledby="publishHandoffHeading">
           <p class="step-label">05 • explicit handoff</p>
           <h3 id="publishHandoffHeading">Register & Publish</h3>
-          <p>Generation success does not register a Work, create a Recording, publish media, or create a release. Save a complete take first, then hand it to the separately qualified HZ-GCA-7 flow.</p>
+          <p>Publication is explicit and irreversible. Save and select a complete original take. Supply verified Creative metadata and rights declarations; each native transaction requires its own Wallet approval. Reference-audio and derivative releases are not supported by this path.</p>
+          <label for="publicationMetadata">Publication metadata and rights (JSON)</label>
+          <textarea id="publicationMetadata" rows="12" spellcheck="false" autocomplete="off" aria-describedby="publicationMetadataHelp"></textarea>
+          <p id="publicationMetadataHelp" class="fine-print">Use actual 32-byte Creative commitments, approved role and royalty schedule versions, and canonical contributor profile IDs. SELF denotes your creator profile. Rights shares use basis points and must total 10,000 per asset. All listed rights holders must approve individually. Do not enter private keys or private lyrics.</p>
+          <label><input id="publicationConsent" type="checkbox"> I have the rights to this recording, approve AI disclosure, and understand that publication can make the master and public provenance available to others.</label>
+          <div class="studio-actions"><button id="publicationStatusButton" type="button" disabled>Refresh publication status</button></div>
+          <ol id="publicationStages" aria-label="Verified publication stages"></ol>
+          <pre id="publicationRefs" aria-label="Verified canonical publication references" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
           <button id="registerPublishButton" class="button primary" type="button" disabled>Register & Publish</button>
           <p id="publishHandoffStatus" class="fine-print" role="status" aria-live="polite">Registration and publication remain separately authorized.</p>
         </section>

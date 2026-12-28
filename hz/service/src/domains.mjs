@@ -86,11 +86,13 @@ const registry=Object.freeze({
   delete:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);return {data:await revised(t,i,a).deletePrivate(i.resourceRef,a)}}}
  }),
  publication:Object.freeze({
+  status:{run:(t,i,a)=>{const p=fields(i.payload,["takeId"],["takeId"]);workspace(t).getProject(i.resourceRef,a);return {data:typeof t.publicationStatus==="function"?t.publicationStatus({projectId:i.resourceRef,takeId:ref(p.takeId)}):null}}},
   publish:{mutation:true,run:async(t,i,a)=>{
    const p=fields(i.payload,["takeId","publication"],["takeId","publication"]),project=workspace(t).getProject(i.resourceRef,a);
    if(!token(i.expectedRevision)||project.versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");
    const take=project.takes.find(x=>x.takeId===p.takeId);
    if(!take||project.selectedTakeId!==take.takeId||take.status!=="COMPLETE"||!take.saved)fail(409,"STALE_STATE");
+   if(typeof t.canonicalPublish==="function"){const result=await t.canonicalPublish({project,take,metadata:p.publication});return {status:result.status==="PUBLISHED"?"OK":result.status==="REVERTED"||result.status==="REVOKED"?"FAILED":"PENDING",data:result}}
    const request=await requireFn(t,"preparePublication")({actorRef:a,project,take,metadata:p.publication});
    if(!request||request.creator?.ownerRef!==a||request.generationProvenance?.creatorAccountRef!==a||digest420(request.selectedTake)!==digest420(take))fail(403,"FORBIDDEN");
    const result=await ensure(t.publication,RegisterPublishCoordinator420,true).publish(request);

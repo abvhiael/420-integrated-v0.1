@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {dependencyIds} from "../src/config.mjs";
-import {keccak256,canonicalRegistryAnchor} from "../src/registry.mjs";
-import {createResourceReader420,createComputeReader420,createCanonicalReaders420,walletMessage420} from "../src/canonical-readers.mjs";
+import {keccak256,canonicalRegistryAnchor,registryOptions} from "../src/registry.mjs";
+import {createResourceReader420,createComputeReader420,createCanonicalReaders420,createCanonicalReadAdapters420,walletMessage420} from "../src/canonical-readers.mjs";
 import {bindCanonicalPlayback420} from "../src/playback-adapter.mjs";
 const hex=(n,c)=>"0x"+c.repeat(n),word=n=>BigInt(n).toString(16).padStart(64,"0"),addr=a=>a.slice(2).padStart(64,"0"),hash=s=>keccak256(Buffer.from(s)),selector=s=>hash(s).slice(0,10);
 const response=(v,status=200)=>new Response(JSON.stringify(v),{status,headers:{"Content-Type":"application/json"}});
@@ -58,12 +58,18 @@ test("finalized Wallet owner proof and Identity predicate are bound to actual Re
   }
   return response({jsonrpc:"2.0",id:q.id,result});
  };
- const readers=createCanonicalReaders420(cfg,env,{fetcher,clock,qualificationRegistryCodeHash:codeHash});
- // The adapter must not accept a fabricated Registry bytecode hash. The fixture
- // uses the explicitly injected qualified reader seam in the next test.
- await assert.rejects(readers.wallet.verifyOwnerAuthorization(proof,material),/REGISTRY_AUTHORITY_UNVERIFIED/);
+ const strict=createCanonicalReaders420(cfg,env,{fetcher,clock});
+ await assert.rejects(strict.wallet.verifyOwnerAuthorization(proof,material),/REGISTRY_AUTHORITY_UNVERIFIED/);
+ const readers=createCanonicalReadAdapters420(cfg,{...registryOptions(cfg,env),registryCodeHash:codeHash},{storage:env.HZ_RESOURCE_API_ORIGIN,compute:env.HZ_COMPUTE_API_ORIGIN},{fetcher,clock});
+ const authorized=await readers.wallet.verifyOwnerAuthorization(proof,material);
+ assert.equal(authorized.actorRef,account);assert.equal(authorized.materialDigest,material);assert.equal(authorized.audience,cfg.serviceId);
+ epoch=2;assert.equal(await readers.wallet.verifyOwnerAuthorization(proof,material),null);epoch=1;
+ signature=false;assert.equal(await readers.wallet.verifyOwnerAuthorization(proof,material),null);signature=true;
  assert.equal(await readers.wallet.verifyOwnerAuthorization({...proof,expiresAt:clock()},material),null);
  assert.notEqual(walletMessage420(cfg,proof,material),walletMessage420({...cfg,networkId:"other"},proof,material));
+ const predicate={account,profileId:profile,credentialId:credential,credentialType:ctype,minimumTrust:2};
+ const decision=await readers.identity.credentialPredicate(predicate);assert.equal(decision.predicateSatisfied,true);assert.equal(decision.nullifier,undefined);
+ valid=false;assert.equal((await readers.identity.credentialPredicate(predicate)).predicateSatisfied,false);
 });
 test("canonical playback resolver requires entitlement and the exact storage locator",async()=>{
  const audio=Buffer.from("RIFF"),sha=createHash("sha256").update(audio).digest("hex"),locator=hex(64,"3");

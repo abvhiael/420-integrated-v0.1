@@ -54,10 +54,15 @@ export function walletMessage420(config,proof,materialDigest){
  if(!hash64(materialDigest)||!hex(proof?.account,40)||!hex(proof?.initialOwner,40)||!hex(proof?.recoveryAuthority,40)||!hex(proof?.salt,64)||!Number.isSafeInteger(proof.epoch)||proof.epoch<1||!Number.isSafeInteger(proof.expiresAt))fail("INVALID_ARGUMENT");
  return "0x"+digest420(["420hz-owner-authorization-v1",config.chainId,config.networkId,config.serviceId,proof.account,proof.initialOwner,proof.recoveryAuthority,proof.salt,proof.epoch,proof.expiresAt,materialDigest]);
 }
-export function createCanonicalReaders420(config,env,{fetcher=fetch,clock=Date.now}={}){
- const options=registryOptions(config,env),registry=createRegistry420(config,options,{fetcher});
- const storage=createResourceReader420(env.HZ_RESOURCE_API_ORIGIN,{fetcher});
- const compute=createComputeReader420(env.HZ_COMPUTE_API_ORIGIN,config.chainId,{fetcher});
+export function createCanonicalReaders420(config,env,options={}){
+ return createCanonicalReadAdapters420(config,registryOptions(config,env),{storage:env.HZ_RESOURCE_API_ORIGIN,compute:env.HZ_COMPUTE_API_ORIGIN},options);
+}
+// Explicit verified Registry options, analogous to createCreativeReader420.
+// The production entry point always obtains these from registryOptions.
+export function createCanonicalReadAdapters420(config,options,origins,{fetcher=fetch,clock=Date.now}={}){
+ const registry=createRegistry420(config,options,{fetcher});
+ const storage=createResourceReader420(origins.storage,{fetcher});
+ const compute=createComputeReader420(origins.compute,config.chainId,{fetcher});
  let serial=0;
  async function rpc(method,params){
   const id=++serial,b=await json(await fetcher(options.url,{method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id,method,params}),signal:AbortSignal.timeout(3500)}),4194304);

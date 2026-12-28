@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx04-native-candidates-qualified-closeout-pending",
+  "status": "gfx04-native-candidates-qualified-and-closed",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
     "referenceTree": "7eb92a0563423074619215eaa0e05cf9eb11e2e3",
-    "policy": "Five exact native GFX-02 branding masters approved and integrated; 13 source-only PNGs including retained revisions, no runtime publication. Further production milestones remain planned.",
+    "policy": "Five exact native GFX-02 branding masters approved and integrated; 13 source-only PNGs including retained revisions, no runtime publication. Further production milestones remain planned. GFX-03 roster and GFX-04 native ageing candidates are qualified and closed; runtime approval remains false.",
     "rootEntries": [
       {
         "path": "bong-goggles/web/assets/games/a-buds-life/reference",
@@ -18,8 +18,10 @@
     "referenceDirectoryEntryCount": 9,
     "brandingSourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
     "characterSourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
-    "ageingSourceCommit": "bfd4d7a3111c7b5e3388ef7b3d5c2ffc8499351c",
-    "ageingFinalQualification": "qualification/abl-gfx04/final/artwork-qualification.json"
+    "ageingSourceCommit": "ddfbc2fd5625a14b105760a4e0480311c0e1a2a9",
+    "ageingFinalQualification": "qualification/abl-gfx04/final/artwork-qualification.json",
+    "ageingMergeCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
+    "ageingClosureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

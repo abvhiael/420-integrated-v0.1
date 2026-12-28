@@ -1107,7 +1107,7 @@
       "milestoneId": "GFX-04",
       "title": "Character ageing system",
       "sequence": 4,
-      "status": "qualified-closeout-pending-merge",
+      "status": "closed",
       "predecessor": "GFX-03",
       "additionalDependencies": [
         "GFX-03"
@@ -1124,7 +1124,8 @@
         "qualification/abl-gfx04/final/lifetime-progression-review.html",
         "qualification/abl-gfx04/final/portrait-review.html",
         "qualification/abl-gfx04/final/independent-readback.json",
-        "qualification/abl-gfx04/final/pr-scope-preflight.json"
+        "qualification/abl-gfx04/final/pr-scope-preflight.json",
+        "qualification/abl-gfx04/final/merge-and-closure.json"
       ],
       "gateResults": [
         {
@@ -1192,74 +1193,73 @@
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/pr-scope-preflight.json"
+            "qualification/abl-gfx04/final/pr-scope-preflight.json",
+            "qualification/abl-gfx04/final/merge-and-closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Preflight passed, actual PR and merge checks pending."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "Actual 20-path exact-source PR scope confirmed; no required status checks; no PR or merge push workflow runs. Historical unrelated #1886 jobs excluded."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/pr-scope-preflight.json",
+            "qualification/abl-gfx04/final/merge-and-closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "PR #1892 clean, mergeable, no required checks; all 20 paths within approved scope."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/pr-scope-preflight.json",
+            "qualification/abl-gfx04/final/merge-and-closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "PR #1892 normally merged into main; actual premerge main and qualified PR parents retained."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/pr-scope-preflight.json",
+            "qualification/abl-gfx04/final/merge-and-closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "All 168 integrated exact Git blob and byte length identities and manifest metadata independently verified against main. Superseded #1886 closed; formal closure recorded."
         }
       ],
-      "qualifiedSourceCommit": "9d6874dbb6bda52fac1e874e990e488cb6bc753b",
+      "qualifiedSourceCommit": "ddfbc2fd5625a14b105760a4e0480311c0e1a2a9",
       "archiveRefs": [
         "qualification/abl-gfx04/preliminary-artwork-integrity.json",
         "qualification/abl-gfx04/final/artwork-qualification.json",
         "qualification/abl-gfx04/final/lifetime-progression-review.html",
         "qualification/abl-gfx04/final/portrait-review.html",
         "qualification/abl-gfx04/final/independent-readback.json",
-        "qualification/abl-gfx04/final/pr-scope-preflight.json"
+        "qualification/abl-gfx04/final/pr-scope-preflight.json",
+        "qualification/abl-gfx04/final/merge-and-closure.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx04/final/independent-readback.json"
+        "qualification/abl-gfx04/final/independent-readback.json",
+        "qualification/abl-gfx04/final/merge-and-closure.json"
       ],
-      "pullRequest": null,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
+      "pullRequest": 1892,
+      "mergeCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
+      "closureReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/abl-gfx04/final/merge-and-closure.json",
+      "acceptedAt": "2026-12-28",
       "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
-      "openIssues": [
-        "PR/merge and independent main integration verification pending."
-      ],
-      "deferredRequirementRefs": []
+      "openIssues": [],
+      "deferredRequirementRefs": [],
+      "closedAt": "2026-12-28"
     },
     {
       "milestoneId": "GFX-05",
       "title": "Character poses and expressions",
       "sequence": 5,
-      "status": "planned-blocked-by-predecessor",
+      "status": "planned-ready",
       "predecessor": "GFX-04",
       "additionalDependencies": [
         "GFX-03",
@@ -5168,6 +5168,22 @@
       "pullRequest": 1877,
       "closureReceipt": "qualification/abl-gfx03/final/merge-and-closure.json",
       "prScopePreflight": "qualification/abl-gfx03/final/pr-scope-preflight.json"
+    },
+    "gfx04": {
+      "status": "closed",
+      "sourceCommit": "894cec0a302386f200633d03b3743d0f72a923fc",
+      "preliminary": "qualification/abl-gfx04/preliminary-artwork-integrity.json",
+      "qualification": "qualification/abl-gfx04/final/artwork-qualification.json",
+      "independentReadback": "qualification/abl-gfx04/final/independent-readback.json",
+      "prScopePreflight": "qualification/abl-gfx04/final/pr-scope-preflight.json",
+      "reviewSpecimens": [
+        "qualification/abl-gfx04/final/lifetime-progression-review.html",
+        "qualification/abl-gfx04/final/portrait-review.html"
+      ],
+      "qualifiedSourceCommit": "ddfbc2fd5625a14b105760a4e0480311c0e1a2a9",
+      "mergeCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
+      "pullRequest": 1892,
+      "closureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json"
     }
   },
   "baselineMetrics": {
@@ -5176,12 +5192,12 @@
     "currentDeliverableAuthored": 0,
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
-    "milestonesClosed": 3,
+    "milestonesClosed": 4,
     "milestonesPlanned": 36,
-    "milestonesInProgress": 1,
+    "milestonesInProgress": 0,
     "physicalArtwork": 224,
     "technicallyQualifiedArtwork": 224,
-    "sourceOnlyArtwork": 27,
+    "sourceOnlyArtwork": 51,
     "productionMasters": 29,
     "runtimeApprovedArtwork": 0,
     "artworkBytes": 274316154,
@@ -5190,7 +5206,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–03 closed; GFX-04 native candidates qualified, independent readback and merge pending; GFX-05 blocked until formal closure."
+    "acceptanceBoundary": "GFX-01–04 formally closed; GFX-05 ready; no runtime approval or live publication. GFX-06–40 predecessor-blocked."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -5206,12 +5222,12 @@
   "releaseBoundary": {
     "gameplayImplementationAuthorized": false,
     "livePublicationAuthorized": false,
-    "nextMilestone": "GFX-02",
-    "condition": "GFX-01 formally closed and verified on main; gameplay begins only after GFX-40 formally closed and separately authorized."
+    "nextMilestone": "GFX-05",
+    "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 3,
-    "approvalRef": "User-authorized final scoped link correction, preservation of evidence, separate disposition of unrelated warnings and formal GFX-01 closure.",
+    "revision": 4,
+    "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
     "history": [
       {
         "revision": 1,
@@ -5237,6 +5253,16 @@
           "https://github.com/abvhiael/420-integrated-v0.1/blob/9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d/qualification/abl-gfx01/final/corrective-1794cb93.json",
           "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
           "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
+        ]
+      },
+      {
+        "revision": 4,
+        "sourceCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
+        "disposition": "GFX-04 168 native ageing assets qualified and independently verified; PR #1892 merged; #1886 superseded and closed; next GFX-05 ready; native PNG/HTML review evidence disposition recorded.",
+        "evidenceRefs": [
+          "qualification/abl-gfx04/final/merge-and-closure.json",
+          "qualification/abl-gfx04/final/artwork-qualification.json",
+          "qualification/abl-gfx04/final/independent-readback.json"
         ]
       }
     ],

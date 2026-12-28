@@ -14,6 +14,7 @@ const ref=x=>typeof x==="string"&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
 const exact=(o,ks)=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k));
 const proofFields=["account","initialOwner","recoveryAuthority","salt","epoch","expiresAt","signature"];
 const actions=new Set(routeTable.map(([d,o])=>d+":"+o));
+const communityMutations=new Set(routeTable.filter(([d,o,p,m])=>d==="community"&&m).map(([d,o])=>d+":"+o));
 const playbackActions=new Set(["playback:open","playback:media","playback:finish","playback:terminate"]);
 export const sessionDigest420=(config,materialDigest,action,identity=null)=>digest420(["420hz-http-owner-session-v1",config.chainId,config.networkId,config.serviceId,action,materialDigest,identity]);
 export const transactionDigest420=(config,ctx,plan,authorizationRef)=>digest420(["420hz-canonical-transaction-v1",config.chainId,config.networkId,config.serviceId,ctx.actorRef,ctx.domain,ctx.operation,ctx.resourceRef,ctx.materialDigest,authorizationRef,plan]);
@@ -60,7 +61,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   const decoded=decode(token),entry={...decoded,action,materialDigest,expiresAt:decoded.proof.expiresAt};
   const a=await verifyEntry(entry);
   const actor={actorRef:a.actorRef,authorized:true,audience:config.serviceId,chainId:config.chainId,networkId:config.networkId,authorizationRef:a.authorizationRef,materialDigest,expiresAt:a.expiresAt,role:"OWNER",resourceRef,sourceCheckpoint:a.sourceCheckpoint};
-  if(action==="community:follow"||action==="community:favorite"){
+  if(communityMutations.has(action)){
    actor.communitySession=Object.freeze({accountRef:a.actorRef,verified:true,scope:"420hz:community:write",domain:"420hz",expiresAt:a.expiresAt});community.set(actor.communitySession,entry);
   }
   if(action==="awards:nominate"||action==="awards:vote"){
@@ -84,7 +85,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
    const {action,materialDigest}=playbackMaterial420(config,request),actor=await authenticateMaterial(token,action,materialDigest);
    return Object.freeze({listenerCommitment:createHmac("sha256",listenerKey).update(JSON.stringify(["420hz-listener-v1",config.chainId,config.networkId,config.serviceId,actor.actorRef])).digest("hex")});
   },
-  verifyCommunitySession({session,actor,scope,audience}){const e=community.get(session);return Boolean(fresh(e)&&e.proof.account===actor&&scope==="420hz:community:write"&&audience==="420hz"&&["community:follow","community:favorite"].includes(e.action))},
+  verifyCommunitySession({session,actor,scope,audience}){const e=community.get(session);return Boolean(fresh(e)&&e.proof.account===actor&&scope==="420hz:community:write"&&audience==="420hz"&&communityMutations.has(e.action))},
   verifyAwardAction({context,action,audience}){const e=awards.get(context);return Boolean(fresh(e)&&e.proof.account===context.account&&e.action==="awards:"+action&&["nominate","vote"].includes(action)&&audience==="420hz-awards")},
   // The legacy synchronous guard cannot issue async canonical proof. It accepts
   // only the exact repository-issued receipt, never an assertion or raw token.

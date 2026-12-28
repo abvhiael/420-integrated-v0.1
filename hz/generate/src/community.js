@@ -28,9 +28,8 @@ export class CommunityStore420 {
   blocked(a,b){return !!a&&!!b&&(this.blocks.has(JSON.stringify([a,b]))||this.blocks.has(JSON.stringify([b,a])))}
   muted(a,b){return !!a&&!!b&&this.mutes.has(JSON.stringify([a,b]))}
   enforcement(type,id){
-    let latest=null;
-    for(const r of this.reports.values())if(r.targetType===type&&r.targetId===id)for(const d of r.decisions??[])if(!latest||d.sequence>latest.sequence)latest=d;
-    return latest?.action??null;
+    const active=[...this.reports.values()].filter(r=>r.targetType===type&&r.targetId===id).map(r=>(r.decisions??[]).at(-1)?.action);
+    return ["HIDE","SUSPEND","LOCK"].find(x=>active.includes(x))??null;
   }
   allowed(type,id,{viewer=null,owner=null,interaction=false,presentation=false}={}){
     if(this.blocked(viewer,owner)||presentation&&this.muted(viewer,owner))return false;
@@ -39,9 +38,10 @@ export class CommunityStore420 {
     if(this.production&&this.moderation?.allowCommunityEvent&&this.moderation.allowCommunityEvent({objectId:id,targetType:type,creatorId:type==="CREATOR"?id:null,recipientAccount:viewer,ownerAccount:owner,type:interaction?"COMMUNITY_INTERACTION":"COMMUNITY_ACTIVITY",audience:"420hz-community"})!==true)return false;
     return true;
   }
-  creator(id,viewer=null,interaction=false,presentation=false) { const x = this.source.creator(requireId(id)); if (!x || x.status !== "ACTIVE" || x.visibility !== "PUBLIC"||!this.allowed("CREATOR",id,{viewer,owner:this.accountOf(x)??id,interaction,presentation})) throw new Error("SOURCE_UNAVAILABLE"); return x; }
+  creator(id,viewer=null,interaction=false,presentation=false) { const x = this.source.creator(requireId(id)); if (this.moderation?.strictSources&&(!x||!this.accountOf(x)))throw Error("SOURCE_UNAVAILABLE"); if (!x || x.status !== "ACTIVE" || x.visibility !== "PUBLIC"||!this.allowed("CREATOR",id,{viewer,owner:this.accountOf(x)??id,interaction,presentation})) throw new Error("SOURCE_UNAVAILABLE"); return x; }
   recording(id, allowUnlisted = false, viewer=null, interaction=false, presentation=false) {
     const x = this.source.recording(requireId(id));
+    if(this.moderation?.strictSources&&(!x||!this.accountOf(x)&&!(x.creatorId&&this.accountOf(this.source.creator(x.creatorId)))))throw Error("SOURCE_UNAVAILABLE");
     if (!x || x.status !== "ACTIVE" || !["PUBLIC", ...(allowUnlisted ? ["UNLISTED"] : [])].includes(x.visibility) || x.rightsBlocked || !this.allowed("RECORDING",id,{viewer,owner:this.accountOf(x)??(x.creatorId?this.accountOf(this.source.creator(x.creatorId)):null),interaction,presentation}) || x.creatorId&&!this.allowed("CREATOR",x.creatorId,{viewer,owner:this.accountOf(this.source.creator(x.creatorId)),interaction,presentation})) throw new Error("SOURCE_UNAVAILABLE");
     return x;
   }
@@ -119,6 +119,7 @@ export class CommunityStore420 {
     const existing=this.reports.get(id);
     if(existing) {if(existing.actor!==actor||existing.targetType!==targetType||existing.targetId!==targetId||existing.reason!==reason)throw new Error("IDEMPOTENCY_CONFLICT");return {...existing};}
     const target=this.target(targetType,targetId);if(this.production&&!target)throw Error("NOT_FOUND");
+    if(this.production){if(targetType==="PLAYLIST")this.readPlaylist(targetId,{viewer:actor,viaDirectLink:true});else if(targetType==="CREATOR")this.creator(targetId,actor);else if(targetType==="RECORDING")this.recording(targetId,true,actor);else if(!this.allowed("ACCOUNT",targetId,{viewer:actor,owner:targetId}))throw Error("NOT_FOUND")}
     if([...this.reports.values()].filter(r=>r.actor===actor&&r.submittedAt>this.now()-86400000).length>=20)throw Error("QUOTA_EXCEEDED");
     const report={id,actor,targetType,targetId,reason,status:"OPEN",subjectRef:target?.owner??null,submittedAt:this.now(),version:1,decisions:[],appeals:[]};this.reports.set(id,report);return structuredClone(report);
   }
@@ -134,11 +135,11 @@ export class CommunityStore420 {
     const actor=this.actor(session),r=this.reports.get(requireId(id));
     if(!r)throw Error("NOT_FOUND");
     if(r.version!==version)throw Error("STALE_REVISION");
-    if(!["HIDE","LOCK","SUSPEND","RESTORE","DISMISS"].includes(action)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000||action==="SUSPEND"&&r.targetType!=="ACCOUNT")throw Error("INVALID_ARGUMENT");
+    if(!["HIDE","LOCK","SUSPEND","RESTORE","DISMISS"].includes(action)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000||action==="SUSPEND"&&r.targetType!=="ACCOUNT"||action==="RESTORE"&&appealId===null)throw Error("INVALID_ARGUMENT");
     const review=appealId!==null,appeal=review?(r.appeals??[]).find(a=>a.id===appealId):null,prior=(r.decisions??[]).at(-1);
     if(actor===r.actor||actor===r.subjectRef||review&&(!appeal||appeal.status!=="OPEN"||actor===prior?.actor)||!review&&r.status!=="OPEN"||review&&r.status!=="APPEALED")throw Error("FORBIDDEN");
     const policy=this.moderation?.authorizeCommunityDecision?.({actor,reportId:r.id,targetType:r.targetType,targetId:r.targetId,subjectRef:r.subjectRef,action,appealId,version,reason,audience:"420hz-community",scope:review?"appeal:review":"moderation:decide"});
-    if(!policy||policy.authorized!==true||policy.actorRef!==actor||policy.reportId!==r.id||policy.targetType!==r.targetType||policy.targetId!==r.targetId||policy.action!==action||policy.version!==version||policy.appealId!==appealId||typeof policy.policyRef!=="string"||!Number.isSafeInteger(policy.appealWindowMs)||policy.appealWindowMs<0||policy.appealWindowMs>2592000000||policy.expiresAt<=this.now())throw Error("FORBIDDEN");
+    if(!policy||policy.authorized!==true||policy.audience!=="420hz-community"||policy.scope!==(review?"appeal:review":"moderation:decide")||policy.actorRef!==actor||policy.reportId!==r.id||policy.targetType!==r.targetType||policy.targetId!==r.targetId||policy.action!==action||policy.version!==version||policy.appealId!==appealId||typeof policy.policyRef!=="string"||!Number.isSafeInteger(policy.appealWindowMs)||policy.appealWindowMs<0||policy.appealWindowMs>2592000000||!Number.isSafeInteger(policy.expiresAt)||policy.expiresAt<=this.now())throw Error("FORBIDDEN");
     const at=this.now(),d={id:randomUUID(),actor,action,reason,at,sequence:++this.sequence,policyRef:policy.policyRef,appealId,appealUntil:at+policy.appealWindowMs};
     (r.decisions??=[]).push(d);if(appeal){appeal.status="RESOLVED";appeal.decisionId=d.id}r.status=action==="RESTORE"?"RESTORED":action==="DISMISS"?"DISMISSED":"DECIDED";r.version++;return this.caseView(r,actor,true);
   }
@@ -146,7 +147,7 @@ export class CommunityStore420 {
     const actor=this.actor(session),r=this.reports.get(requireId(id));if(!r||r.subjectRef!==actor)throw Error("NOT_FOUND");
     if(r.version!==version)throw Error("STALE_REVISION");
     const d=(r.decisions??[]).at(-1);
-    if(r.status!=="DECIDED"||!d||d.id!==decisionId||d.appealUntil<=this.now()||(r.appeals??[]).some(a=>a.decisionId===d.id)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000)throw Error("FORBIDDEN");
+    if(r.status!=="DECIDED"||!d||d.appealId!==null||d.id!==decisionId||d.appealUntil<=this.now()||(r.appeals??[]).some(a=>a.decisionId===d.id)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000)throw Error("FORBIDDEN");
     (r.appeals??=[]).push({id:randomUUID(),decisionId,actor,reason,at:this.now(),status:"OPEN"});r.status="APPEALED";r.version++;return this.caseView(r,actor);
   }
   caseView(r,viewer,moderator=false){
@@ -158,16 +159,17 @@ export class CommunityStore420 {
     if(!moderator)copy.decisions=(copy.decisions??[]).map(({actor,policyRef,...d})=>d);
     return copy;
   }
-  readCase(id,viewer){return this.caseView(this.reports.get(requireId(id)),viewer)}
+  readCase(id,viewer){requireId(viewer);return this.caseView(this.reports.get(requireId(id)),viewer)}
   readShare(id,viewer=null){
     const s=this.shares.get(requireId(id));if(!s||this.blocked(viewer,s.actor)||this.muted(viewer,s.actor)||!this.allowed("ACCOUNT",s.actor,{viewer,owner:s.actor,presentation:true}))throw Error("NOT_FOUND");
     try{this.recording(s.recordingId,true,viewer,false,true)}catch{throw Error("NOT_FOUND")}
     return {id:s.id,recordingId:s.recordingId};
   }
+  notifications(viewer){requireId(viewer);const followed=new Set([...this.follows.values()].filter(v=>v.actor===viewer&&v.enabled).map(v=>v.id));return this.activity(viewer).filter(x=>x.type==="FOLLOW"?this.notificationEligible(viewer,"follows")&&followed.has(x.creatorId):x.type==="PLAYLIST"?this.notificationEligible(viewer,"playlists")&&this.playlists.get(x.id)?.owner===viewer:false)}
   accountState(viewer){
     requireId(viewer);
     const visible=(v,kind)=>{try{kind==="follow"?this.creator(v.id,viewer):this.recording(v.id,true,viewer);return true}catch{return false}};
-    return {follows:[...this.follows.values()].filter(v=>v.actor===viewer&&v.enabled&&visible(v,"follow")),favorites:[...this.favorites.values()].filter(v=>v.actor===viewer&&v.enabled&&visible(v,"favorite")),playlists:[...this.playlists.values()].filter(p=>p.owner===viewer&&!p.deleted).map(({id,title,visibility,revision})=>({id,title,visibility,revision})),blocks:[...this.blocks].map(x=>JSON.parse(x)).filter(([a])=>a===viewer).map(([,b])=>b),mutes:[...this.mutes].map(x=>JSON.parse(x)).filter(([a])=>a===viewer).map(([,b])=>b),preferences:structuredClone(this.preferences.get(viewer)??{follows:false,favorites:false,playlists:false}),reports:[...this.reports.values()].filter(r=>r.actor===viewer||r.subjectRef===viewer).map(r=>({id:r.id,status:r.status,version:r.version,targetType:r.targetType,targetId:r.targetId}))};
+    return {follows:[...this.follows.values()].filter(v=>v.actor===viewer&&v.enabled&&visible(v,"follow")),favorites:[...this.favorites.values()].filter(v=>v.actor===viewer&&v.enabled&&visible(v,"favorite")),playlists:[...this.playlists.values()].filter(p=>p.owner===viewer&&!p.deleted&&this.allowed("PLAYLIST",p.id,{viewer,owner:viewer})).map(({id,title,visibility,revision})=>({id,title,visibility,revision})),blocks:[...this.blocks].map(x=>JSON.parse(x)).filter(([a])=>a===viewer).map(([,b])=>b),mutes:[...this.mutes].map(x=>JSON.parse(x)).filter(([a])=>a===viewer).map(([,b])=>b),preferences:structuredClone(this.preferences.get(viewer)??{follows:false,favorites:false,playlists:false}),reports:[...this.reports.values()].filter(r=>r.actor===viewer||r.subjectRef===viewer).map(r=>({id:r.id,status:r.status,version:r.version,targetType:r.targetType,targetId:r.targetId}))};
   }
   activity(viewer=null) {
     // Rebuild from live source state. Never expose favorites or unlisted shares.

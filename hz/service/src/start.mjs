@@ -21,7 +21,9 @@ try{
  const authorizationBound=bindCanonicalAuthorization420(config,computeBound,readers,process.env);
  const playbackBound=config.production?bindCanonicalPlayback420(config,authorizationBound,readers,creativeReader):authorizationBound;
  const qualified=config.production?Object.freeze({...playbackBound,checkDependencies:async c=>{await creativeReader.verifyDeployment();return await creativeReader.verifyPlaybackAttestor(supplied.playback.attestorRef)===true&&await playbackBound.checkDependencies(c)===true}}):supplied;
- const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,qualified,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
+ if(config.production){const m=qualified.authorities?.moderation,s=qualified.authorities?.communitySource;if(typeof m?.authorizeCommunityDecision!=="function"||typeof s?.account!=="function"||typeof s?.creator!=="function"||typeof s?.recording!=="function")throw Error("COMMUNITY_AUTHORITY_REQUIRED");}
+ const communityBound=config.production?Object.freeze({...qualified,authorities:Object.freeze({...qualified.authorities,moderation:Object.freeze({...qualified.authorities.moderation,strictSources:true})})}):qualified;
+ const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,communityBound,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();
  console.log("420Hz service listening");

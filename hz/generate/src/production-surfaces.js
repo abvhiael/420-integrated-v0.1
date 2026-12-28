@@ -21,7 +21,7 @@ export function createProductionSurfaces420({wallet,creative,provider,identity,r
  if(!communitySource||!awardDomain)throw Error("DOMAIN_SOURCES_REQUIRED");
  return Object.freeze({
   security:core,
-  createCommunity:()=>new CommunityStore420({source:communitySource,production:true,verifySession:req=>verifyCommunity(req)===true,now:clock}),
+  createCommunity:()=>new CommunityStore420({source:communitySource,production:true,verifySession:req=>verifyCommunity(req)===true,moderation,now:clock}),
   createCharts:()=>new Charts420({recording:chartRecording,creator:chartCreator,qualification:e=>verifyPlay({...e,audience:"420hz-charts"})===true,verifyCheckpoint:cp=>verifyCheckpoint({checkpoint:cp,audience:"420hz-charts"})===true,production:true}),
   createAwards:()=>new AwardVoting420({domain:awardDomain,source:getAwardSource,authorize:(context,action)=>authorizeAward({context,action,audience:"420hz-awards"})===true,verifyIdentity:req=>core.verifyIdentity(req),verifyAbuse:req=>verifyAbuse({...req,audience:"420hz-awards"})===true,production:true}),
   createCrossService:()=>new HzCrossService420({verifySource:event=>verifyEvent({...event,audience:"420hz-cross-service"})===true,authorizePrivate:req=>verifyPrivate({...req,audience:"420hz-cross-service"})===true,allowCommunityEvent:req=>allowSocial({...req,audience:"420hz-cross-service"})===true,production:true}),

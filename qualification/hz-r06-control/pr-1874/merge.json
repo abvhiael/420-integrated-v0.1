@@ -1,0 +1,206 @@
+{
+  "pr": 1874,
+  "merged": true,
+  "mergeCommit": "f2f8dd803ce176454fd69bf13f0f36d619f08f7d",
+  "head": "2e05c934b4521f2cc331d8f88158ef9822ee05de",
+  "acceptance": "OPEN",
+  "documentationRun": 52212282330,
+  "jobs": [
+    {
+      "id": 161458745115,
+      "name": "hz-r02-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458746052,
+      "name": "grow-r06-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458746423,
+      "name": "grow-r07-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458746825,
+      "name": "grow-r05-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458748088,
+      "name": "grow-r04-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458748382,
+      "name": "grow-r03-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458748545,
+      "name": "grow-r02-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458748964,
+      "name": "grow-r01-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458749627,
+      "name": "hsm-r16-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458750042,
+      "name": "hsm-r14-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458750432,
+      "name": "hsm-r15-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458750723,
+      "name": "hsm-r13-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458751621,
+      "name": "hsm-r12-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458752050,
+      "name": "hsm-r11-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458752452,
+      "name": "hsm-r10-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458753530,
+      "name": "qualify",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Classify exact HSM-R02 documentation closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install documentation dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run documentation qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 invariant evidence matrix",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 historical deployment package readiness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3.15 release-candidate readiness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 deferred closeout migration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.4 signed verdict provenance",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.12 verifier phase closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161458753587,
+      "name": "hsm-r09-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458753976,
+      "name": "hsm-r07-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458754393,
+      "name": "hsm-r03-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458754398,
+      "name": "hsm-r08-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458754476,
+      "name": "hsm-r04-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161458804866,
+      "name": "grow-r10-scope",
+      "conclusion": "skipped"
+    }
+  ],
+  "externalFailures": [
+    "shutterbud",
+    "doobtube",
+    "420-integrated-explorer",
+    "reeferreview",
+    "420-integrated-status"
+  ],
+  "scope": "Local composition integrated. No live activation."
+}

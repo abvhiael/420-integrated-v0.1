@@ -7,7 +7,7 @@ import subprocess
 import zipfile
 
 BASELINE = "16e5ce305486b774144a09ab8a79a6e786f963df"
-INTEGRATION = "1594b8401e33e50347403d04fc639df052243b54"
+INTEGRATION = "86674470c4f9c13a0a1312a0a559086a68d12b62"
 QUALIFIED = "d69c3c787d5061c8392cdc42c6994040d0c427fd"
 ADAPTER = "da29371ce00782736fe57429fa3017628198ac9b"
 ARCHIVED = "ca73c478d95b5a21a063fcb555b5c3e2c967eccb"
@@ -43,7 +43,7 @@ def verify():
     merge_base = git("merge-base", base, head).decode().strip()
     ancestor(BASELINE, merge_base)
     expected = changes(BASELINE, INTEGRATION) - {VERIFIER}
-    assert len(expected) == 81, expected
+    assert len(expected) == 82, expected
     assert changes(merge_base, head) == expected | {VERIFIER}
     advanced = changes(BASELINE, base)
     assert not advanced & (expected | {VERIFIER}), advanced & expected
@@ -65,10 +65,13 @@ def verify():
     inventory = json.loads(read(head, ROOT + "PR-SCOPE-INVENTORY.json"))
     assert inventory["scannedPRWorkflows"] == 614
     assert len(inventory["guardedWorkflows"]) == 50
-    assert set(inventory["guardedWorkflows"]) == {p for p in expected if p.startswith(".github/workflows/")} - {".github/workflows/tb07-closeout-scope.yml"}
+    assert set(inventory["guardedWorkflows"]) == {p for p in expected if p.startswith(".github/workflows/")} - {".github/workflows/tb07-closeout-scope.yml", ".github/workflows/hz-r02-resource-scope.yml"}
     for path in inventory["guardedWorkflows"]:
         raw = read(head, path).decode()
-        assert "uses: ./.github/workflows/tb07-closeout-scope.yml" in raw, path
+        if path in (".github/workflows/resource-protocol-audit.yml", ".github/workflows/resource-8a8-capacity-manifest.yml"):
+            assert "uses: ./.github/workflows/hz-r02-resource-scope.yml" in raw and "implementation/tb-07-multiplayer" in raw, path
+        else:
+            assert "uses: ./.github/workflows/tb07-closeout-scope.yml" in raw, path
     receipt = json.loads(read(head, ROOT + "RECEIPT.json"))
     assert receipt["status"] == "QUALIFIED_INTEGRATION_PENDING" and receipt["productionActivated"] is False
     specs = {"adapter": (18023870139,52227842680,ADAPTER,"1007b2c03f7f889ace660fad9e1fb50076dbe680404c944ba2c91c2e7df51d47",7),
@@ -104,7 +107,10 @@ def verify():
                     assert "TB07 " + marker in log
                 assert "--- PASS: TestTB07ActivationFailClosed" in z.read("activation.log").decode()
     assert not specs
-    print("TB-07 PASS: 81 integration paths, 50 guarded workflows, two original ZIPs and 12 checksums; retained backend and JS parity qualification")
+    print("TB-07 PASS: 82 integration paths, 50 guarded workflows, two original ZIPs and 12 checksums; retained backend and JS parity qualification")
 
 if __name__ == "__main__":
     verify()
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("isolated=true\n")

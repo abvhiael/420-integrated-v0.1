@@ -5,6 +5,7 @@ import "./ComputeJobRegistry420.sol";
 import "./ComputeAcceptedPriceMatch420.sol";
 import "./ComputeAuthorization420.sol";
 import "./ComputeJobIntegerProfileVerification420.sol";
+import "./ComputeJobAudioManifestVerification420.sol";
 import "./ComputeEscrowFunding420.sol";
 import "./ComputeDisputeResolution420.sol";
 import "../vault/AssetVault420.sol";
@@ -163,13 +164,8 @@ contract ComputeVerifiedEntitlement420 is IComputeJobSettlementEvidence420 {
             jobId, j.resultCommitment, j.verifier, j.verificationRef, true
         )) revert InvalidEntitlement();
         ComputeJobIndependentVerification420.Decision memory d = verification.decision(j.verificationRef);
-        ComputeJobIntegerProfileVerification420.Evaluation memory evaluation =
-            verification.evaluation(j.verificationRef);
         if (!d.exists || !d.approved || d.jobId != jobId || d.verifier != j.verifier
-            || d.resultCommitment != j.resultCommitment || !evaluation.exists
-            || !evaluation.approved || evaluation.jobId != jobId
-            || evaluation.workerResultCommitment != j.resultCommitment
-            || evaluation.evidenceRef == bytes32(0)) revert InvalidEntitlement();
+            || d.resultCommitment != j.resultCommitment || !_evaluatedResult(jobId, j, d.profileId)) revert InvalidEntitlement();
 
         bytes32 priceRef = matches.priceReservationForJob(jobId);
         if (priceRef == bytes32(0)) revert InvalidEntitlement();
@@ -600,6 +596,25 @@ contract ComputeVerifiedEntitlement420 is IComputeJobSettlementEvidence420 {
             && e.verificationRef == verificationRef;
     }
 
+    // Keep the previously qualified integer evaluation checks intact. AUDIO jobs
+    // require the dedicated independently signed artifact-integrity evaluation.
+    function _evaluatedResult(bytes32 jobId, ComputeJobRegistry420.Job memory j, bytes32 profileId)
+        private view returns (bool)
+    {
+        if (j.workloadType == keccak256("420/AI/WORKLOAD/AUDIO/V1")) {
+            if (profileId != keccak256("420/CMP/PROFILE/AUDIO_MANIFEST_INTEGRITY/V1")
+                || j.outputSchemaCommitment != keccak256("420/CMP/SCHEMA/AUDIO_MANIFEST_SHA256/V1")) return false;
+            ComputeJobAudioManifestVerification420.AudioEvaluation memory e =
+                ComputeJobAudioManifestVerification420(address(verification)).audioEvaluation(j.verificationRef);
+            return e.exists && e.approved && e.jobId == jobId && e.resultCommitment == j.resultCommitment
+                && e.outputManifestHash != bytes32(0) && e.receiptHash != bytes32(0)
+                && e.reviewReportHash != bytes32(0) && e.evidenceRef != bytes32(0);
+        }
+        ComputeJobIntegerProfileVerification420.Evaluation memory e = verification.evaluation(j.verificationRef);
+        return e.exists && e.approved && e.jobId == jobId
+            && e.workerResultCommitment == j.resultCommitment && e.evidenceRef != bytes32(0);
+    }
+
     function _requireActionable(bytes32 jobId, ComputeJobRegistry420.Job memory j,
         Entitlement storage e) private view
     {
@@ -607,14 +622,9 @@ contract ComputeVerifiedEntitlement420 is IComputeJobSettlementEvidence420 {
             j.verificationRef, true)) revert InvalidEntitlement();
         ComputeJobIndependentVerification420.Decision memory d =
             verification.decision(j.verificationRef);
-        ComputeJobIntegerProfileVerification420.Evaluation memory evaluation =
-            verification.evaluation(j.verificationRef);
         (, , address operator, bool matchExists) = matches.matchParties(j.matchId);
         if (!d.exists || !d.approved || d.jobId != jobId || d.verifier != j.verifier
-            || d.resultCommitment != j.resultCommitment || !evaluation.exists
-            || !evaluation.approved || evaluation.jobId != jobId
-            || evaluation.workerResultCommitment != j.resultCommitment
-            || evaluation.evidenceRef == bytes32(0)
+            || d.resultCommitment != j.resultCommitment || !_evaluatedResult(jobId, j, d.profileId)
             || !matchExists || operator == address(0)
             || !verification.independencePolicy().eligible(
                 jobId, j.verifier, d.profileId, j.owner, e.payer, operator

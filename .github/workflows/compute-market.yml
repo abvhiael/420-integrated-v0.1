@@ -34,7 +34,14 @@ permissions:
   contents: read
 
 jobs:
+  hz-r09-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r09-native-settlement') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r09-native-settlement' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R09:'))))
+    uses: ./.github/workflows/hz-r09-closeout-scope.yml
+    permissions:
+      contents: read
   solidity-qualification:
+    needs: [hz-r09-scope]
+    if: always() && !cancelled() && (needs.hz-r09-scope.result == 'skipped' || (needs.hz-r09-scope.result == 'success' && needs.hz-r09-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -68,6 +75,8 @@ jobs:
 
 
   evidence-qualification:
+    needs: [hz-r09-scope]
+    if: always() && !cancelled() && (needs.hz-r09-scope.result == 'skipped' || (needs.hz-r09-scope.result == 'success' && needs.hz-r09-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

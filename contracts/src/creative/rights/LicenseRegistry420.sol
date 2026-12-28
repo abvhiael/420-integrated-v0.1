@@ -26,6 +26,8 @@ interface ILicenseRights420 {
 
 contract LicenseRegistry420 is CreativeEvents420 {
     event LicenseOfferWithdrawn(uint256 indexed offerId);
+    event LicensePurchaseRecorded(bytes32 indexed purchaseId, uint256 indexed licenseId, uint256 indexed offerId, address payer, uint256 amount);
+    mapping(bytes32 => LicenseId) public purchasedLicense;
     event LicenseTerminated(uint256 indexed licenseId, bytes32 indexed reasonHash);
     struct LicenseOffer {
         RecordingId recordingId;
@@ -75,6 +77,8 @@ contract LicenseRegistry420 is CreativeEvents420 {
     function setRoyaltyRouter(address royaltyRouter_) external {
         if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
         if (royaltyRouter_ == address(0)) revert CreativeErrors420.ZeroAddress();
+        if (royaltyRouter_.code.length == 0) revert CreativeErrors420.InvalidSource();
+        if (royaltyRouter != address(0) && royaltyRouter != royaltyRouter_) revert CreativeErrors420.InvalidTransition();
         royaltyRouter = royaltyRouter_;
     }
 
@@ -90,6 +94,9 @@ contract LicenseRegistry420 is CreativeEvents420 {
         CreatorId licensor = recordings.registrantProfileOf(recordingId);
         if (!creatorProfiles.isAuthorized(licensor, msg.sender)) revert CreativeErrors420.Unauthorized();
         if (permissionMask == 0 || (permissionMask & ~CreativePermissions420.KNOWN_PERMISSIONS) != 0) revert CreativeErrors420.InvalidPermissionMask();
+        // Decision #10 defines paid remix licensing, not an arbitrary price schedule for other purposes.
+        if (price != 0 && (permissionMask & CreativePermissions420.CREATE_REMIX) == 0)
+            revert CreativeErrors420.InvalidSchedule();
         uint64 start = effectiveFrom == 0 ? uint64(block.timestamp) : effectiveFrom;
         if (termsHash == bytes32(0) || (expiresAt != 0 && (expiresAt <= start || expiresAt <= block.timestamp))) revert CreativeErrors420.InvalidId();
         if (!_mayIssue(recordingId, licensor)) revert CreativeErrors420.Unauthorized();
@@ -109,7 +116,26 @@ contract LicenseRegistry420 is CreativeEvents420 {
         emit LicenseOfferCreated(offerId, uint8(CreativeAssetType.RECORDING), RecordingId.unwrap(recordingId), CreatorId.unwrap(licensor), price);
     }
 
+    // The legacy entry point remains a distinct explicitly signed purchase per transaction.
     function acceptOffer(uint256 offerId, CreatorId licenseeProfileId) external payable returns (LicenseId licenseId) {
+        return _acceptOffer(offerId, licenseeProfileId);
+    }
+
+    // Retry-safe application purchase: scope the user-supplied nonce to the canonical licensee.
+    // A conflicting offer or a duplicate receipt always reverts, retaining the payer's funds.
+    function acceptOfferWithReceipt(uint256 offerId, CreatorId licenseeProfileId, bytes32 nonce)
+        external payable returns (LicenseId licenseId)
+    {
+        if (nonce == bytes32(0)) revert CreativeErrors420.InvalidId();
+        bytes32 purchaseId = keccak256(abi.encode("420/LICENSE_PURCHASE", block.chainid, address(this), licenseeProfileId, nonce));
+        if (LicenseId.unwrap(purchasedLicense[purchaseId]) != 0)
+            revert CreativeErrors420.RevenueAlreadyProcessed(purchaseId);
+        licenseId = _acceptOffer(offerId, licenseeProfileId);
+        purchasedLicense[purchaseId] = licenseId;
+        emit LicensePurchaseRecorded(purchaseId, LicenseId.unwrap(licenseId), offerId, msg.sender, msg.value);
+    }
+
+    function _acceptOffer(uint256 offerId, CreatorId licenseeProfileId) internal returns (LicenseId licenseId) {
         LicenseOffer storage offer = _offers[offerId];
         if (!offer.active || RecordingId.unwrap(offer.recordingId) == 0) revert CreativeErrors420.NotFound();
         if (!creatorProfiles.isAuthorized(licenseeProfileId, msg.sender) || !_mayIssue(offer.recordingId, offer.licensorProfileId)) revert CreativeErrors420.Unauthorized();

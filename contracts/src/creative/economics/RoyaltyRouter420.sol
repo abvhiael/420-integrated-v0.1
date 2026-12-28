@@ -43,6 +43,26 @@ contract RoyaltyRouter420 is CreativeEvents420 {
 
     mapping(address => bool) public settlementSource;
     mapping(bytes32 => bool) public processedSettlement;
+    address public streamingSettlement;
+    uint256 public totalRouted;
+    event SettlementSourceUpdated(address indexed source, bool allowed);
+    event StreamingSettlementBound(address indexed settlement);
+    struct SettlementReceipt {
+        RecordingId recordingId;
+        RevenueType revenueType;
+        uint256 gross;
+        address source;
+        uint32 scheduleVersion;
+    }
+    mapping(bytes32 => SettlementReceipt) public settlementReceipts;
+
+    function bindStreamingSettlement(address settlement) external {
+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
+        if (settlement.code.length == 0) revert CreativeErrors420.InvalidSource();
+        if (streamingSettlement != address(0) && streamingSettlement != settlement) revert CreativeErrors420.InvalidTransition();
+        streamingSettlement = settlement;
+        emit StreamingSettlementBound(settlement);
+    }
 
     constructor(address governanceTimelock_, address recordingRegistry_, address scheduleRegistry_, address royaltyVault_) {
         if (
@@ -59,6 +79,7 @@ contract RoyaltyRouter420 is CreativeEvents420 {
         if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
         if (source == address(0)) revert CreativeErrors420.ZeroAddress();
         settlementSource[source] = allowed;
+        emit SettlementSourceUpdated(source, allowed);
     }
 
     function route(RecordingId recordingId, RevenueType revenueType, bytes32 settlementId) external payable {
@@ -68,20 +89,24 @@ contract RoyaltyRouter420 is CreativeEvents420 {
         if (block.timestamp < schedule_.effectiveAt) revert CreativeErrors420.InvalidSchedule();
 
         RouteAmounts memory amounts = _amounts(msg.value, schedule_);
-        if (amounts.sourceAmount != 0 && RecordingId.unwrap(context.parentId) == 0) {
+        if (schedule_.sourceBps != 0 && (RecordingId.unwrap(context.parentId) == 0 || RecordingId.unwrap(context.parentId) == RecordingId.unwrap(recordingId))) {
             revert CreativeErrors420.InvalidSource();
         }
 
         processedSettlement[settlementId] = true;
+        settlementReceipts[settlementId] = SettlementReceipt(recordingId, revenueType, msg.value, msg.sender, context.scheduleVersion);
+        totalRouted += msg.value;
         _deposit(context, recordingId, amounts);
         emit RoyaltyRouted(settlementId, RecordingId.unwrap(recordingId), uint8(revenueType), msg.value);
     }
 
     function _validateRoute(RecordingId recordingId, RevenueType revenueType, bytes32 settlementId) internal view {
         if (!settlementSource[msg.sender]) revert CreativeErrors420.Unauthorized();
+        if (revenueType == RevenueType.STREAM && msg.sender != streamingSettlement) revert CreativeErrors420.Unauthorized();
+        if (msg.value == 0) revert CreativeErrors420.InvalidState();
         if (settlementId == bytes32(0) || RecordingId.unwrap(recordingId) == 0) revert CreativeErrors420.InvalidId();
         if (processedSettlement[settlementId]) revert CreativeErrors420.RevenueAlreadyProcessed(settlementId);
-        if (revenueType == RevenueType.TIP || revenueType == RevenueType.AI_TRAINING) {
+        if (revenueType == RevenueType.TIP || revenueType == RevenueType.AI_TRAINING || revenueType == RevenueType.SUBSCRIPTION_POOL) {
             revert CreativeErrors420.InvalidState();
         }
         if (recordings.statusOf(recordingId) != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidState();
@@ -97,10 +122,15 @@ contract RoyaltyRouter420 is CreativeEvents420 {
         pure
         returns (RouteAmounts memory amounts)
     {
-        amounts.workAmount = (gross * schedule_.workBps) / CreativeConstants420.BPS_DENOMINATOR;
-        amounts.sourceAmount = (gross * schedule_.sourceBps) / CreativeConstants420.BPS_DENOMINATOR;
-        amounts.protocolAmount = (gross * schedule_.protocolBps) / CreativeConstants420.BPS_DENOMINATOR;
+        amounts.workAmount = _bps(gross, schedule_.workBps);
+        amounts.sourceAmount = _bps(gross, schedule_.sourceBps);
+        amounts.protocolAmount = _bps(gross, schedule_.protocolBps);
         amounts.currentAmount = gross - amounts.workAmount - amounts.sourceAmount - amounts.protocolAmount;
+    }
+
+    function _bps(uint256 gross, uint16 bps) internal pure returns (uint256) {
+        uint256 denominator = CreativeConstants420.BPS_DENOMINATOR;
+        return (gross / denominator) * bps + ((gross % denominator) * bps) / denominator;
     }
 
     function _deposit(RouteContext memory context, RecordingId recordingId, RouteAmounts memory amounts) internal {

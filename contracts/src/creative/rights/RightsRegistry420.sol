@@ -73,6 +73,8 @@ contract RightsRegistry420 is CreativeEvents420 {
     function setRoyaltyAccounting(address royaltyAccounting_) external {
         if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
         if (royaltyAccounting_ == address(0)) revert CreativeErrors420.ZeroAddress();
+        if (royaltyAccounting != address(0) && royaltyAccounting != royaltyAccounting_) revert CreativeErrors420.InvalidTransition();
+        if (royaltyAccounting_.code.length == 0) revert CreativeErrors420.InvalidSource();
         royaltyAccounting = royaltyAccounting_;
     }
 

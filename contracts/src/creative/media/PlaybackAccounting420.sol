@@ -46,6 +46,24 @@ contract PlaybackAccounting420 {
     event PlaybackSessionClosed(bytes32 indexed sessionId, uint64 qualifiedMs);
     mapping(address => bool) public submitters;
     mapping(bytes32 => bool) public processedBatch;
+    struct EpochCommitment {
+        uint256 playCount;
+        uint256 qualifiedMs;
+        bytes32 playbackRoot;
+        bool closed;
+    }
+    mapping(uint64 => EpochCommitment) public epochCommitments;
+    event PlaybackEpochSealed(uint64 indexed epoch, bytes32 indexed playbackRoot, uint256 playCount, uint256 qualifiedMs);
+    // Governance closes a completed UTC epoch; no later batch can rewrite its economic input.
+    function sealEpoch(uint64 epoch) external {
+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
+        EpochCommitment storage e = epochCommitments[epoch];
+        if (epoch == 0 || epoch >= block.timestamp / 1 days + 1 || e.closed || e.playCount == 0)
+            revert CreativeErrors420.InvalidState();
+        e.closed = true;
+        emit PlaybackEpochSealed(epoch, e.playbackRoot, e.playCount, e.qualifiedMs);
+    }
+
     mapping(uint64 => mapping(uint256 => RecordingAggregate420)) private _epochRecording;
     mapping(uint256 => RecordingAggregate420) private _lifetimeRecording;
 
@@ -125,6 +143,7 @@ contract PlaybackAccounting420 {
         if (!submitters[msg.sender]) revert CreativeErrors420.Unauthorized();
         if (batchId == bytes32(0) || epoch == 0 || sessionIds.length == 0 || sessionIds.length > MAX_EVENTS_PER_BATCH ||
             eventRoot != keccak256(abi.encode(sessionIds))) revert CreativeErrors420.InvalidId();
+        if (epochCommitments[epoch].closed) revert CreativeErrors420.InvalidState();
         if (processedBatch[batchId] || processedRoot[eventRoot]) revert CreativeErrors420.AlreadyExists();
         uint256 totalMs;
         uint256 uniqueRecordings;
@@ -146,6 +165,10 @@ contract PlaybackAccounting420 {
             _lifetimeRecording[raw].qualifiedMs += s.qualifiedMs;
             totalMs += s.qualifiedMs;
         }
+        EpochCommitment storage e = epochCommitments[epoch];
+        e.playCount += sessionIds.length;
+        e.qualifiedMs += totalMs;
+        e.playbackRoot = keccak256(abi.encode(e.playbackRoot, batchId, eventRoot, sessionIds.length, totalMs));
         processedBatch[batchId] = true;
         processedRoot[eventRoot] = true;
         emit PlaybackBatchAccepted(batchId, epoch, eventRoot, uniqueRecordings, sessionIds.length, totalMs);

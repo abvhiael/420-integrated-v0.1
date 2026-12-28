@@ -60,9 +60,9 @@ contract CreativeRegistryDeployment420Test {
         adversary = new HZR02DiscoveryAdversary(k.protocol, MANIFEST);
     }
 
-    function testAll17ModulesAndConstructorBindings() public view {
+    function testAll20ModulesAndConstructorBindings() public view {
         CreativeDeployment420.verify(k, address(governance), TREASURY, MANIFEST);
-        require(!k.router.settlementSource(address(this)) && !k.playback.submitters(address(this)), "implicit operator authority");
+        require(!k.router.settlementSource(address(this)) && !k.playback.submitters(address(this)) && !k.streamEpoch.submitters(address(this)), "implicit operator authority");
     }
 
     function testCanonicalRegistryExplicitApprovalAndDiscovery() public {
@@ -89,7 +89,7 @@ contract CreativeRegistryDeployment420Test {
         }
         vm.prank(STRANGER);
         vm.expectRevert(abi.encodeWithSignature("Error(string)", "not governor"));
-        governance.execute(address(k.protocol), calls[7].data);
+        governance.execute(address(k.protocol), calls[14].data);
     }
 
     function testRegistryRejectsEOAZeroCommitmentAndVersionRollback() public {

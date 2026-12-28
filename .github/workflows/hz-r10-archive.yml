@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r10-retained"
-          parent="d4ed4992a44f6d67f33d509e7861108e555bbdaa"
-          source="771216976f94b4f15603da0c1d9c6742fdcf718b"
-          runid=52380446459
-          artifactid=18086490328
-          expected="8264d1a51de8614ae53039038f52a7812a4044d536d1d9c498aa60f113f3b77e"
+          parent="e8c3ae25983808a75a4a2374df667d84ced59566"
+          source="1de24e73e70ccca78cc15c9db59e2ac76c2783cd"
+          runid=52381710946
+          artifactid=18086126775
+          expected="50584618499fa7dd59df8c7f4e947df895a13bdff693ce054d326f836b859fe8"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -35,7 +35,7 @@ jobs:
               b=subprocess.check_output(args,**kw)
               return b if raw else json.loads(b)
           run=api("/actions/runs/"+str(runid))
-          assert run["head_sha"]==source and run["conclusion"]=="success"
+          assert run["head_sha"]==source and run["conclusion"]=="failure"
           artifact=api("/actions/artifacts/"+str(artifactid))
           assert artifact["workflow_run"]["head_sha"]==source and artifact["digest"]=="sha256:"+expected
           raw=api("/actions/artifacts/"+str(artifactid)+"/zip",raw=True)
@@ -53,6 +53,7 @@ jobs:
                   log=z.read(file).decode()
                   assert f"# pass {n}\n" in log and "# fail 0\n" in log
               assert "ok 1 - R10 actual HTTPS Resource private retrieval" in z.read("resource.txt").decode()
+              assert "# fail 1\n" in z.read("postgres.txt").decode()
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -64,7 +65,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":0,"scope":"actual HTTPS private retrieval, independently signed approved v1 upload and deletion fixtures; no deployed Resource authority assertion","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":1,"scope":"Resource encryption and signed HTTPS fixture passed; PostgreSQL deleted-project status assertion failed and is not accepted; browser skipped","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R10: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]

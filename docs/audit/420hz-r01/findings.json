@@ -103,8 +103,10 @@
       "priority": "P1",
       "description": "Charts persistence and reconstruction",
       "owner": "HZ-R13",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local canonical chart persistence and deterministic reconstruction verified. Repository-local isolated qualification. Known abuse/collusion policy is enforced using approved signed fixture decisions; production hash-pinned external abuse/visibility authority enrollment, live finalized RPC and Search/Indexer propagation remain existing HZ-R15/testnet integration obligations. Current source scan is bounded to 200,000 blocks and 25,000 matching logs per source, fails closed above capacity, and is not deployment-scale qualified. Universal Sybil detection, testnet and production activation are not asserted.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r13-charts-archive/pr-1893/RECEIPT.json"
     },
     {
       "id": "HZ-F13",

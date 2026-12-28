@@ -1,0 +1,108 @@
+﻿2026-12-28T23:17:24.6474944Z Current runner version: '2.338.2'
+2026-12-28T23:17:24.6500858Z ##[group]Runner Image Provisioner
+2026-12-28T23:17:24.6501893Z Hosted Compute Agent
+2026-12-28T23:17:24.6502441Z Version: 20261111.635
+2026-12-28T23:17:24.6503082Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T23:17:24.6503793Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T23:17:24.6504459Z Worker ID: {2f175a5d-ffcd-4db8-8485-8c9d9954f746}
+2026-12-28T23:17:24.6505139Z Region: eastus3
+2026-12-28T23:17:24.6505736Z Cloud: Azure
+2026-12-28T23:17:24.6506250Z ##[endgroup]
+2026-12-28T23:17:24.6507528Z ##[group]Operating System
+2026-12-28T23:17:24.6508110Z Ubuntu
+2026-12-28T23:17:24.6508616Z 24.04.5
+2026-12-28T23:17:24.6509395Z LTS
+2026-12-28T23:17:24.6509862Z ##[endgroup]
+2026-12-28T23:17:24.6510404Z ##[group]Runner Image
+2026-12-28T23:17:24.6510975Z Image: ubuntu-24.04
+2026-12-28T23:17:24.6511499Z Version: 20261129.29.1
+2026-12-28T23:17:24.6512681Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T23:17:24.6514148Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T23:17:24.6515080Z ##[endgroup]
+2026-12-28T23:17:24.6516156Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T23:17:24.6518522Z Contents: read
+2026-12-28T23:17:24.6519561Z Metadata: read
+2026-12-28T23:17:24.6520127Z ##[endgroup]
+2026-12-28T23:17:24.6522218Z Secret source: Actions
+2026-12-28T23:17:24.6523174Z Cache mode: write
+2026-12-28T23:17:24.6524203Z Prepare workflow directory
+2026-12-28T23:17:24.6851240Z Prepare all required actions
+2026-12-28T23:17:24.6965717Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r13-closeout-scope.yml@refs/pull/1893/merge (36313e08ba8fd4315005017895b7f81e96f165e0)
+2026-12-28T23:17:24.6970464Z Complete job name: hz-r13-scope / scope
+2026-12-28T23:17:24.7947432Z ##[group]Run python3 - <<'PY'
+2026-12-28T23:17:24.7948760Z [36;1mpython3 - <<'PY'[0m
+2026-12-28T23:17:24.7950040Z [36;1mimport base64,hashlib,io,json,os,subprocess,zipfile[0m
+2026-12-28T23:17:24.7950826Z [36;1mrepo=os.environ["REPO"][0m
+2026-12-28T23:17:24.7951502Z [36;1mhead,base=os.environ["HEAD"],os.environ["BASE"][0m
+2026-12-28T23:17:24.7952274Z [36;1manchor="894cec0a302386f200633d03b3743d0f72a923fc"[0m
+2026-12-28T23:17:24.7963396Z [36;1mpinned=json.loads('''{"hz/config/gca-charts-runtime-v2.json":"9ad32a1d706ef83dc62c7f62586859448a19103a","hz/generate/src/charts.js":"78c623e31cb88eb43263bdf9f04d797520d61ed9","hz/playback/src/server.mjs":"ec5f6c226d373ee527f5bfdc60ea717a26d13ed8","hz/service/package.json":"f7230b2cce651f67b7e3ec2328d2364e209e6845","hz/service/src/chart-source.mjs":"4b930bfceb94836ab9b89cd636a602833ce1a9d3","hz/service/src/creative-reader.mjs":"f1d6c74317351f2ed57e9e5dbb9ef4ed08aedf48","hz/service/src/domains.mjs":"897c14d0f914e67708045cecf41ba7d539ef0497","hz/service/src/host.mjs":"217d9385e8032393f4f1363bd8072ecc7abf4998","hz/service/src/postgres-runtime.mjs":"62ba22ef41e3449751480540664b0f9668a6af8c","hz/service/src/start.mjs":"da2ce53c464844659925c0e53f393523580895cb","hz/service/test/r13-chart-browser.test.mjs":"e6c378fb324fb10112fba5f284cf3de4d98ee96a","hz/service/test/r13-charts.test.mjs":"7aa199ab92a464cc72e7a412af89d1d53e7538e1","hz/web/charts-studio.mjs":"b7f99d95544ac876abbb87d00ebd346ac34c6c67","hz/web/index.html":"a35857a9a7874d96a26966c1eb8b220932337ee7","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/SHA256SUMS":"7d25147e3fc03074031bfc2688f650af3068dc53","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/original.zip":"04d43d1096e4f84f93692e260386cd382c023f76","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/summary.json":"5eb78f6a79722015716c65802557b8dc899377a2","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/SHA256SUMS":"960a4cdbf650954d1f5322c1f9f2e23c3b0f1215","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/original.zip":"202dd55942fc39be4dcda6b913e72116cc37470d","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/summary.json":"75146081bbb9b0125fff4f1de233c4a5cc03736e"}''')[0m
+2026-12-28T23:17:24.7982744Z [36;1mallowed=set(json.loads('''[".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-16.yml",".github/workflows/420hz-gca-9.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/hz-r13-closeout-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","hz/config/gca-charts-runtime-v2.json","hz/generate/src/charts.js","hz/playback/src/server.mjs","hz/service/README.md","hz/service/package.json","hz/service/src/chart-source.mjs","hz/service/src/creative-reader.mjs","hz/service/src/domains.mjs","hz/service/src/host.mjs","hz/service/src/postgres-runtime.mjs","hz/service/src/start.mjs","hz/service/test/r13-chart-browser.test.mjs","hz/service/test/r13-charts.test.mjs","hz/web/charts-studio.mjs","hz/web/index.html","qualification/hz-r13-charts-archive/INTEGRATION.json","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/SHA256SUMS","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/original.zip","qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/summary.json","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/SHA256SUMS","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/original.zip","qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/summary.json"]'''))[0m
+2026-12-28T23:17:24.7992108Z [36;1mdef api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-28T23:17:24.7993157Z [36;1mdef compare(a,b):[0m
+2026-12-28T23:17:24.7993803Z [36;1m    d=api("compare/"+a+"..."+b)[0m
+2026-12-28T23:17:24.7994561Z [36;1m    assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a[0m
+2026-12-28T23:17:24.7995323Z [36;1m    return d["files"][0m
+2026-12-28T23:17:24.7995931Z [36;1mdef content(path,ref):[0m
+2026-12-28T23:17:24.7996698Z [36;1m    return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])[0m
+2026-12-28T23:17:24.7997512Z [36;1mif base!=anchor:[0m
+2026-12-28T23:17:24.7998551Z [36;1m    assert not any(f["filename"].startswith(("hz/","wallet/web/","services/420ai-provider/","contracts/")) for f in compare(anchor,base))[0m
+2026-12-28T23:17:24.7999974Z [36;1mdiff=api("compare/"+base+"..."+head)[0m
+2026-12-28T23:17:24.8000686Z [36;1mcommon=diff["merge_base_commit"]["sha"][0m
+2026-12-28T23:17:24.8001332Z [36;1massert len(diff["files"])<300[0m
+2026-12-28T23:17:24.8001958Z [36;1mif common!=base:[0m
+2026-12-28T23:17:24.8003120Z [36;1m    assert not any(f["filename"] in allowed or f["filename"].startswith(("hz/","wallet/web/","services/420ai-provider/","contracts/")) for f in compare(common,base))[0m
+2026-12-28T23:17:24.8004420Z [36;1mchanges={f["filename"]:f for f in diff["files"]}[0m
+2026-12-28T23:17:24.8005143Z [36;1massert set(changes)==allowed[0m
+2026-12-28T23:17:24.8005933Z [36;1massert all(f["status"] in ("added","modified") for f in changes.values())[0m
+2026-12-28T23:17:24.8006864Z [36;1massert all(changes[p]["sha"]==s for p,s in pinned.items())[0m
+2026-12-28T23:17:24.8007887Z [36;1mrec=json.loads(content("qualification/hz-r13-charts-archive/INTEGRATION.json",head))[0m
+2026-12-28T23:17:24.8010134Z [36;1massert rec["qualifiedSource"]=="a48c8e2393a24e68769ad7b87df9aa56d94383f6" and rec["retainedSource"]=="f5a20baeac77e41e49c3c329948719843daabe7c" and rec["uniquePassingTests"]==11 and rec["failedCurrentTests"]==0 and rec["readbackVerified"] is True[0m
+2026-12-28T23:17:24.8012329Z [36;1massert rec["temporaryQualificationWorkflowExcluded"] is True and rec["pinnedSourceBlobs"]==pinned[0m
+2026-12-28T23:17:24.8013362Z [36;1mchecks=rec["evidence"][0m
+2026-12-28T23:17:24.8015961Z [36;1massert checks==json.loads('''[{"source":"f5a20baeac77e41e49c3c329948719843daabe7c","run":52405654911,"artifact":18096785740,"sha256":"b7109ac734e54df10ae978c3bdb0f3c862421bc876caf4dfb395afaee5d8b3ce","passed":10,"failed":1},{"source":"a48c8e2393a24e68769ad7b87df9aa56d94383f6","run":52405941303,"artifact":18095647846,"sha256":"d5353318b705dd8d79fc9c23315205d7aed543871b5472b8bba88abafaa29264","passed":1,"failed":0}]''')[0m
+2026-12-28T23:17:24.8019765Z [36;1mfor e in checks:[0m
+2026-12-28T23:17:24.8020564Z [36;1m    source,run,artifact,digest=e["source"],e["run"],e["artifact"],e["sha256"][0m
+2026-12-28T23:17:24.8021531Z [36;1m    prefix="qualification/hz-r13-charts-archive/"+source+"/"[0m
+2026-12-28T23:17:24.8022438Z [36;1m    summary=json.loads(content(prefix+"summary.json",head))[0m
+2026-12-28T23:17:24.8023629Z [36;1m    assert summary["source"]==source and summary["run"]==run and summary["artifact"]==artifact and summary["readbackVerified"] is True[0m
+2026-12-28T23:17:24.8024779Z [36;1m    raw=content(prefix+"original.zip",head)[0m
+2026-12-28T23:17:24.8025679Z [36;1m    assert hashlib.sha256(raw).hexdigest()==summary["sha256"]==digest[0m
+2026-12-28T23:17:24.8026509Z [36;1m    with zipfile.ZipFile(io.BytesIO(raw)) as z:[0m
+2026-12-28T23:17:24.8027310Z [36;1m        assert z.read("source-sha.txt").decode().strip()==source[0m
+2026-12-28T23:17:24.8028087Z [36;1m        sums=z.read("SHA256SUMS")[0m
+2026-12-28T23:17:24.8028769Z [36;1m        assert content(prefix+"SHA256SUMS",head)==sums[0m
+2026-12-28T23:17:24.8029700Z [36;1m        names=set()[0m
+2026-12-28T23:17:24.8030315Z [36;1m        for line in sums.decode().splitlines():[0m
+2026-12-28T23:17:24.8031087Z [36;1m            h,n=line.split(maxsplit=1);n=n.removeprefix("./")[0m
+2026-12-28T23:17:24.8031872Z [36;1m            assert hashlib.sha256(z.read(n)).hexdigest()==h[0m
+2026-12-28T23:17:24.8033157Z [36;1m            names.add(n)[0m
+2026-12-28T23:17:24.8033885Z [36;1m        assert names|{"SHA256SUMS"}==set(z.namelist())[0m
+2026-12-28T23:17:24.8034595Z [36;1m        if run==52405654911:[0m
+2026-12-28T23:17:24.8035400Z [36;1m            for name,n in [("regressions.txt",8),("families.txt",1),("browser.txt",1)]:[0m
+2026-12-28T23:17:24.8036271Z [36;1m                log=z.read(name).decode()[0m
+2026-12-28T23:17:24.8037011Z [36;1m                assert f"# pass {n}\n" in log and "# fail 0\n" in log[0m
+2026-12-28T23:17:24.8038190Z [36;1m            assert "SystemAccess.sol" in z.read("compile.txt").decode() and "# fail 1\n" in z.read("native.txt").decode()[0m
+2026-12-28T23:17:24.8040049Z [36;1m            assert "R13 exact ranking periods, all five families, deterministic supersession and privacy verified" in z.read("families.txt").decode()[0m
+2026-12-28T23:17:24.8041803Z [36;1m            assert "R13 desktop/mobile finalized chart presentation and stale discovery fail-close verified" in z.read("browser.txt").decode()[0m
+2026-12-28T23:17:24.8042993Z [36;1m        else:[0m
+2026-12-28T23:17:24.8043607Z [36;1m            log=z.read("native.txt").decode()[0m
+2026-12-28T23:17:24.8044343Z [36;1m            assert "# pass 1\n" in log and "# fail 0\n" in log[0m
+2026-12-28T23:17:24.8045852Z [36;1m            assert "R13 actual finalized Creative sessions, signed HTTP full delivery, duplicate/self/collusion/raw rejection, PostgreSQL reconstruction, privacy, reorg and withdrawal verified" in log[0m
+2026-12-28T23:17:24.8047551Z [36;1mpolicy=json.loads(content("hz/config/gca-charts-runtime-v2.json",head))[0m
+2026-12-28T23:17:24.8049562Z [36;1massert policy["policyVersion"]=="2" and set(policy["score"])=={"TOP_RECORDINGS","TRENDING_RECORDINGS","NEW_RECORDINGS","TOP_ARTISTS","COMMUNITY_FAVORITES"} and set(policy["periods"])=={"DAILY","WEEKLY","MONTHLY","ALL_TIME"}[0m
+2026-12-28T23:17:24.8051229Z [36;1mdoc=content("hz/service/README.md",head).decode()[0m
+2026-12-28T23:17:24.8052780Z [36;1massert all(x in doc for x in ["## HZ-R13 finalized charts","chartAuthority.publicRecording","chartAuthority.qualifySession","HZ_CHART_START_BLOCK","rebuildChartProjections()","200,000 scanned blocks"])[0m
+2026-12-28T23:17:24.8054914Z [36;1mprint("HZ-R13 exact source, eleven passing tests, two archives and changed-path scope verified",head)[0m
+2026-12-28T23:17:24.8056091Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated=true\n")[0m
+2026-12-28T23:17:24.8056881Z [36;1mPY[0m
+2026-12-28T23:17:24.9074316Z shell: /usr/bin/bash -e {0}
+2026-12-28T23:17:24.9075368Z env:
+2026-12-28T23:17:24.9079351Z   GH_TOKEN: ***
+2026-12-28T23:17:24.9079957Z   REPO: abvhiael/420-integrated-v0.1
+2026-12-28T23:17:24.9080651Z   HEAD: c9f864e094e3492cccde6f843e69013020538dd2
+2026-12-28T23:17:24.9081332Z   BASE: 5c836bf0b521eeccbd78f1cfec16509d00a8bf2a
+2026-12-28T23:17:24.9082019Z ##[endgroup]
+2026-12-28T23:17:28.7887675Z HZ-R13 exact source, eleven passing tests, two archives and changed-path scope verified c9f864e094e3492cccde6f843e69013020538dd2
+2026-12-28T23:17:28.8105372Z Evaluate and set job outputs
+2026-12-28T23:17:28.8114103Z Set output 'isolated'
+2026-12-28T23:17:28.8116625Z Cleaning up orphan processes

@@ -6,7 +6,7 @@
   "failedCurrentTests": 0,
   "readbackVerified": true,
   "temporaryQualificationWorkflowExcluded": true,
-  "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
   "archiveCommit": "77dd34e43d3eac5bbc197f986b8e14e82b887d26",
   "archiveRuns": [
     52406016645,
@@ -53,5 +53,10 @@
     }
   ],
   "scope": "Repository-local actual finalized Creative contracts and signed HTTP complete media delivery, all families/periods, deterministic chart history, PostgreSQL restart/reconstruction, duplicate/self and approved policy-denied collusion rejection, reorg/withdrawal, desktop/mobile Chromium.",
-  "limitations": "Known abuse/collusion policy verdicts use approved isolated signed fixture; deployed canonical abuse/visibility adapter enrollment, live finality and external Search/Indexer delivery remain testnet gates. Bounded 200,000-block/25,000-log scan fails closed; no deployed-scale or universal Sybil resistance claim."
+  "limitations": "Known abuse/collusion policy verdicts use approved isolated signed fixture; deployed canonical abuse/visibility adapter enrollment, live finality and external Search/Indexer delivery remain testnet gates. Bounded 200,000-block/25,000-log scan fails closed; no deployed-scale or universal Sybil resistance claim.",
+  "mergeCommit": "f7445852cf98f5b734c4ebe66b601d2350355505",
+  "pr": 1893,
+  "closeoutReceipt": "qualification/hz-r13-charts-archive/pr-1893/RECEIPT.json",
+  "prScopePassed": 8,
+  "skippedJobs": 81
 }

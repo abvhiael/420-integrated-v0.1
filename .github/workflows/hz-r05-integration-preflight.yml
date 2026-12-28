@@ -1,0 +1,93 @@
+name: HZ-R05 integration scope preflight only
+on:
+  push:
+    branches: ['qualification/hz-r05-economics']
+    paths: ['.github/workflows/hz-r05-integration-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+      HEAD: 'bdf2e57f52489b8439aa11a747e57ae97789056a'
+      BASE: 'b94973bb2cfd1dcdd640a5ade35acb9b4624a73a'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'bdf2e57f52489b8439aa11a747e57ae97789056a'
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows
+            scripts/qualification-policy
+      - name: Fetch exact base and validate workflow policy
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          python3 -m venv "$RUNNER_TEMP/scope-venv"
+          "$RUNNER_TEMP/scope-venv/bin/pip" install --disable-pip-version-check 'PyYAML==6.0.2'
+          "$RUNNER_TEMP/scope-venv/bin/python" scripts/qualification-policy/test_trigger_isolation.py
+      - name: Verify exact trigger closure and positive/negative reusable scope
+        run: |
+          "$RUNNER_TEMP/scope-venv/bin/python" - <<'PY'
+          import os,json,subprocess,pathlib,re,tempfile,yaml,hashlib
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          repo=os.environ["REPOSITORY"]
+          def api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))
+          diff=api("compare/"+base+"..."+head)
+          paths={f["filename"] for f in diff["files"]}
+          assert len(paths)==40
+          assert diff["merge_base_commit"]["sha"]==base
+          def old(p):return subprocess.check_output(["git","show",base+":"+str(p)],text=True)
+          def load(s):return yaml.load(s,Loader=yaml.BaseLoader)
+          for p in sorted(x for x in paths if x.startswith(".github/workflows/")):
+              prev=load(old(p))
+              now=load(pathlib.Path(p).read_text())
+              assert prev["on"]==now["on"],p
+              assert set(prev["jobs"])<=set(now["jobs"]),p
+              for name,j in prev["jobs"].items():
+                  assert all(k in now["jobs"][name] for k in j),(p,name)
+              if p.endswith(("resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml")):
+                  assert len(prev["jobs"])==len(now["jobs"])
+                  for k in prev["jobs"]:
+                      if k!="grow-r10-scope":assert prev["jobs"][k]==now["jobs"][k],(p,k)
+              print("Preserved workflow inventory:",p,len(prev["jobs"]),len(now["jobs"]))
+          for p in (".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml"):
+              job=load(pathlib.Path(p).read_text())["jobs"]["scope"]
+              step=next(s for s in job["steps"] if s.get("id")=="r05")
+              for test_head,test_base,event,ref,want in [(head,base,"pull_request","refs/pull/1/merge","true"),(head,base,"push","refs/heads/implementation/hz-r05-economics","true"),(head,base,"push","refs/heads/main","true"),(base,base,"pull_request","refs/pull/1/merge","false"),(head,"0"*40,"pull_request","refs/pull/1/merge","false")]:
+                  with tempfile.NamedTemporaryFile() as f:
+                      env=dict(os.environ,HEAD=test_head,BASE=test_base,EVENT=event,REF=ref,GITHUB_OUTPUT=f.name)
+                      subprocess.run(["bash","-e","-c",step["run"]],env=env,check=True)
+                      assert pathlib.Path(f.name).read_text().strip()=="isolated="+want,(p,test_head,event)
+              print("Exact positive and negative scope verified:",p)
+          def pattern(p):
+              return "^"+re.escape(p).replace(r"\*\*","@@").replace(r"\*","[^/]*").replace("@@",".*").replace(r"\?","[^/]")+"$"
+          def matches(pats,s):
+              yes=False
+              for p in pats:
+                  if re.match(pattern(p.lstrip("!")),s):yes=not p.startswith("!")
+              return yes
+          expected={
+          ("push","implementation/hz-r05-economics"):{"420bet-dice-client.yml"},
+          ("pull_request","main"):{"420bet-dice-client.yml","420bet-dice-level1.yml","420bet-poker-ws7-consolidated-adversarial.yml","420indexer.yml","bg-backgammon-qualification.yml","ci-guard-02-trigger-isolation.yml","contracts-hardening.yml","creative-indexer.yml","docs-qualify.yml","explorer-exp-2-1.yml","registry-reg-audit-4.yml","resource-8a2-artifact-reconciliation.yml","resource-8a8-capacity-manifest.yml","resource-protocol-audit.yml"},
+          ("push","main"):{"420bet-dice-client.yml","420indexer.yml","contracts-hardening.yml","docs-pages.yml","docs-qualify.yml","explorer-exp-1-9.yml"}}
+          for (event,branch),want in expected.items():
+              hits=set()
+              for p in pathlib.Path(".github/workflows").glob("*.y*ml"):
+                  w=load(p.read_text())
+                  on=w.get("on") or {}
+                  if isinstance(on,str):on={on:{}}
+                  if isinstance(on,list):on={x:{} for x in on}
+                  if event not in on:continue
+                  cfg=on[event] or {}
+                  if not isinstance(cfg,dict):cfg={}
+                  if cfg.get("branches") and not matches(cfg["branches"],branch):continue
+                  if cfg.get("branches-ignore") and matches(cfg["branches-ignore"],branch):continue
+                  if any((not cfg.get("paths") or matches(cfg["paths"],f)) and (not cfg.get("paths-ignore") or not matches(cfg["paths-ignore"],f)) for f in paths):hits.add(p.name)
+              assert hits==want,(event,branch,sorted(hits-want),sorted(want-hits))
+              print("Exact trigger inventory:",event,branch,sorted(hits))
+          print("HZ-R05 exact integration preflight passed",head)
+          PY

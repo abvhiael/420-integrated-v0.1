@@ -1,0 +1,705 @@
+{
+  "totalScannedPRWorkflows": 615,
+  "matched": {
+    ".github/workflows/bong-goggles-games.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bong-goggles-games.yml",
+        "docs/BONG-GOGGLES-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "test-games"
+      ]
+    },
+    ".github/workflows/bc-1-7-cribbage-qualification.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-7-cribbage-qualification.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "signed-postgres-concurrency",
+        "browser-privacy-accessibility",
+        "release-separation"
+      ]
+    },
+    ".github/workflows/ck-4-2-checkers-players.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ck-4-2-checkers-players.yml",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "players"
+      ]
+    },
+    ".github/workflows/bg-backgammon-qualification.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bg-backgammon-qualification.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "hz-r02-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "sb17-scope",
+        "scope-integration",
+        "integration",
+        "scope-art",
+        "art",
+        "scope-rules",
+        "rules",
+        "scope-ai",
+        "ai",
+        "scope-frontend",
+        "frontend",
+        "scope-backend",
+        "backend",
+        "qualification-summary"
+      ]
+    },
+    ".github/workflows/bc-0-5-classic-rooms.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-0-5-classic-rooms.yml",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "qualify-rooms"
+      ]
+    },
+    ".github/workflows/bong-goggles-media.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bong-goggles-media.yml",
+        "docs/BONG-GOGGLES-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "test-media"
+      ]
+    },
+    ".github/workflows/bc-3-7-chess-adversarial.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-3-7-chess-adversarial.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    ".github/workflows/ce6-crazy-eights-release.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ce6-crazy-eights-release.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authenticated-browser"
+      ]
+    },
+    ".github/workflows/ck-4-3-checkers-accessibility.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ck-4-3-checkers-accessibility.yml",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "players"
+      ]
+    },
+    ".github/workflows/auth-8-wallet-independent-social.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/auth-8-wallet-independent-social.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "qualify-social"
+      ]
+    },
+    ".github/workflows/bc-1-2-cribbage-engine.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-2-cribbage-engine.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "cribbage-engine"
+      ]
+    },
+    ".github/workflows/bong-goggles-web.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bong-goggles-web.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py"
+      ],
+      "jobs": [
+        "tb01-scope",
+        "ca08-scope",
+        "ca07-scope",
+        "verify-bong-goggles-web"
+      ]
+    },
+    ".github/workflows/bc-3-6-chess-history.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-3-6-chess-history.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    ".github/workflows/bc-4-4-2-browser.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-4-4-2-browser.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py"
+      ],
+      "jobs": [
+        "tb01-scope",
+        "dependency-scope",
+        "responsive-browser",
+        "live-authenticated"
+      ]
+    },
+    ".github/workflows/resource-8a8-capacity-manifest.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/auth-8-wallet-independent-social.yml",
+        ".github/workflows/bc-0-5-classic-rooms.yml",
+        ".github/workflows/bc-1-1-cribbage-rules.yml",
+        ".github/workflows/bc-1-2-cribbage-engine.yml",
+        ".github/workflows/bc-1-3-cribbage-bots.yml",
+        ".github/workflows/bc-1-4-cribbage-frontend.yml",
+        ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+        ".github/workflows/bc-1-7-cribbage-qualification.yml",
+        ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+        ".github/workflows/bc-2-3-labyrinth-bots.yml",
+        ".github/workflows/bc-2-4-labyrinth-ui.yml",
+        ".github/workflows/bc-2-7-labyrinth-final.yml",
+        ".github/workflows/bc-3-3-chess-bots.yml",
+        ".github/workflows/bc-3-4-chess-ui.yml",
+        ".github/workflows/bc-3-5-chess-multiplayer.yml",
+        ".github/workflows/bc-3-6-chess-history.yml",
+        ".github/workflows/bc-3-7-chess-adversarial.yml",
+        ".github/workflows/bc-4-2-word-salad.yml",
+        ".github/workflows/bc-4-4-2-browser.yml",
+        ".github/workflows/bg-backgammon-qualification.yml",
+        ".github/workflows/bong-goggles-games.yml",
+        ".github/workflows/bong-goggles-media.yml",
+        ".github/workflows/bong-goggles-web.yml",
+        ".github/workflows/bonggoggles-memory-qualification.yml",
+        ".github/workflows/ccc-account-multiplayer.yml",
+        ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+        ".github/workflows/ce6-crazy-eights-release.yml",
+        ".github/workflows/ck-2-1-checkers-rules.yml",
+        ".github/workflows/ck-4-2-checkers-players.yml",
+        ".github/workflows/ck-4-3-checkers-accessibility.yml",
+        ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+        ".github/workflows/hz-r02-resource-scope.yml",
+        ".github/workflows/resource-8a8-capacity-manifest.yml",
+        ".github/workflows/resource-protocol-audit.yml",
+        ".github/workflows/tb09-closeout-scope.yml"
+      ],
+      "jobs": [
+        "grow-r10-scope",
+        "grow-r06-scope",
+        "grow-r05-scope",
+        "grow-r04-scope",
+        "grow-r03-scope",
+        "grow-r02-scope",
+        "grow-r01-scope",
+        "hsm-ux01-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    ".github/workflows/dm-dominoes-multiplayer-qualification.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authoritative",
+        "frontend",
+        "authenticated-browser"
+      ]
+    },
+    ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+        "docs/BONG-GOGGLES-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "labyrinth-rules"
+      ]
+    },
+    ".github/workflows/bc-3-4-chess-ui.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-3-4-chess-ui.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    ".github/workflows/ce5-crazy-eights-multiplayer.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authenticated-browser"
+      ]
+    },
+    ".github/workflows/bc-2-4-labyrinth-ui.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-2-4-labyrinth-ui.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "scoped-interface-and-rule-replay",
+        "original-art-provenance",
+        "ordered-physical-peg-map",
+        "browser-board-device-qualification"
+      ]
+    },
+    ".github/workflows/ccc-account-multiplayer.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ccc-account-multiplayer.yml",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "ca08-scope",
+        "ca07-scope",
+        "sb17-scope",
+        "node-and-postgres",
+        "go-account-gateway"
+      ]
+    },
+    ".github/workflows/bc-1-1-cribbage-rules.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-1-cribbage-rules.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "rules-spec"
+      ]
+    },
+    ".github/workflows/bc-1-5-cribbage-multiplayer.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "dependency-scope",
+        "frontend-room-and-recovery",
+        "startup-safety",
+        "distinct-browser-accounts",
+        "two-account-postgres"
+      ]
+    },
+    ".github/workflows/bc-3-5-chess-multiplayer.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-3-5-chess-multiplayer.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    ".github/workflows/bc-1-3-cribbage-bots.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-3-cribbage-bots.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "cribbage-bots"
+      ]
+    },
+    ".github/workflows/bc-3-3-chess-bots.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-3-3-chess-bots.yml",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "sb17-scope",
+        "qualify-chess-bots"
+      ]
+    },
+    ".github/workflows/resource-protocol-audit.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/auth-8-wallet-independent-social.yml",
+        ".github/workflows/bc-0-5-classic-rooms.yml",
+        ".github/workflows/bc-1-1-cribbage-rules.yml",
+        ".github/workflows/bc-1-2-cribbage-engine.yml",
+        ".github/workflows/bc-1-3-cribbage-bots.yml",
+        ".github/workflows/bc-1-4-cribbage-frontend.yml",
+        ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+        ".github/workflows/bc-1-7-cribbage-qualification.yml",
+        ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+        ".github/workflows/bc-2-3-labyrinth-bots.yml",
+        ".github/workflows/bc-2-4-labyrinth-ui.yml",
+        ".github/workflows/bc-2-7-labyrinth-final.yml",
+        ".github/workflows/bc-3-3-chess-bots.yml",
+        ".github/workflows/bc-3-4-chess-ui.yml",
+        ".github/workflows/bc-3-5-chess-multiplayer.yml",
+        ".github/workflows/bc-3-6-chess-history.yml",
+        ".github/workflows/bc-3-7-chess-adversarial.yml",
+        ".github/workflows/bc-4-2-word-salad.yml",
+        ".github/workflows/bc-4-4-2-browser.yml",
+        ".github/workflows/bg-backgammon-qualification.yml",
+        ".github/workflows/bong-goggles-games.yml",
+        ".github/workflows/bong-goggles-media.yml",
+        ".github/workflows/bong-goggles-web.yml",
+        ".github/workflows/bonggoggles-memory-qualification.yml",
+        ".github/workflows/ccc-account-multiplayer.yml",
+        ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+        ".github/workflows/ce6-crazy-eights-release.yml",
+        ".github/workflows/ck-2-1-checkers-rules.yml",
+        ".github/workflows/ck-4-2-checkers-players.yml",
+        ".github/workflows/ck-4-3-checkers-accessibility.yml",
+        ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+        ".github/workflows/hz-r02-resource-scope.yml",
+        ".github/workflows/resource-8a8-capacity-manifest.yml",
+        ".github/workflows/resource-protocol-audit.yml",
+        ".github/workflows/tb09-closeout-scope.yml"
+      ],
+      "jobs": [
+        "grow-r10-scope",
+        "grow-r06-scope",
+        "grow-r05-scope",
+        "grow-r04-scope",
+        "grow-r03-scope",
+        "grow-r02-scope",
+        "grow-r01-scope",
+        "hsm-ux01-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    },
+    ".github/workflows/bc-2-7-labyrinth-final.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-2-7-labyrinth-final.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "dependency-scope",
+        "complete-325-rule-and-bot-matrix",
+        "real-postgres-two-human-325-finish",
+        "two-isolated-chromium-and-accessibility"
+      ]
+    },
+    ".github/workflows/bc-2-3-labyrinth-bots.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-2-3-labyrinth-bots.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "private-bots-and-full-replay",
+        "postgres-signed-human-bot"
+      ]
+    },
+    ".github/workflows/docs-qualify.yml": {
+      "event": "pull_request",
+      "hits": [
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+        "docs/BONG-GOGGLES-ROADMAP.md",
+        "docs/games/classics/TB-02-RULES.md",
+        "docs/games/classics/TB-09-BROWSER-ACCESSIBILITY.md"
+      ],
+      "jobs": [
+        "hz-r02-scope",
+        "grow-r10-scope",
+        "grow-r07-scope",
+        "grow-r06-scope",
+        "grow-r05-scope",
+        "grow-r04-scope",
+        "grow-r03-scope",
+        "grow-r02-scope",
+        "grow-r01-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    ".github/workflows/bonggoggles-memory-qualification.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bonggoggles-memory-qualification.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "memory"
+      ]
+    },
+    ".github/workflows/ck-2-1-checkers-rules.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/ck-2-1-checkers-rules.yml",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "checkers-rules"
+      ]
+    },
+    ".github/workflows/bc-4-2-word-salad.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-4-2-word-salad.yml",
+        "bong-goggles/web/core/tarabish-online.css",
+        "bong-goggles/web/core/tarabish-online.js",
+        "bong-goggles/web/scripts/qualify-tb09-assistive.mjs",
+        "bong-goggles/web/scripts/qualify-tb09-browser.mjs",
+        "bong-goggles/web/scripts/tb09-atspi.py",
+        "services/bong-goggles-account-social/tb09_assistive_integration_test.go",
+        "services/bong-goggles-account-social/tb09_browser_integration_test.go"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "word-salad-postgresql"
+      ]
+    },
+    ".github/workflows/bc-1-4-cribbage-frontend.yml": {
+      "event": "pull_request",
+      "hits": [
+        ".github/workflows/bc-1-4-cribbage-frontend.yml",
+        "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md"
+      ],
+      "jobs": [
+        "tb07-scope",
+        "tb01-scope",
+        "dependency-scope",
+        "frontend-unit-asset",
+        "server-score-events",
+        "chromium-accessibility"
+      ]
+    }
+  }
+}

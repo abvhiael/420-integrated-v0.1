@@ -1,5 +1,5 @@
 import {publishTarabishArt} from './tarabish-art-publish.mjs';
-import {publishTarabishLocal} from './tarabish-local-publish.mjs';
+import {publishTarabishLocal,TARABISH_RELEASE_EVIDENCE} from './tarabish-local-publish.mjs';
 import {publishCanastaArt,caPrintPath} from './canasta-art-publish.mjs';
 import {canastaRulesHTML} from '../core/canasta-rules.js';
 import {compactGoEngine} from './go-publication-code.mjs';
@@ -182,7 +182,10 @@ await publishFiveHundredArt(root,out);
 await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
 await publishTarabishArt(root,out);
-await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??'disabled',production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
+const tbMode=process.env.BG_TARABISH_ACTIVATION??'disabled';
+const tbProduction=runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main');
+if(tbMode==='production'&&process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main')throw Error('TB-11 cannot activate preview');
+await publishTarabishLocal(root,out,{activation:tbMode,production:tbProduction,authorization:process.env.BG_TARABISH_RELEASE_AUTHORIZATION,authenticated:!!(runtimeConfig.features.accountSocial&&runtimeConfig.features.classicRooms&&runtimeConfig.features.classicCommunications&&runtimeConfig.socialApiUrl)});
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});
 await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');
 // CA-09: real wallet-free production route; preserve restricted preview for qualification.

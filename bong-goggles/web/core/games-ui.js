@@ -1,4 +1,5 @@
 import {TB_LOGO} from './tarabish-art.js';
+import {TB_PRODUCTION_ENABLED} from './tarabish-release.js';
 import {renderCanastaRelease} from './canasta-release.js';
 import {FH_LOGO} from './five-hundred-art.js';
 import {MAHJONG_LOGO} from './mahjong-art.js';
@@ -63,7 +64,7 @@ export function renderClassicGamePage(gameId,{screen='intro',view=null,cribbageS
 const game=classicGameById(gameId);
 if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not found',message:'Choose a title from the Games catalogue.'})});
 if(game.id==='canasta')return renderCanastaRelease(screen);
-if(game.id==='tarabish'&&game.status==='local')return '<section class="games-game-page"><a href="/games" data-route="games">← All Games</a>'+gameLogo(game)+'<h1>Tarabish</h1><p>Play South with your AI partner North against two opponents. Local single-player and guided practice require no authentication or wallet.</p><p><a href="/games/tarabish/play/">New match / resume</a> · <a href="/games/tarabish/play/rules.html">Printable rules</a></p><p><a href="/games/tarabish/online/">Multiplayer rooms, invitations, history and statistics</a> · sign in with 420ID or passkey. No wallet.</p><p role="status">Restricted acceptance only. Production activation is locked until TB-11.</p></section>';
+if(game.id==='tarabish'&&game.status==='local')return '<section class="games-game-page"><a href="/games" data-route="games">← All Games</a>'+gameLogo(game)+'<h1>Tarabish</h1><p>Play South with your AI partner North against two opponents. Local single-player and guided practice require no authentication or wallet.</p><p><a href="/games/tarabish/play/">New match / resume</a> · <a href="/games/tarabish/play/rules.html">Printable rules</a></p><p><a href="/games/tarabish/online/">Multiplayer rooms, invitations, history and statistics</a> · sign in with 420ID or passkey. No wallet.</p><p role="status">'+(TB_PRODUCTION_ENABLED?'Production release · wallet-free local and authenticated online tables.':'Restricted acceptance only. Production activation is locked until TB-11.')+'</p></section>';
 if(game.id==='potopoly')return '<section data-game-screen="'+escapeHtml(screen)+'"><h1>Potopoly</h1><p role="status">Local Classic or Quick Hit · no account or wallet. Online multiplayer is not released.</p><a href="/games/potopoly/">Play local Potopoly</a> · <a href="/games/potopoly/#rules">Rules</a> · <a href="/games" data-route="games">All Games</a></section>';
 if(game.id==='mahjong'&&['table','play'].includes(screen))return renderMahjongTabletop();
 if(game.id==='mahjong'&&screen==='rules')return '<section><nav><a href="/games/mahjong" data-route="classic-game">Mahjong overview</a> · <a href="/games/mahjong/play" data-route="classic-game">Play local Mahjong</a></nav>'+renderMahjongRules()+'</section>';

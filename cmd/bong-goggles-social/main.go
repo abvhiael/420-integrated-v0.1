@@ -223,7 +223,7 @@ func main(){
    if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("FH-08 room chat schema/grants unavailable")}
    if e:=store.ReadyClassicMatchRequests(ctx);e!=nil{done();log.Fatal("FH-08 rematch schema/grants unavailable")};done()
   }
-  if os.Getenv("SOCIAL420_TARABISH_MODE")=="restricted-acceptance"{
+  if mode:=os.Getenv("SOCIAL420_TARABISH_MODE");mode=="restricted-acceptance"||mode=="production"{
    ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
    if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("TB-08 room chat schema/grants unavailable")}
    if e:=store.ReadyClassicMatchRequests(ctx);e!=nil{done();log.Fatal("TB-08 rematch schema/grants unavailable")}
@@ -288,6 +288,15 @@ func main(){
  var goWorkerHealthy atomic.Int64
  var fiveHundredWorkerHealthy atomic.Int64
  fiveHundredProduction:=os.Getenv("SOCIAL420_FIVE_HUNDRED_MODE")=="production"
+ tarabishProduction:=os.Getenv("SOCIAL420_TARABISH_MODE")=="production"
+ if tarabishProduction{
+  if classicSessionWorker==nil||classicSessionWorker.Rules==nil||classicSessionWorker.Rules(social.TarabishGameID)==nil{log.Fatal("TB-11 authenticated rules registration unavailable")}
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  var migrated bool
+  err:=db.QueryRowContext(ctx,"SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='bg_account_social.classic_rooms'::regclass AND conname='classic_rooms_word_salad_format_check' AND pg_get_constraintdef(oid) LIKE '%tarabish%') AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='bg_account_social.classic_sessions'::regclass AND conname='classic_sessions_active_state_check' AND pg_get_constraintdef(oid) LIKE '%tarabish%')").Scan(&migrated)
+  done();if err!=nil||!migrated{log.Fatal("TB-11 migration 031 timing constraints unavailable")}
+  log.Print("TB-11 production rules, timing migration and moderation grants verified")
+ }
  if os.Getenv("SOCIAL420_ECOSYSTEM_SHARES")=="enabled"{ctx,cancel:=context.WithTimeout(context.Background(),8*time.Second);e:=handler.EnableEcosystemShares(ctx);cancel();if e!=nil{log.Fatal("ecosystem shares grants unavailable")}}
  goProduction:=os.Getenv("SOCIAL420_GO_MODE")=="production"
  if goProduction{
@@ -338,6 +347,19 @@ func main(){
   }
   if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
   _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"fiveHundredProduction":fiveHundredProduction,"rulesVersion":version,"rulesHash":hash,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":fiveHundredReleaseEvidence})
+ })
+ mux.HandleFunc("/social-api/tarabish-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false;version,hash:="",""
+  if tarabishProduction&&classicSessionWorker!=nil&&classicSessionWorker.Rules!=nil{
+   if rule:=classicSessionWorker.Rules(social.TarabishGameID);rule!=nil{
+    version,hash=rule.Identity();last:=fiveHundredWorkerHealthy.Load();ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
+    ready=version=="v1"&&hash==tarabishRulesHash&&last>0&&time.Since(time.Unix(0,last))<40*time.Second&&db.PingContext(ctx)==nil;done()
+   }
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"tarabishProduction":tarabishProduction,"rulesVersion":version,"rulesHash":hash,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":tarabishReleaseEvidence})
  })
  mux.HandleFunc("/social-api/go-readiness",func(w http.ResponseWriter,r *http.Request){
   if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}

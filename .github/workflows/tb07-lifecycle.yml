@@ -1,0 +1,62 @@
+name: TB-07 Tarabish lifecycle boundary qualification
+on:
+  push:
+    branches: [implementation/tb-07-multiplayer]
+    paths: ['.github/workflows/tb07-lifecycle.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tb07-lifecycle
+  cancel-in-progress: false
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tb07
+          POSTGRES_PASSWORD: tb07_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U tb07 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://tb07:tb07_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Pin unchanged adapter and retained evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tb07-lifecycle"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/tb07-lifecycle/SOURCE"
+          git diff --exit-code da29371ce00782736fe57429fa3017628198ac9b HEAD -- packages/tarabish services/bong-goggles-account-social/classic_tarabish.go services/bong-goggles-account-social/classic_tarabish_bots.go services/bong-goggles-account-social/classic_tarabish_test.go
+          git diff --name-only da29371ce00782736fe57429fa3017628198ac9b HEAD > "$RUNNER_TEMP/tb07-lifecycle/changed-paths.txt"
+          while IFS= read -r path; do sha256sum "$path"; done < "$RUNNER_TEMP/tb07-lifecycle/changed-paths.txt" > "$RUNNER_TEMP/tb07-lifecycle/source-checksums.txt"
+      - name: Lifecycle abandonment, expired invitations and activation only
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestTB07(IdleAbandonmentAndPresence|ExpiredPrivateInvitation)$' | tee "$RUNNER_TEMP/tb07-lifecycle/lifecycle.log"
+          grep -F 'TB07 IDLE ABANDONMENT AND PRESENCE PASS' "$RUNNER_TEMP/tb07-lifecycle/lifecycle.log"
+          grep -F 'TB07 EXPIRED PRIVATE INVITATION PASS' "$RUNNER_TEMP/tb07-lifecycle/lifecycle.log"
+          go test -count=1 -timeout=5m -v ./cmd/bong-goggles-social -run '^TestTB07ActivationFailClosed$' | tee "$RUNNER_TEMP/tb07-lifecycle/activation.log"
+      - name: Seal lifecycle evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/tb07-lifecycle"
+          cd "$RUNNER_TEMP/tb07-lifecycle"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb07-lifecycle-${{ github.sha }}
+          path: ${{ runner.temp }}/tb07-lifecycle/
+          if-no-files-found: error

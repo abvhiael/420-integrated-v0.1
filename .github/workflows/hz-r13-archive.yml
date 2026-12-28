@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r13-retained"
-          parent="5250d4631bf5a86bd64296aea7b8a3b34966426d"
-          source="f5a20baeac77e41e49c3c329948719843daabe7c"
-          runid=52405654911
-          artifactid=18096785740
-          expected="b7109ac734e54df10ae978c3bdb0f3c862421bc876caf4dfb395afaee5d8b3ce"
+          parent="b315f9f68b7b14854859de70f5a5dead84dcd974"
+          source="a48c8e2393a24e68769ad7b87df9aa56d94383f6"
+          runid=52405941303
+          artifactid=18095647846
+          expected="d5353318b705dd8d79fc9c23315205d7aed543871b5472b8bba88abafaa29264"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -35,7 +35,7 @@ jobs:
               b=subprocess.check_output(args,**kw)
               return b if raw else json.loads(b)
           run=api("/actions/runs/"+str(runid))
-          assert run["head_sha"]==source and run["conclusion"]=="failure"
+          assert run["head_sha"]==source and run["conclusion"]=="success"
           artifact=api("/actions/artifacts/"+str(artifactid))
           assert artifact["workflow_run"]["head_sha"]==source and artifact["digest"]=="sha256:"+expected
           raw=api("/actions/artifacts/"+str(artifactid)+"/zip",raw=True)
@@ -49,13 +49,9 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              for name,n in [("regressions.txt",8),("families.txt",1),("browser.txt",1)]:
-                  log=z.read(name).decode()
-                  assert f"# pass {n}\n" in log and "# fail 0\n" in log
-              assert "R13 exact ranking periods, all five families, deterministic supersession and privacy verified" in z.read("families.txt").decode()
-              assert "R13 desktop/mobile finalized chart presentation and stale discovery fail-close verified" in z.read("browser.txt").decode()
-              assert "SystemAccess.sol" in z.read("compile.txt").decode()
-              assert "# fail 1\n" in z.read("native.txt").decode()
+              log=z.read("native.txt").decode()
+              assert "# pass 1\n" in log and "# fail 0\n" in log
+              assert "R13 actual finalized Creative sessions, signed HTTP full delivery, duplicate/self/collusion/raw rejection, PostgreSQL reconstruction, privacy, reorg and withdrawal verified" in log
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -67,7 +63,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":10,"failed":1,"scope":"Eight affected chart/playback regressions, all-family/period ranking scenario and Chromium desktop/mobile passed. Native test blocked at missing sparse-checkout SystemAccess dependency; not a qualified native result.","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":0,"scope":"Actual finalized native Creative contracts, authenticated full HTTP delivery, PostgreSQL reconstruction, duplicate/self/collusion exclusion, reorg and withdrawal.","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R13: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -79,5 +75,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",10,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",1,"CHECKSUMS",len(checks))
           PY

@@ -68,5 +68,137 @@
     "run": 52211123723,
     "artifact": 18014819287
   },
-  "status": "qualified; integration pending"
+  "status": "QUALIFIED_AND_CLOSED",
+  "layoutQualification": {
+    "run": 52211682333,
+    "source": "e3a09c6bd61813b72561e2e1f952431ee78fe3d1",
+    "receipt": "qualification/tb05/layout/RECEIPT.json",
+    "checks": 19,
+    "archiveSha256": "dd8f8c36e74713a595615fdb868b00a10c31fe861aa4220881d534064d801540"
+  },
+  "integration": {
+    "pullRequest": 1873,
+    "mergeCommit": "7c51b32712dcc61bebe205af113a30261aec558d",
+    "mergedAt": "2026-12-28T03:01:16Z",
+    "qualifiedPRHead": "ccde2d3e09ab5a4cec1b8e24f6010fce4646e0b9",
+    "priorMergeableState": "unstable",
+    "mergeAccepted": true,
+    "packageReadback": {
+      "packages/tarabish/ai.mjs": "907d2169f647a832e83546fcee0a10fbcf6fa40c",
+      "packages/tarabish/engine.go": "9a309c15395c4c96c915f35e727e0d91bcdd8855",
+      "packages/tarabish/engine.mjs": "82c658e25a92e33842510aa1d2e76f7c7b723e1b",
+      "packages/tarabish/engine_test.go": "7af6bcb16ffbb63fcec9369d8e359d9c88648150",
+      "packages/tarabish/tabletop/entry.mjs": "f5887bcabcd2571089438309e37d8bc3da2ba0e0",
+      "packages/tarabish/tabletop/index.html": "f868b356774424536224722df51307dd741b6ccc",
+      "packages/tarabish/tabletop/stage.mjs": "15eee1f56fc911135658bb690cb0c0f617e3e271",
+      "packages/tarabish/tabletop/table.css": "3894f1fe07d0694d0eccbdf363d6af0123fcd30b",
+      "packages/tarabish/tabletop/table.mjs": "275f33bb495c5221cab7a373b2befd8399b0d889",
+      "packages/tarabish/testdata/aggregate-tb04.mjs": "2a9e00c4f55477640df7e50054bd8268bc3092f1",
+      "packages/tarabish/testdata/tb02-contract.json": "1ad3e769e3490ef6cd873c789bbb98f8849170c1",
+      "packages/tarabish/testdata/tb02-spec-verification.json": "07a45f9946a529a045dc7e27d9235dbbec9da042",
+      "packages/tarabish/testdata/tb02-vectors.json": "998095706fd0c28df86cddc12df9fc438d0b4293",
+      "packages/tarabish/testdata/tb03-vectors.json": "e5b6b91fb11ab6d42c64a6cf0000da8e230f38dc",
+      "packages/tarabish/testdata/verify-tb02.mjs": "bf37037087e6d92f9db003f29db5f5744089fdf0",
+      "packages/tarabish/testdata/verify-tb03.mjs": "9b550ac9c9fd4a5ae809be42fa72eb8340871002",
+      "packages/tarabish/testdata/verify-tb04.mjs": "6a940e6726842e7fa158a6273651cc5767f38828",
+      "packages/tarabish/testdata/verify-tb05.mjs": "8d500bb6ea6b03f204e15ec0775f7440f40929e8",
+      "packages/tarabish/testdata/verify-tb05-layout.mjs": "2664c2d9d56c1984327a160c4783a28ed9d54f4e"
+    },
+    "archiveReadback": {
+      "qualification/tb05/final/original.zip": "6e345212c3cfb3b114ab0486d98fae335a895085",
+      "qualification/tb05/final/corrective.zip": "72f06a83ef3d056b82a66d1f01a2bc5e1a16a433",
+      "qualification/tb05/layout/original.zip": "38f4a9a2ba5c94abb3f8416d33a072eaa31a3080"
+    }
+  },
+  "documentation": {
+    "run": 52212124487,
+    "job": 161458249233,
+    "conclusion": "success",
+    "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52212124487",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Classify exact HSM-R02 documentation closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install documentation dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run documentation qualification",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 invariant evidence matrix",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 historical deployment package readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.15 release-candidate readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 deferred closeout migration",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.4 signed verdict provenance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.12 verifier phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "skippedScopeJobs": 21,
+    "retainedLogExcerpt": {
+      "path": "qualification/tb05/final/documentation-qualification.log",
+      "gitBlob": "e727bd9aa28e67fb2067f2b955df6e350e4a9fbd",
+      "scope": "Verbatim successful documentation qualification lines, not the full runner log"
+    }
+  },
+  "closurePolicy": "Administrative documentation and evidence only; [skip ci] avoids redundant qualification. No public catalogue or deployment activation."
 }

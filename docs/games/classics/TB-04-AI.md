@@ -21,7 +21,7 @@ The scoped driver `packages/tarabish/testdata/verify-tb04.mjs` executes actual e
 | TB04-05 | PASS — statistically differentiated paired performance; 10,000 hands |
 | TB04-06 | PASS — bounded execution time, exact-source evidence and verified integration |
 
-TB-05 tabletop, TB-06 local sessions, TB-07 authoritative multiplayer, and later milestones remain separate. No release activation.
+[TB-05 tabletop](TB-05-TABLETOP.md) (qualified and closed), TB-06 local sessions, TB-07 authoritative multiplayer, and later milestones remain separate. No release activation.
 
 ## Retained qualification evidence
 
@@ -31,4 +31,4 @@ TB-05 tabletop, TB-06 local sessions, TB-07 authoritative multiplayer, and later
 
 ## Final integration and closure
 
-[Documentation qualification #52208194947](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52208194947) passed on exact PR head `99bab088e244363a0faed931b2a0527bb0a2a776`; 21 unrelated scope jobs skipped. [PR #1871](https://github.com/abvhiael/420-integrated-v0.1/pull/1871) merged at [17ccc7a5](https://github.com/abvhiael/420-integrated-v0.1/commit/17ccc7a5e0ae293cf80119db15c8c6ed0ba18360). All 12 package and testdata blob identities, the original evidence ZIP and recovered corrective log Git blobs matched the retained identities on main. All six acceptance gates passed. [Final closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb04/final/RECEIPT.json). The 10,000-hand benchmark was not repeated. TB-05–TB-11 remain pending; BC-18 remains open and gameplay remains locked. Go host integration remains TB-07 scope. No live documentation or gameplay publication is claimed.
+[Documentation qualification #52208194947](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52208194947) passed on exact PR head `99bab088e244363a0faed931b2a0527bb0a2a776`; 21 unrelated scope jobs skipped. [PR #1871](https://github.com/abvhiael/420-integrated-v0.1/pull/1871) merged at [17ccc7a5](https://github.com/abvhiael/420-integrated-v0.1/commit/17ccc7a5e0ae293cf80119db15c8c6ed0ba18360). All 12 package and testdata blob identities, the original evidence ZIP and recovered corrective log Git blobs matched the retained identities on main. All six acceptance gates passed. [Final closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb04/final/RECEIPT.json). The 10,000-hand benchmark was not repeated. At TB-04 closure, TB-05–TB-11 remained pending; BC-18 remained open and gameplay remained locked. Go host integration remains TB-07 scope. No live documentation or gameplay publication is claimed.

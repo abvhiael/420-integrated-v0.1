@@ -25,7 +25,7 @@ Run only the isolated package: `node packages/tarabish/testdata/verify-tb03.mjs 
 | Versioned transitions, privacy and atomic rejection | PASS — actual engine qualification |
 | Actual JavaScript and Go replay parity | PASS — independent exact-state replay |
 
-[TB-04 computer opponents](TB-04-AI.md) (qualified and closed), TB-05 tabletop, TB-06 local integration, TB-07 multiplayer authority and TB-08–TB-11 remain separate. Tarabish remains planned/non-playable in the public catalogue.
+[TB-04 computer opponents](TB-04-AI.md) (qualified and closed), [TB-05 tabletop](TB-05-TABLETOP.md) (qualified and closed), TB-06 local integration, TB-07 multiplayer authority and TB-08–TB-11 remain separate. Tarabish remains planned/non-playable in the public catalogue.
 
 ## Permanent qualification evidence
 

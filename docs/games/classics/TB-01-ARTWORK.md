@@ -17,7 +17,7 @@ Final GitHub qualification #52173495514 passed on 2026-12-27 at implementation c
 | TB-02 | [Canonical rules specification and architecture](TB-02-RULES.md) | QUALIFIED AND CLOSED (PR #1868 merged) |
 | TB-03 | [Deterministic rules and scoring engine](TB-03-ENGINE.md) | QUALIFIED AND CLOSED (PR #1870 merged) |
 | TB-04 | [Easy, Medium and Hard computer opponents](TB-04-AI.md) | QUALIFIED AND CLOSED (PR #1871 merged) |
-| TB-05 | Cape Breton tabletop and interface | Pending |
+| TB-05 | [Cape Breton tabletop and interface](TB-05-TABLETOP.md) | QUALIFIED AND CLOSED (PR #1873 merged) |
 | TB-06 | Wallet-free single-player integration | Pending |
 | TB-07 | Authoritative multiplayer and PostgreSQL persistence | Pending |
 | TB-08 | Social and catalogue integration | Pending |

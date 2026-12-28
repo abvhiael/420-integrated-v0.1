@@ -1,0 +1,9 @@
+{
+  "source": "d95be0d56b02a62ae05bc735bdc1def26b03bdf8",
+  "run": 52237639872,
+  "artifact": 18025658674,
+  "sha256": "d83b84e19c8b2a46632f41152b1e26123ea11df1d369e807f3e63fd1d09a1728",
+  "blob": "b436ad45febeeb43c4994d9413accaff13724fa9",
+  "passed": 12,
+  "failed": 1
+}

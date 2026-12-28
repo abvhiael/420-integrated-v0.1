@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createHash,generateKeyPairSync,sign,verify} from "node:crypto";
+import {createHash,generateKeyPairSync,sign,verify,randomBytes} from "node:crypto";
 import {createServer,request} from "node:https";
 import {mkdtemp,readFile,writeFile,unlink,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -31,7 +31,7 @@ test("R10 actual HTTPS Resource private retrieval and approved v1 prepare/ingest
    return {receipt:signed({...expected,storageRef:r.storageRef,object:plan.object,action:"PUT"}),transfer:alter==="transfer"?{...transfer,size_bytes:expected.bytes+1}:transfer}
   },
   async issuePrivateRead(e){const row=rows.get(e.storageRef);if(!row||row.deleted||row.accountRef!==e.accountRef||row.projectId!==e.projectId)throw Error("access denied");const access={mode:alter==="public"?"public":"private",subject:row.accountRef,session_id:digest420([e.storageRef,now,reads]),capability:"read"},receipt=signed({...row,action:"GET"}),grant=signed({receipt,object:row.object,access,expiresAt:alter==="expired"?now-1:now+60000});grants.set(access.session_id,grant);return grant},
-  async requestApplicationDeletion(e){const row=rows.get(e.storageRef);if(!row||row.accountRef!==e.accountRef||row.projectId!==e.projectId)throw Error("access denied");if(!row.deleted){row.deleted=true;await unlink(join(dir,row.object.commitment_id));deletes++}return signed({...e,tombstoned:true,servingRevoked:true,action:"DELETE"})}
+  async requestApplicationDeletion(e){const intent=e.intentIdempotencyKey,storageRef=intent?"resource:"+digest420([e.accountRef,e.projectId,intent]):e.storageRef;const row=rows.get(storageRef);if(row&&(row.accountRef!==e.accountRef||row.projectId!==e.projectId)||!row&&!intent)throw Error("access denied");if(!row){rows.set(storageRef,{...e,deleted:true});deletes++}else if(!row.deleted){row.deleted=true;await unlink(join(dir,row.object.commitment_id));deletes++}return signed({...e,storageRef,tombstoned:true,servingRevoked:true,action:intent?"DELETE_INTENT":"DELETE"})}
  };
  const authority={checkReady:async()=>true,verifyPrivateUploadPlan:async({plan,receipt,expected})=>valid(receipt)&&matches(receipt,expected)&&receipt.planDigest===digest420(plan),verifyPrivateReadGrant:async({grant,expected})=>valid(grant)&&valid(grant.receipt)&&matches(grant.receipt,expected)&&grant.expiresAt>now&&!rows.get(grant.receipt.storageRef)?.deleted,verifyPrivateArtifactReceipt:async({receipt,expected,action})=>valid(receipt)&&receipt.action===action&&matches(receipt,expected)};
  const server=createServer({key:await readFile(key),cert:pem},async(req,res)=>{try{
@@ -57,10 +57,21 @@ test("R10 actual HTTPS Resource private retrieval and approved v1 prepare/ingest
   await assert.rejects(storage.get({...read,projectId:"other"}));
   for(const fault of ["public","expired","bytes"]){alter=fault;await assert.rejects(storage.get(read))}
   alter="transfer";await assert.rejects(storage.put(x));assert.equal(writes,1);alter=null;
-  const bound=bindResourcePrivateStorage420(config,{resourceStoragePort:port,resourceStorageAuthority:authority,domainDependencies:{checkReady:async()=>true}}, {storage:reader});
+  const binding={resourceStoragePort:port,resourceStorageAuthority:authority,domainDependencies:{checkReady:async()=>true}},secret=randomBytes(32);
+  const bind=k=>bindResourcePrivateStorage420(config,binding,{storage:reader},k);
+  const bound=bind(secret),encrypted=bound.domainDependencies.privateStorage;
   assert.equal(await bound.domainDependencies.checkReady(config),true);
-  assert.deepEqual((await bound.domainDependencies.privateStorage.get(read)).content,body);
-  assert.equal((await storage.delete(read)).servingRevoked,true);assert.equal(deletes,1);
-  await assert.rejects(storage.get(read));await assert.rejects(storage.put(x));await storage.delete(read);assert.equal(deletes,1);
+  const encryptedInput={...x,idempotencyKey:"encrypted"},enc=await encrypted.put(encryptedInput);
+  assert.equal(enc.integrity,hash(body));assert.equal(enc.ciphertext.bytes,body.length+28);
+  const disk=await readFile(join(dir,rows.get(enc.storageRef).object.commitment_id));assert.equal(disk.includes(body),false);
+  const er={accountRef:x.accountRef,projectId:x.projectId,...enc};
+  assert.deepEqual((await bind(secret).domainDependencies.privateStorage.get(er)).content,body);
+  assert.deepEqual(await bind(secret).domainDependencies.privateStorage.put(encryptedInput),enc);
+  await assert.rejects(bind(randomBytes(32)).domainDependencies.privateStorage.get(er));
+  await assert.rejects(encrypted.get({...er,integrity:hash(Buffer.from("wrong"))}));
+  await encrypted.revokeIntent({...x,idempotencyKey:"future"});
+  await assert.rejects(encrypted.put({...x,idempotencyKey:"future"}));
+  assert.equal((await storage.delete(read)).servingRevoked,true);assert.equal(deletes,2);
+  await assert.rejects(storage.get(read));await assert.rejects(storage.put(x));await storage.delete(read);assert.equal(deletes,2);
  }finally{await new Promise(resolve=>server.close(resolve));await rm(dir,{recursive:true,force:true})}
 });

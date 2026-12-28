@@ -219,7 +219,7 @@ export class ProjectWorkspace420 {
     const deletedAt=this.now();
     this.deletedProjectIds.add(projectId);
     this.projects.set(projectId,{projectId,ownerRef:actorRef,status:"DELETED",deletedAt,tombstone:true,storageRefs:p.storageRefs,cleanupIntents:p.pendingStorage?.intentKeys??[],usage:p.usage});
-    return {projectId,deletedAt,tombstoned:true,servingRevoked:true,indexingRevoked:true,cleanupPending:p.storageRefs.size>0};
+    return {projectId,deletedAt,tombstoned:true,servingRevoked:true,indexingRevoked:true,cleanupPending:p.storageRefs.size>0||(p.pendingStorage?.intentKeys?.length??0)>0};
   }
   async sweepPrivate(){
     const now=this.now();let removed=0;

@@ -344,5 +344,13 @@ test("R10 PostgreSQL actual provider bytes, signed Resource receipts, interrupte
   await assert.rejects(route(r,input("generation","getStatus",j.jobId)));
   await restarted.sweepPrivate({surfaces:f.s});assert.equal(storage.deletes,5);assert.equal((await route(r,del)).data.tombstoned,true);
   assert.equal((await route(r,input("workspace","list",owner))).data.some(x=>x.projectId===project.projectId),false);
+  const pendingExport=input("workspace","export",other.projectId,{}, {expectedRevision:other.versionHeadId,idempotencyKey:"lost-export"});
+  storage.lose();await assert.rejects(route(r,pendingExport),/interrupted storage response/);
+  const deleted=await route(restarted,input("workspace","delete",other.projectId,{}, {expectedRevision:other.versionHeadId,idempotencyKey:"pending-delete"}));
+  assert.equal(deleted.data.servingRevoked,true);assert.equal(deleted.data.cleanupPending,true);
+  assert.equal(await restarted.recoverWorkspace({surfaces:f.s}),0);
+  await restarted.sweepPrivate({surfaces:f.s});assert.equal(storage.deletes,6);
+  await assert.rejects(route(r,pendingExport),/NOT_FOUND/);
+  await assert.rejects(route(r,{...create,idempotencyKey:"other"}),/NOT_FOUND/);
  }finally{await p2.end();await local.close()}
 });

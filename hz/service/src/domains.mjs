@@ -112,6 +112,7 @@ const registry=Object.freeze({
   accountState:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:community(t).accountState(a)}}},
   notifications:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:community(t).notifications(a)}}},
   readReport:{run:(t,i,a)=>{fields(i.payload,[]);return {data:community(t).readCase(i.resourceRef,a)}}},
+  reviewReport:{run:(t,i,a)=>{fields(i.payload,[]);return {data:community(t).reviewCase(i.resourceRef,a)}}},
   follow:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).follow(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
   favorite:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).favorite(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
   createPlaylist:{mutation:true,run:(t,i,a,actor)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","visibility","id"],["title","visibility","id"]);return {data:community(t).createPlaylist(communitySession(actor,a),{title:p.title,visibility:p.visibility,id:ref(p.id)})}}},

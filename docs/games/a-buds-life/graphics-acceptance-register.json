@@ -922,7 +922,7 @@
       "milestoneId": "GFX-03",
       "title": "Little Critters master character roster",
       "sequence": 3,
-      "status": "planned-ready",
+      "status": "in-progress",
       "predecessor": "GFX-02",
       "additionalDependencies": [
         "GFX-01",
@@ -931,28 +931,54 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "12 identity-locked model sheets, base bodies, portraits and required views; reconcile prior Hearts/Potopoly art and confirm Prairie Dawn's species. Mortimer is a mouse; preserve Jack's orange tabby unless approved redesign.",
       "specificAcceptance": "12/12 identity review, scale chart, anatomy, markings, approved model sheets, clean alpha and anchors; register aliases rather than duplicating masters.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/character-roster.json",
+        "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-master-roster.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-proportion-chart.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx03/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-01/02 closed; pinned artwork snapshot enumerated; final complete exact-source scope pending."
         },
         {
           "gateId": "GATE-02",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+            "docs/games/a-buds-life/character-roster.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "38 original local PNG candidates; 16 registered present, 22 missing. Canonical character registry prepared."
         },
         {
           "gateId": "GATE-03",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx03/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "38 local PNG integrity checks passed. Final artwork technical and visual acceptance pending; see limitations."
         },
         {
           "gateId": "GATE-04",
@@ -1005,14 +1031,21 @@
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
+      "archiveRefs": [
+        "qualification/abl-gfx03/preliminary-artwork-integrity.json"
+      ],
       "independentVerificationRefs": [],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
+      "openIssues": [
+        "22 required PNGs absent from pinned main source.",
+        "Only original native artwork retained. 14 untagged RGB reference images; 24 extracted sRGB RGBA candidates at 528×704 / 448×448. Record native-size exceptions after acceptance, not strict D07 compliance.",
+        "Actual sprite poses and props vary. Prairie Dawn extracted from model sheet; native visible detail smaller. Pixel bounds are measured, but feet/contact anchors and scale rendering must be verified before final acceptance. No false full visual or production approval.",
+        "Compare relevant earlier Hearts and Potopoly art, resolve any remaining design continuity discrepancies, and reconcile exact source after missing PNGs uploaded."
+      ],
       "deferredRequirementRefs": [
         "DEF-03"
       ]
@@ -5013,6 +5046,12 @@
       "pullRequest": 1866,
       "closureReceipt": "qualification/abl-gfx02/final/merge-and-closure.json",
       "prScopePreflight": "qualification/abl-gfx02/final/pr-scope-preflight.json"
+    },
+    "gfx03": {
+      "status": "preliminary",
+      "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+      "integrityReceipt": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+      "roster": "docs/games/a-buds-life/character-roster.json"
     }
   },
   "baselineMetrics": {
@@ -5022,20 +5061,20 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 2,
-    "milestonesPlanned": 38,
-    "milestonesInProgress": 0,
-    "physicalArtwork": 18,
+    "milestonesPlanned": 37,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 34,
     "technicallyQualifiedArtwork": 18,
-    "sourceOnlyArtwork": 13,
+    "sourceOnlyArtwork": 27,
     "productionMasters": 5,
     "runtimeApprovedArtwork": 0,
-    "artworkBytes": 65721195,
-    "nonArtworkExcluded": 3,
+    "artworkBytes": 120557933,
+    "nonArtworkExcluded": 18,
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01 and GFX-02 formally closed; five native branding masters accepted; GFX-03 eligible to start. No runtime activation."
+    "acceptanceBoundary": "GFX-01/02 closed; GFX-03 preliminary registration 16/38; GFX-04 blocked."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

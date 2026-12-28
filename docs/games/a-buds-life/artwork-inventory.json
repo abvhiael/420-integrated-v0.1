@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx02-native-masters-approved-closed",
+  "status": "gfx03-preliminary-registration-incomplete",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
@@ -1019,6 +1019,644 @@
         "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "e346ecacc0b53c00fa2ef51128006008ae40f4ab",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3942802,
+      "sha256": "edfdea9c49acfa40a4a95a9210cfccb49d986292056eee2b6296e215dd693115",
+      "gitBlob": "e346ecacc0b53c00fa2ef51128006008ae40f4ab",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "racket-raccoon",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "6603f18a12fab666f9a6b385ae7c30b51fc74fa0",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3919684,
+      "sha256": "b6804eb93c7ca97de52e913024d423e56fab29cb68488dc31dc0fcade57c86b2",
+      "gitBlob": "6603f18a12fab666f9a6b385ae7c30b51fc74fa0",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "marigold-marten",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-catastrophe-jack-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "e39e28ef1f33920252ced841df4c0607a6001dea",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3748910,
+      "sha256": "2b13b09cc5dcfd9c7d435105f073c90382a77bc1f82bf0df52d469a11b786b72",
+      "gitBlob": "e39e28ef1f33920252ced841df4c0607a6001dea",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "catastrophe-jack",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prickly-pete-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "cd75dcd9230b3c180b4f1876a088609c0bd4e0ba",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4609024,
+      "sha256": "64576f27ad2e0d48d5624e5b31ed7b625827ccaf2881e8d49002c378d605b21b",
+      "gitBlob": "cd75dcd9230b3c180b4f1876a088609c0bd4e0ba",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "prickly-pete",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "d9ceadb45d2591b336a2fad6b651a4e6f4bbe4ca",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3725740,
+      "sha256": "fcf8e84a8c6e6df10f03cec4febf20352c6298187a81aae4165bdbdbab6a2f56",
+      "gitBlob": "d9ceadb45d2591b336a2fad6b651a4e6f4bbe4ca",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "skunky-brewster",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "fb155a2bd0c67c70b472b2090e6ae25c60a99da3",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3713945,
+      "sha256": "4cf04b5e46409fb4b67121eb63d832cdc8ed017667c30b0bd100a68e2320381a",
+      "gitBlob": "fb155a2bd0c67c70b472b2090e6ae25c60a99da3",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "possum-malone",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-fox-mulderp-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "4b971d02910c991db4a58459ccd4529071ac5c13",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3629067,
+      "sha256": "5671b962784facf75c73d51d957bf12d052d645d43dca22bc879ab2a2a52cebb",
+      "gitBlob": "4b971d02910c991db4a58459ccd4529071ac5c13",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "fox-mulderp",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prairie-dawn-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "cd1b828560d5f86d02c1b05e1f795f3c57948f61",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3722666,
+      "sha256": "21590372bfb545befa7fcebfda6438e2746347031feb769235c9986d17d2595f",
+      "gitBlob": "cd1b828560d5f86d02c1b05e1f795f3c57948f61",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "prairie-dawn",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "9093e2347412b5ae8dc912af251666910e484343",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3566863,
+      "sha256": "be84749f00a67b34ca5fb67ebc2474c88934be7c7745cda18d51983645311243",
+      "gitBlob": "9093e2347412b5ae8dc912af251666910e484343",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "molasses-mortimer",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-buddy-badger-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "7dcad92e3b80bec9773ff6ed6c602df725f26c6a",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3724299,
+      "sha256": "1d2a66307ef99af83990463c57cf9578d7a17202b832c2589a99b79a8adecb92",
+      "gitBlob": "7dcad92e3b80bec9773ff6ed6c602df725f26c6a",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "buddy-badger",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-ophelia-opossum-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "cd5fb14327be845b3f3bb426c30abc84be345a67",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3666126,
+      "sha256": "05f44448033147e505f841f61b66677cf6498416c1ddf8cf68ac6074f94c4b77",
+      "gitBlob": "cd5fb14327be845b3f3bb426c30abc84be345a67",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "ophelia-opossum",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-benny-beaver-reference",
+      "category": "character-reference-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "38d44ac030d7a5013e1a4308b996465b2d2c3512",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4028593,
+      "sha256": "b6cf61fd06ca8b0d7612ce1fc2125757544bb632def96d241459bc0fedd94df3",
+      "gitBlob": "38d44ac030d7a5013e1a4308b996465b2d2c3512",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "characterId": "benny-beaver",
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-little-critters-master-roster",
+      "category": "reference-plate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-master-roster.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "4e8f5cc75f765caa627ec2c2c1577deaf9efc381",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4742397,
+      "sha256": "6aac339ea1c15378fcd309964952d7ab32769a031a14f295351955c43dc9b40c",
+      "gitBlob": "4e8f5cc75f765caa627ec2c2c1577deaf9efc381",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-little-critters-proportion-chart",
+      "category": "reference-plate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-proportion-chart.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "019abd625ee4b358f51e49d01d05e1b962661cf6",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "colourSpace": "untagged PNG",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3536815,
+      "sha256": "dc233cb3fb42e4d9dba7d6850c448d5000669bf68ce47ac87494904b8fbb52fd",
+      "gitBlob": "019abd625ee4b358f51e49d01d05e1b962661cf6",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-benny-beaver-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "e5b508c9945b01081d182dbb617eeb174dbe1fb4",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 309978,
+      "sha256": "9de74fb958c2778b0075f44a6d5d2438f8b97f4e2951d227a0663c0f5d52530d",
+      "gitBlob": "e5b508c9945b01081d182dbb617eeb174dbe1fb4",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "benny-beaver",
+      "alphaBounds": [
+        107,
+        172,
+        420,
+        680
+      ],
+      "transparentPixels": 258948,
+      "opaquePixels": 108866,
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-benny-beaver-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "review",
+      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "provenance": {
+        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceBlob": "46e48c3977df9d07fc499d36eac890194264ce14",
+        "origin": "Original generated image or original extracted PNG package"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 249829,
+      "sha256": "dd8c3182b338db3cd3fb65c109d56359f986432a365622b85ce3f7cf556a029f",
+      "gitBlob": "46e48c3977df9d07fc499d36eac890194264ce14",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "benny-beaver",
+      "alphaBounds": [
+        42,
+        67,
+        406,
+        424
+      ],
+      "transparentPixels": 106299,
+      "opaquePixels": 94405,
+      "technicalQualification": {
+        "status": "preliminary-integrity-pass-final-acceptance-pending",
+        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -1045,6 +1683,126 @@
       "type": "non-artwork",
       "observedContent": "Single newline; not PNG",
       "disposition": "Preserve and exclude from runtime."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline placeholder",
+      "disposition": "Preserve; exclude from artwork and runtime"
     }
   ],
   "categoryCoverage": [
@@ -1065,7 +1823,7 @@
     {
       "category": "character-reference-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 0,
+      "registeredAssetCount": 12,
       "technicallyQualifiedCount": 0,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -1074,7 +1832,7 @@
       "planRefs": [
         "character-model-sheets"
       ],
-      "status": "not-yet-produced"
+      "status": "preliminary-registration"
     },
     {
       "category": "character-ageing-sheet",
@@ -1093,7 +1851,7 @@
     {
       "category": "character-body",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 0,
+      "registeredAssetCount": 1,
       "technicallyQualifiedCount": 0,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -1102,7 +1860,7 @@
       "planRefs": [
         "character-base-bodies"
       ],
-      "status": "not-yet-produced"
+      "status": "preliminary-registration"
     },
     {
       "category": "character-pose",
@@ -1122,7 +1880,7 @@
     {
       "category": "character-portrait",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 0,
+      "registeredAssetCount": 1,
       "technicallyQualifiedCount": 0,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -1132,7 +1890,7 @@
       "planRefs": [
         "character-age-portraits"
       ],
-      "status": "not-yet-produced"
+      "status": "preliminary-registration"
     },
     {
       "category": "supporting-character",
@@ -1492,7 +2250,7 @@
     {
       "category": "reference-plate",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 8,
+      "registeredAssetCount": 10,
       "technicallyQualifiedCount": 8,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -1572,8 +2330,8 @@
         "categoryIds": [
           "character-reference-sheet"
         ],
-        "status": "planned",
-        "registeredPhysicalAssets": 0,
+        "status": "registered-review-pending",
+        "registeredPhysicalAssets": 12,
         "notes": "One per playable character."
       },
       {
@@ -1586,8 +2344,8 @@
         "categoryIds": [
           "character-body"
         ],
-        "status": "planned",
-        "registeredPhysicalAssets": 0,
+        "status": "partially-registered",
+        "registeredPhysicalAssets": 1,
         "notes": "Views and individual file count to be approved; explicit alias to neutral age sprite if same art."
       },
       {
@@ -2681,18 +3439,18 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 5,
-    "sourceOnlyAssets": 13,
+    "runtimeCandidateAssets": 7,
+    "sourceOnlyAssets": 27,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 18,
+    "physicalAssets": 34,
     "technicallyQualified": 18,
-    "sourceOnly": 13,
+    "sourceOnly": 27,
     "actualProductionMasters": 5,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 65721195,
-    "excludedNonArtwork": 3,
+    "totalArtworkBytes": 120557933,
+    "excludedNonArtwork": 18,
     "categoryCount": 33
   },
   "maintenance": {
@@ -2841,7 +3599,8 @@
     "pending": [
       "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
       "Actual build/publication exclusion qualification at applicable integration milestones",
-      "Downstream rendering and publication only: runtime allowlist, layout clear space, colour-managed derived exports if needed, actual runtime integration checks."
+      "Downstream rendering and publication only: runtime allowlist, layout clear space, colour-managed derived exports if needed, actual runtime integration checks.",
+      "GFX-03: upload 22 missing sprites/portraits, validate exact identities, applicable anchors/visual continuity and native-size acceptance; complete scoped PR and closure."
     ]
   },
   "foundationQualification": {

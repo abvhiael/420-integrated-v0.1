@@ -1,0 +1,168 @@
+{
+  "milestone": "GFX-03",
+  "status": "identity-and-scale-reference-pending-final-acceptance",
+  "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+  "scaleReference": "buddy-badger=100",
+  "scalePolicy": "Registry numbers override generated chart text. Relative height is artistic, not gameplay.",
+  "lifeStages": [
+    "18–25",
+    "25–35",
+    "35–45",
+    "45–55",
+    "55–65",
+    "65+"
+  ],
+  "roster": [
+    {
+      "id": "racket-raccoon",
+      "name": "Racket Raccoon",
+      "species": "Raccoon",
+      "relativeHeight": 88,
+      "identity": "Black facial mask, ringed tail, green cap, red flannel and denim; counterculture entrepreneur.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/abl-character-racket-raccoon-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "marigold-marten",
+      "name": "Marigold Marten",
+      "species": "Marten",
+      "relativeHeight": 85,
+      "identity": "Brown coat, cream muzzle and throat, marigold flower, bohemian patterned clothing.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/abl-character-marigold-marten-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/abl-character-marigold-marten-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "catastrophe-jack",
+      "name": "Catastrophe Jack",
+      "species": "Orange tabby cat",
+      "relativeHeight": 84,
+      "identity": "Orange feline stripes, purple goggles, black leather and rebellious musician aesthetic; overrides fox-like group illustration.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/abl-character-catastrophe-jack-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/abl-character-catastrophe-jack-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "prickly-pete",
+      "name": "Prickly Pete",
+      "species": "Porcupine",
+      "relativeHeight": 80,
+      "identity": "Explicit user correction: punk-rock porcupine, purple-tipped quills, studded leather, chains and heavy boots; retain across ages and careers.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/abl-character-prickly-pete-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/abl-character-prickly-pete-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "skunky-brewster",
+      "name": "Skunky Brewster",
+      "species": "Skunk",
+      "relativeHeight": 78,
+      "identity": "Black-and-white stripes, plume tail, purple hoodie, street-punk swagger; preserve reference cap and accessories where applicable.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/abl-character-skunky-brewster-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/abl-character-skunky-brewster-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "possum-malone",
+      "name": "Possum Malone",
+      "species": "Virginia opossum",
+      "relativeHeight": 77,
+      "identity": "Backstage roadie, black fedora, amber glasses, burgundy vest, backstage pass and hairless pink tail.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/abl-character-possum-malone-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/abl-character-possum-malone-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "fox-mulderp",
+      "name": "Fox Mulderp",
+      "species": "Red fox",
+      "relativeHeight": 92,
+      "identity": "Tan trench coat, crooked tie, bent ear, cream tail tip and skeptical investigator expression.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/abl-character-fox-mulderp-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/abl-character-fox-mulderp-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "prairie-dawn",
+      "name": "Prairie Dawn",
+      "species": "Prairie dog",
+      "relativeHeight": 68,
+      "identity": "User-confirmed prairie dog, rounded rodent anatomy, flowers, braids, tinted glasses and bohemian style; never rabbit.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/abl-character-prairie-dawn-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/abl-character-prairie-dawn-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "molasses-mortimer",
+      "name": "Molasses Mortimer",
+      "species": "Mouse",
+      "relativeHeight": 53,
+      "identity": "Sleepy mouse, large round ears, pink tail, olive beanie and burgundy hoodie; laid-back slacker, never sloth.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/abl-character-molasses-mortimer-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/abl-character-molasses-mortimer-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "buddy-badger",
+      "name": "Buddy Badger",
+      "species": "North American badger",
+      "relativeHeight": 100,
+      "identity": "Broad muscular body, black-and-white facial markings, denim vest, tools and big grin; relative scale reference.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/abl-character-buddy-badger-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/abl-character-buddy-badger-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "ophelia-opossum",
+      "name": "Ophelia Opossum",
+      "species": "Virginia opossum",
+      "relativeHeight": 75,
+      "identity": "Purple headscarf and eyeshadow, pale muzzle, gold earrings, hairless pink tail, gothic-bohemian artist.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/abl-character-ophelia-opossum-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/abl-character-ophelia-opossum-base-portrait.png",
+      "baseBodyPresent": false,
+      "basePortraitPresent": false
+    },
+    {
+      "id": "benny-beaver",
+      "name": "Benny Beaver",
+      "species": "North American beaver",
+      "relativeHeight": 96,
+      "identity": "Explicit user correction: dishevelled, anxious municipal engineer with thick rectangular glasses, messy chestnut fur, charcoal hoodie, olive cargo pants and flattened beaver tail. Revised sheet only.",
+      "modelSheet": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+      "baseBody": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+      "basePortrait": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png",
+      "baseBodyPresent": true,
+      "basePortraitPresent": true
+    }
+  ],
+  "limitations": [
+    "Group portrait depicts Jack too fox-like; individual orange-tabby sheet is authoritative.",
+    "Illustrated heights are not numeric authority; registry scale (Buddy 100) takes precedence. Known discrepancies: Pete original 92 vs 80; Skunky 82 vs 78; Possum 76 vs 77; Fox 88 vs 92; Prairie 74 vs 68; superseded Benny sheet 88 vs revised 96.",
+    "Only original native artwork retained. 14 untagged RGB reference images; 24 extracted sRGB RGBA candidates at 528×704 / 448×448. Record native-size exceptions after acceptance, not strict D07 compliance.",
+    "Actual sprite poses and props vary. Prairie Dawn extracted from model sheet; native visible detail smaller. Pixel bounds are measured, but feet/contact anchors and scale rendering must be verified before final acceptance. No false full visual or production approval.",
+    "Compare relevant earlier Hearts and Potopoly art, resolve any remaining design continuity discrepancies, and reconcile exact source after missing PNGs uploaded."
+  ]
+}

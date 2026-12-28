@@ -2,7 +2,7 @@
 // separately and its exact bytes are persisted before submission. A missing
 // receipt is never permission to register the same asset a second time.
 import {createHash} from "node:crypto";
-import {digest420} from "../../generate/src/schema.js";
+import {digest420,canonicalJson420} from "../../generate/src/schema.js";
 import {provenanceFromSucceededJob420,finalizeGenerationProvenance420} from "../../generate/src/provenance.js";
 import {PUBLICATION_STAGES_420} from "../../generate/src/register-publish.js";
 import {word420 as W,hash420 as K,hashWord420 as H,addressWord420 as A,isHash420,isAddress420,verifySignedPublication420} from "./creative-publication-reader.mjs";
@@ -50,7 +50,7 @@ function validatePlan(p,a,config){
  const o=p?.object;if(!p||p.requestId!==a.requestId||p.actorRef!==a.actorRef||p.projectId!==a.projectId||p.masterHash!==a.masterHash||p.bytes!==a.bytes||p.chainId!==config.chainId||p.networkId!==config.networkId||p.visibility!=="PUBLIC"||!o||!isHash420(o.object_id)||!isHash420(o.manifest_id)||!isHash420(o.commitment_id)||o.shard_index!==0||o.shard_root!==a.masterHash.slice(2)||o.size_bytes!==a.bytes||p.locatorHash!==hash(o)||!isHash420(p.providerKey)||p.providerKey===zero||!isHash420(p.technicalMetadataHash)||p.technicalMetadataHash===zero||!Number.isSafeInteger(p.durationMs)||p.durationMs!==a.durationMs)fail();
 }
 function mediaCommitment(p,a){return hash({schemaVersion:1,recordingMaster:a.masterHash,bytes:a.bytes,durationMs:a.durationMs,technicalMetadataHash:p.technicalMetadataHash,locatorHash:p.locatorHash,providerKey:p.providerKey,provenanceCommitment:a.provenanceCommitment})}
-function pubMetadata(a){return hash({title:a.metadata.title,aiDisclosureClass:a.provenance.aiDisclosureClass,publishedProvenanceCommitment:a.refs.publishedProvenanceCommitment})}
+function pubMetadata(a){if(!isHash420(a.publicDocument?.integrity))fail();return a.publicDocument.integrity}
 function normalizedHolders(a,list){const out=list.map(h=>({profileId:h.profileRef==="SELF"?a.refs.creatorId:h.profileRef,bps:h.bps}));if(new Set(out.map(x=>x.profileId)).size!==out.length)fail(400,"INVALID_ARGUMENT");return out}
 async function next(a,reader){
  const done=new Set(a.steps.map(s=>s.key)),r=a.refs,m=a.metadata,actor=a.actorRef;
@@ -88,6 +88,7 @@ async function next(a,reader){
   a.publishedProvenance=finalizeGenerationProvenance420(a.provenance,{creatorProfileId:r.creatorId,workId:r.workId,recordingId:r.recordingId,creativeProvenanceCommitment:a.provenanceCommitment,authorizationManifestCommitment:"authorization:none",publishedAt:Math.max(a.createdAt,a.provenance.createdAt)});
   r.publishedProvenanceCommitment=a.publishedProvenance.publication.publishedProvenanceCommitment;r.mediaManifestHash=a.mediaManifestHash;r.storageSourceIds=[r.storageSourceId];addStage(a,"PROVENANCE_FINALIZED");return null;
  }
+ if(!a.publicDocument)return null;
  if(!done.has("release"))return spec("release","catalog","createRelease(uint256,uint8,bytes32,bytes32)",W(r.creatorId)+W(0)+H(pubMetadata(a))+H(m.artworkHash),evt("ReleaseCreated(uint256,uint256,uint8,bytes32,bytes32,uint64)",[null,W(r.creatorId)],[W(0),H(pubMetadata(a)),H(m.artworkHash),null]),actor,null,{name:"releaseId",topic:0});
  if(!done.has("release:track"))return spec("release:track","catalog","addTrack(uint256,uint256)",W(r.releaseId)+W(r.recordingId),evt("ReleaseTrackAdded(uint256,uint256,uint256)",[W(r.releaseId),W(r.recordingId)],[W(0)]),actor,"RELEASE_DRAFT");
  if(!done.has("release:publish"))return spec("release:publish","catalog","publishRelease(uint256)",W(r.releaseId),evt("ReleasePublished(uint256,uint64)",[W(r.releaseId)],[null]),actor,"RELEASE_PUBLISHED");
@@ -117,7 +118,7 @@ async function verifyState(a,reader,{published=false}={}){
  if(published)check(await reader.view("resolver","resolvePublished(uint256,uint256)",W(r.releaseId)+W(r.recordingId)),[[0,W(r.recordingId)],[1,W(1)],[2,W(r.storageSourceId)],[3,H(a.mediaManifestHash)],[4,H(a.masterHash)],[5,H(p.providerKey)],[6,H(p.locatorHash)],[7,H(a.masterHash)],[8,W(a.durationMs)],[9,W(1)]]);
 }
 export function createCanonicalPublication420({config,reader,wallet,media,mediaAuthority,storage,clock=Date.now}){
- const sign=need(wallet,"signPublicationTransaction"),prepareMedia=need(media,"preparePublicMaster"),place=need(media,"placePublicMaster"),verifyPlan=need(mediaAuthority,"verifyPublicationPlan"),verifyPlacement=need(mediaAuthority,"verifyPublicationPlacement"),retrieve=need(storage,"retrieve");
+ const sign=need(wallet,"signPublicationTransaction"),prepareMedia=need(media,"preparePublicMaster"),place=need(media,"placePublicMaster"),putDocument=need(media,"commitPublicDocument"),verifyPlan=need(mediaAuthority,"verifyPublicationPlan"),verifyPlacement=need(mediaAuthority,"verifyPublicationPlacement"),verifyDocument=need(mediaAuthority,"verifyPublicationDocument"),retrieve=need(storage,"retrieve");
  need(reader,"intent");need(reader,"confirm");need(reader,"broadcast");need(reader,"view");need(reader,"profile");
  const bound=()=>({chainId:config.chainId,networkId:config.networkId,audience:config.serviceId});
  async function advance({attempts,ctx,project,take,job,metadata:input,loadMaster,verifyRights}){
@@ -157,6 +158,15 @@ export function createCanonicalPublication420({config,reader,wallet,media,mediaA
    const readback=await retrieve({object:a.mediaPlan.object,access:{mode:"public"}},a.bytes);
    if(!Buffer.isBuffer(readback)||!readback.equals(body))fail();
    a.placement=clone(placed);return result(a);
+  }
+  if(a.publishedProvenance&&!a.publicDocument){
+   const doc={schemaVersion:1,title:a.metadata.title,creatorId:a.refs.creatorId,workId:a.refs.workId,recordingId:a.refs.recordingId,workRightsVersion:a.refs.workRightsVersion,recordingRightsVersion:a.refs.recordingRightsVersion,artworkHash:a.metadata.artworkHash,media:{manifestHash:a.mediaManifestHash,masterHash:a.masterHash,providerKey:a.mediaPlan.providerKey,locatorHash:a.mediaPlan.locatorHash,object:a.mediaPlan.object,durationMs:a.durationMs,technicalMetadataHash:a.mediaPlan.technicalMetadataHash},provenance:a.publishedProvenance};
+   const content=Buffer.from(canonicalJson420(doc)),integrity=sourceHash(content);
+   const receipt=await putDocument({...bound(),requestId:key,actorRef:a.actorRef,kind:"CREATIVE_RELEASE_PROVENANCE",integrity,content});
+   const o=receipt?.object;
+   if(receipt?.requestId!==key||receipt.integrity!==integrity||receipt.actorRef!==a.actorRef||receipt.visibility!=="PUBLIC"||!o||!isHash420(o.object_id)||!isHash420(o.manifest_id)||!isHash420(o.commitment_id)||o.shard_index!==0||o.shard_root!==integrity.slice(2)||o.size_bytes!==content.length||await verifyDocument({receipt,integrity,requestId:key,actorRef:a.actorRef})!==true)fail();
+   const readback=await retrieve({object:o,access:{mode:"public"}},content.length);if(!Buffer.isBuffer(readback)||!readback.equals(content))fail();
+   a.publicDocument=clone(receipt);a.refs.releaseMetadataHash=integrity;return result(a);
   }
   const s=await next(a,reader);if(!s)return result(a);
   if(s.key==="release:publish")await verifyState(a,reader);

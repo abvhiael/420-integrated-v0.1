@@ -27,8 +27,8 @@ function authorities(){
  return ({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:id=>({id,status:"ACTIVE",visibility:"PUBLIC"}),recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
 }
 function surfaces(){return createProductionSurfaces420(authorities())}
-async function fixture({initialize=true}={}){
- const config={production:true,chainId:420,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
+async function fixture({initialize=true,chainId=420}={}){
+ const config={production:true,chainId,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
  const make=(overrides={})=>createPostgresDomainRuntime420({pool,config,key,dependencies,...overrides});
  if(initialize)await migrateRuntime420({pool,config,key});
  const route=(runtime,i)=>composeProductionDomains420({config,runtime,surfaces:s})[i.domain][i.operation]({input:i,actor:{actorRef:i.actorRef,authorized:true,audience:config.serviceId,authorizationRef:"wallet-proof",expiresAt:Date.now()+60000,materialDigest:authorizationDigest(i,config),communitySession:{accountRef:i.actorRef,verified:true,scope:"420hz:community:write",domain:"420hz",expiresAt:Date.now()+60000}}});

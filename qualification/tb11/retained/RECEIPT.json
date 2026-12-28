@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source": "aaf8af3698aa25e8ba69ce2970ef0f6d25e6a6f3",
+  "run": 52389294251,
+  "job": 162049475414,
+  "artifact": 18090655099,
+  "sha256": "42e8e32451357b7534e5f15c9c5c12723b7398426d9781ba8e9c663d8d8294f6",
+  "bytes": 2098,
+  "membersVerified": 6,
+  "tests": [
+    "TestTB07ActivationFailClosed",
+    "TestTB11ReleaseAuthorization"
+  ],
+  "build": "Go 1.26.12 PASS",
+  "predecessors": "PASS",
+  "path": "qualification/tb11/retained/backend-preflight.zip",
+  "productionActivated": false
+}

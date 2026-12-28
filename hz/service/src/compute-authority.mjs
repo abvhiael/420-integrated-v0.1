@@ -102,7 +102,14 @@ export function createComputeAuthority420(config,options,{fetcher=fetch,clock=Da
    if(status==="SETTLED"){if(!nonzero(job[15])||binding[23]!==job[15]||!b((await s.read(s.cmp.settlementAdapter,"settled(bytes32,bytes32,bytes32)",binding[1]+job[14]+job[15]))[0]))unavailable();settlementRef=id(job[15]);}
   }
   if(status==="REFUNDED"){if(!nonzero(job[15])||binding[24]!==job[15]||!b((await s.read(s.cmp.settlementAdapter,"refunded(bytes32,bytes32)",binding[1]+job[15]))[0]))unavailable();refundRef=id(job[15]);}
-  return Object.freeze({authoritative:true,finality:"FINALIZED",sourceCheckpoint:s.checkpoint,status,computeRequestId:reqId,computeJobId:jobId,aiRequestId:expected.aiRequestId,acceptedMatchRef:id(binding[12]),fundingRef:jobId,computeProviderId:c.computeProviderId,workerId:c.workerId,resourceId:c.resourceId,acceptedPrice:c.quotedPrice,fundedAmount:n(credit[3]).toString(),maximumPrice:expected.maximumPrice,earnedAmount:earned,beneficiary:addr(binding[16]),payer:expected.actor,assignmentRef:nonzero(job[10])?id(job[10]):null,revision:n(job[20]).toString(),resultCommitment:nonzero(job[12])?id(job[12]):null,verificationRef:nonzero(job[14])?id(job[14]):null,verificationVerdict:entitlementRef?"PASS":null,entitlementRef,settlementRef,refundRef,residualObligationRef:nonzero(credit[12])?id(credit[12]):null});
+  let refundAmount=null,residualRefundRef=null;
+  if(status==="REFUNDED"||status==="SETTLED"&&earned!==null&&n(credit[3])>BigInt(earned)){
+   const pr=await s.read(s.cmp.settlementAdapter,"payerRefund(bytes32)",binding[1],9);
+   eq(pr[0],binding[1]);eq(pr[4],binding[15]);if(!b(pr[7])||b(pr[6])!==(status==="SETTLED")||n(pr[5])!==(status==="SETTLED"?n(credit[3])-BigInt(earned):n(credit[3])))bad("refund accounting mismatch");
+   if(b(pr[8])){if(!nonzero(pr[3])||!b((await s.read(s.cmp.settlementAdapter,"refunded(bytes32,bytes32)",binding[1]+pr[3]))[0]))bad();refundAmount=n(pr[5]).toString();if(status==="SETTLED")residualRefundRef=id(pr[3]);else eq(refundRef,id(pr[3]));}
+   else if(status==="REFUNDED")bad();
+  }
+  return Object.freeze({authoritative:true,finality:"FINALIZED",sourceCheckpoint:s.checkpoint,status,computeRequestId:reqId,computeJobId:jobId,aiRequestId:expected.aiRequestId,acceptedMatchRef:id(binding[12]),fundingRef:jobId,computeProviderId:c.computeProviderId,workerId:c.workerId,resourceId:c.resourceId,acceptedPrice:c.quotedPrice,fundedAmount:n(credit[3]).toString(),maximumPrice:expected.maximumPrice,earnedAmount:earned,beneficiary:addr(binding[16]),payer:expected.actor,assignmentRef:nonzero(job[10])?id(job[10]):null,revision:n(job[20]).toString(),resultCommitment:nonzero(job[12])?id(job[12]):null,verificationRef:nonzero(job[14])?id(job[14]):null,verificationVerdict:entitlementRef?"PASS":null,entitlementRef,settlementRef,refundRef,refundAmount,residualRefundRef,residualObligationRef:nonzero(credit[12])?id(credit[12]):null});
  }
  async function prepare(expected){
   const s=await snapshot();eq(s.graph,expected.computeGraphHash);

@@ -9,6 +9,7 @@ import {RegisterPublishCoordinator420,DeterministicCreativeKernel420,PUBLICATION
 import {AwardsDomain420} from "../../generate/src/awards.js";
 import {AwardPrizes420} from "../../generate/src/award-prizes.js";
 import {ComputeMarketGenerationProvider420} from "../../generate/src/compute-adapter.js";
+import {CanonicalComputeGenerationProvider420,financialClosed420} from "./compute-execution.mjs";
 
 const version=1, maxBytes=32*1024*1024;
 const hex64=s=>typeof s==="string"&&/^[0-9a-f]{64}$/.test(s);
@@ -335,11 +336,12 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const ctx=crypt.open(candidate.context,"effect",candidate.request_key+":"+candidate.material_digest);
    validateContext(ctx);
    if(ctx.key!==candidate.request_key||ctx.materialDigest!==candidate.material_digest||scope(ctx)!==candidate.resource_scope||!effects.has(ctx.domain+":"+ctx.operation)||!ctx.material||digest420(ctx.material)!==ctx.materialDigest){report.pending++;continue}
-   const receipt=await observe(Object.freeze(clone(ctx)));
+   const canonicalCompute=dependencies.canonicalCompute===true&&ctx.domain==="generation"&&["submit","cancel"].includes(ctx.operation);
+   const receipt=canonicalCompute?await transaction(pool,async c=>{const row=await lockedState(c);return fn(dependencies,"recoverComputeEffect")(clone(ctx),row.state)}):await observe(Object.freeze(clone(ctx)));
    // NOT_APPLIED means terminal canonical exclusion, not a missing projection.
    // APPLIED must include a positively verified canonical outcome. No effect is
    // replayed by this worker, including after process death.
-   if(!receipt||receipt.finality!=="FINALIZED"||!token(receipt.proofRef)||receipt.requestKey!==ctx.key||receipt.materialDigest!==ctx.materialDigest||receipt.actorRef!==ctx.actorRef||receipt.resourceRef!==ctx.resourceRef||receipt.domain!==ctx.domain||receipt.operation!==ctx.operation||!["NOT_APPLIED","APPLIED"].includes(receipt.disposition)||await verify(Object.freeze(clone(ctx)),clone(receipt))!==true){report.pending++;continue}
+   if(!receipt||receipt.finality!=="FINALIZED"||!token(receipt.proofRef)||receipt.requestKey!==ctx.key||receipt.materialDigest!==ctx.materialDigest||receipt.actorRef!==ctx.actorRef||receipt.resourceRef!==ctx.resourceRef||receipt.domain!==ctx.domain||receipt.operation!==ctx.operation||!["NOT_APPLIED","APPLIED"].includes(receipt.disposition)||!canonicalCompute&&await verify(Object.freeze(clone(ctx)),clone(receipt))!==true){report.pending++;continue}
    const resolved=await transaction(pool,async c=>{
     const row=await lockedState(c),current=await prior(c,ctx);
     if(!current||current.state!=="IN_DOUBT"||current.owner!==candidate.owner)return false;
@@ -359,6 +361,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
       if(!old.quote||!old.provider||!token(next.providerJobRef)||next.quoteId!==old.quote.quoteId||digest420(next.provider)!==digest420(old.provider))fail(503,"INTEGRITY_MISMATCH");
       patched.providerJobRef=next.providerJobRef;patched.submitAttempts=old.submitAttempts+1;
      }else if(old.providerJobRef&&next.providerJobRef!==old.providerJobRef)fail(503,"INTEGRITY_MISMATCH");
+     if(canonicalCompute){const cb=receipt.computeBinding;if(!cb||typeof cb.key!=="string"||!cb.key.endsWith(":"+next.providerJobRef)||cb.value?.providerJobRef!==next.providerJobRef||cb.value.expected?.actor!==ctx.actorRef||cb.value.expected?.requestDigest!==old.requestDigest)fail(503,"INTEGRITY_MISMATCH");state.compute.bindings.set(cb.key,clone(cb.value));patched.executionEvidence=clone(cb.value.evidence);}
      state.jobs.set(old.jobId,patched);await save(c,row,state);
      result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,lastError:null},source:"420hz:generation",sourceVersion:"1"};
     }else{
@@ -379,15 +382,16 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  async function pollGeneration({surfaces,limit=8}={}){
   if(!surfaces||!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
-  const jobs=await transaction(pool,async c=>{const row=await lockedState(c),state=row.state;return [...state.jobs.values()].filter(j=>["SUBMITTED","RUNNING"].includes(j.state)).map(j=>j.jobId).slice(0,limit)});
+  const jobs=await transaction(pool,async c=>{const row=await lockedState(c),state=row.state;return [...state.jobs.values()].filter(j=>["SUBMITTED","RUNNING"].includes(j.state)||dependencies.canonicalCompute===true&&j.providerJobRef&&!financialClosed420(j.executionEvidence)&&[...state.compute.bindings.values()].some(b=>b.providerJobRef===j.providerJobRef&&b.expected)).map(j=>j.jobId).slice(0,limit)});
   let processed=0;
   for(const id of jobs)await transaction(pool,async c=>{
    const row=await lockedState(c),state=row.state,job=state.jobs.get(id);
-   if(!job||!["SUBMITTED","RUNNING"].includes(job.state))return;
+   if(!job||!["SUBMITTED","RUNNING"].includes(job.state)&&!(dependencies.canonicalCompute===true&&job.providerJobRef&&!financialClosed420(job.executionEvidence)))return;
    const ctx={domain:"generation",operation:"poll",resourceRef:id,actorRef:job.actor};
    const blocked=await c.query("SELECT 1 FROM hz_runtime_receipt WHERE namespace=$1 AND resource_scope=$2 AND state='IN_DOUBT'",[ns,scope(ctx)]);if(blocked.rowCount)return;
    const d=makeDomains(state,ctx,surfaces,dependencies),provider=await d.tx.resolveGenerationProvider({job:clone(job),operation:"poll"});
-   await d.tx.generation.poll(id,provider);await save(c,row,d.snapshot());processed++;
+   if(provider instanceof CanonicalComputeGenerationProvider420){state.jobs.set(id,await provider.reconcileJob(job,d.tx.generation));}else await d.tx.generation.poll(id,provider);
+   await save(c,row,d.snapshot());processed++;
   });
   return processed;
  }
@@ -401,7 +405,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   async withTransaction(ctx,work,{surfaces}={}){
    validateContext(ctx);if(typeof work!=="function"||!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");
    let owner=null;
-   const external=ctx.mutation&&effects.has(ctx.domain+":"+ctx.operation);
+   const external=ctx.mutation&&effects.has(ctx.domain+":"+ctx.operation)&&!(dependencies.canonicalCompute===true&&ctx.domain==="generation"&&ctx.operation==="quote");
    if(external){
     const claim=await transaction(pool,async c=>{
      const row=await lockedState(c),state=row.state;

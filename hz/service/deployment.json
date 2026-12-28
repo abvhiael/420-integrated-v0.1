@@ -32,9 +32,13 @@
       "HZ_GENESIS_HASH",
       "HZ_REGISTRY_CODE_HASH",
       "HZ_SERVICE_REF",
-      "HZ_SERVICE_DESCRIPTOR_HASH"
+      "HZ_SERVICE_DESCRIPTOR_HASH",
+      "HZ_DATABASE_URL",
+      "HZ_STATE_KEY"
     ],
-    "registryAnchorSource": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json"
+    "registryAnchorSource": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+    "migration": "npm run migrate",
+    "persistence": "PostgreSQL encrypted application-owned state and idempotency receipt transactions; single namespace row lock; externally uncertain effects fenced"
   },
   "authority": "Built-in read-only Registry discovery and concrete route composition; requires an operator-qualified durable domain transaction driver, authority adapters and playback/worker bindings. No live deployment asserted.",
   "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"

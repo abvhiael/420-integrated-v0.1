@@ -16,14 +16,19 @@ on:
 permissions:
   contents: read
 jobs:
+  hz-r10-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r10-workspace'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r10-closeout-scope.yml
   hz-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r03-rights'
     permissions:
       contents: read
     uses: ./.github/workflows/hz-r02-closeout-scope.yml
   milestone:
-    needs: [hz-r02-scope]
-    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
+    needs: [hz-r02-scope, hz-r10-scope]
+    if: always() && !cancelled() && (needs.hz-r10-scope.result == 'skipped' || (needs.hz-r10-scope.result == 'success' && needs.hz-r10-scope.outputs.isolated != 'true')) && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

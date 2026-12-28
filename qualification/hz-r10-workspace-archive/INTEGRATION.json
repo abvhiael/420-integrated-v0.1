@@ -1,0 +1,92 @@
+{
+  "milestone": "HZ-R10",
+  "scope": "Repository-local workspace and authenticated Studio; real PostgreSQL, generated audio, HTTPS retrieval, isolated signed Resource authority; actual operator-approved Resource placement and deployed authority remain HZ-TN-02/03",
+  "source": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+  "baseline": "792e5242e793ab951249b916bc8827330ac4eac9",
+  "archiveCommit": "1c11cf1e2ed9eb69ee0fa454a7c08f389309d469",
+  "retainedUnaffected": 43,
+  "correctedAffected": 3,
+  "uniquePassingTests": 46,
+  "latestAffectedFailures": 0,
+  "retainedHistoricalFailedRuns": [
+    52381710946
+  ],
+  "evidence": [
+    {
+      "source": "cb41351b71f92375847b53dc0810a7044f17032f",
+      "run": 52379229211,
+      "artifact": 18085247361,
+      "sha256": "b030937d830ccc1cc8fce2ad3b9bcaff0a9eaffa4503543b01a0fac5c781eddf",
+      "passes": {
+        "core.txt": 33,
+        "routes.txt": 6,
+        "postgres.txt": 5,
+        "browser.txt": 1
+      }
+    },
+    {
+      "source": "771216976f94b4f15603da0c1d9c6742fdcf718b",
+      "run": 52380446459,
+      "artifact": 18086490328,
+      "sha256": "8264d1a51de8614ae53039038f52a7812a4044d536d1d9c498aa60f113f3b77e",
+      "passes": {
+        "resource.txt": 1
+      }
+    },
+    {
+      "source": "1de24e73e70ccca78cc15c9db59e2ac76c2783cd",
+      "run": 52381710946,
+      "artifact": 18086126775,
+      "sha256": "50584618499fa7dd59df8c7f4e947df895a13bdff693ce054d326f836b859fe8",
+      "passes": {
+        "resource.txt": 1
+      }
+    },
+    {
+      "source": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+      "run": 52381925100,
+      "artifact": 18085532908,
+      "sha256": "c0a26bac034afa4a6fb072be8307d587440debf53f6b80714ee7ac5345944948",
+      "passes": {
+        "postgres.txt": 1,
+        "browser.txt": 1
+      }
+    }
+  ],
+  "pinnedSourceBlobs": {
+    "hz/generate/src/jobs.js": "f1c0f98e8c71551b5de92ae156384a239b5ab027",
+    "hz/generate/src/project-workspace.js": "57717c25a1bfe59efa9c1496369328ed9b88c7e0",
+    "hz/generate/src/schema.js": "a79c473d9f36a3f5c4d0a0977c7a79db01dac2b4",
+    "hz/service/package.json": "ea66543cba355981abb5edbeaace35b4f22261fd",
+    "hz/service/src/compute-execution.mjs": "ea09fca4aaa66eac1b0b6c47b590e4a802d79e1e",
+    "hz/service/src/config.mjs": "da3a8f62cd6cbf5a87f9b473ff3d24964fe034ca",
+    "hz/service/src/domains.mjs": "2c35664c3f8ad3c73f25030035da439bed9cee77",
+    "hz/service/src/host.mjs": "e4e8a4f3853755bc2e224b654c7b2f7b88fc2f8c",
+    "hz/service/src/postgres-runtime.mjs": "ad44259b93c7d5d548acf4c613d7ce0b4751b0c0",
+    "hz/service/src/resource-private-storage.mjs": "a1064e3aa86c06e2966c757c6f42d786dd457bfd",
+    "hz/service/src/start.mjs": "851f3e2ae6bf04271f3352927599d9d70744dd9a",
+    "hz/service/test/postgres-runtime.test.mjs": "2f216a420ab9cb8a7771770a11fd6bb78fd23e82",
+    "hz/service/test/r10-browser.test.mjs": "97a7db26a464fcc66b3185726cb4948faaae8b0e",
+    "hz/service/test/r10-resource-transport.test.mjs": "71dfcb8ec4d0f6feac948ef923f40e72ac98e378",
+    "hz/service/test/r10-storage-fixture.mjs": "7552cf704005715e81c9d8a6ae9169a8da15e83a",
+    "hz/web/_headers": "39818a9db04d30dea15367475583c9b8a2bbbd93",
+    "hz/web/generate-studio.mjs": "350917a23977b4af0771c94d806cb20e1a12e3b9",
+    "hz/web/index.html": "cb5cf789390b4de885c11a91297533593b38ebc3",
+    "hz/web/private-studio.mjs": "15b87dd682fcc053de6db6ad3f4fd537ed1cb963",
+    "hz/web/runtime-config.js": "d9b73a460bf5ed28b5f7a056c2c89119afe09e80",
+    "hz/web/workspace-client.mjs": "ac1f7c78336ac043e022d14fcc5b768cb38f5c6f",
+    "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/SHA256SUMS": "910088f740a9031dd34d6220a1b9d3c43a521dad",
+    "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/original.zip": "9f39d10a1e9a2dcec5cf3cb226e127576711f9fe",
+    "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/summary.json": "b20d6d362dc71586d5d9698015ee5b656e87a115",
+    "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/SHA256SUMS": "a5365e6d71776ab82202adeb6062631531993b1b",
+    "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/original.zip": "4b136944fe03fba39e16770eb18f78bf59ca6e62",
+    "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/summary.json": "cddf7f52e1e3582ccb2dafb94558ab3069f1c0ac",
+    "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/SHA256SUMS": "2750b4f43a573c57497748d7cb067e3c90228aa6",
+    "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/original.zip": "f5e76917f6e52bfb024c05fba794c1b55de50192",
+    "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/summary.json": "16d8ed22b177dc1646713ac7bffa6352e9d3dfbb",
+    "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/SHA256SUMS": "f504f4c05ad6a3df5e24611696e1b0f4c28d1fd6",
+    "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/original.zip": "ddfa5bc5da9cb7e676cb2dda877e10d942c7c516",
+    "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/summary.json": "4b418297008c2db0712597b2b23638911ee6539a"
+  },
+  "temporaryQualificationWorkflowExcluded": true
+}

@@ -1,0 +1,11 @@
+# TB-08 — Tarabish social and catalogue integration
+
+Status: implementation candidate; qualification pending. Production activation remains locked until TB-11.
+
+The restricted catalogue exposes local play without an account and authenticated online tables using existing 420ID/passkey session infrastructure. The approved logo and art are reused. Public discovery, private friend invitations, fixed partnerships, AI seats, resume and rematch use Classic Rooms and Classic Sessions. No wallet, wager or reward authority is added.
+
+Room chat is below the scorecard. Reports are durable, categorized moderation evidence, and mute/unmute preferences are scoped to a participant and room. Strategic signalling and card disclosure are prohibited. Chat never alters rules, awards or Bate outcomes. Migration 032 requires restricted serving-role SELECT/INSERT grants.
+
+History and the fourteen player statistics are computed from verified private replay journals. The view explicitly covers the most recent twenty authorized matches, not lifetime statistics. Calls and awarded declarations are individual; wins, sweeps and highest awarded hand points are partnership measures. Completed matches determine win percentage; only settled hands count. Private cards and seeds are not exposed.
+
+Acceptance: targeted PostgreSQL, restricted publication and real authenticated Chromium checks; retain TB-01 through TB-07 evidence. No production release.

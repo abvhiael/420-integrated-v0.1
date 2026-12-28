@@ -50,6 +50,8 @@ function bid(v,a,level){
  const own=team(a),opp=1-own,sc=v.scores,delta=sc[own]-sc[opp];
  const values=v.legal.call.map(t=>({t,n:trumpEvaluation(v.ownCards,t,level)})).sort((a,b)=>b.n-a.n||SUITS.indexOf(a.t)-SUITS.indexOf(b.t));
  let threshold=level==="easy"?46:level==="medium"?48:49;
+ // Easy uses only a coarse score adjustment; stronger tiers evaluate more context.
+ if(level==="easy"){if(sc[own]>=400&&delta>0)threshold+=3;else if(sc[opp]>=400&&delta<0)threshold-=3;}
  if(level!=="easy"){if(sc[opp]>=400)threshold+=4;if(sc[own]>=400&&delta>0)threshold+=5;if(delta<-120)threshold-=5;if(v.bids.length===2)threshold-=2;}
  if(level==="hard"&&sc[opp]>=450&&sc[own]<400)threshold-=4;
  check(values.length,"BOT_NO_CALL");

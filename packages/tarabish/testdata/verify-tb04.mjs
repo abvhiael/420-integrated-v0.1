@@ -130,7 +130,28 @@ function completeMatches(){
 }
 const [mode,path,index,shard,shards]=process.argv.slice(2);
 const start=performance.now();
-const data=mode==="fixed"?{...fixedChecks(),matches:completeMatches()}:cohort(Number(index),Number(shard),Number(shards));
+
+function scoreAdjustmentChecks(){
+ let conservative=null,urgent=null,checks=0;
+ // Search deterministic legal six-card deals for both threshold boundaries,
+ // then verify real bidding decisions from trusted public score checkpoints.
+ for(let seed=1;seed<=2000&&(!conservative||!urgent);seed++){
+   const s=E.newMatch(E.DEFAULT_PROFILE,3,E.shuffle(E.seededWord(seed)),"score-"+seed);
+   const v=E.project(s,0),value=Math.max(...E.SUITS.map(t=>A.trumpEvaluation(v.ownCards,t,"easy")));
+   if(!conservative&&value>=46&&value<49)conservative={s,value};
+   if(!urgent&&value>=43&&value<46)urgent={s,value};
+ }
+ assert(conservative&&urgent,"score fixtures");
+ for(const [fixture,score,zero,adjusted] of [[conservative,[430,200],"call","pass"],[urgent,[200,430],"pass","call"]]){
+   const v=E.project(fixture.s,0);assert.equal(A.chooseAction(v,0,"easy",A.newMemory(),options).action.type,zero);
+   const checkpoint=copy(fixture.s);checkpoint.scores=score;
+   assert.equal(A.chooseAction(E.project(checkpoint,0),0,"easy",A.newMemory(),options).action.type,adjusted);
+   checks+=2;
+ }
+ return {checks,thresholds:[conservative.value,urgent.value],matches:completeMatches()};
+}
+
+const data=mode==="score"?scoreAdjustmentChecks():mode==="fixed"?{...fixedChecks(),matches:completeMatches()}:cohort(Number(index),Number(shard),Number(shards));
 data.elapsedSeconds=(performance.now()-start)/1000;
 writeFileSync(path,JSON.stringify(data));
-console.log(JSON.stringify(mode==="fixed"?{checks:data.checks,samples:data.checkedSamples,observations:data.observationChecks,hardDifferences:data.hardDifferences,matches:data.matches.stats.matches,elapsedSeconds:data.elapsedSeconds}:{index:data.index,shard:data.shard,stats:data.stats,elapsedSeconds:data.elapsedSeconds},null,2));
+console.log(JSON.stringify(mode==="score"?{checks:data.checks,thresholds:data.thresholds,matches:data.matches.stats,elapsedSeconds:data.elapsedSeconds}:mode==="fixed"?{checks:data.checks,samples:data.checkedSamples,observations:data.observationChecks,hardDifferences:data.hardDifferences,matches:data.matches.stats.matches,elapsedSeconds:data.elapsedSeconds}:{index:data.index,shard:data.shard,stats:data.stats,elapsedSeconds:data.elapsedSeconds},null,2));

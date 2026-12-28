@@ -1,0 +1,86 @@
+name: TB-09 permanent browser evidence archival
+on:
+  push:
+    branches: [implementation/tb-09-browser-accessibility]
+    paths: ['.github/workflows/tb09-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            qualification/tb09
+            .github/workflows
+      - name: Download original supplemental archives and verify all bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/tb09/final
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18076443066/zip" > qualification/tb09/final/chromium.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18075833056/zip" > qualification/tb09/final/webkit.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18077036278/zip" > qualification/tb09/final/firefox.zip
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          root=pathlib.Path("qualification/tb09")
+          source="3059d5a839eb2f85bc6e882b372058682b5b500b"
+          specs={"chromium":(18076443066,"7ab6347d3cc29d75ec2b4f9a898071585bb833f554665669a217728d040c943b",4555885),"webkit":(18075833056,"e860ad70cc2e0e6029c61993021dc437c5cfabf888f47c070609b2ad8ca3457e",4185101),"firefox":(18077036278,"aab71fafb0abac412ea7c80c572d716113c852f607fbd5f210f73b2fd04c0b6a",5873222)}
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          records=[]
+          for browser,(artifact,digest,size) in specs.items():
+              p=root/"final"/(browser+".zip")
+              raw=p.read_bytes()
+              assert sha(raw)==digest and len(raw)==size,(browser,sha(raw),len(raw))
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  assert z.read("SOURCE").decode().strip()==source
+                  names={x.filename for x in z.infolist() if not x.is_dir()}
+                  members={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,k=line.split(maxsplit=1);k=k.removeprefix("./")
+                      assert k not in members and sha(z.read(k))==h,k
+                      members[k]=h
+                  assert set(members)==names-{"SHA256SUMS"}
+                  assert z.read("original-browser.log")== (root/"original"/(browser+".log")).read_bytes()
+                  original=z.read("original-browser.log").decode()
+                  assert original.count("TB09 LAYOUT PASS")==8 and "TB09 BROWSER PASS "+browser in original
+                  log=z.read("browser.log").decode()
+                  for marker in ("--- PASS: TestTB09FullscreenAssistive","TB09 FULLSCREEN PASS "+browser+" local native enter/exit and pressed state","TB09 FULLSCREEN PASS "+browser+" online native enter/exit and pressed state","TB09 ASSISTIVE PASS "+browser):assert marker in log,marker
+                  if browser=="chromium":
+                      for marker in ("TB09 AT-SPI PASS local","TB09 AT-SPI PASS online"):assert marker in log,marker
+                  assert any(k.endswith(".png") for k in members)
+              records.append({"browser":browser,"artifact":artifact,"run":52358407593,"source":source,"path":str(p),"sha256":digest,"bytes":size,"members":members})
+              print("TB09 ARCHIVE PASS",browser,len(members),digest)
+          receipt={"milestone":"TB-09","status":"QUALIFIED_INTEGRATION_PENDING","originalRun":52351194725,"layoutPasses":24,"supplementalRun":52358407593,"qualifiedSource":source,"productionActivated":False,"artifacts":records,"limitations":"Original screenshot upload path incorrect; original logs retained and supplemental screenshots recaptured. No human screen-reader or complete WCAG claim."}
+          (root/"final"/"RECEIPT.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Commit permanent archives without rerunning application tests
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/tb09/final
+          git commit -m "[skip ci] [CF-Pages-Skip] TB-09 retain verified supplemental browser ZIP evidence"
+          git push origin HEAD:implementation/tb-09-browser-accessibility
+      - name: Independently read back archived Git objects and verify digests
+        run: |
+          set -euo pipefail
+          git fetch origin implementation/tb-09-browser-accessibility
+          python3 - <<'PY'
+          import hashlib,json,subprocess,io,zipfile
+          ref="FETCH_HEAD"
+          receipt=json.loads(subprocess.check_output(["git","show",ref+":qualification/tb09/final/RECEIPT.json"]))
+          for a in receipt["artifacts"]:
+              raw=subprocess.check_output(["git","show",ref+":"+a["path"]])
+              assert hashlib.sha256(raw).hexdigest()==a["sha256"] and len(raw)==a["bytes"]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None
+                  for p,h in a["members"].items():assert hashlib.sha256(z.read(p)).hexdigest()==h,p
+              print("TB09 PERMANENT READBACK PASS",a["path"],len(a["members"]))
+          PY

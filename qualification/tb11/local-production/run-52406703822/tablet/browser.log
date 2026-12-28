@@ -1,0 +1,29 @@
+{
+  "device": "tablet",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "checks": 106,
+  "scenarios": [
+    "direct guest launch, South/North seats, settings, practice, reload without autoplay, explicit resume",
+    "pause/resume, restart, new match replacement, rules popup, printable rules, full standard match, interrupted play recovery, terminal recovery and rematch"
+  ],
+  "screenshots": [
+    "practice-resumed.png",
+    "match-complete.png",
+    "rematch.png"
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "analyticsBlocked": 0,
+  "match": {
+    "scores": [
+      298,
+      662
+    ],
+    "humanPlays": 45,
+    "commands": 243
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,29 @@
+{
+  "device": "mobile",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": 14,
+  "scenarios": [],
+  "screenshots": [],
+  "browserErrors": [],
+  "externalRequests": [],
+  "analyticsBlocked": 0
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: contextual hint
+    at ok (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/packages/tarabish/testdata/verify-tb11-local-production.mjs:11:27)
+    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/packages/tarabish/testdata/verify-tb11-local-production.mjs:43:74 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

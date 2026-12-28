@@ -1,0 +1,13 @@
+{
+  "device": "mobile",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": 14,
+  "scenarios": [],
+  "screenshots": [],
+  "browserErrors": [],
+  "externalRequests": [],
+  "analyticsBlocked": 0
+}

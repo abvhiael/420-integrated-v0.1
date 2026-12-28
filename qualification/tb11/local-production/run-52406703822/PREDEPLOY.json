@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "deployment": "5f485156-a9a5-4585-99f5-64898c739817",
+  "url": "https://5f485156.bonggoggles.pages.dev",
+  "source": "27c946e06c1460521170b56581beb86ea7b78e3e",
+  "domains": [
+    "bonggoggles.pages.dev",
+    "bonggoggles.420integrated.org"
+  ],
+  "productionBranch": "main",
+  "environmentNames": [
+    "BG_ACCOUNT_SOCIAL_ACTIVATION",
+    "BG_BACKGAMMON_ACTIVATION",
+    "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+    "BG_GO_ACTIVATION",
+    "BG_HEARTS_ACTIVATION",
+    "BG_HEARTS_RELEASE_AUTHORIZATION",
+    "BG_SOCIAL_API_URL",
+    "NODE_VERSION"
+  ],
+  "kind": "baseline",
+  "priorDeployment": "5f485156-a9a5-4585-99f5-64898c739817",
+  "sourceCompatible": true,
+  "packageWitnesses": [
+    "core/classics.js",
+    "core/classics-ui.js",
+    "core/games-ui.js",
+    "core/tarabish-release.js",
+    "runtime-config.json",
+    "core/potopoly-board.js",
+    "core/potopoly-dice.js",
+    "core/potopoly-local-ui.js",
+    "core/potopoly-table.css",
+    "core/canasta-release.js",
+    "assets/games/tarabish/asset-manifest.json"
+  ],
+  "productionMultiplayer": false
+}

@@ -78,9 +78,15 @@ export function createCanonicalReadAdapters420(config,options,origins,{fetcher=f
   const at=Number(BigInt(tip.timestamp))*1000,now=clock();
   if(!Number.isSafeInteger(at)||at>now+30000||now-at>120000)fail("STALE_AUTHORITY");
   const block={blockHash:tip.hash,requireCanonical:true};
-  const code=await rpc("eth_getCode",[anchor.ref,block]);
-  if(typeof code!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(code)||keccak256(Buffer.from(code.slice(2),"hex"))!==anchor.runtimeCodeHash)fail();
-  const finalized=await rpc("eth_getBlockByHash",[anchor.sourceCheckpoint,false]);
+  const [code,registryCode,finalized,service,profile,approved]=await Promise.all([
+   rpc("eth_getCode",[anchor.ref,block]),rpc("eth_getCode",[config.registry,block]),rpc("eth_getBlockByHash",[anchor.sourceCheckpoint,false]),
+   call(config.registry,"getService(bytes32)",keccak256(Buffer.from(anchor.id)).slice(2),block),
+   call(config.registry,"getRegistrationProfile(bytes32,uint32)",keccak256(Buffer.from(anchor.id)).slice(2)+word(anchor.version),block),
+   call(config.registry,"isGenesisCanonicalServiceId(bytes32)",keccak256(Buffer.from(anchor.id)).slice(2),block)
+  ]);
+  if(typeof code!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(code)||keccak256(Buffer.from(code.slice(2),"hex"))!==anchor.runtimeCodeHash||typeof registryCode!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(registryCode)||keccak256(Buffer.from(registryCode.slice(2),"hex"))!==options.registryCodeHash)fail();
+  const [location,codeHash,,version,activated,active]=decode(service,6),registration=decode(profile,4);
+  if(location!==address(anchor.ref)||"0x"+codeHash!==anchor.runtimeCodeHash||version!==word(anchor.version)||BigInt("0x"+activated)===0n||active!==word(1)||"0x"+registration[3]!==anchor.commitment||!bool(decode(approved,1)[0]))fail();
   if(finalized?.hash!==anchor.sourceCheckpoint||typeof finalized.number!=="string"||!/^0x[0-9a-f]+$/.test(finalized.number)||BigInt(tip.number)<BigInt(finalized.number))fail();
   return block;
  }
@@ -92,14 +98,10 @@ export function createCanonicalReadAdapters420(config,options,origins,{fetcher=f
   const f=await anchor("smartAccounts"),latest=await current(f);
   const args=message.slice(2)+word(64)+word(65)+proof.signature.slice(2).padEnd(192,"0");
   const validate=async block=>{
-   const predicted=decode(await call(f.ref,"getAddress(address,address,bytes32)",address(proof.initialOwner)+address(proof.recoveryAuthority)+hash(proof.salt),block),1)[0];
-   if(predicted!==address(proof.account))return false;
-   const code=await rpc("eth_getCode",[proof.account,block]);if(typeof code!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(code))return false;
-   const epoch=decode(await call(proof.account,"authorizationEpoch()","",block),1)[0];
-   if(epoch!==word(proof.epoch))return false;
-   return decode(await call(proof.account,"isValidSignature(bytes32,bytes)",args,block),1)[0]==="1626ba7e"+"0".repeat(56);
+   const [predicted,code,epoch,signature]=await Promise.all([call(f.ref,"getAddress(address,address,bytes32)",address(proof.initialOwner)+address(proof.recoveryAuthority)+hash(proof.salt),block),rpc("eth_getCode",[proof.account,block]),call(proof.account,"authorizationEpoch()","",block),call(proof.account,"isValidSignature(bytes32,bytes)",args,block)]);
+   return decode(predicted,1)[0]===address(proof.account)&&typeof code==="string"&&/^0x(?:[0-9a-f]{2})+$/.test(code)&&decode(epoch,1)[0]===word(proof.epoch)&&decode(signature,1)[0]==="1626ba7e"+"0".repeat(56);
   };
-  if(!await validate(f.block)||latest.blockHash!==f.block.blockHash&&!await validate(latest)||proof.expiresAt<=clock())return null;
+  if(!(await Promise.all([validate(f.block),latest.blockHash===f.block.blockHash?true:validate(latest)])).every(Boolean)||proof.expiresAt<=clock())return null;
   return Object.freeze({actorRef:proof.account,authorized:true,audience:config.serviceId,authorizationRef:"hzwallet:"+message.slice(2),expiresAt:proof.expiresAt,materialDigest,sourceCheckpoint:f.sourceCheckpoint});
  }
  // Credential predicate only, not unique-person or ballot-nullifier eligibility.

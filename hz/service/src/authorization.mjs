@@ -3,6 +3,7 @@
 import {createHmac} from "node:crypto";
 import {digest420} from "../../generate/src/schema.js";
 import {routeTable} from "./host.mjs";
+import {authorizationMaterial} from "./domains.mjs";
 import {ComputeMarketGenerationProvider420} from "../../generate/src/compute-adapter.js";
 const deny=()=>{throw Object.assign(Error("FORBIDDEN"),{status:403,code:"FORBIDDEN"})};
 const need=(o,k)=>{if(typeof o?.[k]!=="function")throw Error("AUTHORITY_REQUIRED:"+k);return o[k].bind(o)};
@@ -45,7 +46,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   if(!fresh(entry))deny();
   const expected=sessionDigest420(config,entry.materialDigest,entry.action,entry.identity);
   const a=await verify(entry.proof,expected);
-  if(!a||a.authorized!==true||a.actorRef!==entry.proof.account||a.audience!==config.serviceId||a.materialDigest!==expected||a.expiresAt!==entry.expiresAt||!ref(a.authorizationRef)||!fresh(entry))deny();
+  if(!a||a.authorized!==true||a.actorRef!==entry.proof.account||a.audience!==config.serviceId||a.materialDigest!==expected||a.expiresAt!==entry.expiresAt||!ref(a.authorizationRef)||!hash(a.sourceCheckpoint)||!fresh(entry))deny();
   const policy=policies.get(entry.action);
   if(policy){
    if(!entry.identity)deny();
@@ -71,6 +72,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   async authenticate(req){
    if(req.chainId!==config.chainId||req.networkId!==config.networkId||req.audience!==config.serviceId||req.capabilityRef!==null)deny();
    const action=req.domain+":"+req.operation;
+   if(!ref(req.resourceRef)||digest420(authorizationMaterial(req,config))!==req.materialDigest)deny();
    return authenticateMaterial(req.token,action,req.materialDigest,req.resourceRef);
   },
   async assertActor(actor,{domain,operation,materialDigest}){
@@ -89,10 +91,12 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   verifySession({actor,scope,resource,proof,expiry,audience}){const e=actors.get(proof);return Boolean(fresh(e)&&proof.actorRef===actor&&e.action===scope&&proof.expiresAt===expiry&&audience==="420hz"&&resource===proof.resourceRef)},
   async authorizeTransaction(ctx,plan,request){
    if(!ctx||!addr(ctx.actorRef)||ctx.domain!=="generation"||!["submit","cancel"].includes(ctx.operation)||!digest(ctx.materialDigest)||!plan||String(plan.chainId)!==String(config.chainId)||!ref(plan.operationId))deny();
+   const planDigest=digest420(plan);
    // The approved wallet transport returns an owner signature over the exact
    // typed plan and reference, not an unverified authorization assertion.
    const signed=await request(Object.freeze({actorRef:ctx.actorRef,audience:config.serviceId,chainId:config.chainId,networkId:config.networkId,operation:ctx.operation,resourceRef:ctx.resourceRef,materialDigest:ctx.materialDigest,plan:structuredClone(plan)}));
    if(!exact(signed,["authorizationRef","proof"])||!ref(signed.authorizationRef)||!exact(signed.proof,proofFields)||signed.proof.account!==ctx.actorRef)deny();
+   if(digest420(plan)!==planDigest)deny();
    const expected=transactionDigest420(config,ctx,plan,signed.authorizationRef),a=await verify(signed.proof,expected);
    if(!a||a.authorized!==true||a.actorRef!==ctx.actorRef||a.audience!==config.serviceId||a.materialDigest!==expected||a.expiresAt!==signed.proof.expiresAt||a.expiresAt<=clock())deny();
    return signed.authorizationRef;

@@ -1,0 +1,90 @@
+name: HZ-R11 isolated native Creative publication qualification
+on:
+  push:
+    branches: [qualification/hz-r11-publication]
+    paths: ['.github/workflows/hz-r11-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            contracts/src
+            contracts/foundry.toml
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            hz/service
+            hz/generate/src
+            hz/generate/package.json
+            hz/config
+            services/420ai-provider
+            wallet/web/core
+            wallet/web/package.json
+          sparse-checkout-cone-mode: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact source and affected service syntax
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+          npm --prefix hz/service run build | tee evidence/build.txt
+          node --check hz/service/test/r11-native-creative-fixture.mjs
+      - name: Compile exact Creative and Wallet contract closure
+        working-directory: contracts
+        run: |
+          set -o pipefail
+          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/ContributorRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/accounts/SmartAccount420.sol src/system/CapabilityRegistry420.sol 2>&1 | tee ../evidence/compile.txt
+      - name: Actual Creative deployment and affected publication recovery only
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r11-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
+          node --test --test-name-pattern='R11 native Creative publication' hz/service/test/postgres-runtime.test.mjs | tee evidence/native.txt
+          grep -F '# pass 1' evidence/native.txt
+          grep -F '# fail 0' evidence/native.txt
+      - name: Affected route dispatch and historical publication journal only
+        if: success()
+        run: |
+          set -o pipefail
+          node --test --test-name-pattern='every host route|actual HTTP listener|R07 publication journal|unauthorized and structurally invalid effects' hz/service/test/domains.test.mjs hz/service/test/host.test.mjs hz/service/test/postgres-runtime.test.mjs | tee evidence/routes.txt
+      - name: Seal exact qualification evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r11-publication-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

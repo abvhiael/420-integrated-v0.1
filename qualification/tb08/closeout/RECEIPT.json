@@ -1,0 +1,474 @@
+{
+  "milestone": "TB-08",
+  "status": "QUALIFIED_AND_CLOSED",
+  "pr": 1883,
+  "qualifiedPRHead": "74a320ad8dea2de895bc783b4273f96df130fee2",
+  "mergeCommit": "1a6f892cb759623fd2d0cec442ff308385c08fe0",
+  "mergeParent": "0b20495d691553ddccce8890483c71539f9f6088",
+  "mergeVerified": true,
+  "mergedPathsVerified": 91,
+  "mergedPathBlobs": [
+    {
+      "path": ".github/workflows/auth-8-wallet-independent-social.yml",
+      "sha": "31327c379c20f3b5a29ee3b0e89d356f1b7da19c"
+    },
+    {
+      "path": ".github/workflows/bc-0-12-classics-qualification.yml",
+      "sha": "5a43a95d5d78506cac24b9ea2c19c9d2e0deea91"
+    },
+    {
+      "path": ".github/workflows/bc-0-5-classic-rooms.yml",
+      "sha": "93dd4e33b82b7fe2611cab668d34416e025ed1ca"
+    },
+    {
+      "path": ".github/workflows/bc-1-1-cribbage-rules.yml",
+      "sha": "0b0fbf0d4da13a9655f7b70286799a5f4c05fe96"
+    },
+    {
+      "path": ".github/workflows/bc-1-2-cribbage-engine.yml",
+      "sha": "0aa2e2187198ae82fa293ad7ee772ffd8c8c1d3d"
+    },
+    {
+      "path": ".github/workflows/bc-1-3-cribbage-bots.yml",
+      "sha": "ed9c8a163ff3fafba4926e9f62b964e8c660e21d"
+    },
+    {
+      "path": ".github/workflows/bc-1-4-cribbage-frontend.yml",
+      "sha": "70a96326d490ce22bb3cb20d42db76c3e1dec5fa"
+    },
+    {
+      "path": ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+      "sha": "0f2e9d10e596c02c83ff1a14ae484da5c52e30e0"
+    },
+    {
+      "path": ".github/workflows/bc-1-6-cribbage-social.yml",
+      "sha": "451d5d542a2af2392359d8f842a379ddb5ef5ffd"
+    },
+    {
+      "path": ".github/workflows/bc-1-7-cribbage-qualification.yml",
+      "sha": "cc2ba41c962188509b7dcfb7f0bf6083e9012535"
+    },
+    {
+      "path": ".github/workflows/bc-1-8-public-target.yml",
+      "sha": "5073a164dba69dde188d3403cbdbb1801f90e1dc"
+    },
+    {
+      "path": ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+      "sha": "fe03ddb09cab4b500362439f2f8119dd9bbcf0f7"
+    },
+    {
+      "path": ".github/workflows/bc-2-2-labyrinth-engine.yml",
+      "sha": "aa34b38562c4c30dd5bbfdc19020fe1241f3537d"
+    },
+    {
+      "path": ".github/workflows/bc-2-3-labyrinth-bots.yml",
+      "sha": "ecba5d58ce0f19260e593839125bf0f7e858e6b7"
+    },
+    {
+      "path": ".github/workflows/bc-2-4-labyrinth-ui.yml",
+      "sha": "83c21af715466f8e47e544d3b183f77d3abb2f67"
+    },
+    {
+      "path": ".github/workflows/bc-2-5-labyrinth-multiplayer.yml",
+      "sha": "438924956d6b4c54700c8f3a6b1ddc6156ec5f89"
+    },
+    {
+      "path": ".github/workflows/bc-2-6-labyrinth-social.yml",
+      "sha": "fd7d9e50b5d2010fb7ee2e8f11e7478192c232c0"
+    },
+    {
+      "path": ".github/workflows/bc-2-7-labyrinth-final.yml",
+      "sha": "28c9993a316fc445f639de955474aeb753dd14c2"
+    },
+    {
+      "path": ".github/workflows/bc-3-3-chess-bots.yml",
+      "sha": "97f38e127e3b6131305b207037afd3a15c536b43"
+    },
+    {
+      "path": ".github/workflows/bc-3-4-chess-ui.yml",
+      "sha": "a1e904b5f6ed88b717a71bb248928b5d38f55b0e"
+    },
+    {
+      "path": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+      "sha": "0b65d080b5cd72d859b8c6904e0e057719a68258"
+    },
+    {
+      "path": ".github/workflows/bc-3-6-chess-history.yml",
+      "sha": "fa832e217ae371c592e8ea003d956f34a59f1c5a"
+    },
+    {
+      "path": ".github/workflows/bc-3-7-chess-adversarial.yml",
+      "sha": "1902075cda1394505b61c5734bbd071e039e0127"
+    },
+    {
+      "path": ".github/workflows/bc-4-2-word-salad.yml",
+      "sha": "f6267ea221c80005cb5462d53a339a38b4c86beb"
+    },
+    {
+      "path": ".github/workflows/bc-4-4-2-browser.yml",
+      "sha": "6a5cca37eb89c462c75ffe9649655b06802e6de7"
+    },
+    {
+      "path": ".github/workflows/bg-backgammon-qualification.yml",
+      "sha": "e8b4c7fe3e14315c2ec0a15e4530c53048ed3d35"
+    },
+    {
+      "path": ".github/workflows/bg-cribbage-catalogue-logos.yml",
+      "sha": "4ee468b32e95e0380ef8ec99fc5634a5afdf9f70"
+    },
+    {
+      "path": ".github/workflows/bong-goggles-games.yml",
+      "sha": "be2d23480fcf7b98a8597db4d7934aa196e3231e"
+    },
+    {
+      "path": ".github/workflows/bong-goggles-media.yml",
+      "sha": "f23bc8de539fa1da918e0e518529743714c1f26a"
+    },
+    {
+      "path": ".github/workflows/bong-goggles-web.yml",
+      "sha": "8e90f4203ab4711e39a0e5d83e6f29a7a18ceb88"
+    },
+    {
+      "path": ".github/workflows/bonggoggles-memory-qualification.yml",
+      "sha": "6dfdce96894c858169e0a1d98daa2203061eaff3"
+    },
+    {
+      "path": ".github/workflows/ccc-account-multiplayer.yml",
+      "sha": "366a3b4895479883282a7612e99294a504b50a41"
+    },
+    {
+      "path": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+      "sha": "3346b5f7a04dd9bd76dd3c34b85a2fc8a9d102cf"
+    },
+    {
+      "path": ".github/workflows/ce6-crazy-eights-release.yml",
+      "sha": "62965b68b43063c397375a037b13ec531ecc26fc"
+    },
+    {
+      "path": ".github/workflows/ck-2-1-checkers-rules.yml",
+      "sha": "5b933f83441f096d9b2c1f384fcf719abd879177"
+    },
+    {
+      "path": ".github/workflows/ck-4-2-checkers-players.yml",
+      "sha": "9157241be4cd94334252393d22ffc2d33388e574"
+    },
+    {
+      "path": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+      "sha": "a1516f0e6ffd4f55845f38580ffc46f29282573e"
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+      "sha": "e7e182f33cb1cf9c6136302d422b3db07365acd9"
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-security-qualification.yml",
+      "sha": "33fe3e2ef33ce4387801d9965705a661ccab7d15"
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-ui-qualification.yml",
+      "sha": "89a64187d3e9a04959506c53137d443950032168"
+    },
+    {
+      "path": ".github/workflows/eu5-euchre-local.yml",
+      "sha": "b3aeab0a1e8907a4ec8803921df02ebc038f24ca"
+    },
+    {
+      "path": ".github/workflows/eu6-euchre-multiplayer.yml",
+      "sha": "c88db25179a9d84904d86e209a845c9a06a26be9"
+    },
+    {
+      "path": ".github/workflows/eu8-euchre-security.yml",
+      "sha": "043b76b6366b487d792a0d4c87a042824da2e3f2"
+    },
+    {
+      "path": ".github/workflows/eu9-euchre-performance.yml",
+      "sha": "6696deaa0be1326e5a3dd3f63a533d803c0e7f25"
+    },
+    {
+      "path": ".github/workflows/gf6-authoritative.yml",
+      "sha": "7c30e833f89c66f92ce45672bee9a92a5991547b"
+    },
+    {
+      "path": ".github/workflows/gf7-lifecycle.yml",
+      "sha": "3b1caa03a21669b97aab8d0f04e307227fcf7b44"
+    },
+    {
+      "path": ".github/workflows/gf8-go-fish-security.yml",
+      "sha": "6c26f8b3bc30ac1c12c600c8a1d0e65618e43dc5"
+    },
+    {
+      "path": ".github/workflows/hz-r02-resource-scope.yml",
+      "sha": "f148118781ed88ab0c08334681f4eb8877421610"
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "sha": "9826cb65d60335ca9fdcd7feaea67c7b46b8c2dc"
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "sha": "cade27cb0f6e4e53e283455d22ac821e46118655"
+    },
+    {
+      "path": ".github/workflows/rs2-rollin-stoned-artwork.yml",
+      "sha": "fbb2ab1ce947cd3e1dd4fde42ccbdc12be758211"
+    },
+    {
+      "path": ".github/workflows/rs6-authoritative.yml",
+      "sha": "b996bf6c0b942ca2a99e04f4dfbc00572e10764a"
+    },
+    {
+      "path": ".github/workflows/rs7-completed-statistics.yml",
+      "sha": "2c531744febe89e6ca1f73eabdca420763f33581"
+    },
+    {
+      "path": ".github/workflows/rs7-lifecycle.yml",
+      "sha": "0096ea8fb1bfcac90696fd7b5c347f42d2364e29"
+    },
+    {
+      "path": ".github/workflows/rs9-security-capacity.yml",
+      "sha": "8030bcb61aee6190e1508ca61601b6dd31e336e5"
+    },
+    {
+      "path": ".github/workflows/tb08-closeout-scope.yml",
+      "sha": "32e605a5bad16215796e640d7ee3f2fa2a82cd68"
+    },
+    {
+      "path": "bong-goggles/web/core/classics-ui.js",
+      "sha": "0e993e3714dce62f414ae661ba50f0d8b94c0fc1"
+    },
+    {
+      "path": "bong-goggles/web/core/classics.js",
+      "sha": "5c2c1ba602c86d38e69898d904bd828a358b1258"
+    },
+    {
+      "path": "bong-goggles/web/core/games-ui.js",
+      "sha": "f479683abfe7ca6b71ce15b978fad93754ce0492"
+    },
+    {
+      "path": "bong-goggles/web/core/tarabish-online-entry.js",
+      "sha": "dfc401a9547e13112a7ac92a9cfb066d03f68307"
+    },
+    {
+      "path": "bong-goggles/web/core/tarabish-online.css",
+      "sha": "c552b313956698af4a6f226fd156ce5ba457013d"
+    },
+    {
+      "path": "bong-goggles/web/core/tarabish-online.js",
+      "sha": "a79bf0061b6ac7a3cf6a607bd4994e4ac1f5d0b4"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-tb08-browser.mjs",
+      "sha": "ffaa855d766b3b0b6688dbd9531354551a4a8d25"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-tb08-publication.mjs",
+      "sha": "778d43ce67cbe8a7a8c51270c534398abbe9a102"
+    },
+    {
+      "path": "bong-goggles/web/scripts/tarabish-local-publish.mjs",
+      "sha": "ef1a19b7d27bd551a8c1cccceb68b4552e7782e0"
+    },
+    {
+      "path": "cmd/bong-goggles-social/main.go",
+      "sha": "1471f83a03e4911618a62d85c83be46c1d3ee3ff"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "sha": "7fee7af06bcaf59cb703cc1a42053f28f0ea7da3"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "sha": "d3eec32ae1b15a79ebcb1853f26090681ec39438"
+    },
+    {
+      "path": "docs/games/classics/TB-02-RULES.md",
+      "sha": "38aa9e6ed5fd65472dd4af95c67ff3cdf4d7ba09"
+    },
+    {
+      "path": "docs/games/classics/TB-08-SOCIAL.md",
+      "sha": "103313e0915537353e1d57f3cfd0cbde2dc525e7"
+    },
+    {
+      "path": "packages/tarabish/tabletop/online.html",
+      "sha": "22a221c83ecfa10472fd79bbad0150c042ae1f7c"
+    },
+    {
+      "path": "qualification/tb08/final/browser.zip",
+      "sha": "cfe8651326752f1949c9202d8981c39531d1138d"
+    },
+    {
+      "path": "qualification/tb08/final/PR-SCOPE-INVENTORY.json",
+      "sha": "6bdb1bab42e39b6e9570bf2d9fb433964a10aea3"
+    },
+    {
+      "path": "qualification/tb08/final/RECEIPT.json",
+      "sha": "6c1bd67f3bfccf9428d923691cd8594dd85f08c4"
+    },
+    {
+      "path": "qualification/tb08/final/social.zip",
+      "sha": "ec6eb257aecd8159a493d5de1d036ade997da2ce"
+    },
+    {
+      "path": "qualification/tb08/original/browser.zip",
+      "sha": "e28c8445116feb7a59437cdbeb8bed8e7eb264af"
+    },
+    {
+      "path": "qualification/tb08/original/RECEIPT.json",
+      "sha": "3896b18fafa10e3410acccfd521fbcfb209d6058"
+    },
+    {
+      "path": "qualification/tb08/original/social.zip",
+      "sha": "229746c7f2a313630db532412b3746e1d3ca20ec"
+    },
+    {
+      "path": "qualification/tb08/verify-closeout.py",
+      "sha": "11c0a55fc17597551f4af09d374e102f0b744aca"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_room_chat.go",
+      "sha": "f9046f7dac75c44f5d63e6223038af9b2714a866"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rooms_http.go",
+      "sha": "68765c801b8928017785d3e104f2d5935d610baf"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_sessions_http.go",
+      "sha": "6cb701e8e5c24e4c59f7d2bb56069a913e4bae18"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish_chat.go",
+      "sha": "4d0b7b1cb65ef9dc81255b2e37738edf138f3109"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish_history_test.go",
+      "sha": "5b70eaa4393d17082aaed654331ca5daa2cb4fd8"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish_history.go",
+      "sha": "bc6c0418ab9f7a8ab780f22acdf6fb3f9a1c3418"
+    },
+    {
+      "path": "services/bong-goggles-account-social/http.go",
+      "sha": "9846887a9eb6f99fe1686495bdd4f943f780ecae"
+    },
+    {
+      "path": "services/bong-goggles-account-social/migrations/032_tarabish_social.sql",
+      "sha": "2211fd5b48dca33bc586fb462b60c48d795cc78f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/README.md",
+      "sha": "47c9f558d024085ed9822bd2309f0d8ce382f7cf"
+    },
+    {
+      "path": "services/bong-goggles-account-social/store.go",
+      "sha": "aeee51e0d7734897bba9015ad5d781e562afc67d"
+    },
+    {
+      "path": "services/bong-goggles-account-social/tb08_browser_integration_test.go",
+      "sha": "fe25da5da66b838b2d9252aefd7530646199f74b"
+    },
+    {
+      "path": "services/bong-goggles-account-social/tb08_social_integration_test.go",
+      "sha": "b304fa7fa7d8a110169344db9e58ca4e25f3b4b4"
+    }
+  ],
+  "integrationReceipt": "qualification/tb08/closeout/PR-INTEGRATION.json",
+  "integrationReceiptBlob": "bb541338fd5c3f0f4cfe09262de77c8ca9bbe223",
+  "integrationReceiptComment": 8158966942,
+  "passed": 4,
+  "skippedWorkflows": 52,
+  "skippedJobs": 293,
+  "failedGitHubActions": 0,
+  "documentationRun": 52345454093,
+  "originalAndCorrectiveEvidence": {
+    "path": "qualification/tb08/final/RECEIPT.json",
+    "blob": "6c1bd67f3bfccf9428d923691cd8594dd85f08c4",
+    "record": {
+      "milestone": "TB-08",
+      "status": "QUALIFIED_INTEGRATION_PENDING",
+      "artifacts": [
+        {
+          "path": "qualification/tb08/original/social.zip",
+          "artifact": 18032927554,
+          "run": 52254321303,
+          "source": "9b83acff27a86cd2ae5c1d8ebac35a46a8c4f601",
+          "sha256": "f4375f99a41e5206308435d93f284c307349a4a050af819bc3b2a078b3b1acdc",
+          "gitBlob": "229746c7f2a313630db532412b3746e1d3ca20ec",
+          "bytes": 1302,
+          "members": {
+            "SOURCE": "c45533167841e2f1e7a1ad41f50f47a0343a5910fd35facb417ed97ad9276a99",
+            "changed-paths.txt": "2c920aa47c83545ceda7266f56ba925e28db29bbc7178367f32ea23ff6110957",
+            "social.log": "495f91ee7b941f818a2b0a8ea1754ab0df8ac8fd7e90140a7086b9a7298d9bdc"
+          }
+        },
+        {
+          "path": "qualification/tb08/original/browser.zip",
+          "artifact": 18033621184,
+          "run": 52254321303,
+          "source": "9b83acff27a86cd2ae5c1d8ebac35a46a8c4f601",
+          "sha256": "4c976a0cfe317115443ca386ef5840c3874070968ff01f12257ea963fb9cb750",
+          "gitBlob": "e28c8445116feb7a59437cdbeb8bed8e7eb264af",
+          "bytes": 1415,
+          "members": {
+            "SOURCE": "c45533167841e2f1e7a1ad41f50f47a0343a5910fd35facb417ed97ad9276a99",
+            "browser.log": "fdf051383331e03312aed23e26639d4a30f068733e3393e2c1a203cde3c7d369",
+            "publication.log": "9a909a39fc177bc594b2f163bc6d64c5aedf7bdf0341483e65c25f571f41682b"
+          }
+        },
+        {
+          "path": "qualification/tb08/final/social.zip",
+          "artifact": 18066993142,
+          "run": 52336862871,
+          "source": "c62a4d9d46a8b30e4eb94e5626b890b20afc1c82",
+          "sha256": "e545daebaeeaa529dddc2fe2c5d39b69894072a94595527f19393d34d7ada636",
+          "gitBlob": "ec6eb257aecd8159a493d5de1d036ade997da2ce",
+          "bytes": 1281,
+          "members": {
+            "SOURCE": "b5cf9ae05359188e0bd9c61206932ca64e5bb70c57c934c2635ca596ef343a60",
+            "changed-paths.txt": "6b4b76c75f9deea816e875e5b65c330418efadd55504f7bdf3f7f3c5d77801f6",
+            "social.log": "ded27f1d21f261240bd77b8af697cad7f773c016fac74698c99f950811d9da84"
+          }
+        },
+        {
+          "path": "qualification/tb08/final/browser.zip",
+          "artifact": 18068860060,
+          "run": 52336862871,
+          "source": "c62a4d9d46a8b30e4eb94e5626b890b20afc1c82",
+          "sha256": "0b9fd125abca5092821f5fa561428a335403d752895a46464e0098093906d882",
+          "gitBlob": "cfe8651326752f1949c9202d8981c39531d1138d",
+          "bytes": 373726,
+          "members": {
+            "SOURCE": "b5cf9ae05359188e0bd9c61206932ca64e5bb70c57c934c2635ca596ef343a60",
+            "browser.log": "dfc447ff79802ab49ac1ad13d8ea4497f6f33ff7ce708a0f21ba5d7b5a0a3e9d",
+            "online-mobile.png": "4063304eabe97d12ab89d0ddab8fa23ee47c2f717f7d4ba30e2c860818b14fc1",
+            "retained-publication.txt": "b17e02d2341dafff6f6c5f97148d097e915a299532ae5da9654556fb2fe947c1"
+          }
+        }
+      ],
+      "retainedPasses": [
+        "compile",
+        "settled statistics",
+        "restricted publication"
+      ],
+      "correctiveTests": [
+        "TestTB08SocialHistoryModeration",
+        "TestTB08ModerationGrants",
+        "TestTB08BrowserRestrictedSocial"
+      ],
+      "commands": 190,
+      "settledHands": 4,
+      "unrelatedCCCExcluded": 52336862891,
+      "productionActivated": false
+    }
+  },
+  "productionActivated": false,
+  "parentMilestone": "BC-18",
+  "parentStatus": "OPEN",
+  "remainingMilestones": [
+    "TB-09",
+    "TB-10",
+    "TB-11"
+  ],
+  "disposition": "Administrative closure only; no repeated functional qualification; four nonrequired unrelated Cloudflare failures documented."
+}

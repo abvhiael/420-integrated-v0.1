@@ -1,0 +1,130 @@
+name: TB-05 isolated Tarabish tabletop qualification
+on:
+  push:
+    branches: [implementation/tb-05-tabletop]
+    paths: ['.github/workflows/tb05-tabletop.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    if: github.repository == 'abvhiael/420-integrated-v0.1'
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            packages/tarabish
+            bong-goggles/web/assets/games/tarabish
+            bong-goggles/web/core/tarabish-art.js
+            bong-goggles/web/scripts/tarabish-art-publish.mjs
+            bong-goggles/web/scripts/tarabish-card-repair.mjs
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+            docs/games/classics/TB-05-TABLETOP.md
+            .github/workflows/tb05-tabletop.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact isolated source and unchanged engine, AI and approved artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tb05-evidence"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only 813d605f8382a6b51faf40f6149e4ea89f6bc877 HEAD > "$RUNNER_TEMP/tb05-evidence/scope.txt"
+          python3 - <<'PY'
+          import os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'],'tb05-evidence','scope.txt')
+          assert set(p.read_text().splitlines())=={'.github/workflows/tb05-tabletop.yml','docs/games/classics/TB-05-TABLETOP.md','packages/tarabish/tabletop/index.html','packages/tarabish/tabletop/table.css','packages/tarabish/tabletop/entry.mjs','packages/tarabish/tabletop/table.mjs','packages/tarabish/tabletop/stage.mjs','packages/tarabish/testdata/verify-tb05.mjs'}
+          PY
+          git diff --exit-code 813d605f8382a6b51faf40f6149e4ea89f6bc877 HEAD -- packages/tarabish/engine.go packages/tarabish/engine.mjs packages/tarabish/ai.mjs bong-goggles/web
+          git rev-parse HEAD > "$RUNNER_TEMP/tb05-evidence/SOURCE"
+          git ls-tree -r HEAD -- packages/tarabish bong-goggles/web/assets/games/tarabish docs/games/classics/TB-05-TABLETOP.md > "$RUNNER_TEMP/tb05-evidence/source-blobs.txt"
+          for f in packages/tarabish/tabletop/*.mjs packages/tarabish/testdata/verify-tb05.mjs; do node --check "$f"; done
+      - name: Install pinned artwork and browser dependencies
+        run: |
+          npm ci --prefix bong-goggles/web --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/tb05-browser" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          "$RUNNER_TEMP/tb05-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Build isolated preview using corrected TB-01 art
+        run: |
+          set -euo pipefail
+          node packages/tarabish/tabletop/stage.mjs "$RUNNER_TEMP/tb05-stage" | tee "$RUNNER_TEMP/tb05-evidence/stage.json"
+      - name: Actual Chromium tabletop qualification
+        env:
+          TB05_PLAYWRIGHT: ${{ runner.temp }}/tb05-browser/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          node packages/tarabish/testdata/verify-tb05.mjs "$RUNNER_TEMP/tb05-stage" "$RUNNER_TEMP/tb05-evidence" | tee "$RUNNER_TEMP/tb05-evidence/browser.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tb05-evidence"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: tb05-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/tb05-evidence
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: qualification/tb05
+      - name: Independently verify and preserve original evidence ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          dest=qualification/tb05/final
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/original.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/tb05/final')
+          raw=(p/'original.zip').read_bytes()
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          assert sha(raw)==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'original.zip') as z:
+              assert z.testzip() is None
+              entries={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n not in entries and sha(z.read(n))==h,n
+                  entries[n]=h
+              assert set(entries)==set(z.namelist())-{'SHA256SUMS'}
+              assert z.read('SOURCE').decode().strip()==os.environ['GITHUB_SHA']
+              s=json.loads(z.read('BROWSER.json'))
+              assert s['status']=='PASS' and len(s['scenarios'])==5 and not s['browserErrors']
+              assert all(n in entries for n in s['screenshots'])
+              for n in ('SOURCE','source-blobs.txt','stage.json','BROWSER.json','SHA256SUMS'):
+                  (p/n).write_bytes(z.read(n))
+              (p/'RECEIPT.json').write_text(json.dumps({'milestone':'TB-05','source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'archiveSha256':sha(raw),'bytes':len(raw),'members':entries,'results':s,'status':'qualified; integration pending'},indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest"
+          git commit -m 'TB-05: preserve independently verified tabletop browser evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/tb-05-tabletop

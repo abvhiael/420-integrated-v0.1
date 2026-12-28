@@ -1,0 +1,65 @@
+name: HZ-R08 immutable qualification evidence archival
+on:
+  push:
+    branches: [ci/hz-r08-archive]
+    paths: ['.github/workflows/hz-r08-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Archive and independently verify original qualification artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, subprocess, zipfile
+          repo=os.environ["REPO"]
+          branch="qualification/hz-r08-authorization"
+          parent="d7518f8cbc85fed2eb48a9430b1f1587aa10ded7"
+          item={"source":"3bd5ea7c710363bc4e1b37d12f29fe11fba059db","run":52240858199,"job":161549755717,"artifact":18028076644,"sha256":"f7fa0ff29090e2a7638b17c62393065901bbab815df687291933c808b1d5fc66","passed":18,"failed":0,"internalChecksums":6,"sourceBlobs":75}
+          def api(path,method="GET",payload=None,raw=False):
+              args=["gh","api","--method",method,"repos/"+repo+path]
+              kwargs={}
+              if payload is not None:
+                  args+=["--input","-"]
+                  kwargs["input"]=json.dumps(payload).encode()
+              result=subprocess.check_output(args,**kwargs)
+              return result if raw else json.loads(result)
+          assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
+          tree=api("/git/commits/"+parent)["tree"]["sha"]
+          meta=api("/actions/artifacts/"+str(item["artifact"]))
+          assert meta["workflow_run"]["head_sha"]==item["source"] and meta["workflow_run"]["id"]==item["run"]
+          data=api("/actions/artifacts/"+str(item["artifact"])+"/zip",raw=True)
+          def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          assert hashlib.sha256(data).hexdigest()==item["sha256"]
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              assert z.read("source-sha.txt").decode().strip()==item["source"]
+              assert z.read("workflow-sha.txt").decode().strip()==item["source"]
+              checks=z.read("SHA256SUMS").decode().splitlines()
+              assert len(checks)==item["internalChecksums"]
+              for line in checks:
+                  h,n=line.split(maxsplit=1)
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+              assert len(z.read("source-blobs.txt").splitlines())==item["sourceBlobs"]
+              log=z.read("integration.txt").decode()
+              assert "# pass 18" in log and "# fail 0" in log and "# skipped 0" in log
+          stored=api("/git/blobs","POST",{"encoding":"base64","content":base64.b64encode(data).decode()})
+          assert stored["sha"]==blob(data)
+          item["gitBlob"]=stored["sha"]
+          p="qualification/"+item["source"]+"/"
+          elements=[{"path":p+"original.zip","mode":"100644","type":"blob","sha":stored["sha"]},{"path":p+"summary.json","mode":"100644","type":"blob","content":json.dumps(item,indent=2)+"\n"},{"path":p+"SHA256SUMS","mode":"100644","type":"blob","content":item["sha256"]+"  original.zip\n"}]
+          newtree=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
+          commit=api("/git/commits","POST",{"message":"Archive exact-source HZ-R08 authorization evidence [skip ci]","tree":newtree,"parents":[parent]})["sha"]
+          assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
+          assert api("/git/refs/heads/"+branch,"PATCH",{"sha":commit,"force":False})["object"]["sha"]==commit
+          got=api("/contents/"+p+"original.zip?ref="+commit)
+          raw=base64.b64decode(got["content"])
+          assert got["sha"]==item["gitBlob"] and blob(raw)==item["gitBlob"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          print("READBACK",item["run"],item["sha256"],item["gitBlob"])
+          print("ARCHIVE_COMMIT",commit)
+          PY

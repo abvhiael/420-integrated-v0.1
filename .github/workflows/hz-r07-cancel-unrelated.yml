@@ -1,0 +1,27 @@
+name: HZ-R07 cancel unrelated branch-creation verification
+on:
+  push:
+    branches: [ci/hz-r07-cancel-unrelated]
+    paths: ['.github/workflows/hz-r07-cancel-unrelated.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Cancel only the identified unrelated push run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          data="$(gh api "repos/$REPO/actions/runs/52238617525")"
+          jq -e '.head_sha=="3b09f2a70fa66e857e6abe641fa365fa3ca2a455" and .head_branch=="integration/hz-r07-persistence" and .event=="push" and .name=="Bong Goggles Web Verification"' <<< "$data" >/dev/null
+          if [[ "$(jq -r .status <<< "$data")" != completed ]]; then
+            gh api -X POST "repos/$REPO/actions/runs/52238617525/cancel"
+            echo 'Requested cancellation of 52238617525'
+          else
+            echo 'Run 52238617525 already completed'
+          fi

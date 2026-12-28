@@ -98,9 +98,23 @@
     {
       "id": "HZ-R05",
       "title": "Royalty accounting and economic settlement",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "78ed202a0fe428fbab61f5d8fb243382c6ff17ec",
+      "evidence": {
+        "archiveCommit": "c04d8aa14c9dd2814b87ab55ac1974926b81c4da",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/c04d8aa14c9dd2814b87ab55ac1974926b81c4da/qualification/78ed202a0fe428fbab61f5d8fb243382c6ff17ec",
+        "archiveReadbackFiles": 44,
+        "solidityPassed": 66,
+        "postgresPassed": 7,
+        "retainedRun": 52193702563,
+        "finalAcceptanceRun": 52197794595,
+        "scope": "Local native royalty, license payment, sealed playback epoch, deterministic streaming allocation, projection, refund/claim authority boundaries. Live payment, operator and canonical settlement integration remain gated."
+      },
+      "disposition": {
+        "compilerAndDiscovery": "Initial reserved identifier and testFail naming rejection corrected; all 22 unexecuted acceptance tests passed. 51 previously successful tests reused.",
+        "refund": "Atomic rollback for failed settlement; no Creative vault post-settlement clawback. Canonical 420Pay separately funded refund authority remains separate.",
+        "economic": "Historical ordered commitments and native royalty schedules retained; no unapproved Merkle payout scheme."
+      }
     },
     {
       "id": "HZ-R06",

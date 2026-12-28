@@ -14,7 +14,13 @@ on:
 permissions:
   contents: read
 jobs:
+  tb07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb07-closeout-scope.yml
   adversarial:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -80,6 +86,7 @@ jobs:
           path: qualification/rs9/
           if-no-files-found: error
   capacity:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:

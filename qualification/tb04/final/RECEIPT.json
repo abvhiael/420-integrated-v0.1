@@ -164,5 +164,130 @@
       22.03334865
     ]
   },
-  "status": "qualified; integration pending"
+  "status": "QUALIFIED_AND_CLOSED",
+  "integration": {
+    "pullRequest": 1871,
+    "mergeCommit": "17ccc7a5e0ae293cf80119db15c8c6ed0ba18360",
+    "mergedAt": "2026-12-28T02:21:58Z",
+    "qualifiedPRHead": "99bab088e244363a0faed931b2a0527bb0a2a776",
+    "packageReadback": {
+      "packages/tarabish/ai.mjs": "907d2169f647a832e83546fcee0a10fbcf6fa40c",
+      "packages/tarabish/engine.go": "9a309c15395c4c96c915f35e727e0d91bcdd8855",
+      "packages/tarabish/engine.mjs": "82c658e25a92e33842510aa1d2e76f7c7b723e1b",
+      "packages/tarabish/engine_test.go": "7af6bcb16ffbb63fcec9369d8e359d9c88648150",
+      "packages/tarabish/testdata/aggregate-tb04.mjs": "2a9e00c4f55477640df7e50054bd8268bc3092f1",
+      "packages/tarabish/testdata/tb02-contract.json": "1ad3e769e3490ef6cd873c789bbb98f8849170c1",
+      "packages/tarabish/testdata/tb02-spec-verification.json": "07a45f9946a529a045dc7e27d9235dbbec9da042",
+      "packages/tarabish/testdata/tb02-vectors.json": "998095706fd0c28df86cddc12df9fc438d0b4293",
+      "packages/tarabish/testdata/tb03-vectors.json": "e5b6b91fb11ab6d42c64a6cf0000da8e230f38dc",
+      "packages/tarabish/testdata/verify-tb02.mjs": "bf37037087e6d92f9db003f29db5f5744089fdf0",
+      "packages/tarabish/testdata/verify-tb03.mjs": "9b550ac9c9fd4a5ae809be42fa72eb8340871002",
+      "packages/tarabish/testdata/verify-tb04.mjs": "6a940e6726842e7fa158a6273651cc5767f38828"
+    },
+    "archiveGitBlob": "4206f772bd671f0f72b974d5629fda62177c90eb",
+    "correctiveLogGitBlob": "e0b3591ab378ed9689b1bd87aaac0f62e95c9a19",
+    "priorMergeableState": "unstable",
+    "mergeAccepted": true
+  },
+  "correctiveQualification": {
+    "run": 52207850562,
+    "source": "7326c9af681aeb600d0c1f601c11e5337afcb029",
+    "receipt": "qualification/tb04/score/RECEIPT.json",
+    "thresholdChecks": 4,
+    "matches": 36,
+    "hands": 182,
+    "rejections": 0,
+    "retainedBenchmarkHands": 10000
+  },
+  "documentation": {
+    "run": 52208194947,
+    "job": 161445566967,
+    "conclusion": "success",
+    "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52208194947",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Classify exact HSM-R02 documentation closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install documentation dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run documentation qualification",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 invariant evidence matrix",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 historical deployment package readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.15 release-candidate readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 deferred closeout migration",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.4 signed verdict provenance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.12 verifier phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "skippedScopeJobs": 21,
+    "retainedLogExcerpt": {
+      "path": "qualification/tb04/final/documentation-qualification.log",
+      "gitBlob": "86a4ae7ba1f57e996520b32e2466282a621469e4",
+      "scope": "Verbatim successful documentation qualification lines, not full runner log"
+    }
+  },
+  "closurePolicy": "Administrative documentation and evidence only; [skip ci] to avoid redundant qualification. No live publication claim."
 }

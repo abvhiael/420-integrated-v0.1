@@ -25,7 +25,7 @@ Run only the isolated package: `node packages/tarabish/testdata/verify-tb03.mjs 
 | Versioned transitions, privacy and atomic rejection | PASS — actual engine qualification |
 | Actual JavaScript and Go replay parity | PASS — independent exact-state replay |
 
-TB-04 computer opponents, TB-05 tabletop, TB-06 local integration, TB-07 multiplayer authority and TB-08–TB-11 remain separate. Tarabish remains planned/non-playable in the public catalogue.
+[TB-04 computer opponents](TB-04-AI.md) (qualified and closed), TB-05 tabletop, TB-06 local integration, TB-07 multiplayer authority and TB-08–TB-11 remain separate. Tarabish remains planned/non-playable in the public catalogue.
 
 ## Permanent qualification evidence
 
@@ -33,4 +33,4 @@ TB-04 computer opponents, TB-05 tabletop, TB-06 local integration, TB-07 multipl
 
 ## Final integration and closure
 
-[Documentation qualification #52203476518](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52203476518) passed on exact PR head `eeb3218303234ba3367052423194dac79b76b53e`; 21 unrelated scope jobs were skipped. [PR #1870](https://github.com/abvhiael/420-integrated-v0.1/pull/1870) merged at [996cdbf3](https://github.com/abvhiael/420-integrated-v0.1/commit/996cdbf32e2a8423eac1c3caf7bb19a179a43316). The nine package/testdata blob identities and original archive Git blob were independently read back from main. All six engine acceptance gates passed; all three applicable workflows (engine, archive, documentation) passed. [Final evidence receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb03/final/RECEIPT.json). This administrative closure changes documentation and evidence only; no gameplay release or live documentation publication is claimed. TB-04–TB-11 remain pending; BC-18 remains open.
+[Documentation qualification #52203476518](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52203476518) passed on exact PR head `eeb3218303234ba3367052423194dac79b76b53e`; 21 unrelated scope jobs were skipped. [PR #1870](https://github.com/abvhiael/420-integrated-v0.1/pull/1870) merged at [996cdbf3](https://github.com/abvhiael/420-integrated-v0.1/commit/996cdbf32e2a8423eac1c3caf7bb19a179a43316). The nine package/testdata blob identities and original archive Git blob were independently read back from main. All six engine acceptance gates passed; all three applicable workflows (engine, archive, documentation) passed. [Final evidence receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb03/final/RECEIPT.json). This administrative closure changes documentation and evidence only; no gameplay release or live documentation publication is claimed. At TB-03 closure, TB-04–TB-11 remained pending; BC-18 remained open.

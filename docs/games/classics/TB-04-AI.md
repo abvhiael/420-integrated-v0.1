@@ -1,6 +1,6 @@
 # TB-04 — Artificial intelligence and partnership strategy
 
-Status: AI QUALIFIED; repository integration pending. Dependency: [TB-03](TB-03-ENGINE.md).
+Status: QUALIFIED AND CLOSED — all three AI difficulty levels qualified and merged into main (PR #1871). Dependency: [TB-03](TB-03-ENGINE.md).
 
 ## Implementation
 The JavaScript module `packages/tarabish/ai.mjs` implements Easy, Medium and Hard as one observation-only policy interface. `chooseAction(seatProjection, seat, difficulty, memory, options)` returns a legal-action payload and updated per-seat public observation memory. The host constructs the normal TB-03 command and applies it through the authoritative engine. No direct authority-state input, opponent packet, hidden kitty or future deal is accepted. This module is used by future local and multiplayer hosts; Go host/service integration remains TB-07, not a second unqualified AI implementation. No UI, existing game, launch permission, engine or shared web package changes.
@@ -19,7 +19,7 @@ The scoped driver `packages/tarabish/testdata/verify-tb04.mjs` executes actual e
 | TB04-03 | PASS — correct manual run/Bella timing and independent declarations |
 | TB04-04 | PASS — hidden-information isolation, constrained inference and repeatable sampling |
 | TB04-05 | PASS — statistically differentiated paired performance; 10,000 hands |
-| TB04-06 | Qualification and evidence PASS; repository integration pending |
+| TB04-06 | PASS — bounded execution time, exact-source evidence and verified integration |
 
 TB-05 tabletop, TB-06 local sessions, TB-07 authoritative multiplayer, and later milestones remain separate. No release activation.
 
@@ -28,3 +28,7 @@ TB-05 tabletop, TB-06 local sessions, TB-07 authoritative multiplayer, and later
 [AI qualification #52207426225](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52207426225) passed: 10,000 paired hands, 360,000 plays, 475,713 accepted engine commands, zero rejected commands, 3,403 compulsory calls, 10,876 run announcements and revelations, 2,613 Bella declarations. 36,693 fixed assertions, 864 observation and sampled-holding checks, 140 differing Hard/Medium choices, and 36 complete matches passed. Each stronger tier had a strictly positive paired-deal 95% confidence interval for score advantage. Medium/Easy: 16.39 points [14.06,18.71], Hard/Medium: 17.42 [15.23,19.60], Hard/Easy: 33.84 [31.45,36.22]. Mean policy decision times Easy 0.019 ms, Medium 0.047 ms, Hard 1.064 ms; maximum measured Hard 29.744 ms. Original ZIP SHA-256 `984afbd149877ddebbbc37cf6ceba324cdb17fc3115eefeb3d33633c279dfa19`, all 31 member checksums verified during permanent archival. [Original archive](https://github.com/abvhiael/420-integrated-v0.1/tree/ab055ff0303e21e6c841620b775e7ede84892996/qualification/tb04/final).
 
 [Focused score correction #52207850562](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52207850562) passed on `7326c9af681aeb600d0c1f601c11e5337afcb029`: four explicit Easy threshold assertions, 36 complete matches (182 hands), zero rejected commands. The only runtime change is a coarse Easy calling-threshold adjustment at scores of at least 400. All original paired benchmarks begin 0–0; their decisions are unaffected. Exact delta and applicability verified by the corrective job. The missing archived score.log was reconstructed byte-for-byte from the retained JSON output and matched original SHA-256 `951c67bd132ee8ec6ea45851a44f257840cf2e10ec311b02483e6e08ece988a9` independently; no test rerun. [Corrective receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/f0872c274b0a9cb33ad8d425a6fba2da7734ee80/qualification/tb04/score/RECEIPT.json). Both dedicated temporary workflows are retained in commit history, not introduced as permanent shared CI triggers. Engine files unchanged; only documentation qualification applies to PR. No gameplay publication or Go host integration is claimed.
+
+## Final integration and closure
+
+[Documentation qualification #52208194947](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52208194947) passed on exact PR head `99bab088e244363a0faed931b2a0527bb0a2a776`; 21 unrelated scope jobs skipped. [PR #1871](https://github.com/abvhiael/420-integrated-v0.1/pull/1871) merged at [17ccc7a5](https://github.com/abvhiael/420-integrated-v0.1/commit/17ccc7a5e0ae293cf80119db15c8c6ed0ba18360). All 12 package and testdata blob identities, the original evidence ZIP and recovered corrective log Git blobs matched the retained identities on main. All six acceptance gates passed. [Final closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb04/final/RECEIPT.json). The 10,000-hand benchmark was not repeated. TB-05–TB-11 remain pending; BC-18 remains open and gameplay remains locked. Go host integration remains TB-07 scope. No live documentation or gameplay publication is claimed.

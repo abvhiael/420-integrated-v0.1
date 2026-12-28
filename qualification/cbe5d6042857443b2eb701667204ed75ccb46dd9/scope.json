@@ -1,0 +1,32 @@
+{
+  "pr": 1884,
+  "qualified_head": "cbe5d6042857443b2eb701667204ed75ccb46dd9",
+  "base_reviewed": "85b6f0960be3cc6b985819dda23ff5fb5c8ae84e",
+  "expected_workflow_ids": [
+    471893489
+  ],
+  "required_run_ids": [
+    52350746230
+  ],
+  "tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "live_import": "not qualified; intentionally skipped on pull_request; manual dispatch on main required",
+  "other_runs": [
+    {
+      "id": 52350746983,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52350746700,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success"
+    }
+  ],
+  "other_checks": "Five failed Workers Builds are unrelated to six importer-only files; no remediation or reruns. Main branch reported unprotected; repository ruleset disabled; protection endpoint not readable. Archive branch is not administratively protected.",
+  "base_review": "93 intervening files from original base, no overlap with importer files or qualification policy; changes concern other application/CI scopes.",
+  "artifacts_expected": [],
+  "source": "GitHub API original decoded job log and run/jobs/artifact response text"
+}

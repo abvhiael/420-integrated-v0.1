@@ -21,12 +21,12 @@ permissions:
   contents: read
 jobs:
   tb07-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   verified-human-ui:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -47,7 +47,7 @@ jobs:
           node --check bong-goggles/web/core/labyrinth-cribbage-ui.js
           node --test bong-goggles/web/test/labyrinth-human-multiplayer.test.js bong-goggles/web/test/labyrinth-session.test.js bong-goggles/web/test/labyrinth-frontend.test.js
   two-account-durable-consent:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     services:

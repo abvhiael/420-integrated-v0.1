@@ -1,5 +1,5 @@
 import {publishTarabishArt} from './tarabish-art-publish.mjs';
-import {publishTarabishLocal,TARABISH_RELEASE_EVIDENCE} from './tarabish-local-publish.mjs';
+import {publishTarabishLocal} from './tarabish-local-publish.mjs';
 import {publishCanastaArt,caPrintPath} from './canasta-art-publish.mjs';
 import {canastaRulesHTML} from '../core/canasta-rules.js';
 import {compactGoEngine} from './go-publication-code.mjs';

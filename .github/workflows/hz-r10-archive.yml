@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r10-retained"
-          parent="861735ec705b0af7dbdff3b6c8ad9df435d0965a"
-          source="cb41351b71f92375847b53dc0810a7044f17032f"
-          runid=52379229211
-          artifactid=18085247361
-          expected="b030937d830ccc1cc8fce2ad3b9bcaff0a9eaffa4503543b01a0fac5c781eddf"
+          parent="d4ed4992a44f6d67f33d509e7861108e555bbdaa"
+          source="771216976f94b4f15603da0c1d9c6742fdcf718b"
+          runid=52380446459
+          artifactid=18086490328
+          expected="8264d1a51de8614ae53039038f52a7812a4044d536d1d9c498aa60f113f3b77e"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -49,11 +49,10 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              for file,n in [("core.txt",33),("routes.txt",6),("postgres.txt",5),("browser.txt",1)]:
+              for file,n in [("resource.txt",1)]:
                   log=z.read(file).decode()
                   assert f"# pass {n}\n" in log and "# fail 0\n" in log
-              assert "ok 5 - R10 PostgreSQL actual provider bytes" in z.read("postgres.txt").decode()
-              assert "ok 1 - R10 authenticated Chromium Studio" in z.read("browser.txt").decode()
+              assert "ok 1 - R10 actual HTTPS Resource private retrieval" in z.read("resource.txt").decode()
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -65,7 +64,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":45,"failed":0,"scope":"actual PostgreSQL, actual provider bytes, isolated signed Resource transport fixture, Chromium desktop/tablet/mobile; no deployed Resource or Wallet authority assertion","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":0,"scope":"actual HTTPS private retrieval, independently signed approved v1 upload and deletion fixtures; no deployed Resource authority assertion","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R10: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -77,5 +76,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",45,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",1,"CHECKSUMS",len(checks))
           PY

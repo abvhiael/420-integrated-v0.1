@@ -322,7 +322,7 @@ test("R10 PostgreSQL actual provider bytes, signed Resource receipts, interrupte
   await assert.rejects(route(r,input("workspace","ingest",other.projectId,{jobId:j.jobId},{expectedRevision:other.versionHeadId,idempotencyKey:"foreign"})));
   const q=(await route(r,input("generation","quote",j.jobId,{modelId:local.capability.modelId,modelVersion:local.capability.modelVersion},{idempotencyKey:"q"}))).data;assert.equal(q.state,"QUOTED");
   const submitted=(await route(r,input("generation","submit",j.jobId,{}, {idempotencyKey:"s"}))).data;
-  await local.execute(submitted.executionEvidence.computeJobId);local.verify(submitted.executionEvidence.computeJobId);local.settle(submitted.executionEvidence.computeJobId);await restarted.pollGeneration({surfaces:f.s});
+  await local.execute(submitted.providerJobRef);local.verify(submitted.providerJobRef);local.settle(submitted.providerJobRef);await restarted.pollGeneration({surfaces:f.s});
   const status=(await route(restarted,input("generation","getStatus",j.jobId))).data;assert.equal(status.state,"SUCCEEDED");
   const ingest=input("workspace","ingest",project.projectId,{jobId:j.jobId},{expectedRevision:project.versionHeadId,idempotencyKey:"i"});
   storage.lose();await assert.rejects(route(r,ingest),/interrupted storage response/);assert.equal(storage.puts,1);

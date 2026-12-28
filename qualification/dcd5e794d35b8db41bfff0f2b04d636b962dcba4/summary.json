@@ -1,0 +1,17 @@
+{
+  "source": "dcd5e794d35b8db41bfff0f2b04d636b962dcba4",
+  "run": 52214139446,
+  "job": 161464689584,
+  "artifact": 18016909051,
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "retainedPreviouslyQualified": 13,
+  "scope": "Real PostgreSQL 16 transaction, concurrent workspace, generation state, rollback, authenticated encryption and external-effect fence qualification. Canonical external adapters are fixture boundaries; no target network, commercial-scale persistence or production deployment asserted.",
+  "zipSha256": "3b0b6d91aeab65390b3ea337aa4a75577d997ca0b9721c3b5690f0c60ef8686a",
+  "internalChecksumsVerified": 6,
+  "zipBlob": "597310e2b314c989553e51c89a64de2fc82412eb",
+  "containerBuild": "PASS",
+  "unsafeStartup": "PASS",
+  "npmAuditReportedVulnerabilities": 0
+}

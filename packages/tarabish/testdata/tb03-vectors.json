@@ -145,5 +145,43 @@
       ],
       "outcome": "half-bate"
     }
+  ],
+  "handSeeds": [
+    {
+      "seed": 1,
+      "raw": [
+        24,
+        138
+      ],
+      "award": [
+        0,
+        162
+      ],
+      "outcome": "bate"
+    },
+    {
+      "seed": 2,
+      "raw": [
+        102,
+        60
+      ],
+      "award": [
+        102,
+        60
+      ],
+      "outcome": "made"
+    },
+    {
+      "seed": 113,
+      "raw": [
+        81,
+        81
+      ],
+      "award": [
+        0,
+        81
+      ],
+      "outcome": "half-bate"
+    }
   ]
 }

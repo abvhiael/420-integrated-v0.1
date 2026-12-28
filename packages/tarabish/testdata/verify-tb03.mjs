@@ -91,6 +91,7 @@ function qualify(E,v,extra,digest){
    }
  }
  playHand(tie,"H",false);ok(tie.state.phase==="match_complete"||tie.state.scores[0]===tie.state.scores[1],"tied match continuation");
+ for(const x of extra.handSeeds){const r=start("contract-"+x.outcome,defaultP,3,E.shuffle(E.seededWord(x.seed)));playHand(r,"H",false);eq(r.state.lastHandResult.raw,x.raw,"real contract raw");eq(r.state.lastHandResult.award,x.award,"real contract award");eq(r.state.lastHandResult.outcome,x.outcome,"real contract outcome");}
  // Exact score example, maximum physically realizable 282-point hand.
  const maxHands=extra.maxHands;let maxDeck=[];for(let k=0;k<3;k++)for(let a=0;a<4;a++)maxDeck.push(...maxHands[a].slice(k*3,k*3+3));
  eq(sorted(maxDeck),all,"maximum deck");const max=start("maximum-282",defaultP,3,maxDeck);
@@ -141,6 +142,8 @@ function qualify(E,v,extra,digest){
  const receipt={assertions,primitives:primitive.length,scenarios:scenarios.length,accepted,rejected,hands,matches,projections};
  return {primitive,scenarios,receipt};
 }
+const secure=E.secureDeal();
+if(!Number.isInteger(secure.dealer)||secure.dealer<0||secure.dealer>3||secure.deck.length!==36||new Set(secure.deck).size!==36||!secure.deck.every(c=>E.DECK.includes(c)))throw Error("secure deal integrity");
 const result=qualify(E,v,extra,s=>createHash("sha256").update(s).digest("hex"));
 writeFileSync(process.argv[2],JSON.stringify(result));
 console.log(JSON.stringify(result.receipt,null,2));

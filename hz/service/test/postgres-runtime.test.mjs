@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
-import {randomBytes,randomUUID} from "node:crypto";
-import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions} from "../src/postgres-runtime.mjs";
+import {randomBytes,randomUUID,createCipheriv} from "node:crypto";
+import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions,backupRuntime420,restoreRuntime420} from "../src/postgres-runtime.mjs";
 import {composeProductionDomains420,authorizationDigest,authorizationMaterial,bindProductionDomains} from "../src/domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
 import {digest420} from "../../generate/src/schema.js";
 import {createHost420} from "../src/host.mjs";
+import {serialize} from "node:v8";
+import {ComputeMarketGenerationProvider420,DeterministicDevelopmentComputeClient420} from "../../generate/src/compute-adapter.js";
 import {DeterministicMockGenerationProvider420} from "../../generate/src/provider.js";
 const url=process.env.HZ_TEST_DATABASE_URL;
 if(!url)throw Error("real PostgreSQL qualification database required");
@@ -159,4 +161,120 @@ test("actual PostgreSQL host startup, authorization, durable active-job worker a
   assert.equal((await f.route(f.make({dependencies:d}),input("workspace","get",project.projectId))).data.title,"persistent");
  }finally{await host.stop()}
  assert.equal(closed,1);assert.equal(host.server.listening,false);
+});
+
+function txContext(domain,operation,key,mutation=true){return {domain,operation,resourceRef:"r07-scope",actorRef:"admin",authorizationRef:"fixture-authority",mutation,key:mutation?digest420(key):null,materialDigest:digest420(["r07",domain,operation,key])}}
+const response=(domain,data)=>({status:"OK",source:"420hz:"+domain,sourceVersion:"1",data});
+test("R07 legacy migration preserves ciphertext-protected state, receipts and namespace boundaries",async()=>{
+ const f=await fixture({initialize:false});
+ // Construct the exact legacy v1 envelope and schema, rather than exporting a
+ // v2 snapshot and pretending it exercises migration.
+ const legacy={schemaVersion:1,jobs:new Map(),workspace:{projects:new Map(),deletedProjectIds:new Set(),exports:new Map()},publication:{attempts:new Map()},community:{follows:new Map([["relation",{actor:"alice",id:"creator",enabled:true,revision:1}]]),favorites:new Map(),playlists:new Map(),shares:new Map(),blocks:new Set(["private-block"]),mutes:new Set(),reports:new Map(),preferences:new Map(),sequence:7},charts:{events:new Map([["source-fact",{id:"source-fact"}]]),history:new Map([["history-key",[{revision:1}]]])},awards:{nominationKeys:new Map(),voteKeys:new Map(),accepted:new Map(),audit:[]},awardDomain:Object.fromEntries(["programs","seasons","categories","policies","nominations","ballots","votes","results","badges"].map(k=>[k,new Map()]))};
+ const {readFile}=await import("node:fs/promises");
+ await pool.query(await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"));
+ const seal=(v,kind,id)=>{const iv=randomBytes(12),c=createCipheriv("aes-256-gcm",f.key,iv);c.setAAD(Buffer.from(JSON.stringify([1,f.ns,kind,id])));const encrypted=Buffer.concat([c.update(serialize(v)),c.final()]);return Buffer.concat([iv,c.getAuthTag(),encrypted])};
+ const ctx=txContext("community","fixture","legacy-receipt"),old=response("community",{old:true});
+ await pool.query("INSERT INTO hz_runtime_state(namespace,revision,payload) VALUES($1,7,$2)",[f.ns,seal(legacy,"state","7")]);
+ await pool.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,response) VALUES($1,$2,$3,$4,'DONE',$5)",[f.ns,ctx.key,ctx.materialDigest,digest420([f.ns,"community",ctx.resourceRef]),seal(old,"receipt",ctx.key+":"+ctx.materialDigest)]);
+ assert.equal(await f.make().checkReady(f.config),false);
+ await assert.rejects(migrateRuntime420({pool,config:f.config,key:randomBytes(32)}),/INTEGRITY_MISMATCH/);
+ await Promise.all([migrateRuntime420({pool,config:f.config,key:f.key}),migrateRuntime420({pool,config:f.config,key:f.key})]);
+ assert.equal(await f.make().checkReady(f.config),true);
+ assert.equal((await pool.query("SELECT revision FROM hz_runtime_state WHERE namespace=$1",[f.ns])).rows[0].revision,"8");
+ assert.deepEqual(await f.make().withTransaction(ctx,()=>{throw Error("receipt replay dispatched")},{surfaces:f.s}),old);
+ const read=await f.make().withTransaction(txContext("community","read","read",false),tx=>response("community",{follows:[...tx.community.follows],blocks:[...tx.community.blocks],sequence:tx.community.sequence,events:tx.charts.events.size,history:tx.charts.history.size}),{surfaces:f.s});
+ assert.equal(read.data.follows[0][1].actor,"alice");assert.deepEqual(read.data.blocks,["private-block"]);assert.equal(read.data.sequence,7);assert.equal(read.data.events,1);assert.equal(read.data.history,1);
+ assert.equal((await pool.query("SELECT count(*)::int n FROM hz_runtime_projection WHERE namespace=$1",[f.ns])).rows[0].n,1);
+ assert.equal(await f.make().resetChartProjections(),1);
+ const after=await f.make().withTransaction(txContext("community","read","read",false),tx=>response("community",{events:tx.charts.events.size,history:tx.charts.history.size}),{surfaces:f.s});
+ assert.deepEqual(after.data,{events:1,history:0});
+});
+test("R07 record mutations are incremental and missing or substituted rows fail closed",async()=>{
+ const f=await fixture(),r=f.make(),create=input("workspace","create","alice",{title:"private-r07"}),project=(await f.route(r,create)).data;
+ const get=async()=> (await pool.query("SELECT collection,record_key,payload FROM hz_runtime_record WHERE namespace=$1 ORDER BY collection,record_key",[f.ns])).rows;
+ const before=await get();assert.ok(before.some(x=>x.collection==="workspace.projects"));
+ const job=(await f.route(r,input("generation","create",project.projectId,{request:{prompt:"private-job"}},{idempotencyKey:"job-r07"}))).data;
+ const added=await get();for(const old of before){const row=added.find(x=>x.collection===old.collection&&x.record_key===old.record_key);assert.deepEqual(row.payload,old.payload)}
+ assert.ok(added.some(x=>x.collection==="jobs"));
+ await f.route(r,input("workspace","update",project.projectId,{title:"changed-r07"},{expectedRevision:project.versionHeadId,idempotencyKey:"changed"}));
+ assert.equal((await f.route(f.make(),input("workspace","get",project.projectId))).data.title,"changed-r07");
+ const updated=await get(),oldProject=added.find(x=>x.collection==="workspace.projects");
+ assert.notDeepEqual(updated.find(x=>x.collection===oldProject.collection&&x.record_key===oldProject.record_key).payload,oldProject.payload);
+ for(const old of added.filter(x=>x.collection!=="workspace.projects"))assert.deepEqual(updated.find(x=>x.collection===old.collection&&x.record_key===old.record_key).payload,old.payload);
+ const j=added.find(x=>x.collection==="jobs");
+ await assert.rejects(pool.query("INSERT INTO hz_runtime_record(namespace,collection,record_key,position,payload,uniqueness_key) SELECT namespace,collection,$2,999,payload,uniqueness_key FROM hz_runtime_record WHERE namespace=$1 AND collection='jobs'",[f.ns,"a".repeat(64)]),e=>e.code==="23505");
+ assert.equal((await f.route(f.make(),input("generation","getStatus",job.jobId))).data.jobId,job.jobId);
+ await pool.query("DELETE FROM hz_runtime_record WHERE namespace=$1 AND collection='jobs' AND record_key=$2",[f.ns,j.record_key]);
+ assert.equal(await f.make().checkReady(f.config),false);
+ await assert.rejects(f.route(f.make(),input("workspace","get",project.projectId)),/INTEGRITY_MISMATCH/);
+});
+test("R07 award lifecycle, concurrent voter replay and prize plans survive fresh pools",async()=>{
+ const f=await fixture(),p2=new pg.Pool({connectionString:url,max:3});
+ const rule={nominationMode:"OPEN_SUBMISSION",selfNomination:"DISALLOWED",maxNominationsPerNominator:2,voterEligibility:"WALLET_ONE_ACCOUNT_ONE_VOTE",quorumMode:"MIN_VALID_VOTES",quorumValue:1,winnerMode:"PLURALITY",winnerValue:0,tieMode:"CO_WINNERS",allowAbstain:true,releaseStart:0,releaseEnd:100};
+ const a=authorities();a.awardDomain=new AwardsDomain420({authority:actor=>actor==="admin"});a.awardSource=(type,id)=>({id,status:type==="RECORDING"?"PUBLISHED":"ACTIVE",visibility:"PUBLIC",owner:"other",disclosure:"HUMAN",publishedAt:5});a.awardAuthorize=({context,action})=>context?.approved===true&&context?.action===action;
+ const s=createProductionSurfaces420(a),d={...f.dependencies,prizeAuthorities:{authorize:actor=>actor==="admin",source:()=>({kind:"TREASURY",currency:"420",authorized:true}),compliance:()=>({eligible:true})}};
+ const r=f.make({dependencies:d}),r2=f.make({pool:p2,dependencies:d}),act=(account,action)=>({account,action,approved:true});
+ const run=(runtime,key,fn,mutation=true)=>runtime.withTransaction(txContext("awards","lifecycle",key,mutation),async tx=>response("awards",await fn(tx)),{surfaces:s});
+ try{
+  await run(r,"setup",tx=>{const d=tx.awards.domain;d.program("admin",{id:"program",name:"Awards"});d.change("admin","program","program","ACTIVE");d.policy("admin",{id:"policy",version:1,rules:rule});d.season("admin",{id:"season",programId:"program",policyId:"policy",nominationStart:1,nominationEnd:10,votingStart:20,votingEnd:30});d.category("admin",{id:"category",seasonId:"season",policyId:"policy",key:"SONG",targetType:"RECORDING",definitionCommitment:"policycommit"});tx.prizes.schedule("admin",{id:"schedule",seasonId:"season",categoryId:"category",sourceRef:"treasury",currency:"420",amountMinor:101});d.change("admin","category","category","ACTIVE");d.change("admin","season","season","SCHEDULED");d.change("admin","season","season","NOMINATIONS_OPEN");return true});
+  await run(r2,"nomination",tx=>{const a=tx.awards;a.nominate(act("alice","nominate"),{id:"n1",categoryId:"category",targetId:"song",at:5});a.accept(act("admin","curate"),"n1");const d=a.domain;d.change("admin","season","season","NOMINATIONS_CLOSED");a.freeze(act("admin","freeze"),{id:"ballot",categoryId:"category"});d.change("admin","season","season","BALLOT_FROZEN");d.change("admin","ballot","ballot","OPEN");d.change("admin","season","season","VOTING_OPEN");return true});
+  const votes=await Promise.allSettled([run(r,"vote1",tx=>tx.awards.vote(act("alice","vote"),{id:"v1",ballotId:"ballot",targetId:"song",at:25})),run(r2,"vote2",tx=>tx.awards.vote(act("alice","vote"),{id:"v2",ballotId:"ballot",targetId:"song",at:25}))]);
+  assert.equal(votes.filter(x=>x.status==="fulfilled").length,1);assert.match(votes.find(x=>x.status==="rejected").reason.message,/VOTE_REPLAY/);
+  await run(r2,"final",tx=>{const d=tx.awards.domain;d.change("admin","ballot","ballot","CLOSED");d.change("admin","season","season","VOTING_CLOSED");const result=tx.awards.finalize(act("admin","finalize"),{resultId:"result",ballotId:"ballot",at:31});assert.deepEqual(result.winnerTargetIds,["song"]);return tx.prizes.plan("admin",{id:"plan",scheduleId:"schedule",resultId:"result",recipients:["song"]})});
+  const result=await run(f.make({dependencies:d}),"read",tx=>({votes:tx.awards.domain.votes.size,results:tx.awards.domain.results.size,accounting:tx.prizes.publicAccounting("plan")}),false);
+  assert.equal(result.data.votes,1);assert.equal(result.data.results,1);assert.equal(result.data.accounting.totalMinor,101);
+  await assert.rejects(run(r2,"forged",tx=>tx.prizes.schedule("attacker",{id:"evil"})),/UNAUTHORIZED/);
+ }finally{await p2.end()}
+});
+test("R07 real Compute adapter quote and accepted binding persist across isolated provider instances",async()=>{
+ const f=await fixture();let now=Date.now();const compute=new DeterministicDevelopmentComputeClient420({now:()=>now});
+ const instances=[],d={...f.dependencies,resolveGenerationProvider:async()=>{const p=new ComputeMarketGenerationProvider420({computeClient:compute,authorizeIntent:async plan=>"wallet:"+plan.operationId,chainId:"420",computeGraphHash:"dev:compute-graph:v1",maximumPrice:"500",now:()=>now});instances.push(p);return p}};
+ const r=f.make({dependencies:d}),project=(await f.route(r,input("workspace","create","alice",{title:"Compute"}))).data;
+ const job=(await f.route(r,input("generation","create",project.projectId,{request:{prompt:"music"}},{idempotencyKey:"job-r07"}))).data;
+ const quote=await f.route(r,input("generation","quote",job.jobId,{modelId:"mock:music",modelVersion:"1.0.0"},{idempotencyKey:"quote"}));assert.equal(quote.data.state,"QUOTED");
+ const p2=new pg.Pool({connectionString:url,max:3});
+ try{
+  const r2=f.make({pool:p2,dependencies:d});const submitted=await f.route(r2,input("generation","submit",job.jobId,{}, {idempotencyKey:"submit"}));assert.equal(submitted.data.state,"SUBMITTED");
+  assert.equal(await r2.pollGeneration({surfaces:f.s}),1);
+  assert.ok(instances.length>=3);assert.ok(instances.every(p=>p.quotes.size===0&&p.bindings.size===0));
+  const rows=(await pool.query("SELECT collection,count(*)::int n FROM hz_runtime_record WHERE namespace=$1 AND collection LIKE 'compute.%' GROUP BY collection",[f.ns])).rows;
+  assert.deepEqual(Object.fromEntries(rows.map(x=>[x.collection,x.n])),{"compute.quotes":1,"compute.bindings":1});
+ }finally{await p2.end()}
+});
+test("R07 authenticated backup restores committed domain state and uncertain effects in a fresh database schema",async()=>{
+ const f=await fixture(),r=f.make(),projectInput=input("workspace","create","alice",{title:"backup-private"}),project=(await f.route(r,projectInput)).data;
+ const job=(await f.route(r,input("generation","create",project.projectId,{request:{prompt:"private"}},{idempotencyKey:"backup-job"}))).data;
+ const material={operation:"quote"},ctx={...txContext("generation","quote","uncertain"),resourceRef:job.jobId,actorRef:"alice",material,materialDigest:digest420(material)};
+ await assert.rejects(r.withTransaction(ctx,()=>{throw Error("uncertain")},{surfaces:f.s}),/uncertain/);
+ const backup=await backupRuntime420({pool,config:f.config,key:f.key});assert.equal(backup.includes(Buffer.from("backup-private")),false);
+ const schema="r07_"+randomUUID().replaceAll("-","");await pool.query("CREATE SCHEMA "+schema);
+ const target=new pg.Pool({connectionString:url,options:"-c search_path="+schema,max:2});
+ try{
+  const bad=Buffer.from(backup);bad[bad.length-1]^=1;
+  await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup:bad}),/INTEGRITY_MISMATCH/);
+  const restored=await restoreRuntime420({pool:target,config:f.config,key:f.key,backup});assert.equal(restored.effects,1);assert.ok(restored.receipts>=3);
+  const r2=f.make({pool:target});assert.equal(await r2.checkReady(f.config),true);
+  assert.deepEqual((await f.route(r2,projectInput)).data,project);
+  await assert.rejects(r2.withTransaction(ctx,()=>{throw Error("dispatched")},{surfaces:f.s}),/RECONCILIATION_REQUIRED/);
+  await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup}),/RESTORE_TARGET_EXISTS/);
+  const second=await backupRuntime420({pool:target,config:f.config,key:f.key});assert.equal(second.includes(Buffer.from("backup-private")),false);
+ }finally{await target.end();await pool.query("DROP SCHEMA "+schema+" CASCADE")}
+});
+
+test("R07 publication journal and nested ordered state survive restart without losing revisions",async()=>{
+ const f=await fixture(),r=f.make(),p2=new pg.Pool({connectionString:url,max:3});
+ const requestId="hzpublish:"+"a".repeat(64);
+ const attempt={requestId,status:"FAILED",completedStages:["PROFILE_READY"],refs:{creatorId:"creator"},error:{code:"PROVIDER_UNAVAILABLE",retryable:true},startedAt:1,updatedAt:2};
+ const write=(runtime,key,work)=>runtime.withTransaction(txContext("publication","journal",key),tx=>response("publication",work(tx)),{surfaces:f.s});
+ try{
+  await write(r,"initial",tx=>{tx.publication.attempts.set(requestId,structuredClone(attempt));tx.community.preferences.set("alice",{ordered:new Map([["first",1],["second",2]])});return true});
+  const r2=f.make({pool:p2});
+  const read=runtime=>runtime.withTransaction(txContext("publication","read","read",false),tx=>response("publication",{attempt:tx.publication.getAttempt(requestId),order:[...tx.community.preferences.get("alice").ordered.keys()]}),{surfaces:f.s});
+  assert.deepEqual((await read(r2)).data,{attempt,order:["first","second"]});
+  await write(r2,"revision",tx=>{const a=tx.publication.attempts.get(requestId);a.completedStages.push("WORK_REGISTERED");a.refs.workId="work";a.updatedAt=3;const m=tx.community.preferences.get("alice").ordered;m.delete("first");m.set("first",1);return true});
+  const got=(await read(f.make())).data;
+  assert.deepEqual(got.attempt.completedStages,["PROFILE_READY","WORK_REGISTERED"]);assert.equal(got.attempt.refs.workId,"work");assert.equal(got.attempt.updatedAt,3);assert.deepEqual(got.order,["second","first"]);
+  await assert.rejects(write(r,"rollback",tx=>{tx.publication.attempts.get(requestId).status="PUBLISHED";throw Error("rollback")}),/rollback/);
+  assert.equal((await read(r2)).data.attempt.status,"FAILED");
+ }finally{await p2.end()}
 });

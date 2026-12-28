@@ -1,11 +1,14 @@
 import pg from "pg";
-import {createCipheriv,createDecipheriv,randomBytes,randomUUID} from "node:crypto";
+import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {serialize,deserialize} from "node:v8";
+import {isDeepStrictEqual} from "node:util";
 import {readFile} from "node:fs/promises";
 import {digest420} from "../../generate/src/schema.js";
 import {ProjectWorkspace420,DeterministicPrivateStorage420} from "../../generate/src/project-workspace.js";
 import {RegisterPublishCoordinator420,DeterministicCreativeKernel420,PUBLICATION_STAGES_420} from "../../generate/src/register-publish.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
+import {AwardPrizes420} from "../../generate/src/award-prizes.js";
+import {ComputeMarketGenerationProvider420} from "../../generate/src/compute-adapter.js";
 
 const version=1, maxBytes=32*1024*1024;
 const hex64=s=>typeof s==="string"&&/^[0-9a-f]{64}$/.test(s);
@@ -20,7 +23,9 @@ const fields=Object.freeze({
  community:["follows","favorites","playlists","shares","blocks","mutes","reports","preferences","sequence"],
  charts:["events","history"],
  awards:["nominationKeys","voteKeys","accepted","audit"],
- awardDomain:["programs","seasons","categories","policies","nominations","ballots","votes","results","badges"]
+ awardDomain:["programs","seasons","categories","policies","nominations","ballots","votes","results","badges"],
+ prizes:["schedules","records","keys","reserve"],
+ compute:["quotes","bindings"]
 });
 const setFields=new Set(["deletedProjectIds","blocks","mutes"]);
 function emptyState(){
@@ -81,18 +86,131 @@ async function transaction(pool,work){
  }catch(e){try{await c.query("ROLLBACK")}catch{discard=true}throw e}
  finally{c.release(discard)}
 }
+// Header commits the exact ordered record sets; individual records are encrypted
+// independently. Keeping the namespace lock preserves existing cross-domain
+// invariants while eliminating the aggregate encrypted-state size ceiling.
+const collections=["jobs",...Object.entries(fields).flatMap(([d,names])=>names.map(n=>d+"."+n))];
+const recordTable="hz_runtime_record",projectionTable="hz_runtime_projection";
+const tableFor=collection=>collection==="charts.history"?projectionTable:recordTable;
+const sha256=bytes=>createHash("sha256").update(bytes).digest("hex");
+function indexKey(key,namespace,collection,value){
+ if(typeof value!=="string"||value.length>16384)fail(503,"INTEGRITY_MISMATCH");
+ return createHmac("sha256",key).update(JSON.stringify(["hz-r07-index-v2",namespace,collection,value])).digest("hex");
+}
+function collectionValue(state,collection){if(collection==="jobs")return state.jobs;const [d,n]=collection.split(".");return state[d][n]}
+function entriesFor(state,collection){
+ const v=collectionValue(state,collection);
+ if(v instanceof Map)return [...v.entries()];
+ if(v instanceof Set)return [...v].map(x=>[x,true]);
+ if(Array.isArray(v))return v.map((x,i)=>[String(i),x]);
+ return [["value",v]];
+}
+function roots(rows){
+ const order=(a,b)=>a.collection<b.collection?-1:a.collection>b.collection?1:a.record_key<b.record_key?-1:a.record_key>b.record_key?1:0;
+ const root=table=>{const h=createHash("sha256");const rs=rows.filter(x=>tableFor(x.collection)===table).sort(order);for(const x of rs)h.update(JSON.stringify([x.collection,x.record_key,String(x.position),x.uniqueness_key??null,sha256(x.payload)])+"\n");return {count:rs.length,digest:h.digest("hex")}};
+ return {layout:2,canonical:root(recordTable),projection:root(projectionTable)};
+}
+async function selectRecords(c,ns){
+ const a=await c.query("SELECT collection,record_key,position,payload,uniqueness_key FROM hz_runtime_record WHERE namespace=$1 ORDER BY collection,position,record_key",[ns]);
+ const b=await c.query("SELECT collection,record_key,position,payload,uniqueness_key FROM hz_runtime_projection WHERE namespace=$1 ORDER BY collection,position,record_key",[ns]);
+ return [...a.rows,...b.rows];
+}
+function unpackRows(rows,crypt,key,ns,meta){
+ if(meta?.layout!==2||JSON.stringify(roots(rows))!==JSON.stringify(meta))fail(503,"INTEGRITY_MISMATCH");
+ const state=emptyState(),positions=new Map();
+ for(const row of [...rows].sort((a,b)=>a.collection.localeCompare(b.collection)||Number(BigInt(a.position)-BigInt(b.position)))){
+  const collection=row.collection;
+  if(!collections.includes(collection)||BigInt(row.position)!==BigInt(positions.get(collection)??0))fail(503,"INTEGRITY_MISMATCH");
+  positions.set(collection,(positions.get(collection)??0)+1);
+  const entry=crypt.open(row.payload,"record-v2",collection+":"+row.record_key);
+  if(!Array.isArray(entry)||entry.length!==2||indexKey(key,ns,collection,entry[0])!==row.record_key)fail(503,"INTEGRITY_MISMATCH");
+  const [id,value]=entry,v=collectionValue(state,collection);
+  const unique=collection==="jobs"?indexKey(key,ns,"jobs.clientRequestId",value?.clientRequestId):null;
+  if(unique!==(row.uniqueness_key??null)||collection==="jobs"&&value.jobId!==id)fail(503,"INTEGRITY_MISMATCH");
+  if(v instanceof Map){if(v.has(id))fail(503,"INTEGRITY_MISMATCH");v.set(id,value)}
+  else if(v instanceof Set){if(value!==true||v.has(id))fail(503,"INTEGRITY_MISMATCH");v.add(id)}
+  else if(Array.isArray(v)){if(id!==String(v.length))fail(503,"INTEGRITY_MISMATCH");v.push(value)}
+  else{if(id!=="value"||positions.get(collection)!==1)fail(503,"INTEGRITY_MISMATCH");const [d,n]=collection.split(".");state[d][n]=value}
+  row.entry=deserialize(serialize(entry));
+ }
+ if(positions.get("community.sequence")!==1)fail(503,"INTEGRITY_MISMATCH");
+ return validateState(state);
+}
+async function loadNormalized(c,row,crypt,key,ns){
+ const meta=crypt.open(row.payload,"state",String(row.revision));
+ if(meta?.layout!==2)fail(503,"MIGRATION_REQUIRED");
+ const records=await selectRecords(c,ns);
+ return {...row,records,state:unpackRows(records,crypt,key,ns,meta)};
+}
+// V8 serialization is not canonical for equal values. Compare the actual
+// persisted value graph, retaining object/Map/Set order and alias relationships.
+function sameRecordValue(a,b,left=new WeakMap(),right=new WeakMap()){
+ if(Object.is(a,b))return true;
+ if(a===null||b===null||typeof a!=="object"||typeof b!=="object"||Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;
+ if(left.has(a)||right.has(b))return left.get(a)===b&&right.get(b)===a;
+ left.set(a,b);right.set(b,a);
+ if(a instanceof Map||a instanceof Set){
+  if(a.size!==b.size)return false;
+  const bi=b[Symbol.iterator]();
+  for(const v of a)if(!sameRecordValue(v,bi.next().value,left,right))return false;
+  return true;
+ }
+ if(Array.isArray(a)||Object.getPrototypeOf(a)===Object.prototype||Object.getPrototypeOf(a)===null){
+  if(Array.isArray(a)&&a.length!==b.length)return false;
+  const ak=Object.keys(a),bk=Object.keys(b);
+  return ak.length===bk.length&&ak.every((k,i)=>k===bk[i]&&sameRecordValue(a[k],b[k],left,right));
+ }
+ return isDeepStrictEqual(a,b);
+}
+function materializeRecords(state,previous,crypt,key,ns){
+ validateState(state);
+ const old=new Map(previous.map(x=>[x.collection+":"+x.record_key,x])),rows=[],changed=[];
+ for(const collection of collections){
+  let position=0;
+  for(const entry of entriesFor(state,collection)){
+   const record_key=indexKey(key,ns,collection,entry[0]),k=collection+":"+record_key,before=old.get(k);
+   const uniqueness_key=collection==="jobs"?indexKey(key,ns,"jobs.clientRequestId",entry[1]?.clientRequestId):null;
+   if(collection==="jobs"&&entry[1].jobId!==entry[0])fail(503,"INTEGRITY_MISMATCH");
+   const same=before&&sameRecordValue(before.entry,entry);
+   const row={collection,record_key,position:String(position++),payload:same?before.payload:crypt.seal(entry,"record-v2",k),uniqueness_key,entry};
+   rows.push(row);if(!same||String(before.position)!==row.position||before.uniqueness_key!==uniqueness_key)changed.push(row);old.delete(k);
+  }
+ }
+ return {rows,changed,deleted:[...old.values()]};
+}
+async function applyRecords(c,ns,changed,deleted){
+ for(const table of [recordTable,projectionTable]){
+  const remove=deleted.filter(x=>tableFor(x.collection)===table);
+  for(let i=0;i<remove.length;i+=200){const a=remove.slice(i,i+200);await c.query("DELETE FROM "+table+" r USING unnest($2::text[],$3::text[]) d(collection,record_key) WHERE r.namespace=$1 AND r.collection=d.collection AND r.record_key=d.record_key",[ns,a.map(x=>x.collection),a.map(x=>x.record_key)])}
+  const updates=changed.filter(x=>tableFor(x.collection)===table);
+  for(let i=0;i<updates.length;i+=100){const a=updates.slice(i,i+100);await c.query("INSERT INTO "+table+"(namespace,collection,record_key,position,payload,uniqueness_key) SELECT $1,u.* FROM unnest($2::text[],$3::text[],$4::bigint[],$5::bytea[],$6::text[]) u(collection,record_key,position,payload,uniqueness_key) ON CONFLICT(namespace,collection,record_key) DO UPDATE SET position=excluded.position,payload=excluded.payload,uniqueness_key=excluded.uniqueness_key",[ns,a.map(x=>x.collection),a.map(x=>x.record_key),a.map(x=>x.position),a.map(x=>x.payload),a.map(x=>x.uniqueness_key)])}
+ }
+}
+async function persistRecords(c,row,after,crypt,key,ns){
+ const revision=String(BigInt(row.revision)+1n),m=materializeRecords(after,row.records,crypt,key,ns);
+ await applyRecords(c,ns,m.changed,m.deleted);
+ const payload=crypt.seal(roots(m.rows),"state",revision);
+ const r=await c.query("UPDATE hz_runtime_state SET revision=$2,payload=$3,updated_at=now() WHERE namespace=$1 AND revision=$4",[ns,revision,payload,row.revision]);
+ if(r.rowCount!==1)fail(409,"STALE_STATE");
+}
+
 async function schemaVersion(c){
  const x=await c.query("SELECT version FROM hz_runtime_schema WHERE singleton=true");
  if(x.rowCount!==1||x.rows[0].version!==version)fail(503,"DEPENDENCY_MISMATCH");
 }
 export async function migrateRuntime420({pool,config,key}){
- const ns=runtimeNamespace(config),crypt=codec(key,ns),sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8");
+ const ns=runtimeNamespace(config),crypt=codec(key,ns),sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),normalized=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
  await transaction(pool,async c=>{
   await c.query("SELECT pg_advisory_xact_lock(420,6007)");
-  await c.query(sql);await schemaVersion(c);
+  await c.query(sql);await c.query(normalized);await schemaVersion(c);
   await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload) VALUES($1,0,$2) ON CONFLICT DO NOTHING",[ns,crypt.seal(emptyState(),"state","0")]);
   const row=(await c.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1 FOR UPDATE",[ns])).rows[0];
-  validateState(crypt.open(row.payload,"state",String(row.revision)));
+  const legacy=crypt.open(row.payload,"state",String(row.revision));
+  if(legacy?.layout===2){await loadNormalized(c,row,crypt,key,ns);return}
+  // Only the two newly introduced collections may be absent in v1.
+  legacy.prizes??=emptyState().prizes;legacy.compute??=emptyState().compute;
+  validateState(legacy);if((await selectRecords(c,ns)).length)fail(503,"INTEGRITY_MISMATCH");
+  await persistRecords(c,{...row,records:[]},legacy,crypt,key,ns);
  });
 }
 function coordinatorStore(jobs){
@@ -114,11 +232,36 @@ function makeDomains(state,ctx,surfaces,deps){
  const charts=hydrate(surfaces.createCharts(),state.charts,fields.charts);
  const awards=hydrate(surfaces.createAwards(),state.awards,fields.awards);
  const awardDomain=hydrate(new AwardsDomain420({authority:fn(awards.domain,"authority")}),state.awardDomain,fields.awardDomain);awards.domain=awardDomain;
- const tx=Object.freeze({workspace,generation,publication,community,charts,awards,
-  resolveGenerationProvider:req=>fn(deps,"resolveGenerationProvider")(req,ctx),
+ // Hydrate prize schedules/plans/outcomes through the real prize domain;
+ // settlement authority remains a separate external-effect boundary (HZ-R14).
+ let prizes=null;
+ if(deps.prizeAuthorities){
+  const a=deps.prizeAuthorities;
+  prizes=hydrate(new AwardPrizes420({domain:awardDomain,authorize:fn(a,"authorize"),source:fn(a,"source"),compliance:fn(a,"compliance"),pay:()=>fail(503,"EXTERNAL_SETTLEMENT_REQUIRES_QUALIFIED_AUTHORITY")}),state.prizes,fields.prizes);
+ }
+ const providers=new Map();
+ async function resolveGenerationProvider(req){
+  const supplied=await fn(deps,"resolveGenerationProvider")(req,ctx);
+  if(!(supplied instanceof ComputeMarketGenerationProvider420))return supplied;
+  const prefix=JSON.stringify([supplied.chainId,supplied.computeGraphHash,supplied.adapterRevision])+":";
+  if(providers.has(prefix))return providers.get(prefix);
+  // An isolated adapter instance; never expose or mutate process-local provider maps.
+  const provider=Object.assign(Object.create(Object.getPrototypeOf(supplied)),supplied);
+  for(const field of ["quotes","bindings"])provider[field]=new Map([...state.compute[field]].filter(([k])=>k.startsWith(prefix)).map(([k,v])=>[k.slice(prefix.length),clone(v)]));
+  provider.cachedDescriptor=null;providers.set(prefix,provider);return provider;
+ }
+ const prizeSurface=prizes?Object.freeze({schedule:prizes.schedule.bind(prizes),plan:prizes.plan.bind(prizes),publicAccounting:prizes.publicAccounting.bind(prizes)}):null;
+ const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,
+  resolveGenerationProvider,
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
   resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
- return {tx,snapshot:()=>({schemaVersion:version,jobs:state.jobs,...Object.fromEntries(Object.entries(fields).map(([d,names])=>[d,capture(d==="awardDomain"?awardDomain:tx[d],names)]))})};
+ return {tx,snapshot:()=>{
+  for(const [prefix,provider] of providers)for(const field of ["quotes","bindings"]){
+   for(const k of [...state.compute[field].keys()])if(k.startsWith(prefix))state.compute[field].delete(k);
+   for(const [k,v] of provider[field])state.compute[field].set(prefix+k,clone(v));
+  }
+  return {schemaVersion:version,jobs:state.jobs,...Object.fromEntries(Object.entries(fields).map(([d,names])=>[d,d==="compute"?state.compute:d==="prizes"?(prizes?capture(prizes,names):state.prizes):capture(d==="awardDomain"?awardDomain:tx[d],names)]))};
+ }};
 }
 export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  if(!pool||typeof pool.connect!=="function")fail(503,"DEPENDENCY_UNAVAILABLE");
@@ -159,7 +302,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   await schemaVersion(c);
   const r=await c.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1 FOR UPDATE",[ns]);
   if(r.rowCount!==1)fail(503,"DEPENDENCY_UNAVAILABLE");
-  return r.rows[0];
+  return loadNormalized(c,r.rows[0],crypt,key,ns);
  }
  async function prior(c,ctx){
   if(!ctx.mutation)return null;
@@ -173,10 +316,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   if(r.rowCount)fail(409,"RECONCILIATION_REQUIRED");
  }
  async function save(c,row,after){
-  const revision=String(BigInt(row.revision)+1n);
-  const payload=crypt.seal(validateState(after),"state",revision);
-  const r=await c.query("UPDATE hz_runtime_state SET revision=$2,payload=$3,updated_at=now() WHERE namespace=$1 AND revision=$4",[ns,revision,payload,row.revision]);
-  if(r.rowCount!==1)fail(409,"STALE_STATE");
+  await persistRecords(c,row,after,crypt,key,ns);
  }
  async function complete(c,ctx,owner,result){
   const response=crypt.seal(result,"receipt",receiptAAD(ctx));
@@ -203,7 +343,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const resolved=await transaction(pool,async c=>{
     const row=await lockedState(c),current=await prior(c,ctx);
     if(!current||current.state!=="IN_DOUBT"||current.owner!==candidate.owner)return false;
-    const state=validateState(crypt.open(row.payload,"state",String(row.revision))),old=externalOwner(state,ctx);
+    const state=row.state,old=externalOwner(state,ctx);
     let result;
     if(receipt.disposition==="NOT_APPLIED"){
      result={status:"FAILED",data:{code:"RECONCILED_NOT_APPLIED",proofRef:receipt.proofRef},source:"420hz:"+ctx.domain,sourceVersion:"1"};
@@ -239,10 +379,10 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  async function pollGeneration({surfaces,limit=8}={}){
   if(!surfaces||!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
-  const jobs=await transaction(pool,async c=>{const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision)));return [...state.jobs.values()].filter(j=>["SUBMITTED","RUNNING"].includes(j.state)).map(j=>j.jobId).slice(0,limit)});
+  const jobs=await transaction(pool,async c=>{const row=await lockedState(c),state=row.state;return [...state.jobs.values()].filter(j=>["SUBMITTED","RUNNING"].includes(j.state)).map(j=>j.jobId).slice(0,limit)});
   let processed=0;
   for(const id of jobs)await transaction(pool,async c=>{
-   const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision))),job=state.jobs.get(id);
+   const row=await lockedState(c),state=row.state,job=state.jobs.get(id);
    if(!job||!["SUBMITTED","RUNNING"].includes(job.state))return;
    const ctx={domain:"generation",operation:"poll",resourceRef:id,actorRef:job.actor};
    const blocked=await c.query("SELECT 1 FROM hz_runtime_receipt WHERE namespace=$1 AND resource_scope=$2 AND state='IN_DOUBT'",[ns,scope(ctx)]);if(blocked.rowCount)return;
@@ -253,9 +393,10 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async resetChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c);const removed=row.state.charts.history.size;row.state.charts.history.clear();await save(c,row,row.state);return removed})},
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
-   try{await transaction(pool,async db=>{await schemaVersion(db);await db.query("SELECT request_key FROM hz_runtime_effect WHERE namespace=$1 LIMIT 0",[ns]);const r=await db.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1",[ns]);if(r.rowCount!==1)fail(503,"DEPENDENCY_UNAVAILABLE");validateState(crypt.open(r.rows[0].payload,"state",String(r.rows[0].revision)))});return await ready(c)===true}catch{return false}
+   try{await transaction(pool,async db=>{await schemaVersion(db);await db.query("SELECT request_key FROM hz_runtime_effect WHERE namespace=$1 LIMIT 0",[ns]);await lockedState(db)});return await ready(c)===true}catch{return false}
   },
   async withTransaction(ctx,work,{surfaces}={}){
    validateContext(ctx);if(typeof work!=="function"||!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");
@@ -263,7 +404,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const external=ctx.mutation&&effects.has(ctx.domain+":"+ctx.operation);
    if(external){
     const claim=await transaction(pool,async c=>{
-     const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision)));
+     const row=await lockedState(c),state=row.state;
      const record=externalOwner(state,ctx);
      const existing=await prior(c,ctx);if(existing)return {replayed:true,result:decodeReceipt(existing,ctx)};
      externalPreflight(record,ctx);
@@ -279,7 +420,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     const row=await lockedState(c),existing=await prior(c,ctx);
     if(owner){if(existing?.state!=="IN_DOUBT"||existing.owner!==owner)fail(409,"RECONCILIATION_REQUIRED")}
     else{if(existing)return decodeReceipt(existing,ctx);await fence(c,ctx)}
-    const state=validateState(crypt.open(row.payload,"state",String(row.revision)));
+    const state=row.state;
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
@@ -294,6 +435,50 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   }
  });
 }
+
+// Exact encrypted namespace backup. The MAC authenticates the complete snapshot
+// including receipts/fences; restore refuses to overwrite any existing state.
+const backupMagic=Buffer.from("HZR07B2\0"),backupLimit=512*1024*1024;
+const backupMac=(key,bytes)=>createHmac("sha256",key).update("420hz-backup-v2\0").update(bytes).digest();
+export async function backupRuntime420({pool,config,key}){
+ const ns=runtimeNamespace(config),crypt=codec(key,ns);
+ return transaction(pool,async c=>{
+  await schemaVersion(c);
+  const r=await c.query("SELECT revision,payload,updated_at FROM hz_runtime_state WHERE namespace=$1 FOR UPDATE",[ns]);if(r.rowCount!==1)fail(503,"DEPENDENCY_UNAVAILABLE");
+  const row=await loadNormalized(c,r.rows[0],crypt,key,ns);
+  const records=row.records.map(({entry,...x})=>x);
+  const receipts=(await c.query("SELECT request_key,material_digest,resource_scope,state,owner,response,created_at,updated_at FROM hz_runtime_receipt WHERE namespace=$1 ORDER BY request_key",[ns])).rows;
+  const effects=(await c.query("SELECT request_key,context FROM hz_runtime_effect WHERE namespace=$1 ORDER BY request_key",[ns])).rows;
+  const bytes=serialize({layout:2,namespace:ns,header:r.rows[0],records,receipts,effects});
+  if(bytes.length>backupLimit)fail(503,"CAPACITY_EXCEEDED");return Buffer.concat([backupMagic,backupMac(key,bytes),bytes]);
+ });
+}
+export async function restoreRuntime420({pool,config,key,backup}){
+ const ns=runtimeNamespace(config),crypt=codec(key,ns);
+ if(!Buffer.isBuffer(backup)||backup.length<=40||backup.length>backupLimit+40||!backup.subarray(0,8).equals(backupMagic)||!timingSafeEqual(backup.subarray(8,40),backupMac(key,backup.subarray(40))))fail(503,"INTEGRITY_MISMATCH");
+ let b;try{b=deserialize(backup.subarray(40))}catch{fail(503,"INTEGRITY_MISMATCH")}
+ if(b?.layout!==2||b.namespace!==ns||!b.header||!Array.isArray(b.records)||!Array.isArray(b.receipts)||!Array.isArray(b.effects))fail(503,"INTEGRITY_MISMATCH");
+ unpackRows(b.records,crypt,key,ns,crypt.open(b.header.payload,"state",String(b.header.revision)));
+ const receipts=new Map();
+ for(const r of b.receipts){
+  if(!hex64(r.request_key)||!hex64(r.material_digest)||!hex64(r.resource_scope)||receipts.has(r.request_key))fail(503,"INTEGRITY_MISMATCH");
+  if(r.state==="DONE")crypt.open(r.response,"receipt",r.request_key+":"+r.material_digest);
+  else if(r.state!=="IN_DOUBT"||!r.owner||r.response!==null)fail(503,"INTEGRITY_MISMATCH");
+  receipts.set(r.request_key,r);
+ }
+ for(const e of b.effects){const r=receipts.get(e.request_key);if(r?.state!=="IN_DOUBT")fail(503,"INTEGRITY_MISMATCH");const ctx=crypt.open(e.context,"effect",r.request_key+":"+r.material_digest);if(ctx.key!==r.request_key||ctx.materialDigest!==r.material_digest)fail(503,"INTEGRITY_MISMATCH")}
+ const sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),v2=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
+ return transaction(pool,async c=>{
+  await c.query("SELECT pg_advisory_xact_lock(420,6007)");await c.query(sql);await c.query(v2);await schemaVersion(c);
+  const inserted=await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload,updated_at) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",[ns,b.header.revision,b.header.payload,b.header.updated_at]);
+  if(inserted.rowCount!==1)fail(409,"RESTORE_TARGET_EXISTS");
+  await applyRecords(c,ns,b.records,[]);
+  for(const r of b.receipts)await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,owner,response,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)",[ns,r.request_key,r.material_digest,r.resource_scope,r.state,r.owner,r.response,r.created_at,r.updated_at]);
+  for(const e of b.effects)await c.query("INSERT INTO hz_runtime_effect(namespace,request_key,context) VALUES($1,$2,$3)",[ns,e.request_key,e.context]);
+  await loadNormalized(c,b.header,crypt,key,ns);return {namespace:ns,revision:String(b.header.revision),records:b.records.length,receipts:b.receipts.length,effects:b.effects.length};
+ });
+}
+
 export function bindPostgresRuntime420(config,bindings,env){
  if(!config.production)return bindings;
  const deps=bindings.domainDependencies;

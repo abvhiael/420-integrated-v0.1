@@ -61,7 +61,7 @@ const registry=Object.freeze({
   models:{run:async(t,i,a)=>{fields(i.payload,[]);workspace(t).getProject(i.resourceRef,a);return {data:await (await requireFn(t,"resolveGenerationProvider")({operation:"discover"})).descriptor()}}},
   quote:{mutation:true,run:async(t,i,a)=>{
    const p=fields(i.payload,["modelId","modelVersion"],["modelId","modelVersion"]),g=generation(t);
-   const j=ownedJob(g,i.resourceRef,a,t),provider=await requireFn(t,"resolveGenerationProvider")({job:j,operation:"quote",modelId:ref(p.modelId),modelVersion:ref(p.modelVersion)});
+   const j=ownedJob(g,i.resourceRef,a,t);if(j.projectId&&workspace(t).getProject(j.projectId,a).status!=="ACTIVE")fail(409,"STALE_STATE");const provider=await requireFn(t,"resolveGenerationProvider")({job:j,operation:"quote",modelId:ref(p.modelId),modelVersion:ref(p.modelVersion)});
    return jobResult(await g.quote(j.jobId,provider,p));
   }},
   submit:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);const g=generation(t),j=ownedJob(g,i.resourceRef,a,t);return jobResult(await g.submit(j.jobId,await requireFn(t,"resolveGenerationProvider")({job:j,operation:"submit"})))}},

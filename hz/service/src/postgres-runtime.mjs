@@ -286,10 +286,11 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   if(ctx.mutation&&(!token(ctx.actorRef)||!token(ctx.authorizationRef)||!hex64(ctx.key)))fail(403,"FORBIDDEN");
   if(!ctx.mutation&&ctx.key!==null)fail(400,"INVALID_ARGUMENT");
  }
- function externalOwner(state,ctx){
+ function externalOwner(state,ctx,{reconcile=false}={}){
   if(ctx.domain==="generation"){
    const j=state.jobs.get(ctx.resourceRef);
-   if(!j||j.actor!==ctx.actorRef||j.projectId&&state.workspace.deletedProjectIds.has(j.projectId))fail(404,"NOT_FOUND");
+   if(!j||j.actor!==ctx.actorRef)fail(404,"NOT_FOUND");
+   if(j.projectId&&!reconcile){const project=state.workspace.projects.get(j.projectId);if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED"||project.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())fail(404,"NOT_FOUND");if(ctx.operation!=="cancel"&&project.status!=="ACTIVE")fail(409,"STALE_STATE");}
    return j;
   }
   const p=state.workspace.projects.get(ctx.resourceRef);
@@ -337,7 +338,8 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   if(x.state!=="DONE")fail(409,"RECONCILIATION_REQUIRED");
   const result=crypt.open(x.response,"receipt",receiptAAD(ctx));
   const id=ctx.domain==="generation"?(state.jobs.get(ctx.resourceRef)?.projectId??result.data?.projectId):(ctx.domain==="workspace"||ctx.domain==="publication")?(result.data?.projectId??ctx.resourceRef):null;
-  if(id&&state.workspace.deletedProjectIds.has(id)&&!(ctx.domain==="workspace"&&ctx.operation==="delete"))fail(404,"NOT_FOUND");
+  const project=id?state.workspace.projects.get(id):null;
+  if(id&&(state.workspace.deletedProjectIds.has(id)||project?.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())&&!(ctx.domain==="workspace"&&ctx.operation==="delete"))fail(404,"NOT_FOUND");
   if(ctx.domain==="workspace"&&ctx.operation==="export"&&result.data?.expiresAt<=Date.now())fail(404,"NOT_FOUND");
   return result;
  }
@@ -359,7 +361,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const resolved=await transaction(pool,async c=>{
     const row=await lockedState(c),current=await prior(c,ctx);
     if(!current||current.state!=="IN_DOUBT"||current.owner!==candidate.owner)return false;
-    const state=row.state,old=externalOwner(state,ctx);
+    const state=row.state,old=externalOwner(state,ctx,{reconcile:true});
     let result;
     if(receipt.disposition==="NOT_APPLIED"){
      result={status:"FAILED",data:{code:"RECONCILED_NOT_APPLIED",proofRef:receipt.proofRef},source:"420hz:"+ctx.domain,sourceVersion:"1"};
@@ -377,7 +379,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
      }else if(old.providerJobRef&&next.providerJobRef!==old.providerJobRef)fail(503,"INTEGRITY_MISMATCH");
      if(canonicalCompute){const cb=receipt.computeBinding;if(!cb||typeof cb.key!=="string"||!cb.key.endsWith(":"+next.providerJobRef)||cb.value?.providerJobRef!==next.providerJobRef||cb.value.expected?.actor!==ctx.actorRef||cb.value.expected?.requestDigest!==old.requestDigest)fail(503,"INTEGRITY_MISMATCH");state.compute.bindings.set(cb.key,clone(cb.value));patched.executionEvidence=clone(cb.value.evidence);}
      state.jobs.set(old.jobId,patched);await save(c,row,state);
-     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,executionEvidence:patched.executionEvidence??null,lastError:null},source:"420hz:generation",sourceVersion:"1"};
+     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,projectId:patched.projectId??null,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,executionEvidence:patched.executionEvidence??null,lastError:null},source:"420hz:generation",sourceVersion:"1"};
     }else{
      // All publication stages must be proven; partial stage receipts cannot
      // become a completed attempt or authorize another external registration.
@@ -446,6 +448,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
       const j=row.state.jobs.get(payload?.jobId);
       if(!j||j.actor!==ctx.actorRef||j.projectId!==project.projectId||!["SUCCEEDED","FAILED","CANCELLED"].includes(j.state)||project.status!=="ACTIVE"||Object.keys(payload).length!==1)fail(400,"INVALID_ARGUMENT");
      }else if(!payload||Object.keys(payload).length)fail(400,"INVALID_ARGUMENT");
+     if(project.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())fail(404,"NOT_FOUND");
      if(project.pendingStorage){
       if(project.pendingStorage.key!==ctx.key||project.pendingStorage.materialDigest!==ctx.materialDigest)fail(409,"RECONCILIATION_REQUIRED");
       return null;

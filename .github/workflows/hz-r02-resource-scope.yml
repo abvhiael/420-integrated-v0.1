@@ -63,7 +63,10 @@ jobs:
               if any(f["filename"].startswith(("contracts/","creative-indexer/","hz/","config/")) for f in advance["files"]):return False
               print("Verified exact HZ-R05 integration scope",head)
               return True
-          isolated=decide()
+          try:
+              isolated=decide()
+          except (subprocess.CalledProcessError, ValueError, KeyError, AssertionError):
+              isolated=False
           print("HZ-R05 scope isolated:",isolated)
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
           PY

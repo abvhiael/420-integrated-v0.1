@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="/runtime-config.js"></script>
   <script src="/app.js" defer></script>
-  <script type="module" src="/generate-studio.mjs"></script>
+  <script type="module" src="/private-studio.mjs"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -72,26 +72,28 @@
 
       <div id="generateStudio" class="studio-shell">
         <div class="studio-status-row">
-          <span class="studio-badge">pre-testnet development flow</span>
+          <span class="studio-badge">private authenticated workspace</span>
           <span id="studioStatus" role="status" aria-live="polite">ready to start</span>
         </div>
 
         <section id="studioLanding" class="studio-panel" aria-labelledby="studioLandingHeading">
           <h3 id="studioLandingHeading">start a private generation project</h3>
-          <p>Compose a prompt, add optional lyrics, tune the musical controls, inspect cost/capacity, then generate two development takes for comparison.</p>
-          <button id="startGenerateButton" class="button primary" type="button">start generating</button>
+          <p>Connect your verified Wallet, open a private project and request an authoritative generation quote.</p>
+          <button id="startGenerateButton" class="button primary" type="button">connect verified Wallet</button>
         </section>
 
+        <section id="workspacePanel" class="studio-panel" hidden aria-label="Private projects"><label>New project title <input id="workspaceNewTitle" maxlength="256"></label><button id="workspaceCreate" type="button">Create private project</button><button id="workspaceDisconnect" type="button">Disconnect</button><div id="workspaceProjects"></div></section>
         <section id="studioComposer" class="studio-panel" hidden aria-labelledby="composerHeading">
           <div class="studio-panel-heading">
             <div><p class="step-label">01 • compose</p><h3 id="composerHeading">prompt & lyrics</h3></div>
-            <div class="quote-card" aria-label="Development quote and capacity">
-              <strong id="quotePrice">0.42 $420</strong>
-              <span id="quoteCapacity">4 slots • queue 0</span>
-              <small id="quoteModel">mock:music @ 1.0.0 • development projection</small>
+            <div class="quote-card" aria-label="Verified quote and capacity">
+              <strong id="quotePrice">—</strong>
+              <span id="quoteCapacity">—</span>
+              <small id="quoteModel">—</small>
             </div>
           </div>
 
+          <label>Project title <input id="workspaceTitle" maxlength="256"></label><label>Private metadata <textarea id="workspaceMetadata" rows="3">{}</textarea></label><button type="button" id="workspaceSaveDraft">Save draft</button>
           <div class="form-grid">
             <label class="field span-2">song prompt
               <textarea id="songPrompt" class="studio-input" rows="4" maxlength="2000" placeholder="slow distorted grunge song about a motel at dawn"></textarea>
@@ -134,8 +136,8 @@
           </details>
 
           <div class="studio-actions">
-            <label class="failure-toggle"><input id="simulateFailure" type="checkbox"> simulate provider failure</label>
-            <button id="generateSongButton" class="button primary" type="button" disabled>generate development takes</button>
+            <label>Model <select id="workspaceModel"></select></label><button id="workspaceQuote" type="button" disabled>Request quote</button><button id="workspaceSubmit" type="button" disabled>Authorize and submit</button>
+            <button id="generateSongButton" class="button primary" type="button" disabled>create generation job</button>
           </div>
         </section>
 
@@ -143,8 +145,8 @@
           <p class="step-label">02 • generation</p>
           <h3 id="progressHeading">creating private takes</h3>
           <progress id="generationProgress" max="100" value="0" aria-label="Generation progress"></progress>
-          <p><strong id="generationProgressText">0%</strong> • provider-neutral development execution</p>
-          <button id="cancelGenerationButton" class="button ghost" type="button">cancel generation</button>
+          <p><strong id="generationProgressText">0%</strong> • canonical generation status</p>
+          <button id="workspaceRefresh" type="button">Refresh verified status</button><p id="workspaceSettlement" role="status"></p><button id="cancelGenerationButton" class="button ghost" type="button">cancel generation</button>
         </section>
 
         <section id="studioFailure" class="studio-panel failure-panel" hidden aria-labelledby="failureHeading">
@@ -158,13 +160,13 @@
         <section id="studioComparison" class="studio-panel" hidden aria-labelledby="compareHeading">
           <p class="step-label">03 • compare</p>
           <h3 id="compareHeading">A/B take comparison</h3>
-          <p class="fine-print">Development artifacts are represented by qualified mock/dev references. No public media gateway URL is fabricated.</p>
-          <div id="takeCards" class="take-grid" aria-live="polite"></div>
+          <p class="fine-print">Verified private artifacts are retrieved only through the authenticated service.</p>
+          <h4>Project versions</h4><div id="workspaceVersions"></div><h4>Generation jobs</h4><div id="workspaceJobs"></div><div id="takeCards" class="take-grid" aria-live="polite"></div>
           <div class="studio-actions">
             <button id="saveTakeButton" class="button primary" type="button">save selected take</button>
             <button id="regenerateButton" class="button secondary" type="button">regenerate</button>
             <button id="remixTakeButton" class="button secondary" type="button">remix selected take</button>
-          </div>
+          </div><div class="studio-actions"><button id="workspaceExport" type="button">Export</button><button id="workspaceArchive" type="button">Archive</button><button id="workspaceRestore" type="button">Restore</button><button id="workspaceDelete" type="button">Delete</button></div><div id="workspaceExportResult"></div>
         </section>
 
         <section id="studioProvenance" class="studio-panel" hidden aria-labelledby="provenanceHeading">
@@ -174,7 +176,7 @@
             <div><dt>provider / model</dt><dd id="provProvider">—</dd></div>
             <div><dt>AI disclosure</dt><dd id="provDisclosure">—</dd></div>
             <div><dt>result commitment</dt><dd id="provCommitment">—</dd></div>
-            <div><dt>visibility</dt><dd>private development project</dd></div>
+            <div><dt>visibility</dt><dd>private project</dd></div>
           </dl>
         </section>
 
@@ -183,7 +185,7 @@
           <h3 id="publishHandoffHeading">Register & Publish</h3>
           <p>Generation success does not register a Work, create a Recording, publish media, or create a release. Save a complete take first, then hand it to the separately qualified HZ-GCA-7 flow.</p>
           <button id="registerPublishButton" class="button primary" type="button" disabled>Register & Publish</button>
-          <p id="publishHandoffStatus" class="fine-print" role="status" aria-live="polite">No transaction will be submitted by this HZ-GCA-6 development flow.</p>
+          <p id="publishHandoffStatus" class="fine-print" role="status" aria-live="polite">Registration and publication remain separately authorized.</p>
         </section>
       </div>
     </section>

@@ -1,5 +1,6 @@
 // HZ-GCA-8: deterministic app-owned community coordinator; no Wallet or Creative authority is inferred.
-import { randomUUID } from "node:crypto";
+import { randomUUID,createHash } from "node:crypto";
+const digest=v=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
 const requireId = (value) => {
   if (typeof value !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,127}$/.test(value)) throw new Error("INVALID_REFERENCE");
   return value;
@@ -34,7 +35,7 @@ export class CommunityStore420 {
   allowed(type,id,{viewer=null,owner=null,interaction=false,presentation=false}={}){
     if(this.blocked(viewer,owner)||presentation&&this.muted(viewer,owner))return false;
     const action=this.enforcement(type,id),account=owner?this.enforcement("ACCOUNT",owner):null;
-    if(action==="HIDE"||account==="HIDE"||interaction&&[action,account,viewer?this.enforcement("ACCOUNT",viewer):null].some(x=>x==="LOCK"||x==="SUSPEND"))return false;
+    if(action==="HIDE"||account==="HIDE"||interaction&&[action,account,viewer?this.enforcement("ACCOUNT",viewer):null].some(x=>["HIDE","LOCK","SUSPEND"].includes(x)))return false;
     if(this.production&&this.moderation?.allowCommunityEvent&&this.moderation.allowCommunityEvent({objectId:id,targetType:type,creatorId:type==="CREATOR"?id:null,recipientAccount:viewer,ownerAccount:owner,type:interaction?"COMMUNITY_INTERACTION":"COMMUNITY_ACTIVITY",audience:"420hz-community"})!==true)return false;
     return true;
   }
@@ -111,17 +112,17 @@ export class CommunityStore420 {
     if(old) {if(old.actor!==actor||old.recordingId!==recordingId)throw new Error("IDEMPOTENCY_CONFLICT");return {...old};}
     const value={id:shareId,actor,recordingId};this.shares.set(shareId,value);return {...value};
   }
-  block(session,target,enabled=true) {const actor=this.actor(session);requireId(target);if(actor===target)throw new Error("SELF_BLOCK");const key=JSON.stringify([actor,target]);enabled?this.blocks.add(key):this.blocks.delete(key);return {actor,target,enabled};}
-  mute(session,target,enabled=true) {const actor=this.actor(session);requireId(target);const key=JSON.stringify([actor,target]);enabled?this.mutes.add(key):this.mutes.delete(key);return {actor,target,enabled};}
+  block(session,target,enabled=true) {const actor=this.actor(session);requireId(target);if(actor===target)throw new Error("SELF_BLOCK");if(enabled&&this.moderation?.strictSources&&!this.source.account(target))throw Error("NOT_FOUND");const key=JSON.stringify([actor,target]);enabled?this.blocks.add(key):this.blocks.delete(key);return {actor,target,enabled};}
+  mute(session,target,enabled=true) {const actor=this.actor(session);requireId(target);if(actor===target)throw Error("SELF_MUTE");if(enabled&&this.moderation?.strictSources&&!this.source.account(target))throw Error("NOT_FOUND");const key=JSON.stringify([actor,target]);enabled?this.mutes.add(key):this.mutes.delete(key);return {actor,target,enabled};}
   report(session,{targetType,targetId,reason,id}) {
     const actor=this.actor(session);requireId(targetId);requireId(id);
     if(!["CREATOR","RECORDING","PLAYLIST","ACCOUNT"].includes(targetType)||typeof reason!=="string"||reason.length<3||reason.length>1000)throw new Error("INVALID_REPORT");
     const existing=this.reports.get(id);
-    if(existing) {if(existing.actor!==actor||existing.targetType!==targetType||existing.targetId!==targetId||existing.reason!==reason)throw new Error("IDEMPOTENCY_CONFLICT");return {...existing};}
-    const target=this.target(targetType,targetId);if(this.production&&!target)throw Error("NOT_FOUND");
+    if(existing) {if(existing.actor!==actor||existing.targetType!==targetType||existing.targetId!==targetId||existing.reason!==reason)throw new Error("IDEMPOTENCY_CONFLICT");return this.caseView(existing,actor);}
+    const target=this.target(targetType,targetId);if(this.production&&(!target||this.moderation?.strictSources&&!target.owner))throw Error("NOT_FOUND");
     if(this.production){if(targetType==="PLAYLIST")this.readPlaylist(targetId,{viewer:actor,viaDirectLink:true});else if(targetType==="CREATOR")this.creator(targetId,actor);else if(targetType==="RECORDING")this.recording(targetId,true,actor);else if(!this.allowed("ACCOUNT",targetId,{viewer:actor,owner:targetId}))throw Error("NOT_FOUND")}
     if([...this.reports.values()].filter(r=>r.actor===actor&&r.submittedAt>this.now()-86400000).length>=20)throw Error("QUOTA_EXCEEDED");
-    const report={id,actor,targetType,targetId,reason,status:"OPEN",subjectRef:target?.owner??null,submittedAt:this.now(),version:1,decisions:[],appeals:[]};this.reports.set(id,report);return structuredClone(report);
+    const report={id,actor,targetType,targetId,reason,status:"OPEN",subjectRef:target?.owner??null,submittedAt:this.now(),version:1,decisions:[],appeals:[]};this.reports.set(id,report);return this.caseView(report,actor);
   }
   target(type,id){
     if(type==="PLAYLIST"){const p=this.playlists.get(id);return p&&!p.deleted?{owner:p.owner}:null}
@@ -135,7 +136,7 @@ export class CommunityStore420 {
     const actor=this.actor(session),r=this.reports.get(requireId(id));
     if(!r)throw Error("NOT_FOUND");
     if(r.version!==version)throw Error("STALE_REVISION");
-    if(!["HIDE","LOCK","SUSPEND","RESTORE","DISMISS"].includes(action)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000||action==="SUSPEND"&&r.targetType!=="ACCOUNT"||action==="RESTORE"&&appealId===null)throw Error("INVALID_ARGUMENT");
+    if(!["HIDE","LOCK","SUSPEND","RESTORE","DISMISS"].includes(action)||typeof reason!=="string"||reason.trim().length<3||reason.length>1000||action==="SUSPEND"&&r.targetType!=="ACCOUNT"||action==="RESTORE"&&appealId===null||action==="DISMISS"&&appealId!==null)throw Error("INVALID_ARGUMENT");
     const review=appealId!==null,appeal=review?(r.appeals??[]).find(a=>a.id===appealId):null,prior=(r.decisions??[]).at(-1);
     if(actor===r.actor||actor===r.subjectRef||review&&(!appeal||appeal.status!=="OPEN"||actor===prior?.actor)||!review&&r.status!=="OPEN"||review&&r.status!=="APPEALED")throw Error("FORBIDDEN");
     const policy=this.moderation?.authorizeCommunityDecision?.({actor,reportId:r.id,targetType:r.targetType,targetId:r.targetId,subjectRef:r.subjectRef,action,appealId,version,reason,audience:"420hz-community",scope:review?"appeal:review":"moderation:decide"});
@@ -165,7 +166,20 @@ export class CommunityStore420 {
     try{this.recording(s.recordingId,true,viewer,false,true)}catch{throw Error("NOT_FOUND")}
     return {id:s.id,recordingId:s.recordingId};
   }
-  notifications(viewer){requireId(viewer);const followed=new Set([...this.follows.values()].filter(v=>v.actor===viewer&&v.enabled).map(v=>v.id));return this.activity(viewer).filter(x=>x.type==="FOLLOW"?this.notificationEligible(viewer,"follows")&&followed.has(x.creatorId):x.type==="PLAYLIST"?this.notificationEligible(viewer,"playlists")&&this.playlists.get(x.id)?.owner===viewer:false)}
+  notifications(viewer){requireId(viewer);const followed=new Set([...this.follows.values()].filter(v=>v.actor===viewer&&v.enabled).map(v=>v.id));const events=this.activity(viewer).filter(x=>x.type==="FOLLOW"?this.notificationEligible(viewer,"follows")&&followed.has(x.creatorId):x.type==="PLAYLIST"?this.notificationEligible(viewer,"playlists")&&this.playlists.get(x.id)?.owner===viewer:false);if(this.notificationEligible(viewer,"favorites"))for(const f of this.favorites.values())if(f.actor===viewer&&f.enabled)try{this.recording(f.id,true,viewer,false,true);events.push({type:"FAVORITE",id:digest([viewer,f.id]),recordingId:f.id,revision:f.revision,visibility:"PRIVATE"})}catch{}return events}
+  // Only live, eligible source records may be exported. The callback is
+  // evaluated against a freshly loaded, transactionally consistent snapshot.
+  projection(viewer=null){
+    const activity=this.activity(viewer).map(x=>({...x,sourceId:x.type==="FOLLOW"?digest([x.type,x.id]):x.id,sourceRevision:x.revision??1,visibility:"PUBLIC"}));
+    return {activity,playlists:this.discovery(viewer),notifications:viewer?this.notifications(viewer):[]};
+  }
+  projectionAllowed({objectId,creatorId,recordingId,recipientAccount,visibility,sourceRevision,type}){
+    if(visibility!=="PUBLIC"||!["FOLLOW_ACTIVITY","COMMUNITY_ACTIVITY"].includes(type)||!Number.isSafeInteger(sourceRevision))return false;
+    const event=this.projection(recipientAccount??null).activity.find(x=>x.sourceId===objectId&&x.sourceRevision===sourceRevision&&(creatorId??null)===(x.creatorId??null)&&(recordingId??null)===(x.recordingId??null));
+    if(!event)return false;
+    if(recipientAccount){const k=event.type==="FOLLOW"?"follows":event.type==="PLAYLIST"?"playlists":null;if(!k||!this.notificationEligible(recipientAccount,k))return false}
+    return true;
+  }
   accountState(viewer){
     requireId(viewer);
     const visible=(v,kind)=>{try{kind==="follow"?this.creator(v.id,viewer):this.recording(v.id,true,viewer);return true}catch{return false}};

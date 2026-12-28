@@ -429,6 +429,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);return work(Object.freeze({read:viewer=>community.projection(viewer),allow:req=>community.projectionAllowed(req)}))})},
   async recoverPublications({limit=8}={}){
    if(!dependencies.canonicalPublication)return 0;
    if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
@@ -591,5 +592,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

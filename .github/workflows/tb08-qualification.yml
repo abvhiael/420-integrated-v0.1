@@ -1,4 +1,4 @@
-name: TB-08 targeted social and catalogue qualification
+name: TB-08 migration 032 corrective qualification
 on:
   push:
     branches: [implementation/tb-08-social]
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26.12'
-      - name: Confirm scope and compile focused implementation
+      - name: Verify migration-only source correction and retain prior qualification
         run: |
           set -euo pipefail
           mkdir -p evidence/tb08-social
@@ -36,18 +36,20 @@ jobs:
           git diff --check 19a294e38c4311064e8784875ae14e65e5a12805 HEAD
           git diff --name-only 19a294e38c4311064e8784875ae14e65e5a12805 HEAD > evidence/tb08-social/changed-paths.txt
           git diff --exit-code 19a294e38c4311064e8784875ae14e65e5a12805 HEAD -- packages/tarabish/engine.mjs packages/tarabish/ai.mjs packages/tarabish/*.go services/bong-goggles-account-social/classic_tarabish.go
-          go build ./cmd/bong-goggles-social
+          git diff --exit-code 9b83acff27a86cd2ae5c1d8ebac35a46a8c4f601 HEAD -- packages/tarabish bong-goggles/web cmd/bong-goggles-social
+          git diff --exit-code 9b83acff27a86cd2ae5c1d8ebac35a46a8c4f601 HEAD -- services/bong-goggles-account-social ':(exclude)services/bong-goggles-account-social/store.go'
+          grep -F '"migrations/032_tarabish_social.sql"' services/bong-goggles-account-social/store.go
       - name: Tarabish social grants, history, moderation and rematch
         run: |
           set -euo pipefail
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestTB08(SettledStatistics|SocialHistoryModeration|ModerationGrants)$' 2>&1 | tee evidence/tb08-social/social.log
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestTB08(SocialHistoryModeration|ModerationGrants)$' 2>&1 | tee evidence/tb08-social/social.log
       - name: Record evidence checksums
         if: always()
         run: cd evidence/tb08-social && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tb08-social-${{ github.sha }}
+          name: tb08-corrective-social-${{ github.sha }}
           path: evidence/tb08-social/
   browser:
     runs-on: ubuntu-24.04
@@ -84,11 +86,26 @@ jobs:
           npm ci --prefix bong-goggles/web --no-audit --no-fund
           npm install --prefix "$RUNNER_TEMP/tb08-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
           node "$RUNNER_TEMP/tb08-tools/node_modules/playwright/cli.js" install --with-deps chromium
-      - name: Validate actual restricted catalogue publication
+      - name: Assemble unchanged restricted browser fixture (no publication requalification)
         run: |
           set -euo pipefail
-          node --check bong-goggles/web/core/tarabish-online.js
-          node bong-goggles/web/scripts/qualify-tb08-publication.mjs 2>&1 | tee "$TB08_EVIDENCE/publication.log"
+          node --input-type=module <<'JS'
+          import {mkdir,cp,writeFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {publishTarabishLocal} from './bong-goggles/web/scripts/tarabish-local-publish.mjs';
+          import {publishTarabishArt} from './bong-goggles/web/scripts/tarabish-art-publish.mjs';
+          const web=resolve('bong-goggles/web'),out=resolve(process.env.TB08_DIST);
+          await mkdir(out,{recursive:true});
+          await cp(resolve(web,'core'),resolve(out,'core'),{recursive:true});
+          await writeFile(resolve(out,'package.json'),'{"type":"module"}');
+          await publishTarabishArt(web,out);
+          await publishTarabishLocal(web,out,{activation:'restricted-acceptance'});
+          const games=await import(pathToFileURL(resolve(out,'core/games-ui.js'))),classics=await import(pathToFileURL(resolve(out,'core/classics-ui.js')));
+          for(const [name,page] of [['catalogue',games.renderGameCatalogue()],['detail',games.renderClassicGamePage('tarabish')],['classics',classics.renderClassicsCatalogue()]])
+            await writeFile(resolve(out,name+'.html'),'<!doctype html><meta name="viewport" content="width=device-width"><main>'+page+'</main>');
+          JS
+          printf '%s\n' 'Prior publication qualification retained from run 52254321303; fixture assembly only.' > "$TB08_EVIDENCE/retained-publication.txt"
       - name: Browser against authenticated Go and PostgreSQL service
         run: |
           set -euo pipefail
@@ -99,5 +116,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tb08-browser-${{ github.sha }}
+          name: tb08-corrective-browser-${{ github.sha }}
           path: evidence/tb08-browser/

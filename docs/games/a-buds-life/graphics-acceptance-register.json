@@ -922,7 +922,7 @@
       "milestoneId": "GFX-03",
       "title": "Little Critters master character roster",
       "sequence": 3,
-      "status": "planned-ready",
+      "status": "qualified-pending-merge",
       "predecessor": "GFX-02",
       "additionalDependencies": [
         "GFX-01",
@@ -931,87 +931,155 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "12 identity-locked model sheets, base bodies, portraits and required views; reconcile prior Hearts/Potopoly art and confirm Prairie Dawn's species. Mortimer is a mouse; preserve Jack's orange tabby unless approved redesign.",
       "specificAcceptance": "12/12 identity review, scale chart, anatomy, markings, approved model sheets, clean alpha and anchors; register aliases rather than duplicating masters.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/character-roster.json",
+        "docs/games/a-buds-life/character-style-guide.md",
+        "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-master-roster.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-proportion-chart.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/abl-character-marigold-marten-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/abl-character-catastrophe-jack-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/abl-character-prickly-pete-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/abl-character-skunky-brewster-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/abl-character-possum-malone-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/abl-character-fox-mulderp-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/abl-character-prairie-dawn-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/abl-character-molasses-mortimer-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/abl-character-buddy-badger-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/abl-character-ophelia-opossum-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/abl-character-racket-raccoon-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/abl-character-marigold-marten-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/abl-character-catastrophe-jack-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/abl-character-prickly-pete-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/abl-character-skunky-brewster-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/abl-character-possum-malone-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/abl-character-fox-mulderp-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/abl-character-prairie-dawn-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/abl-character-molasses-mortimer-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/abl-character-buddy-badger-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/abl-character-ophelia-opossum-base-portrait.png",
+        "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png",
+        "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "qualification/abl-gfx03/final/artwork-qualification.json",
+        "qualification/abl-gfx03/final/independent-readback.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "Predecessors closed; 38/38 exact pinned artwork identities; no unrelated source changes."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "All 38 deliverables and 12 character identities present and reconciled."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "Native candidate acceptance with measured anchor proxies, visual/continuity review and explicit limitations; no runtime approval."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "Retained original artwork and qualification records prepared for archival."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "Exact source Git identities independently read back; archived report readback pending before merge."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx03/final/artwork-qualification.json",
+            "qualification/abl-gfx03/final/independent-readback.json"
+          ],
+          "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+          "notes": "Roster, style, inventory and roadmap reconciled; later phase rendering requirements retained."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Scoped PR integration pending."
         },
         {
           "gateId": "GATE-08",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "PR pending."
         },
         {
           "gateId": "GATE-09",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Merge pending."
         },
         {
           "gateId": "GATE-10",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Closure pending."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "qualifiedSourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+      "archiveRefs": [
+        "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "qualification/abl-gfx03/final/artwork-qualification.json",
+        "qualification/abl-gfx03/final/independent-readback.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx03/final/independent-readback.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
-      "acceptedAt": null,
-      "approvalRef": null,
+      "acceptedAt": "2026-12-27",
+      "approvalRef": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
       "openIssues": [],
       "deferredRequirementRefs": [
         "DEF-03"
@@ -5013,6 +5081,14 @@
       "pullRequest": 1866,
       "closureReceipt": "qualification/abl-gfx02/final/merge-and-closure.json",
       "prScopePreflight": "qualification/abl-gfx02/final/pr-scope-preflight.json"
+    },
+    "gfx03": {
+      "status": "qualified-pending-merge",
+      "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+      "preliminary": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+      "qualification": "qualification/abl-gfx03/final/artwork-qualification.json",
+      "independentReadback": "qualification/abl-gfx03/final/independent-readback.json",
+      "roster": "docs/games/a-buds-life/character-roster.json"
     }
   },
   "baselineMetrics": {
@@ -5022,20 +5098,20 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 2,
-    "milestonesPlanned": 38,
-    "milestonesInProgress": 0,
-    "physicalArtwork": 18,
-    "technicallyQualifiedArtwork": 18,
-    "sourceOnlyArtwork": 13,
-    "productionMasters": 5,
+    "milestonesPlanned": 37,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 56,
+    "technicallyQualifiedArtwork": 56,
+    "sourceOnlyArtwork": 27,
+    "productionMasters": 29,
     "runtimeApprovedArtwork": 0,
-    "artworkBytes": 65721195,
-    "nonArtworkExcluded": 3,
+    "artworkBytes": 126173319,
+    "nonArtworkExcluded": 29,
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01 and GFX-02 formally closed; five native branding masters accepted; GFX-03 eligible to start. No runtime activation."
+    "acceptanceBoundary": "GFX-01/02 closed; 38 GFX-03 native candidates reviewer-qualified pending integration. GFX-04 blocked."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

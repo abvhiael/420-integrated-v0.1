@@ -1,0 +1,1258 @@
+{
+  "milestone": "GFX-03",
+  "status": "reviewer-qualified-native-roster-candidates",
+  "qualifiedArtworkSource": "ec127110a1648273ffe67647394d370c358f085c",
+  "preliminaryReceipt": {
+    "path": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+    "blob": "54ab43d7d23fa3a8b1d2d3486d10f9f36bf5e402"
+  },
+  "approval": "Reviewer acceptance for GFX-03 closeout requested by user and confirmed uploads; user-directed Pete punk, Benny dishevelled engineer, Prairie Dawn prairie dog and Jack orange tabby retained. Native-resolution assets accepted as reference/production candidates, not runtime-approved. No assertion of separately explicit user approval of every pixel or D07 exception.",
+  "records": [
+    {
+      "characterId": "racket-raccoon",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+      "gitBlob": "e346ecacc0b53c00fa2ef51128006008ae40f4ab",
+      "sha256": "edfdea9c49acfa40a4a95a9210cfccb49d986292056eee2b6296e215dd693115",
+      "byteLength": 3942802,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "marigold-marten",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+      "gitBlob": "6603f18a12fab666f9a6b385ae7c30b51fc74fa0",
+      "sha256": "b6804eb93c7ca97de52e913024d423e56fab29cb68488dc31dc0fcade57c86b2",
+      "byteLength": 3919684,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "catastrophe-jack",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+      "gitBlob": "e39e28ef1f33920252ced841df4c0607a6001dea",
+      "sha256": "2b13b09cc5dcfd9c7d435105f073c90382a77bc1f82bf0df52d469a11b786b72",
+      "byteLength": 3748910,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "prickly-pete",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+      "gitBlob": "cd75dcd9230b3c180b4f1876a088609c0bd4e0ba",
+      "sha256": "64576f27ad2e0d48d5624e5b31ed7b625827ccaf2881e8d49002c378d605b21b",
+      "byteLength": 4609024,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "skunky-brewster",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+      "gitBlob": "d9ceadb45d2591b336a2fad6b651a4e6f4bbe4ca",
+      "sha256": "fcf8e84a8c6e6df10f03cec4febf20352c6298187a81aae4165bdbdbab6a2f56",
+      "byteLength": 3725740,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "possum-malone",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+      "gitBlob": "fb155a2bd0c67c70b472b2090e6ae25c60a99da3",
+      "sha256": "4cf04b5e46409fb4b67121eb63d832cdc8ed017667c30b0bd100a68e2320381a",
+      "byteLength": 3713945,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "fox-mulderp",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+      "gitBlob": "4b971d02910c991db4a58459ccd4529071ac5c13",
+      "sha256": "5671b962784facf75c73d51d957bf12d052d645d43dca22bc879ab2a2a52cebb",
+      "byteLength": 3629067,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "prairie-dawn",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+      "gitBlob": "cd1b828560d5f86d02c1b05e1f795f3c57948f61",
+      "sha256": "21590372bfb545befa7fcebfda6438e2746347031feb769235c9986d17d2595f",
+      "byteLength": 3722666,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "molasses-mortimer",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+      "gitBlob": "9093e2347412b5ae8dc912af251666910e484343",
+      "sha256": "be84749f00a67b34ca5fb67ebc2474c88934be7c7745cda18d51983645311243",
+      "byteLength": 3566863,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "buddy-badger",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+      "gitBlob": "7dcad92e3b80bec9773ff6ed6c602df725f26c6a",
+      "sha256": "1d2a66307ef99af83990463c57cf9578d7a17202b832c2589a99b79a8adecb92",
+      "byteLength": 3724299,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "ophelia-opossum",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+      "gitBlob": "cd5fb14327be845b3f3bb426c30abc84be345a67",
+      "sha256": "05f44448033147e505f841f61b66677cf6498416c1ddf8cf68ac6074f94c4b77",
+      "byteLength": 3666126,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "benny-beaver",
+      "kind": "model",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+      "gitBlob": "38d44ac030d7a5013e1a4308b996465b2d2c3512",
+      "sha256": "b6cf61fd06ca8b0d7612ce1fc2125757544bb632def96d241459bc0fedd94df3",
+      "byteLength": 4028593,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "kind": "shared-reference",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-master-roster.png",
+      "gitBlob": "4e8f5cc75f765caa627ec2c2c1577deaf9efc381",
+      "sha256": "6aac339ea1c15378fcd309964952d7ab32769a031a14f295351955c43dc9b40c",
+      "byteLength": 4742397,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "kind": "shared-reference",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-proportion-chart.png",
+      "gitBlob": "019abd625ee4b358f51e49d01d05e1b962661cf6",
+      "sha256": "dc233cb3fb42e4d9dba7d6850c448d5000669bf68ce47ac87494904b8fbb52fd",
+      "byteLength": 3536815,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGB",
+      "srgb": false,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate"
+    },
+    {
+      "characterId": "racket-raccoon",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png",
+      "gitBlob": "4f15a7ebf397854bccf7b266d6767034885dcdd9",
+      "sha256": "7f81a21a37851cb958bf98855bca802709884685bbefbcce5c1f90e843a1a9b1",
+      "byteLength": 406672,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        64,
+        55,
+        464,
+        680
+      ],
+      "transparentPixels": 222111,
+      "opaquePixels": 149601,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          215,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "marigold-marten",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/abl-character-marigold-marten-base-front-three-quarter.png",
+      "gitBlob": "edb738b59c75d1687fff28d0364e029a64a20f16",
+      "sha256": "95dfadf781d3e11e8b2e98850037926422981e36d5f1036e755d018402b78683",
+      "byteLength": 409250,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        81,
+        55,
+        446,
+        680
+      ],
+      "transparentPixels": 222988,
+      "opaquePixels": 148724,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          259.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "catastrophe-jack",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/abl-character-catastrophe-jack-base-front-three-quarter.png",
+      "gitBlob": "1092300da59abc0807f003f23e751f7e214fc51a",
+      "sha256": "67945be0bf3bf96ddff94323c7e87cd65410920a91fe9eb499b02f3bd8951bbb",
+      "byteLength": 371899,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        65,
+        61,
+        463,
+        680
+      ],
+      "transparentPixels": 238810,
+      "opaquePixels": 132902,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          211.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "prickly-pete",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/abl-character-prickly-pete-base-front-three-quarter.png",
+      "gitBlob": "e9f988a3bb3d95a51fa420557aee64ed74439e2e",
+      "sha256": "670c4312a4f455579575948d2bf38c185b1c98f42efb584d837a2e066a24a948",
+      "byteLength": 421741,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        51,
+        66,
+        476,
+        680
+      ],
+      "transparentPixels": 224226,
+      "opaquePixels": 147486,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          331.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "skunky-brewster",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/abl-character-skunky-brewster-base-front-three-quarter.png",
+      "gitBlob": "344a89e744ec41101e46e41c97d4f3b7dc04c09a",
+      "sha256": "68d62f7687b37f2ed9b0edb60422db8a76e9a9343ef2238bf5cec69655c41fb4",
+      "byteLength": 200465,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        129,
+        264,
+        398,
+        680
+      ],
+      "transparentPixels": 292184,
+      "opaquePixels": 76839,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          232.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "possum-malone",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/abl-character-possum-malone-base-front-three-quarter.png",
+      "gitBlob": "04a564049bec9335db582c668205ce27e3d853ce",
+      "sha256": "4fef0cbb357ecb42deee6e48ba0caea47893b347bb558c06ebc2f397c6be01c2",
+      "byteLength": 219682,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        137,
+        261,
+        390,
+        680
+      ],
+      "transparentPixels": 298400,
+      "opaquePixels": 69139,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-planted-foot-walking",
+        "pixel": [
+          288,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "walking-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "fox-mulderp",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/abl-character-fox-mulderp-base-front-three-quarter.png",
+      "gitBlob": "b5c94600aa14be3b70276980b4e17844d04f020c",
+      "sha256": "63da2115f056cb3329fcae8e85270f3ac7752d30e46c5a4bfabee0210b1acad2",
+      "byteLength": 243618,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        135,
+        172,
+        393,
+        680
+      ],
+      "transparentPixels": 279958,
+      "opaquePixels": 88377,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          285,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "prairie-dawn",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/abl-character-prairie-dawn-base-front-three-quarter.png",
+      "gitBlob": "f820b4b329b252f5b3798bfb6eb3e1a65c8df199",
+      "sha256": "a99106e550d83a71dab8a1a654b1ad1c58c027111dca56886cb778e4d41b6e69",
+      "byteLength": 70052,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        201,
+        447,
+        327,
+        680
+      ],
+      "transparentPixels": 349473,
+      "opaquePixels": 22239,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          271.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "molasses-mortimer",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/abl-character-molasses-mortimer-base-front-three-quarter.png",
+      "gitBlob": "fa28d6f00c9dd401c5dd7bda84182791011211ab",
+      "sha256": "15d93186874b1990e74dd17680b63420f6b105c994d74e7de013a06d591d92f2",
+      "byteLength": 245735,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        127,
+        200,
+        400,
+        680
+      ],
+      "transparentPixels": 281025,
+      "opaquePixels": 88029,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          289,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "buddy-badger",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/abl-character-buddy-badger-base-front-three-quarter.png",
+      "gitBlob": "20dd39cb62656ef099d4cffa8e69bb1ec2ae8ce1",
+      "sha256": "600864f27c822ade61f6da22ade5b2fefbb7b0263335bf233768cd17364d6cda",
+      "byteLength": 314431,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        108,
+        168,
+        420,
+        680
+      ],
+      "transparentPixels": 258006,
+      "opaquePixels": 110648,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          218,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "thumbs-up-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "ophelia-opossum",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/abl-character-ophelia-opossum-base-front-three-quarter.png",
+      "gitBlob": "a5cce1b95eb5816c2d804918d681bc3ab732c2e2",
+      "sha256": "fe2c6098cb55dc9f1437285e5f8147b6a156119d151862f2d9d2aa2fbeaadf0b",
+      "byteLength": 235227,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        132,
+        178,
+        395,
+        680
+      ],
+      "transparentPixels": 290513,
+      "opaquePixels": 77936,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          275.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "base-standing-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "benny-beaver",
+      "kind": "body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+      "gitBlob": "e5b508c9945b01081d182dbb617eeb174dbe1fb4",
+      "sha256": "9de74fb958c2778b0075f44a6d5d2438f8b97f4e2951d227a0663c0f5d52530d",
+      "byteLength": 309978,
+      "width": 528,
+      "height": 704,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        107,
+        172,
+        420,
+        680
+      ],
+      "transparentPixels": 258948,
+      "opaquePixels": 108866,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          299,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "pose": "holding-prop-reference",
+      "view": "front-three-quarter artistic reference"
+    },
+    {
+      "characterId": "racket-raccoon",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/abl-character-racket-raccoon-base-portrait.png",
+      "gitBlob": "08df8c47d49657b92af65f667d9ee1b15f73caaf",
+      "sha256": "b0adaf4f723b19c1856930f079982b5e49cdc5cb4586755ad00bd3fc8f463636",
+      "byteLength": 205472,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        55,
+        85,
+        392,
+        424
+      ],
+      "transparentPixels": 120981,
+      "opaquePixels": 79723,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "marigold-marten",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/abl-character-marigold-marten-base-portrait.png",
+      "gitBlob": "bd5bf4ecf23b6fe803184c992813023f9f4a3664",
+      "sha256": "b7a5a6b16fcf689f96ce60a6ca07168ba4cdf0dfdbae7b30043d62286fe198d0",
+      "byteLength": 235066,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        64,
+        83,
+        384,
+        424
+      ],
+      "transparentPixels": 110550,
+      "opaquePixels": 90154,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "catastrophe-jack",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/abl-character-catastrophe-jack-base-portrait.png",
+      "gitBlob": "09c5e3ae2eb73c21bc0d78a2e6a921d319964f85",
+      "sha256": "5ccc2a5d3d47f33b4f7a77f43503016a6d9f588418a48bba72c47cb5130a020b",
+      "byteLength": 192429,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        60,
+        80,
+        387,
+        424
+      ],
+      "transparentPixels": 125896,
+      "opaquePixels": 74808,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "prickly-pete",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/abl-character-prickly-pete-base-portrait.png",
+      "gitBlob": "24646a594df33d492c67b63c67d7c70a852c2141",
+      "sha256": "20d76b2a518e4b99893a347751213f33d14eb7f1fee488bbdaeebf6c6d9fdde8",
+      "byteLength": 240997,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        44,
+        77,
+        404,
+        424
+      ],
+      "transparentPixels": 113498,
+      "opaquePixels": 87206,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "skunky-brewster",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/abl-character-skunky-brewster-base-portrait.png",
+      "gitBlob": "a9cddbdd5519fbe94ed58c8f0709452746d4d743",
+      "sha256": "8b00e719717fb2e90b7a5b4c2fc40e9437b406a19b7b59092d709f8e5845578e",
+      "byteLength": 231841,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        29,
+        72,
+        418,
+        424
+      ],
+      "transparentPixels": 107031,
+      "opaquePixels": 93673,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "possum-malone",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/abl-character-possum-malone-base-portrait.png",
+      "gitBlob": "efbff501580def604ea4c10135afbbabc600b289",
+      "sha256": "45c6188d27f9caafdaece70895f99d954bac1e2599f53626caa7bea1d47169cb",
+      "byteLength": 209000,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        59,
+        80,
+        388,
+        424
+      ],
+      "transparentPixels": 123277,
+      "opaquePixels": 77427,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "fox-mulderp",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/abl-character-fox-mulderp-base-portrait.png",
+      "gitBlob": "ad6f08105e31aad8748558a05101b9f507fefd0a",
+      "sha256": "c81dc1d980cd617d6b6c0c888db4bb5f6e8921ec9103385592ea552eb7cefb3f",
+      "byteLength": 189437,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        71,
+        71,
+        377,
+        424
+      ],
+      "transparentPixels": 124234,
+      "opaquePixels": 76470,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "prairie-dawn",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/abl-character-prairie-dawn-base-portrait.png",
+      "gitBlob": "d3ef1674b80683631a3845645b4b8f439f9d682d",
+      "sha256": "49baab2877c8af125da7b77428dfd4be7959fe0767cde818313757c94f0616f8",
+      "byteLength": 245494,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        47,
+        77,
+        401,
+        424
+      ],
+      "transparentPixels": 111883,
+      "opaquePixels": 88821,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "molasses-mortimer",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/abl-character-molasses-mortimer-base-portrait.png",
+      "gitBlob": "46fa5aae236998c3d498a0dbe966fabc017ddeb7",
+      "sha256": "a19bc611bb7eb638326ee6eb47ab8707411a9f84b7edcbf7c157affbc63f7f89",
+      "byteLength": 240594,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        40,
+        72,
+        408,
+        424
+      ],
+      "transparentPixels": 105433,
+      "opaquePixels": 95271,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "buddy-badger",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/abl-character-buddy-badger-base-portrait.png",
+      "gitBlob": "5b6674a11861b9834ad00ede238062f09aa8db74",
+      "sha256": "e25d016877762e622988d8ab381d61de972358a49c7e31c8d1c0b0638cfc583d",
+      "byteLength": 257142,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        35,
+        71,
+        413,
+        424
+      ],
+      "transparentPixels": 99020,
+      "opaquePixels": 101684,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "ophelia-opossum",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/abl-character-ophelia-opossum-base-portrait.png",
+      "gitBlob": "96a81520bfade15d0b6e76954a970b5aaa9cdd87",
+      "sha256": "6d5eb8164609677dbc11c5fe03c43cb36186523d162743fb249c1eafd22c1dd1",
+      "byteLength": 229142,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        43,
+        66,
+        405,
+        424
+      ],
+      "transparentPixels": 114881,
+      "opaquePixels": 85823,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    },
+    {
+      "characterId": "benny-beaver",
+      "kind": "portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png",
+      "gitBlob": "46e48c3977df9d07fc499d36eac890194264ce14",
+      "sha256": "dd8c3182b338db3cd3fb65c109d56359f986432a365622b85ce3f7cf556a029f",
+      "byteLength": 249829,
+      "width": 448,
+      "height": 448,
+      "mode": "RGBA",
+      "srgb": true,
+      "alphaBounds": [
+        42,
+        67,
+        406,
+        424
+      ],
+      "transparentPixels": 106299,
+      "opaquePixels": 94405,
+      "repositoryPresent": true,
+      "repositoryIdentityMatch": true,
+      "localIntegrity": "pass",
+      "acceptance": "reviewer-accepted-native-candidate",
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders"
+    }
+  ],
+  "continuitySource": "ec127110a1648273ffe67647394d370c358f085c",
+  "continuityRefs": [
+    {
+      "id": "racket-raccoon",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-spades-k.png",
+        "blob": "a16fa9facdcaa963947452b25be0145b5e31155e"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-racket-raccoon.png",
+        "blob": "20d18a77bf335958be2eb9a60c6202283c7170e2"
+      },
+      "disposition": "Mask/ringed tail; retained cap/flannel, historic crown and sunglasses optional."
+    },
+    {
+      "id": "marigold-marten",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-spades-q.png",
+        "blob": "7d69c0ba927d1fb5025159dc9d366c9d0f77df4a"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-marigold-marten.png",
+        "blob": "9c1f2e83d5697f492966978fd3e426e3954b372c"
+      },
+      "disposition": "Warm fur and floral bohemian style; court goggles/green jacket are wardrobe variants."
+    },
+    {
+      "id": "catastrophe-jack",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-spades-j.png",
+        "blob": "a63a9329df7d7675ef95edf85eebafdb6003d628"
+      },
+      "potopoly": null,
+      "disposition": "Historical assigned J spades depicts opossum-like figure; does not define Jack. Orange tabby individual sheet overrides group and historical court."
+    },
+    {
+      "id": "prickly-pete",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-clubs-k.png",
+        "blob": "626ff4b1708469d4ffe3b8ab3e42c40a2fed32ab"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-prickly-pete.png",
+        "blob": "3d526293f16caef9c7e98e38e7e1ce43083e61e1"
+      },
+      "disposition": "Hearts purple quills and studded vest support user punk lock; Potopoly miniature has gold quills and goggles, not authority."
+    },
+    {
+      "id": "skunky-brewster",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-clubs-q.png",
+        "blob": "2755318217045c384e03407835cda86bfb5d1aad"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-skunky-brewster.png",
+        "blob": "e4b0fda10ebcf0d237577d75b5b294f3a151b9db"
+      },
+      "disposition": "Hearts purple cap/hoodie retained; Potopoly overalls and cap are alternate costume."
+    },
+    {
+      "id": "possum-malone",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-clubs-j.png",
+        "blob": "7ea52cd398ad5b9eff2f0234b7cb58d928401cc7"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-possum-malone.png",
+        "blob": "b0d836d614508056995a7581bbc10a817f4ddcdd"
+      },
+      "disposition": "Hearts amber glasses and pink tail retained; Potopoly green jacket is alternate costume; backstage roadie identity prevails."
+    },
+    {
+      "id": "fox-mulderp",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-hearts-k.png",
+        "blob": "ff909855141c9811f593a0de8ab7b3232f08c4e8"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-fox-mulderp.png",
+        "blob": "f1201f409dbf783d40be27c871e826f51ff4b302"
+      },
+      "disposition": "Hearts detective features and coat retained; Potopoly scarf variant, bent ear new sheet authoritative."
+    },
+    {
+      "id": "prairie-dawn",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-hearts-q.png",
+        "blob": "f0983009f9936ee98acf9542a33ee1e05f804953"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-prairie-dawn.png",
+        "blob": "a815aef165d91fe0d109d9c1581af6702795ea2d"
+      },
+      "disposition": "Hearts pink glasses and rodent anatomy, Potopoly flower crown; user confirmed prairie dog, not rabbit."
+    },
+    {
+      "id": "molasses-mortimer",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-hearts-j.png",
+        "blob": "5cbbf681bcde0082f5400a6848fa84c0d45d0454"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-molasses-mortimer.png",
+        "blob": "23a9cb70e5d34d20e90ef6eecc9b53e9d90cff09"
+      },
+      "disposition": "Hearts J heart clearly mouse with beanie and hoodie; Potopoly old bearded figure inconsistent; mouse identity controls."
+    },
+    {
+      "id": "buddy-badger",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-diamonds-k.png",
+        "blob": "51f213ad55e4e2c068667fb7200a7bd79c62f014"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-buddy-badger.png",
+        "blob": "81ea00939ef281882c23af1a6af167ee802cb533"
+      },
+      "disposition": "Hearts badger markings, blue vest and gloves retained; Potopoly plaid variant."
+    },
+    {
+      "id": "ophelia-opossum",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-diamonds-q.png",
+        "blob": "b17ae333662c67e61ceee860a57d013aa5b44e40"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-ophelia-opossum.png",
+        "blob": "133b8dfee246e3e75daf8ef163d046e5e14539cd"
+      },
+      "disposition": "Hearts purple eyeshadow and pink nose; Potopoly purple headscarf and glasses; individual sheet governs."
+    },
+    {
+      "id": "benny-beaver",
+      "heartsCourt": {
+        "path": "bong-goggles/web/assets/games/hearts/card-diamonds-j.png",
+        "blob": "6c2da1eb5671edc86d5f327c24c0ca845251a988"
+      },
+      "potopoly": {
+        "path": "bong-goggles/web/assets/games/potopoly/characters/character-benny-beaver.png",
+        "blob": "d839b6bc44ed15c4da9eb0b753fd1695d070f25b"
+      },
+      "disposition": "Hearts rectangular glasses and beaver teeth/tail support revised engineer; Potopoly cheerful overalls are older stylization, not canonical base."
+    }
+  ],
+  "visualReview": {
+    "method": "Reviewed the original roster and model sheets in conversation, individual character previews, and final local contact sheet: body silhouettes uniformly fitted to relative heights on light background; portraits fitted to common bust frame on dark background. Identity and silhouette readable, no obvious paper/checkerboard background. Earlier light/neutral body and dark portrait previews inspected. No pixel-perfect visual claim or runtime UI test.",
+    "previewSha256": "7d3c36bd7ba44e94792a7e8b0a62c40929f9589891a60ca8223f97b4abe4dd73",
+    "bodyCount": 12,
+    "portraitCount": 12,
+    "exactVisualSpecimenPaths": [
+      "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-master-roster.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/reference/abl-little-critters-proportion-chart.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/abl-character-marigold-marten-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/abl-character-catastrophe-jack-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/abl-character-prickly-pete-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/abl-character-skunky-brewster-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/abl-character-possum-malone-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/abl-character-fox-mulderp-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/abl-character-prairie-dawn-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/abl-character-molasses-mortimer-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/abl-character-buddy-badger-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/abl-character-ophelia-opossum-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/abl-character-benny-beaver-base-front-three-quarter.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/abl-character-racket-raccoon-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/abl-character-marigold-marten-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/abl-character-catastrophe-jack-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/abl-character-prickly-pete-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/abl-character-skunky-brewster-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/abl-character-possum-malone-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/abl-character-fox-mulderp-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/abl-character-prairie-dawn-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/abl-character-molasses-mortimer-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/abl-character-buddy-badger-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/abl-character-ophelia-opossum-base-portrait.png",
+      "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/abl-character-benny-beaver-base-portrait.png"
+    ],
+    "actualReviewPreview": "Local generated review preview; not asserted uploaded. Exact source PNG specimens are permanently retained in main."
+  },
+  "counts": {
+    "reference": 14,
+    "body": 12,
+    "portrait": 12,
+    "total": 38,
+    "exactRepositoryMatches": 38,
+    "heartsCourtReviewed": 12,
+    "potopolyReviewed": 11
+  },
+  "limitations": [
+    "Group composition is artistic reference, not anatomy/scale authority; Jack's fox-like image overridden by individual orange tabby sheet. Numeric labels in illustrations are non-authoritative; use registry.",
+    "Reviewer accepts native resolution and untagged reference-sheet encoding, not full target-profile compliance; no artificial upscale. All 24 individual PNGs explicit sRGB and meaningful alpha. Prairie Dawn has lower extracted native detail.",
+    "Base bodies include expressive stances/props; they are not all neutral pose substitutes. GFX-04/05 must independently qualify true neutral age bodies and pose/contact anchors before aliasing. No automatic alias to age-stage assets.",
+    "Contact anchors are measured lowest-pixel band proxies, not skeletal landmarks. Common baseline at y=680; relative scene height uses registry height divided by visible alpha height as uniform illustrative transform. Actual anatomical crown measurements, runtime camera/occlusion/rendering and accessibility verified at GFX-04/05/36/39 as applicable.",
+    "Some model-sheet turnarounds/age labels and outfit examples are artistic reference only; full age-body/portrait/pose matrices belong to subsequent milestones. Revised Benny sheet lacks separate six outfit row; six life-stage full bodies and action studies retained as reference, future outfits in GFX-04/05."
+  ],
+  "noRuntimeActivation": true
+}

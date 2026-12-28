@@ -25,7 +25,14 @@ permissions:
   contents: read
 
 jobs:
+  hz-r12-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r12-community'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r12-closeout-scope.yml
   community:
+    needs: [hz-r12-scope]
+    if: always() && !cancelled() && (needs.hz-r12-scope.result == 'skipped' || (needs.hz-r12-scope.result == 'success' && needs.hz-r12-scope.outputs.isolated != 'true'))
     name: HZ-GCA-8 targeted qualification
     runs-on: ubuntu-latest
     timeout-minutes: 10

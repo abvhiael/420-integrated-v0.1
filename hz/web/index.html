@@ -12,6 +12,7 @@
   <script src="/runtime-config.js"></script>
   <script src="/app.js" defer></script>
   <script type="module" src="/private-studio.mjs"></script>
+  <script type="module" src="/community-studio.mjs"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -245,9 +246,31 @@
     </section>
 
     <section id="community" class="section product-preview" aria-labelledby="communityHeading">
-      <div class="section-heading"><p class="eyebrow">community • pre-testnet</p><h2 id="communityHeading">Follow the music, not the noise.</h2>
-      <p>Follows, favorites, playlists and sharing are implemented in the 420Hz community domain. Authenticated community writes and live feeds are not available on this deployment.</p></div>
-      <div class="empty-state" role="status"><strong>Community coming with verified testnet services</strong><span>Live follows, playlists, reports and personalized feeds are unavailable. No real account activity is shown.</span></div>
+      <div class="section-heading"><p class="eyebrow">community</p><h2 id="communityHeading">Follow the music, not the noise.</h2><p>Public activity and playlists are available only from a configured, verified service. Connect your Wallet to manage private community state.</p></div>
+      <div class="studio-actions"><button type="button" id="communityBrowse">Refresh community</button> <button type="button" id="communityConnect">Connect verified Wallet</button> <button type="button" id="communityDisconnect">Disconnect</button></div>
+      <p id="communityStatus" role="status" aria-live="polite">Community service not connected.</p>
+      <h3>Public activity</h3><div id="communityActivity"></div><h3>Public playlists</h3><div id="communityDiscovery"></div><label for="communityDirectId">Direct playlist or share reference</label><input id="communityDirectId" autocomplete="off"><button id="communityDirectPlaylist" type="button">Open playlist reference</button><button id="communityDirectShare" type="button">Open share reference</button><div id="communityDirectResult"></div>
+      <div id="communityOwner" hidden>
+        <div class="studio-panel"><h3>Music and privacy</h3>
+          <label for="communityCreator">Creator ID</label><input id="communityCreator" autocomplete="off"> <button type="button" id="communityFollow">Follow</button> <button type="button" id="communityUnfollow">Unfollow</button>
+          <label for="communityRecording">Recording ID</label><input id="communityRecording" autocomplete="off"> <button type="button" id="communityFavorite">Favorite</button> <button type="button" id="communityUnfavorite">Unfavorite</button> <button type="button" id="communityShare">Share reference</button>
+          <label for="communityTarget">Account to block or mute</label><input id="communityTarget" autocomplete="off"> <button type="button" id="communityBlock">Block</button> <button type="button" id="communityUnblock">Unblock</button> <button type="button" id="communityMute">Mute</button> <button type="button" id="communityUnmute">Unmute</button>
+          <h4>Notification preferences</h4>
+          <label><input type="checkbox" id="communityNotifyFollows"> Follows</label> <label><input type="checkbox" id="communityNotifyFavorites"> Favorites</label> <label><input type="checkbox" id="communityNotifyPlaylists"> Playlists</label>
+          <button type="button" id="communityPreferences">Save preferences</button>
+        </div>
+        <div class="studio-panel"><h3>Playlists</h3>
+          <label for="communityPlaylistTitle">Playlist title</label><input id="communityPlaylistTitle" autocomplete="off"><label for="communityVisibility">Visibility</label><select id="communityVisibility"><option>PRIVATE</option><option>UNLISTED</option><option>PUBLIC</option></select><button type="button" id="communityCreatePlaylist">Create playlist</button>
+          <label for="communityPlaylistId">Playlist ID</label><input id="communityPlaylistId" autocomplete="off"> <button type="button" id="communityOpenPlaylist">Open playlist by ID</button><p id="communityRevision"></p><div id="communityItems"></div>
+          <button type="button" id="communityUpdatePlaylist">Save title / visibility</button> <button type="button" id="communityAddItem">Add recording above</button> <button type="button" id="communityDeletePlaylist">Delete playlist</button>
+        </div>
+        <div class="studio-panel"><h3>Reports and appeals</h3>
+          <label for="communityReportType">Target type</label><select id="communityReportType"><option>RECORDING</option><option>CREATOR</option><option>PLAYLIST</option><option>ACCOUNT</option></select><label for="communityReportTarget">Report target ID</label><input id="communityReportTarget" autocomplete="off">
+          <label for="communityReason">Private case reason</label><textarea id="communityReason" maxlength="1000"></textarea><button type="button" id="communityReport">Submit report</button>
+          <label for="communityCaseId">Case ID</label><input id="communityCaseId" autocomplete="off"> <button type="button" id="communityReadReport">Read case</button> <button type="button" id="communityAppeal">Appeal decision</button><pre id="communityCase" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </div>
+        <h3>My community</h3><pre id="communityPrivate" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><h3>Eligible notifications</h3><div id="communityNotifications"></div>
+      </div>
     </section>
     <section id="charts" class="section product-preview" aria-labelledby="chartsHeading">
       <div class="section-heading"><p class="eyebrow">charts • pre-testnet</p><h2 id="chartsHeading">Discovery with verifiable signals.</h2>

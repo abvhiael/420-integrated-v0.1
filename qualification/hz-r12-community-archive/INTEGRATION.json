@@ -1,0 +1,37 @@
+{
+  "milestone": "HZ-R12",
+  "qualifiedSource": "c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c",
+  "retainedBackendSource": "b9b9976adc0e5eae02e2d3d9ed450629a571ce18",
+  "uniquePassingTests": 16,
+  "failedCurrentTests": 1,
+  "readbackVerified": false,
+  "temporaryQualificationWorkflowExcluded": true,
+  "status": "PENDING_BROWSER_CORRECTION",
+  "scope": "Repository-local community, authenticated owner proofs, PostgreSQL persistence, visibility and moderation/appeals, current projection policy; deployed canonical service/policy binding and external delivery remain live gates.",
+  "pinnedSourceBlobs": {
+    "hz/generate/src/community.js": "eed9c7c7339f81060b2bd73ea6af9989f9b92901",
+    "hz/generate/src/cross-service.js": "30aa27d217095b915de692f2a767fd7dea04868d",
+    "hz/generate/src/production-surfaces.js": "ea6d7b2152d41989b77320b13dbbab4c8c19025a",
+    "hz/service/src/authorization.mjs": "f018a7bec49521a5ec7537c457fd1ab49bdb7360",
+    "hz/service/src/domains.mjs": "fec61ef8e30ebf6b2f8cb769ceb974bc9ad59a6a",
+    "hz/service/src/host.mjs": "41ff306bed7f9369b337274e75b43179a00ad484",
+    "hz/service/src/postgres-runtime.mjs": "b81c684f416cc16df864ca96a937998acd9b2864",
+    "hz/service/src/start.mjs": "9d8b621ca7087649e265006459dac38d03ec24cf",
+    "hz/service/test/r12-community.test.mjs": "3084d17e390d00773544d8e52989702357d33be4",
+    "hz/web/community-studio.mjs": "c8546a9596e5bb9bd2ada693fd4bb67098c836ca",
+    "hz/web/index.html": "5f64865a5d24356ce5c6dfb5b634771ae5cc778d",
+    "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/SHA256SUMS": "735b0abf87cbd4ea92d89bf0b527ab5a345e0355",
+    "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/original.zip": "4325e7e9940ea4f14eacc6b8e6b16f46132e3391",
+    "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/summary.json": "b9d6225adcdcdcb59b08ee2b85e98ba142498873"
+  },
+  "evidence": [
+    {
+      "source": "b9b9976adc0e5eae02e2d3d9ed450629a571ce18",
+      "run": 52395820618,
+      "artifact": 18091683695,
+      "sha256": "bd5d4d702c56ecf5be538ba1264724f930daf0dc8561aa028e410d58a2715079",
+      "passed": 16,
+      "failed": 1
+    }
+  ]
+}

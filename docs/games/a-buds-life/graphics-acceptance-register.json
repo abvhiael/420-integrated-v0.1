@@ -1122,7 +1122,9 @@
         "qualification/abl-gfx04/preliminary-artwork-integrity.json",
         "qualification/abl-gfx04/final/artwork-qualification.json",
         "qualification/abl-gfx04/final/lifetime-progression-review.html",
-        "qualification/abl-gfx04/final/portrait-review.html"
+        "qualification/abl-gfx04/final/portrait-review.html",
+        "qualification/abl-gfx04/final/independent-readback.json",
+        "qualification/abl-gfx04/final/pr-scope-preflight.json"
       ],
       "gateResults": [
         {
@@ -1171,36 +1173,31 @@
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/independent-readback.json"
           ],
-          "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "168/168 candidate source Git blob/size and manifest metadata matches; both 72-cell review links verified. HTML layout style refined to target the outer SVG only; no underlying artwork changes."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
             "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/independent-readback.json"
           ],
-          "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "Native-resolution candidates accepted per user instruction; exact exceptions and scale/ground metadata recorded; no runtime activation. Next milestone remains blocked until merge/closure."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
           "evidenceRefs": [
-            "qualification/abl-gfx04/final/artwork-qualification.json",
-            "qualification/abl-gfx04/final/lifetime-progression-review.html",
-            "qualification/abl-gfx04/final/portrait-review.html"
+            "qualification/abl-gfx04/final/pr-scope-preflight.json"
           ],
           "approvalRef": null,
-          "notes": "Pending independent readback or integration."
+          "notes": "Preflight passed, actual PR and merge checks pending."
         },
         {
           "gateId": "GATE-08",
@@ -1236,21 +1233,25 @@
           "notes": "Pending independent readback or integration."
         }
       ],
-      "qualifiedSourceCommit": null,
+      "qualifiedSourceCommit": "9d6874dbb6bda52fac1e874e990e488cb6bc753b",
       "archiveRefs": [
         "qualification/abl-gfx04/preliminary-artwork-integrity.json",
         "qualification/abl-gfx04/final/artwork-qualification.json",
         "qualification/abl-gfx04/final/lifetime-progression-review.html",
-        "qualification/abl-gfx04/final/portrait-review.html"
+        "qualification/abl-gfx04/final/portrait-review.html",
+        "qualification/abl-gfx04/final/independent-readback.json",
+        "qualification/abl-gfx04/final/pr-scope-preflight.json"
       ],
-      "independentVerificationRefs": [],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx04/final/independent-readback.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
       "openIssues": [
-        "Independent archive readback, exact-source PR qualification and merge/formal closure pending."
+        "PR/merge and independent main integration verification pending."
       ],
       "deferredRequirementRefs": []
     },

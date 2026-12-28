@@ -1,0 +1,85 @@
+{
+  "status": "FRONTEND_QUALIFIED_PRODUCTION_HELD",
+  "source": "76d93e02040b22dae26bf13798dc075381d63b1a",
+  "run": 52394430160,
+  "deployment": {
+    "deployment": "c73d9986-78b2-402f-9db2-928ac2977774",
+    "url": "https://c73d9986.bonggoggles.pages.dev",
+    "source": "c23a616ea8757526429cc625e503a69aff3f1a2a",
+    "domains": [
+      "bonggoggles.pages.dev",
+      "bonggoggles.420integrated.org"
+    ],
+    "productionBranch": "main",
+    "environmentNames": [
+      "BG_ACCOUNT_SOCIAL_ACTIVATION",
+      "BG_BACKGAMMON_ACTIVATION",
+      "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+      "BG_GO_ACTIVATION",
+      "BG_HEARTS_ACTIVATION",
+      "BG_HEARTS_RELEASE_AUTHORIZATION",
+      "BG_SOCIAL_API_URL",
+      "NODE_VERSION"
+    ]
+  },
+  "filesBefore": 2225,
+  "filesAfter": 2235,
+  "changed": [
+    "core/games-ui.js",
+    "core/tarabish-release.js",
+    "games/tarabish/ai.mjs",
+    "games/tarabish/engine.mjs",
+    "games/tarabish/online/index.html",
+    "games/tarabish/play/art.mjs",
+    "games/tarabish/play/entry.mjs",
+    "games/tarabish/play/index.html",
+    "games/tarabish/play/local-session.mjs",
+    "games/tarabish/play/rules.html",
+    "games/tarabish/play/table.css",
+    "games/tarabish/play/table.mjs"
+  ],
+  "artifacts": {
+    "tb11-candidate-evidence": {
+      "id": 18091886219,
+      "sha256": "c973996f1559db1d0f842028f1499acb556790258fb4f2bbe168e75c6398ac20",
+      "bytes": 423047,
+      "expiresAt": "2027-01-04T21:59:19Z"
+    },
+    "tb11-reconciled-canonical-package": {
+      "id": 18090877506,
+      "sha256": "b0ad6442afb6bb1ecede502e62ba4ec27515f85cf32ef6294a2020c0d8435f0f",
+      "bytes": 332237377,
+      "expiresAt": "2027-01-04T21:59:19Z"
+    },
+    "tb11-exact-production-package": {
+      "id": 18091986030,
+      "sha256": "15388aabdc0d8790059986a3560f646016994671b3f3c9a81e8e803a8700977a",
+      "bytes": 332322982,
+      "expiresAt": "2027-01-04T21:59:19Z"
+    }
+  },
+  "evidenceMembers": {
+    "BASELINE.sha256": "baa5041d9a0eeeb3a0cff39507994e92a5568d68c14928381569391d41423a9d",
+    "CANONICAL-FRESHNESS.json": "41349f1a285c90ffc69f1939c694a59703f3c9197368fb6dda7d861ad259a0c0",
+    "CANONICAL.json": "c8a7103ff3488b714f890e8477925de879d525fc0bb17a05c2cbbe199828d103",
+    "CATALOGUE-after.json": "727bb9377b9cb336ee85fcfa5b984b6397e8e53661acbaaffb06c27415de08fb",
+    "CATALOGUE-before.json": "727bb9377b9cb336ee85fcfa5b984b6397e8e53661acbaaffb06c27415de08fb",
+    "CATALOGUE.json": "219f1fd5392b614ee0b0ae762678a85e7421ac3ff3aa4d5772283b08de6485b3",
+    "PACKAGE-DELTA.json": "7a31ac7fd5004390477ea339440304d2dc97fe9106ac37c31ff442717ec656a1",
+    "PACKAGE-RECEIPT.json": "f2e35760b882b587986e4d1f4615110450df445d5c17dbb7f7445ba09921d0e0",
+    "PACKAGE.sha256": "4245b1837bdd35eabd1c3625435a07ccbc35e3b8011f68d580e736587620b167",
+    "PAGES-BEFORE.json": "75bafe2c085b7245e91e2d8491cb949fe70c48116971d932205b9df74a1bc6e2",
+    "RECONCILED-PACKAGE-RECEIPT.json": "415d713d3f591a6f894fb8ec6ff01432165352ed5bb3152ef6996497afc2a25a",
+    "RECONCILED.sha256": "1cde01a2d555c03a652686ab920f7ead6aad8f2fe176e921df2b2f271ce8c915",
+    "RECOVERY-WITNESSES.json": "a7e8222138a780b926fe5be68c4f4b035bba39f82e25902d64493a4689577017",
+    "RUNTIME-BEFORE.json": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15",
+    "RUNTIME-BEFORE.raw": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15",
+    "SOURCE": "8331f1dc6e08cb24bcea760437eb3a2176d91af07fb0a838edece6010a089f29",
+    "candidate-browser.log": "ab6d488372c5381368a48f633816d0c50a1c8a8397065b6dfd3ff4b673c6a12d",
+    "overlay.log": "e7a677da37a4027dd8adad4efd781f0f8a6ae63876ebf5328060cf2eebbb5a14",
+    "recovery.log": "9a3bec740cd6e7189ad0eb3d90d38049be464484fb11b0f0a0c05a5130da51b5"
+  },
+  "productionActivated": false,
+  "neonHold": true,
+  "publicationRecheckRequired": true
+}

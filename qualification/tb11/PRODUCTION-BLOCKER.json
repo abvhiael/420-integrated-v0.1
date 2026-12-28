@@ -1,0 +1,29 @@
+{
+  "status": "PRODUCTION_BLOCKED",
+  "observed": "2026-12-28",
+  "project": "patient-night-81272367",
+  "branch": "br-dark-cloud-becyw66f",
+  "database": "bonggoggles_social",
+  "branchState": "archived",
+  "readOnlyQuery": {
+    "status": 402,
+    "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
+  },
+  "render": {
+    "service": "srv-dc0iijm1egvs7382fkag",
+    "deployment": "dep-dcip4cmtlv9c738itf3g",
+    "source": "9db4f0635ddf6402c4eb8d74c554c203220012f9",
+    "workerFailure": {
+      "at": "2026-12-28T21:20:07.381935187Z",
+      "logId": "57a126ad-fa55-4f67-b89c-b0ce692d4d2f",
+      "sqlstate": "53000"
+    },
+    "deadlineFailure": {
+      "at": "2026-12-28T21:20:10.375492934Z",
+      "logId": "df0831d4-8fbb-490e-8ca3-bb5f52fa9e52"
+    }
+  },
+  "consumptionPeriodEnds": "2027-01-01T00:00:00Z",
+  "productionModified": false,
+  "disposition": "Preserve existing deployment. Recheck database availability and schema before migrations, Render activation, Pages publication or live acceptance. No billing modification authorized."
+}

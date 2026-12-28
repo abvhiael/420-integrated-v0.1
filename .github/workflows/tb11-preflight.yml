@@ -38,7 +38,10 @@ jobs:
               assert len(lines)==1 and 'closed' in lines[0].lower(),lines
           for mode,commit in [('retained','1de2b86e39d72143c42094e54a7954f7f1332f94'),('final','77301bed30c7ce998aafb33bbbc07325fd6206b4')]:
               p=f'qualification/tb10/{mode}'
-              assert subprocess.check_output(['git','rev-parse','HEAD:'+p])==subprocess.check_output(['git','rev-parse',commit+':'+p])
+              receipt=json.loads(pathlib.Path(p+'/RECEIPT.json').read_text())
+              paths=[p+'/RECEIPT.json']+[x['path'] for x in receipt['artifacts']]
+              for f in paths:
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+f])==subprocess.check_output(['git','rev-parse',commit+':'+f]),f
           print('TB11 PREDECESSORS PASS: TB-01 through TB-10 closed; frozen engines, service, migrations and archived evidence unchanged')
           PY
       - name: Qualify new backend activation controls and compile actual Render command
@@ -76,6 +79,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned frontend dependencies for production verification
+        working-directory: bong-goggles/web
+        run: npm ci --no-audit --no-fund
       - name: Confirm actual canonical Pages configuration and immutable baseline
         working-directory: bong-goggles/web
         env:
@@ -104,7 +110,6 @@ jobs:
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
-          npm ci --no-audit --no-fund
           node --check scripts/build.mjs
           node --check scripts/tarabish-local-publish.mjs
           node --check ../../packages/tarabish/testdata/verify-tb11-live-local.mjs

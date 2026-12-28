@@ -1,0 +1,160 @@
+name: TB-11 exact production release candidate preflight
+on:
+  push:
+    branches: [implementation/tb-11-production]
+    paths: ['.github/workflows/tb11-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Verify exact TB-10 closure and preceding acceptance register
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/tb11-backend
+          git rev-parse HEAD > evidence/tb11-backend/SOURCE
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 04be19c794818a2bb7b767fde38b82627c553802 HEAD
+          git diff --exit-code f44a3b6d4a8a038f66328f5202ece27ef0026774 HEAD -- packages/tarabish/engine.go packages/tarabish/engine.mjs packages/tarabish/ai.mjs packages/tarabish/tabletop services/bong-goggles-account-social
+          python3 - <<'PY' | tee evidence/tb11-backend/retained.log
+          import json,pathlib,re,subprocess
+          r=pathlib.Path('qualification/tb10/closeout/RECEIPT.json')
+          j=json.loads(r.read_text())
+          assert j['status']=='QUALIFIED_AND_CLOSED' and j['productionActivated'] is False
+          assert j['coverage']['hands']==100000 and j['coverage']['matches']==10000
+          assert all(v==0 for v in j['failures'].values())
+          s=pathlib.Path('docs/games/classics/TB-02-RULES.md').read_text()
+          for i in range(1,11):
+              lines=[l for l in s.splitlines() if l.startswith(f'| TB-{i:02d} |')]
+              assert len(lines)==1 and 'closed' in lines[0].lower(),lines
+          for mode,commit in [('retained','1de2b86e39d72143c42094e54a7954f7f1332f94'),('final','77301bed30c7ce998aafb33bbbc07325fd6206b4')]:
+              p=f'qualification/tb10/{mode}'
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+p])==subprocess.check_output(['git','rev-parse',commit+':'+p])
+          print('TB11 PREDECESSORS PASS: TB-01 through TB-10 closed; frozen engines, service, migrations and archived evidence unchanged')
+          PY
+      - name: Qualify new backend activation controls and compile actual Render command
+        run: |
+          set -euo pipefail
+          go test ./cmd/bong-goggles-social -count=1 -run '^Test(TB07ActivationFailClosed|TB11ReleaseAuthorization)$' -v 2>&1 | tee evidence/tb11-backend/activation.log
+          go build -trimpath -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
+          sha256sum "$RUNNER_TEMP/bg-social" > evidence/tb11-backend/binary.sha256
+          go version -m "$RUNNER_TEMP/bg-social" > evidence/tb11-backend/binary-build.txt
+          grep -F 'go1.26.12' evidence/tb11-backend/binary-build.txt
+          printf '%s\n' 'TB11 BACKEND BUILD PASS' | tee evidence/tb11-backend/build.log
+      - name: Seal backend evidence
+        if: always()
+        run: cd evidence/tb11-backend && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb11-backend-preflight
+          path: evidence/tb11-backend/
+          if-no-files-found: error
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TB11_EVIDENCE: ${{ github.workspace }}/evidence/tb11-candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm actual canonical Pages configuration and immutable baseline
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$TB11_EVIDENCE"
+          git rev-parse HEAD > "$TB11_EVIDENCE/SOURCE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/tb11-production-package.mjs inspect
+      - name: Recover exact retained production package; no rebuild of unrelated games
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17988801965/zip" > "$RUNNER_TEMP/tb11-baseline.zip"
+          echo "bb04b6347fedeb4f13ba456c2bb742e43a49159e6052e06cd39efed99145a56a  $RUNNER_TEMP/tb11-baseline.zip" | sha256sum -c -
+          stage=$(mktemp -d "$RUNNER_TEMP/tb11-candidate.XXXXXXXX")
+          unzip -q "$RUNNER_TEMP/tb11-baseline.zip" -d "$stage" < /dev/null
+          test -f "$stage/runtime-config.json"
+          rm -rf -- dist
+          mv -- "$stage" dist
+          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$TB11_EVIDENCE/BASELINE.sha256"
+          cmp "$TB11_EVIDENCE/BASELINE.sha256" ../../qualification/ca09/run-52141887650/candidate/package.sha256
+      - name: Assemble and verify Tarabish-only production overlay
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --check scripts/build.mjs
+          node --check scripts/tarabish-local-publish.mjs
+          node --check ../../packages/tarabish/testdata/verify-tb11-live-local.mjs
+          node scripts/tb11-production-package.mjs snapshot before
+          node scripts/tb11-production-package.mjs assemble | tee "$TB11_EVIDENCE/overlay.log"
+          node scripts/tb11-production-package.mjs snapshot after
+          node scripts/tb11-production-package.mjs verify-candidate
+          (cd dist; sha256sum -c "$TB11_EVIDENCE/PACKAGE.sha256" >/dev/null)
+      - name: Verify actual retained candidate launches without wallet or account
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 18765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/tb11-http.log" 2>&1 &
+          server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/tarabish/play/ >/dev/null; then break; fi; sleep 1; done
+          node --input-type=module <<'JS' | tee "$TB11_EVIDENCE/candidate-browser.log"
+          import assert from 'node:assert/strict';import {chromium} from 'playwright';
+          const b=await chromium.launch();
+          try{const p=await b.newPage({viewport:{width:1440,height:960}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:18765/games/tarabish/play/');await p.locator('#avatar option').first().waitFor({state:'attached'});assert(await p.locator('#start').isEnabled());await p.locator('#start').click();assert(await p.locator('#game').isVisible());assert.deepEqual(errors,[]);console.log('TB11 CANDIDATE GUEST LAUNCH PASS; no production deployment');}finally{await b.close()}
+          JS
+          (cd dist; sha256sum -c "$TB11_EVIDENCE/PACKAGE.sha256" >/dev/null)
+      - uses: actions/upload-artifact@v4
+        id: package
+        with:
+          name: tb11-exact-production-package
+          path: bong-goggles/web/dist/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Seal immutable package receipt and candidate evidence
+        if: always()
+        env:
+          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
+          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+          RESULT: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$TB11_EVIDENCE"
+          python3 - <<'PY'
+          import json,os,pathlib
+          pathlib.Path(os.environ['TB11_EVIDENCE'],'PACKAGE-RECEIPT.json').write_text(json.dumps({'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'candidate':os.environ['RESULT'],'deployed':False},indent=2)+'\n')
+          PY
+          (cd "$TB11_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb11-candidate-evidence
+          path: evidence/tb11-candidate/
+          if-no-files-found: error
+          retention-days: 30

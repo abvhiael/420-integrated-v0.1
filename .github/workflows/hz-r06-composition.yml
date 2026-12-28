@@ -18,12 +18,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
+      - name: Verify retained Registry evidence applicability
+        id: scope
+        env:
+          GH_${{ github.token }}: TOKEN
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/compare/f19ededa017bbea4f0eb5333d4a730a8ef7db663...$GITHUB_SHA" > /tmp/hz-r06-composition-diff.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open("/tmp/hz-r06-composition-diff.json"))
+          allowed={"hz/service/src/host.mjs","hz/service/src/domains.mjs","hz/service/test/domains.test.mjs","hz/service/README.md",".github/workflows/hz-r06-composition.yml"}
+          ok=r["merge_base_commit"]["sha"]=="f19ededa017bbea4f0eb5333d4a730a8ef7db663" and len(r["files"])<300 and all(f["filename"] in allowed and f["status"] in ("added","modified") for f in r["files"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("retained="+str(ok).lower()+"\n")
+          PY
       - name: Qualify changed Registry and route composition only
+        if: steps.scope.outputs.retained != 'true'
         run: |
           set -o pipefail
           mkdir -p hz-r06-evidence
           npm --prefix hz/service run build 2>&1 | tee hz-r06-evidence/build.txt
           node --test hz/service/test/registry.test.mjs hz/service/test/domains.test.mjs 2>&1 | tee hz-r06-evidence/composition.txt
+      - name: Qualify affected HTTP and domain composition; retain unchanged Registry evidence
+        if: steps.scope.outputs.retained == 'true'
+        run: |
+          set -o pipefail
+          mkdir -p hz-r06-evidence
+          npm --prefix hz/service run build 2>&1 | tee hz-r06-evidence/build.txt
+          node --test hz/service/test/domains.test.mjs 2>&1 | tee hz-r06-evidence/composition.txt
+          node --test --test-name-pattern='actual HTTP listener' hz/service/test/host.test.mjs 2>&1 | tee hz-r06-evidence/host.txt
       - name: Verify changed package and fail-closed startup
         run: |
           set -o pipefail

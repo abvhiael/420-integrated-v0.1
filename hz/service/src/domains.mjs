@@ -30,11 +30,11 @@ const workspace=tx=>{const w=ensure(tx.workspace,ProjectWorkspace420);if(w.stora
 // Only canonical authentication adapters may issue these actor/session receipts.
 // No caller payload can override the authenticated account, role or operation.
 export function authorizationMaterial(input,config){
- return {domain:input.domain,operation:input.operation,resourceRef:input.resourceRef,payload:input.payload,idempotencyKey:input.idempotencyKey??null,expectedRevision:input.expectedRevision??null,sourceCheckpoint:input.sourceCheckpoint??null,chainId:config.chainId,networkId:config.networkId,audience:config.serviceId};
+ return {domain:input.domain,operation:input.operation,resourceRef:input.resourceRef,payload:input.payload,idempotencyKey:input.idempotencyKey??null,expectedRevision:input.expectedRevision??null,sourceCheckpoint:input.sourceCheckpoint??null,capabilityRef:input.capabilityRef??null,deadline:input.deadline??null,chainId:config.chainId,networkId:config.networkId,audience:config.serviceId};
 }
 export function authorizationDigest(input,config){return digest420(authorizationMaterial(input,config))}
 function actorFor(input,actor,config,publicRead){
- if(publicRead&&!actor)return null;
+ if(publicRead&&!actor){if(input.actorRef!==undefined)fail(403,"FORBIDDEN");return null}
  if(!actor||!token(actor.actorRef)||actor.authorized!==true||actor.audience!==config.serviceId||!token(actor.authorizationRef)||actor.materialDigest!==authorizationDigest(input,config)||!Number.isSafeInteger(actor.expiresAt)||actor.expiresAt<=Date.now()||(input.actorRef!==undefined&&input.actorRef!==actor.actorRef))fail(403,"FORBIDDEN");
  return actor.actorRef;
 }
@@ -50,7 +50,7 @@ function awardContext(actor,a){
 }
 const registry=Object.freeze({
  generation:Object.freeze({
-  getStatus:{run:(t,i,a)=>jobResult(ownedJob(generation(t),i.resourceRef,a))},
+  getStatus:{run:(t,i,a)=>{fields(i.payload,[]);return jobResult(ownedJob(generation(t),i.resourceRef,a))}},
   create:{mutation:true,run:(t,i,a)=>{
    const p=fields(i.payload,["request","rightsProof","timeoutMs"],["request"]);
    workspace(t).getProject(i.resourceRef,a);
@@ -102,7 +102,7 @@ const registry=Object.freeze({
   vote:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId","proof"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof,at:Date.now()})}}}
  })
 });
-export function composeProductionDomains420({config,runtime}){
+export function composeProductionDomains420({config,runtime,surfaces}){
  const transact=requireFn(runtime,"withTransaction");
  const result={};
  for(const [domain,ops] of Object.entries(registry)){
@@ -117,9 +117,10 @@ export function composeProductionDomains420({config,runtime}){
    // objects, enforce resource isolation, and commit the result or roll back.
    const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null}),async tx=>{
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
+    if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
     const data=await spec.run(tx,input,a,actor);
     return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
-   });
+   },{surfaces});
    if(!response||response.source!=="420hz:"+domain||response.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
    return response;
   };
@@ -130,5 +131,6 @@ export function composeProductionDomains420({config,runtime}){
 export function bindProductionDomains(config,bindings){
  if(!config.production)return bindings;
  requireFn(bindings.domainRuntime,"withTransaction");
- return Object.freeze({...bindings,composeDomains:async()=>composeProductionDomains420({config,runtime:bindings.domainRuntime})});
+ const ready=requireFn(bindings.domainRuntime,"checkReady"),check=requireFn(bindings,"checkDependencies");
+ return Object.freeze({...bindings,checkDependencies:async c=>await check(c)===true&&await ready(c)===true,composeDomains:async({surfaces})=>{if(!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");return composeProductionDomains420({config,runtime:bindings.domainRuntime,surfaces})}});
 }

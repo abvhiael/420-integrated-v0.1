@@ -187,7 +187,7 @@ func newMatchLobby(ctx context.Context,tx *sql.Tx,viewer,requestID string,digest
  format:=""
  if game=="labyrinth-cribbage"&&len(seats)==4&&seats[0].Team!=seats[2].Team{format="individual"}
  if game=="labyrinth-cribbage"&&len(seats)==4&&format==""{format="partnerships"}
- if game=="go"{if len(matchFormat)>1{return "",ErrInvalid};if len(matchFormat)==1{format=matchFormat[0]};if _,e:=goVariant(format);e!=nil{return "",e}}else if game==BackgammonGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=bgMatchTarget(format);e!=nil{return "",e}}else if game==DominoesGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=ParseDominoesFormat(format,len(seats));e!=nil{return "",e}}else if game==GoFishGameID{if len(matchFormat)!=1||gfFormat(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if game==RollinStonedGameID{if len(matchFormat)!=1||rsColumns(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if len(matchFormat)!=0{return "",ErrInvalid}
+ if game==TarabishGameID{if len(matchFormat)!=1||!tbValidFormat(matchFormat[0]){return "",ErrInvalid};format=matchFormat[0]}else if game=="go"{if len(matchFormat)>1{return "",ErrInvalid};if len(matchFormat)==1{format=matchFormat[0]};if _,e:=goVariant(format);e!=nil{return "",e}}else if game==BackgammonGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=bgMatchTarget(format);e!=nil{return "",e}}else if game==DominoesGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=ParseDominoesFormat(format,len(seats));e!=nil{return "",e}}else if game==GoFishGameID{if len(matchFormat)!=1||gfFormat(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if game==RollinStonedGameID{if len(matchFormat)!=1||rsColumns(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if len(matchFormat)!=0{return "",ErrInvalid}
  // Match ClassicRooms.Create: serialize the active-room quota across
  // challenge, ordinary create and rematch, even on concurrent workers.
  var host string
@@ -198,7 +198,7 @@ func newMatchLobby(ctx context.Context,tx *sql.Tx,viewer,requestID string,digest
  e=tx.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_rooms WHERE host=$1 AND status IN ('open','ready','in_game')",viewer).Scan(&active)
  if e!=nil{return "",e};if active>=10{return "",ErrConflict}
  id,e:=newID();if e!=nil{return "",e}
- _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'private',$4,$5)",id,viewer,game,len(seats),func()string{if game=="go"||game==BackgammonGameID||game==DominoesGameID||game==RollinStonedGameID||game==GoFishGameID{return format};return ""}())
+ _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'private',$4,$5)",id,viewer,game,len(seats),func()string{if game==TarabishGameID||game=="go"||game==BackgammonGameID||game==DominoesGameID||game==RollinStonedGameID||game==GoFishGameID{return format};return ""}())
  if e!=nil{return "",e}
  for index,seat:=range seats{
   if seat.Index!=index||seat.Team!=classicRoomTeam(game,len(seats),index,format){return "",ErrInvalid}
@@ -308,6 +308,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  e=rows.Err();rows.Close();if e!=nil{return empty,e}
  if len(old)!=rec.SeatCount{return empty,ErrUnavailable}
  format:=""
+ if rec.GameID==TarabishGameID{format=oldRoom.Format;if !tbValidFormat(format){return empty,ErrUnavailable}}
  if rec.GameID=="go"{format=oldRoom.Format;if _,e:=goVariant(format);e!=nil{return empty,ErrUnavailable}}
  if rec.GameID==GoFishGameID{format=oldRoom.Format;if gfFormat(format)==0{return empty,ErrUnavailable}}
  if rec.GameID==RollinStonedGameID{format=oldRoom.Format;if rsColumns(format)==0{return empty,ErrUnavailable}}
@@ -345,6 +346,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
   if err!=nil{return empty,err};if blocked{return empty,ErrForbidden}
  }}
  var matchFormat []string
+ if rec.GameID==TarabishGameID{if _,e:=s.rule(TarabishGameID,"","");e!=nil{return empty,e};matchFormat=[]string{format}}
  if rec.GameID=="go"{if _,e:=s.rule("go","","");e!=nil{return empty,e};matchFormat=[]string{format}}
  if rec.GameID==CrazyEightsGameID||rec.GameID==EuchreGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}
  if rec.GameID==HeartsGameID||(rec.GameID==FiveHundredGameID||rec.GameID==TarabishGameID){if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}

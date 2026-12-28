@@ -149,7 +149,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  chess:=isClassicChess(adapter)
  salad:=rec.GameID=="scrabble"
  goGame:=isClassicGo(adapter)
- if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"&&!goGame||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
+ if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"&&game!=TarabishGameID&&!goGame||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e}
   return false,tx.Commit()
  }
@@ -220,6 +220,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   if salad{frame,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=wordSaladDeadline(frame.Variant,now);deadline=rec.Deadline
   }else if game==BackgammonGameID{due:=now.Add(24*time.Hour);rec.Deadline=&due;deadline=due
   }else if goGame{frame,err:=adapter.decode(next);if err!=nil{return false,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return false,err};rec.Deadline=timing.deadline(frame.Phase,turn);deadline=rec.Deadline
+  }else if game==TarabishGameID{f,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=tbDeadline(f,now);deadline=rec.Deadline
   }else if !chess&&(game!="checkers"||rec.Deadline!=nil){due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
   }else if rec.Deadline!=nil{
    frame,err:=adapter.decode(next);if err!=nil{return false,err}

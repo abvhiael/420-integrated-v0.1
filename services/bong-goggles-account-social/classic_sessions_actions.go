@@ -95,6 +95,7 @@ func (s *ClassicSessions) startWithSeedSource(ctx context.Context,viewer,roomID,
  }else if room.GameID=="checkers"{if profile=="timed"{d:=now.Add(classicTurnSeconds*time.Second);deadline=&d}
  }else if isClassicGo(rule){
   if profile!=""&&profile!="untimed"{timing,err:=goInitialTiming(profile,now.UnixMilli());if err!=nil{return empty,err};state,err=goFrameWithTiming(adapter,state,timing);if err!=nil{return empty,err};deadline=timing.deadline("active",first)}
+ }else if room.GameID==TarabishGameID{f,err:=adapter.decode(state);if err!=nil{return empty,err};deadline=tbDeadline(f,now)
  }else if !isClassicChess(rule){d:=now.Add(classicTurnSeconds*time.Second);deadline=&d
  }else if profile!=""&&profile!="untimed"{
   clock,err:=chessClockForProfile(profile);if err!=nil{return empty,err}
@@ -294,6 +295,7 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
    if salad{if kind!="resign"||turn!=oldTurn{rec.Deadline=wordSaladDeadline(room.Format,now)};deadline=rec.Deadline;kind="move"
    }else if rec.GameID==BackgammonGameID{d:=now.Add(24*time.Hour);rec.Deadline=&d;deadline=d
    }else if goGame{frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return empty,err};rec.Deadline=timing.deadline(frame.Phase,turn);deadline=rec.Deadline
+   }else if rec.GameID==TarabishGameID{f,err:=replayAdapter.decode(state);if err!=nil{return empty,err};rec.Deadline=tbDeadline(f,now);deadline=rec.Deadline
    }else if !chess&&(!checkers||rec.Deadline!=nil){d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
    }else if chess&&rec.Deadline!=nil{
     frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err}

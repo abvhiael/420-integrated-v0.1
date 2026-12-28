@@ -6,6 +6,7 @@ import (
  "encoding/json"
  "fmt"
  "strconv"
+ "time"
  tb "github.com/420integrated/420-integrated/packages/tarabish"
 )
 
@@ -65,7 +66,7 @@ func tbFrame(f RuleFrame,s tb.State)(RuleFrame,error){
 func tbRestore(f RuleFrame)(tb.State,error){
  var s tb.State
  seed,e:=tbSeed(f)
- if e!=nil || f.SeatCount!=4 || f.Variant!="" || !strictRuleJSON(f.Data,&s) || s.Profile!=tb.DefaultProfile() || s.MatchID!=tbMatchID(seed) || s.HandNumber!=f.Round || s.Phase!=f.Phase || s.Dealer<0 || s.Dealer>3 || s.Version<0 || len(s.History)!=0 || len(f.Scores)!=4 || f.Turn!=tbTurn(s) || f.Terminal!=(s.Phase=="match_complete") {return s,ErrInvalid}
+ if e!=nil || f.SeatCount!=4 || !tbValidFormat(f.Variant) || !strictRuleJSON(f.Data,&s) || s.Profile!=tb.DefaultProfile() || s.MatchID!=tbMatchID(seed) || s.HandNumber!=f.Round || s.Phase!=f.Phase || s.Dealer<0 || s.Dealer>3 || s.Version<0 || len(s.History)!=0 || len(f.Scores)!=4 || f.Turn!=tbTurn(s) || f.Terminal!=(s.Phase=="match_complete") {return s,ErrInvalid}
  for i,n:=range f.Scores {if n!=int64(s.Scores[i%2]){return s,ErrInvalid}}
  if (s.WinnerTeam==nil)!=(f.Winner==nil) || s.WinnerTeam!=nil&&*s.WinnerTeam!=*f.Winner{return s,ErrInvalid}
  if s.ActiveSeat!=nil&&(*s.ActiveSeat<0||*s.ActiveSeat>3){return s,ErrInvalid}
@@ -74,8 +75,17 @@ func tbRestore(f RuleFrame)(tb.State,error){
  if s.RunWinner!=nil&&(*s.RunWinner<0||*s.RunWinner>3){return s,ErrInvalid}
  return s,nil
 }
-func (tarabishRules) Initial(seed [32]byte,n int,b *RuleBudget)(RuleFrame,error){
- f:=RuleFrame{SeatCount:n,Seed:hex.EncodeToString(seed[:])}
+func tbValidFormat(format string)bool{return format==""||format=="untimed"||format=="timed-120"||format=="timed-300"}
+func (tarabishRules) DefaultVariant(n int)(string,error){if n!=4{return "",ErrInvalid};return "untimed",nil}
+func (tarabishRules) VariantForSeats(r ClassicRoom,seats []ClassicSeat)(string,error){if !tbValidFormat(r.Format){return "",ErrInvalid};if r.Format==""{return "untimed",nil};return r.Format,nil}
+func tbDeadline(f RuleFrame,now time.Time)*time.Time{
+ var seconds int;switch f.Variant{case "timed-120":seconds=120;case "timed-300":seconds=300;default:return nil}
+ due:=now.Add(time.Duration(seconds)*time.Second);return &due
+}
+func (r tarabishRules) Initial(seed [32]byte,n int,b *RuleBudget)(RuleFrame,error){return r.InitialVariant(seed,n,"untimed",b)}
+func (tarabishRules) InitialVariant(seed [32]byte,n int,variant string,b *RuleBudget)(RuleFrame,error){
+ f:=RuleFrame{SeatCount:n,Seed:hex.EncodeToString(seed[:]),Variant:variant}
+ if !tbValidFormat(variant){return f,ErrInvalid}
  if n!=4{return f,ErrInvalid};if e:=b.Charge(64);e!=nil{return f,e}
  rng:=RuleRandom{Seed:seed,Domain:"tarabish-cb-v1-dealer"};dealer,e:=rng.Intn(4);if e!=nil{return f,e}
  deck,e:=tbDeck(seed,1);if e!=nil{return f,e}

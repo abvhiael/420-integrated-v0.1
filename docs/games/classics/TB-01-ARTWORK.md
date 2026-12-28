@@ -15,7 +15,7 @@ Final GitHub qualification #52173495514 passed on 2026-12-27 at implementation c
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | TB-02 | [Canonical rules specification and architecture](TB-02-RULES.md) | QUALIFIED AND CLOSED (PR #1868 merged) |
-| TB-03 | Deterministic rules and scoring engine | Pending |
+| TB-03 | [Deterministic rules and scoring engine](TB-03-ENGINE.md) | QUALIFIED AND CLOSED (PR #1870 merged) |
 | TB-04 | Easy, Medium and Hard computer opponents | Pending |
 | TB-05 | Cape Breton tabletop and interface | Pending |
 | TB-06 | Wallet-free single-player integration | Pending |

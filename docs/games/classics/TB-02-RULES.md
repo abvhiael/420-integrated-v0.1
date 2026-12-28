@@ -170,7 +170,7 @@ Shared vectors are specification examples, not evidence of an implemented engine
 | --- | --- | --- |
 | TB-01 | Artwork foundation | Closed |
 | TB-02 | Rules and architecture | QUALIFIED AND CLOSED |
-| TB-03 | Deterministic rules and scoring engine, actual JS/Go parity | Pending |
+| TB-03 | [Deterministic rules and scoring engine, actual JS/Go parity](TB-03-ENGINE.md) | QUALIFIED AND CLOSED (PR #1870 merged) |
 | TB-04 | Three AI difficulty levels and legal declarations | Pending |
 | TB-05 | Cape Breton tabletop, rules dialog and declaration controls | Pending |
 | TB-06 | Wallet-free local single-player | Pending |
@@ -188,4 +188,4 @@ The exact fixture and contract readback executed 406 assertions using the checke
 
 ## 13. Final qualification and closure
 
-[Documentation qualification #52193659353](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193659353) passed on exact source `fc2f5c2e4176c93ccd933595df0485ca38f44218`, including strict MkDocs build, repository discoverability, search and publication safety. One qualification job passed; 21 unrelated scope jobs were skipped. The specification's 89 shared cases and 406 assertions remain unchanged. [PR #1868](https://github.com/abvhiael/420-integrated-v0.1/pull/1868) merged into main at [b94973bb](https://github.com/abvhiael/420-integrated-v0.1/commit/b94973bb2cfd1dcdd640a5ade35acb9b4624a73a); all three fixture/contract/verifier Git blobs independently matched the archived pins. [Permanent closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb02/final/RECEIPT.json). TB-03–TB-11 remain pending; BC-18 remains open and gameplay is not enabled. No additional runtime engine or application tests were required for this administrative closure.
+[Documentation qualification #52193659353](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193659353) passed on exact source `fc2f5c2e4176c93ccd933595df0485ca38f44218`, including strict MkDocs build, repository discoverability, search and publication safety. One qualification job passed; 21 unrelated scope jobs were skipped. The specification's 89 shared cases and 406 assertions remain unchanged. [PR #1868](https://github.com/abvhiael/420-integrated-v0.1/pull/1868) merged into main at [b94973bb](https://github.com/abvhiael/420-integrated-v0.1/commit/b94973bb2cfd1dcdd640a5ade35acb9b4624a73a); all three fixture/contract/verifier Git blobs independently matched the archived pins. [Permanent closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb02/final/RECEIPT.json). At TB-02 closure, TB-03–TB-11 remained pending; BC-18 remained open and gameplay is not enabled. No additional runtime engine or application tests were required for this administrative closure.

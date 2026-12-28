@@ -1,0 +1,92 @@
+{
+  "milestone": "TB-09",
+  "status": "QUALIFIED_INTEGRATION_PENDING",
+  "originalRun": 52351194725,
+  "layoutPasses": 24,
+  "supplementalRun": 52358407593,
+  "qualifiedSource": "3059d5a839eb2f85bc6e882b372058682b5b500b",
+  "productionActivated": false,
+  "artifacts": [
+    {
+      "browser": "chromium",
+      "artifact": 18076443066,
+      "run": 52358407593,
+      "source": "3059d5a839eb2f85bc6e882b372058682b5b500b",
+      "path": "qualification/tb09/final/chromium.zip",
+      "sha256": "7ab6347d3cc29d75ec2b4f9a898071585bb833f554665669a217728d040c943b",
+      "bytes": 4555885,
+      "members": {
+        "SOURCE": "ae3491d2bdd594c9340fa6b31f7adeee5844537d9ce6451d3619eb27b72122d5",
+        "browser.log": "c29fa7c5dee3b229232bed11a86f98e2879d201a884c559f76c250156f363678",
+        "chromium-local-aria.txt": "5b87a2df36b7c9a7eee2933032a71ba1914d9f83b5c8e30b7ac2689fa93b0d22",
+        "chromium-local-atspi.json": "799e73b7e479925ae821cefa8194e7ca96f53a146866022aa493fd5329da3b60",
+        "chromium-local-desktop.png": "0ae3e8edb91900deaf38209d0e3068c7afef56c56053e47798e6a49f12301d3f",
+        "chromium-local-narrow.png": "f4e80b4a63a315d36700de3d11c51295ac86d1fd62315ee3b4e5faeb4881c724",
+        "chromium-local-phone.png": "fdadaca7fbdd0c260cb84254a943046a3139115dc4a25a0a66cb820db1c38c02",
+        "chromium-local-tablet.png": "77c6e826f4e79a389ff6bfb9a140f4fa4db7ebbc16652de34eff4c5bdb017cdf",
+        "chromium-online-aria.txt": "4d9a06bbdf60c11c217c50f28e66952e392ad863a75beb832e6c90c6da3fef30",
+        "chromium-online-atspi.json": "e8f39f511f516372448f7c9f93b942a20b91040d8ce0a271a95dec2488494a6b",
+        "chromium-online-desktop.png": "8d4496454921db4afc340d3cfe17dcb08b2d8cdca1eeffc45040f43fbacb1b9b",
+        "chromium-online-narrow.png": "6455ada4f7b309e52d30425d84fc66e618fd3395456b0e328aee8470658801c6",
+        "chromium-online-phone.png": "da925408871a0ac0c3073572047fbac22611e6499232220cf9dcea3853dff98f",
+        "chromium-online-tablet.png": "9b15f367eca38f5511a492609797518af85627f604a8afb7259c1263b68a1fc0",
+        "original-browser.log": "75dddda64290663efd579a2fc4531c75527b4de0be438fe035842aeeb29afc7a",
+        "original-source.txt": "cc2a9200f03175add75d9ce295711d7929375cfaac838444e289b5bf4a7f621c",
+        "retained-publication.txt": "b17e02d2341dafff6f6c5f97148d097e915a299532ae5da9654556fb2fe947c1"
+      }
+    },
+    {
+      "browser": "webkit",
+      "artifact": 18075833056,
+      "run": 52358407593,
+      "source": "3059d5a839eb2f85bc6e882b372058682b5b500b",
+      "path": "qualification/tb09/final/webkit.zip",
+      "sha256": "e860ad70cc2e0e6029c61993021dc437c5cfabf888f47c070609b2ad8ca3457e",
+      "bytes": 4185101,
+      "members": {
+        "SOURCE": "ae3491d2bdd594c9340fa6b31f7adeee5844537d9ce6451d3619eb27b72122d5",
+        "browser.log": "c05af484bc68c68654e1f8f50fc42ee42802e41a0747bf4ec761dcac356e2b52",
+        "original-browser.log": "1f65978bc3572e3a637cc427a772fac875945fa32f5cb51bc9d133c2d9b78d65",
+        "original-source.txt": "eaa7e37920930b3e13872078f79ddc5147c20a8a77413b03cbd5f5b55da70b50",
+        "retained-publication.txt": "b17e02d2341dafff6f6c5f97148d097e915a299532ae5da9654556fb2fe947c1",
+        "webkit-local-aria.txt": "5b87a2df36b7c9a7eee2933032a71ba1914d9f83b5c8e30b7ac2689fa93b0d22",
+        "webkit-local-desktop.png": "5ed2bfe2d2fe5e608ae70a84f006947433e97995052da672646cf672e8dab2d7",
+        "webkit-local-narrow.png": "fb32c44c6eef83f0178d13afaad959d1c8a7adc963214967a9d5fa03283f37a7",
+        "webkit-local-phone.png": "e166c13ed3c86ca327a3e6a3dc4c1a0ba4c2ebd56ae3ffbc6456f675b21e47bb",
+        "webkit-local-tablet.png": "2aaa099d7c631d1c5ef439e84c842540f5a91162542dc8a0ef33d364bd4b3861",
+        "webkit-online-aria.txt": "4d9a06bbdf60c11c217c50f28e66952e392ad863a75beb832e6c90c6da3fef30",
+        "webkit-online-desktop.png": "a9851902da2ca3efabc96ef53bb7d46ff0942f79c477e356527e817c3c5a81db",
+        "webkit-online-narrow.png": "63dc2e8b3eabf9bed2c102288c7db33e66434cad6587b2810364d9e2efe76a8e",
+        "webkit-online-phone.png": "e5847ab28b75ff26e20a8d1c9b10d66c124ee757441ee731d59dc5291887d6c3",
+        "webkit-online-tablet.png": "4d416560e271a0cc64014c3823c747d86002086b6b9334dadc244f1d57a0d465"
+      }
+    },
+    {
+      "browser": "firefox",
+      "artifact": 18077036278,
+      "run": 52358407593,
+      "source": "3059d5a839eb2f85bc6e882b372058682b5b500b",
+      "path": "qualification/tb09/final/firefox.zip",
+      "sha256": "aab71fafb0abac412ea7c80c572d716113c852f607fbd5f210f73b2fd04c0b6a",
+      "bytes": 5873222,
+      "members": {
+        "SOURCE": "ae3491d2bdd594c9340fa6b31f7adeee5844537d9ce6451d3619eb27b72122d5",
+        "browser.log": "c1129e2e2be6ad6e37805b4aad7e95c308822ffe3df8c0cfa7508af5582e28d6",
+        "firefox-local-aria.txt": "5b87a2df36b7c9a7eee2933032a71ba1914d9f83b5c8e30b7ac2689fa93b0d22",
+        "firefox-local-desktop.png": "8a45fd5654a568bd9d82aa894a2cf0c35fe7ffc8f602c66175199db3281492d1",
+        "firefox-local-narrow.png": "dda4c303c7b7b89f97816463088db5f192768cbb385c4d3d8543ac3dfe5ac561",
+        "firefox-local-phone.png": "0a99eefeb34baec8480bbebfc3c878f3b1fc4c839b3c587619b45cb9c160d161",
+        "firefox-local-tablet.png": "bf74abb190a92e8509c3420e10598c3d92ae9766b2d6afd436bf3d9e974bf1c9",
+        "firefox-online-aria.txt": "4d9a06bbdf60c11c217c50f28e66952e392ad863a75beb832e6c90c6da3fef30",
+        "firefox-online-desktop.png": "9975ede6814f250f427aab4f98e113e6d470102b9ac8126de3c3cc13de5dedf3",
+        "firefox-online-narrow.png": "2eb45e510f010fe65bf7d738ef49f8db22f8b3e9e6ca622240ec0a0915549591",
+        "firefox-online-phone.png": "22fff2e1a725ce87b11e50aabebbaaa3660d6335aaca72d1965a0b3a835e7a52",
+        "firefox-online-tablet.png": "4ea3873b85b31543a05f126c81ea4af3d076aa2201c5b4a087814f97c812fce1",
+        "original-browser.log": "ea7632809bc666e07b0d7721f4fa61895d21ce2e5953bee59e85823c10c3a102",
+        "original-source.txt": "c6b3c9f9f5ad6be0aa8d6f8af2aa97b3eb0a4d6b7173a85bc809b6e1d6480427",
+        "retained-publication.txt": "b17e02d2341dafff6f6c5f97148d097e915a299532ae5da9654556fb2fe947c1"
+      }
+    }
+  ],
+  "limitations": "Original screenshot upload path incorrect; original logs retained and supplemental screenshots recaptured. No human screen-reader or complete WCAG claim."
+}

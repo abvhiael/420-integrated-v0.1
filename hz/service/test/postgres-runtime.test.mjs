@@ -303,3 +303,46 @@ test("R09 PostgreSQL interrupted accepted submission restores canonical binding 
   local.refund(native);await make(pool).pollGeneration({surfaces:f.s});status=(await route(restarted,input("generation","getStatus",job.jobId))).data;assert.ok(financialClosed420(status.executionEvidence));assert.equal(status.executionEvidence.refundAmount,"20");assert.equal(local.submissions,1);assert.equal(local.money().total,100000n);
  }finally{await p2.end();await local.close()}
 });
+
+test("R10 PostgreSQL actual provider bytes, signed Resource receipts, interrupted upload recovery and deletion across pools",async()=>{
+ const {resourceFixture420}=await import("./r10-storage-fixture.mjs");
+ const f=await fixture(),local=await localCompute420(f.config),p2=new pg.Pool({connectionString:url,max:3});
+ const storage=resourceFixture420(local.config,local.dir+"/resource");
+ const bound=bindComputeDomain420(f.config,{domainDependencies:{...f.dependencies,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false},checkDependencies:async()=>true},local.client,local.computeGraphHash,"500");
+ const resolve=bound.domainDependencies.resolveGenerationProvider;
+ const make=pool=>f.make({pool,dependencies:{...bound.domainDependencies,privateStorage:storage.storage(),async resolveGenerationProvider(req,ctx){const p=await resolve(req,ctx);p.authorizeIntent=local.authorize;return p}}});
+ const route=(runtime,i)=>f.route(runtime,{...i,actorRef:owner});
+ try{
+  const r=make(pool),restarted=make(p2),create=input("workspace","create",owner,{title:"private project",promptDraft:"first prompt",lyricsDraft:"secret lyrics"},{idempotencyKey:"p"});
+  const project=(await route(r,create)).data;
+  const mk=input("generation","create",project.projectId,{request:{prompt:"private qualification",durationSec:15,mode:"VOCAL",lyrics:"secret lyrics"}},{idempotencyKey:"j1"});
+  const j=(await route(r,mk)).data,j2=(await route(r,{...mk,idempotencyKey:"j2"})).data;
+  assert.notEqual(j.jobId,j2.jobId);assert.equal(j.projectId,project.projectId);
+  const other=(await route(r,{...create,idempotencyKey:"other"})).data;
+  await assert.rejects(route(r,input("workspace","ingest",other.projectId,{jobId:j.jobId},{expectedRevision:other.versionHeadId,idempotencyKey:"foreign"})));
+  const q=(await route(r,input("generation","quote",j.jobId,{modelId:local.capability.modelId,modelVersion:local.capability.modelVersion},{idempotencyKey:"q"}))).data;assert.equal(q.state,"QUOTED");
+  const submitted=(await route(r,input("generation","submit",j.jobId,{}, {idempotencyKey:"s"}))).data;
+  await local.execute(submitted.executionEvidence.computeJobId);local.verify(submitted.executionEvidence.computeJobId);local.settle(submitted.executionEvidence.computeJobId);await restarted.pollGeneration({surfaces:f.s});
+  const status=(await route(restarted,input("generation","getStatus",j.jobId))).data;assert.equal(status.state,"SUCCEEDED");
+  const ingest=input("workspace","ingest",project.projectId,{jobId:j.jobId},{expectedRevision:project.versionHeadId,idempotencyKey:"i"});
+  storage.lose();await assert.rejects(route(r,ingest),/interrupted storage response/);assert.equal(storage.puts,1);
+  await assert.rejects(route(restarted,input("workspace","update",project.projectId,{promptDraft:"changed"},{expectedRevision:project.versionHeadId,idempotencyKey:"fenced"})),/RECONCILIATION_REQUIRED/);
+  assert.equal(await restarted.recoverWorkspace({surfaces:f.s}),1);
+  const take=(await route(restarted,ingest)).data;assert.equal(take.artifacts.length,4);assert.equal(storage.puts,4);
+  const read=input("workspace","artifact",project.projectId,{takeId:take.takeId,index:0});
+  const bytes=Buffer.from((await route(restarted,read)).data.contentBase64,"base64");assert.equal(bytes.toString("ascii",0,4),"RIFF");assert.equal(bytes.length,240044);
+  await assert.rejects(f.route(restarted,{...read,actorRef:"bob"}));storage.tamper(true);await assert.rejects(route(restarted,read));storage.tamper(false);storage.deny(true);await assert.rejects(route(restarted,read));storage.deny(false);
+  let p=(await route(restarted,input("workspace","get",project.projectId))).data;assert.equal(p.promptDraft,"first prompt");assert.equal(p.lyricsDraft,"secret lyrics");
+  const mutate=async(op,payload,id)=>{const result=await route(restarted,input("workspace",op,project.projectId,payload,{expectedRevision:p.versionHeadId,idempotencyKey:id}));p=(await route(restarted,input("workspace","get",project.projectId))).data;return result.data};
+  await mutate("select",{takeId:take.takeId},"sel");await mutate("favorite",{takeId:take.takeId,enabled:true},"fav");await mutate("save",{takeId:take.takeId},"save");
+  await mutate("update",{promptDraft:"second prompt"},"u");await mutate("restoreVersion",{versionId:project.versionHeadId},"v");assert.equal(p.promptDraft,"first prompt");
+  const exp=await mutate("export",{},"exp");const exported=(await route(restarted,input("workspace","readExport",project.projectId,{exportId:exp.exportId}))).data;assert.equal(exported.project.projectId,project.projectId);
+  await mutate("archive",{},"a");assert.equal(p.status,"ARCHIVED");await mutate("restore",{},"r");assert.equal(p.status,"ACTIVE");
+  const del=input("workspace","delete",project.projectId,{}, {expectedRevision:p.versionHeadId,idempotencyKey:"d"});
+  assert.equal((await route(restarted,del)).data.servingRevoked,true);assert.equal(storage.deletes,0);
+  await assert.rejects(route(r,read));await assert.rejects(route(r,create),/NOT_FOUND/);await assert.rejects(route(r,mk),/NOT_FOUND/);
+  await assert.rejects(route(r,input("generation","getStatus",j.jobId)));
+  await restarted.sweepPrivate({surfaces:f.s});assert.equal(storage.deletes,5);assert.equal((await route(r,del)).data.tombstoned,true);
+  assert.equal((await route(r,input("workspace","list",owner))).data.some(x=>x.projectId===project.projectId),false);
+ }finally{await p2.end();await local.close()}
+});

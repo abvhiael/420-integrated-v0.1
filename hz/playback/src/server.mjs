@@ -35,7 +35,7 @@ export function createPlaybackServer420({authenticate,resolvePublished,loadSourc
     res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
     let id,s,held=false;
     try{
-      const actor=await authenticate(bearer(req));
+      const actor=await authenticate(bearer(req),{method:req.method,path:req.url,range:req.headers.range??null});
       if(!actor||typeof actor.listenerCommitment!=="string"||!/^[0-9a-f]{64}$/.test(actor.listenerCommitment))reject(401,"invalid session");
       const listener=actor.listenerCommitment;
       const url=new URL(req.url,"http://localhost");

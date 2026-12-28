@@ -70,28 +70,51 @@ export function createCanonicalReadAdapters420(config,options,origins,{fetcher=f
  }
  async function anchor(role){const d=config.dependencies[role];if(!d)fail();const r=await registry.resolve({...d,registry:config.registry,chainId:config.chainId,networkId:config.networkId});return {...r,block:{blockHash:r.sourceCheckpoint,requireCanonical:true}}}
  const call=(to,sig,args,block)=>rpc("eth_call",[{to,data:keccak256(Buffer.from(sig)).slice(0,10)+args},block]);
+ // Revocation must not be accepted solely because a previous finalized snapshot
+ // was valid. Require the same canonical contract at a recent latest checkpoint.
+ async function current(anchor){
+  const tip=await rpc("eth_getBlockByNumber",["latest",false]);
+  if(!hex(tip?.hash,64)||typeof tip.number!=="string"||!/^0x[1-9a-f][0-9a-f]*$/.test(tip.number)||typeof tip.timestamp!=="string"||!/^0x[0-9a-f]+$/.test(tip.timestamp))fail();
+  const at=Number(BigInt(tip.timestamp))*1000,now=clock();
+  if(!Number.isSafeInteger(at)||at>now+30000||now-at>120000)fail("STALE_AUTHORITY");
+  const block={blockHash:tip.hash,requireCanonical:true};
+  const [code,registryCode,finalized,service,profile,approved]=await Promise.all([
+   rpc("eth_getCode",[anchor.ref,block]),rpc("eth_getCode",[config.registry,block]),rpc("eth_getBlockByHash",[anchor.sourceCheckpoint,false]),
+   call(config.registry,"getService(bytes32)",keccak256(Buffer.from(anchor.id)).slice(2),block),
+   call(config.registry,"getRegistrationProfile(bytes32,uint32)",keccak256(Buffer.from(anchor.id)).slice(2)+word(anchor.version),block),
+   call(config.registry,"isGenesisCanonicalServiceId(bytes32)",keccak256(Buffer.from(anchor.id)).slice(2),block)
+  ]);
+  if(typeof code!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(code)||keccak256(Buffer.from(code.slice(2),"hex"))!==anchor.runtimeCodeHash||typeof registryCode!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(registryCode)||keccak256(Buffer.from(registryCode.slice(2),"hex"))!==options.registryCodeHash)fail();
+  const [location,codeHash,,version,activated,active]=decode(service,6),registration=decode(profile,4);
+  if(location!==address(anchor.ref)||"0x"+codeHash!==anchor.runtimeCodeHash||version!==word(anchor.version)||BigInt("0x"+activated)===0n||active!==word(1)||"0x"+registration[3]!==anchor.commitment||!bool(decode(approved,1)[0]))fail();
+  if(finalized?.hash!==anchor.sourceCheckpoint||typeof finalized.number!=="string"||!/^0x[0-9a-f]+$/.test(finalized.number)||BigInt(tip.number)<BigInt(finalized.number))fail();
+  return block;
+ }
  // Only the actual factory-derived account and its ECDSA-owner ERC-1271 path.
  // No delegated capability, passkey, custody or transaction authority is inferred.
  async function verifyOwnerAuthorization(proof,materialDigest){
   const message=walletMessage420(config,proof,materialDigest),now=clock();
   if(proof.expiresAt<=now||proof.expiresAt>now+300000||typeof proof.signature!=="string"||!/^0x[0-9a-f]{130}$/.test(proof.signature))return null;
-  const f=await anchor("smartAccounts"),predicted=decode(await call(f.ref,"getAddress(address,address,bytes32)",address(proof.initialOwner)+address(proof.recoveryAuthority)+hash(proof.salt),f.block),1)[0];
-  if(predicted!==address(proof.account))return null;
-  const code=await rpc("eth_getCode",[proof.account,f.block]);if(typeof code!=="string"||!/^0x(?:[0-9a-f]{2})+$/.test(code))return null;
-  const epoch=decode(await call(proof.account,"authorizationEpoch()","",f.block),1)[0];
-  if(epoch!==word(proof.epoch))return null;
+  const f=await anchor("smartAccounts"),latest=await current(f);
   const args=message.slice(2)+word(64)+word(65)+proof.signature.slice(2).padEnd(192,"0");
-  const checked=decode(await call(proof.account,"isValidSignature(bytes32,bytes)",args,f.block),1)[0];
-  if(checked!=="1626ba7e"+"0".repeat(56)||proof.expiresAt<=clock())return null;
+  const validate=async block=>{
+   const [predicted,code,epoch,signature]=await Promise.all([call(f.ref,"getAddress(address,address,bytes32)",address(proof.initialOwner)+address(proof.recoveryAuthority)+hash(proof.salt),block),rpc("eth_getCode",[proof.account,block]),call(proof.account,"authorizationEpoch()","",block),call(proof.account,"isValidSignature(bytes32,bytes)",args,block)]);
+   return decode(predicted,1)[0]===address(proof.account)&&typeof code==="string"&&/^0x(?:[0-9a-f]{2})+$/.test(code)&&decode(epoch,1)[0]===word(proof.epoch)&&decode(signature,1)[0]==="1626ba7e"+"0".repeat(56);
+  };
+  if(!(await Promise.all([validate(f.block),latest.blockHash===f.block.blockHash?true:validate(latest)])).every(Boolean)||proof.expiresAt<=clock())return null;
   return Object.freeze({actorRef:proof.account,authorized:true,audience:config.serviceId,authorizationRef:"hzwallet:"+message.slice(2),expiresAt:proof.expiresAt,materialDigest,sourceCheckpoint:f.sourceCheckpoint});
  }
  // Credential predicate only, not unique-person or ballot-nullifier eligibility.
  async function credentialPredicate({account,profileId,credentialId,credentialType,minimumTrust}){
   if(!Number.isInteger(minimumTrust)||minimumTrust<1||minimumTrust>4)fail("INVALID_ARGUMENT");
   const p=hash(profileId),c=hash(credentialId),t=hash(credentialType),actor=address(account),a=await anchor("identity");
-  const [profile,credential,valid,trust]=await Promise.all([call(a.ref,"profiles(bytes32)",p,a.block),call(a.ref,"credentials(bytes32)",c,a.block),call(a.ref,"credentialValid(bytes32)",c,a.block),call(a.ref,"credentialMeetsTrust(bytes32,uint8)",c+word(minimumTrust),a.block)]);
-  const pr=decode(profile,7),cr=decode(credential,8);
-  return Object.freeze({predicateSatisfied:pr[0]===actor&&bool(pr[6])&&cr[1]===p&&cr[2]===t&&bool(decode(valid,1)[0])&&bool(decode(trust,1)[0]),sourceCheckpoint:a.sourceCheckpoint,finality:"FINALIZED"});
+  const latest=await current(a);
+  const validate=async block=>{
+   const [profile,credential,valid,trust]=await Promise.all([call(a.ref,"profiles(bytes32)",p,block),call(a.ref,"credentials(bytes32)",c,block),call(a.ref,"credentialValid(bytes32)",c,block),call(a.ref,"credentialMeetsTrust(bytes32,uint8)",c+word(minimumTrust),block)]);
+   const pr=decode(profile,7),cr=decode(credential,8);
+   return pr[0]===actor&&bool(pr[6])&&cr[1]===p&&cr[2]===t&&bool(decode(valid,1)[0])&&bool(decode(trust,1)[0]);
+  };
+  return Object.freeze({predicateSatisfied:await validate(a.block)&&(latest.blockHash===a.block.blockHash||await validate(latest)),sourceCheckpoint:a.sourceCheckpoint,finality:"FINALIZED",revocationCheckpoint:latest.blockHash});
  }
  return Object.freeze({wallet:Object.freeze({verifyOwnerAuthorization}),identity:Object.freeze({credentialPredicate}),compute,storage});
 }

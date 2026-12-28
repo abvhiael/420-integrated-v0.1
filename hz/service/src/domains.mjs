@@ -126,7 +126,7 @@ export function composeProductionDomains420({config,runtime,surfaces}){
    const key=spec.mutation?digest420([config.chainId,config.networkId,a,domain,operation,input.resourceRef,input.idempotencyKey]):null;
    // Driver must atomically bind idempotency and revisions, supply durable domain
    // objects, enforce resource isolation, and commit the result or roll back.
-   const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null}),async tx=>{
+   const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null,material:authorizationMaterial(input,config)}),async tx=>{
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
     if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
     const data=await spec.run(tx,input,a,actor);

@@ -64,7 +64,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
   if(closing||!await probe())return;
   await Promise.all(workers.map(async w=>{
    if(w.running||closing)return;w.running=true;
-   try{await w.run({config,domains});w.healthy=true}catch{w.healthy=false}finally{w.running=false}
+   try{await w.run({config,domains,surfaces});w.healthy=true}catch{w.healthy=false}finally{w.running=false}
   }));
  }
  const available=async()=>!closing&&workers.every(w=>w.healthy)&&await probe();

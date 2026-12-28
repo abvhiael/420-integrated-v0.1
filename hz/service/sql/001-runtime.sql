@@ -26,3 +26,12 @@ CREATE TABLE IF NOT EXISTS hz_runtime_receipt (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS hz_runtime_one_uncertain_effect
   ON hz_runtime_receipt(namespace,resource_scope) WHERE state='IN_DOUBT';
+
+-- Encrypted recovery context for uncertain external effects. Existing receipts are retained.
+CREATE TABLE IF NOT EXISTS hz_runtime_effect (
+ namespace text NOT NULL,
+ request_key text NOT NULL,
+ context bytea NOT NULL,
+ PRIMARY KEY(namespace,request_key),
+ FOREIGN KEY(namespace,request_key) REFERENCES hz_runtime_receipt(namespace,request_key)
+);

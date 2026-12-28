@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import pg from "pg";
 import {randomBytes,randomUUID} from "node:crypto";
 import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions} from "../src/postgres-runtime.mjs";
-import {composeProductionDomains420,authorizationDigest} from "../src/domains.mjs";
+import {composeProductionDomains420,authorizationDigest,authorizationMaterial} from "../src/domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
 import {digest420} from "../../generate/src/schema.js";
@@ -103,4 +103,28 @@ test("unauthorized and structurally invalid effects cannot establish a durable f
  assert.equal((await f.route(r,input("generation","getStatus",j.jobId))).data.state,"DRAFT");
  const next=await f.route(r,input("workspace","update",p.projectId,{title:"still available"},{expectedRevision:p.versionHeadId,idempotencyKey:"update"}));
  assert.equal(next.data.title,"still available");
+});
+
+test("durable recovery after restart requires exact finalized verified evidence and does not dispatch again",async()=>{
+ const f=await fixture(),original=f.make(),project=(await f.route(original,input("workspace","create","alice",{title:"album"}))).data;
+ const j=(await f.route(original,input("generation","create",project.projectId,{request:{prompt:"private"}},{idempotencyKey:"job"}))).data;
+ const i=input("generation","quote",j.jobId,{modelId:"model",modelVersion:"v1"},{idempotencyKey:"recover"});
+ const ctx={domain:i.domain,operation:i.operation,resourceRef:i.resourceRef,actorRef:i.actorRef,authorizationRef:"proof",mutation:true,key:digest420([f.config.chainId,f.config.networkId,i.actorRef,i.domain,i.operation,i.resourceRef,i.idempotencyKey]),materialDigest:authorizationDigest(i,f.config),material:authorizationMaterial(i,f.config)};
+ let calls=0;
+ await assert.rejects(original.withTransaction(ctx,()=>{calls++;throw Error("interrupted")},{surfaces:f.s}),/interrupted/);
+ await pool.query("UPDATE hz_runtime_receipt SET updated_at=now()-interval '2 minutes' WHERE namespace=$1 AND request_key=$2",[f.ns,ctx.key]);
+ let outcome={requestKey:ctx.key,materialDigest:ctx.materialDigest,actorRef:ctx.actorRef,resourceRef:ctx.resourceRef,domain:ctx.domain,operation:ctx.operation,finality:"PENDING",proofRef:"receipt",disposition:"NOT_APPLIED"},verified=false;
+ const recovered=f.make({dependencies:{...f.dependencies,observeExternalEffect:async c=>{assert.equal(c.materialDigest,ctx.materialDigest);return outcome},verifyExternalEffect:async()=>verified}});
+ assert.deepEqual(await recovered.recoverEffects(),{resolved:0,pending:1});
+ outcome={...outcome,finality:"FINALIZED",actorRef:"bob"};
+ assert.deepEqual(await recovered.recoverEffects(),{resolved:0,pending:1});
+ outcome={...outcome,actorRef:"alice"};
+ assert.deepEqual(await recovered.recoverEffects(),{resolved:0,pending:1});
+ verified=true;
+ assert.deepEqual(await recovered.recoverEffects(),{resolved:1,pending:0});
+ const replay=await recovered.withTransaction(ctx,()=>{calls++;throw Error("must not dispatch")},{surfaces:f.s});
+ assert.equal(replay.data.code,"RECONCILED_NOT_APPLIED");
+ assert.equal(calls,1);
+ assert.equal((await f.route(recovered,input("generation","getStatus",j.jobId))).data.state,"DRAFT");
+ assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_effect WHERE namespace=$1",[f.ns])).rows[0].n,0);
 });

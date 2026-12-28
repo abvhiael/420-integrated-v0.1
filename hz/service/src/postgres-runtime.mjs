@@ -4,7 +4,7 @@ import {serialize,deserialize} from "node:v8";
 import {readFile} from "node:fs/promises";
 import {digest420} from "../../generate/src/schema.js";
 import {ProjectWorkspace420,DeterministicPrivateStorage420} from "../../generate/src/project-workspace.js";
-import {RegisterPublishCoordinator420,DeterministicCreativeKernel420} from "../../generate/src/register-publish.js";
+import {RegisterPublishCoordinator420,DeterministicCreativeKernel420,PUBLICATION_STAGES_420} from "../../generate/src/register-publish.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
 
 const version=1, maxBytes=32*1024*1024;
@@ -146,6 +146,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   return p;
  }
  function externalPreflight(record,ctx){
+  if(ctx.material&&digest420(ctx.material)!==ctx.materialDigest)fail(400,"INVALID_ARGUMENT");
   if(ctx.domain==="generation"){
    const states={quote:["DRAFT","QUOTED"],submit:["QUOTED","SUBMITTED","RUNNING","SUCCEEDED"],cancel:["DRAFT","QUOTED","SUBMITTED","RUNNING","SUCCEEDED","FAILED","CANCELLED"]};
    if(!states[ctx.operation]?.includes(record.state))fail(409,"STALE_STATE");
@@ -185,10 +186,76 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   }else await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,response) VALUES($1,$2,$3,$4,'DONE',$5)",[ns,ctx.key,ctx.materialDigest,scope(ctx),response]);
  }
  function decodeReceipt(x,ctx){if(x.state!=="DONE")fail(409,"RECONCILIATION_REQUIRED");return crypt.open(x.response,"receipt",receiptAAD(ctx))}
+ async function recoverEffects({limit=8}={}){
+  if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
+  const observe=fn(dependencies,"observeExternalEffect"),verify=fn(dependencies,"verifyExternalEffect");
+  const candidates=await transaction(pool,async c=>(await c.query("SELECT r.request_key,r.material_digest,r.resource_scope,r.owner,e.context FROM hz_runtime_receipt r JOIN hz_runtime_effect e USING(namespace,request_key) WHERE r.namespace=$1 AND r.state='IN_DOUBT' AND r.updated_at < now()-interval '60 seconds' ORDER BY r.updated_at,r.request_key LIMIT $2",[ns,limit])).rows);
+  const report={resolved:0,pending:0};
+  for(const candidate of candidates){
+   const ctx=crypt.open(candidate.context,"effect",candidate.request_key+":"+candidate.material_digest);
+   validateContext(ctx);
+   if(ctx.key!==candidate.request_key||ctx.materialDigest!==candidate.material_digest||scope(ctx)!==candidate.resource_scope||!effects.has(ctx.domain+":"+ctx.operation)||!ctx.material||digest420(ctx.material)!==ctx.materialDigest){report.pending++;continue}
+   const receipt=await observe(Object.freeze(clone(ctx)));
+   // NOT_APPLIED means terminal canonical exclusion, not a missing projection.
+   // APPLIED must include a positively verified canonical outcome. No effect is
+   // replayed by this worker, including after process death.
+   if(!receipt||receipt.finality!=="FINALIZED"||!token(receipt.proofRef)||receipt.requestKey!==ctx.key||receipt.materialDigest!==ctx.materialDigest||receipt.actorRef!==ctx.actorRef||receipt.resourceRef!==ctx.resourceRef||receipt.domain!==ctx.domain||receipt.operation!==ctx.operation||!["NOT_APPLIED","APPLIED"].includes(receipt.disposition)||await verify(Object.freeze(clone(ctx)),clone(receipt))!==true){report.pending++;continue}
+   const resolved=await transaction(pool,async c=>{
+    const row=await lockedState(c),current=await prior(c,ctx);
+    if(!current||current.state!=="IN_DOUBT"||current.owner!==candidate.owner)return false;
+    const state=validateState(crypt.open(row.payload,"state",String(row.revision))),old=externalOwner(state,ctx);
+    let result;
+    if(receipt.disposition==="NOT_APPLIED"){
+     result={status:"FAILED",data:{code:"RECONCILED_NOT_APPLIED",proofRef:receipt.proofRef},source:"420hz:"+ctx.domain,sourceVersion:"1"};
+    }else if(ctx.domain==="generation"){
+     const next=receipt.job,allowed={quote:["QUOTED"],submit:["SUBMITTED","RUNNING"],cancel:["CANCELLED"]};
+     if(!next||next.jobId!==old.jobId||next.requestDigest!==old.requestDigest||!allowed[ctx.operation]?.includes(next.state))fail(503,"INTEGRITY_MISMATCH");
+     const patched={...old,state:next.state,updatedAt:Date.now(),lastError:null};
+     if(ctx.operation==="quote"){
+      const q=next.quote,p=next.provider;
+      if(!q||!p||q.requestDigest!==old.requestDigest||q.clientRequestId!==old.clientRequestId||q.providerId!==p.providerId||q.providerRevision!==p.providerRevision||q.modelId!==p.modelId||q.modelVersion!==p.modelVersion||q.modelId!==ctx.material.payload.modelId||q.modelVersion!==ctx.material.payload.modelVersion||!token(q.quoteId)||!Number.isSafeInteger(q.expiresAt)||!Number.isSafeInteger(q.issuedAt)||q.expiresAt<=q.issuedAt)fail(503,"INTEGRITY_MISMATCH");
+      patched.quote=clone(q);patched.provider=clone(p);
+     }else if(ctx.operation==="submit"){
+      if(!old.quote||!old.provider||!token(next.providerJobRef)||next.quoteId!==old.quote.quoteId||digest420(next.provider)!==digest420(old.provider))fail(503,"INTEGRITY_MISMATCH");
+      patched.providerJobRef=next.providerJobRef;patched.submitAttempts=old.submitAttempts+1;
+     }else if(old.providerJobRef&&next.providerJobRef!==old.providerJobRef)fail(503,"INTEGRITY_MISMATCH");
+     state.jobs.set(old.jobId,patched);await save(c,row,state);
+     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,lastError:null},source:"420hz:generation",sourceVersion:"1"};
+    }else{
+     // All publication stages must be proven; partial stage receipts cannot
+     // become a completed attempt or authorize another external registration.
+     const a=receipt.attempt,take=old.takes.get(old.selectedTakeId);
+     if(!take||take.takeId!==ctx.material.payload.takeId||old.versionHeadId!==ctx.expectedRevision||!a||a.status!=="PUBLISHED"||!/^hzpublish:[0-9a-f]{64}$/.test(a.requestId)||digest420(a.completedStages)!==digest420(PUBLICATION_STAGES_420)||!a.refs||!["creatorId","workId","recordingId","releaseId","mediaManifestHash","publishedProvenanceCommitment"].every(k=>token(a.refs[k]))||!a.publishedProvenance||a.publishedProvenance.creatorAccountRef!==ctx.actorRef||a.publishedProvenance.publication?.publishedProvenanceCommitment!==a.refs.publishedProvenanceCommitment)fail(503,"INTEGRITY_MISMATCH");
+     const existing=state.publication.attempts.get(a.requestId);
+     if(existing?.status==="PUBLISHED"&&digest420(existing.refs)!==digest420(a.refs))fail(503,"INTEGRITY_MISMATCH");
+     state.publication.attempts.set(a.requestId,clone(a));await save(c,row,state);
+     result={status:"OK",data:{requestId:a.requestId,status:a.status,refs:a.refs,completedStages:a.completedStages},source:"420hz:publication",sourceVersion:"1"};
+    }
+    await complete(c,ctx,current.owner,result);await c.query("DELETE FROM hz_runtime_effect WHERE namespace=$1 AND request_key=$2",[ns,ctx.key]);return true;
+   });
+   if(resolved)report.resolved++;else report.pending++;
+  }
+  return report;
+ }
+ async function pollGeneration({surfaces,limit=8}={}){
+  if(!surfaces||!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
+  const jobs=await transaction(pool,async c=>{const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision)));return [...state.jobs.values()].filter(j=>["SUBMITTED","RUNNING"].includes(j.state)).map(j=>j.jobId).slice(0,limit)});
+  let processed=0;
+  for(const id of jobs)await transaction(pool,async c=>{
+   const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision))),job=state.jobs.get(id);
+   if(!job||!["SUBMITTED","RUNNING"].includes(job.state))return;
+   const ctx={domain:"generation",operation:"poll",resourceRef:id,actorRef:job.actor};
+   const blocked=await c.query("SELECT 1 FROM hz_runtime_receipt WHERE namespace=$1 AND resource_scope=$2 AND state='IN_DOUBT'",[ns,scope(ctx)]);if(blocked.rowCount)return;
+   const d=makeDomains(state,ctx,surfaces,dependencies),provider=await d.tx.resolveGenerationProvider({job:clone(job),operation:"poll"});
+   await d.tx.generation.poll(id,provider);await save(c,row,d.snapshot());processed++;
+  });
+  return processed;
+ }
  return Object.freeze({
+  recoverEffects,pollGeneration,
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
-   try{await transaction(pool,async db=>{await schemaVersion(db);const r=await db.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1",[ns]);if(r.rowCount!==1)fail(503,"DEPENDENCY_UNAVAILABLE");validateState(crypt.open(r.rows[0].payload,"state",String(r.rows[0].revision)))});return await ready(c)===true}catch{return false}
+   try{await transaction(pool,async db=>{await schemaVersion(db);await db.query("SELECT request_key FROM hz_runtime_effect WHERE namespace=$1 LIMIT 0",[ns]);const r=await db.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1",[ns]);if(r.rowCount!==1)fail(503,"DEPENDENCY_UNAVAILABLE");validateState(crypt.open(r.rows[0].payload,"state",String(r.rows[0].revision)))});return await ready(c)===true}catch{return false}
   },
   async withTransaction(ctx,work,{surfaces}={}){
    validateContext(ctx);if(typeof work!=="function"||!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");
@@ -202,6 +269,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
      externalPreflight(record,ctx);
      await fence(c,ctx);const id=randomUUID();
      await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,owner) VALUES($1,$2,$3,$4,'IN_DOUBT',$5)",[ns,ctx.key,ctx.materialDigest,scope(ctx),id]);
+     await c.query("INSERT INTO hz_runtime_effect(namespace,request_key,context) VALUES($1,$2,$3)",[ns,ctx.key,crypt.seal(ctx,"effect",receiptAAD(ctx))]);
      return {owner:id};
     });
     if(claim.replayed)return claim.result;
@@ -219,7 +287,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
      await save(c,row,domain.snapshot());
      // A failed/partial external response is not proof that the side effect did
      // not happen. Keep its durable fence until canonical reconciliation.
-     if(!owner||["OK","ACCEPTED","PENDING"].includes(result.status))await complete(c,ctx,owner,result);
+     if(!owner||["OK","ACCEPTED","PENDING"].includes(result.status)){await complete(c,ctx,owner,result);if(owner)await c.query("DELETE FROM hz_runtime_effect WHERE namespace=$1 AND request_key=$2",[ns,ctx.key]);}
     }
     return result;
    });
@@ -230,7 +298,8 @@ export function bindPostgresRuntime420(config,bindings,env){
  if(!config.production)return bindings;
  const deps=bindings.domainDependencies;
  if(!deps)fail(503,"DEPENDENCY_UNAVAILABLE");
+ fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

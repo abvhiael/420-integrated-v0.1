@@ -12,7 +12,13 @@ on:
 permissions:
   contents: read
 jobs:
+  tb07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb07-closeout-scope.yml
   rules:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

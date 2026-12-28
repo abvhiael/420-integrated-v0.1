@@ -53,7 +53,55 @@ export function createCreativeReader420(config,options,{fetcher=fetch}={}){
   const [active,allowed]=await Promise.all([call(p,"isActive(uint256)",a,s.block),call(p,"isAuthorized(uint256,address)",a+addressWord(account),s.block)]);
   return boolean(active)&&boolean(allowed);
  }
+ async function session(s,id){
+  if(!hex(id,64))reject();
+  const raw=await call(options.modules.playback.address,"sessions(bytes32)",id.slice(2),s.block);
+  if(typeof raw!=="string"||!/^0x[0-9a-f]{640}$/.test(raw))reject();
+  const [attestor,listener,release,recording,resolution,opened,duration,qualified,epoch,closed]=raw.slice(2).match(/.{64}/g);
+  if(!/^0{24}[0-9a-f]{40}$/.test(attestor)||![word(0),word(1)].includes(closed))reject();
+  return Object.freeze({id,exists:!/^0+$/.test(attestor),attestor:"0x"+attestor.slice(24),listener:"0x"+listener,release:BigInt("0x"+release).toString(),recording:BigInt("0x"+recording).toString(),resolution:"0x"+resolution,openedAt:BigInt("0x"+opened).toString(),durationMs:BigInt("0x"+duration).toString(),qualifiedMs:BigInt("0x"+qualified).toString(),epoch:BigInt("0x"+epoch).toString(),closed:closed===word(1)});
+ }
+ const quantity=x=>{if(typeof x!=="string"||!/^0x(?:0|[1-9a-f][0-9a-f]*)$/.test(x))reject();return BigInt(x)};
+ async function attestorAllowed(s,attestor){return boolean(await call(options.modules.playback.address,"attestors(address)",addressWord(attestor),s.block))}
+ async function preparePlaybackAttestation({operation,id,attestor,listener,release,recording,observedMs}){
+  if(!hex(id,64)||!hex(attestor,40)||!["open","close","terminate"].includes(operation))reject();
+  const s=await snapshot(),before=await session(s,id);
+  if(!await attestorAllowed(s,attestor))reject();
+  let calldata,resolution=null;
+  if(operation==="open"){
+   if(before.exists||!hex(listener,64))reject();
+   const args=numberWord(release)+numberWord(recording),raw=await call(options.modules.resolver.address,"resolvePublished(uint256,uint256)",args,s.block);
+   if(typeof raw!=="string"||!/^0x[0-9a-f]{640}$/.test(raw)||raw.slice(2,66)!==numberWord(recording)||!["1","2"].includes(BigInt("0x"+raw.slice(-64)).toString()))reject();
+   resolution=keccak256(Buffer.from(raw.slice(2),"hex"));
+   if(await call(options.modules.playback.address,"activeListenerSession(bytes32)",listener.slice(2),s.block)!=="0x"+word(0))reject();
+   calldata=selector("openSession(bytes32,bytes32,uint256,uint256)")+id.slice(2)+listener.slice(2)+args;
+  }else{
+   if(!before.exists||before.closed||before.attestor!==attestor)reject();
+   if(operation==="close"){
+    if(!Number.isSafeInteger(observedMs)||observedMs<=0||BigInt(observedMs)>BigInt(before.durationMs))reject();
+    calldata=selector("closeSession(bytes32,uint64)")+id.slice(2)+word(observedMs);
+   }else calldata=selector("terminateSession(bytes32)")+id.slice(2);
+  }
+  const target=options.modules.playback.address;
+  const intentKey=hash(JSON.stringify(["420hz-playback-attestation-v1",config.chainId,config.networkId,config.serviceId,attestor,target,calldata]));
+  return Object.freeze({operation,id,attestor,target,calldata,value:"0x0",chainId:config.chainId,networkId:config.networkId,sourceCheckpoint:s.sourceCheckpoint,intentKey,listener:operation==="open"?listener:before.listener,release:operation==="open"?release:before.release,recording:operation==="open"?recording:before.recording,resolution:operation==="open"?resolution:before.resolution,observedMs:operation==="close"?observedMs:null});
+ }
+ async function confirmPlaybackAttestation(intent,txHash){
+  if(!hex(txHash,64)||intent?.target!==options.modules.playback.address||intent.chainId!==config.chainId||intent.networkId!==config.networkId||!hex(intent.attestor,40)||!hex(intent.id,64)||!["open","close","terminate"].includes(intent.operation))reject();
+  const s=await snapshot(),[receipt,tx,tip]=await Promise.all([rpc("eth_getTransactionReceipt",[txHash]),rpc("eth_getTransactionByHash",[txHash]),rpc("eth_getBlockByHash",[s.sourceCheckpoint,false])]);
+  if(!receipt||!tx||tip?.hash!==s.sourceCheckpoint||receipt.status!=="0x1"||receipt.transactionHash!==txHash||tx.hash!==txHash||tx.from!==intent.attestor||receipt.from!==intent.attestor||tx.to!==intent.target||receipt.to!==intent.target||tx.input!==intent.calldata||tx.value!=="0x0"||tx.blockHash!==receipt.blockHash||tx.blockNumber!==receipt.blockNumber||!hex(receipt.blockHash,64)||quantity(receipt.blockNumber)>quantity(tip.number))reject();
+  const block=await rpc("eth_getBlockByNumber",[receipt.blockNumber,false]);
+  if(block?.hash!==receipt.blockHash||block.number!==receipt.blockNumber)reject();
+  const after=await session(s,intent.id);
+  if(!after.exists||after.attestor!==intent.attestor||after.listener!==intent.listener||after.release!==intent.release||after.recording!==intent.recording||after.resolution!==intent.resolution)reject();
+  if(intent.operation==="open"){
+   if(after.closed||after.qualifiedMs!=="0"||await call(intent.target,"activeListenerSession(bytes32)",intent.listener.slice(2),s.block)!==intent.id)reject();
+  }else if(!after.closed||after.qualifiedMs!==(intent.operation==="close"?String(intent.observedMs):"0")||await call(intent.target,"activeListenerSession(bytes32)",intent.listener.slice(2),s.block)!=="0x"+word(0))reject();
+  return Object.freeze({transactionHash:txHash,sourceCheckpoint:s.sourceCheckpoint,finality:"FINALIZED",sessionId:intent.id,operation:intent.operation});
+ }
  return Object.freeze({
+  async verifyPlaybackAttestor(attestor){const s=await snapshot();return await attestorAllowed(s,attestor)},
+  preparePlaybackAttestation,confirmPlaybackAttestation,
   async verifyDeployment(){const s=await snapshot();return Object.freeze({serviceId:options.serviceId,manifestHash:options.manifestHash,sourceCheckpoint:s.sourceCheckpoint,moduleCount:Object.keys(options.modules).length,finality:"FINALIZED"})},
   async publishedPlayback({releaseId,recordingId}){
    const s=await snapshot(),raw=await call(options.modules.resolver.address,"resolvePublished(uint256,uint256)",numberWord(releaseId)+numberWord(recordingId),s.block);

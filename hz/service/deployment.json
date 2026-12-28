@@ -44,6 +44,6 @@
     "persistence": "PostgreSQL encrypted state, receipts and recoverable effect journal; finalized independently verified evidence required; partial effects remain fenced",
     "creativeAuthority": "Finalized direct Creative Registry extension and 20 active module code/manifest checks"
   },
-  "authority": "Repository-owned Registry, Creative, Wallet owner-proof and Identity predicate readers, Compute plan/projection and Resource retrieval clients, canonical playback resolver, durable generation and effect reconciliation; approved operator mutation, attestation, eligibility and observation/verifier adapters required.",
+  "authority": "Repository-owned Registry, Creative, Wallet owner-proof and Identity predicate readers, Compute plan/projection and Resource retrieval clients, canonical playback resolver, durable generation and effect reconciliation; approved operator mutation, attestation, eligibility and observation/verifier adapters required. Playback attestation constructs exact canonical intents and verifies finalized transaction/session state; operator-approved attestor signer required.",
   "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"
 }

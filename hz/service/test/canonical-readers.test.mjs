@@ -73,9 +73,10 @@ test("finalized Wallet owner proof and Identity predicate are bound to actual Re
 });
 test("canonical playback resolver requires entitlement and the exact storage locator",async()=>{
  const audio=Buffer.from("RIFF"),sha=createHash("sha256").update(audio).digest("hex"),locator=hex(64,"3");
- let entitled=true;const playback={authenticate:async()=>null,resolvePublished:async()=>({entitled,state:"ACTIVE",revision:"1",durationMs:30000,sha256:sha,locatorHash:locator,sourceRef:locator}),resolveStorageObject:async ref=>({locatorHash:ref,object:{},access:{mode:"public"}}),openAttestation:async()=>{},closeAttestation:async()=>{},terminateAttestation:async()=>{}};
- const b=bindCanonicalPlayback420({production:true},{playback},{storage:{retrieve:async()=>audio}},{publishedPlayback:async()=>({state:"ACTIVE",revision:"1",durationMs:30000,masterContentHash:"0x"+sha,locatorHash:locator})});
+ let entitled=true;const playback={authenticate:async()=>null,resolvePublished:async()=>({entitled,state:"ACTIVE",revision:"1",durationMs:30000,sha256:sha,locatorHash:locator,sourceRef:locator}),resolveStorageObject:async ref=>({locatorHash:ref,object:{},access:{mode:"public"}}),attestorRef:hex(40,"1"),submitAttestation:async intent=>{assert.equal(intent.operation,"open");return hex(64,"2")}};
+ const b=bindCanonicalPlayback420({production:true},{playback},{storage:{retrieve:async()=>audio}},{publishedPlayback:async()=>({state:"ACTIVE",revision:"1",durationMs:30000,masterContentHash:"0x"+sha,locatorHash:locator}),preparePlaybackAttestation:async request=>request,confirmPlaybackAttestation:async(intent,hash)=>({intent,hash})});
  assert.equal((await b.playback.resolvePublished({release:"1",recording:"2",listener:"alice"})).sourceRef,locator);
  assert.deepEqual(await b.playback.loadSource(locator,100),audio);
+ assert.equal((await b.playback.openAttestation({id:"3".repeat(64),listener:"4".repeat(64),release:"1",recording:"2"})).hash,hex(64,"2"));
  entitled=false;await assert.rejects(b.playback.resolvePublished({release:"1",recording:"2"}),/PLAYBACK_AUTHORITY_UNVERIFIED/);
 });

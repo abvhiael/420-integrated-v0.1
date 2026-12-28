@@ -17,14 +17,19 @@ test("reject unbound or incomplete Creative deployment configuration",()=>{
 });
 test("finalized Registry extension and all active module commitments, scoped direct authorization reads",async()=>{
  const opts=readCreativeConfig(config,env),modules=Object.values(opts.modules),byKey=new Map(modules.map(m=>[m.key.slice(2),m]));
- const state={playbackState:1,height:1,descriptor:opts.descriptorHash,manifest:opts.manifestHash,wrongModule:false,wrongCode:false,consent:true,creator:true,distribution:true,chain:"0x1a4"};
+ const state={session:"none",attestorAllowed:true,wrongReceipt:false,wrongInput:false,wrongBlock:false,playbackState:1,height:1,descriptor:opts.descriptorHash,manifest:opts.manifestHash,wrongModule:false,wrongCode:false,consent:true,creator:true,distribution:true,chain:"0x1a4"};
  const checkpoint=()=> "0x"+(state.height+16).toString(16).padStart(64,"0");
+ const attestor=hex(40,"a"),sessionId=hex(64,"a"),listener=hex(64,"b"),txHash=hex(64,"c");let intent;
+ const resolutionRaw=()=> "0x"+word(18)+word(2)+word(3)+"4".repeat(64)+"5".repeat(64)+"6".repeat(64)+"7".repeat(64)+"8".repeat(64)+word(30000)+word(state.playbackState);
  const calls=[];const server=createServer(async(req,res)=>{
   const chunks=[];for await(const c of req)chunks.push(c);const q=JSON.parse(Buffer.concat(chunks));calls.push(q);
   let result;
   const pinned={blockHash:checkpoint(),requireCanonical:true};
   if(q.method==="eth_chainId")result=state.chain;
-  else if(q.method==="eth_getBlockByNumber")result=q.params[0]==="0x0"?{number:"0x0",hash:genesis}:{number:"0x"+state.height.toString(16),hash:checkpoint()};
+  else if(q.method==="eth_getBlockByNumber")result=q.params[0]==="0x0"?{number:"0x0",hash:genesis}:{number:"0x"+state.height.toString(16),hash:q.params[0]==="finalized"||!state.wrongBlock?checkpoint():hex(64,"1")};
+  else if(q.method==="eth_getBlockByHash")result={hash:checkpoint(),number:"0x"+state.height.toString(16)};
+  else if(q.method==="eth_getTransactionReceipt")result={status:state.wrongReceipt?"0x0":"0x1",transactionHash:txHash,from:attestor,to:opts.modules.playback.address,blockHash:checkpoint(),blockNumber:"0x"+state.height.toString(16)};
+  else if(q.method==="eth_getTransactionByHash")result={hash:txHash,from:attestor,to:opts.modules.playback.address,input:state.wrongInput?"0x1234":intent.calldata,value:"0x0",blockHash:checkpoint(),blockNumber:"0x"+state.height.toString(16)};
   else if(q.method==="eth_getCode"){assert.deepEqual(q.params[1],pinned);result=state.wrongCode&&q.params[0]===opts.modules.recordings.address?"0x6000":code}
   else if(q.method==="eth_call"){
    assert.deepEqual(q.params[1],pinned);
@@ -44,7 +49,12 @@ test("finalized Registry extension and all active module commitments, scoped dir
     else if(sig===selector("isAuthorized(uint256,address)"))result="0x"+word(state.creator?1:0);
    }else if(to===opts.modules.authorization.address&&sig===selector("hasScopedConsent(uint256,uint256,uint256,uint8,bytes32)")){assert.equal(args.slice(192,256),word(0));result="0x"+word(state.consent?1:0)}
    else if(to===opts.modules.recordings.address&&sig===selector("canDistribute(uint256,uint256,uint256)"))result="0x"+word(state.distribution?1:0);
-   else if(to===opts.modules.resolver.address&&sig===selector("resolvePublished(uint256,uint256)")){assert.equal(args,word(21)+word(18));result="0x"+word(18)+word(2)+word(3)+"4".repeat(64)+"5".repeat(64)+"6".repeat(64)+"7".repeat(64)+"8".repeat(64)+word(30000)+word(state.playbackState)}
+   else if(to===opts.modules.resolver.address&&sig===selector("resolvePublished(uint256,uint256)")){assert.equal(args,word(21)+word(18));result=resolutionRaw()}
+   else if(to===opts.modules.playback.address){
+    if(sig===selector("attestors(address)"))result="0x"+word(state.attestorAllowed?1:0);
+    else if(sig===selector("activeListenerSession(bytes32)"))result=state.session==="open"?sessionId:"0x"+word(0);
+    else if(sig===selector("sessions(bytes32)"))result=state.session==="none"?"0x"+"0".repeat(640):"0x"+addr(attestor)+listener.slice(2)+word(21)+word(18)+keccak256(Buffer.from(resolutionRaw().slice(2),"hex")).slice(2)+word(1)+word(30000)+word(state.session==="close"?30000:0)+word(state.session==="close"?1:0)+word(state.session==="open"?0:1);
+   }
   }
   res.setHeader("Content-Type","application/json");res.end(JSON.stringify({jsonrpc:"2.0",id:q.id,result}));
  });
@@ -60,6 +70,18 @@ test("finalized Registry extension and all active module commitments, scoped dir
   assert.equal((await reader.recordingDistribution({...actor,recordingId:"18"})).authorized,true);
   const media=await reader.publishedPlayback({releaseId:"21",recordingId:"18"});assert.equal(media.locatorHash,hex(64,"7"));assert.equal(media.state,"ACTIVE");assert.equal(media.revision,"2");assert.equal(media.durationMs,30000);
   state.playbackState=3;await assert.rejects(reader.publishedPlayback({releaseId:"21",recordingId:"18"}),/CREATIVE_AUTHORITY_UNVERIFIED/);state.playbackState=1;
+  assert.equal(await reader.verifyPlaybackAttestor(attestor),true);
+  const openRequest={operation:"open",id:sessionId,attestor,listener,release:"21",recording:"18"};
+  state.attestorAllowed=false;await assert.rejects(reader.preparePlaybackAttestation(openRequest),/AUTHORITY_UNVERIFIED/);state.attestorAllowed=true;
+  intent=await reader.preparePlaybackAttestation(openRequest);
+  assert.equal(intent.calldata,selector("openSession(bytes32,bytes32,uint256,uint256)")+sessionId.slice(2)+listener.slice(2)+word(21)+word(18));
+  state.session="open";
+  for(const key of ["wrongReceipt","wrongInput","wrongBlock"]){state[key]=true;await assert.rejects(reader.confirmPlaybackAttestation(intent,txHash),/AUTHORITY_UNVERIFIED/);state[key]=false}
+  assert.equal((await reader.confirmPlaybackAttestation(intent,txHash)).finality,"FINALIZED");
+  await assert.rejects(reader.preparePlaybackAttestation(openRequest),/AUTHORITY_UNVERIFIED/);
+  intent=await reader.preparePlaybackAttestation({operation:"close",id:sessionId,attestor,observedMs:30000});assert.equal(intent.calldata,selector("closeSession(bytes32,uint64)")+sessionId.slice(2)+word(30000));
+  state.session="close";assert.equal((await reader.confirmPlaybackAttestation(intent,txHash)).operation,"close");
+  state.session="open";intent=await reader.preparePlaybackAttestation({operation:"terminate",id:sessionId,attestor});state.session="terminate";assert.equal((await reader.confirmPlaybackAttestation(intent,txHash)).operation,"terminate");
   state.creator=false;assert.equal((await reader.scopedConsent(grant)).authorized,false);state.creator=true;
   state.consent=false;assert.equal((await reader.scopedConsent(grant)).authorized,false);state.consent=true;
   state.distribution=false;assert.equal((await reader.recordingDistribution({...actor,recordingId:"18"})).authorized,false);

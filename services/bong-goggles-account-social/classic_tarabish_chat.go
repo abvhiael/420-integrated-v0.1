@@ -61,3 +61,10 @@ func (c *ClassicRooms) TarabishChatControl(ctx context.Context,viewer,id string,
  for rows.Next(){var n int64;if e=rows.Scan(&n);e!=nil{rows.Close();return out,e};out.Reported=append(out.Reported,n)}
  e=rows.Err();rows.Close();if e!=nil{return out,e};if e=tx.Commit();e!=nil{return out,e};return out,nil
 }
+
+ // ReadyTarabishSocial rejects absent or overprivileged moderation storage.
+func (s *Store) ReadyTarabishSocial(ctx context.Context) error {
+ var allowed bool
+ e:=s.DB.QueryRowContext(ctx,`SELECT bool_and(COALESCE(has_table_privilege(current_user,to_regclass(t),'SELECT'),false) AND COALESCE(has_table_privilege(current_user,to_regclass(t),'INSERT'),false) AND NOT COALESCE(has_any_column_privilege(current_user,to_regclass(t),'UPDATE'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass(t),'DELETE'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass(t),'TRUNCATE'),false)) FROM unnest(ARRAY['bg_account_social.tarabish_chat_reports','bg_account_social.tarabish_chat_mutes']) t`).Scan(&allowed)
+ if e!=nil{return e};if !allowed{return ErrUnavailable};return nil
+}

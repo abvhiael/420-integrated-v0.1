@@ -812,3 +812,14 @@ GRANT SELECT, INSERT ON bg_account_social.classic_room_messages TO bonggoggles_s
 ```
 
 Never grant UPDATE, DELETE or TRUNCATE. Restricted Backgammon startup checks these permissions. The chat endpoint uses the existing authenticated room communications gate.
+
+
+### TB-08 restricted Tarabish social integration
+
+Apply migration 032 as the operator. Grant only the existing serving role:
+
+```sql
+GRANT SELECT, INSERT ON bg_account_social.tarabish_chat_reports, bg_account_social.tarabish_chat_mutes TO bonggoggles_social_runtime;
+```
+
+No UPDATE, DELETE or TRUNCATE permission. Restricted Tarabish startup also checks existing chat and rematch grants. The room-scoped `/v1/classic-rooms/:id/chat-control` endpoint requires an authenticated seated participant and existing communications mode; reports preserve immutable message identity for authorized operator review. Mute/unmute is a participant-local, append-only preference; no chat action modifies engine state or scores. The history endpoint derives bounded recent-match statistics from verified private journals, exposing only settled hand summaries and authorized invitations. No additional account, wallet or messaging service is introduced. Production remains disabled.

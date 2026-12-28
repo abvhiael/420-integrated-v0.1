@@ -1,0 +1,35 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#17251f;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#17251f url('/assets/games/tarabish/tarabish-wallpaper.png') center/cover fixed}
+main{max-width:1380px;margin:auto;padding:1rem}
+header,.tb-panel{background:#13241dee;border:1px solid #ae9770;border-radius:.65rem;padding:1rem;margin-bottom:.8rem}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header img{width:110px;max-width:35vw}
+header nav{display:flex;gap:.8rem;flex-wrap:wrap}
+h1,h2,h3{margin:.3rem 0 .75rem}
+a{color:#ffe2a1}
+button,input,select,textarea{font:inherit;color:#fff;background:#29473a;border:1px solid #d7b982;border-radius:.3rem;padding:.45rem}
+button:disabled{opacity:.48}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fadb91}
+button{cursor:pointer}
+.tb-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.45rem 0}
+.tb-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:.8rem}
+.tb-table{min-height:360px;background:radial-gradient(ellipse,#34603f,#153724);border:5px solid #6c4d31;border-radius:2rem}
+.tb-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.tb-seat{border:1px solid #9d9c85;padding:.5rem;border-radius:.4rem}
+.tb-active{outline:2px solid #ffe2a1}
+.tb-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.5rem 0}
+.tb-card{background:transparent;padding:.15rem;border-color:transparent}
+.tb-card img,.tb-played{width:clamp(45px,6vw,95px);max-width:100%;height:auto;vertical-align:middle}
+.tb-card[aria-pressed=true]{border-color:#ffe2a1;transform:translateY(-5px)}
+.tb-card:disabled{opacity:.6}
+.tb-chat-log{height:220px;overflow:auto;overflow-wrap:anywhere}
+.tb-chat-log p{margin:.45rem 0;border-bottom:1px solid #456053;padding:.25rem}
+.tb-chat-log button{font-size:.85em;padding:.2rem;margin:.2rem}
+.tb-chat textarea{width:100%;resize:vertical}
+table{width:100%;border-collapse:collapse}th,td{padding:.35rem;text-align:left;border-bottom:1px solid #567061}
+.tb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem}
+.tb-stats div{background:#243c31;padding:.5rem;border-radius:.35rem}
+.tb-stats dt{font-size:.85em;color:#e6d9bc}.tb-stats dd{font-size:1.3em;margin:0}
+[role=status]{overflow-wrap:anywhere}
+@media(max-width:740px){.tb-grid{grid-template-columns:1fr}main{padding:.4rem}header,.tb-panel{padding:.6rem}.tb-table{min-height:0}}

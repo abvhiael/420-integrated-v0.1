@@ -4,7 +4,7 @@ import {createServer} from "node:http";
 import {resolve,extname,sep} from "node:path";
 import {pathToFileURL} from "node:url";
 const {chromium}=await import(pathToFileURL(process.env.TB05_PLAYWRIGHT).href);
-const [stage,output]=process.argv.slice(2);
+const [stage,output,mode]=process.argv.slice(2); const remaining=mode==="remaining";
 const root=resolve(stage),dest=resolve(output);await mkdir(dest,{recursive:true});
 const fixture=JSON.parse(await readFile(new URL("tb02-vectors.json",import.meta.url),"utf8"));
 const server=createServer(async(req,res)=>{
@@ -20,10 +20,10 @@ function entry(mode){
  const deck=JSON.stringify(fixture.deck),f=JSON.stringify(fixture.fullHands[1]);
  return 'import {mountTable,createPreviewHost} from "./table.mjs"; import * as E from "../engine.mjs"; import * as A from "../ai.mjs"; const mode='+JSON.stringify(mode)+', deck='+deck+', fixture='+f+'; let n=0; window.__tbEvents=[]; window.__tbConnections=["local","computer","computer","computer"]; const host=createPreviewHost({deal:()=>{n++;return mode==="match"?{dealer:3,deck:E.shuffle(E.seededWord(200+n))}:{dealer:mode==="forced"?0:3,deck:deck.slice()}},choose:(v,a,l,m)=>{if(mode==="fixture"&&v.handNumber===1){const p=fixture.tricks[v.trickNumber-1].plays.find(x=>x.seat===a); const {seat,...payload}=p; return {action:{type:"play",payload},memory:m}} if((mode==="forced"||mode==="redeal")&&v.phase==="bidding")return {action:v.legal.pass?{type:"pass",payload:{}}:{type:"call",payload:{suit:"H"}},memory:m}; return A.chooseAction(v,a,l,m)},connections:()=>window.__tbConnections,onCommand:e=>window.__tbEvents.push(e)}); window.__tbRead=()=>host.read(); const ui=mountTable(document.querySelector("#tb-shell"),{host}); window.__tbRefresh=()=>ui.refresh();';
 }
-async function pageFor(mode,width=1440,height=960){
+async function pageFor(mode,width=1440,height=960,useClock=true){
  const p=await browser.newPage({viewport:{width,height}});p.on("pageerror",e=>report.browserErrors.push(e.message));p.on("response",r=>{if(r.status()>=400)report.browserErrors.push(r.status()+" "+r.url())});
  if(mode)await p.route("**/tabletop/entry.mjs",r=>r.fulfill({contentType:"text/javascript",body:entry(mode)}));
- await p.clock.install({time:new Date("2026-01-01T00:00:00Z")});await p.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+ if(useClock){await p.clock.install({time:new Date("2026-01-01T00:00:00Z")});await p.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));}
  await p.goto(url);await p.locator("#avatar option").first().waitFor({state:"attached"});return p;
 }
 const view=p=>p.evaluate(()=>window.__tbRead()?.view);
@@ -38,8 +38,9 @@ async function selectCard(p,card){const b=p.locator('[data-card="'+card+'"]');ch
 async function call(p,suit){await action(p,"call");eq(await title(p),"Call Trump");await modal(p).getByRole("button",{name:new RegExp(suit)}).click();await p.clock.runFor(650)}
 async function runs(p,expected){await action(p,"show");eq(await title(p),"Show Run");const cs=modal(p).locator('input[type=checkbox]');eq(await cs.count(),expected.length,"run choices");for(let i=0;i<await cs.count();i++)await cs.nth(i).check();await modalButton(p,"Stage selected runs")}
 async function playHuman(p,v,desired=null){const card=desired?.card??v.legal.cards[0];await selectCard(p,card);if(desired?.announceRun)await action(p,"announce");if(desired?.runs)await runs(p,desired.runs);if(desired?.bella)await action(p,"bella");await action(p,"play");}
-async function screenshotReady(p){check(await p.locator("#hand img").evaluateAll(xs=>xs.every(x=>x.complete&&x.naturalWidth===158)),"approved card images loaded")}
+async function screenshotReady(p){check(await p.locator("#hand img").evaluateAll(async xs=>{await Promise.all(xs.map(x=>x.decode()));return xs.length>0&&xs.every(x=>x.complete&&x.naturalWidth===158)}),"approved card images loaded")}
 try{
+ if(!remaining){
  // Actual production entry, no injected host: secure random setup and actual AI.
  const live=await pageFor(null);await live.locator("#name").fill("Tavern Guest");await live.locator("#avatar").selectOption("possum-malone");await action(live,"start");await live.clock.runFor(2000);check(await live.locator("#game").isVisible(),"actual entry starts");check(await live.locator("#seat-0").innerText().then(x=>x.includes("Tavern Guest")),"actual name");await screen(live,"actual-tabletop");await live.close();report.scenarios.push("actual secure local entry");
  const p=await pageFor("fixture");
@@ -72,8 +73,17 @@ try{
  await p.locator('[data-tool="scores"]').click();check((await modal(p).innerText()).includes("Hand 1"));await modalButton(p,"Close");
  await p.locator('[data-tool="rules"]').click();check((await modal(p).innerText()).includes("half-bate"));await modalButton(p,"Close");
  await p.locator('[data-tool="settings"]').click();await modal(p).getByLabel("Player name").fill("New Name");await modal(p).getByLabel("Avatar",{exact:true}).selectOption("benny-beaver");await modalButton(p,"Apply");check((await p.locator("#seat-0").innerText()).includes("New Name"));
- await action(p,"fullscreen");await p.clock.runFor(50);check(await p.evaluate(()=>!!document.fullscreenElement||document.querySelector("#status").textContent.includes("Fullscreen is unavailable")));if(await p.evaluate(()=>!!document.fullscreenElement))await action(p,"fullscreen");
- await action(p,"leave");eq(await title(p),"Leave table?");await modalButton(p,"Leave Table");check(await p.locator("#setup").isVisible());await p.close();report.scenarios.push("frozen full hand, timing, declarations, score, settings, exit");
+ await p.close();report.scenarios.push("frozen full hand, timing, declarations, score and settings");
+ }
+ // Fullscreen transition is a browser-native asynchronous operation; use
+ // real browser time and await its observed completion, not a fake clock.
+ const exit=await pageFor(null,1440,960,false);
+ const supported=await exit.evaluate(()=>document.fullscreenEnabled);
+ await action(exit,"fullscreen");
+ await exit.waitForFunction(()=>!!document.fullscreenElement||document.querySelector("#status").textContent.includes("Fullscreen is unavailable"),null,{timeout:5000});
+ if(supported){check(await exit.evaluate(()=>!!document.fullscreenElement),"native fullscreen entered");eq(await exit.locator("#fullscreen").getAttribute("aria-pressed"),"true");await action(exit,"fullscreen");await exit.waitForFunction(()=>!document.fullscreenElement,null,{timeout:5000});eq(await exit.locator("#fullscreen").getAttribute("aria-pressed"),"false");}
+ else check((await exit.locator("#status").innerText()).includes("Fullscreen is unavailable"),"unsupported fullscreen status");
+ await action(exit,"start");await action(exit,"leave");eq(await title(exit),"Leave table?");await modalButton(exit,"Stay");check(await exit.locator("#game").isVisible());await action(exit,"leave");await modalButton(exit,"Leave Table");check(await exit.locator("#setup").isVisible());await exit.close();report.scenarios.push("native fullscreen and exit");
  // Forced dealer and all-pass rules, actual command path.
  const f=await pageFor("forced",1000,800);await action(f,"start");await until(f,v=>v.activeSeat===0);check(!(await f.locator("#pass").isEnabled()),"forced dealer pass disabled");check(await f.locator("#call").isEnabled());await f.close();report.scenarios.push("forced dealer");
  const d=await pageFor("redeal",1000,800);await d.locator("#force-dealer").uncheck();await action(d,"start");await action(d,"pass");await until(d,v=>v.phase==="redeal_pending");eq(await title(d),"All players passed");await modalButton(d,"Continue");eq((await view(d)).handNumber,2);await d.close();report.scenarios.push("all-pass redeal");

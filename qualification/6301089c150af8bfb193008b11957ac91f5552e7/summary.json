@@ -1,0 +1,23 @@
+{
+  "qualifiedSource": "6301089c150af8bfb193008b11957ac91f5552e7",
+  "run": 52201914638,
+  "job": 161425443015,
+  "artifact": 18011319341,
+  "hostPassed": 3,
+  "playbackPassed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "containerBuild": "success",
+  "unsafeStartupRejected": true,
+  "zipSha256": "3ccacb7c699fe88c827501a2f2085d857fad1af6121c51a6041a3519a527affc",
+  "originalEvidenceBlobIds": {
+    "SHA256SUMS": "c04681c9fe85fd2d54368c88546622a41fdd5409",
+    "container.txt": "ef495d7996ad0c3a5f63ceadeae772089f9ec3f9",
+    "host.txt": "d60d2c5439e44828b86a84dcac564955d7979dd4",
+    "playback.txt": "8bb7a2930b3d6a05d0e2073b27d486b6d7a94105",
+    "source-sha.txt": "6bc9fea3148664ba44acb5486d19a9ee2386f9a4",
+    "unsafe-start.txt": "474b0f1bd1c24c0bb0a28c12dc9c9d4b341fed81"
+  },
+  "scope": "Only HZ-R06 local fixture hosting, playback and rejected unconfigured container startup; no actual production adapter qualification.",
+  "archiveSelection": "Five original checksummed files plus checksum manifest; unrelated historical entries excluded."
+}

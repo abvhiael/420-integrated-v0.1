@@ -1,0 +1,40 @@
+
+> @420integrated/hz-service@0.1.0 qualify
+> npm run build && npm test
+
+
+> @420integrated/hz-service@0.1.0 build
+> node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs
+
+
+> @420integrated/hz-service@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: environment schema requires all production fields and rejects placeholders, fixtures and cross-mode exposure
+ok 1 - environment schema requires all production fields and rejects placeholders, fixtures and cross-mode exposure
+  ---
+  duration_ms: 1.887491
+  type: 'test'
+  ...
+# Subtest: startup rejects mismatched or inactive registry, unavailable dependencies, missing routes and missing workers
+ok 2 - startup rejects mismatched or inactive registry, unavailable dependencies, missing routes and missing workers
+  ---
+  duration_ms: 3.273163
+  type: 'test'
+  ...
+# Subtest: actual HTTP listener, exact routes, actor binding, network rejection, health degradation, workers and shutdown
+ok 3 - actual HTTP listener, exact routes, actor binding, network rejection, health degradation, workers and shutdown
+  ---
+  duration_ms: 316.812831
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 379.778029

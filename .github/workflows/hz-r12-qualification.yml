@@ -47,7 +47,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
           node --check hz/web/community-studio.mjs
-          echo 'Corrected browser syntax passed; retain 16 passing tests from run 52395820618' > evidence/syntax.txt
+          echo 'Corrected renderer lock; retain 16 passing tests from run 52395820618; superseded browser attempt 52396790284' > evidence/syntax.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
       - name: Authenticated Chromium community only
         if: always() && !cancelled()

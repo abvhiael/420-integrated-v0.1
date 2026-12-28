@@ -7,3 +7,7 @@ Qualify the real restricted local and authenticated multiplayer routes, retainin
 Initial presentation-only corrections: descriptive card labels, semantic partnership score headers, keyboard skip link, retained selected-card/chat focus, deduplicated status announcements, minimum interactive control height and reduced-motion styles. No change to game rules, score authority, authentication or production gates.
 
 Acceptance remains pending until the browser matrix, remaining accessibility scenarios, permanent evidence, scoped integration and formal closure are verified. TB-10 security/parity/endurance and TB-11 release are excluded.
+
+## Supplemental qualification
+
+Initial run 52351194725 passed 24 layout scenarios. Upload referenced an incorrect directory; no artifacts were created. Preserve original job logs, recapture screenshots without repeating the layout assertions, qualify fullscreen and browser semantic accessibility trees, and probe real Linux AT-SPI in Chromium. No human screen-reader or complete WCAG conformance claim.

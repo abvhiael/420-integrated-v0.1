@@ -33,7 +33,7 @@ export function mountTarabishOnline(root,{request=tbRequest,win=window}={}){
  const params=new URLSearchParams(win.location.search),roomID=params.get('room'),matchID=params.get('match');
  if(!TB_LOCAL_ENABLED||roomID&&!ID.test(roomID)||matchID&&!ID.test(matchID)||roomID&&matchID){root.textContent='Tarabish online is not released or the link is invalid.';return {dispose(){}}}
  const header=el('header'),logo=el('img');logo.src=TB_LOGO;logo.alt='Tarabish';const title=el('div');title.append(el('h1','Tarabish — Cape Breton tables'),el('p','4 players · fixed partnerships · 420ID or passkey · no wallet'));
- const nav=el('nav');nav.setAttribute('aria-label','Table tools');nav.append(link('Online rooms',ROUTE),link('Local play','/games/tarabish/play/'),link('Rules','/games/tarabish/play/rules.html'),link('Sign in','/social-api/auth/start'),button('Full screen',async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else throw Error('Unsupported')}catch{note('Fullscreen unavailable on this device.')}}));header.append(logo,title,nav);
+ const nav=el('nav');nav.setAttribute('aria-label','Table tools');const fullscreen=button('Full screen',async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else if(root.requestFullscreen&&doc.fullscreenEnabled)await root.requestFullscreen();else throw Error('Unsupported')}catch{note('Fullscreen unavailable on this device.')}});fullscreen.setAttribute('aria-pressed','false');const fullscreenChanged=()=>fullscreen.setAttribute('aria-pressed',String(!!doc.fullscreenElement));doc.addEventListener('fullscreenchange',fullscreenChanged);nav.append(link('Online rooms',ROUTE),link('Local play','/games/tarabish/play/'),link('Rules','/games/tarabish/play/rules.html'),link('Sign in','/social-api/auth/start'),fullscreen);header.append(logo,title,nav);
  const status=el('p','Connecting…');status.setAttribute('role','status');
  const content=el('div');content.id='tb-online-content';content.tabIndex=-1;const historyPanel=el('section',undefined,'tb-panel'),chat=el('section',undefined,'tb-panel tb-chat');chat.hidden=true;
  const skip=link('Skip to table','#tb-online-content');skip.className='tb-skip';root.replaceChildren(skip,header,status,content,historyPanel);historyPanel.hidden=!!matchID;
@@ -131,5 +131,5 @@ export function mountTarabishOnline(root,{request=tbRequest,win=window}={}){
   note('Connected · authenticated server state');
  }catch(e){if(!disposed){note(e.message);if([401,403,404].includes(e.status)||!viewer){session=null;room=null;pending=null;history=null;historyAttempted=false;last='';closeChat();content.replaceChildren();showHistory()}}}finally{busy=false}}
  function loop(){if(disposed)return;void refresh().finally(()=>{if(!disposed)timer=win.setTimeout(loop,2500)})}
- showHistory();loop();return {dispose(){disposed=true;controller.abort();win.clearTimeout(timer);closeChat();root.replaceChildren()}};
+ showHistory();loop();return {dispose(){disposed=true;doc.removeEventListener('fullscreenchange',fullscreenChanged);controller.abort();win.clearTimeout(timer);closeChat();root.replaceChildren()}};
 }

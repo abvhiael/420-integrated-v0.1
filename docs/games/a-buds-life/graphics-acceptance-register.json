@@ -1107,7 +1107,7 @@
       "milestoneId": "GFX-04",
       "title": "Character ageing system",
       "sequence": 4,
-      "status": "planned-ready",
+      "status": "in-progress-closeout-pending",
       "predecessor": "GFX-03",
       "additionalDependencies": [
         "GFX-03"
@@ -1115,88 +1115,120 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "12 progression sheets, 72 neutral age-specific bodies and 72 age-specific portraits across six stages.",
       "specificAcceptance": "12 × 6 age matrix, recognizable continuity, no age-stage swaps; approved contact anchors and independent transparent files.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/artwork-inventory.json",
+        "docs/games/a-buds-life/asset-naming-conventions.md",
+        "docs/games/a-buds-life/character-style-guide.md",
+        "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-01–03 closed; all 168 exact local file Git blob IDs and sizes matched current main."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-03",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-04",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-05",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-06",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-08",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-09",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         },
         {
           "gateId": "GATE-10",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Final gate not asserted; outstanding scope recorded."
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
+      "archiveRefs": [
+        "qualification/abl-gfx04/preliminary-artwork-integrity.json"
+      ],
       "independentVerificationRefs": [],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [],
+      "approvalRef": "User directed finalization of native-resolution acceptance and closure; native candidates only, no runtime approval.",
+      "openIssues": [
+        "Nine corrective portraits not yet integrated: six Prickly Pete sRGB tags, three Ophelia edge fragments.",
+        "Both full-cast PNG review sheets generated locally; binary archive integration not yet verified.",
+        "Body contact anchors are measured proxies; visual sole-contact review remains outstanding.",
+        "Formal closeout and merge pending; GFX-05 remains blocked."
+      ],
       "deferredRequirementRefs": []
     },
     {
@@ -5121,20 +5153,20 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 3,
-    "milestonesPlanned": 37,
-    "milestonesInProgress": 0,
-    "physicalArtwork": 56,
+    "milestonesPlanned": 36,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 224,
     "technicallyQualifiedArtwork": 56,
     "sourceOnlyArtwork": 27,
     "productionMasters": 29,
     "runtimeApprovedArtwork": 0,
-    "artworkBytes": 126173319,
+    "artworkBytes": 272802323,
     "nonArtworkExcluded": 29,
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–03 formally closed; 38 GFX-03 native artworks accepted as reference/production candidates. GFX-04 eligible; no runtime activation."
+    "acceptanceBoundary": "GFX-01–03 closed; GFX-04 exact artwork inventory reconciled, native candidate sizes retained; closeout pending; GFX-05 blocked."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

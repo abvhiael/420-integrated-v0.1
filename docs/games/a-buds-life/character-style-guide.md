@@ -139,3 +139,8 @@ No runtime character artwork, existing Hearts/Potopoly files, application code, 
 ## GFX-03 canonical roster reconciliation
 
 The [character roster](character-roster.json) defines the twelve stable identities, relative heights, exact model, body and portrait paths, measured contact proxies and prior-game continuity decisions. The revised punk Prickly Pete and dishevelled engineer Benny Beaver references are authoritative. Individual orange-tabby Jack and prairie-dog Dawn sheets override inconsistent group art. Numeric labels on illustrations are not authoritative. Native references and individual candidates are accepted without upscaling; no runtime publication or neutral age-pose alias is authorized. GFX-04/05 must qualify age variants and actual neutral/interaction anchors; GFX-36/39 own runtime display validation.
+
+
+## Native ageing candidate normalization (GFX-04)
+
+Buddy Badger = 100. Given a measured alpha height `h` and registry relative height `r`, render uniformly at scale `BuddyRenderedHeight * r / (100 * h)`. Transform the recorded ground-contact proxy by the same scale to align with the scene anchor; never stretch or overwrite native masters. All 72 transforms and pixel-edge anchor proxies are inventoried. Ground-contact proxies require visual sole-contact verification. Native-resolution candidate sizes are retained rather than upscaled. D07 production baselines and runtime publication restrictions remain unchanged.

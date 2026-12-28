@@ -1,0 +1,72 @@
+name: TB-07 exact PR trigger inventory
+on:
+  push:
+    branches: [implementation/tb-07-multiplayer]
+    paths: ['.github/workflows/tb07-scope-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qualification/tb07
+      - name: Inventory PR triggers to fixed point without executing any unrelated workflow
+        run: |
+          python3 - <<'PY'
+          import pathlib,subprocess,re,json,yaml
+          base="16e5ce305486b774144a09ab8a79a6e786f963df"
+          changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          changed.discard(".github/workflows/tb07-scope-preflight.yml")
+          changed.update([".github/workflows/tb07-closeout-scope.yml","qualification/tb07/verify-closeout.py"])
+          def matches(p,s):
+              parts=[];i=0
+              while i<len(p):
+                  ch=p[i]
+                  if p[i:i+3]=="**/":parts.append("(?:.*/)?");i+=3;continue
+                  if p[i:i+2]=="**":parts.append(".*");i+=2;continue
+                  if ch=="*":parts.append("[^/]*")
+                  elif ch=="?":parts.append("[^/]")
+                  elif ch=="[" and "]" in p[i+1:]:
+                      j=p.index("]",i+1);parts.append(p[i:j+1]);i=j
+                  else:parts.append(re.escape(ch))
+                  i+=1
+              return re.fullmatch("".join(parts),s) is not None
+          def included(patterns,s,default=False):
+              ok=default
+              for p in patterns:
+                  if matches(p.lstrip("!"),s):ok=not p.startswith("!")
+              return ok
+          workflows={}
+          for p in pathlib.Path(".github/workflows").glob("*.y*ml"):
+              data=yaml.load(p.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(data,dict):continue
+              on=data.get("on",{})
+              if isinstance(on,str):on={on:{}}
+              if isinstance(on,list):on={x:{} for x in on}
+              if not isinstance(on,dict):continue
+              for event in ("pull_request","pull_request_target"):
+                  if event not in on:continue
+                  config=on[event] or {}
+                  if not isinstance(config,dict):config={}
+                  if "branches" in config and not included(config["branches"],"main"):continue
+                  if "branches-ignore" in config and included(config["branches-ignore"],"main"):continue
+                  if "types" in config and not set(config["types"])&{"opened","reopened","synchronize"}:continue
+                  workflows[str(p)]=(event,config,data.get("jobs",{}))
+          active={}
+          while True:
+              prior=len(active)
+              for path,(event,config,jobs) in workflows.items():
+                  hits=[p for p in sorted(changed) if ("paths" not in config or included(config["paths"],p)) and ("paths-ignore" not in config or not included(config["paths-ignore"],p))]
+                  if hits:
+                      active[path]={"event":event,"hits":hits,"jobs":list(jobs)}
+                      if path!=".github/workflows/docs-qualify.yml":changed.add(path)
+              if len(active)==prior:break
+          print("TB07_TRIGGER_INVENTORY="+json.dumps({"totalScannedPRWorkflows":len(workflows),"matched":active},separators=(",",":")))
+          PY

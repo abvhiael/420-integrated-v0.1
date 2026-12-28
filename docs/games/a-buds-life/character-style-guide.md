@@ -139,3 +139,8 @@ No runtime character artwork, existing Hearts/Potopoly files, application code, 
 ## GFX-03 canonical roster reconciliation
 
 The [character roster](character-roster.json) defines the twelve stable identities, relative heights, exact model, body and portrait paths, measured contact proxies and prior-game continuity decisions. The revised punk Prickly Pete and dishevelled engineer Benny Beaver references are authoritative. Individual orange-tabby Jack and prairie-dog Dawn sheets override inconsistent group art. Numeric labels on illustrations are not authoritative. Native references and individual candidates are accepted without upscaling; no runtime publication or neutral age-pose alias is authorized. GFX-04/05 must qualify age variants and actual neutral/interaction anchors; GFX-36/39 own runtime display validation.
+
+
+## GFX-04 consolidated character paths
+
+Per user direction, the six neutral age sprites and later non-neutral poses share `characters/{character}/poses/`; the six age-specific portraits share `characters/{character}/portraits/`. Preserve the canonical filenames, stage IDs and pose IDs. Existing GFX-03 base and reference files are not relocated. Retain the lifetime progression and individual character portrait contact sheets in `characters/{character}/reference/`. See [naming conventions](asset-naming-conventions.md) for exact paths. No artwork qualification status changes as a result of a directory relocation.

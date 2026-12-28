@@ -1,6 +1,7 @@
 import pg from "pg";
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {serialize,deserialize} from "node:v8";
+import {isDeepStrictEqual} from "node:util";
 import {readFile} from "node:fs/promises";
 import {digest420} from "../../generate/src/schema.js";
 import {ProjectWorkspace420,DeterministicPrivateStorage420} from "../../generate/src/project-workspace.js";
@@ -130,7 +131,7 @@ function unpackRows(rows,crypt,key,ns,meta){
   else if(v instanceof Set){if(value!==true||v.has(id))fail(503,"INTEGRITY_MISMATCH");v.add(id)}
   else if(Array.isArray(v)){if(id!==String(v.length))fail(503,"INTEGRITY_MISMATCH");v.push(value)}
   else{if(id!=="value"||positions.get(collection)!==1)fail(503,"INTEGRITY_MISMATCH");const [d,n]=collection.split(".");state[d][n]=value}
-  row.entry=clone(entry);
+  row.entry=deserialize(serialize(entry));
  }
  if(positions.get("community.sequence")!==1)fail(503,"INTEGRITY_MISMATCH");
  return validateState(state);
@@ -141,6 +142,26 @@ async function loadNormalized(c,row,crypt,key,ns){
  const records=await selectRecords(c,ns);
  return {...row,records,state:unpackRows(records,crypt,key,ns,meta)};
 }
+// V8 serialization is not canonical for equal values. Compare the actual
+// persisted value graph, retaining object/Map/Set order and alias relationships.
+function sameRecordValue(a,b,left=new WeakMap(),right=new WeakMap()){
+ if(Object.is(a,b))return true;
+ if(a===null||b===null||typeof a!=="object"||typeof b!=="object"||Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;
+ if(left.has(a)||right.has(b))return left.get(a)===b&&right.get(b)===a;
+ left.set(a,b);right.set(b,a);
+ if(a instanceof Map||a instanceof Set){
+  if(a.size!==b.size)return false;
+  const bi=b[Symbol.iterator]();
+  for(const v of a)if(!sameRecordValue(v,bi.next().value,left,right))return false;
+  return true;
+ }
+ if(Array.isArray(a)||Object.getPrototypeOf(a)===Object.prototype||Object.getPrototypeOf(a)===null){
+  if(Array.isArray(a)&&a.length!==b.length)return false;
+  const ak=Object.keys(a),bk=Object.keys(b);
+  return ak.length===bk.length&&ak.every((k,i)=>k===bk[i]&&sameRecordValue(a[k],b[k],left,right));
+ }
+ return isDeepStrictEqual(a,b);
+}
 function materializeRecords(state,previous,crypt,key,ns){
  validateState(state);
  const old=new Map(previous.map(x=>[x.collection+":"+x.record_key,x])),rows=[],changed=[];
@@ -150,7 +171,7 @@ function materializeRecords(state,previous,crypt,key,ns){
    const record_key=indexKey(key,ns,collection,entry[0]),k=collection+":"+record_key,before=old.get(k);
    const uniqueness_key=collection==="jobs"?indexKey(key,ns,"jobs.clientRequestId",entry[1]?.clientRequestId):null;
    if(collection==="jobs"&&entry[1].jobId!==entry[0])fail(503,"INTEGRITY_MISMATCH");
-   const same=before&&serialize(before.entry).equals(serialize(entry));
+   const same=before&&sameRecordValue(before.entry,entry);
    const row={collection,record_key,position:String(position++),payload:same?before.payload:crypt.seal(entry,"record-v2",k),uniqueness_key,entry};
    rows.push(row);if(!same||String(before.position)!==row.position||before.uniqueness_key!==uniqueness_key)changed.push(row);old.delete(k);
   }

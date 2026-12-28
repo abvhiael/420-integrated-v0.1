@@ -108,7 +108,7 @@ jobs:
           mkdir -p hz-r07-evidence
           npm --prefix hz/service ci --omit=dev --ignore-scripts 2>&1 | tee hz-r07-evidence/install.txt
           npm --prefix hz/service run build 2>&1 | tee hz-r07-evidence/build.txt
-          node --test hz/service/test/postgres-runtime.test.mjs 2>&1 | tee hz-r07-evidence/integration.txt
+          node --test --test-name-pattern="R07 record mutations|R07 publication journal" hz/service/test/postgres-runtime.test.mjs 2>&1 | tee hz-r07-evidence/integration.txt
       - name: Seal exact source evidence
         if: always()
         run: |

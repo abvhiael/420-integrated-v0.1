@@ -196,6 +196,11 @@ test("R07 record mutations are incremental and missing or substituted rows fail 
  const job=(await f.route(r,input("generation","create",project.projectId,{request:{prompt:"private-job"}},{idempotencyKey:"job-r07"}))).data;
  const added=await get();for(const old of before){const row=added.find(x=>x.collection===old.collection&&x.record_key===old.record_key);assert.deepEqual(row.payload,old.payload)}
  assert.ok(added.some(x=>x.collection==="jobs"));
+ await f.route(r,input("workspace","update",project.projectId,{title:"changed-r07"},{expectedRevision:project.versionHeadId,idempotencyKey:"changed"}));
+ assert.equal((await f.route(f.make(),input("workspace","get",project.projectId))).data.title,"changed-r07");
+ const updated=await get(),oldProject=added.find(x=>x.collection==="workspace.projects");
+ assert.notDeepEqual(updated.find(x=>x.collection===oldProject.collection&&x.record_key===oldProject.record_key).payload,oldProject.payload);
+ for(const old of added.filter(x=>x.collection!=="workspace.projects"))assert.deepEqual(updated.find(x=>x.collection===old.collection&&x.record_key===old.record_key).payload,old.payload);
  const j=added.find(x=>x.collection==="jobs");
  await assert.rejects(pool.query("INSERT INTO hz_runtime_record(namespace,collection,record_key,position,payload,uniqueness_key) SELECT namespace,collection,$2,999,payload,uniqueness_key FROM hz_runtime_record WHERE namespace=$1 AND collection='jobs'",[f.ns,"a".repeat(64)]),e=>e.code==="23505");
  assert.equal((await f.route(f.make(),input("generation","getStatus",job.jobId))).data.jobId,job.jobId);
@@ -254,4 +259,22 @@ test("R07 authenticated backup restores committed domain state and uncertain eff
   await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup}),/RESTORE_TARGET_EXISTS/);
   const second=await backupRuntime420({pool:target,config:f.config,key:f.key});assert.equal(second.includes(Buffer.from("backup-private")),false);
  }finally{await target.end();await pool.query("DROP SCHEMA "+schema+" CASCADE")}
+});
+
+test("R07 publication journal and nested ordered state survive restart without losing revisions",async()=>{
+ const f=await fixture(),r=f.make(),p2=new pg.Pool({connectionString:url,max:3});
+ const requestId="hzpublish:"+"a".repeat(64);
+ const attempt={requestId,status:"FAILED",completedStages:["PROFILE_READY"],refs:{creatorId:"creator"},error:{code:"PROVIDER_UNAVAILABLE",retryable:true},startedAt:1,updatedAt:2};
+ const write=(runtime,key,work)=>runtime.withTransaction(txContext("publication","journal",key),tx=>response("publication",work(tx)),{surfaces:f.s});
+ try{
+  await write(r,"initial",tx=>{tx.publication.attempts.set(requestId,structuredClone(attempt));tx.community.preferences.set("alice",{ordered:new Map([["first",1],["second",2]])});return true});
+  const r2=f.make({pool:p2});
+  const read=runtime=>runtime.withTransaction(txContext("publication","read","read",false),tx=>response("publication",{attempt:tx.publication.getAttempt(requestId),order:[...tx.community.preferences.get("alice").ordered.keys()]}),{surfaces:f.s});
+  assert.deepEqual((await read(r2)).data,{attempt,order:["first","second"]});
+  await write(r2,"revision",tx=>{const a=tx.publication.attempts.get(requestId);a.completedStages.push("WORK_REGISTERED");a.refs.workId="work";a.updatedAt=3;const m=tx.community.preferences.get("alice").ordered;m.delete("first");m.set("first",1);return true});
+  const got=(await read(f.make())).data;
+  assert.deepEqual(got.attempt.completedStages,["PROFILE_READY","WORK_REGISTERED"]);assert.equal(got.attempt.refs.workId,"work");assert.equal(got.attempt.updatedAt,3);assert.deepEqual(got.order,["second","first"]);
+  await assert.rejects(write(r,"rollback",tx=>{tx.publication.attempts.get(requestId).status="PUBLISHED";throw Error("rollback")}),/rollback/);
+  assert.equal((await read(r2)).data.attempt.status,"FAILED");
+ }finally{await p2.end()}
 });

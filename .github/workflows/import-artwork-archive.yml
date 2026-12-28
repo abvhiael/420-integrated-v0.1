@@ -1,0 +1,161 @@
+name: Import Artwork Archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/artwork/**'
+      - '.github/workflows/import-artwork-archive.yml'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Archive source
+        type: choice
+        options: [release, repository]
+        default: release
+      archive:
+        description: ZIP asset name or artwork-inbox/ path
+        type: string
+        required: true
+      release_tag:
+        description: Existing GitHub release tag (release source only)
+        type: string
+      destination:
+        description: Canonical repository asset directory
+        type: string
+        required: true
+      mode:
+        description: Existing file handling
+        type: choice
+        options: [add, replace]
+        default: add
+      dry_run:
+        description: Validate only (no branch or PR)
+        type: boolean
+        default: true
+      require_alpha:
+        description: Require visible transparent artwork
+        type: boolean
+        default: false
+      dimensions:
+        description: Optional exact WIDTHxHEIGHT for every image
+        type: string
+      delete_archive:
+        description: Remove repository inbox ZIP in import PR
+        type: boolean
+        default: false
+      commit_message:
+        description: Import commit and PR title
+        type: string
+        default: Import artwork archive
+permissions:
+  contents: read
+jobs:
+  qualify:
+    name: Asset importer regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Qualify exact source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -m venv "$RUNNER_TEMP/artwork-venv"
+          "$RUNNER_TEMP/artwork-venv/bin/python" -m pip install --only-binary=:all: Pillow==13.0.0
+          "$RUNNER_TEMP/artwork-venv/bin/python" -m unittest discover -s scripts/artwork -p 'test_*.py' -v
+  import:
+    name: Validate and prepare asset import
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: asset-archive-import
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/artwork-venv"
+          "$RUNNER_TEMP/artwork-venv/bin/python" -m pip install --only-binary=:all: Pillow==13.0.0
+      - name: Obtain ZIP from approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+          ARCHIVE: ${{ inputs.archive }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if [[ "$SOURCE" == release ]]; then
+            [[ "$ARCHIVE" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*\.zip$ ]]
+            [[ "$RELEASE_TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]*$ ]]
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE" --output "$RUNNER_TEMP/import.zip"
+          elif [[ "$SOURCE" == repository ]]; then
+            [[ "$ARCHIVE" == artwork-inbox/*.zip ]]
+            "$RUNNER_TEMP/artwork-venv/bin/python" -c 'import sys; from pathlib import Path; sys.path.insert(0,"scripts/artwork"); from import_archive import checked_path; p=checked_path(Path.cwd(),sys.argv[1]); assert p.is_file()' "$ARCHIVE"
+            git ls-files --error-unmatch -- "$ARCHIVE" >/dev/null
+            cp -- "$ARCHIVE" "$RUNNER_TEMP/import.zip"
+          else
+            exit 1
+          fi
+      - name: Validate archive and prepare changes
+        env:
+          DESTINATION: ${{ inputs.destination }}
+          MODE: ${{ inputs.mode }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          REQUIRE_ALPHA: ${{ inputs.require_alpha }}
+          DIMENSIONS: ${{ inputs.dimensions }}
+          DELETE_ARCHIVE: ${{ inputs.delete_archive }}
+          SOURCE: ${{ inputs.source }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          args=(--archive "$RUNNER_TEMP/import.zip" --destination "$DESTINATION" --mode "$MODE" --report "$RUNNER_TEMP/import-report.json")
+          if [[ "$DRY_RUN" == false ]]; then args+=(--apply); fi
+          if [[ "$REQUIRE_ALPHA" == true ]]; then args+=(--require-alpha); fi
+          if [[ -n "$DIMENSIONS" ]]; then args+=(--dimensions "$DIMENSIONS"); fi
+          "$RUNNER_TEMP/artwork-venv/bin/python" scripts/artwork/import_archive.py "${args[@]}"
+          if [[ "$DRY_RUN" == false ]]; then
+            git add -- "$DESTINATION"
+            if [[ "$DELETE_ARCHIVE" == true && "$SOURCE" == repository ]]; then
+              git rm -- "$ARCHIVE"
+            fi
+          fi
+          git diff --cached --stat
+          echo 'Import inventory and SHA-256 checksums are available in the run artifact.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain import report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-import-report
+          path: ${{ runner.temp }}/import-report.json
+          if-no-files-found: error
+      - name: Create review branch and pull request
+        if: inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then
+            echo 'No asset changes to commit.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="asset-import/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git commit -m "$COMMIT_MESSAGE"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$COMMIT_MESSAGE" --body "Automated asset import; inspect the diff and import inventory at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Required component qualification and evidence archival remain mandatory before merge."

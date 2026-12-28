@@ -45,6 +45,16 @@ func (h *Handler) classicRoomsHTTP(ctx context.Context,w http.ResponseWriter,r *
   room,e:=h.Rooms.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return
  }
+ if len(parts)==2&&parts[1]=="chat-control"{
+  if !h.ClassicCommunicationsEnabled{deny(w,404);return}
+  if r.Method!="GET"&&r.Method!="POST"{deny(w,405);return}
+  if !h.rate(ctx,"tb08-chat-control",viewer,40){deny(w,429);return}
+  var action TBChatControl
+  if r.Method=="POST"{if strictJSON(r,&action)!=nil||action.Action==""{deny(w,400);return}}
+  if len(r.URL.Query())!=0{deny(w,400);return}
+  state,e:=h.Rooms.TarabishChatControl(ctx,viewer,id,action);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"moderation":state,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="chat"{
   if !h.ClassicCommunicationsEnabled{deny(w,404);return}
   if r.Method!="GET"&&r.Method!="POST"{deny(w,405);return}

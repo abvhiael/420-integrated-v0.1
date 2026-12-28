@@ -57,9 +57,9 @@ func (s *TBHistoryStats) settled(v tb.State, seat int) (TBHandSummary,error) {
 		s.CallsMade++
 		switch h.Outcome {case "made":s.SuccessfulCalls++;case "bate":s.Bates++;case "half-bate":s.HalfBates++}
 	}
-	// Winning run partnership scores its valid claims. Only this seat's
+	// Only the winning claimant's runs are awarded. Only this seat's
 	// actual claims count toward personal declaration statistics.
-	if v.RunWinner!=nil && *v.RunWinner%2==seat%2 && v.RunAward[seat%2]>0 {
+	if v.RunWinner!=nil && *v.RunWinner==seat && v.RunAward[seat%2]>0 {
 		for _,r:=range v.Claims[seat] {switch r.Points {case 20:s.Twenties++;case 50:s.Fifties++}}
 	}
 	if v.BellaDeclared[seat] {s.Bella++}

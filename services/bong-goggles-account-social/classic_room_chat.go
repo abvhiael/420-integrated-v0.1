@@ -67,11 +67,15 @@ func (c *ClassicRooms) Chat(ctx context.Context,viewer,id string,after int64,req
   }
   if e!=nil{return out,e}
  }
+ // Tarabish mute policy is scoped to this participant and this table.
+ // Other games retain their original query and do not depend on migration 032.
+ muteFilter:=""
+ if game==TarabishGameID{muteFilter=` AND NOT EXISTS(SELECT 1 FROM bg_account_social.tarabish_chat_mutes m0 WHERE m0.room_id=m.room_id AND m0.actor=$3 AND m0.target=m.sender AND m0.muted AND m0.sequence=(SELECT MAX(m1.sequence) FROM bg_account_social.tarabish_chat_mutes m1 WHERE m1.room_id=m0.room_id AND m1.actor=m0.actor AND m1.target=m0.target))`}
  rows,e:=tx.QueryContext(ctx,`SELECT m.sequence,m.sender,m.request_id,m.body,m.created_at,p.display_name
  FROM bg_account_social.classic_room_messages m JOIN bg_account_social.members p ON p.subject=m.sender
  WHERE m.room_id=$1 AND m.sequence>$2
  AND NOT EXISTS(SELECT 1 FROM bg_account_social.blocks b WHERE (b.blocker=$3 AND b.blocked=m.sender) OR (b.blocked=$3 AND b.blocker=m.sender))
- ORDER BY m.sequence LIMIT 51`,id,after,viewer)
+ `+muteFilter+` ORDER BY m.sequence LIMIT 51`,id,after,viewer)
  if e!=nil{return out,e}
  for rows.Next(){var m ClassicRoomMessage;if e=rows.Scan(&m.Sequence,&m.Sender,&m.RequestID,&m.Body,&m.CreatedAt,&m.DisplayName);e!=nil{rows.Close();return out,e};out.Messages=append(out.Messages,m)}
  e=rows.Err();rows.Close();if e!=nil{return out,e}

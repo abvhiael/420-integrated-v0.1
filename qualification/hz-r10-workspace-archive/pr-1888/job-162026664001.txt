@@ -1,0 +1,85 @@
+﻿2026-12-28T20:48:37.9990338Z Current runner version: '2.338.2'
+2026-12-28T20:48:38.0008857Z ##[group]Runner Image Provisioner
+2026-12-28T20:48:38.0009532Z Hosted Compute Agent
+2026-12-28T20:48:38.0009985Z Version: 20261111.635
+2026-12-28T20:48:38.0010421Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T20:48:38.0010991Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T20:48:38.0011470Z Worker ID: {3acec754-b0b8-45a2-9c78-76e3172a32bf}
+2026-12-28T20:48:38.0011957Z Region: centralus
+2026-12-28T20:48:38.0012349Z Cloud: Azure
+2026-12-28T20:48:38.0012726Z ##[endgroup]
+2026-12-28T20:48:38.0013912Z ##[group]Operating System
+2026-12-28T20:48:38.0014349Z Ubuntu
+2026-12-28T20:48:38.0014693Z 24.04.5
+2026-12-28T20:48:38.0015074Z LTS
+2026-12-28T20:48:38.0015465Z ##[endgroup]
+2026-12-28T20:48:38.0015871Z ##[group]Runner Image
+2026-12-28T20:48:38.0016281Z Image: ubuntu-24.04
+2026-12-28T20:48:38.0016655Z Version: 20261129.29.1
+2026-12-28T20:48:38.0017856Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T20:48:38.0018931Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T20:48:38.0019592Z ##[endgroup]
+2026-12-28T20:48:38.0020376Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T20:48:38.0022136Z Contents: read
+2026-12-28T20:48:38.0022526Z Metadata: read
+2026-12-28T20:48:38.0022992Z ##[endgroup]
+2026-12-28T20:48:38.0024562Z Secret source: Actions
+2026-12-28T20:48:38.0025242Z Cache mode: write
+2026-12-28T20:48:38.0025990Z Prepare workflow directory
+2026-12-28T20:48:38.0276063Z Prepare all required actions
+2026-12-28T20:48:38.0361517Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r10-closeout-scope.yml@refs/pull/1888/merge (9689d77f1894e204cb3bd1e2349dcffa3edc9797)
+2026-12-28T20:48:38.0364855Z Complete job name: hz-r10-scope / scope
+2026-12-28T20:48:38.1146639Z ##[group]Run python3 - <<'PY'
+2026-12-28T20:48:38.1147773Z [36;1mpython3 - <<'PY'[0m
+2026-12-28T20:48:38.1148467Z [36;1mimport base64,hashlib,io,json,os,subprocess,zipfile[0m
+2026-12-28T20:48:38.1149095Z [36;1mrepo=os.environ["REPO"][0m
+2026-12-28T20:48:38.1149607Z [36;1mhead,base=os.environ["HEAD"],os.environ["BASE"][0m
+2026-12-28T20:48:38.1150225Z [36;1manchor="792e5242e793ab951249b916bc8827330ac4eac9"[0m
+2026-12-28T20:48:38.1150813Z [36;1marchive="1c11cf1e2ed9eb69ee0fa454a7c08f389309d469"[0m
+2026-12-28T20:48:38.1164874Z [36;1mpinned=json.loads('''{"hz/generate/src/jobs.js":"f1c0f98e8c71551b5de92ae156384a239b5ab027","hz/generate/src/project-workspace.js":"57717c25a1bfe59efa9c1496369328ed9b88c7e0","hz/generate/src/schema.js":"a79c473d9f36a3f5c4d0a0977c7a79db01dac2b4","hz/service/package.json":"ea66543cba355981abb5edbeaace35b4f22261fd","hz/service/src/compute-execution.mjs":"ea09fca4aaa66eac1b0b6c47b590e4a802d79e1e","hz/service/src/config.mjs":"da3a8f62cd6cbf5a87f9b473ff3d24964fe034ca","hz/service/src/domains.mjs":"2c35664c3f8ad3c73f25030035da439bed9cee77","hz/service/src/host.mjs":"e4e8a4f3853755bc2e224b654c7b2f7b88fc2f8c","hz/service/src/postgres-runtime.mjs":"ad44259b93c7d5d548acf4c613d7ce0b4751b0c0","hz/service/src/resource-private-storage.mjs":"a1064e3aa86c06e2966c757c6f42d786dd457bfd","hz/service/src/start.mjs":"851f3e2ae6bf04271f3352927599d9d70744dd9a","hz/service/test/postgres-runtime.test.mjs":"2f216a420ab9cb8a7771770a11fd6bb78fd23e82","hz/service/test/r10-browser.test.mjs":"97a7db26a464fcc66b3185726cb4948faaae8b0e","hz/service/test/r10-resource-transport.test.mjs":"71dfcb8ec4d0f6feac948ef923f40e72ac98e378","hz/service/test/r10-storage-fixture.mjs":"7552cf704005715e81c9d8a6ae9169a8da15e83a","hz/web/_headers":"39818a9db04d30dea15367475583c9b8a2bbbd93","hz/web/generate-studio.mjs":"350917a23977b4af0771c94d806cb20e1a12e3b9","hz/web/index.html":"cb5cf789390b4de885c11a91297533593b38ebc3","hz/web/private-studio.mjs":"15b87dd682fcc053de6db6ad3f4fd537ed1cb963","hz/web/runtime-config.js":"d9b73a460bf5ed28b5f7a056c2c89119afe09e80","hz/web/workspace-client.mjs":"ac1f7c78336ac043e022d14fcc5b768cb38f5c6f","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/SHA256SUMS":"910088f740a9031dd34d6220a1b9d3c43a521dad","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/original.zip":"9f39d10a1e9a2dcec5cf3cb226e127576711f9fe","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/summary.json":"b20d6d362dc71586d5d9698015ee5b656e87a115","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/SHA256SUMS":"a5365e6d71776ab82202adeb6062631531993b1b","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/original.zip":"4b136944fe03fba39e16770eb18f78bf59ca6e62","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/summary.json":"cddf7f52e1e3582ccb2dafb94558ab3069f1c0ac","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/SHA256SUMS":"2750b4f43a573c57497748d7cb067e3c90228aa6","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/original.zip":"f5e76917f6e52bfb024c05fba794c1b55de50192","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/summary.json":"16d8ed22b177dc1646713ac7bffa6352e9d3dfbb","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/SHA256SUMS":"f504f4c05ad6a3df5e24611696e1b0f4c28d1fd6","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/original.zip":"ddfa5bc5da9cb7e676cb2dda877e10d942c7c516","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/summary.json":"4b418297008c2db0712597b2b23638911ee6539a"}''')[0m
+2026-12-28T20:48:38.1187980Z [36;1mallowed=set(json.loads('''[".github/workflows/420hz-gca-16.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/hz-r10-closeout-scope.yml","hz/generate/src/jobs.js","hz/generate/src/project-workspace.js","hz/generate/src/schema.js","hz/service/package.json","hz/service/src/compute-execution.mjs","hz/service/src/config.mjs","hz/service/src/domains.mjs","hz/service/src/host.mjs","hz/service/src/postgres-runtime.mjs","hz/service/src/resource-private-storage.mjs","hz/service/src/start.mjs","hz/service/test/postgres-runtime.test.mjs","hz/service/test/r10-browser.test.mjs","hz/service/test/r10-resource-transport.test.mjs","hz/service/test/r10-storage-fixture.mjs","hz/web/_headers","hz/web/generate-studio.mjs","hz/web/index.html","hz/web/private-studio.mjs","hz/web/runtime-config.js","hz/web/workspace-client.mjs","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/SHA256SUMS","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/original.zip","qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/summary.json","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/SHA256SUMS","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/original.zip","qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/summary.json","qualification/hz-r10-workspace-archive/INTEGRATION.json","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/SHA256SUMS","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/original.zip","qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/summary.json","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/SHA256SUMS","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/original.zip","qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/summary.json"]'''))[0m
+2026-12-28T20:48:38.1199983Z [36;1mchecks=json.loads('''[["cb41351b71f92375847b53dc0810a7044f17032f",52379229211,18085247361,"b030937d830ccc1cc8fce2ad3b9bcaff0a9eaffa4503543b01a0fac5c781eddf",{"core.txt":33,"routes.txt":6,"postgres.txt":5,"browser.txt":1}],["771216976f94b4f15603da0c1d9c6742fdcf718b",52380446459,18086490328,"8264d1a51de8614ae53039038f52a7812a4044d536d1d9c498aa60f113f3b77e",{"resource.txt":1}],["1de24e73e70ccca78cc15c9db59e2ac76c2783cd",52381710946,18086126775,"50584618499fa7dd59df8c7f4e947df895a13bdff693ce054d326f836b859fe8",{"resource.txt":1}],["ac9d4f45bdea08081ab4f0441c427873d8cbc414",52381925100,18085532908,"c0a26bac034afa4a6fb072be8307d587440debf53f6b80714ee7ac5345944948",{"postgres.txt":1,"browser.txt":1}]]''')[0m
+2026-12-28T20:48:38.1203749Z [36;1mdef api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-28T20:48:38.1204467Z [36;1mdef compare(a,b):[0m
+2026-12-28T20:48:38.1204953Z [36;1m    d=api("compare/"+a+"..."+b)[0m
+2026-12-28T20:48:38.1205935Z [36;1m    assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a[0m
+2026-12-28T20:48:38.1206563Z [36;1m    return d["files"][0m
+2026-12-28T20:48:38.1207198Z [36;1mdef content(path,ref):[0m
+2026-12-28T20:48:38.1207830Z [36;1m    return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])[0m
+2026-12-28T20:48:38.1208482Z [36;1mif base!=anchor:[0m
+2026-12-28T20:48:38.1209421Z [36;1m    assert not any(f["filename"] in allowed or f["filename"].startswith(("hz/","wallet/web/","services/420ai-provider/","contracts/config/")) for f in compare(anchor,base))[0m
+2026-12-28T20:48:38.1210497Z [36;1mchanges={f["filename"]:f for f in compare(base,head)}[0m
+2026-12-28T20:48:38.1211144Z [36;1massert set(changes)==allowed[0m
+2026-12-28T20:48:38.1211769Z [36;1massert all(f["status"] in ("added","modified") for f in changes.values())[0m
+2026-12-28T20:48:38.1212454Z [36;1massert all(changes[p]["sha"]==s for p,s in pinned.items())[0m
+2026-12-28T20:48:38.1213097Z [36;1mfor source,run,artifact,digest,passes in checks:[0m
+2026-12-28T20:48:38.1213744Z [36;1m    prefix="qualification/hz-r10-workspace-archive/"+source+"/"[0m
+2026-12-28T20:48:38.1214486Z [36;1m    summary=json.loads(content(prefix+"summary.json",archive))[0m
+2026-12-28T20:48:38.1215290Z [36;1m    assert summary["source"]==source and summary["run"]==run and summary["artifact"]==artifact[0m
+2026-12-28T20:48:38.1216009Z [36;1m    raw=content(prefix+"original.zip",archive)[0m
+2026-12-28T20:48:38.1216641Z [36;1m    assert hashlib.sha256(raw).hexdigest()==summary["sha256"]==digest[0m
+2026-12-28T20:48:38.1217463Z [36;1m    with zipfile.ZipFile(io.BytesIO(raw)) as z:[0m
+2026-12-28T20:48:38.1218043Z [36;1m        assert z.read("source-sha.txt").decode().strip()==source[0m
+2026-12-28T20:48:38.1218704Z [36;1m        for line in z.read("SHA256SUMS").decode().splitlines():[0m
+2026-12-28T20:48:38.1219295Z [36;1m            h,n=line.split(maxsplit=1)[0m
+2026-12-28T20:48:38.1219923Z [36;1m            assert hashlib.sha256(z.read(n.removeprefix("./"))).hexdigest()==h[0m
+2026-12-28T20:48:38.1220541Z [36;1m        for name,n in passes.items():[0m
+2026-12-28T20:48:38.1221033Z [36;1m            log=z.read(name).decode()[0m
+2026-12-28T20:48:38.1221588Z [36;1m            assert f"# pass {n}\n" in log and "# fail 0\n" in log[0m
+2026-12-28T20:48:38.1222129Z [36;1m        if run==52381710946:[0m
+2026-12-28T20:48:38.1222664Z [36;1m            assert "# fail 1\n" in z.read("postgres.txt").decode()[0m
+2026-12-28T20:48:38.1223493Z [36;1mprint("HZ-R10 exact source, 46 unique passing tests, four archives and changed-path scope verified",head)[0m
+2026-12-28T20:48:38.1224360Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated=true\n")[0m
+2026-12-28T20:48:38.1224961Z [36;1mPY[0m
+2026-12-28T20:48:38.1851736Z shell: /usr/bin/bash -e {0}
+2026-12-28T20:48:38.1852710Z env:
+2026-12-28T20:48:38.1856686Z   GH_TOKEN: ***
+2026-12-28T20:48:38.1857556Z   REPO: abvhiael/420-integrated-v0.1
+2026-12-28T20:48:38.1858221Z   HEAD: be7d3ea8add2e25df5b19f95176ad73bb00c2b17
+2026-12-28T20:48:38.1858956Z   BASE: b6f852740dd2625017b25ddd084097a0bc65aa69
+2026-12-28T20:48:38.1859664Z ##[endgroup]
+2026-12-28T20:48:41.5138924Z HZ-R10 exact source, 46 unique passing tests, four archives and changed-path scope verified be7d3ea8add2e25df5b19f95176ad73bb00c2b17
+2026-12-28T20:48:41.5380970Z Evaluate and set job outputs
+2026-12-28T20:48:41.5390672Z Set output 'isolated'
+2026-12-28T20:48:41.5392761Z Cleaning up orphan processes
+2026-12-28T20:48:41.5633338Z Terminate orphan process: pid (2014) (gh)

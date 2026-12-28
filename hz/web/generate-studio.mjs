@@ -249,7 +249,3 @@ export function mountGenerateStudio420(doc=document){
   return model;
 }
 
-if(typeof document!=="undefined") {
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>mountGenerateStudio420(document),{once:true});
-  else mountGenerateStudio420(document);
-}

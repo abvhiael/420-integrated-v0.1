@@ -111,7 +111,8 @@ export function normalizeGenerationRequest420(input) {
     controls,
     durationSec,
     mode,
-    referenceAudio: normalizeReferenceAudio(input.referenceAudio)
+    referenceAudio: normalizeReferenceAudio(input.referenceAudio),
+    ...(input.workspaceIntent===undefined?{}:{workspaceIntent:cleanString(input.workspaceIntent,"workspaceIntent",{required:true,max:128})})
   });
 }
 

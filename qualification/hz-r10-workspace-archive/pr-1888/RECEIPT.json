@@ -1,0 +1,34 @@
+{
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
+  "pr": 1888,
+  "mergeCommit": "3220e6d51c371e9fcfc4b2dbf56eb6651507273d",
+  "qualifiedPrHead": "be7d3ea8add2e25df5b19f95176ad73bb00c2b17",
+  "qualifiedSource": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+  "archiveCommit": "1c11cf1e2ed9eb69ee0fa454a7c08f389309d469",
+  "targeted": {
+    "distinctPassed": 46,
+    "retainedUnaffected": 43,
+    "correctivePassed": 3,
+    "latestFailures": 0
+  },
+  "adversarial": {
+    "run": 52382594833,
+    "job": 162026664143,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0
+  },
+  "exactScopeRuns": [
+    52382594838,
+    52382594899,
+    52382594868,
+    52382594887
+  ],
+  "cancelledUnrelatedRuns": [
+    52382596868,
+    52382595023
+  ],
+  "cancellationRun": 52382957960,
+  "scope": "Repository-local HZ-R10 implementation and qualified private workspace; actual PostgreSQL, browser, generated audio, encrypted bytes, TLS retrieval and isolated independent signed Resource authority fixtures. No deployed operator-approved Resource placement or live Wallet/testnet claim.",
+  "limitations": "HZ-TN-02/03 retain live authority, binding and execution acceptance. HZ-F09/HZ-F17 shared owners retain outstanding live and other-domain scope. No claim of physical erasure of provider backups. GitHub aggregate unstable due to cancelled unrelated Resource runs; merge accepted."
+}

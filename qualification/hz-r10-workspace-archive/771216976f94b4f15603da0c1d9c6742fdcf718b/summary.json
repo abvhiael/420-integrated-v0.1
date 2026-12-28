@@ -1,0 +1,11 @@
+{
+  "source": "771216976f94b4f15603da0c1d9c6742fdcf718b",
+  "run": 52380446459,
+  "artifact": 18086490328,
+  "sha256": "8264d1a51de8614ae53039038f52a7812a4044d536d1d9c498aa60f113f3b77e",
+  "internalChecksums": 2,
+  "passed": 1,
+  "failed": 0,
+  "scope": "actual HTTPS private retrieval, independently signed approved v1 upload and deletion fixtures; no deployed Resource authority assertion",
+  "readbackVerified": true
+}

@@ -1,0 +1,4 @@
+
+> @420integrated/hz-service@0.1.0 build
+> node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs && node --check src/registry.mjs
+

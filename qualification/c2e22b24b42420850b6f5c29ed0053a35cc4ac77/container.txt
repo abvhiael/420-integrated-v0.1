@@ -1,0 +1,85 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 907B done
+#1 DONE 0.0s
+
+#2 [auth] library/node:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22.16.0-bookworm-slim
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 213.49kB done
+#5 DONE 0.0s
+
+#6 [ 1/10] FROM docker.io/library/node:22.16.0-bookworm-slim@sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34
+#6 resolve docker.io/library/node:22.16.0-bookworm-slim@sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34 done
+#6 sha256:40361bc5801b31cff2081770d009a16902e9f5aafd4d72b13c047796eb1efae5 1.71MB / 1.71MB 0.1s done
+#6 sha256:6e47fd428ce2ef20a944a68030a77247c323ef7a40899a801372b822c44a1f0f 0B / 446B 0.1s
+#6 sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34 6.49kB / 6.49kB done
+#6 sha256:1471ea646673136b8308550ac14b36d847ffb21c24bc31828279e443c924e488 1.93kB / 1.93kB done
+#6 sha256:63f353576d0e76c02b332bae8d4ed04b7a99bd6645904072043c117986ef5e7c 6.58kB / 6.58kB done
+#6 sha256:dad67da3f26bce15939543965e09c4059533b025f707aad72ed3d3f3a09c66f8 28.23MB / 28.23MB 0.1s
+#6 sha256:9d6aefa8c9bbec07defc52b35b25c4238a485881251b31d74cf91aa6b60156c6 3.31kB / 3.31kB 0.1s done
+#6 sha256:32106569f4b871cbcc375743a505d013b694ca1b4b0876e3a8093ca29f193d51 16.78MB / 48.94MB 0.1s
+#6 sha256:6e47fd428ce2ef20a944a68030a77247c323ef7a40899a801372b822c44a1f0f 446B / 446B 0.1s done
+#6 sha256:dad67da3f26bce15939543965e09c4059533b025f707aad72ed3d3f3a09c66f8 28.23MB / 28.23MB 0.1s done
+#6 sha256:32106569f4b871cbcc375743a505d013b694ca1b4b0876e3a8093ca29f193d51 48.94MB / 48.94MB 0.2s done
+#6 extracting sha256:dad67da3f26bce15939543965e09c4059533b025f707aad72ed3d3f3a09c66f8 0.1s
+#6 extracting sha256:dad67da3f26bce15939543965e09c4059533b025f707aad72ed3d3f3a09c66f8 1.0s done
+#6 extracting sha256:9d6aefa8c9bbec07defc52b35b25c4238a485881251b31d74cf91aa6b60156c6 done
+#6 extracting sha256:32106569f4b871cbcc375743a505d013b694ca1b4b0876e3a8093ca29f193d51
+#6 extracting sha256:32106569f4b871cbcc375743a505d013b694ca1b4b0876e3a8093ca29f193d51 1.4s done
+#6 extracting sha256:40361bc5801b31cff2081770d009a16902e9f5aafd4d72b13c047796eb1efae5
+#6 extracting sha256:40361bc5801b31cff2081770d009a16902e9f5aafd4d72b13c047796eb1efae5 0.0s done
+#6 extracting sha256:6e47fd428ce2ef20a944a68030a77247c323ef7a40899a801372b822c44a1f0f done
+#6 DONE 3.5s
+
+#7 [ 2/10] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [ 3/10] COPY --chown=node:node hz/generate/src/ hz/generate/src/
+#8 DONE 0.0s
+
+#9 [ 4/10] COPY --chown=node:node hz/generate/package.json hz/generate/package.json
+#9 DONE 0.0s
+
+#10 [ 5/10] COPY --chown=node:node hz/playback/src/ hz/playback/src/
+#10 DONE 0.0s
+
+#11 [ 6/10] COPY --chown=node:node hz/config/gca-api-interface-contracts-v1.json hz/config/gca-api-interface-contracts-v1.json
+#11 DONE 0.0s
+
+#12 [ 7/10] COPY --chown=node:node hz/service/package.json hz/service/package.json
+#12 DONE 0.0s
+
+#13 [ 8/10] COPY --chown=node:node hz/service/src/ hz/service/src/
+#13 DONE 0.0s
+
+#14 [ 9/10] WORKDIR /app/hz/service
+#14 DONE 0.0s
+
+#15 [10/10] RUN npm run build
+#15 0.456 
+#15 0.456 > @420integrated/hz-service@0.1.0 build
+#15 0.456 > node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs && node --check src/registry.mjs
+#15 0.456 
+#15 0.538 npm notice
+#15 0.538 npm notice New major version of npm available! 10.9.2 -> 12.2.3
+#15 0.538 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#15 0.538 npm notice To update run: npm install -g npm@12.2.3
+#15 0.538 npm notice
+#15 DONE 0.6s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 1.0s done
+#16 writing image sha256:6a70b592ec7e7848f0b9278ef5b3c699e481c1364db2686479098eb7c89485ae done
+#16 naming to docker.io/library/hz-r06:qualification done
+#16 DONE 1.0s

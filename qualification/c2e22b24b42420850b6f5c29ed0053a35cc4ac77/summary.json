@@ -1,0 +1,28 @@
+{
+  "qualifiedSource": "c2e22b24b42420850b6f5c29ed0053a35cc4ac77",
+  "run": 52207396324,
+  "job": 161442987287,
+  "artifact": 18014154280,
+  "registryPassed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "retainedHostAndPlayback": {
+    "source": "6301089c150af8bfb193008b11957ac91f5552e7",
+    "run": 52201914638,
+    "archive": "a2f08d3715e53253e1b6ac9e4b80e9c0ebc8fef7",
+    "passed": 5
+  },
+  "containerBuild": "success",
+  "unsafeStartupRejected": true,
+  "zipSha256": "dc9f84bc141ec148f0bc69e7bbfb778a0371b2443d6293d43de437b6416f52a4",
+  "originalEvidenceBlobIds": {
+    "SHA256SUMS": "0089ecd02335bf91eb73987073e6230bcea1e280",
+    "build.txt": "7b4d596f286edd6d79914b695314ff44623feaab",
+    "container.txt": "b0437aa494358d5d3dc5892ce86cdb6ae213ca6f",
+    "registry.txt": "d25a3796769cb2a4fa108279bdfd11a96ece8bce",
+    "source-sha.txt": "ba58536fbeb5a64cc2b624f230b33233d7b9cb2e",
+    "unsafe-start.txt": "474b0f1bd1c24c0bb0a28c12dc9c9d4b341fed81"
+  },
+  "scope": "Read-only Registry transport against local RPC fixture; new startup build and unsafe-start rejection; no actual network deployment or domain adapter qualification.",
+  "archiveSelection": "Five original checksummed files plus checksum manifest; unrelated historical entries excluded."
+}

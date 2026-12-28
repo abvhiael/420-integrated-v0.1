@@ -1,0 +1,16 @@
+{
+  "source": "f19ededa017bbea4f0eb5333d4a730a8ef7db663",
+  "run": 52210803825,
+  "job": 161454014661,
+  "artifact": 18014639565,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "registryRequalification": 3,
+  "domainCompositionTests": 4,
+  "retainedHostPlayback": 5,
+  "zipSha256": "c60100c66beaaf853364b24a1126a2dad7b2a3263970f0fa46e277e26ec91d46",
+  "zipBlob": "bd0858e6018405349a676501c5b9c50cd8dde170",
+  "internalChecksumsVerified": 5,
+  "scope": "Actual route composition with qualification transaction fixture, local Registry transport, container build and unsafe startup rejection. No canonical durable driver, live approval or deployed service proven."
+}

@@ -1,6 +1,6 @@
 # TB-02 — Canonical Tarabish rules and architecture
 
-Status: specification and shared fixtures locally qualified; repository integration pending. Engine and production release not qualified by this milestone. Parent BC-18. Dependency: [TB-01 artwork foundation](TB-01-ARTWORK.md), closed. Rules profile identifier: `tarabish-cb-v1`. The following requirements are normative for TB-03–TB-11. No changes to existing playable games, artwork or launch permissions.
+Status: QUALIFIED AND CLOSED — specification and shared fixtures qualified, PR #1868 merged into main. Engine and production release not qualified by this milestone. Parent BC-18. Dependency: [TB-01 artwork foundation](TB-01-ARTWORK.md), closed. Rules profile identifier: `tarabish-cb-v1`. The following requirements are normative for TB-03–TB-11. No changes to existing playable games, artwork or launch permissions.
 
 ## 1. Authority and profile decisions
 
@@ -153,23 +153,23 @@ Shared vectors are specification examples, not evidence of an implemented engine
 
 ## 11. Acceptance register and implementation roadmap
 
-| Gate | TB-02 deliverable |
-| --- | --- |
-| TB02-01 | Canonical profile, rank, points, deal, bidding |
-| TB02-02 | State/transition contract and terminal/redeal behavior |
-| TB02-03 | Legal move and trick winner matrix |
-| TB02-04 | Manual run declaration and comparison matrix |
-| TB02-05 | Bella timing, eligibility and independent scoring |
-| TB02-06 | Contract arithmetic, half-bate, match completion |
-| TB02-07 | Frozen variant config and exceptional conditions |
-| TB02-08 | JS/Go and authenticated transport/projection contract |
-| TB02-09 | Shared deterministic JSON vectors and schema/integrity checks |
-| TB02-10 | Acceptance record, dependencies and release separation |
+| Gate | TB-02 deliverable | Result |
+| --- | --- | --- |
+| TB02-01 | Canonical profile, rank, points, deal, bidding | PASS — specification scope |
+| TB02-02 | State/transition contract and terminal/redeal behavior | PASS — specification scope |
+| TB02-03 | Legal move and trick winner matrix | PASS — specification scope |
+| TB02-04 | Manual run declaration and comparison matrix | PASS — specification scope |
+| TB02-05 | Bella timing, eligibility and independent scoring | PASS — specification scope |
+| TB02-06 | Contract arithmetic, half-bate, match completion | PASS — specification scope |
+| TB02-07 | Frozen variant config and exceptional conditions | PASS — specification scope |
+| TB02-08 | JS/Go and authenticated transport/projection contract | PASS — specification scope |
+| TB02-09 | Shared deterministic JSON vectors and schema/integrity checks | PASS — specification scope |
+| TB02-10 | Acceptance record, dependencies and release separation | PASS — specification scope |
 
 | Milestone | Deliverable | Status |
 | --- | --- | --- |
 | TB-01 | Artwork foundation | Closed |
-| TB-02 | Rules and architecture | Specification/fixture qualification passed; integration pending |
+| TB-02 | Rules and architecture | QUALIFIED AND CLOSED |
 | TB-03 | Deterministic rules and scoring engine, actual JS/Go parity | Pending |
 | TB-04 | Three AI difficulty levels and legal declarations | Pending |
 | TB-05 | Cape Breton tabletop, rules dialog and declaration controls | Pending |
@@ -180,8 +180,12 @@ Shared vectors are specification examples, not evidence of an implemented engine
 | TB-10 | Security, actual-engine parity and endurance | Pending |
 | TB-11 | Production activation, live verification and release | Pending |
 
-Do not mark TB-02 closed before successful specification qualification and integration. BC-18 remains planned/non-playable. Do not alter the TB-01 approved artwork or activate a gameplay route in this milestone.
+TB-02 is closed following successful specification qualification and integration. BC-18 remains planned/non-playable. Do not alter the TB-01 approved artwork or activate a gameplay route in this milestone.
 
 ## 12. Specification qualification evidence
 
-The exact fixture and contract readback executed 406 assertions using the checked-in verifier's validation function in an isolated JavaScript runtime. This includes two full 36-card hands and all primitive vector groups. The archived receipt is `packages/tarabish/testdata/tb02-spec-verification.json`; fixture and verifier identities are pinned by Git blob and SHA-256. The runnable Node entry point is supplied for subsequent regression use; it has not been executed as a separate Node process in this session. No claim of actual JavaScript/Go engine parity is made. TB-03 must implement and qualify both engines against these fixtures. Documentation publication/integration is outstanding.
+The exact fixture and contract readback executed 406 assertions using the checked-in verifier's validation function in an isolated JavaScript runtime. This includes two full 36-card hands and all primitive vector groups. The archived receipt is `packages/tarabish/testdata/tb02-spec-verification.json`; fixture and verifier identities are pinned by Git blob and SHA-256. The runnable Node entry point is supplied for subsequent regression use; it has not been executed as a separate Node process in this session. No claim of actual JavaScript/Go engine parity is made. TB-03 must implement and qualify both engines against these fixtures. Documentation qualification passed on the exact PR head; repository integration is complete. Live documentation publication is not claimed.
+
+## 13. Final qualification and closure
+
+[Documentation qualification #52193659353](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193659353) passed on exact source `fc2f5c2e4176c93ccd933595df0485ca38f44218`, including strict MkDocs build, repository discoverability, search and publication safety. One qualification job passed; 21 unrelated scope jobs were skipped. The specification's 89 shared cases and 406 assertions remain unchanged. [PR #1868](https://github.com/abvhiael/420-integrated-v0.1/pull/1868) merged into main at [b94973bb](https://github.com/abvhiael/420-integrated-v0.1/commit/b94973bb2cfd1dcdd640a5ade35acb9b4624a73a); all three fixture/contract/verifier Git blobs independently matched the archived pins. [Permanent closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb02/final/RECEIPT.json). TB-03–TB-11 remain pending; BC-18 remains open and gameplay is not enabled. No additional runtime engine or application tests were required for this administrative closure.

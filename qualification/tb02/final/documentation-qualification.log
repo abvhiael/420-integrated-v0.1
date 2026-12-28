@@ -1,0 +1,47 @@
+2026-12-28T00:17:27.7734345Z HEAD is now at fc2f5c2e4 TB-02: archive verified specification vectors and reconcile milestone register
+2026-12-28T00:17:39.3969284Z 420Docs CI: PASS  front-matter
+2026-12-28T00:17:39.5619668Z 420Docs CI: PASS  version-metadata
+2026-12-28T00:17:39.5866748Z 420Docs CI: PASS  version-registry
+2026-12-28T00:17:39.9030355Z 420Docs CI: PASS  version-routing
+2026-12-28T00:17:39.9272512Z 420Docs CI: PASS  historical-retention
+2026-12-28T00:17:39.9539504Z 420Docs CI: PASS  generated-reference-version
+2026-12-28T00:17:39.9774184Z 420Docs CI: PASS  migration-policy
+2026-12-28T00:17:40.0026661Z 420Docs CI: PASS  contextual-registry
+2026-12-28T00:17:40.0294656Z 420Docs CI: PASS  contextual-dapp-materialization
+2026-12-28T00:17:40.0544003Z 420Docs CI: PASS  contextual-version-coupling
+2026-12-28T00:17:40.0804285Z 420Docs CI: PASS  contextual-publication-safety
+2026-12-28T00:17:40.1055608Z 420Docs CI: PASS  assistant-source-registry
+2026-12-28T00:17:40.1305886Z 420Docs CI: PASS  assistant-intents
+2026-12-28T00:17:40.1542701Z 420Docs CI: PASS  assistant-citations
+2026-12-28T00:17:40.1783054Z 420Docs CI: PASS  assistant-network-version
+2026-12-28T00:17:40.2020619Z 420Docs CI: PASS  assistant-troubleshooting
+2026-12-28T00:17:40.2265363Z 420Docs CI: PASS  assistant-privacy
+2026-12-28T00:17:40.2507893Z 420Docs CI: PASS  assistant-420ai
+2026-12-28T00:17:40.2753157Z 420Docs CI: PASS  assistant-publication-safety
+2026-12-28T00:17:40.3019797Z 420Docs CI: PASS  genesis-documentation-matrix
+2026-12-28T00:17:40.3274800Z 420Docs CI: PASS  genesis-contract-documentation-inventory
+2026-12-28T00:17:40.7746722Z 420Docs CI: PASS  internal-links
+2026-12-28T00:17:40.8030607Z 420Docs CI: PASS  troubleshooting-ids
+2026-12-28T00:17:41.0578365Z 420Docs CI: PASS  orphan-navigation
+2026-12-28T00:17:41.0920389Z 420Docs CI: PASS  required-doc-coverage
+2026-12-28T00:17:41.1186460Z 420Docs CI: PASS  generated-reference-integration
+2026-12-28T00:17:41.1485737Z 420Docs CI: PASS  publication-safety
+2026-12-28T00:17:41.1969278Z 420Docs CI: PASS  pages-publication-contract
+2026-12-28T00:17:41.2227029Z 420Docs CI: PASS  canonical-publication-contract
+2026-12-28T00:17:41.2469856Z 420Docs CI: PASS  repository-integration-contract
+2026-12-28T00:17:41.3655952Z 420Docs CI: PASS  wallet-integration-contract
+2026-12-28T00:17:41.4548275Z 420Docs CI: PASS  workflow-contract
+2026-12-28T00:17:41.5804857Z 420Docs CI: PASS  ci-self-tests
+2026-12-28T00:17:41.6935827Z 420Docs CI: PASS  generated-reference-freshness
+2026-12-28T00:18:35.3997662Z 420Docs CI: PASS  strict-mkdocs-build
+2026-12-28T00:18:35.6243553Z 420Docs CI: PASS  version-renderer-context
+2026-12-28T00:18:45.3684670Z 420Docs CI: PASS  version-selector-render
+2026-12-28T00:18:55.3532748Z 420Docs CI: PASS  canonical-metadata-render
+2026-12-28T00:18:57.2112821Z 420Docs canonical render PASS: 2956 page(s) use committed production base and no unpublished environment canonical routes
+2026-12-28T00:18:57.2165681Z 420Docs CI: PASS  canonical-render-validation
+2026-12-28T00:19:07.9126839Z 420Docs versioning CI PASS: 3 authoritative choice(s); 2956 rendered page(s); 0 version-qualified link(s); Pages final publication gate enforced
+2026-12-28T00:19:07.9190332Z 420Docs CI: PASS  versioning-publication-safety
+2026-12-28T00:19:18.7359573Z 420Docs versioning CI PASS: 3 authoritative choice(s); 2956 rendered page(s); 0 version-qualified link(s); Pages final publication gate enforced
+2026-12-28T00:19:18.7486158Z 420Docs qualification PASS: strict build output, audience navigation, search indexing, repository discoverability and version publication safety are present.
+2026-12-28T00:19:18.7556348Z 420Docs CI: PASS  search-navigation
+2026-12-28T00:19:18.7556722Z 420Docs CI: PASS  all documentation qualification stages

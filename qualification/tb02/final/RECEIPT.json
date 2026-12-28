@@ -1,0 +1,124 @@
+{
+  "milestone": "TB-02",
+  "status": "QUALIFIED_AND_CLOSED",
+  "rulesVersion": "tarabish-cb-v1",
+  "qualifiedSource": "fc2f5c2e4176c93ccd933595df0485ca38f44218",
+  "mergedPullRequest": 1868,
+  "mergeCommit": "b94973bb2cfd1dcdd640a5ade35acb9b4624a73a",
+  "mergedAt": "2026-12-28T00:51:58Z",
+  "documentation": {
+    "run": 52193659353,
+    "job": 161399012444,
+    "conclusion": "success",
+    "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193659353",
+    "qualifiedJobSteps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Classify exact HSM-R02 documentation closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install documentation dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run documentation qualification",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 invariant evidence matrix",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 historical deployment package readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.15 release-candidate readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 deferred closeout migration",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.4 signed verdict provenance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.12 verifier phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "skippedScopeJobs": 21,
+    "retainedLogExcerpt": {
+      "path": "qualification/tb02/final/documentation-qualification.log",
+      "gitBlob": "db0d790bea53635b029fe5d261c7a3172461fa44",
+      "scope": "verbatim success and exact-source lines from GitHub job log; not the full runner log"
+    },
+    "artifacts": "none emitted by original workflow"
+  },
+  "specification": {
+    "assertions": 406,
+    "cases": 89,
+    "sourceReceipt": "packages/tarabish/testdata/tb02-spec-verification.json",
+    "verifiedBlobs": [
+      {
+        "path": "packages/tarabish/testdata/tb02-vectors.json",
+        "expected": "998095706fd0c28df86cddc12df9fc438d0b4293",
+        "actual": "998095706fd0c28df86cddc12df9fc438d0b4293"
+      },
+      {
+        "path": "packages/tarabish/testdata/tb02-contract.json",
+        "expected": "1ad3e769e3490ef6cd873c789bbb98f8849170c1",
+        "actual": "1ad3e769e3490ef6cd873c789bbb98f8849170c1"
+      },
+      {
+        "path": "packages/tarabish/testdata/verify-tb02.mjs",
+        "expected": "bf37037087e6d92f9db003f29db5f5744089fdf0",
+        "actual": "bf37037087e6d92f9db003f29db5f5744089fdf0"
+      }
+    ]
+  },
+  "closureScope": "specification and documentation only; TB-03 actual JS/Go engines and parity pending",
+  "administrativeCommit": "Documentation status and evidence only; [skip ci] prevents duplicate docs and unrelated game/media CI. No required status checks on main; existing successful qualification retained. No live publication claim."
+}

@@ -1,0 +1,33 @@
+{
+  "milestone": "TB-03",
+  "qualifiedSource": "d18a2b33d0b8283b131154fba03c076bdce7aed9",
+  "run": 52202950000,
+  "job": 161428751197,
+  "artifact": 18013026750,
+  "archiveBytes": 140642,
+  "archiveSha256": "e0c11be778de25c367af526b54645030a2d6612e6d82f066741d10561649d043",
+  "archiveGitBlob": "0e6d3d4f0b4f6d0b74ae8efac7a0dd9b4920c0cf",
+  "members": {
+    "SOURCE": "be98cba2bab6c36e52765d5003e88d772fc4141ed3fbb7c064d97c4dbacceab7",
+    "corpus.json": "f7187f6aed1cd8626f1f315486a405a59fa36ee92b26164eb9174b318e658a8c",
+    "go-receipt.json": "30f76a13f9dc4d81b1d368f4dc056a2daa68d68b1714457a059b14f908a73518",
+    "go.log": "c5631dfc637752b0611676db40982d96e03153161fbf356f21f62d33be9c9fdf",
+    "javascript.log": "f5cf0fd202d35e22a629d909ea57288cf8b384d9a27dc54519e550980f5e49b9",
+    "scope.txt": "8464d4cc7af6886779ac6b9bb6fb08e83e7ec2511b7c30585f16d6a7918f0391",
+    "source-blobs.txt": "7e2e10586eada14054f11c06c3440cc993d852e6794fecccc9d80e6ecacd87a8"
+  },
+  "results": {
+    "assertions": 110703,
+    "primitives": 6420,
+    "scenarios": 23,
+    "accepted": 2150,
+    "rejected": 33,
+    "hands": 44,
+    "matches": 9,
+    "projections": 11030
+  },
+  "traceSha256": "fe061451f8ece7e386018ebc96cd8a6c8cfd76fc1ae8c4d40fff3fe091745317",
+  "stateRecords": 2206,
+  "independentVerification": "Downloaded ZIP digest, seven internal member hashes, ten exact source blob identities, and canonical trace digest checked independently; archive workflow repeats integrity readback only.",
+  "status": "qualified; integration pending"
+}

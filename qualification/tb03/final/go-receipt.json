@@ -1,0 +1,10 @@
+{
+  "accepted": 2150,
+  "hands": 44,
+  "matches": 9,
+  "primitives": 6420,
+  "projections": 11030,
+  "rejected": 33,
+  "scenarios": 23,
+  "traceSha256": "fe061451f8ece7e386018ebc96cd8a6c8cfd76fc1ae8c4d40fff3fe091745317"
+}

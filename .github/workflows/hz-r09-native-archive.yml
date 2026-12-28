@@ -20,8 +20,8 @@ jobs:
           import base64, hashlib, io, json, os, subprocess, zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r09-native-retained"
-          parent="85b6f0960be3cc6b985819dda23ff5fb5c8ae84e"
-          expected=[{"source":"d766bdf19c1b45e85938a730b332129bd03ca03b","run":52344200308,"artifact":18071431146,"sha256":"9f6e3955bfcd5f768033b43f858b489b49afa38899d24ca66e4bd917533e2ee0","kind":"initial-failure"},{"source":"b537b43913b8695e75a50047f2b6e201538342b4","run":52348082456,"artifact":18071198831,"sha256":"fc4ad03aad6e5a8f67e57bf7d59c4357055f3d130073800352b4020e1712d3b0","kind":"native-pass"},{"source":"fae826f987a3162ece88b25c3b7ddab7ed97d355","run":52350721872,"artifact":18072618376,"sha256":"5bf2f97f3f3e8565d56d3f91c86f24a099a06061d514532c4502f63874b5ad7d","kind":"settlement-pass"}]
+          parent="4df4c198a525ebe039cf848868d046723f85040a"
+          expected=[{"source":"1ea72f8492c155374000b20ce1ef909aebe3d722","run":52351802068,"artifact":18073991931,"sha256":"9a274ebc20df6adc6b61aafd0aa344904f03c6c756c487aa963a6400892b25ac","kind":"audio-pass"}]
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kwargs={}
@@ -58,6 +58,11 @@ jobs:
                       log=z.read("settlement-reference.txt").decode()
                       assert "[PASS] testE2ERealFundedVerifiedSettledAndResidualRefundTranscript(" in log
                       assert "1 passed; 0 failed; 0 skipped" in log
+                  if item["kind"]=="audio-pass":
+                      assert "PASS independent audio artifact verification and canonical paid settlement" in z.read("native.txt").decode()
+                      assert "# pass 2" in z.read("result-regression.txt").decode() and "# fail 0" in z.read("result-regression.txt").decode()
+                      assert "[PASS] testE2ERealFundedVerifiedSettledAndResidualRefundTranscript(" in z.read("settlement-reference.txt").decode()
+                      assert "1 passed; 0 failed; 0 skipped" in z.read("settlement-reference.txt").decode()
                   item["verifiedInternalChecksums"]=len(checks)
               stored=api("/git/blobs","POST",{"encoding":"base64","content":base64.b64encode(data).decode()})
               assert stored["sha"]==blob(data)

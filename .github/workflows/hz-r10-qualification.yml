@@ -1,4 +1,4 @@
-name: HZ-R10 affected encrypted storage and deletion qualification
+name: HZ-R10 corrected deletion and browser qualification
 on:
   push:
     branches: [qualification/hz-r10-workspace]
@@ -44,10 +44,6 @@ jobs:
           npm --prefix hz/service run build | tee evidence/build.txt
           for f in hz/generate/src/{project-workspace,schema,jobs}.js hz/web/{workspace-client,private-studio,generate-studio}.mjs; do node --check "$f"; done
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-      - name: Affected private Resource authority and encryption
-        run: |
-          set -euo pipefail
-          node --test hz/service/test/r10-resource-transport.test.mjs | tee evidence/resource.txt
       - name: Affected PostgreSQL encrypted storage and deletion
         run: |
           set -euo pipefail

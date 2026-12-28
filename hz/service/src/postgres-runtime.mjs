@@ -456,7 +456,8 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     const priorResult=await transaction(pool,async c=>{
      const row=await lockedState(c),project=row.state.workspace.projects.get(ctx.resourceRef);
      const existing=await prior(c,ctx);if(existing)return decodeReceipt(existing,ctx,row.state);
-     if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED"||project.versionHeadId!==ctx.expectedRevision)fail(409,"STALE_STATE");
+     if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED")fail(404,"NOT_FOUND");
+     if(project.versionHeadId!==ctx.expectedRevision)fail(409,"STALE_STATE");
      const payload=ctx.material?.payload;
      if(ctx.operation==="ingest"){
       const j=row.state.jobs.get(payload?.jobId);

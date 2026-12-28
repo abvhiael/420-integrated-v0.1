@@ -1,0 +1,206 @@
+{
+  "pr": 1875,
+  "head": "32b15cccddcba815db36219e60cdab82d3500136",
+  "mergeCommit": "c6ce25ca42d95dfde60b102f878d66ba03bfc0b3",
+  "merged": true,
+  "acceptance": "OPEN",
+  "documentationRun": 52214943982,
+  "jobs": [
+    {
+      "id": 161467248761,
+      "name": "hz-r02-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467250125,
+      "name": "grow-r10-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467250163,
+      "name": "grow-r07-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467251113,
+      "name": "grow-r04-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467251315,
+      "name": "grow-r06-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467251561,
+      "name": "grow-r05-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467253085,
+      "name": "grow-r03-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467253782,
+      "name": "grow-r01-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467253930,
+      "name": "grow-r02-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467254140,
+      "name": "hsm-r16-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467254699,
+      "name": "hsm-r15-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467255210,
+      "name": "hsm-r14-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467256520,
+      "name": "hsm-r13-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467256576,
+      "name": "hsm-r12-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467258302,
+      "name": "hsm-r11-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467258633,
+      "name": "hsm-r10-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467259849,
+      "name": "hsm-r09-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467259919,
+      "name": "hsm-r08-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467260099,
+      "name": "qualify",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Classify exact HSM-R02 documentation closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install documentation dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run documentation qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 invariant evidence matrix",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 historical deployment package readiness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3.15 release-candidate readiness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3 deferred closeout migration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.4 signed verdict provenance",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.4.12 verifier phase closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout exact qualification head",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161467261043,
+      "name": "hsm-r07-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467261450,
+      "name": "hsm-r04-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161467262080,
+      "name": "hsm-r03-scope",
+      "conclusion": "skipped"
+    }
+  ],
+  "externalFailures": [
+    "shutterbud",
+    "doobtube",
+    "420-integrated-explorer",
+    "reeferreview",
+    "420-integrated-status"
+  ],
+  "scope": "PostgreSQL driver integrated; no live authority or deployment claimed."
+}

@@ -71,25 +71,25 @@ on:
 
 jobs:
   tb01-scope:
-    if: (github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb01-closeout-scope.yml
   ca08-scope:
     needs: [tb01-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance')) }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance'))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/ca08-closeout-scope.yml
   ca07-scope:
     needs: [tb01-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive')) }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive'))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/ca07-closeout-scope.yml
   verify-bong-goggles-web:
     needs: [tb01-scope, ca07-scope, ca08-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true'))) }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')))) }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read

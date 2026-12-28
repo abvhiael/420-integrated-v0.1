@@ -285,6 +285,7 @@ jobs:
             /qualification/tb01/
             /qualification/tb06/
             /qualification/tb07/
+            /qualification/tb08/
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
         if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics' && github.head_ref != 'implementation/hz-r06-service'
@@ -312,6 +313,7 @@ jobs:
             implementation/tb-01-artwork) python3 qualification/tb01/verify-closeout.py ;;
             implementation/tb-06-local) python3 qualification/tb06/verify-closeout.py ;;
             implementation/tb-07-multiplayer) python3 qualification/tb07/verify-closeout.py ;;
+            implementation/tb-08-social) python3 qualification/tb08/verify-closeout.py ;;
             *) exit 1 ;;
           esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.

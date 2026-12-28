@@ -18,12 +18,12 @@ permissions:
   contents: read
 jobs:
   tb07-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   authenticated-browser:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     services:

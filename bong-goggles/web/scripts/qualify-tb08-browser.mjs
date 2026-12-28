@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+const {chromium}=await import(pathToFileURL(process.env.TB08_PLAYWRIGHT));
+const base=process.env.TB08_BASE,route=base+'/games/tarabish/online/',match=route+'?match='+process.env.TB08_MATCH;
+const browser=await chromium.launch({headless:true});
+try{
+ const open=async value=>{const ctx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1200,height:900}});if(value)await ctx.addCookies([{name:process.env.TB08_COOKIE_NAME,value,url:base,secure:true,httpOnly:true}]);const p=await ctx.newPage();p.setDefaultTimeout(25000);return p};
+ const a=await open(process.env.TB08_COOKIE_A),b=await open(process.env.TB08_COOKIE_B),o=await open(process.env.TB08_COOKIE_OUTSIDER);
+ await a.goto(base+'/catalogue.html');await a.getByRole('link',{name:'Online tables (420ID)',exact:true}).first().click();
+ await a.getByRole('heading',{name:'Create a table'}).waitFor();await a.getByText('Matches played',{exact:true}).waitFor();
+ assert.equal(await a.locator('img[alt="Tarabish"]').evaluate(i=>i.complete&&i.naturalWidth>0),true);
+ await a.getByRole('button',{name:'Create room',exact:true}).click();
+ await a.waitForURL(/room=/);const pub=a.url();
+ await b.goto(pub);await b.getByRole('button',{name:'Join',exact:true}).first().click();await b.getByRole('button',{name:'Leave',exact:true}).waitFor();
+ await a.goto(route);await a.getByLabel('Visibility').selectOption('private');await a.getByRole('button',{name:'Create room',exact:true}).click();await a.waitForURL(/room=/);const priv=a.url();
+ await a.getByRole('button',{name:'Invite friend',exact:true}).first().click();
+ await a.getByRole('button',{name:'Cancel invitation',exact:true}).waitFor();
+ await o.goto(priv);await o.getByText('Room or match unavailable.',{exact:true}).waitFor();
+ await b.goto(priv);await b.getByRole('button',{name:'Accept invitation',exact:true}).click();await b.getByRole('button',{name:'Leave',exact:true}).waitFor();
+ await a.goto(match);await b.goto(match);await a.getByRole('heading',{name:'Scorecard'}).waitFor();await b.getByRole('heading',{name:'Room chat'}).waitFor();
+ assert(await a.locator('aside').getByRole('heading',{name:'Room chat'}).isVisible());
+ await a.getByLabel('Room message').fill('TB08 browser social chat');await a.getByRole('button',{name:'Send',exact:true}).click();
+ await b.getByText('TB08 browser social chat',{exact:false}).waitFor();await b.getByRole('button',{name:'Report',exact:true}).click();await b.getByRole('button',{name:'Reported',exact:true}).waitFor();
+ await b.getByRole('button',{name:'Mute',exact:true}).click();await b.getByRole('button',{name:/Unmute player/}).waitFor();assert.equal(await b.getByText('TB08 browser social chat',{exact:false}).count(),0);
+ await b.getByRole('button',{name:/Unmute player/}).click();await b.getByText('TB08 browser social chat',{exact:false}).waitFor();
+ await a.getByRole('button',{name:/^Call /}).first().click();await a.getByText(/Trump: (spades|hearts|clubs|diamonds)/).waitFor();
+ await a.setViewportSize({width:390,height:844});assert(await a.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ await a.screenshot({path:resolve(process.env.TB08_EVIDENCE,'online-mobile.png'),fullPage:true});
+ await o.goto(match);await o.getByText('Room or match unavailable.',{exact:true}).waitFor();assert.equal(await o.getByRole('heading',{name:'Your hand'}).count(),0);
+ console.log('TB08 BROWSER PASS: real authenticated public/private rooms, invitations, chat/report/mute, authoritative move and mobile layout');
+}finally{await browser.close()}

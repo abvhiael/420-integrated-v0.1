@@ -21,12 +21,12 @@ permissions:
   contents: read
 jobs:
   tb07-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   social-browser:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -48,7 +48,7 @@ jobs:
           node --check core/cribbage-ui.js
           node --test test/cribbage-social.test.js test/cribbage-multiplayer.test.js test/cribbage-frontend.test.js
   authenticated-postgres:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
     services:

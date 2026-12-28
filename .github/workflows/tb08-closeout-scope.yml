@@ -1,0 +1,29 @@
+name: TB-08 exact-source integration gate
+on:
+  pull_request:
+    paths:
+      - 'qualification/tb08/**'
+      - '.github/workflows/tb08-closeout-scope.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'implementation/tb-08-social'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qualification/tb08
+      - name: Verify exact qualified source and all unrelated job exclusions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          EVENT: ${{ github.event_name }}
+        run: python3 qualification/tb08/verify-closeout.py

@@ -1,0 +1,39 @@
+{
+  "schema": "420hz-hosting-composition-v1",
+  "web": {
+    "platform": "Cloudflare Pages",
+    "root": "hz/web",
+    "origin": "https://hz.420integrated.org",
+    "liveEnabled": false
+  },
+  "service": {
+    "platform": "container-compatible",
+    "dockerfile": "hz/service/Dockerfile",
+    "buildContext": ".",
+    "start": "node src/start.mjs",
+    "health": "/healthz",
+    "readiness": "/readyz",
+    "replicas": 1,
+    "autoDeploy": false,
+    "registryServiceId": null,
+    "publicOrigin": null,
+    "environmentRequired": [
+      "HZ_ENV",
+      "PORT",
+      "HZ_CHAIN_ID",
+      "HZ_NETWORK_ID",
+      "HZ_REGISTRY_ADDRESS",
+      "HZ_SERVICE_ID",
+      "HZ_INTERFACE_COMMITMENT",
+      "HZ_BINDINGS_MODULE",
+      "HZ_BINDINGS_SHA256",
+      "HZ_DEPENDENCIES_JSON",
+      "HZ_RPC_URL",
+      "HZ_GENESIS_HASH",
+      "HZ_REGISTRY_CODE_HASH",
+      "HZ_SERVICE_REF"
+    ]
+  },
+  "authority": "Built-in read-only ProtocolRegistry adapter plus operator-provided qualified domain adapter bundle; no live binding or deployment asserted",
+  "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"
+}

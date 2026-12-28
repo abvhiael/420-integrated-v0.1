@@ -1,0 +1,68 @@
+name: HZ-R06 hosting package qualification
+on:
+  push:
+    branches: [implementation/hz-r06-service]
+    paths:
+      - 'hz/service/**'
+      - '.github/workflows/hz-r06-service.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Determine whether previous hosting and playback evidence is reusable
+        id: retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/compare/6301089c150af8bfb193008b11957ac91f5552e7...$GITHUB_SHA" > /tmp/hz-diff.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open("/tmp/hz-diff.json"))
+          allowed={"hz/service/src/registry.mjs","hz/service/test/registry.test.mjs","hz/service/src/start.mjs","hz/service/package.json","hz/service/deployment.json","hz/service/README.md",".github/workflows/hz-r06-service.yml"}
+          ok=r["merge_base_commit"]["sha"]=="6301089c150af8bfb193008b11957ac91f5552e7" and len(r["files"])<300 and all(x["filename"] in allowed and x["status"] in ("added","modified") for x in r["files"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("reuse="+str(ok).lower()+"\n")
+          PY
+      - name: Qualify service host and existing playback composition
+        if: steps.retained.outputs.reuse != 'true'
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          npm --prefix hz/service run qualify 2>&1 | tee evidence/host.txt
+          node --test hz/playback/test/server.test.mjs 2>&1 | tee evidence/playback.txt
+      - name: Qualify Registry authority and production startup changes
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          npm --prefix hz/service run build 2>&1 | tee evidence/build.txt
+          node --test hz/service/test/registry.test.mjs 2>&1 | tee evidence/registry.txt
+      - name: Verify reproducible container build and unsafe startup rejection
+        run: |
+          set -o pipefail
+          docker build -f hz/service/Dockerfile -t hz-r06:qualification . 2>&1 | tee evidence/container.txt
+          set +e
+          docker run --rm hz-r06:qualification > evidence/unsafe-start.txt 2>&1
+          result=$?
+          set -e
+          test "$result" -eq 1
+          grep -q 'startup rejected' evidence/unsafe-start.txt
+      - name: Seal exact source evidence
+        if: always()
+        run: |
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r06-hosting-${{ github.sha }}
+          path: evidence/

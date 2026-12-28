@@ -12,8 +12,25 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     outputs:
-      isolated: ${{ steps.r05.outputs.isolated || steps.r04.outputs.isolated || steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
+      isolated: ${{ steps.r06.outputs.isolated || steps.r05.outputs.isolated || steps.r04.outputs.isolated || steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
     steps:
+      - id: r06
+        if: (github.head_ref == 'implementation/hz-r06-service' || github.ref == 'refs/heads/implementation/hz-r06-service' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R06:')))
+        name: Verify exact HZ-R06 retained local qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          gh api "repos/$REPOSITORY/contents/qualification/hz-r06-control/verify-integration.py?ref=$HEAD" > /tmp/hz-r06-scope.json
+          python3 - <<'PY'
+          import base64,json
+          j=json.load(open("/tmp/hz-r06-scope.json"))
+          assert j["sha"]=="c5a02944f73984aa2d38a813d9d5f4de2998bd93"
+          open("/tmp/hz-r06-scope.py","wb").write(base64.b64decode(j["content"]))
+          PY
+          python3 /tmp/hz-r06-scope.py
       - id: r05
         if: (github.head_ref == 'implementation/hz-r05-economics' || github.ref == 'refs/heads/implementation/hz-r05-economics' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R05:')))
         name: Verify HZ-R05 exact source and 73 retained qualification results
@@ -244,7 +261,7 @@ jobs:
           isolated=decide()
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
           PY
-      - if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics'
+      - if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics' && github.head_ref != 'implementation/hz-r06-service'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -268,7 +285,7 @@ jobs:
             /qualification/tb01/
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
-        if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics'
+        if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics' && github.head_ref != 'implementation/hz-r06-service'
         id: scope
         env:
           HEAD: ${{ github.event.pull_request.head.sha }}

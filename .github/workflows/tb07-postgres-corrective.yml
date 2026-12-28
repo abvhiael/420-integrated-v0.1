@@ -1,0 +1,62 @@
+name: TB-07 Tarabish PostgreSQL corrective qualification
+on:
+  push:
+    branches: [implementation/tb-07-multiplayer]
+    paths: ['.github/workflows/tb07-postgres-corrective.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tb07-postgres-corrective
+  cancel-in-progress: false
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tb07
+          POSTGRES_PASSWORD: tb07_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U tb07 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://tb07:tb07_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Retain exact successful Go and JavaScript engine qualification
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tb07-corrective"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/tb07-corrective/SOURCE"
+          git diff --exit-code da29371ce00782736fe57429fa3017628198ac9b HEAD -- packages/tarabish services/bong-goggles-account-social/classic_tarabish.go services/bong-goggles-account-social/classic_tarabish_bots.go services/bong-goggles-account-social/classic_tarabish_test.go
+          git diff --name-only 16e5ce305486b774144a09ab8a79a6e786f963df HEAD > "$RUNNER_TEMP/tb07-corrective/changed-paths.txt"
+          while IFS= read -r path; do sha256sum "$path"; done < "$RUNNER_TEMP/tb07-corrective/changed-paths.txt" > "$RUNNER_TEMP/tb07-corrective/source-checksums.txt"
+      - name: Corrected migration, authenticated matrix, restart and concurrency
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=35m -v ./services/bong-goggles-account-social -run '^TestTB07(AuthenticatedPostgresCompositionMatrix|AuthenticatedBackendProcessRestart|ConcurrentAuthenticatedActions|IdleAbandonmentAndPresence|ExpiredPrivateInvitation)$' | tee "$RUNNER_TEMP/tb07-corrective/postgres.log"
+          test "$(grep -c 'TB07 MATRIX PASS mask=' "$RUNNER_TEMP/tb07-corrective/postgres.log")" = 5
+          for marker in 'TB07 TIMEOUT PASS' 'TB07 PROCESS RESTART PASS' 'TB07 CONCURRENT ACTION PASS' 'TB07 IDLE ABANDONMENT AND PRESENCE PASS' 'TB07 EXPIRED PRIVATE INVITATION PASS'; do grep -F "$marker" "$RUNNER_TEMP/tb07-corrective/postgres.log"; done
+          go test -count=1 -timeout=5m -v ./cmd/bong-goggles-social -run '^TestTB07ActivationFailClosed$' | tee "$RUNNER_TEMP/tb07-corrective/activation.log"
+      - name: Seal corrective qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/tb07-corrective"
+          cd "$RUNNER_TEMP/tb07-corrective"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb07-corrective-${{ github.sha }}
+          path: ${{ runner.temp }}/tb07-corrective/
+          if-no-files-found: error

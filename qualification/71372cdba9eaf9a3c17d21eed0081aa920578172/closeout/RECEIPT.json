@@ -1,0 +1,55 @@
+{
+  "milestone": "HZ-R07",
+  "acceptance": "No loss of committed state following restart; concurrent and multi-instance requests preserve uniqueness, authorization and transactional integrity.",
+  "decision": "PASS_REPOSITORY_LOCAL_PERSISTENCE",
+  "pr": 1880,
+  "mergedAt": "2026-12-28T06:22:58Z",
+  "merge": "71372cdba9eaf9a3c17d21eed0081aa920578172",
+  "qualifiedSource": "bb21e260c875838a15ae61d42b1518256b55f8cb",
+  "qualifiedHzTree": "d85de374bef4e7e2af4946e9a924490894d6d089",
+  "qualification": {
+    "initial": {
+      "run": 52237639872,
+      "passed": 12,
+      "failed": 1,
+      "artifact": 18025658674,
+      "sha256": "d83b84e19c8b2a46632f41152b1e26123ea11df1d369e807f3e63fd1d09a1728"
+    },
+    "corrective": {
+      "run": 52237994432,
+      "passed": 2,
+      "failed": 0,
+      "artifact": 18027625230,
+      "sha256": "ef241b31c0386c81b6642c65404b042330de44c7b06a774e649e9683c2bb6800"
+    },
+    "uniquePassing": 14,
+    "sourceBlobs": 73,
+    "internalChecksums": 12,
+    "archiveCommit": "631e7301c826efc4efb1cc7b7143afe1f132be90",
+    "archivalRun": 52238418525
+  },
+  "scope": "Authenticated row collections, atomic migration, durable PostgreSQL receipts/fences, independent pool concurrency and replay enforcement, private project and generation state, Compute quote and binding persistence, partial publication journals, awards lifecycle and prize plans, canonical source facts separated from disposable chart history, authenticated backup and fresh-schema restore. Existing namespace-wide serializing lock retained; no unbounded commercial throughput claim. External provider, canonical publication and award payout authority remain HZ-R09/R11/R14. No live deployment or network acceptance.",
+  "ci": {
+    "onlyRequiredQualificationRuns": [
+      52237639872,
+      52237994432
+    ],
+    "administrativeArchiveRun": 52238418525,
+    "unrelatedPushRun": {
+      "id": 52238617525,
+      "status": "in_progress",
+      "conclusion": null,
+      "cause": "new-branch comparison included older ancestry with unrelated A Bud's Life asset updates",
+      "cancellationRun": 52238767155,
+      "cancellationJob": [
+        {
+          "id": 161543166260,
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    "prevention": "Use branch created at current main before applying single-parent exact-source change; avoid multi-parent first push that expands branch creation path comparison.",
+    "temporaryWorkflowsExcluded": true
+  }
+}

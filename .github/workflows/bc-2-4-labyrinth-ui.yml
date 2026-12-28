@@ -25,14 +25,19 @@ on:
 permissions:
   contents: read
 jobs:
+  tb07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb07-closeout-scope.yml
   tb01-scope:
-    if: (github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb01-closeout-scope.yml
   scoped-interface-and-rule-replay:
     needs: [tb01-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -61,7 +66,7 @@ jobs:
           node --check bong-goggles/web/core/labyrinth-cribbage-ui.js
   original-art-provenance:
     needs: [tb01-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -82,7 +87,7 @@ jobs:
           PY
   ordered-physical-peg-map:
     needs: [tb01-scope, original-art-provenance]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.original-art-provenance.result == 'success') && (true)) }}
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.original-art-provenance.result == 'success') && (true))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -98,7 +103,7 @@ jobs:
 
   browser-board-device-qualification:
     needs: [tb01-scope]
-    if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)) }}
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:

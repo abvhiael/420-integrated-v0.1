@@ -16,7 +16,13 @@ on:
 permissions:
   contents: read
 jobs:
+  tb07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tb07-closeout-scope.yml
   go-rules-and-replay:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -43,6 +49,7 @@ jobs:
           node --check bong-goggles/web/core/classic-rooms.js
           node --test bong-goggles/web/test/classic-rooms.test.js bong-goggles/web/test/labyrinth-cribbage-rules.test.js
   postgres-room-variant:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:

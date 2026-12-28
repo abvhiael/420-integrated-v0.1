@@ -1,0 +1,11 @@
+{
+  "source": "c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c",
+  "run": 52396790284,
+  "artifact": 18091468317,
+  "sha256": "e60e3e8d14f6eacab08376e27cd93b80c34a77905d304bf877029a4778c5c7ac",
+  "internalChecksums": 3,
+  "passed": 0,
+  "failed": 1,
+  "scope": "Superseded browser-only corrective attempt; playlist renderer re-enabled controls before request completion. Retained backend results unaffected.",
+  "readbackVerified": true
+}

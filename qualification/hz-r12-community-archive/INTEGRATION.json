@@ -6,7 +6,7 @@
   "failedCurrentTests": 0,
   "readbackVerified": true,
   "temporaryQualificationWorkflowExcluded": true,
-  "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
   "scope": "Repository-local community, authenticated owner proofs, PostgreSQL persistence, visibility and moderation/appeals, current projection policy; deployed canonical service/policy binding and external delivery remain live gates.",
   "pinnedSourceBlobs": {
     "hz/generate/src/community.js": "eed9c7c7339f81060b2bd73ea6af9989f9b92901",
@@ -61,5 +61,10 @@
     52396870385,
     52397500909,
     52398180406
-  ]
+  ],
+  "mergeCommit": "7e5a54f6c90c64c1a2b868568c2310acca214502",
+  "pr": 1891,
+  "closeoutReceipt": "qualification/hz-r12-community-archive/pr-1891/RECEIPT.json",
+  "prScopePassed": 9,
+  "skippedJobs": 77
 }

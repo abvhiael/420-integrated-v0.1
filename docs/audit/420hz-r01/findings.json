@@ -93,8 +93,10 @@
       "priority": "P0",
       "description": "Community persistence",
       "owner": "HZ-R12",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local persistent community verified; Repository-local qualification using signed isolated authority fixtures and actual PostgreSQL, HTTP and Chromium. Deployed canonical Wallet/Creative/moderation authority enrollment and policy binding, external notification delivery, Search/Indexer propagation and live validation remain HZ-R15 and HZ-TN-02/05 obligations. No testnet or production promotion.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r12-community-archive/pr-1891/RECEIPT.json"
     },
     {
       "id": "HZ-F12",
@@ -196,7 +198,9 @@
       "description": "Moderation/privacy propagation",
       "owner": "HZ-R12/HZ-R15",
       "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R12 repository-local current moderation/privacy projection filtering qualified; HZ-R15 external propagation and live validation remain open.",
+      "hzR12Evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r12-community-archive/pr-1891/RECEIPT.json"
     },
     {
       "id": "HZ-F24",

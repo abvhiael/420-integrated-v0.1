@@ -646,13 +646,117 @@
     {
       "id": "HZ-R12",
       "title": "Community, social graph and moderation",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "143ffabeae21a8040d37a6f55c644710f921aef9",
+      "evidence": {
+        "status": "CLOSED_ON_MAIN_INTEGRATION",
+        "pr": 1891,
+        "mergeCommit": "7e5a54f6c90c64c1a2b868568c2310acca214502",
+        "qualifiedPrHead": "d94db090c9c5f4f2aa296c3a3daae1176b70c39a",
+        "qualifiedSource": "143ffabeae21a8040d37a6f55c644710f921aef9",
+        "retainedBackendSource": "b9b9976adc0e5eae02e2d3d9ed450629a571ce18",
+        "archiveCommit": "44b643585e8cc3e683eae8b9a9d950e968b277ba",
+        "archiveRuns": [
+          52396870385,
+          52397500909,
+          52398180406
+        ],
+        "qualificationRuns": [
+          {
+            "source": "b9b9976adc0e5eae02e2d3d9ed450629a571ce18",
+            "run": 52395820618,
+            "artifact": 18091683695,
+            "sha256": "bd5d4d702c56ecf5be538ba1264724f930daf0dc8561aa028e410d58a2715079",
+            "passed": 16,
+            "failed": 1
+          },
+          {
+            "source": "c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c",
+            "run": 52396790284,
+            "artifact": 18091468317,
+            "sha256": "e60e3e8d14f6eacab08376e27cd93b80c34a77905d304bf877029a4778c5c7ac",
+            "passed": 0,
+            "failed": 1
+          },
+          {
+            "source": "143ffabeae21a8040d37a6f55c644710f921aef9",
+            "run": 52397429730,
+            "artifact": 18092134236,
+            "sha256": "521710d2e14527ddae6ef58eb90d8ad16532e7aec966e6d9e8c63ccebf0fffd3",
+            "passed": 1,
+            "failed": 0
+          }
+        ],
+        "targeted": {
+          "distinctPassed": 17,
+          "failed": 0,
+          "retainedUnaffected": 16,
+          "historicalBrowserFailures": 2
+        },
+        "prScope": [
+          {
+            "run": 52398500428,
+            "job": 162080665518,
+            "skipped": 25
+          },
+          {
+            "run": 52398500407,
+            "job": 162080665224,
+            "skipped": 27
+          },
+          {
+            "run": 52398500031,
+            "job": 162080662432,
+            "skipped": 2
+          },
+          {
+            "run": 52398500018,
+            "job": 162080662701,
+            "skipped": 3
+          },
+          {
+            "run": 52398499968,
+            "job": 162080662809,
+            "skipped": 5
+          },
+          {
+            "run": 52398499974,
+            "job": 162080661831,
+            "skipped": 1
+          },
+          {
+            "run": 52398499865,
+            "job": 162080662133,
+            "skipped": 1
+          },
+          {
+            "run": 52398499845,
+            "job": 162080662269,
+            "skipped": 10
+          },
+          {
+            "run": 52398499898,
+            "job": 162080662617,
+            "skipped": 3
+          }
+        ],
+        "prScopePassed": 9,
+        "skippedJobs": 77,
+        "readbackVerified": true,
+        "pinnedBlobsVerifiedOnMerge": 20,
+        "temporaryQualificationWorkflowExcluded": true,
+        "scope": "Persistent follows/favorites, revisioned playlist CRUD and ordering, sharing and activity, public/unlisted/private access, scoped Wallet writes, notification eligibility and preferences, block/mute, scoped reporting/moderation/appeals, current-policy projection filtering, authenticated desktop/mobile and disconnect privacy.",
+        "limitations": "Repository-local qualification using signed isolated authority fixtures and actual PostgreSQL, HTTP and Chromium. Deployed canonical Wallet/Creative/moderation authority enrollment and policy binding, external notification delivery, Search/Indexer propagation and live validation remain HZ-R15 and HZ-TN-02/05 obligations. No testnet or production promotion.",
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r12-community-archive/pr-1891/RECEIPT.json"
+      },
       "disposition": {
-        "status": "ACTIVE",
+        "status": "CLOSED_REPOSITORY_LOCAL_QUALIFICATION",
         "baseline": "5e5a65f344253dad1cbfbda478412a6009436e92",
-        "scope": "Original HZ-R12 community, social graph and moderation; preserve HZ-R01–R11 evidence and existing live gates."
+        "scope": "Original HZ-R12 community, social graph and moderation; preserve HZ-R01–R11 evidence and existing live gates.",
+        "implementation": "Persistent follows/favorites, revisioned playlist CRUD and ordering, sharing and activity, public/unlisted/private access, scoped Wallet writes, notification eligibility and preferences, block/mute, scoped reporting/moderation/appeals, current-policy projection filtering, authenticated desktop/mobile and disconnect privacy.",
+        "finding": "HZ-F11; HZ-F23 repository-local portion only",
+        "limitations": "Repository-local qualification using signed isolated authority fixtures and actual PostgreSQL, HTTP and Chromium. Deployed canonical Wallet/Creative/moderation authority enrollment and policy binding, external notification delivery, Search/Indexer propagation and live validation remain HZ-R15 and HZ-TN-02/05 obligations. No testnet or production promotion.",
+        "ciScope": "Nine exact-source checks passed; 77 redundant or unrelated jobs skipped. No additional functional suites."
       }
     },
     {
@@ -660,7 +764,12 @@
       "title": "Charts, music discovery and anti-manipulation",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "ACTIVE",
+        "baseline": "7e5a54f6c90c64c1a2b868568c2310acca214502",
+        "scope": "Original HZ-R13 charts, music discovery and anti-manipulation; preserve HZ-R01–R12 evidence and existing live gates."
+      }
     },
     {
       "id": "HZ-R14",
@@ -804,6 +913,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R12"
+    "nextActiveMilestone": "HZ-R13"
   }
 }

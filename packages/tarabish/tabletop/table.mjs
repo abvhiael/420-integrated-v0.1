@@ -58,7 +58,7 @@ export function mountTable(root,options={}){
  function resume(){if(!persistent||!host.saveInfo())return;stop();if(modal.open)modal.close();modalKind=null;settings=host.saveInfo().config;snapshot=host.read();v=snapshot.view;resetSelection();notes=[];kittyVersion=null;notBefore=clock.now()+(v.phase==="trick_complete"?1000:v.activeSeat!==human?500:0);note("Saved match resumed");render();
  if(["hand_complete","match_complete","redeal_pending"].includes(v.phase)){endDialog();return;}
  const last=host.saveInfo().events;if(last.includes("call")){kittyVersion=v.version;notBefore=Math.max(notBefore,clock.now()+650);render();}
- if(last.includes("bella")||last.includes("run_resolved")&&v.runWinner!==null){const content=[];if(last.includes("run_resolved")&&v.runWinner!==null){content.push(el("p",names()[v.runWinner]+" wins the run contest"));for(const r of v.winningRuns)content.push(el("p",r.points+" points"),cards(r.cards));}if(last.includes("bella")){content.push(el("p","Bella — 20 points"));for(const x of v.bellaExposed)content.push(el("p",names()[x.seat]+" shows Bella"),cards(x.cards));}openDialog("reveal","Saved declarations",content,[btn("OK",closeDialog,"primary")]);return;}
+ if(last.includes("bella")||last.includes("run_resolved")&&v.runWinner!==null){const content=[];if(last.includes("run_resolved")&&v.runWinner!==null){content.push(el("p",names()[v.runWinner]+" wins the run contest"));for(const r of v.winningRuns)content.push(el("p",r.points+" points"),cards(r.cards));}if(last.includes("bella")){content.push(el("p","Bella — 20 points"));for(const x of v.bellaExposed.filter(x=>x.seat===host.saveInfo().lastActor))content.push(el("p",names()[x.seat]+" shows Bella"),cards(x.cards));}openDialog("reveal","Saved declarations",content,[btn("OK",closeDialog,"primary")]);return;}
  schedule();}
  function newMatch(){if(persistent&&host.saveInfo()&&!["match_complete","abandoned"].includes(host.saveInfo().phase)){openDialog("tool","Start a new match?",[el("p","This replaces the saved unfinished match.")],[btn("Start new match",start,"primary"),btn("Cancel",closeDialog)]);return;}start();}
  function restart(){if(!v)return;openDialog("tool","Restart match?",[el("p","Start a fresh deal with the current match settings. Existing points will be discarded.")],[btn("Restart",()=>{restorePrefs(settings);start()},"primary"),btn("Cancel",closeDialog)]);}
@@ -95,7 +95,7 @@ export function mountTable(root,options={}){
   if((v.phase==="bidding"||v.phase==="playing")&&v.activeSeat!==human){timer=clock.set(()=>{timer=null;accept(host.bot())},wait);return;}
   if(wait>0&&(v.phase==="playing"||v.phase==="bidding"))timer=clock.set(()=>{timer=null;render()},wait);
  }
- function closeDialog(){if(!modalKind)return;modalKind=null;modal.close();render();schedule();if(modalOrigin?.isConnected&&!modalOrigin.disabled)modalOrigin.focus({preventScroll:true});}
+ function closeDialog(){if(!modalKind)return;if(persistent&&modalKind==="reveal")host.acknowledgeReveal();modalKind=null;modal.close();render();schedule();if(modalOrigin?.isConnected&&!modalOrigin.disabled)modalOrigin.focus({preventScroll:true});}
  function openDialog(kind,title,content,buttons){stop();modalOrigin=document.activeElement;modalKind=kind;$("modal-title").textContent=title;body.replaceChildren(...content);actions.replaceChildren(...buttons);if(!modal.open)modal.showModal();render();}
  const closeButton=()=>btn("Close",closeDialog);
  function cards(cs){const row=el("div","","dialog-cards");row.append(...cs.map(cardImage));return row;}

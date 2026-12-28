@@ -33,20 +33,21 @@ export function createLocalHost({storage,deal=E.secureDeal,choose=A.chooseAction
   warning:()=>warning,
   preferences:()=>copy(record.preferences),
   savePreferences(p){record.preferences=copy(p);persist();},
-  saveInfo:()=>state?{config:copy(config),phase:state.phase,matchId:state.matchId,events:events.slice()}:null,
-  start(p){config=validConfig({...p,mode:p.mode??"match"});const d=deal();const matchId=id();state=E.newMatch(config.profile,d.dealer,d.deck,matchId);record.current={config:copy(config),deal:copy(d),matchId,commands:[]};memories=Array.from({length:4},A.newMemory);events=[];persist();return this.read();},
+  saveInfo:()=>state?{config:copy(config),phase:state.phase,matchId:state.matchId,events:events.filter(e=>record.current.revealPending!==false||!["bella","run_resolved"].includes(e)),lastActor:record.current.commands.at(-1)?.actor??null}:null,
+  start(p){config=validConfig({...p,mode:p.mode??"match"});const d=deal();const matchId=id();state=E.newMatch(config.profile,d.dealer,d.deck,matchId);record.current={config:copy(config),deal:copy(d),matchId,commands:[],revealPending:false};memories=Array.from({length:4},A.newMemory);events=[];persist();return this.read();},
   read(){return state?{view:E.project(state,0),history:copy(history()),completed:copy(record.completed),connections:["local","computer","computer","computer"]}:null;},
   command(type,payload,actor){
    if(!state)throw Error("No active match");const r=E.apply(state,envelope(state,type,payload),actor);
    if(!r.accepted)return {accepted:false,error:r.error,snapshot:this.read()};
    if(actor>0&&actor<4)memories[actor]=A.observe(E.project(state,actor),actor,memories[actor]);
-   state=r.state;events=r.events.slice();record.current.commands.push(copy({type,payload,actor}));
+   state=r.state;events=r.events.slice();record.current.commands.push(copy({type,payload,actor}));record.current.revealPending=events.includes("bella")||events.includes("run_resolved")&&state.runWinner!==null;
    if(events.includes("match_complete")&&config.mode==="match")record.completed.push({matchId:state.matchId,scores:state.scores.slice(),winner:state.winnerTeam,hands:history()});
    persist();return {accepted:true,events:events.slice(),snapshot:this.read()};
   },
   bot(){const a=state?.activeSeat;if(![1,2,3].includes(a))throw Error("No computer turn");const d=choose(E.project(state,a),a,config.difficulty,memories[a]);return this.command(d.action.type,d.action.payload,a);},
   next(){return this.command("advance_hand",{deck:deal().deck},-1);},
   archive(){return copy(record.completed);},
+  acknowledgeReveal(){if(record.current?.revealPending){record.current.revealPending=false;persist();}},
   updateIdentity(p){if(!state)return;config=validConfig({...config,name:p.name,avatar:p.avatar});record.current.config=copy(config);persist();}
  };
 }

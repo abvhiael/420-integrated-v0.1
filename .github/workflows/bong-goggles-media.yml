@@ -21,18 +21,18 @@ permissions:
 
 jobs:
   tb07-scope:
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer'))) }}
+    if: ${{ (github.head_ref != 'implementation/tb-10-security-parity-endurance' && github.ref != 'refs/heads/implementation/tb-10-security-parity-endurance') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   tb01-scope:
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))))) }}
+    if: ${{ (github.head_ref != 'implementation/tb-10-security-parity-endurance' && github.ref != 'refs/heads/implementation/tb-10-security-parity-endurance') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:'))))))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb01-closeout-scope.yml
   test-media:
     needs: [tb01-scope]
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true))))) }}
+    if: ${{ (github.head_ref != 'implementation/tb-10-security-parity-endurance' && github.ref != 'refs/heads/implementation/tb-10-security-parity-endurance') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (true)))))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

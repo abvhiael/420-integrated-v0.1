@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx03-qualified-pending-integration",
+  "status": "gfx03-native-roster-qualified-closed",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",

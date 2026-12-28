@@ -1,6 +1,6 @@
 {
   "milestone": "GFX-03",
-  "status": "reviewer-qualified-native-roster",
+  "status": "qualified-and-closed",
   "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
   "scaleReference": "buddy-badger=100",
   "scalePolicy": "Registry numbers override generated chart text. Relative height is artistic, not gameplay.",

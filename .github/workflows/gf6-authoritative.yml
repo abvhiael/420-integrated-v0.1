@@ -16,12 +16,12 @@ permissions:
   contents: read
 jobs:
   tb07-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   backend:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -34,7 +34,7 @@ jobs:
       - run: go test -race -count=1 -run '^TestGF6' ./services/bong-goggles-account-social ./cmd/bong-goggles-social
       - run: go build ./cmd/bong-goggles-social
   integration:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer') }}
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     services:

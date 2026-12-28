@@ -7,7 +7,7 @@ const failure=(status,code)=>Object.assign(Error(code),{status,code});
 const token=s=>typeof s==="string"&&/^[A-Za-z0-9._:-]{1,128}$/.test(s);
 const own=(o,k)=>Object.hasOwn(o,k);
 const routes=Object.freeze([
- ["generation","getStatus",false,false],["generation","create",false,true],["generation","quote",false,true],["generation","submit",false,true],["generation","cancel",false,true],
+ ["generation","getStatus",false,false],["generation","models",false,false],["generation","create",false,true],["generation","quote",false,true],["generation","submit",false,true],["generation","cancel",false,true],
  ["workspace","list",false,false],["workspace","get",false,false],["workspace","create",false,true],["workspace","update",false,true],
  ...["jobs","artifact","readExport"].map(o=>["workspace",o,false,false]),
  ...["ingest","select","favorite","save","restoreVersion","export","archive","restore","delete"].map(o=>["workspace",o,false,true]),

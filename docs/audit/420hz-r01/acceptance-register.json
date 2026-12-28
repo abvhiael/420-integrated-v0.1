@@ -416,7 +416,27 @@
           "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/61e9c13a141e2e17a25c55d5589411cd6d766435/qualification/c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6/closeout/RECEIPT.json",
           "readbackVerified": true
         },
-        "ciScope": "Eleven qualified service files only. Two focused qualification runs, one archival run; temporary workflows excluded, no additional PR or merge workflows. HZ-R06–R08 evidence retained."
+        "ciScope": "Eleven qualified service files only. Two focused qualification runs, one archival run; temporary workflows excluded, no additional PR or merge workflows. HZ-R06–R08 evidence retained.",
+        "nativeQualificationPreflight": {
+          "status": "BLOCKED_MISSING_APPROVED_NONPRODUCTION_EXECUTION_INPUTS",
+          "inspectedMain": "ce76f2f471e6b127cab84f9e28b4cc4517f0732e",
+          "existingLocalEvidencePreserved": true,
+          "observations": [
+            "hz/service/src/compute-execution.mjs requires an external computeTransport implementing discoverMusicDeployments, submitAuthorized, cancelAuthorized, loadResultManifest and loadResultArtifact; repository code search located the consumer and simulated test fixture, not an approved concrete native implementation.",
+            "hz/service/src/config.mjs requires an absolute externally supplied HZ_BINDINGS_MODULE and matching HZ_BINDINGS_SHA256.",
+            "ai/web/runtime-config.json has null chainId and rpcUrl and disabled requestCreation/requestCancellation. The AI deployment package is a repository materialization candidate, not deployed-environment evidence.",
+            "The connected Render workspace service inventory did not expose a 420Hz, 420AI or Compute operator service. This does not establish that no such environment exists elsewhere."
+          ],
+          "requiredExistingAcceptanceInputs": [
+            "Approved non-production chain and finalized RPC/Registry/AI/Compute/Vault deployment identities and code commitments.",
+            "Approved hash-pinned Wallet/Compute transport and test-only authorized owner/payer, worker and operator execution context; secrets remain in operator-controlled facilities.",
+            "Actual native funding, settlement/refund and interrupted transaction recovery evidence through the integrated HZ-R09 adapter."
+          ],
+          "newNativeTestsExecuted": 0,
+          "nativeQualification": "NOT_RUN",
+          "closure": "OPEN",
+          "scopeRestriction": "No public-testnet or production deployment, no unrelated suites, no repetition of six retained local passes."
+        }
       }
     },
     {

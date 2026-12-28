@@ -1,4 +1,4 @@
-name: TB-11 corrective canonical recovery and frontend-only qualification
+name: TB-11 dynamic canonical recovery and frontend-only qualification
 on:
   push:
     branches: [implementation/tb-11-production]
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -50,7 +50,7 @@ jobs:
       - name: Install pinned frontend dependencies for production verification
         working-directory: bong-goggles/web
         run: npm ci --no-audit --no-fund
-      - name: Confirm actual canonical Pages configuration and immutable baseline
+      - name: Discover and pin actual canonical Pages deployment and exact source
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -74,7 +74,7 @@ jobs:
           mv -- "$stage" dist
           (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$TB11_EVIDENCE/BASELINE.sha256"
           cmp "$TB11_EVIDENCE/BASELINE.sha256" ../../qualification/ca09/run-52141887650/candidate/package.sha256
-      - name: Reconcile new canonical deployment from retained bytes and pinned source
+      - name: Reconcile pinned immutable deployment without rebuilding unrelated games
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -161,3 +161,126 @@ jobs:
           path: evidence/tb11-candidate/
           if-no-files-found: error
           retention-days: 30
+  archive:
+    needs: [candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Download and independently verify successful frontend evidence
+        run: |
+          set -euo pipefail
+          dest="qualification/tb11/frontend/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > "$RUNNER_TEMP/tb11-artifacts.json"
+          python3 - "$dest" <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess,sys,zipfile
+          dest=pathlib.Path(sys.argv[1])
+          meta=json.loads(pathlib.Path(os.environ['RUNNER_TEMP'],'tb11-artifacts.json').read_text())['artifacts']
+          names=['tb11-candidate-evidence','tb11-reconciled-canonical-package','tb11-exact-production-package']
+          selected={}
+          for name in names:
+              rows=[x for x in meta if x['name']==name and not x['expired']]
+              assert len(rows)==1,name
+              a=rows[0]
+              assert a['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID'])
+              assert a['workflow_run']['head_sha']==os.environ['GITHUB_SHA']
+              digest=a['digest'].removeprefix('sha256:')
+              assert re.fullmatch(r'[0-9a-f]{64}',digest)
+              selected[name]={'id':a['id'],'sha256':digest,'bytes':a['size_in_bytes'],'expiresAt':a['expires_at']}
+          e=selected[names[0]]
+          zpath=dest/'frontend-evidence.zip'
+          with zpath.open('wb') as f:
+              subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{e['id']}/zip"],stdout=f,check=True)
+          raw=zpath.read_bytes()
+          assert len(raw)==e['bytes'] and hashlib.sha256(raw).hexdigest()==e['sha256']
+          with zipfile.ZipFile(zpath) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==len(set(z.namelist()))
+              assert z.read('SOURCE').decode().strip()==os.environ['GITHUB_SHA']
+              members={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  digest,p=line.split(maxsplit=1);p=p.removeprefix('./')
+                  assert p not in members and not p.startswith('/') and '..' not in p.split('/')
+                  assert hashlib.sha256(z.read(p)).hexdigest()==digest,p
+                  members[p]=digest
+              assert set(members)==set(z.namelist())-{'SHA256SUMS'}
+              read=lambda p:json.loads(z.read(p))
+              pin=read('PAGES-BEFORE.json');can=read('CANONICAL.json')
+              recovery=read('RECONCILED-PACKAGE-RECEIPT.json');candidate=read('PACKAGE-RECEIPT.json')
+              delta=read('PACKAGE-DELTA.json');w=read('RECOVERY-WITNESSES.json');cat=read('CATALOGUE.json')
+              fresh=read('CANONICAL-FRESHNESS.json')
+              assert all(v['status']=='PASS' for v in [can,recovery,delta,w,cat])
+              assert pin['deployment']==can['deployment']==w['deployment']==recovery['deployment']==delta['baseline']['deployment']
+              assert pin['source']==can['source']==delta['baseline']['source']
+              assert can['verified']==can['files']==w['files']==len(w['witnesses'])
+              assert w['errors']==[] and delta['unrelatedDifferences']==0 and delta['removed']==[]
+              assert can['unrelatedRebuild'] is False and can['productionModified'] is False
+              assert cat['existingTilesIdentical'] is True
+              assert fresh['publicationAllowed'] is False and fresh['recheckRequiredBeforePublication'] is True
+              assert candidate['candidate']=='success' and candidate['deployed'] is False and candidate['source']==os.environ['GITHUB_SHA']
+              assert 'TB11 CANDIDATE GUEST LAUNCH PASS' in z.read('candidate-browser.log').decode()
+              for rec,name in [(recovery,names[1]),(candidate,names[2])]:
+                  a=selected[name]
+                  assert int(rec['artifact'])==a['id'] and rec['digest'].removeprefix('sha256:')==a['sha256']
+              def manifest(p):
+                  d={}
+                  for line in z.read(p).decode().splitlines():
+                      h,n=line.split('  ./',1);assert re.fullmatch(r'[0-9a-f]{64}',h) and n not in d
+                      d[n]=h
+                  return d
+              before=manifest('RECONCILED.sha256');after=manifest('PACKAGE.sha256')
+              assert len(before)==can['files'] and len(after)==delta['files']
+              assert {x['path']:x['sha256'] for x in w['witnesses']}==before
+              assert set(before)<=set(after)
+              changed=sorted(p for p,h in after.items() if before.get(p)!=h)
+              assert changed==sorted(delta['changed'])
+              assert all(p in ['core/classics.js','core/classics-ui.js','core/games-ui.js'] or p.startswith(('core/tarabish-','games/tarabish/','assets/games/tarabish/')) for p in changed)
+              for p in ['CANONICAL.json','RECONCILED-PACKAGE-RECEIPT.json','PACKAGE-RECEIPT.json','PACKAGE-DELTA.json','RECONCILED.sha256','PACKAGE.sha256','CANONICAL-FRESHNESS.json']:
+                  (dest/p).write_bytes(z.read(p))
+          receipt={'status':'FRONTEND_QUALIFIED_PRODUCTION_HELD','source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'deployment':pin,'filesBefore':len(before),'filesAfter':len(after),'changed':changed,'artifacts':selected,'evidenceMembers':members,'productionActivated':False,'neonHold':True,'publicationRecheckRequired':True}
+          (dest/'RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print('TB11 FRONTEND ARCHIVE VERIFIED',len(members),'member checksums;',len(before),'baseline files;',len(after),'candidate files;',len(changed),'Tarabish-only changes')
+          PY
+      - name: Permanently archive and independently read back the frontend receipt
+        run: |
+          set -euo pipefail
+          branch="implementation/tb-11-production"
+          dest="qualification/tb11/frontend/run-$GITHUB_RUN_ID"
+          git fetch origin "$branch:refs/remotes/origin/$branch"
+          test "$(git rev-parse "refs/remotes/origin/$branch")" = "$GITHUB_SHA"
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] TB-11 permanently archive verified frontend qualification run $GITHUB_RUN_ID"
+          commit=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$branch"
+          git fetch origin "$branch:refs/remotes/origin/$branch"
+          test "$(git rev-parse "refs/remotes/origin/$branch")" = "$commit"
+          python3 - "$commit" "$dest" <<'PY'
+          import hashlib,json,pathlib,subprocess,sys
+          commit,d=sys.argv[1:]
+          def read(name):
+              return subprocess.check_output(['git','show',commit+':'+d+'/'+name])
+          receipt=json.loads(read('RECEIPT.json'))
+          assert receipt['status']=='FRONTEND_QUALIFIED_PRODUCTION_HELD' and receipt['productionActivated'] is False
+          raw=read('frontend-evidence.zip')
+          artifact=receipt['artifacts']['tb11-candidate-evidence']
+          assert len(raw)==artifact['bytes'] and hashlib.sha256(raw).hexdigest()==artifact['sha256']
+          import io,zipfile
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              for p,h in receipt['evidenceMembers'].items():
+                  assert hashlib.sha256(z.read(p)).hexdigest()==h,p
+              for p in ['CANONICAL.json','RECONCILED-PACKAGE-RECEIPT.json','PACKAGE-RECEIPT.json','PACKAGE-DELTA.json','RECONCILED.sha256','PACKAGE.sha256','CANONICAL-FRESHNESS.json']:
+                  assert read(p)==z.read(p),p
+          print('TB11 FRONTEND PERMANENT READBACK PASS',commit,len(receipt['evidenceMembers']))
+          PY

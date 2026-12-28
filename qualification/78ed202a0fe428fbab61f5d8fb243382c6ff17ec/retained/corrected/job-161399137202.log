@@ -1,0 +1,985 @@
+﻿2026-12-28T00:16:48.1595553Z Current runner version: '2.338.2'
+2026-12-28T00:16:48.1635109Z ##[group]Runner Image Provisioner
+2026-12-28T00:16:48.1636781Z Hosted Compute Agent
+2026-12-28T00:16:48.1637933Z Version: 20261111.635
+2026-12-28T00:16:48.1639151Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T00:16:48.1640711Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T00:16:48.1642086Z Worker ID: {5ebb7e7c-48cd-4975-b8a3-b7acb46a6a70}
+2026-12-28T00:16:48.1656183Z Region: northcentralus
+2026-12-28T00:16:48.1657572Z Cloud: Azure
+2026-12-28T00:16:48.1658531Z ##[endgroup]
+2026-12-28T00:16:48.1661204Z ##[group]Operating System
+2026-12-28T00:16:48.1662298Z Ubuntu
+2026-12-28T00:16:48.1663438Z 24.04.5
+2026-12-28T00:16:48.1664371Z LTS
+2026-12-28T00:16:48.1665459Z ##[endgroup]
+2026-12-28T00:16:48.1666578Z ##[group]Runner Image
+2026-12-28T00:16:48.1667682Z Image: ubuntu-24.04
+2026-12-28T00:16:48.1668720Z Version: 20261129.29.1
+2026-12-28T00:16:48.1670899Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T00:16:48.1673713Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T00:16:48.1685638Z ##[endgroup]
+2026-12-28T00:16:48.1687879Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T00:16:48.1690768Z Actions: read
+2026-12-28T00:16:48.1691911Z Contents: read
+2026-12-28T00:16:48.1693089Z Metadata: read
+2026-12-28T00:16:48.1694102Z ##[endgroup]
+2026-12-28T00:16:48.1697786Z Secret source: Actions
+2026-12-28T00:16:48.1699388Z Cache mode: write
+2026-12-28T00:16:48.1700687Z Prepare workflow directory
+2026-12-28T00:16:48.2238352Z Prepare all required actions
+2026-12-28T00:16:48.2310895Z Getting action download info
+2026-12-28T00:16:48.5575324Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-28T00:16:48.7077270Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-28T00:16:49.1082123Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-28T00:16:49.2175332Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-28T00:16:49.4143892Z Complete job name: contracts
+2026-12-28T00:16:49.4837061Z ##[group]Checking docker version
+2026-12-28T00:16:49.4850915Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-28T00:16:49.6759786Z '1.48'
+2026-12-28T00:16:49.6779218Z Docker daemon API version: '1.48'
+2026-12-28T00:16:49.6780038Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-28T00:16:49.7127020Z '1.48'
+2026-12-28T00:16:49.7145559Z Docker client API version: '1.48'
+2026-12-28T00:16:49.7151603Z ##[endgroup]
+2026-12-28T00:16:49.7155052Z ##[group]Clean up resources from previous jobs
+2026-12-28T00:16:49.7160919Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=8bff1c"
+2026-12-28T00:16:49.7349813Z ##[command]/usr/bin/docker network prune --force --filter "label=8bff1c"
+2026-12-28T00:16:49.7550451Z ##[endgroup]
+2026-12-28T00:16:49.7551023Z ##[group]Create local container network
+2026-12-28T00:16:49.7561993Z ##[command]/usr/bin/docker network create --label 8bff1c github_network_a2fa583e16b44bfb8bee9ad072a3e2c2
+2026-12-28T00:16:49.8120548Z 5cf781536eb119fb9275e1012cc32ef5b80d5eb4349b3c0ec34e2be28cf43859
+2026-12-28T00:16:49.8143443Z ##[endgroup]
+2026-12-28T00:16:49.8170496Z ##[group]Starting postgres service container
+2026-12-28T00:16:49.8192097Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-28T00:16:50.3099496Z 16: Pulling from library/postgres
+2026-12-28T00:16:50.4482229Z 95e67d9a68c4: Pulling fs layer
+2026-12-28T00:16:50.4484436Z 0347c1bf629e: Pulling fs layer
+2026-12-28T00:16:50.4485993Z 1ad96e3d26bb: Pulling fs layer
+2026-12-28T00:16:50.4487042Z dac87e3a267d: Pulling fs layer
+2026-12-28T00:16:50.4488176Z 3bf7f1cb790c: Pulling fs layer
+2026-12-28T00:16:50.4489254Z d80ce70e3038: Pulling fs layer
+2026-12-28T00:16:50.4490795Z fb4ee8d51eaf: Pulling fs layer
+2026-12-28T00:16:50.4491834Z 46f3d694b4cd: Pulling fs layer
+2026-12-28T00:16:50.4492863Z 457ef333867d: Pulling fs layer
+2026-12-28T00:16:50.4493977Z 7180a4f6598d: Pulling fs layer
+2026-12-28T00:16:50.4495458Z c00221385dfd: Pulling fs layer
+2026-12-28T00:16:50.4496623Z bae90a3284fe: Pulling fs layer
+2026-12-28T00:16:50.4497692Z 2189c7097eed: Pulling fs layer
+2026-12-28T00:16:50.4498717Z dac87e3a267d: Waiting
+2026-12-28T00:16:50.4499715Z 3bf7f1cb790c: Waiting
+2026-12-28T00:16:50.4500669Z d80ce70e3038: Waiting
+2026-12-28T00:16:50.4501759Z fb4ee8d51eaf: Waiting
+2026-12-28T00:16:50.4502980Z 46f3d694b4cd: Waiting
+2026-12-28T00:16:50.4504206Z 457ef333867d: Waiting
+2026-12-28T00:16:50.4505798Z 2189c7097eed: Waiting
+2026-12-28T00:16:50.4507105Z 7180a4f6598d: Waiting
+2026-12-28T00:16:50.4508379Z c00221385dfd: Waiting
+2026-12-28T00:16:50.4509748Z bae90a3284fe: Waiting
+2026-12-28T00:16:50.5733491Z 0347c1bf629e: Download complete
+2026-12-28T00:16:50.6033849Z 1ad96e3d26bb: Verifying Checksum
+2026-12-28T00:16:50.6039197Z 1ad96e3d26bb: Download complete
+2026-12-28T00:16:50.6614163Z dac87e3a267d: Verifying Checksum
+2026-12-28T00:16:50.6617057Z dac87e3a267d: Download complete
+2026-12-28T00:16:50.6723314Z 95e67d9a68c4: Verifying Checksum
+2026-12-28T00:16:50.6725571Z 95e67d9a68c4: Download complete
+2026-12-28T00:16:50.7142824Z 3bf7f1cb790c: Verifying Checksum
+2026-12-28T00:16:50.7150358Z 3bf7f1cb790c: Download complete
+2026-12-28T00:16:50.7600867Z fb4ee8d51eaf: Download complete
+2026-12-28T00:16:50.7615209Z d80ce70e3038: Verifying Checksum
+2026-12-28T00:16:50.7619064Z d80ce70e3038: Download complete
+2026-12-28T00:16:50.7887811Z 46f3d694b4cd: Verifying Checksum
+2026-12-28T00:16:50.7892062Z 46f3d694b4cd: Download complete
+2026-12-28T00:16:50.8457870Z 7180a4f6598d: Verifying Checksum
+2026-12-28T00:16:50.8472003Z 7180a4f6598d: Download complete
+2026-12-28T00:16:50.8716700Z c00221385dfd: Download complete
+2026-12-28T00:16:50.9382683Z bae90a3284fe: Verifying Checksum
+2026-12-28T00:16:50.9444619Z bae90a3284fe: Download complete
+2026-12-28T00:16:50.9449945Z 2189c7097eed: Verifying Checksum
+2026-12-28T00:16:50.9452161Z 2189c7097eed: Download complete
+2026-12-28T00:16:51.2426164Z 457ef333867d: Verifying Checksum
+2026-12-28T00:16:51.2428052Z 457ef333867d: Download complete
+2026-12-28T00:16:51.8510751Z 95e67d9a68c4: Pull complete
+2026-12-28T00:16:52.2290031Z 0347c1bf629e: Pull complete
+2026-12-28T00:16:52.4016337Z 1ad96e3d26bb: Pull complete
+2026-12-28T00:16:52.4380593Z dac87e3a267d: Pull complete
+2026-12-28T00:16:52.7581297Z 3bf7f1cb790c: Pull complete
+2026-12-28T00:16:52.8160906Z d80ce70e3038: Pull complete
+2026-12-28T00:16:52.8253135Z fb4ee8d51eaf: Pull complete
+2026-12-28T00:16:52.8345591Z 46f3d694b4cd: Pull complete
+2026-12-28T00:16:56.2683003Z 457ef333867d: Pull complete
+2026-12-28T00:16:56.2804217Z 7180a4f6598d: Pull complete
+2026-12-28T00:16:56.2903063Z c00221385dfd: Pull complete
+2026-12-28T00:16:56.3016091Z bae90a3284fe: Pull complete
+2026-12-28T00:16:56.3118620Z 2189c7097eed: Pull complete
+2026-12-28T00:16:56.3156916Z Digest: sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+2026-12-28T00:16:56.3170369Z Status: Downloaded newer image for postgres:16
+2026-12-28T00:16:56.3180764Z docker.io/library/postgres:16
+2026-12-28T00:16:56.3268329Z ##[command]/usr/bin/docker create --name 085eee93e43b415a9350d5e376c8804b_postgres16_8d6ceb --label 8bff1c --network github_network_a2fa583e16b44bfb8bee9ad072a3e2c2 --network-alias postgres -p 5432:5432 --health-cmd="pg_isready -U postgres -d creative_indexer" --health-interval=5s --health-timeout=5s --health-retries=10 -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=postgres" -e "POSTGRES_DB=creative_indexer" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-28T00:16:56.3572090Z 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:56.3600825Z ##[command]/usr/bin/docker start 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:56.6002428Z 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:56.6030692Z ##[command]/usr/bin/docker ps --all --filter id=4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-28T00:16:56.6195946Z 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9 Up Less than a second (health: starting)
+2026-12-28T00:16:56.6222956Z ##[command]/usr/bin/docker port 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:56.6408064Z 5432/tcp -> 0.0.0.0:5432
+2026-12-28T00:16:56.6409092Z 5432/tcp -> [::]:5432
+2026-12-28T00:16:56.6480610Z ##[endgroup]
+2026-12-28T00:16:56.6494074Z ##[group]Waiting for all services to be ready
+2026-12-28T00:16:56.6509341Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:56.6672908Z starting
+2026-12-28T00:16:56.6699534Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-28T00:16:58.6691335Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:16:58.6851151Z starting
+2026-12-28T00:16:58.6918895Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-28T00:17:02.9625143Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:17:02.9772278Z healthy
+2026-12-28T00:17:02.9806088Z postgres service is healthy.
+2026-12-28T00:17:02.9806952Z ##[endgroup]
+2026-12-28T00:17:03.0117994Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-28T00:17:03.0118775Z with:
+2026-12-28T00:17:03.0119026Z   ref: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:03.0119343Z   persist-credentials: false
+2026-12-28T00:17:03.0119667Z   sparse-checkout: contracts
+creative-indexer
+
+2026-12-28T00:17:03.0119991Z   repository: abvhiael/420-integrated-v0.1
+2026-12-28T00:17:03.0122677Z   token: ***
+2026-12-28T00:17:03.0122887Z   ssh-strict: true
+2026-12-28T00:17:03.0123094Z   ssh-user: git
+2026-12-28T00:17:03.0123284Z   clean: true
+2026-12-28T00:17:03.0123493Z   sparse-checkout-cone-mode: true
+2026-12-28T00:17:03.0123758Z   fetch-depth: 1
+2026-12-28T00:17:03.0123969Z   fetch-tags: false
+2026-12-28T00:17:03.0124181Z   show-progress: true
+2026-12-28T00:17:03.0124404Z   lfs: false
+2026-12-28T00:17:03.0124597Z   submodules: false
+2026-12-28T00:17:03.0125034Z   set-safe-directory: true
+2026-12-28T00:17:03.0125291Z   allow-unsafe-pr-checkout: false
+2026-12-28T00:17:03.0125894Z env:
+2026-12-28T00:17:03.0126134Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:03.0126440Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:17:03.0126665Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:17:03.0126907Z ##[endgroup]
+2026-12-28T00:17:03.3013587Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-28T00:17:03.3015881Z ##[group]Getting Git version info
+2026-12-28T00:17:03.3016628Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-28T00:17:03.3017481Z [command]/usr/bin/git version
+2026-12-28T00:17:03.3137926Z git version 2.56.1
+2026-12-28T00:17:03.3194476Z ##[endgroup]
+2026-12-28T00:17:03.3208582Z Temporarily overriding HOME='/home/runner/work/_temp/3eba29f2-e099-42d8-b68c-52dd0281825f' before making global git config changes
+2026-12-28T00:17:03.3210095Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:17:03.3216503Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:17:03.3277882Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-28T00:17:03.3282441Z ##[group]Determining repository object format
+2026-12-28T00:17:03.3284436Z ##[endgroup]
+2026-12-28T00:17:03.3285613Z ##[group]Initializing the repository
+2026-12-28T00:17:03.3291596Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:17:03.3426268Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T00:17:03.3445959Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T00:17:03.3448286Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T00:17:03.3449235Z hint: call:
+2026-12-28T00:17:03.3449823Z hint:
+2026-12-28T00:17:03.3450288Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T00:17:03.3450770Z hint:
+2026-12-28T00:17:03.3451353Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T00:17:03.3452131Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T00:17:03.3452659Z hint:
+2026-12-28T00:17:03.3453117Z hint: 	git branch -m <name>
+2026-12-28T00:17:03.3453593Z hint:
+2026-12-28T00:17:03.3454060Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T00:17:03.3455196Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-28T00:17:03.3457037Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-28T00:17:03.3533350Z ##[endgroup]
+2026-12-28T00:17:03.3534160Z ##[group]Disabling automatic garbage collection
+2026-12-28T00:17:03.3539617Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T00:17:03.3580826Z ##[endgroup]
+2026-12-28T00:17:03.3581795Z ##[group]Setting up auth
+2026-12-28T00:17:03.3582336Z Removing SSH command configuration
+2026-12-28T00:17:03.3589947Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:17:03.3635043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:17:03.4057423Z Removing HTTP extra header
+2026-12-28T00:17:03.4065364Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:17:03.4121539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:17:03.4374141Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:17:03.4380712Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:17:03.4431790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:17:03.4693120Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T00:17:03.4748683Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:03.4796490Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:03.4845046Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:03.4891929Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:03.4936613Z ##[endgroup]
+2026-12-28T00:17:03.4937021Z ##[group]Fetching the repository
+2026-12-28T00:17:03.4943818Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:03.9548552Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-28T00:17:03.9549379Z  * branch            6687b5446405affe6c2e666309e7872a819490b2 -> FETCH_HEAD
+2026-12-28T00:17:03.9561458Z [command]/usr/bin/git rev-parse --verify --quiet 6687b5446405affe6c2e666309e7872a819490b2^{object}
+2026-12-28T00:17:03.9603693Z 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:03.9609449Z ##[endgroup]
+2026-12-28T00:17:03.9610147Z ##[group]Determining the checkout info
+2026-12-28T00:17:03.9610924Z ##[endgroup]
+2026-12-28T00:17:03.9611564Z ##[group]Setting up sparse checkout
+2026-12-28T00:17:03.9616709Z [command]/usr/bin/git sparse-checkout set contracts creative-indexer
+2026-12-28T00:17:03.9699304Z ##[endgroup]
+2026-12-28T00:17:03.9699893Z ##[group]Checking out the ref
+2026-12-28T00:17:03.9704243Z [command]/usr/bin/git checkout --progress --force 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:05.2495939Z Updating files:   0% (1/2772)
+2026-12-28T00:17:05.2506502Z Updating files:   1% (28/2772)
+2026-12-28T00:17:05.2531251Z Updating files:   2% (56/2772)
+2026-12-28T00:17:05.2569988Z Updating files:   3% (84/2772)
+2026-12-28T00:17:05.2583956Z Updating files:   4% (111/2772)
+2026-12-28T00:17:05.2595092Z Updating files:   5% (139/2772)
+2026-12-28T00:17:05.2612396Z Updating files:   6% (167/2772)
+2026-12-28T00:17:05.2626514Z Updating files:   7% (195/2772)
+2026-12-28T00:17:05.2640114Z Updating files:   8% (222/2772)
+2026-12-28T00:17:05.2657865Z Updating files:   9% (250/2772)
+2026-12-28T00:17:05.2671401Z Updating files:  10% (278/2772)
+2026-12-28T00:17:05.2688295Z Updating files:  11% (305/2772)
+2026-12-28T00:17:05.2704554Z Updating files:  12% (333/2772)
+2026-12-28T00:17:05.2735075Z Updating files:  13% (361/2772)
+2026-12-28T00:17:05.2750817Z Updating files:  14% (389/2772)
+2026-12-28T00:17:05.2766874Z Updating files:  15% (416/2772)
+2026-12-28T00:17:05.2781531Z Updating files:  16% (444/2772)
+2026-12-28T00:17:05.2797808Z Updating files:  17% (472/2772)
+2026-12-28T00:17:05.2816795Z Updating files:  18% (499/2772)
+2026-12-28T00:17:05.2836387Z Updating files:  19% (527/2772)
+2026-12-28T00:17:05.2855043Z Updating files:  20% (555/2772)
+2026-12-28T00:17:05.2872083Z Updating files:  21% (583/2772)
+2026-12-28T00:17:05.2888635Z Updating files:  22% (610/2772)
+2026-12-28T00:17:05.2906288Z Updating files:  23% (638/2772)
+2026-12-28T00:17:05.2921319Z Updating files:  24% (666/2772)
+2026-12-28T00:17:05.2938060Z Updating files:  25% (693/2772)
+2026-12-28T00:17:05.2956191Z Updating files:  26% (721/2772)
+2026-12-28T00:17:05.2973871Z Updating files:  27% (749/2772)
+2026-12-28T00:17:05.2990905Z Updating files:  28% (777/2772)
+2026-12-28T00:17:05.3011071Z Updating files:  29% (804/2772)
+2026-12-28T00:17:05.3029454Z Updating files:  30% (832/2772)
+2026-12-28T00:17:05.3047872Z Updating files:  31% (860/2772)
+2026-12-28T00:17:05.3062108Z Updating files:  32% (888/2772)
+2026-12-28T00:17:05.3078867Z Updating files:  33% (915/2772)
+2026-12-28T00:17:05.3095697Z Updating files:  34% (943/2772)
+2026-12-28T00:17:05.3112440Z Updating files:  35% (971/2772)
+2026-12-28T00:17:05.3128885Z Updating files:  36% (998/2772)
+2026-12-28T00:17:05.3141276Z Updating files:  37% (1026/2772)
+2026-12-28T00:17:05.3151384Z Updating files:  38% (1054/2772)
+2026-12-28T00:17:05.3161819Z Updating files:  39% (1082/2772)
+2026-12-28T00:17:05.3175991Z Updating files:  40% (1109/2772)
+2026-12-28T00:17:05.3191374Z Updating files:  41% (1137/2772)
+2026-12-28T00:17:05.3213908Z Updating files:  42% (1165/2772)
+2026-12-28T00:17:05.3236664Z Updating files:  43% (1192/2772)
+2026-12-28T00:17:05.3250265Z Updating files:  44% (1220/2772)
+2026-12-28T00:17:05.3264480Z Updating files:  45% (1248/2772)
+2026-12-28T00:17:05.3280012Z Updating files:  46% (1276/2772)
+2026-12-28T00:17:05.3298017Z Updating files:  47% (1303/2772)
+2026-12-28T00:17:05.3318335Z Updating files:  48% (1331/2772)
+2026-12-28T00:17:05.3337110Z Updating files:  49% (1359/2772)
+2026-12-28T00:17:05.3356635Z Updating files:  50% (1386/2772)
+2026-12-28T00:17:05.3377111Z Updating files:  51% (1414/2772)
+2026-12-28T00:17:05.3393746Z Updating files:  52% (1442/2772)
+2026-12-28T00:17:05.3409663Z Updating files:  53% (1470/2772)
+2026-12-28T00:17:05.3437371Z Updating files:  54% (1497/2772)
+2026-12-28T00:17:05.3461815Z Updating files:  55% (1525/2772)
+2026-12-28T00:17:05.3489927Z Updating files:  56% (1553/2772)
+2026-12-28T00:17:05.3511972Z Updating files:  57% (1581/2772)
+2026-12-28T00:17:05.3531519Z Updating files:  58% (1608/2772)
+2026-12-28T00:17:05.3550104Z Updating files:  59% (1636/2772)
+2026-12-28T00:17:05.3571759Z Updating files:  60% (1664/2772)
+2026-12-28T00:17:05.3593446Z Updating files:  61% (1691/2772)
+2026-12-28T00:17:05.3610456Z Updating files:  62% (1719/2772)
+2026-12-28T00:17:05.3628736Z Updating files:  63% (1747/2772)
+2026-12-28T00:17:05.3648762Z Updating files:  64% (1775/2772)
+2026-12-28T00:17:05.3667619Z Updating files:  65% (1802/2772)
+2026-12-28T00:17:05.3685522Z Updating files:  66% (1830/2772)
+2026-12-28T00:17:05.3701781Z Updating files:  67% (1858/2772)
+2026-12-28T00:17:05.3721751Z Updating files:  68% (1885/2772)
+2026-12-28T00:17:05.4155744Z Updating files:  69% (1913/2772)
+2026-12-28T00:17:05.4165736Z Updating files:  70% (1941/2772)
+2026-12-28T00:17:05.4175290Z Updating files:  71% (1969/2772)
+2026-12-28T00:17:05.4185470Z Updating files:  72% (1996/2772)
+2026-12-28T00:17:05.4220273Z Updating files:  73% (2024/2772)
+2026-12-28T00:17:05.4233405Z Updating files:  74% (2052/2772)
+2026-12-28T00:17:05.4269181Z Updating files:  75% (2079/2772)
+2026-12-28T00:17:05.4290160Z Updating files:  76% (2107/2772)
+2026-12-28T00:17:05.4307923Z Updating files:  77% (2135/2772)
+2026-12-28T00:17:05.4324646Z Updating files:  78% (2163/2772)
+2026-12-28T00:17:05.4338311Z Updating files:  79% (2190/2772)
+2026-12-28T00:17:05.4364904Z Updating files:  80% (2218/2772)
+2026-12-28T00:17:05.4394360Z Updating files:  81% (2246/2772)
+2026-12-28T00:17:05.4402008Z Updating files:  82% (2274/2772)
+2026-12-28T00:17:05.4410919Z Updating files:  83% (2301/2772)
+2026-12-28T00:17:05.4433245Z Updating files:  84% (2329/2772)
+2026-12-28T00:17:05.4463605Z Updating files:  85% (2357/2772)
+2026-12-28T00:17:05.4493989Z Updating files:  86% (2384/2772)
+2026-12-28T00:17:05.4583062Z Updating files:  87% (2412/2772)
+2026-12-28T00:17:05.4599944Z Updating files:  88% (2440/2772)
+2026-12-28T00:17:05.4700294Z Updating files:  89% (2468/2772)
+2026-12-28T00:17:05.4766432Z Updating files:  90% (2495/2772)
+2026-12-28T00:17:05.4843292Z Updating files:  91% (2523/2772)
+2026-12-28T00:17:05.4937625Z Updating files:  92% (2551/2772)
+2026-12-28T00:17:05.4977998Z Updating files:  93% (2578/2772)
+2026-12-28T00:17:05.4999306Z Updating files:  94% (2606/2772)
+2026-12-28T00:17:05.5018939Z Updating files:  95% (2634/2772)
+2026-12-28T00:17:05.5038835Z Updating files:  96% (2662/2772)
+2026-12-28T00:17:05.5061297Z Updating files:  97% (2689/2772)
+2026-12-28T00:17:05.5089009Z Updating files:  98% (2717/2772)
+2026-12-28T00:17:05.5106759Z Updating files:  99% (2745/2772)
+2026-12-28T00:17:05.5107312Z Updating files: 100% (2772/2772)
+2026-12-28T00:17:05.5107730Z Updating files: 100% (2772/2772), done.
+2026-12-28T00:17:05.5332918Z Note: switching to '6687b5446405affe6c2e666309e7872a819490b2'.
+2026-12-28T00:17:05.5333265Z 
+2026-12-28T00:17:05.5333478Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-28T00:17:05.5334330Z changes and commit them, and you can discard any commits you make in this
+2026-12-28T00:17:05.5335431Z state without impacting any branches by switching back to a branch.
+2026-12-28T00:17:05.5335930Z 
+2026-12-28T00:17:05.5336307Z If you want to create a new branch to retain commits you create, you may
+2026-12-28T00:17:05.5337094Z do so (now or later) by using -c with the switch command. Example:
+2026-12-28T00:17:05.5337490Z 
+2026-12-28T00:17:05.5337661Z   git switch -c <new-branch-name>
+2026-12-28T00:17:05.5337950Z 
+2026-12-28T00:17:05.5338407Z Or undo this operation with:
+2026-12-28T00:17:05.5338673Z 
+2026-12-28T00:17:05.5338811Z   git switch -
+2026-12-28T00:17:05.5339012Z 
+2026-12-28T00:17:05.5339334Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-28T00:17:05.5339810Z 
+2026-12-28T00:17:05.5340166Z HEAD is now at 6687b54 HZ-R05: correct reserved Solidity identifier in allocation test
+2026-12-28T00:17:05.5358626Z ##[endgroup]
+2026-12-28T00:17:05.5425230Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T00:17:05.5473925Z 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:05.5485545Z ##[group]Removing auth
+2026-12-28T00:17:05.5486007Z Removing SSH command configuration
+2026-12-28T00:17:05.5490798Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:17:05.5541101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:17:05.5840479Z Removing HTTP extra header
+2026-12-28T00:17:05.5845411Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:17:05.5897520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:17:05.6192951Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:17:05.6197068Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:17:05.6242346Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-28T00:17:05.6243742Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-28T00:17:05.6244305Z includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:17:05.6244876Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:17:05.6265662Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-28T00:17:05.6299809Z /home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:05.6310655Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-068c121a\-e974\-431c\-b4cd\-c5a4fca242bf\.config
+2026-12-28T00:17:05.6365346Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-28T00:17:05.6403497Z /home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:05.6413816Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-068c121a\-e974\-431c\-b4cd\-c5a4fca242bf\.config
+2026-12-28T00:17:05.6480647Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:17:05.6531806Z /github/runner_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:05.6541276Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-068c121a\-e974\-431c\-b4cd\-c5a4fca242bf\.config
+2026-12-28T00:17:05.6594003Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:17:05.6633762Z /github/runner_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config
+2026-12-28T00:17:05.6641897Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-068c121a\-e974\-431c\-b4cd\-c5a4fca242bf\.config
+2026-12-28T00:17:05.6694128Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:17:05.6999250Z Removing credentials config '/home/runner/work/_temp/git-credentials-068c121a-e974-431c-b4cd-c5a4fca242bf.config'
+2026-12-28T00:17:05.7009966Z ##[endgroup]
+2026-12-28T00:17:05.7253979Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-28T00:17:05.7254308Z with:
+2026-12-28T00:17:05.7254491Z   version: v1.5.1
+2026-12-28T00:17:05.7254941Z   network: ethereum
+2026-12-28T00:17:05.7255156Z   cache: true
+2026-12-28T00:17:05.7255431Z   cache-key: contracts-2c5022ab6125198fa0e95b2650cf950eff8d99a4
+2026-12-28T00:17:05.7255793Z   cache-restore-keys: contracts-
+2026-12-28T00:17:05.7256026Z env:
+2026-12-28T00:17:05.7256241Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:05.7256534Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:17:05.7256747Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:17:05.7256988Z ##[endgroup]
+2026-12-28T00:17:05.8637566Z Installing Foundry (version: v1.5.1)
+2026-12-28T00:17:05.8641223Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-28T00:17:05.9031981Z Running foundryup installer...
+2026-12-28T00:17:06.3488623Z Running: foundryup --install 1.5.1
+2026-12-28T00:17:07.9139583Z Added /home/runner/.foundry/bin to PATH
+2026-12-28T00:17:07.9141309Z Primary key: linux-foundry-chain-fork-contracts-2c5022ab6125198fa0e95b2650cf950eff8d99a4
+2026-12-28T00:17:07.9147789Z Restore keys: linux-foundry-chain-fork-contracts-
+2026-12-28T00:17:08.0105877Z Cache not found
+2026-12-28T00:17:08.0106264Z Running: forge --version
+2026-12-28T00:17:08.0178430Z forge Version: 1.5.1-v1.5.1
+2026-12-28T00:17:08.0178981Z Commit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2
+2026-12-28T00:17:08.0179589Z Build Timestamp: 2025-12-19T14:07:55.455914129Z (1766153275)
+2026-12-28T00:17:08.0180138Z Build Profile: maxperf
+2026-12-28T00:17:08.0186034Z Running: cast --version
+2026-12-28T00:17:08.0256894Z cast Version: 1.5.1-v1.5.1
+2026-12-28T00:17:08.0257473Z Commit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2
+2026-12-28T00:17:08.0258092Z Build Timestamp: 2025-12-19T14:07:55.455914129Z (1766153275)
+2026-12-28T00:17:08.0258626Z Build Profile: maxperf
+2026-12-28T00:17:08.0262716Z Running: anvil --version
+2026-12-28T00:17:08.0309414Z anvil Version: 1.5.1-v1.5.1
+2026-12-28T00:17:08.0340163Z Commit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2
+2026-12-28T00:17:08.0340821Z Build Timestamp: 2025-12-19T14:07:55.455914129Z (1766153275)
+2026-12-28T00:17:08.0341363Z Build Profile: maxperf
+2026-12-28T00:17:08.0341749Z Running: chisel --version
+2026-12-28T00:17:08.0368717Z chisel Version: 1.5.1-v1.5.1
+2026-12-28T00:17:08.0369230Z Commit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2
+2026-12-28T00:17:08.0369764Z Build Timestamp: 2025-12-19T14:07:55.455914129Z (1766153275)
+2026-12-28T00:17:08.0370116Z Build Profile: maxperf
+2026-12-28T00:17:08.0521436Z ##[group]Run set -euo pipefail
+2026-12-28T00:17:08.0521830Z [36;1mset -euo pipefail[0m
+2026-12-28T00:17:08.0522153Z [36;1mtest "$(git rev-parse HEAD)" = "$CANDIDATE"[0m
+2026-12-28T00:17:08.0522610Z [36;1mmkdir -p /tmp/hz-r05-evidence /tmp/hz-r05-project/artifacts/contracts[0m
+2026-12-28T00:17:08.0523098Z [36;1mprintf '%s\n' "$CANDIDATE" > /tmp/hz-r05-evidence/SOURCE[0m
+2026-12-28T00:17:08.0523511Z [36;1mforge --version > /tmp/hz-r05-evidence/FOUNDRY[0m
+2026-12-28T00:17:08.0523831Z [36;1mpython3 - <<'PY'[0m
+2026-12-28T00:17:08.0524102Z [36;1mimport pathlib, shutil, re, json, hashlib[0m
+2026-12-28T00:17:08.0524420Z [36;1mroot=pathlib.Path.cwd()[0m
+2026-12-28T00:17:08.0525009Z [36;1mbase=root/"contracts"[0m
+2026-12-28T00:17:08.0525362Z [36;1mdest=pathlib.Path("/tmp/hz-r05-project/contracts")[0m
+2026-12-28T00:17:08.0525750Z [36;1mdest.mkdir(parents=True,exist_ok=True)[0m
+2026-12-28T00:17:08.0526746Z [36;1mtests=["CreativeKernel420","CreativeKernelAcceptance420","CreativeRegistryDeployment420","PlaybackAccounting420","StreamingSettlementEpoch420","StreamingRevenueAllocator420","StreamingRoyaltySettlement420"][0m
+2026-12-28T00:17:08.0527865Z [36;1mvisited=set()[0m
+2026-12-28T00:17:08.0528087Z [36;1mdef visit(p):[0m
+2026-12-28T00:17:08.0528315Z [36;1m    p=p.resolve()[0m
+2026-12-28T00:17:08.0528556Z [36;1m    if p in visited:return[0m
+2026-12-28T00:17:08.0528877Z [36;1m    assert p.is_relative_to(base) and p.is_file(),p[0m
+2026-12-28T00:17:08.0529211Z [36;1m    visited.add(p)[0m
+2026-12-28T00:17:08.0529459Z [36;1m    out=dest/p.relative_to(base)[0m
+2026-12-28T00:17:08.0529785Z [36;1m    out.parent.mkdir(parents=True,exist_ok=True)[0m
+2026-12-28T00:17:08.0530112Z [36;1m    shutil.copyfile(p,out)[0m
+2026-12-28T00:17:08.0530546Z [36;1m    for spec in re.findall(r'\bimport\s+(?:[^;]*?\bfrom\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):[0m
+2026-12-28T00:17:08.0531030Z [36;1m        assert spec.startswith("."),(p,spec)[0m
+2026-12-28T00:17:08.0531343Z [36;1m        visit(p.parent/spec)[0m
+2026-12-28T00:17:08.0531669Z [36;1mfor name in tests:visit(base/"test"/(name+".t.sol"))[0m
+2026-12-28T00:17:08.0532232Z [36;1mfor name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))[0m
+2026-12-28T00:17:08.0532825Z [36;1mshutil.copyfile(base/"foundry.toml",dest/"foundry.toml")[0m
+2026-12-28T00:17:08.0533188Z [36;1m(dest/"config").mkdir()[0m
+2026-12-28T00:17:08.0533619Z [36;1mfor name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):[0m
+2026-12-28T00:17:08.0534159Z [36;1m    shutil.copyfile(base/"config"/name,dest/"config"/name)[0m
+2026-12-28T00:17:08.0535407Z [36;1mpathlib.Path("/tmp/hz-r05-evidence/closure.json").write_text(json.dumps({"sourceFiles":[{"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(visited)],"testFiles":tests},indent=2)+"\n")[0m
+2026-12-28T00:17:08.0536345Z [36;1mPY[0m
+2026-12-28T00:17:08.0585594Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:17:08.0585863Z env:
+2026-12-28T00:17:08.0586101Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:08.0586420Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:17:08.0586647Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:17:08.0586889Z ##[endgroup]
+2026-12-28T00:17:08.1399834Z ##[group]Run set -euo pipefail
+2026-12-28T00:17:08.1400176Z [36;1mset -euo pipefail[0m
+2026-12-28T00:17:08.1400543Z [36;1mforge test -vv 2>&1 | tee /tmp/hz-r05-evidence/contracts-tests.log[0m
+2026-12-28T00:17:08.1444954Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:17:08.1445218Z env:
+2026-12-28T00:17:08.1445457Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:17:08.1445775Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:17:08.1446003Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:17:08.1446247Z ##[endgroup]
+2026-12-28T00:17:08.4041532Z Compiling 40 files with Solc 0.8.24
+2026-12-28T00:18:54.3546015Z Solc 0.8.24 finished in 105.95s
+2026-12-28T00:18:54.3687786Z Compiler run successful with warnings:
+2026-12-28T00:18:54.3688357Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3688876Z   --> src/creative/core/CreatorProfileRegistry420.sol:31:9:
+2026-12-28T00:18:54.3689244Z    |
+2026-12-28T00:18:54.3689577Z 31 |         CreatorProfile420 storage profile = _requireProfile(id);
+2026-12-28T00:18:54.3689970Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3690260Z Note: The other declaration is here:
+2026-12-28T00:18:54.3690603Z   --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+2026-12-28T00:18:54.3690929Z    |
+2026-12-28T00:18:54.3691302Z 63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+2026-12-28T00:18:54.3692006Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3692588Z 
+2026-12-28T00:18:54.3692965Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3693799Z   --> src/creative/core/CreatorProfileRegistry420.sol:41:9:
+2026-12-28T00:18:54.3694341Z    |
+2026-12-28T00:18:54.3695035Z 41 |         CreatorProfile420 storage profile = _requireProfile(id);
+2026-12-28T00:18:54.3696051Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3696459Z Note: The other declaration is here:
+2026-12-28T00:18:54.3696799Z   --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+2026-12-28T00:18:54.3697128Z    |
+2026-12-28T00:18:54.3697563Z 63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+2026-12-28T00:18:54.3698155Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3698464Z 
+2026-12-28T00:18:54.3698662Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3699120Z   --> src/creative/core/CreatorProfileRegistry420.sol:48:9:
+2026-12-28T00:18:54.3699450Z    |
+2026-12-28T00:18:54.3699811Z 48 |         CreatorProfile420 storage profile = _requireProfile(CreatorId.unwrap(creatorId));
+2026-12-28T00:18:54.3700296Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3700583Z Note: The other declaration is here:
+2026-12-28T00:18:54.3700929Z   --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+2026-12-28T00:18:54.3701255Z    |
+2026-12-28T00:18:54.3701623Z 63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+2026-12-28T00:18:54.3702194Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3702496Z 
+2026-12-28T00:18:54.3702701Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3703172Z   --> src/creative/core/CreatorProfileRegistry420.sol:59:9:
+2026-12-28T00:18:54.3703494Z    |
+2026-12-28T00:18:54.3703845Z 59 |         CreatorProfile420 storage profile = _profiles[CreatorId.unwrap(creatorId)];
+2026-12-28T00:18:54.3704281Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3704570Z Note: The other declaration is here:
+2026-12-28T00:18:54.3705299Z   --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+2026-12-28T00:18:54.3705619Z    |
+2026-12-28T00:18:54.3705977Z 63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+2026-12-28T00:18:54.3706801Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3707106Z 
+2026-12-28T00:18:54.3707297Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3707732Z   --> src/creative/core/CreatorProfileRegistry420.sol:68:65:
+2026-12-28T00:18:54.3708052Z    |
+2026-12-28T00:18:54.3708436Z 68 |     function _requireProfile(uint256 id) internal view returns (CreatorProfile420 storage profile) {
+2026-12-28T00:18:54.3708970Z    |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3709614Z Note: The other declaration is here:
+2026-12-28T00:18:54.3710270Z   --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+2026-12-28T00:18:54.3710752Z    |
+2026-12-28T00:18:54.3711120Z 63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+2026-12-28T00:18:54.3711691Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3711970Z 
+2026-12-28T00:18:54.3712158Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3712555Z   --> src/creative/music/WorkRegistry420.sol:84:9:
+2026-12-28T00:18:54.3712835Z    |
+2026-12-28T00:18:54.3713068Z 84 |         Work420 storage work = _requireWork(id);
+2026-12-28T00:18:54.3713349Z    |         ^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3713585Z Note: The other declaration is here:
+2026-12-28T00:18:54.3713871Z    --> src/creative/music/WorkRegistry420.sol:111:5:
+2026-12-28T00:18:54.3714149Z     |
+2026-12-28T00:18:54.3714459Z 111 |     function work(WorkId workId) external view returns (Work420 memory) {
+2026-12-28T00:18:54.3715194Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3715474Z 
+2026-12-28T00:18:54.3715664Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3716267Z   --> src/creative/music/WorkRegistry420.sol:96:9:
+2026-12-28T00:18:54.3716547Z    |
+2026-12-28T00:18:54.3716798Z 96 |         Work420 storage work = _requireWork(WorkId.unwrap(workId));
+2026-12-28T00:18:54.3717134Z    |         ^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3717373Z Note: The other declaration is here:
+2026-12-28T00:18:54.3717658Z    --> src/creative/music/WorkRegistry420.sol:111:5:
+2026-12-28T00:18:54.3717964Z     |
+2026-12-28T00:18:54.3718243Z 111 |     function work(WorkId workId) external view returns (Work420 memory) {
+2026-12-28T00:18:54.3718705Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3718977Z 
+2026-12-28T00:18:54.3719160Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3719580Z   --> src/creative/rights/ContributorRegistry420.sol:77:9:
+2026-12-28T00:18:54.3719904Z    |
+2026-12-28T00:18:54.3720123Z 77 |         Credit storage credit = _credits[creditId];
+2026-12-28T00:18:54.3720411Z    |         ^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3720653Z Note: The other declaration is here:
+2026-12-28T00:18:54.3720958Z   --> src/creative/rights/ContributorRegistry420.sol:96:5:
+2026-12-28T00:18:54.3721254Z    |
+2026-12-28T00:18:54.3721542Z 96 |     function credit(bytes32 creditId) external view returns (Credit memory) {
+2026-12-28T00:18:54.3722029Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3722314Z 
+2026-12-28T00:18:54.3722495Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3722911Z    --> src/creative/rights/LicenseRegistry420.sol:139:9:
+2026-12-28T00:18:54.3723194Z     |
+2026-12-28T00:18:54.3723414Z 139 |         LicenseOffer storage offer = _offers[offerId];
+2026-12-28T00:18:54.3723713Z     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3723962Z Note: The other declaration is here:
+2026-12-28T00:18:54.3724255Z    --> src/creative/rights/LicenseRegistry420.sol:221:5:
+2026-12-28T00:18:54.3724544Z     |
+2026-12-28T00:18:54.3726876Z 221 |     function offer(uint256 offerId) external view returns (LicenseOffer memory) {
+2026-12-28T00:18:54.3727773Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3728225Z 
+2026-12-28T00:18:54.3728526Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3729254Z   --> src/creative/economics/RoyaltyScheduleRegistry420.sol:17:9:
+2026-12-28T00:18:54.3729771Z    |
+2026-12-28T00:18:54.3730168Z 17 |         RoyaltySchedule420 calldata schedule
+2026-12-28T00:18:54.3730818Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3731376Z Note: The other declaration is here:
+2026-12-28T00:18:54.3731993Z   --> src/creative/economics/RoyaltyScheduleRegistry420.sol:31:5:
+2026-12-28T00:18:54.3732596Z    |
+2026-12-28T00:18:54.3732904Z 31 |     function schedule(
+2026-12-28T00:18:54.3733495Z    |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3733996Z 
+2026-12-28T00:18:54.3734339Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3735228Z   --> src/creative/economics/RoyaltyVault420.sol:66:9:
+2026-12-28T00:18:54.3735732Z    |
+2026-12-28T00:18:54.3736115Z 66 |         PoolState storage pool = _pools[assetKey];
+2026-12-28T00:18:54.3736623Z    |         ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3737053Z Note: The other declaration is here:
+2026-12-28T00:18:54.3737629Z    --> src/creative/economics/RoyaltyVault420.sol:127:5:
+2026-12-28T00:18:54.3738148Z     |
+2026-12-28T00:18:54.3738850Z 127 |     function pool(bytes32 assetKey) external view returns (PoolState memory) { return _pools[assetKey]; }
+2026-12-28T00:18:54.3739842Z     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3740316Z 
+2026-12-28T00:18:54.3740651Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3741900Z   --> src/creative/media/MediaManifestRegistry420.sol:79:9:
+2026-12-28T00:18:54.3742426Z    |
+2026-12-28T00:18:54.3742861Z 79 |         uint64 revision = _current[rawRecordingId].revision + 1;
+2026-12-28T00:18:54.3743490Z    |         ^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3743899Z Note: The other declaration is here:
+2026-12-28T00:18:54.3744442Z    --> src/creative/media/MediaManifestRegistry420.sol:113:5:
+2026-12-28T00:18:54.3745173Z     |
+2026-12-28T00:18:54.3745935Z 113 |     function revision(RecordingId recordingId, uint64 revision_) external view returns (MediaManifest420 memory) {
+2026-12-28T00:18:54.3747021Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3747592Z 
+2026-12-28T00:18:54.3747925Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3748732Z    --> src/creative/media/StorageSourceRegistry420.sol:107:9:
+2026-12-28T00:18:54.3749265Z     |
+2026-12-28T00:18:54.3749810Z 107 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+2026-12-28T00:18:54.3750498Z     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3750972Z Note: The other declaration is here:
+2026-12-28T00:18:54.3751512Z    --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+2026-12-28T00:18:54.3752065Z     |
+2026-12-28T00:18:54.3752805Z 172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+2026-12-28T00:18:54.3753900Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3754404Z 
+2026-12-28T00:18:54.3755023Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3755792Z    --> src/creative/media/StorageSourceRegistry420.sol:117:9:
+2026-12-28T00:18:54.3756353Z     |
+2026-12-28T00:18:54.3756873Z 117 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+2026-12-28T00:18:54.3757304Z     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3757747Z Note: The other declaration is here:
+2026-12-28T00:18:54.3758083Z    --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+2026-12-28T00:18:54.3758396Z     |
+2026-12-28T00:18:54.3758817Z 172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+2026-12-28T00:18:54.3759427Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3759718Z 
+2026-12-28T00:18:54.3759908Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3760338Z    --> src/creative/media/StorageSourceRegistry420.sol:134:9:
+2026-12-28T00:18:54.3760940Z     |
+2026-12-28T00:18:54.3761450Z 134 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+2026-12-28T00:18:54.3762110Z     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3762489Z Note: The other declaration is here:
+2026-12-28T00:18:54.3762816Z    --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+2026-12-28T00:18:54.3763262Z     |
+2026-12-28T00:18:54.3763800Z 172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+2026-12-28T00:18:54.3764421Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3765064Z 
+2026-12-28T00:18:54.3765417Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-28T00:18:54.3765953Z    --> src/creative/economics/StreamingSettlementEpoch420.sol:117:9:
+2026-12-28T00:18:54.3766310Z     |
+2026-12-28T00:18:54.3766577Z 117 |         SettlementEpoch420 storage epoch = _epochs[settlementId];
+2026-12-28T00:18:54.3766934Z     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:18:54.3767209Z Note: The other declaration is here:
+2026-12-28T00:18:54.3767557Z    --> src/creative/economics/StreamingSettlementEpoch420.sol:126:5:
+2026-12-28T00:18:54.3768111Z     |
+2026-12-28T00:18:54.3768481Z 126 |     function epoch(bytes32 settlementId) external view returns (SettlementEpoch420 memory) {
+2026-12-28T00:18:54.3769057Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3769349Z 
+2026-12-28T00:18:54.3769531Z Warning (2018): Function state mutability can be restricted to view
+2026-12-28T00:18:54.3769912Z    --> test/PlaybackResolver420.t.sol:172:5:
+2026-12-28T00:18:54.3770186Z     |
+2026-12-28T00:18:54.3770439Z 172 |     function testZeroRecordingIdFailsClosed() public {
+2026-12-28T00:18:54.3770867Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-28T00:18:54.3771154Z 
+2026-12-28T00:18:54.3925449Z 
+2026-12-28T00:18:54.3945800Z Ran 7 tests for test/PlaybackAccounting420.t.sol:PlaybackAccounting420Test
+2026-12-28T00:18:54.3995599Z [PASS] testAuthorizedSubmitterBatchesAndAggregatesPlayback() (gas: 481030)
+2026-12-28T00:18:54.4025368Z [PASS] testBatchAndSourceEventReplayRejected() (gas: 499124)
+2026-12-28T00:18:54.4026605Z [PASS] testFraudulentDurationAndConcurrentSessionRejected() (gas: 245462)
+2026-12-28T00:18:54.4027587Z [PASS] testGovernanceControlsSubmittersAndAttestors() (gas: 259739)
+2026-12-28T00:18:54.4028458Z [PASS] testUnauthorizedAndLegacyAggregateRejected() (gas: 22171)
+2026-12-28T00:18:54.4029294Z [PASS] testWithdrawalAfterCompletionBlocksBatch() (gas: 252819)
+2026-12-28T00:18:54.4030123Z [PASS] testWithdrawnReleaseTerminatesQualification() (gas: 244388)
+2026-12-28T00:18:54.4031015Z Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 2.65ms (1.90ms CPU time)
+2026-12-28T00:18:54.4031590Z 
+2026-12-28T00:18:54.4032093Z Ran 8 tests for test/StreamingRoyaltySettlement420.t.sol:StreamingRoyaltySettlement420Test
+2026-12-28T00:18:54.4033105Z [PASS] testCannotRouteBeforeSettlementWasAllocated() (gas: 20514)
+2026-12-28T00:18:54.4033949Z [PASS] testCannotRouteSameRecordingAllocationTwice() (gas: 247783)
+2026-12-28T00:18:54.4035025Z [PASS] testDownstreamRouterFailureRollsBackRouteState() (gas: 197267)
+2026-12-28T00:18:54.4036272Z [PASS] testRequiresExactAllocatedRevenue() (gas: 127553)
+2026-12-28T00:18:54.4037075Z [PASS] testRouteIdIsDeterministicAndRecordingScoped() (gas: 8100)
+2026-12-28T00:18:54.4037895Z [PASS] testRoutesExactAllocationAsStreamRevenue() (gas: 244271)
+2026-12-28T00:18:54.4038749Z [PASS] testZeroAllocationCompletesWithoutPayingRouter() (gas: 138568)
+2026-12-28T00:18:54.4039493Z [PASS] testZeroIdsFailClosed() (gas: 9870)
+2026-12-28T00:18:54.4040590Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 755.76µs (536.56µs CPU time)
+2026-12-28T00:18:54.4041189Z 
+2026-12-28T00:18:54.4041500Z Ran 1 test for test/CreativeKernel420.t.sol:CreativeKernel420Test
+2026-12-28T00:18:54.4042217Z [PASS] testDecision10KernelHappyPath() (gas: 3473147)
+2026-12-28T00:18:54.4042984Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.79ms (2.15ms CPU time)
+2026-12-28T00:18:54.4043622Z 
+2026-12-28T00:18:54.4043957Z Ran 6 tests for test/PlaybackResolver420.t.sol:PlaybackResolver420Test
+2026-12-28T00:18:54.4085559Z [PASS] testAllowsDegradedFallbackSource() (gas: 194557)
+2026-12-28T00:18:54.4095649Z [PASS] testLegacyResolutionAndWithdrawnReleaseRejected() (gas: 13653)
+2026-12-28T00:18:54.4115913Z [PASS] testRejectsSourceWhoseContentDoesNotMatchCanonicalMaster() (gas: 193088)
+2026-12-28T00:18:54.4135886Z [PASS] testRejectsUnavailableSourceEvenIfRegistryReturnsIt() (gas: 193171)
+2026-12-28T00:18:54.4137154Z [PASS] testResolvesCanonicalRecordingToBestPlayableSource() (gas: 194853)
+2026-12-28T00:18:54.4138189Z [PASS] testZeroRecordingIdFailsClosed() (gas: 6103)
+2026-12-28T00:18:54.4139473Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 870.58µs (475.56µs CPU time)
+2026-12-28T00:18:54.4140265Z 
+2026-12-28T00:18:54.4140898Z Ran 1 test for test/CreativeKernelAcceptance420.t.sol:CreativeKernelAcceptance420Test
+2026-12-28T00:18:54.4142830Z [FAIL: `testFail*` has been removed. Consider changing to test_Revert[If|When]_Condition and expecting a revert] testFailedClaimAndUnauthorizedAccountingCannotConsumeFunds() (gas: 0)
+2026-12-28T00:18:54.4145366Z Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.43ms (0.00ns CPU time)
+2026-12-28T00:18:54.4146150Z 
+2026-12-28T00:18:54.4146867Z Ran 1 test for test/CreativeRegistryDeployment420.t.sol:CreativeRegistryTimelock420Test
+2026-12-28T00:18:54.4147998Z [PASS] testRealTimelockDelayAndAuthority() (gas: 1800787)
+2026-12-28T00:18:54.4149200Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 362.82µs (229.25µs CPU time)
+2026-12-28T00:18:56.9550602Z 
+2026-12-28T00:18:56.9551298Z Ran 2 tests for test/CreativeKernelAcceptance420.t.sol:RoyaltyAllocationFuzz420Test
+2026-12-28T00:18:56.9552187Z [PASS] testFuzzGrossConservationOriginal(uint96) (runs: 50000, μ: 8234, ~: 8234)
+2026-12-28T00:18:56.9552819Z [PASS] testFuzzGrossConservationRemix(uint96) (runs: 50000, μ: 8218, ~: 8218)
+2026-12-28T00:18:56.9553366Z Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.57s (4.02s CPU time)
+2026-12-28T00:27:47.8546091Z 
+2026-12-28T00:27:47.8546980Z Ran 7 tests for test/CreativeRegistryDeployment420.t.sol:CreativeRegistryDeployment420Test
+2026-12-28T00:27:47.8548225Z [PASS] invariant_AllModulesRemainBoundToExactManifest() (runs: 2048, calls: 524288, reverts: 0)
+2026-12-28T00:27:47.8548985Z 
+2026-12-28T00:27:47.8551953Z ╭-------------------------+----------+--------+---------+----------╮
+2026-12-28T00:27:47.8552512Z | Contract                | Selector | Calls  | Reverts | Discards |
+2026-12-28T00:27:47.8552872Z +==================================================================+
+2026-12-28T00:27:47.8553261Z | HZR02DiscoveryAdversary | probe    | 524288 | 0       | 0        |
+2026-12-28T00:27:47.8553806Z ╰-------------------------+----------+--------+---------+----------╯
+2026-12-28T00:27:47.8554077Z 
+2026-12-28T00:27:47.8554261Z [PASS] testAll20ModulesAndConstructorBindings() (gas: 484163)
+2026-12-28T00:27:47.8555056Z [PASS] testCanonicalRegistryExplicitApprovalAndDiscovery() (gas: 367379)
+2026-12-28T00:27:47.8556153Z [PASS] testFuzzWrongManifestFailsClosed(bytes32) (runs: 50000, μ: 15731, ~: 15733)
+2026-12-28T00:27:47.8556993Z [PASS] testLifecycleAndHistoricalVersionPreservation() (gas: 859049)
+2026-12-28T00:27:47.8557534Z [PASS] testRegistryRejectsEOAZeroCommitmentAndVersionRollback() (gas: 47482)
+2026-12-28T00:27:47.8558025Z [PASS] testUnauthorizedRegistrationAndWiring() (gas: 165743)
+2026-12-28T00:27:47.8558502Z Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 533.47s (534.47s CPU time)
+2026-12-28T00:27:47.8558835Z 
+2026-12-28T00:27:47.8559101Z Ran 4 tests for test/StreamingSettlementEpoch420.t.sol:StreamingSettlementEpoch420Test
+2026-12-28T00:27:47.8559631Z [PASS] testCommitAndFinalizeExactSealedEpoch() (gas: 235252)
+2026-12-28T00:27:47.8560081Z [PASS] testEpochSettlementAndRevenueReceiptReplay() (gas: 261265)
+2026-12-28T00:27:47.8560519Z [PASS] testRejectUnsealedOrMismatchedPlayback() (gas: 37677)
+2026-12-28T00:27:47.8560884Z [PASS] testSubmitterRevocation() (gas: 11852)
+2026-12-28T00:27:47.8561426Z Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 533.47s (401.38µs CPU time)
+2026-12-28T00:27:47.8561771Z 
+2026-12-28T00:27:47.8562035Z Ran 8 tests for test/StreamingRevenueAllocator420.t.sol:StreamingRevenueAllocator420Test
+2026-12-28T00:27:47.8562644Z [PASS] testAllocatesRevenueByQualifiedListeningAndConservesGross() (gas: 494563)
+2026-12-28T00:27:47.8563239Z [PASS] testAllocationRowsRemainQueryableForIndexerReconciliation() (gas: 492895)
+2026-12-28T00:27:47.8563774Z [PASS] testCanonicalPlaybackAggregateIsAuthoritative() (gas: 250326)
+2026-12-28T00:27:47.8564334Z [PASS] testChunkedAllocationCannotBePoisonedAndConserves101Recordings() (gas: 12656746)
+2026-12-28T00:27:47.8565122Z [PASS] testOmittedPlaybackAggregateFailsConservation() (gas: 249458)
+2026-12-28T00:27:47.8565746Z [PASS] testRecordingIdsMustBeStrictlyAscending() (gas: 243139)
+2026-12-28T00:27:47.8566541Z [PASS] testRequiresFinalizedSettlement() (gas: 178054)
+2026-12-28T00:27:47.8567635Z [PASS] testSettlementCannotAllocateTwice() (gas: 488340)
+2026-12-28T00:27:47.8572097Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 533.47s (8.58ms CPU time)
+2026-12-28T00:27:47.8572426Z 
+2026-12-28T00:27:47.8572707Z Ran 10 test suites in 533.48s (1603.00s CPU time): 44 tests passed, 1 failed, 0 skipped (45 total tests)
+2026-12-28T00:27:47.8589411Z 
+2026-12-28T00:27:47.8589806Z Failing tests:
+2026-12-28T00:27:47.8590568Z Encountered 1 failing test in test/CreativeKernelAcceptance420.t.sol:CreativeKernelAcceptance420Test
+2026-12-28T00:27:47.8591708Z [FAIL: `testFail*` has been removed. Consider changing to test_Revert[If|When]_Condition and expecting a revert] testFailedClaimAndUnauthorizedAccountingCannotConsumeFunds() (gas: 0)
+2026-12-28T00:27:47.8592413Z 
+2026-12-28T00:27:47.8592580Z Encountered a total of 1 failing tests, 44 tests succeeded
+2026-12-28T00:27:47.8592833Z 
+2026-12-28T00:27:47.8593004Z Tip: Run `forge test --rerun` to retry only the 1 failed test
+2026-12-28T00:27:47.8758012Z ##[error]Process completed with exit code 1.
+2026-12-28T00:27:47.8840152Z ##[group]Run set -euo pipefail
+2026-12-28T00:27:47.8840499Z [36;1mset -euo pipefail[0m
+2026-12-28T00:27:47.8840988Z [36;1mgh api repos/abvhiael/420-integrated-v0.1/actions/artifacts/18010240117/zip > /tmp/hz-r05-prior.zip[0m
+2026-12-28T00:27:47.8841812Z [36;1mecho 'a7659e1be94cedd1b86131f72e5198aa3e6ff56e0e3e463d1072c7962900347d  /tmp/hz-r05-prior.zip' | sha256sum -c -[0m
+2026-12-28T00:27:47.8842710Z [36;1munzip -p /tmp/hz-r05-prior.zip creative-kernel-v1.fixture.json > /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json[0m
+2026-12-28T00:27:47.8843709Z [36;1mecho 'c26cfc1ba3497148c4cae4973bcd3fe50cb7acfb0779933426013ef85f4b558c  /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json' | sha256sum -c -[0m
+2026-12-28T00:27:47.8845208Z [36;1mprintf '%s\n' 'Fixture source 6ec345befa2edee283373ec3dd858bf2d5117328, run 52193347467; only the allocator test identifier changed.' > /tmp/hz-r05-evidence/fixture-reuse.txt[0m
+2026-12-28T00:27:47.8887688Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:27:47.8887985Z env:
+2026-12-28T00:27:47.8888225Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:27:47.8888538Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:27:47.8888757Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:27:47.8891592Z   GH_TOKEN: ***
+2026-12-28T00:27:47.8891817Z ##[endgroup]
+2026-12-28T00:27:48.4774446Z /tmp/hz-r05-prior.zip: OK
+2026-12-28T00:27:48.4815801Z /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json: OK
+2026-12-28T00:27:48.4903186Z ##[group]Run actions/setup-node@v4
+2026-12-28T00:27:48.4903501Z with:
+2026-12-28T00:27:48.4903695Z   node-version: 22
+2026-12-28T00:27:48.4903906Z   always-auth: false
+2026-12-28T00:27:48.4904121Z   check-latest: false
+2026-12-28T00:27:48.4906870Z   token: ***
+2026-12-28T00:27:48.4907073Z env:
+2026-12-28T00:27:48.4907298Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:27:48.4907610Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:27:48.4907838Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:27:48.4908102Z ##[endgroup]
+2026-12-28T00:27:48.6491055Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-28T00:27:48.6495844Z (node:5754) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T00:27:48.6497096Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T00:27:48.6499580Z ##[group]Environment details
+2026-12-28T00:27:49.0673723Z node: v22.23.5
+2026-12-28T00:27:49.0674431Z npm: 10.9.9
+2026-12-28T00:27:49.0675388Z yarn: 1.22.22
+2026-12-28T00:27:49.0676201Z ##[endgroup]
+2026-12-28T00:27:49.0824231Z ##[group]Run set -euo pipefail
+2026-12-28T00:27:49.0824540Z [36;1mset -euo pipefail[0m
+2026-12-28T00:27:49.0825163Z [36;1mnode --version > /tmp/hz-r05-evidence/NODE[0m
+2026-12-28T00:27:49.0825804Z [36;1mnpm install --no-audit --no-fund 2>&1 | tee /tmp/hz-r05-evidence/npm-install.log[0m
+2026-12-28T00:27:49.0826385Z [36;1mcp package-lock.json /tmp/hz-r05-evidence/package-lock.json[0m
+2026-12-28T00:27:49.0827050Z [36;1mnpm run build 2>&1 | tee /tmp/hz-r05-evidence/indexer-build.log[0m
+2026-12-28T00:27:49.0827484Z [36;1mnpm test 2>&1 | tee /tmp/hz-r05-evidence/postgres-tests.log[0m
+2026-12-28T00:27:49.0875389Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:27:49.0875636Z env:
+2026-12-28T00:27:49.0875869Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:27:49.0876179Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:27:49.0876398Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:27:49.0876948Z   DATABASE_URL: ***127.0.0.1:5432/creative_indexer
+2026-12-28T00:27:49.0877430Z   CREATIVE_FIXTURE_PATH: /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json
+2026-12-28T00:27:49.0877837Z ##[endgroup]
+2026-12-28T00:27:50.9939179Z 
+2026-12-28T00:27:50.9946484Z added 18 packages in 2s
+2026-12-28T00:27:51.1416826Z 
+2026-12-28T00:27:52.6182633Z > @420/creative-indexer@0.1.0 build
+2026-12-28T00:27:52.6183592Z > tsc -p tsconfig.json && mkdir -p dist/sql && cp sql/*.sql dist/sql/
+2026-12-28T00:27:52.6184134Z 
+2026-12-28T00:27:52.6184189Z 
+2026-12-28T00:27:52.6184518Z > @420/creative-indexer@0.1.0 test
+2026-12-28T00:27:52.6185477Z > node --test --test-concurrency=1 dist/test/*.test.js
+2026-12-28T00:27:52.6185914Z 
+2026-12-28T00:27:52.6690428Z TAP version 13
+2026-12-28T00:27:52.8895873Z # Subtest: HZ-2.3 catalog projection is replay-safe and serves canonical public pages
+2026-12-28T00:27:52.8902877Z ok 1 - HZ-2.3 catalog projection is replay-safe and serves canonical public pages
+2026-12-28T00:27:52.8904466Z   ---
+2026-12-28T00:27:52.8905112Z   duration_ms: 160.6085
+2026-12-28T00:27:52.8905910Z   type: 'test'
+2026-12-28T00:27:52.8906395Z   ...
+2026-12-28T00:27:52.9553304Z # Subtest: HZ-2.3 projection rejects lifecycle-invalid catalog logs
+2026-12-28T00:27:52.9554917Z ok 2 - HZ-2.3 projection rejects lifecycle-invalid catalog logs
+2026-12-28T00:27:52.9555809Z   ---
+2026-12-28T00:27:52.9556037Z   duration_ms: 66.50297
+2026-12-28T00:27:52.9556268Z   type: 'test'
+2026-12-28T00:27:52.9556465Z   ...
+2026-12-28T00:27:53.1485528Z # Subtest: HZ-2.4 discovery is bounded, filterable, deterministic and excludes non-public releases
+2026-12-28T00:27:53.1487022Z ok 3 - HZ-2.4 discovery is bounded, filterable, deterministic and excludes non-public releases
+2026-12-28T00:27:53.1488275Z   ---
+2026-12-28T00:27:53.1488903Z   duration_ms: 116.974701
+2026-12-28T00:27:53.1489340Z   type: 'test'
+2026-12-28T00:27:53.1489674Z   ...
+2026-12-28T00:27:53.4750359Z # Subtest: Decision \#10 projection is idempotent and exactly rebuildable
+2026-12-28T00:27:53.4752503Z ok 4 - Decision \#10 projection is idempotent and exactly rebuildable
+2026-12-28T00:27:53.4753071Z   ---
+2026-12-28T00:27:53.4753304Z   duration_ms: 255.152505
+2026-12-28T00:27:53.4753617Z   type: 'test'
+2026-12-28T00:27:53.4753911Z   ...
+2026-12-28T00:27:53.6502789Z # Subtest: HZ-4.4 projects settlement lifecycle, allocations and royalty routing replay-safely
+2026-12-28T00:27:53.6504139Z ok 5 - HZ-4.4 projects settlement lifecycle, allocations and royalty routing replay-safely
+2026-12-28T00:27:53.6505120Z   ---
+2026-12-28T00:27:53.6505466Z   duration_ms: 103.942361
+2026-12-28T00:27:53.6505854Z   type: 'test'
+2026-12-28T00:27:53.6506215Z   ...
+2026-12-28T00:27:53.7176143Z # Subtest: HZ-4.4 fails closed when allocation projections do not conserve settlement totals
+2026-12-28T00:27:53.7177428Z ok 6 - HZ-4.4 fails closed when allocation projections do not conserve settlement totals
+2026-12-28T00:27:53.7178104Z   ---
+2026-12-28T00:27:53.7178404Z   duration_ms: 67.087799
+2026-12-28T00:27:53.7178745Z   type: 'test'
+2026-12-28T00:27:53.7179113Z   ...
+2026-12-28T00:27:53.8160726Z # Subtest: HZ-R05: independent allocation attempts, zero-value routing, concurrent replay and atomic rollback
+2026-12-28T00:27:53.8162310Z ok 7 - HZ-R05: independent allocation attempts, zero-value routing, concurrent replay and atomic rollback
+2026-12-28T00:27:53.8163151Z   ---
+2026-12-28T00:27:53.8163491Z   duration_ms: 98.115332
+2026-12-28T00:27:53.8163896Z   type: 'test'
+2026-12-28T00:27:53.8164216Z   ...
+2026-12-28T00:27:53.8247848Z 1..7
+2026-12-28T00:27:53.8248305Z # tests 7
+2026-12-28T00:27:53.8248797Z # suites 0
+2026-12-28T00:27:53.8249223Z # pass 7
+2026-12-28T00:27:53.8249951Z # fail 0
+2026-12-28T00:27:53.8250595Z # cancelled 0
+2026-12-28T00:27:53.8251178Z # skipped 0
+2026-12-28T00:27:53.8251811Z # todo 0
+2026-12-28T00:27:53.8252403Z # duration_ms 1171.478035
+2026-12-28T00:27:53.8406820Z ##[group]Run cd /tmp/hz-r05-evidence
+2026-12-28T00:27:53.8407181Z [36;1mcd /tmp/hz-r05-evidence[0m
+2026-12-28T00:27:53.8407642Z [36;1mfind . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-28T00:27:53.8408120Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-28T00:27:53.8450727Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:27:53.8450986Z env:
+2026-12-28T00:27:53.8451223Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:27:53.8451551Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:27:53.8451773Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:27:53.8452018Z ##[endgroup]
+2026-12-28T00:27:53.8568863Z ./FOUNDRY: OK
+2026-12-28T00:27:53.8569414Z ./NODE: OK
+2026-12-28T00:27:53.8569759Z ./SOURCE: OK
+2026-12-28T00:27:53.8570129Z ./closure.json: OK
+2026-12-28T00:27:53.8570531Z ./contracts-tests.log: OK
+2026-12-28T00:27:53.8571078Z ./creative-kernel-v1.fixture.json: OK
+2026-12-28T00:27:53.8571597Z ./fixture-reuse.txt: OK
+2026-12-28T00:27:53.8572030Z ./indexer-build.log: OK
+2026-12-28T00:27:53.8572356Z ./npm-install.log: OK
+2026-12-28T00:27:53.8572607Z ./package-lock.json: OK
+2026-12-28T00:27:53.8572856Z ./postgres-tests.log: OK
+2026-12-28T00:27:53.8621343Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-28T00:27:53.8621788Z with:
+2026-12-28T00:27:53.8621991Z   name: hz-r05-contracts
+2026-12-28T00:27:53.8622265Z   path: /tmp/hz-r05-evidence/
+2026-12-28T00:27:53.8622515Z   if-no-files-found: error
+2026-12-28T00:27:53.8622805Z   compression-level: 6
+2026-12-28T00:27:53.8623022Z   overwrite: false
+2026-12-28T00:27:53.8623233Z   include-hidden-files: false
+2026-12-28T00:27:53.8623474Z   archive: true
+2026-12-28T00:27:53.8623660Z env:
+2026-12-28T00:27:53.8623877Z   CANDIDATE: 6687b5446405affe6c2e666309e7872a819490b2
+2026-12-28T00:27:53.8624172Z   FOUNDRY_PROFILE: ci
+2026-12-28T00:27:53.8624384Z   FOUNDRY_CODE_SIZE_LIMIT: 250000
+2026-12-28T00:27:53.8624618Z ##[endgroup]
+2026-12-28T00:27:54.0176941Z With the provided path, there will be 12 files uploaded
+2026-12-28T00:27:54.0183643Z Artifact name is valid!
+2026-12-28T00:27:54.0184891Z Root directory input is valid!
+2026-12-28T00:27:54.2645713Z Uploading artifact: hz-r05-contracts.zip
+2026-12-28T00:27:54.2690557Z Beginning upload of artifact content to blob storage
+2026-12-28T00:27:54.4453305Z Uploaded bytes 11922
+2026-12-28T00:27:54.4791030Z Finished uploading artifact content to blob storage!
+2026-12-28T00:27:54.4792280Z SHA256 digest of uploaded artifact is 13f5a0ccd3d7ace9aee848c33fc0d629c5678dc90e90afa8af52f858cb751b12
+2026-12-28T00:27:54.4793130Z Finalizing artifact upload
+2026-12-28T00:27:54.8878765Z Artifact hz-r05-contracts successfully finalized. Artifact ID 18009678127
+2026-12-28T00:27:54.8879888Z Artifact hz-r05-contracts has been successfully uploaded! Final size is 11922 bytes. Artifact ID is 18009678127
+2026-12-28T00:27:54.8882717Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193702563/artifacts/18009678127
+2026-12-28T00:27:54.9078900Z Post job cleanup.
+2026-12-28T00:27:54.9979500Z [command]/usr/bin/git version
+2026-12-28T00:27:55.0026783Z git version 2.56.1
+2026-12-28T00:27:55.0071476Z Temporarily overriding HOME='/home/runner/work/_temp/b1b50a53-6d6b-44e7-a4c9-61ad16ee83d4' before making global git config changes
+2026-12-28T00:27:55.0073257Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:27:55.0078479Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:27:55.0125424Z Removing SSH command configuration
+2026-12-28T00:27:55.0135428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:27:55.0182044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:27:55.0523348Z Removing HTTP extra header
+2026-12-28T00:27:55.0531775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:27:55.0584268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:27:55.0916488Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:27:55.0926922Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:27:55.1005299Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:27:55.1449698Z Print service container logs: 085eee93e43b415a9350d5e376c8804b_postgres16_8d6ceb
+2026-12-28T00:27:55.1454394Z ##[command]/usr/bin/docker logs --details 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:27:55.1608890Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-28T00:27:55.1609877Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-28T00:27:55.1611138Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-28T00:27:55.1612732Z  2026-12-28 00:16:57.568 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-28T00:27:55.1613960Z  2026-12-28 00:16:57.568 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-28T00:27:55.1615040Z  2026-12-28 00:16:57.568 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-28T00:27:55.1615978Z  2026-12-28 00:16:57.569 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-28T00:27:55.1617003Z  2026-12-28 00:16:57.573 UTC [64] LOG:  database system was shut down at 2026-12-28 00:16:57 UTC
+2026-12-28T00:27:55.1617896Z  2026-12-28 00:16:57.578 UTC [1] LOG:  database system is ready to accept connections
+2026-12-28T00:27:55.1618659Z  2026-12-28 00:21:57.669 UTC [62] LOG:  checkpoint starting: time
+2026-12-28T00:27:55.1620436Z  2026-12-28 00:22:01.883 UTC [62] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.210 s, sync=0.002 s, total=4.214 s; sync files=12, longest=0.001 s, average=0.001 s; distance=252 kB, estimate=252 kB; lsn=0/19822D0, redo lsn=0/1982298
+2026-12-28T00:27:55.1621824Z  This user must also own the server process.
+2026-12-28T00:27:55.1622112Z  
+2026-12-28T00:27:55.1622394Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-28T00:27:55.1622854Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-28T00:27:55.1623276Z  The default text search configuration will be set to "english".
+2026-12-28T00:27:55.1623605Z  
+2026-12-28T00:27:55.1623796Z  Data page checksums are disabled.
+2026-12-28T00:27:55.1624044Z  
+2026-12-28T00:27:55.1624340Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-28T00:27:55.1624961Z  creating subdirectories ... ok
+2026-12-28T00:27:55.1625287Z  selecting dynamic shared memory implementation ... posix
+2026-12-28T00:27:55.1625639Z  selecting default max_connections ... 100
+2026-12-28T00:27:55.1625937Z  selecting default shared_buffers ... 128MB
+2026-12-28T00:27:55.1626225Z  selecting default time zone ... Etc/UTC
+2026-12-28T00:27:55.1626500Z  creating configuration files ... ok
+2026-12-28T00:27:55.1626772Z  running bootstrap script ... ok
+2026-12-28T00:27:55.1627060Z  performing post-bootstrap initialization ... ok
+2026-12-28T00:27:55.1627677Z  syncing data to disk ... ok
+2026-12-28T00:27:55.1627899Z  
+2026-12-28T00:27:55.1628067Z  
+2026-12-28T00:27:55.1628289Z  Success. You can now start the database server using:
+2026-12-28T00:27:55.1628579Z  
+2026-12-28T00:27:55.1628854Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-28T00:27:55.1629154Z  
+2026-12-28T00:27:55.1629806Z  waiting for server to start....2026-12-28 00:16:57.255 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-28T00:27:55.1630712Z  2026-12-28 00:16:57.256 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-28T00:27:55.1631323Z  2026-12-28 00:16:57.259 UTC [51] LOG:  database system was shut down at 2026-12-28 00:16:57 UTC
+2026-12-28T00:27:55.1631857Z  2026-12-28 00:16:57.262 UTC [48] LOG:  database system is ready to accept connections
+2026-12-28T00:27:55.1632249Z   done
+2026-12-28T00:27:55.1632433Z  server started
+2026-12-28T00:27:55.1632840Z  CREATE DATABASE
+2026-12-28T00:27:55.1633131Z  
+2026-12-28T00:27:55.1633296Z  
+2026-12-28T00:27:55.1633612Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-28T00:27:55.1634005Z  
+2026-12-28T00:27:55.1634258Z  2026-12-28 00:16:57.445 UTC [48] LOG:  received fast shutdown request
+2026-12-28T00:27:55.1635225Z  waiting for server to shut down....2026-12-28 00:16:57.446 UTC [48] LOG:  aborting any active transactions
+2026-12-28T00:27:55.1636369Z  2026-12-28 00:16:57.448 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-28T00:27:55.1637254Z  2026-12-28 00:16:57.448 UTC [49] LOG:  shutting down
+2026-12-28T00:27:55.1637885Z  2026-12-28 00:16:57.449 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-28T00:27:55.1639684Z  2026-12-28 00:16:57.465 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.002 s, total=0.018 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943068, redo lsn=0/1943068
+2026-12-28T00:27:55.1641448Z  2026-12-28 00:16:57.473 UTC [48] LOG:  database system is shut down
+2026-12-28T00:27:55.1641975Z   done
+2026-12-28T00:27:55.1642263Z  server stopped
+2026-12-28T00:27:55.1642581Z  
+2026-12-28T00:27:55.1642961Z  PostgreSQL init process complete; ready for start up.
+2026-12-28T00:27:55.1643445Z  
+2026-12-28T00:27:55.1659182Z Stop and remove container: 085eee93e43b415a9350d5e376c8804b_postgres16_8d6ceb
+2026-12-28T00:27:55.1665088Z ##[command]/usr/bin/docker rm --force 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:27:55.3387354Z 4688f8b6f3470d2829de53147578005bf0e92868589d005f8383ed448361e6f9
+2026-12-28T00:27:55.3419878Z Remove container network: github_network_a2fa583e16b44bfb8bee9ad072a3e2c2
+2026-12-28T00:27:55.3424448Z ##[command]/usr/bin/docker network rm github_network_a2fa583e16b44bfb8bee9ad072a3e2c2
+2026-12-28T00:27:55.4343796Z github_network_a2fa583e16b44bfb8bee9ad072a3e2c2
+2026-12-28T00:27:55.4425781Z Cleaning up orphan processes
+2026-12-28T00:27:55.4827535Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

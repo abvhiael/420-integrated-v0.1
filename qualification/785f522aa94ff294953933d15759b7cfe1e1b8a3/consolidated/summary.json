@@ -1,0 +1,15 @@
+{
+  "source": "785f522aa94ff294953933d15759b7cfe1e1b8a3",
+  "workflow": "426e6b4ea1edf4840768feed3567ee4c3b8fd243",
+  "run": 52225887611,
+  "job": 161502274888,
+  "artifact": 18021987900,
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "sourceBlobs": 71,
+  "internalChecksums": 7,
+  "zipSha256": "cddd26ecedb319f1d940ceba5989ad809eea314c7c648ab90ab31a0fbe76d7ed",
+  "gitBlob": "3ca305f4a0aaee6d493173ee9f66ed4fdaf1fbdd",
+  "scope": "Repository-local adapters, real PostgreSQL 16 and integrated host fixture; live external mutation authority and production deployment not asserted."
+}

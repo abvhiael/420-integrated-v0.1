@@ -1,0 +1,126 @@
+{
+  "hands": 10000,
+  "commands": 475713,
+  "plays": 360000,
+  "rejections": 0,
+  "forcedCalls": 3403,
+  "bella": 2613,
+  "announcements": 10876,
+  "reveals": 10876,
+  "comparisons": [
+    {
+      "lower": "easy",
+      "higher": "medium",
+      "pairedDeals": 1667,
+      "hands": 3334,
+      "wins": 1963,
+      "losses": 1371,
+      "ties": 0,
+      "meanPointAdvantage": 16.3878224355129,
+      "ci95": [
+        14.06438776813528,
+        18.711257102890517
+      ]
+    },
+    {
+      "lower": "medium",
+      "higher": "hard",
+      "pairedDeals": 1667,
+      "hands": 3334,
+      "wins": 1832,
+      "losses": 1502,
+      "ties": 0,
+      "meanPointAdvantage": 17.415716856628674,
+      "ci95": [
+        15.234290473169633,
+        19.597143240087714
+      ]
+    },
+    {
+      "lower": "easy",
+      "higher": "hard",
+      "pairedDeals": 1666,
+      "hands": 3332,
+      "wins": 2117,
+      "losses": 1215,
+      "ties": 0,
+      "meanPointAdvantage": 33.83523409363745,
+      "ci95": [
+        31.446605651463557,
+        36.22386253581135
+      ]
+    }
+  ],
+  "timing": {
+    "easy": {
+      "decisions": 130848,
+      "meanMs": 0.01854409400984421,
+      "maxMs": 12.069380000000024,
+      "histogram": [
+        130565,
+        48,
+        46,
+        47,
+        38,
+        96,
+        6,
+        2,
+        0
+      ]
+    },
+    "medium": {
+      "decisions": 130934,
+      "meanMs": 0.046630707134891106,
+      "maxMs": 12.496952999999962,
+      "histogram": [
+        129870,
+        367,
+        157,
+        145,
+        140,
+        231,
+        23,
+        1,
+        0
+      ]
+    },
+    "hard": {
+      "decisions": 130954,
+      "meanMs": 1.063519822044384,
+      "maxMs": 29.743430000000004,
+      "histogram": [
+        49260,
+        8948,
+        7994,
+        13466,
+        24957,
+        24768,
+        1339,
+        219,
+        3
+      ]
+    }
+  },
+  "fixed": {
+    "checks": 36693,
+    "observations": 864,
+    "samples": 864,
+    "hardDifferences": 140,
+    "completeMatches": 36,
+    "additionalHands": 182
+  },
+  "shardWallSeconds": [
+    5.177701358,
+    5.017934308,
+    5.186566589,
+    5.147014248,
+    21.81751772,
+    21.655497501,
+    21.925965683999998,
+    21.705955372000002,
+    21.689759511000002,
+    21.909338414999997,
+    21.888110725,
+    22.03334865
+  ]
+}

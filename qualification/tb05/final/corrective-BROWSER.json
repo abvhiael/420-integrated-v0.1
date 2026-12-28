@@ -1,0 +1,16 @@
+{
+  "checks": 113,
+  "scenarios": [
+    "native fullscreen and exit",
+    "forced dealer",
+    "all-pass redeal",
+    "mobile full match, history and rematch"
+  ],
+  "screenshots": [
+    "mobile-bidding.png",
+    "mobile-match-results.png"
+  ],
+  "commands": 236,
+  "browserErrors": [],
+  "status": "PASS"
+}

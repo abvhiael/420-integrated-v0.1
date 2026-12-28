@@ -1,0 +1,61 @@
+name: HZ-R06 consolidated adapter and recovery qualification
+on:
+  push:
+    branches: [implementation/hz-r06-final]
+    paths:
+      - 'hz/service/**'
+      - '.github/workflows/hz-r06-final.yml'
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz_qualification
+          POSTGRES_PASSWORD: qualification_only
+          POSTGRES_DB: hz_qualification
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz_qualification:qualification_only@127.0.0.1:5432/hz_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Qualify integrated changed adapter and PostgreSQL worker paths
+        run: |
+          set -o pipefail
+          mkdir -p hz-final-evidence
+          npm --prefix hz/service ci --omit=dev --ignore-scripts 2>&1 | tee hz-final-evidence/install.txt
+          npm --prefix hz/service run build 2>&1 | tee hz-final-evidence/build.txt
+          node --test hz/service/test/canonical-readers.test.mjs hz/service/test/creative-reader.test.mjs hz/service/test/postgres-runtime.test.mjs hz/service/test/domains.test.mjs 2>&1 | tee hz-final-evidence/integration.txt
+          set +e
+          NODE_ENV=production HZ_ENV=production node hz/service/src/start.mjs > hz-final-evidence/unsafe-start.txt 2>&1
+          code=$?
+          set -e
+          test "$code" -eq 1
+          grep -q 'startup rejected' hz-final-evidence/unsafe-start.txt
+      - name: Seal exact source evidence
+        if: always()
+        run: |
+          mkdir -p hz-final-evidence
+          git rev-parse HEAD > hz-final-evidence/source-sha.txt
+          (cd hz-final-evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r06-final-${{ github.sha }}
+          path: hz-final-evidence/

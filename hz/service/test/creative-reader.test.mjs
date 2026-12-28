@@ -17,7 +17,7 @@ test("reject unbound or incomplete Creative deployment configuration",()=>{
 });
 test("finalized Registry extension and all active module commitments, scoped direct authorization reads",async()=>{
  const opts=readCreativeConfig(config,env),modules=Object.values(opts.modules),byKey=new Map(modules.map(m=>[m.key.slice(2),m]));
- const state={height:1,descriptor:opts.descriptorHash,manifest:opts.manifestHash,wrongModule:false,wrongCode:false,consent:true,creator:true,distribution:true,chain:"0x1a4"};
+ const state={playbackState:1,height:1,descriptor:opts.descriptorHash,manifest:opts.manifestHash,wrongModule:false,wrongCode:false,consent:true,creator:true,distribution:true,chain:"0x1a4"};
  const checkpoint=()=> "0x"+(state.height+16).toString(16).padStart(64,"0");
  const calls=[];const server=createServer(async(req,res)=>{
   const chunks=[];for await(const c of req)chunks.push(c);const q=JSON.parse(Buffer.concat(chunks));calls.push(q);
@@ -44,6 +44,7 @@ test("finalized Registry extension and all active module commitments, scoped dir
     else if(sig===selector("isAuthorized(uint256,address)"))result="0x"+word(state.creator?1:0);
    }else if(to===opts.modules.authorization.address&&sig===selector("hasScopedConsent(uint256,uint256,uint256,uint8,bytes32)")){assert.equal(args.slice(192,256),word(0));result="0x"+word(state.consent?1:0)}
    else if(to===opts.modules.recordings.address&&sig===selector("canDistribute(uint256,uint256,uint256)"))result="0x"+word(state.distribution?1:0);
+   else if(to===opts.modules.resolver.address&&sig===selector("resolvePublished(uint256,uint256)")){assert.equal(args,word(21)+word(18));result="0x"+word(18)+word(2)+word(3)+"4".repeat(64)+"5".repeat(64)+"6".repeat(64)+"7".repeat(64)+"8".repeat(64)+word(30000)+word(state.playbackState)}
   }
   res.setHeader("Content-Type","application/json");res.end(JSON.stringify({jsonrpc:"2.0",id:q.id,result}));
  });
@@ -57,6 +58,8 @@ test("finalized Registry extension and all active module commitments, scoped dir
   assert.equal((await reader.creatorAuthorization(actor)).authorized,true);
   assert.equal((await reader.scopedConsent(grant)).authorized,true);
   assert.equal((await reader.recordingDistribution({...actor,recordingId:"18"})).authorized,true);
+  const media=await reader.publishedPlayback({releaseId:"21",recordingId:"18"});assert.equal(media.locatorHash,hex(64,"7"));assert.equal(media.state,"ACTIVE");assert.equal(media.revision,"2");assert.equal(media.durationMs,30000);
+  state.playbackState=3;await assert.rejects(reader.publishedPlayback({releaseId:"21",recordingId:"18"}),/CREATIVE_AUTHORITY_UNVERIFIED/);state.playbackState=1;
   state.creator=false;assert.equal((await reader.scopedConsent(grant)).authorized,false);state.creator=true;
   state.consent=false;assert.equal((await reader.scopedConsent(grant)).authorized,false);state.consent=true;
   state.distribution=false;assert.equal((await reader.recordingDistribution({...actor,recordingId:"18"})).authorized,false);

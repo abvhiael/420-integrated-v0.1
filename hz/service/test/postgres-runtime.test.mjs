@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import pg from "pg";
 import {randomBytes,randomUUID} from "node:crypto";
 import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions} from "../src/postgres-runtime.mjs";
-import {composeProductionDomains420,authorizationDigest,authorizationMaterial} from "../src/domains.mjs";
+import {composeProductionDomains420,authorizationDigest,authorizationMaterial,bindProductionDomains} from "../src/domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
 import {digest420} from "../../generate/src/schema.js";
+import {createHost420} from "../src/host.mjs";
+import {DeterministicMockGenerationProvider420} from "../../generate/src/provider.js";
 const url=process.env.HZ_TEST_DATABASE_URL;
 if(!url)throw Error("real PostgreSQL qualification database required");
 const pool=new pg.Pool({connectionString:url,max:6,connectionTimeoutMillis:3000});
@@ -17,9 +19,10 @@ function deps(){
  const creativeKernel=Object.fromEntries(["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"].map(k=>[k,denied]));
  return {privateStorage,creativeKernel,checkReady:async()=>true,resolveGenerationProvider:denied,preparePublication:denied,resolveChartCheckpoint:denied};
 }
-function surfaces(){
- return createProductionSurfaces420({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:id=>({id,status:"ACTIVE",visibility:"PUBLIC"}),recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
+function authorities(){
+ return ({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:id=>({id,status:"ACTIVE",visibility:"PUBLIC"}),recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
 }
+function surfaces(){return createProductionSurfaces420(authorities())}
 async function fixture({initialize=true}={}){
  const config={production:true,chainId:420,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
  const make=(overrides={})=>createPostgresDomainRuntime420({pool,config,key,dependencies,...overrides});
@@ -127,4 +130,33 @@ test("durable recovery after restart requires exact finalized verified evidence 
  assert.equal(calls,1);
  assert.equal((await f.route(recovered,input("generation","getStatus",j.jobId))).data.state,"DRAFT");
  assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_effect WHERE namespace=$1",[f.ns])).rows[0].n,0);
+});
+
+test("actual PostgreSQL host startup, authorization, durable active-job worker and shutdown",async()=>{
+ const f=await fixture(),provider=new DeterministicMockGenerationProvider420({modelId:"music",modelVersion:"v1"});
+ // Qualification provider boundary: actual job manager and SQL persistence, no
+ // assertion of a live Compute payment or provider entitlement.
+ let polls=0,workerCalls=0,closed=0,notify;
+ const originalPoll=provider.poll.bind(provider);
+ provider.poll=async req=>{polls++;return originalPoll(req)};
+ const d={...f.dependencies,resolveGenerationProvider:async()=>provider,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false};
+ const runtime=f.make({dependencies:d});
+ const cfg={...f.config,mode:"production",port:0,host:"127.0.0.1",registry:"registry",commitment:"commitment",dependencies:{}};
+ const binding=bindProductionDomains(cfg,{mode:"production",domainRuntime:runtime,authorities:authorities(),registry:{resolve:async x=>({...x,ref:"hz",active:true})},checkDependencies:async()=>true,authenticate:async req=>req.token==="good"?{actorRef:"alice",authorized:true,audience:cfg.serviceId,authorizationRef:"proof",expiresAt:Date.now()+60000,materialDigest:req.materialDigest}:null,playback:{authenticate:async()=>null,resolvePublished:denied,loadSource:denied,openAttestation:denied,closeAttestation:denied,terminateAttestation:denied},workers:{generationReconcile:async({surfaces})=>{workerCalls++;await runtime.recoverEffects();await runtime.pollGeneration({surfaces});notify?.()},playbackReconcile:async()=>{},projectionReconcile:async()=>{},retentionSweep:async()=>{}},close:async()=>{closed++}});
+ const host=await createHost420(cfg,binding,{workerIntervalMs:100}),address=await host.start(),root="http://127.0.0.1:"+address.port;
+ const send=async(i,token="good")=>fetch(root+"/v1/"+i.domain+"/"+i.operation,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({schemaVersion:1,requestId:"r",chainId:cfg.chainId,networkId:cfg.networkId,...i})});
+ try{
+  assert.equal((await fetch(root+"/readyz")).status,200);
+  const create=input("workspace","create","alice",{title:"persistent"});
+  assert.equal((await send(create,"wrong")).status,403);
+  const pr=await send(create);assert.equal(pr.status,200);const project=(await pr.json()).data;
+  const jr=await send(input("generation","create",project.projectId,{request:{prompt:"music"}},{idempotencyKey:"job"}));assert.equal(jr.status,200);const j=(await jr.json()).data;
+  assert.equal((await send(input("generation","quote",j.jobId,{modelId:"music",modelVersion:"v1"},{idempotencyKey:"quote"}))).status,200);
+  const submitted=await send(input("generation","submit",j.jobId,{}, {idempotencyKey:"submit"}));assert.equal(submitted.status,202);
+  const stopAt=Date.now()+5000;
+  while(!polls&&Date.now()<stopAt)await new Promise(resolve=>setTimeout(resolve,25));
+  assert.ok(polls>0);assert.ok(workerCalls>0);
+  assert.equal((await f.route(f.make({dependencies:d}),input("workspace","get",project.projectId))).data.title,"persistent");
+ }finally{await host.stop()}
+ assert.equal(closed,1);assert.equal(host.server.listening,false);
 });

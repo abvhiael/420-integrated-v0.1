@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx03-preliminary-registration-incomplete",
+  "status": "gfx03-qualified-pending-integration",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
@@ -16,7 +16,8 @@
       }
     ],
     "referenceDirectoryEntryCount": 9,
-    "brandingSourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801"
+    "brandingSourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+    "characterSourceCommit": "ec127110a1648273ffe67647394d370c358f085c"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -1027,12 +1028,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "e346ecacc0b53c00fa2ef51128006008ae40f4ab",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1052,8 +1053,9 @@
       },
       "characterId": "racket-raccoon",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1066,12 +1068,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "6603f18a12fab666f9a6b385ae7c30b51fc74fa0",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1091,8 +1093,9 @@
       },
       "characterId": "marigold-marten",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1105,12 +1108,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "e39e28ef1f33920252ced841df4c0607a6001dea",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1130,8 +1133,9 @@
       },
       "characterId": "catastrophe-jack",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1144,12 +1148,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "cd75dcd9230b3c180b4f1876a088609c0bd4e0ba",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1254,
       "height": 1254,
@@ -1169,8 +1173,9 @@
       },
       "characterId": "prickly-pete",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1183,12 +1188,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "d9ceadb45d2591b336a2fad6b651a4e6f4bbe4ca",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1208,8 +1213,9 @@
       },
       "characterId": "skunky-brewster",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1222,12 +1228,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "fb155a2bd0c67c70b472b2090e6ae25c60a99da3",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1247,8 +1253,9 @@
       },
       "characterId": "possum-malone",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1261,12 +1268,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "4b971d02910c991db4a58459ccd4529071ac5c13",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1286,8 +1293,9 @@
       },
       "characterId": "fox-mulderp",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1300,12 +1308,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "cd1b828560d5f86d02c1b05e1f795f3c57948f61",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1325,8 +1333,9 @@
       },
       "characterId": "prairie-dawn",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1339,12 +1348,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "9093e2347412b5ae8dc912af251666910e484343",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1364,8 +1373,9 @@
       },
       "characterId": "molasses-mortimer",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1378,12 +1388,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "7dcad92e3b80bec9773ff6ed6c602df725f26c6a",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1403,8 +1413,9 @@
       },
       "characterId": "buddy-badger",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1417,12 +1428,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "cd5fb14327be845b3f3bb426c30abc84be345a67",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1536,
       "height": 1024,
@@ -1442,8 +1453,9 @@
       },
       "characterId": "ophelia-opossum",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1456,12 +1468,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "38d44ac030d7a5013e1a4308b996465b2d2c3512",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1448,
       "height": 1086,
@@ -1481,8 +1493,9 @@
       },
       "characterId": "benny-beaver",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1495,12 +1508,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "4e8f5cc75f765caa627ec2c2c1577deaf9efc381",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 2172,
       "height": 724,
@@ -1519,8 +1532,9 @@
         "alphaChannel": false
       },
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1533,12 +1547,12 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "019abd625ee4b358f51e49d01d05e1b962661cf6",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG"
       },
       "width": 1774,
       "height": 887,
@@ -1557,8 +1571,691 @@
         "alphaChannel": false
       },
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "4f15a7ebf397854bccf7b266d6767034885dcdd9",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 406672,
+      "sha256": "7f81a21a37851cb958bf98855bca802709884685bbefbcce5c1f90e843a1a9b1",
+      "gitBlob": "4f15a7ebf397854bccf7b266d6767034885dcdd9",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "racket-raccoon",
+      "alphaBounds": [
+        64,
+        55,
+        464,
+        680
+      ],
+      "transparentPixels": 222111,
+      "opaquePixels": 149601,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          215,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/abl-character-marigold-marten-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "edb738b59c75d1687fff28d0364e029a64a20f16",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 409250,
+      "sha256": "95dfadf781d3e11e8b2e98850037926422981e36d5f1036e755d018402b78683",
+      "gitBlob": "edb738b59c75d1687fff28d0364e029a64a20f16",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "marigold-marten",
+      "alphaBounds": [
+        81,
+        55,
+        446,
+        680
+      ],
+      "transparentPixels": 222988,
+      "opaquePixels": 148724,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          259.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-catastrophe-jack-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/abl-character-catastrophe-jack-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "1092300da59abc0807f003f23e751f7e214fc51a",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 371899,
+      "sha256": "67945be0bf3bf96ddff94323c7e87cd65410920a91fe9eb499b02f3bd8951bbb",
+      "gitBlob": "1092300da59abc0807f003f23e751f7e214fc51a",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "catastrophe-jack",
+      "alphaBounds": [
+        65,
+        61,
+        463,
+        680
+      ],
+      "transparentPixels": 238810,
+      "opaquePixels": 132902,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          211.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prickly-pete-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/abl-character-prickly-pete-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "e9f988a3bb3d95a51fa420557aee64ed74439e2e",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 421741,
+      "sha256": "670c4312a4f455579575948d2bf38c185b1c98f42efb584d837a2e066a24a948",
+      "gitBlob": "e9f988a3bb3d95a51fa420557aee64ed74439e2e",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "prickly-pete",
+      "alphaBounds": [
+        51,
+        66,
+        476,
+        680
+      ],
+      "transparentPixels": 224226,
+      "opaquePixels": 147486,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          331.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/abl-character-skunky-brewster-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "344a89e744ec41101e46e41c97d4f3b7dc04c09a",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 200465,
+      "sha256": "68d62f7687b37f2ed9b0edb60422db8a76e9a9343ef2238bf5cec69655c41fb4",
+      "gitBlob": "344a89e744ec41101e46e41c97d4f3b7dc04c09a",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "skunky-brewster",
+      "alphaBounds": [
+        129,
+        264,
+        398,
+        680
+      ],
+      "transparentPixels": 292184,
+      "opaquePixels": 76839,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          232.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/abl-character-possum-malone-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "04a564049bec9335db582c668205ce27e3d853ce",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 219682,
+      "sha256": "4fef0cbb357ecb42deee6e48ba0caea47893b347bb558c06ebc2f397c6be01c2",
+      "gitBlob": "04a564049bec9335db582c668205ce27e3d853ce",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "possum-malone",
+      "alphaBounds": [
+        137,
+        261,
+        390,
+        680
+      ],
+      "transparentPixels": 298400,
+      "opaquePixels": 69139,
+      "anchor": {
+        "type": "ground-planted-foot-walking",
+        "pixel": [
+          288,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "walking-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-fox-mulderp-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/abl-character-fox-mulderp-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "b5c94600aa14be3b70276980b4e17844d04f020c",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 243618,
+      "sha256": "63da2115f056cb3329fcae8e85270f3ac7752d30e46c5a4bfabee0210b1acad2",
+      "gitBlob": "b5c94600aa14be3b70276980b4e17844d04f020c",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "fox-mulderp",
+      "alphaBounds": [
+        135,
+        172,
+        393,
+        680
+      ],
+      "transparentPixels": 279958,
+      "opaquePixels": 88377,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          285,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prairie-dawn-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/abl-character-prairie-dawn-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "f820b4b329b252f5b3798bfb6eb3e1a65c8df199",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 70052,
+      "sha256": "a99106e550d83a71dab8a1a654b1ad1c58c027111dca56886cb778e4d41b6e69",
+      "gitBlob": "f820b4b329b252f5b3798bfb6eb3e1a65c8df199",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "prairie-dawn",
+      "alphaBounds": [
+        201,
+        447,
+        327,
+        680
+      ],
+      "transparentPixels": 349473,
+      "opaquePixels": 22239,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          271.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/abl-character-molasses-mortimer-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "fa28d6f00c9dd401c5dd7bda84182791011211ab",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 245735,
+      "sha256": "15d93186874b1990e74dd17680b63420f6b105c994d74e7de013a06d591d92f2",
+      "gitBlob": "fa28d6f00c9dd401c5dd7bda84182791011211ab",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "molasses-mortimer",
+      "alphaBounds": [
+        127,
+        200,
+        400,
+        680
+      ],
+      "transparentPixels": 281025,
+      "opaquePixels": 88029,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          289,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-buddy-badger-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/abl-character-buddy-badger-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "20dd39cb62656ef099d4cffa8e69bb1ec2ae8ce1",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 314431,
+      "sha256": "600864f27c822ade61f6da22ade5b2fefbb7b0263335bf233768cd17364d6cda",
+      "gitBlob": "20dd39cb62656ef099d4cffa8e69bb1ec2ae8ce1",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "buddy-badger",
+      "alphaBounds": [
+        108,
+        168,
+        420,
+        680
+      ],
+      "transparentPixels": 258006,
+      "opaquePixels": 110648,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          218,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "thumbs-up-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-ophelia-opossum-base-front-three-quarter",
+      "category": "character-body",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/abl-character-ophelia-opossum-base-front-three-quarter.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "a5cce1b95eb5816c2d804918d681bc3ab732c2e2",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 528,
+      "height": 704,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 235227,
+      "sha256": "fe2c6098cb55dc9f1437285e5f8147b6a156119d151862f2d9d2aa2fbeaadf0b",
+      "gitBlob": "a5cce1b95eb5816c2d804918d681bc3ab732c2e2",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "ophelia-opossum",
+      "alphaBounds": [
+        132,
+        178,
+        395,
+        680
+      ],
+      "transparentPixels": 290513,
+      "opaquePixels": 77936,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          275.5,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "base-standing-reference",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1571,12 +2268,14 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "e5b508c9945b01081d182dbb617eeb174dbe1fb4",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
       },
       "width": 528,
       "height": 704,
@@ -1603,9 +2302,682 @@
       ],
       "transparentPixels": 258948,
       "opaquePixels": 108866,
+      "anchor": {
+        "type": "ground-contact-proxy",
+        "pixel": [
+          299,
+          680
+        ],
+        "units": "pixel-edge",
+        "method": "Midpoint of nonzero alpha extent over lowest five pixel rows; visually inspected sole contact, approximate for unequal foot poses."
+      },
+      "view": "front-three-quarter artistic reference",
+      "stage": "base",
+      "pose": "holding-prop-reference",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/abl-character-racket-raccoon-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "08df8c47d49657b92af65f667d9ee1b15f73caaf",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 205472,
+      "sha256": "b0adaf4f723b19c1856930f079982b5e49cdc5cb4586755ad00bd3fc8f463636",
+      "gitBlob": "08df8c47d49657b92af65f667d9ee1b15f73caaf",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "racket-raccoon",
+      "alphaBounds": [
+        55,
+        85,
+        392,
+        424
+      ],
+      "transparentPixels": 120981,
+      "opaquePixels": 79723,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/abl-character-marigold-marten-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "bd5bf4ecf23b6fe803184c992813023f9f4a3664",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-character-marigold-marten-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 235066,
+      "sha256": "b7a5a6b16fcf689f96ce60a6ca07168ba4cdf0dfdbae7b30043d62286fe198d0",
+      "gitBlob": "bd5bf4ecf23b6fe803184c992813023f9f4a3664",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "marigold-marten",
+      "alphaBounds": [
+        64,
+        83,
+        384,
+        424
+      ],
+      "transparentPixels": 110550,
+      "opaquePixels": 90154,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-catastrophe-jack-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/abl-character-catastrophe-jack-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "09c5e3ae2eb73c21bc0d78a2e6a921d319964f85",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-character-catastrophe-jack-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 192429,
+      "sha256": "5ccc2a5d3d47f33b4f7a77f43503016a6d9f588418a48bba72c47cb5130a020b",
+      "gitBlob": "09c5e3ae2eb73c21bc0d78a2e6a921d319964f85",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "catastrophe-jack",
+      "alphaBounds": [
+        60,
+        80,
+        387,
+        424
+      ],
+      "transparentPixels": 125896,
+      "opaquePixels": 74808,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prickly-pete-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/abl-character-prickly-pete-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "24646a594df33d492c67b63c67d7c70a852c2141",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-character-prickly-pete-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 240997,
+      "sha256": "20d76b2a518e4b99893a347751213f33d14eb7f1fee488bbdaeebf6c6d9fdde8",
+      "gitBlob": "24646a594df33d492c67b63c67d7c70a852c2141",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "prickly-pete",
+      "alphaBounds": [
+        44,
+        77,
+        404,
+        424
+      ],
+      "transparentPixels": 113498,
+      "opaquePixels": 87206,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/abl-character-skunky-brewster-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "a9cddbdd5519fbe94ed58c8f0709452746d4d743",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-character-skunky-brewster-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 231841,
+      "sha256": "8b00e719717fb2e90b7a5b4c2fc40e9437b406a19b7b59092d709f8e5845578e",
+      "gitBlob": "a9cddbdd5519fbe94ed58c8f0709452746d4d743",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "skunky-brewster",
+      "alphaBounds": [
+        29,
+        72,
+        418,
+        424
+      ],
+      "transparentPixels": 107031,
+      "opaquePixels": 93673,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/abl-character-possum-malone-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "efbff501580def604ea4c10135afbbabc600b289",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-character-possum-malone-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 209000,
+      "sha256": "45c6188d27f9caafdaece70895f99d954bac1e2599f53626caa7bea1d47169cb",
+      "gitBlob": "efbff501580def604ea4c10135afbbabc600b289",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "possum-malone",
+      "alphaBounds": [
+        59,
+        80,
+        388,
+        424
+      ],
+      "transparentPixels": 123277,
+      "opaquePixels": 77427,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-fox-mulderp-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/abl-character-fox-mulderp-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "ad6f08105e31aad8748558a05101b9f507fefd0a",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-character-fox-mulderp-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 189437,
+      "sha256": "c81dc1d980cd617d6b6c0c888db4bb5f6e8921ec9103385592ea552eb7cefb3f",
+      "gitBlob": "ad6f08105e31aad8748558a05101b9f507fefd0a",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "fox-mulderp",
+      "alphaBounds": [
+        71,
+        71,
+        377,
+        424
+      ],
+      "transparentPixels": 124234,
+      "opaquePixels": 76470,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-prairie-dawn-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/abl-character-prairie-dawn-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "d3ef1674b80683631a3845645b4b8f439f9d682d",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-character-prairie-dawn-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 245494,
+      "sha256": "49baab2877c8af125da7b77428dfd4be7959fe0767cde818313757c94f0616f8",
+      "gitBlob": "d3ef1674b80683631a3845645b4b8f439f9d682d",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "prairie-dawn",
+      "alphaBounds": [
+        47,
+        77,
+        401,
+        424
+      ],
+      "transparentPixels": 111883,
+      "opaquePixels": 88821,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/abl-character-molasses-mortimer-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "46fa5aae236998c3d498a0dbe966fabc017ddeb7",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-character-molasses-mortimer-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 240594,
+      "sha256": "a19bc611bb7eb638326ee6eb47ab8707411a9f84b7edcbf7c157affbc63f7f89",
+      "gitBlob": "46fa5aae236998c3d498a0dbe966fabc017ddeb7",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "molasses-mortimer",
+      "alphaBounds": [
+        40,
+        72,
+        408,
+        424
+      ],
+      "transparentPixels": 105433,
+      "opaquePixels": 95271,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-buddy-badger-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/abl-character-buddy-badger-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "5b6674a11861b9834ad00ede238062f09aa8db74",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-character-buddy-badger-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 257142,
+      "sha256": "e25d016877762e622988d8ab381d61de972358a49c7e31c8d1c0b0638cfc583d",
+      "gitBlob": "5b6674a11861b9834ad00ede238062f09aa8db74",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "buddy-badger",
+      "alphaBounds": [
+        35,
+        71,
+        413,
+        424
+      ],
+      "transparentPixels": 99020,
+      "opaquePixels": 101684,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
+        "fullPixelDecode": true,
+        "repositoryGitBlobMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-ophelia-opossum-base-portrait",
+      "category": "character-portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/abl-character-ophelia-opossum-base-portrait.png",
+      "milestone": "GFX-03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
+      "provenance": {
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
+        "sourceBlob": "96a81520bfade15d0b6e76954a970b5aaa9cdd87",
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-character-ophelia-opossum-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
+      },
+      "width": 448,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 229142,
+      "sha256": "6d5eb8164609677dbc11c5fe03c43cb36186523d162743fb249c1eafd22c1dd1",
+      "gitBlob": "96a81520bfade15d0b6e76954a970b5aaa9cdd87",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "characterId": "ophelia-opossum",
+      "alphaBounds": [
+        43,
+        66,
+        405,
+        424
+      ],
+      "transparentPixels": 114881,
+      "opaquePixels": 85823,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
+      "technicalQualification": {
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1618,12 +2990,14 @@
       "milestone": "GFX-03",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Original candidate registered; local integrity and pinned repository object identity verified; final technical/visual acceptance pending.",
+      "approvalState": "approved",
+      "approvalScope": "Reviewer-qualified native reference or production candidate; no runtime activation.",
       "provenance": {
-        "sourceCommit": "1fd42cf645f7794651e562ed41e7e4dfff06dcdd",
+        "sourceCommit": "ec127110a1648273ffe67647394d370c358f085c",
         "sourceBlob": "46e48c3977df9d07fc499d36eac890194264ce14",
-        "origin": "Original generated image or original extracted PNG package"
+        "origin": "Original generated reference or exact extracted individual PNG",
+        "sourceSheet": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-character-benny-beaver-reference.png",
+        "derivation": "New illustrated sheet extraction; not pixel-derived from model sheet except Prairie Dawn body"
       },
       "width": 448,
       "height": 448,
@@ -1650,9 +3024,20 @@
       ],
       "transparentPixels": 106299,
       "opaquePixels": 94405,
+      "anchor": {
+        "type": "portrait-layout-center",
+        "pixel": [
+          224,
+          224
+        ],
+        "units": "pixel-edge"
+      },
+      "view": "head-and-shoulders",
+      "stage": "base",
       "technicalQualification": {
-        "status": "preliminary-integrity-pass-final-acceptance-pending",
-        "reportRef": "qualification/abl-gfx03/preliminary-artwork-integrity.json",
+        "status": "pass-with-native-reference-exceptions",
+        "reportRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "independentReadbackRef": "qualification/abl-gfx03/final/independent-readback.json",
         "fullPixelDecode": true,
         "repositoryGitBlobMatch": true
       },
@@ -1689,120 +3074,208 @@
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/base/portraits/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/base/portraits/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/a",
       "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
       "byteLength": 1,
       "type": "non-artwork",
-      "observedContent": "Single newline placeholder",
-      "disposition": "Preserve; exclude from artwork and runtime"
+      "observedContent": "Single newline",
+      "disposition": "Preserve; excluded"
     }
   ],
   "categoryCoverage": [
@@ -1824,7 +3297,7 @@
       "category": "character-reference-sheet",
       "defaultClassification": "source-only",
       "registeredAssetCount": 12,
-      "technicallyQualifiedCount": 0,
+      "technicallyQualifiedCount": 12,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-03"
@@ -1832,7 +3305,7 @@
       "planRefs": [
         "character-model-sheets"
       ],
-      "status": "preliminary-registration"
+      "status": "qualified-native-artwork"
     },
     {
       "category": "character-ageing-sheet",
@@ -1851,8 +3324,8 @@
     {
       "category": "character-body",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 1,
-      "technicallyQualifiedCount": 0,
+      "registeredAssetCount": 12,
+      "technicallyQualifiedCount": 12,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-03"
@@ -1860,7 +3333,7 @@
       "planRefs": [
         "character-base-bodies"
       ],
-      "status": "preliminary-registration"
+      "status": "qualified-native-artwork"
     },
     {
       "category": "character-pose",
@@ -1880,8 +3353,8 @@
     {
       "category": "character-portrait",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 1,
-      "technicallyQualifiedCount": 0,
+      "registeredAssetCount": 12,
+      "technicallyQualifiedCount": 12,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-03",
@@ -1890,7 +3363,7 @@
       "planRefs": [
         "character-age-portraits"
       ],
-      "status": "preliminary-registration"
+      "status": "qualified-native-artwork"
     },
     {
       "category": "supporting-character",
@@ -2251,13 +3724,13 @@
       "category": "reference-plate",
       "defaultClassification": "source-only",
       "registeredAssetCount": 10,
-      "technicallyQualifiedCount": 8,
+      "technicallyQualifiedCount": 10,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01"
       ],
       "planRefs": [],
-      "status": "native-references-technically-qualified"
+      "status": "qualified-native-artwork"
     },
     {
       "category": "contact-sheet",
@@ -2330,7 +3803,7 @@
         "categoryIds": [
           "character-reference-sheet"
         ],
-        "status": "registered-review-pending",
+        "status": "qualified-native-masters",
         "registeredPhysicalAssets": 12,
         "notes": "One per playable character."
       },
@@ -2344,8 +3817,8 @@
         "categoryIds": [
           "character-body"
         ],
-        "status": "partially-registered",
-        "registeredPhysicalAssets": 1,
+        "status": "qualified-native-masters",
+        "registeredPhysicalAssets": 12,
         "notes": "Views and individual file count to be approved; explicit alias to neutral age sprite if same art."
       },
       {
@@ -2717,6 +4190,20 @@
         "status": "planned",
         "registeredPhysicalAssets": 0,
         "notes": "Source-only; not runtime."
+      },
+      {
+        "planId": "character-base-portraits",
+        "target": 12,
+        "unit": "base portraits",
+        "owningMilestones": [
+          "GFX-03"
+        ],
+        "categoryIds": [
+          "character-portrait"
+        ],
+        "status": "qualified-native-masters",
+        "registeredPhysicalAssets": 12,
+        "notes": "Separate from GFX-04 age portraits; alias only after exact qualification."
       }
     ],
     "agePoseBreakdown": {
@@ -3439,18 +4926,18 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 7,
+    "runtimeCandidateAssets": 29,
     "sourceOnlyAssets": 27,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 34,
-    "technicallyQualified": 18,
+    "physicalAssets": 56,
+    "technicallyQualified": 56,
     "sourceOnly": 27,
-    "actualProductionMasters": 5,
+    "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 120557933,
-    "excludedNonArtwork": 18,
+    "totalArtworkBytes": 126173319,
+    "excludedNonArtwork": 29,
     "categoryCount": 33
   },
   "maintenance": {
@@ -3594,13 +5081,430 @@
         ],
         "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
         "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-racket-raccoon-reference",
+        "gitBlob": "e346ecacc0b53c00fa2ef51128006008ae40f4ab",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-marigold-marten-reference",
+        "gitBlob": "6603f18a12fab666f9a6b385ae7c30b51fc74fa0",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-catastrophe-jack-reference",
+        "gitBlob": "e39e28ef1f33920252ced841df4c0607a6001dea",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prickly-pete-reference",
+        "gitBlob": "cd75dcd9230b3c180b4f1876a088609c0bd4e0ba",
+        "acceptedNativeDimensions": [
+          1254,
+          1254
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-skunky-brewster-reference",
+        "gitBlob": "d9ceadb45d2591b336a2fad6b651a4e6f4bbe4ca",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-possum-malone-reference",
+        "gitBlob": "fb155a2bd0c67c70b472b2090e6ae25c60a99da3",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-fox-mulderp-reference",
+        "gitBlob": "4b971d02910c991db4a58459ccd4529071ac5c13",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prairie-dawn-reference",
+        "gitBlob": "cd1b828560d5f86d02c1b05e1f795f3c57948f61",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-molasses-mortimer-reference",
+        "gitBlob": "9093e2347412b5ae8dc912af251666910e484343",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-buddy-badger-reference",
+        "gitBlob": "7dcad92e3b80bec9773ff6ed6c602df725f26c6a",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-ophelia-opossum-reference",
+        "gitBlob": "cd5fb14327be845b3f3bb426c30abc84be345a67",
+        "acceptedNativeDimensions": [
+          1536,
+          1024
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-benny-beaver-reference",
+        "gitBlob": "38d44ac030d7a5013e1a4308b996465b2d2c3512",
+        "acceptedNativeDimensions": [
+          1448,
+          1086
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-little-critters-master-roster",
+        "gitBlob": "4e8f5cc75f765caa627ec2c2c1577deaf9efc381",
+        "acceptedNativeDimensions": [
+          2172,
+          724
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-little-critters-proportion-chart",
+        "gitBlob": "019abd625ee4b358f51e49d01d05e1b962661cf6",
+        "acceptedNativeDimensions": [
+          1774,
+          887
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-racket-raccoon-base-front-three-quarter",
+        "gitBlob": "4f15a7ebf397854bccf7b266d6767034885dcdd9",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-marigold-marten-base-front-three-quarter",
+        "gitBlob": "edb738b59c75d1687fff28d0364e029a64a20f16",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-catastrophe-jack-base-front-three-quarter",
+        "gitBlob": "1092300da59abc0807f003f23e751f7e214fc51a",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prickly-pete-base-front-three-quarter",
+        "gitBlob": "e9f988a3bb3d95a51fa420557aee64ed74439e2e",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-skunky-brewster-base-front-three-quarter",
+        "gitBlob": "344a89e744ec41101e46e41c97d4f3b7dc04c09a",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-possum-malone-base-front-three-quarter",
+        "gitBlob": "04a564049bec9335db582c668205ce27e3d853ce",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-fox-mulderp-base-front-three-quarter",
+        "gitBlob": "b5c94600aa14be3b70276980b4e17844d04f020c",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prairie-dawn-base-front-three-quarter",
+        "gitBlob": "f820b4b329b252f5b3798bfb6eb3e1a65c8df199",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-molasses-mortimer-base-front-three-quarter",
+        "gitBlob": "fa28d6f00c9dd401c5dd7bda84182791011211ab",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-buddy-badger-base-front-three-quarter",
+        "gitBlob": "20dd39cb62656ef099d4cffa8e69bb1ec2ae8ce1",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-ophelia-opossum-base-front-three-quarter",
+        "gitBlob": "a5cce1b95eb5816c2d804918d681bc3ab732c2e2",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-benny-beaver-base-front-three-quarter",
+        "gitBlob": "e5b508c9945b01081d182dbb617eeb174dbe1fb4",
+        "acceptedNativeDimensions": [
+          528,
+          704
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-racket-raccoon-base-portrait",
+        "gitBlob": "08df8c47d49657b92af65f667d9ee1b15f73caaf",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-marigold-marten-base-portrait",
+        "gitBlob": "bd5bf4ecf23b6fe803184c992813023f9f4a3664",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-catastrophe-jack-base-portrait",
+        "gitBlob": "09c5e3ae2eb73c21bc0d78a2e6a921d319964f85",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prickly-pete-base-portrait",
+        "gitBlob": "24646a594df33d492c67b63c67d7c70a852c2141",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-skunky-brewster-base-portrait",
+        "gitBlob": "a9cddbdd5519fbe94ed58c8f0709452746d4d743",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-possum-malone-base-portrait",
+        "gitBlob": "efbff501580def604ea4c10135afbbabc600b289",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-fox-mulderp-base-portrait",
+        "gitBlob": "ad6f08105e31aad8748558a05101b9f507fefd0a",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-prairie-dawn-base-portrait",
+        "gitBlob": "d3ef1674b80683631a3845645b4b8f439f9d682d",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-molasses-mortimer-base-portrait",
+        "gitBlob": "46fa5aae236998c3d498a0dbe966fabc017ddeb7",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-buddy-badger-base-portrait",
+        "gitBlob": "5b6674a11861b9834ad00ede238062f09aa8db74",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-ophelia-opossum-base-portrait",
+        "gitBlob": "96a81520bfade15d0b6e76954a970b5aaa9cdd87",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
+      },
+      {
+        "milestone": "GFX-03",
+        "assetId": "abl-character-benny-beaver-base-portrait",
+        "gitBlob": "46e48c3977df9d07fc499d36eac890194264ce14",
+        "acceptedNativeDimensions": [
+          448,
+          448
+        ],
+        "approvalRef": "qualification/abl-gfx03/final/artwork-qualification.json",
+        "disposition": "Reviewer acceptance as native artwork candidate; no runtime approval."
       }
     ],
     "pending": [
       "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
       "Actual build/publication exclusion qualification at applicable integration milestones",
-      "Downstream rendering and publication only: runtime allowlist, layout clear space, colour-managed derived exports if needed, actual runtime integration checks.",
-      "GFX-03: upload 22 missing sprites/portraits, validate exact identities, applicable anchors/visual continuity and native-size acceptance; complete scoped PR and closure."
+      "Downstream rendering and publication only: runtime allowlist, layout clear space, colour-managed derived exports if needed, actual runtime integration checks."
     ]
   },
   "foundationQualification": {

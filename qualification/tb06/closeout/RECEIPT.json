@@ -1,0 +1,1848 @@
+{
+  "milestone": "TB-06",
+  "status": "QUALIFIED_AND_CLOSED",
+  "qualifiedImplementation": "4675eaa6eb76db83bf45f3a16147a0eaee3b5e72",
+  "qualifiedPRHead": "e47b30c05d0efcc5fcc52b6f34a1fc7d2f323124",
+  "pullRequest": 1876,
+  "mergeCommit": "78924aa0e739ec58696b50a65c39f0cea6431d63",
+  "preMergeAcceptanceComment": 8139381015,
+  "qualificationRun": 52218096330,
+  "archiveRun": 52218395664,
+  "documentation": {
+    "run": 52219751861,
+    "job": 161482652552,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Classify exact HSM-R02 documentation closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install documentation dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run documentation qualification",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 invariant evidence matrix",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 historical deployment package readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.15 release-candidate readiness",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3 deferred closeout migration",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.4 signed verdict provenance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.4.12 verifier phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Setup Python",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Checkout exact qualification head",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "pullRequestWorkflows": [
+    {
+      "id": 52219751542,
+      "name": "DM-2 Dominoes artwork qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751587,
+      "name": "BC-1.7 Cribbage Integrity Accessibility and E2E Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751618,
+      "name": "GF-2 Go Fish visual and responsive qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751636,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751649,
+      "name": "BC-1.3 Cribbage Computer Opponents",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751652,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751679,
+      "name": "BC-1.2 Cribbage Deterministic Rules Engine",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751696,
+      "name": "Bong Goggles Games Verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751730,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751735,
+      "name": "BG Backgammon dependency qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751768,
+      "name": "RS-7 Rollin Stoned lifecycle qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751793,
+      "name": "BC-2.6 Labyrinth History and Social Integration",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751803,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751852,
+      "name": "BC-3.4 Chess Player Interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751861,
+      "name": "420Docs Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751881,
+      "name": "BC-1.1 Cribbage Rules Specification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751903,
+      "name": "GF-7 Go Fish lifecycle qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219751920,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752007,
+      "name": "RS-4 Rollin Stoned computer opponents",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752015,
+      "name": "RS-3 Rollin Stoned rules qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752024,
+      "name": "Bong Goggles Web Verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752028,
+      "name": "RS-10.1 production activation qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752033,
+      "name": "BC-3.5 Chess Player Interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752036,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752066,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752085,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752107,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752113,
+      "name": "HR-10 Hearts production publication qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752132,
+      "name": "BC-2.3 Labyrinth Cribbage Private Computer Opponents",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752133,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752137,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752147,
+      "name": "DM-5 Dominoes interface qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752148,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752167,
+      "name": "BongGoggles Cribbage catalogue logo qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752176,
+      "name": "RS-2 Rollin Stoned artwork integration",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752179,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752180,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752187,
+      "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752189,
+      "name": "EU-5 Euchre local gameplay qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752194,
+      "name": "Bong Goggles Media Verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752197,
+      "name": "GO-3 canonical Go rules qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752209,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752233,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752244,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752250,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752266,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752369,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752386,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "conclusion": "success"
+    },
+    {
+      "id": 52219752480,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success"
+    }
+  ],
+  "checkRuns": [
+    {
+      "id": 161482578196,
+      "name": "Workers Builds: 420-integrated-status",
+      "app": "Cloudflare Workers and Pages",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161482578436,
+      "name": "Workers Builds: shutterbud",
+      "app": "Cloudflare Workers and Pages",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161482579601,
+      "name": "Workers Builds: doobtube",
+      "app": "Cloudflare Workers and Pages",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161482580482,
+      "name": "Workers Builds: 420-integrated-explorer",
+      "app": "Cloudflare Workers and Pages",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161482595716,
+      "name": "Workers Builds: reeferreview",
+      "app": "Cloudflare Workers and Pages",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161482641641,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482641757,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482641785,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482641833,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482641881,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642035,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642177,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642216,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642298,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642533,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642674,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642703,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642877,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642889,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642936,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482642979,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643084,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643111,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643131,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643147,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643184,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643241,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643296,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643300,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643368,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643402,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643448,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643458,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643473,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643535,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643575,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643654,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643688,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643707,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643730,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643752,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643905,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643934,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643967,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482643981,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482644003,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482644063,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482644125,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482644151,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482644223,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482645478,
+      "name": "tb01-scope / verify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482645725,
+      "name": "hz-r02-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482645745,
+      "name": "grow-r10-scope / scope",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482646218,
+      "name": "grow-r07-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482646416,
+      "name": "grow-r10-scope / scope",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482646864,
+      "name": "grow-r05-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482647255,
+      "name": "grow-r06-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482647843,
+      "name": "grow-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482647848,
+      "name": "grow-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482648203,
+      "name": "grow-r02-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482648726,
+      "name": "hsm-r16-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482649359,
+      "name": "grow-r01-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482649797,
+      "name": "hsm-r15-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482650045,
+      "name": "hsm-r13-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482650108,
+      "name": "hsm-r14-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482651538,
+      "name": "hsm-r12-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482652161,
+      "name": "hsm-r11-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482652523,
+      "name": "hsm-r10-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482652552,
+      "name": "qualify",
+      "app": "GitHub Actions",
+      "conclusion": "success"
+    },
+    {
+      "id": 161482652934,
+      "name": "hsm-r09-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482653067,
+      "name": "hsm-r08-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482653722,
+      "name": "hsm-r07-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482653738,
+      "name": "hsm-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482654539,
+      "name": "hsm-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482695960,
+      "name": "artwork",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482697132,
+      "name": "cribbage-bots",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482703051,
+      "name": "labyrinth-rules",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482703455,
+      "name": "visual",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482703504,
+      "name": "live-public-readiness",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482708038,
+      "name": "grow-r10-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482710198,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482710607,
+      "name": "responsive-browser",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482710643,
+      "name": "cribbage-engine",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482711188,
+      "name": "live-authenticated",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482716223,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482716699,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482716829,
+      "name": "chess-postgresql",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482717695,
+      "name": "chess-web",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482720454,
+      "name": "lifecycle",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482721673,
+      "name": "hsm-r16-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482721678,
+      "name": "hz-r02-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482722410,
+      "name": "hsm-r15-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482723048,
+      "name": "hsm-r14-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482723954,
+      "name": "bots",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482724127,
+      "name": "hsm-r13-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482724219,
+      "name": "hsm-r11-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482724618,
+      "name": "hsm-r12-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482725360,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482725379,
+      "name": "scope-ai",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482725418,
+      "name": "scope-backend",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482725754,
+      "name": "scope-integration",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726097,
+      "name": "scope-rules",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726190,
+      "name": "ai",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726249,
+      "name": "rules",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726363,
+      "name": "art",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726541,
+      "name": "backend",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726561,
+      "name": "frontend",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726604,
+      "name": "integration",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726635,
+      "name": "scope-art",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482726761,
+      "name": "scope-frontend",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482727899,
+      "name": "qualification-summary",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482731273,
+      "name": "signed-postgres-concurrency",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482731455,
+      "name": "server-integration-ai-recovery",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482731634,
+      "name": "release-separation",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482731692,
+      "name": "browser-privacy-accessibility",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482731778,
+      "name": "chromium-accessibility-multiplayer",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482732188,
+      "name": "unit-property-ui",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482736282,
+      "name": "test-games",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482746510,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482747339,
+      "name": "verified-social-ui",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482747749,
+      "name": "two-identity-postgres-social",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482752001,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482752584,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482753037,
+      "name": "qualify-social",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482762670,
+      "name": "lifecycle",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482768523,
+      "name": "grow-r06-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482769181,
+      "name": "grow-r05-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482769297,
+      "name": "grow-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482770729,
+      "name": "grow-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482771321,
+      "name": "grow-r02-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482771716,
+      "name": "grow-r01-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482772482,
+      "name": "hsm-ux01-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482773281,
+      "name": "hsm-r16-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482773987,
+      "name": "hsm-r15-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482774368,
+      "name": "hsm-r14-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482775325,
+      "name": "hsm-r13-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482775812,
+      "name": "grow-r06-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482775853,
+      "name": "hsm-r12-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776012,
+      "name": "hsm-r10-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776101,
+      "name": "grow-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776305,
+      "name": "hsm-r11-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776461,
+      "name": "grow-r05-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776685,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776736,
+      "name": "grow-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482776931,
+      "name": "hsm-r09-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482777012,
+      "name": "hsm-r08-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482777419,
+      "name": "hsm-r07-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482777485,
+      "name": "hsm-r06-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482777704,
+      "name": "hsm-r05-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482777744,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778062,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778244,
+      "name": "hsm-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778281,
+      "name": "hsm-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778283,
+      "name": "grow-r02-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778351,
+      "name": "players",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778384,
+      "name": "grow-r01-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778548,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482778988,
+      "name": "hsm-ux01-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779309,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779381,
+      "name": "resource-runtime-sdk",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779478,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779528,
+      "name": "word-salad-postgresql",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779609,
+      "name": "resource-storage",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779718,
+      "name": "resource-contract-core",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482779773,
+      "name": "resource-security",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482780021,
+      "name": "hsm-r16-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482780722,
+      "name": "hsm-r15-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482780999,
+      "name": "hsm-r14-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482781007,
+      "name": "activation",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482781520,
+      "name": "hsm-r13-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482781838,
+      "name": "hsm-r12-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482782103,
+      "name": "capacity",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482782927,
+      "name": "hsm-r11-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482783233,
+      "name": "hsm-r10-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482783977,
+      "name": "hsm-r08-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482784283,
+      "name": "hsm-r09-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482784533,
+      "name": "hsm-r07-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482785316,
+      "name": "hsm-r06-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482785435,
+      "name": "hsm-r05-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482785637,
+      "name": "hsm-r03-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482785786,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482786304,
+      "name": "hsm-r04-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482786938,
+      "name": "custody",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482787007,
+      "name": "runtime",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482787667,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482790759,
+      "name": "publication",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482791181,
+      "name": "complete-325-rule-and-bot-matrix",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482791451,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482791557,
+      "name": "real-postgres-two-human-325-finish",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482791996,
+      "name": "ca08-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482792091,
+      "name": "ca07-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482792196,
+      "name": "two-isolated-chromium-and-accessibility",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482792239,
+      "name": "verify-bong-goggles-web",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482797331,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482798021,
+      "name": "authenticated-browser",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482807800,
+      "name": "catalogue-logos",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482811037,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482811588,
+      "name": "authenticated-browser",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482815100,
+      "name": "frontend-room-and-recovery",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482815191,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482815406,
+      "name": "two-account-postgres",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482815740,
+      "name": "distinct-browser-accounts",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482815940,
+      "name": "startup-safety",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482818578,
+      "name": "rules",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482821576,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482822297,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482822548,
+      "name": "chess-postgresql",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482823507,
+      "name": "chess-web",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482833582,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482834317,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482834853,
+      "name": "players",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482835140,
+      "name": "local",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482835847,
+      "name": "browser",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482842745,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482843021,
+      "name": "artwork",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482843087,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482843213,
+      "name": "chess-postgresql",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482843970,
+      "name": "chess-web",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482845585,
+      "name": "parity",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482845945,
+      "name": "postgres-signed-human-bot",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482846213,
+      "name": "private-bots-and-full-replay",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482850285,
+      "name": "test-media",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482853230,
+      "name": "scoped-interface-and-rule-replay",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482853396,
+      "name": "original-art-provenance",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482854307,
+      "name": "browser-board-device-qualification",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482854791,
+      "name": "ordered-physical-peg-map",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482855263,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482856013,
+      "name": "frontend-unit-asset",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482856106,
+      "name": "chromium-accessibility",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482856376,
+      "name": "server-score-events",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482862057,
+      "name": "board",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482862197,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482864505,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482864857,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482864898,
+      "name": "memory",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482865670,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482866415,
+      "name": "frontend",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482866462,
+      "name": "authoritative",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482866600,
+      "name": "authenticated-browser",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482885023,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482885195,
+      "name": "dependency-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482886064,
+      "name": "chess-web",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482886126,
+      "name": "chess-postgresql",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482888867,
+      "name": "qualify-rooms",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482888874,
+      "name": "sb17-scope",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482893678,
+      "name": "interface",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161482904226,
+      "name": "qualify",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161483107169,
+      "name": "rules-spec",
+      "app": "GitHub Actions",
+      "conclusion": "skipped"
+    }
+  ],
+  "checkRunCounts": {
+    "skipped": 194,
+    "success": 49,
+    "failure": 5
+  },
+  "mergeDisposition": {
+    "mergeable": true,
+    "reportedState": "unstable",
+    "reason": "Five external Cloudflare Workers build failures outside TB-06 scope; root causes not investigated.",
+    "protection": "Branch protected=false; listed qualification ruleset disabled; detailed protection endpoint HTTP 403. No settings changed.",
+    "concurrentMainChanges": "Only A Bud's Life artwork additions in pre-merge comparison.",
+    "mergeMethod": "merge",
+    "postMergeQualification": "Historical evidence and documentation-only reconciliation; no successful tests repeated."
+  },
+  "productionActivation": false,
+  "nextMilestone": "TB-07",
+  "parentBC18": "OPEN"
+}

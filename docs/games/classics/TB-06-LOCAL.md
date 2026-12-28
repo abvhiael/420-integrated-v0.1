@@ -1,6 +1,6 @@
 # TB-06 — Wallet-free single-player Tarabish
 
-**Status:** QUALIFIED — formal closure effective upon verified integration into main; not deployed. Parent BC-18. Dependencies: [TB-02 rules](TB-02-RULES.md), [TB-03 engine](TB-03-ENGINE.md), [TB-04 AI](TB-04-AI.md), [TB-05 tabletop](TB-05-TABLETOP.md).
+**Status:** QUALIFIED AND CLOSED (PR #1876 merged); not deployed. Parent BC-18. Dependencies: [TB-02 rules](TB-02-RULES.md), [TB-03 engine](TB-03-ENGINE.md), [TB-04 AI](TB-04-AI.md), [TB-05 tabletop](TB-05-TABLETOP.md).
 
 ## Implementation acceptance
 
@@ -35,4 +35,8 @@ Exact qualified source: `4675eaa6eb76db83bf45f3a16147a0eaee3b5e72`.
 
 ## Integration boundary
 
-Functional qualification is complete for this restricted single-player candidate. Exact-source PR CI gates require the exact retained qualification and administrative integration delta. Main integration and documentation qualification must pass before formal closure. Temporary qualification and archival workflow files are excluded from the integration diff; their historical runs remain available. Multiplayer, broader release work and production activation remain subsequent milestones. No unrelated game, resource or authentication test suite was requested by these scoped qualification and archival runs.
+Functional qualification is complete for this restricted single-player candidate. Exact-source PR CI gates require the exact retained qualification and administrative integration delta. Main integration and documentation qualification passed; TB-06 is formally closed. Temporary qualification and archival workflow files are excluded from the integration diff; their historical runs remain available. Multiplayer, broader release work and production activation remain subsequent milestones. No unrelated game, resource or authentication test suite was requested by these scoped qualification and archival runs.
+
+## Final closeout
+
+[PR #1876](https://github.com/abvhiael/420-integrated-v0.1/pull/1876) merged into `main` at [`78924aa0e739ec58696b50a65c39f0cea6431d63`](https://github.com/abvhiael/420-integrated-v0.1/commit/78924aa0e739ec58696b50a65c39f0cea6431d63). [Documentation qualification #52219751861](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52219751861) passed all 18 job steps; all 49 PR Actions workflows passed, including 48 exact-source scope workflows. [Final pre-merge disposition](https://github.com/abvhiael/420-integrated-v0.1/pull/1876#issuecomment-8139381015) records five unrelated external Cloudflare Workers build failures and the `unstable` status; no repository protection settings were changed. [Permanent closeout receipt](../../../qualification/tb06/closeout/RECEIPT.json) records the successful documentation steps, all PR workflow results and all 248 check runs. The original qualification evidence is unchanged. TB-07–TB-11 remain pending, BC-18 remains open, and production activation remains locked.

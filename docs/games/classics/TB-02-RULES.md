@@ -173,7 +173,7 @@ Shared vectors are specification examples, not evidence of an implemented engine
 | TB-03 | [Deterministic rules and scoring engine, actual JS/Go parity](TB-03-ENGINE.md) | QUALIFIED AND CLOSED (PR #1870 merged) |
 | TB-04 | [Three AI difficulty levels and legal declarations](TB-04-AI.md) | QUALIFIED AND CLOSED (PR #1871 merged) |
 | TB-05 | [Cape Breton tabletop, rules dialog and declaration controls](TB-05-TABLETOP.md) | QUALIFIED AND CLOSED (PR #1873 merged) |
-| TB-06 | [Wallet-free local single-player](TB-06-LOCAL.md) | QUALIFIED — closes upon verified main integration |
+| TB-06 | [Wallet-free local single-player](TB-06-LOCAL.md) | QUALIFIED AND CLOSED (PR #1876 merged) |
 | TB-07 | Authoritative multiplayer and PostgreSQL | Pending |
 | TB-08 | Social, catalogue and room integration | Pending |
 | TB-09 | Browser, responsive layouts and accessibility | Pending |

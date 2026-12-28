@@ -1,0 +1,11 @@
+{
+  "source": "58c0df8bc5071e2eabe2b1b9d008bdd962068512",
+  "run": 52391623802,
+  "artifact": 18090986264,
+  "sha256": "029330111f78bd4999aae99626ae6efd13683f06ada46750a90ccca7bd5427f8",
+  "internalChecksums": 4,
+  "passed": 1,
+  "failed": 0,
+  "scope": "Authenticated Chromium desktop, tablet and mobile publication handoff, journal resume and finalized Creative release on disposable chain, with isolated signer and media authority",
+  "readbackVerified": true
+}

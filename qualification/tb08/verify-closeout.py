@@ -72,7 +72,8 @@ def verify():
         for name,job in new["jobs"].items():
             prior=old["jobs"][name]
             prior_expr=expression(prior.get("if","success()"))
-            assert expression(job["if"])==f"({GUARD}) && ({prior_expr})",(p,name)
+            expected_if=f"({GUARD}) && ({prior_expr})" if "if" in prior else f"({GUARD}) && success()"
+            assert expression(job["if"])==expected_if,(p,name)
             if "if" in prior:job["if"]=prior["if"]
             else:job.pop("if")
             count+=1

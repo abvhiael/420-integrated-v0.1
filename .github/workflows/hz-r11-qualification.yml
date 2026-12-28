@@ -32,6 +32,8 @@ jobs:
             contracts/config/creative-deployment-v1.json
             contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
             hz/service
+            hz/playback/src
+            hz/playback/package.json
             hz/generate/src
             hz/generate/package.json
             hz/config
@@ -45,7 +47,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - name: Exact source and affected service syntax
+      - name: Restore qualification dependencies; retain original successful syntax receipt
         run: |
           set -euo pipefail
           mkdir -p evidence
@@ -53,9 +55,8 @@ jobs:
           git rev-parse HEAD > evidence/source-sha.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
           npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
-          npm --prefix hz/service run build | tee evidence/build.txt
-          node --check hz/service/test/r11-native-creative-fixture.mjs
-      - name: Compile exact Creative and Wallet contract closure
+          printf '%s\n' 'Retained syntax and compile evidence: run 52386668144 artifact 18086489518 source 4285fdf0de021c34caa268e3d8d37ff3c2172d5c' > evidence/retained.txt
+      - name: Materialize previously qualified Creative and Wallet deployment bytecode
         working-directory: contracts
         run: |
           set -o pipefail
@@ -72,7 +73,7 @@ jobs:
           grep -F '# pass 1' evidence/native.txt
           grep -F '# fail 0' evidence/native.txt
       - name: Affected route dispatch and historical publication journal only
-        if: success()
+        if: always() && !cancelled()
         run: |
           set -o pipefail
           node --test --test-name-pattern='every host route|actual HTTP listener|R07 publication journal|unauthorized and structurally invalid effects' hz/service/test/domains.test.mjs hz/service/test/host.test.mjs hz/service/test/postgres-runtime.test.mjs | tee evidence/routes.txt

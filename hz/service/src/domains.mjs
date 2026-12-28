@@ -1,0 +1,134 @@
+// Concrete application route wiring. The runtime transaction driver is the
+// persistence and canonical-adapter boundary; no in-memory defaults are used.
+import {digest420} from "../../generate/src/schema.js";
+import {GenerationJobManager420,GenerationJobStore420} from "../../generate/src/jobs.js";
+import {ProjectWorkspace420,DeterministicPrivateStorage420} from "../../generate/src/project-workspace.js";
+import {RegisterPublishCoordinator420} from "../../generate/src/register-publish.js";
+import {CommunityStore420} from "../../generate/src/community.js";
+import {Charts420} from "../../generate/src/charts.js";
+import {AwardVoting420} from "../../generate/src/award-voting.js";
+const fail=(status,code)=>{throw Object.assign(Error(code),{status,code})};
+const requireFn=(x,k)=>{if(typeof x?.[k]!=="function")fail(503,"DEPENDENCY_UNAVAILABLE");return x[k].bind(x)};
+const token=x=>typeof x==="string"&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
+const fields=(p,allowed,required=[])=>{
+ if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).some(k=>!allowed.includes(k))||required.some(k=>!Object.hasOwn(p,k)))fail(400,"INVALID_ARGUMENT");
+ return p;
+};
+const boolean=v=>{if(typeof v!=="boolean")fail(400,"INVALID_ARGUMENT");return v};
+const ref=v=>{if(!token(v))fail(400,"INVALID_ARGUMENT");return v};
+const accountResource=(r,a)=>{if(r!==a)fail(403,"FORBIDDEN")};
+const ownedJob=(g,id,actor)=>{const job=g.get(id);if(!job||job.actor!==actor)fail(404,"NOT_FOUND");return job};
+const jobView=j=>({jobId:j.jobId,state:j.state,requestDigest:j.requestDigest,createdAt:j.createdAt,updatedAt:j.updatedAt,deadlineAt:j.deadlineAt,provider:j.provider,quote:j.quote,outputManifest:j.outputManifest,lastError:j.lastError?{code:j.lastError.code,retryable:j.lastError.retryable}:null});
+const jobStatus=j=>["SUBMITTED","RUNNING"].includes(j.state)?"PENDING":j.state==="FAILED"?"FAILED":"OK";
+const jobResult=j=>({status:jobStatus(j),data:jobView(j)});
+const ensure=(obj,Class,production=false)=>{
+ if(!(obj instanceof Class)||(production&&obj.production!==true))fail(503,"DEPENDENCY_UNAVAILABLE");
+ return obj;
+};
+const generation=tx=>{const g=ensure(tx.generation,GenerationJobManager420);if(!g.requireCanonicalResult||g.store instanceof GenerationJobStore420)fail(503,"DEPENDENCY_UNAVAILABLE");return g};
+const workspace=tx=>{const w=ensure(tx.workspace,ProjectWorkspace420);if(w.storage instanceof DeterministicPrivateStorage420)fail(503,"DEPENDENCY_UNAVAILABLE");return w};
+// Only canonical authentication adapters may issue these actor/session receipts.
+// No caller payload can override the authenticated account, role or operation.
+export function authorizationMaterial(input,config){
+ return {domain:input.domain,operation:input.operation,resourceRef:input.resourceRef,payload:input.payload,idempotencyKey:input.idempotencyKey??null,expectedRevision:input.expectedRevision??null,sourceCheckpoint:input.sourceCheckpoint??null,chainId:config.chainId,networkId:config.networkId,audience:config.serviceId};
+}
+export function authorizationDigest(input,config){return digest420(authorizationMaterial(input,config))}
+function actorFor(input,actor,config,publicRead){
+ if(publicRead&&!actor)return null;
+ if(!actor||!token(actor.actorRef)||actor.authorized!==true||actor.audience!==config.serviceId||!token(actor.authorizationRef)||actor.materialDigest!==authorizationDigest(input,config)||!Number.isSafeInteger(actor.expiresAt)||actor.expiresAt<=Date.now()||(input.actorRef!==undefined&&input.actorRef!==actor.actorRef))fail(403,"FORBIDDEN");
+ return actor.actorRef;
+}
+function communitySession(actor,a){
+ const s=actor.communitySession;
+ if(!s||s.accountRef!==a||s.verified!==true||s.scope!=="420hz:community:write"||s.expiresAt<=Date.now())fail(403,"FORBIDDEN");
+ return s;
+}
+function awardContext(actor,a){
+ const c=actor.awardContext;
+ if(!c||c.account!==a)fail(403,"FORBIDDEN");
+ return c;
+}
+const registry=Object.freeze({
+ generation:Object.freeze({
+  getStatus:{run:(t,i,a)=>jobResult(ownedJob(generation(t),i.resourceRef,a))},
+  create:{mutation:true,run:(t,i,a)=>{
+   const p=fields(i.payload,["request","rightsProof","timeoutMs"],["request"]);
+   workspace(t).getProject(i.resourceRef,a);
+   return jobResult(generation(t).create(p.request,{actor:a,rightsProof:p.rightsProof,timeoutMs:p.timeoutMs}));
+  }},
+  quote:{mutation:true,run:async(t,i,a)=>{
+   const p=fields(i.payload,["modelId","modelVersion"],["modelId","modelVersion"]),g=generation(t);
+   const j=ownedJob(g,i.resourceRef,a),provider=await requireFn(t,"resolveGenerationProvider")({job:j,operation:"quote",modelId:ref(p.modelId),modelVersion:ref(p.modelVersion)});
+   return jobResult(await g.quote(j.jobId,provider,p));
+  }},
+  submit:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);const g=generation(t),j=ownedJob(g,i.resourceRef,a);return jobResult(await g.submit(j.jobId,await requireFn(t,"resolveGenerationProvider")({job:j,operation:"submit"})))}},
+  cancel:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);const g=generation(t),j=ownedJob(g,i.resourceRef,a);return jobResult(await g.cancel(j.jobId,await requireFn(t,"resolveGenerationProvider")({job:j,operation:"cancel"})))}}
+ }),
+ workspace:Object.freeze({
+  list:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:workspace(t).listProjects(a)}}},
+  get:{run:(t,i,a)=>{fields(i.payload,[]);return {data:workspace(t).getProject(i.resourceRef,a)}}},
+  create:{mutation:true,run:(t,i,a)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","lyricsDraft","metadataDraft"]);return {data:workspace(t).createProject({...p,ownerRef:a})}}},
+  update:{mutation:true,run:(t,i,a)=>{const w=workspace(t),p=fields(i.payload,["title","lyricsDraft","metadataDraft"]);if(!token(i.expectedRevision)||w.getProject(i.resourceRef,a).versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return {data:w.updateDraft(i.resourceRef,a,p)}}}
+ }),
+ publication:Object.freeze({
+  publish:{mutation:true,run:async(t,i,a)=>{
+   const p=fields(i.payload,["takeId","publication"],["takeId","publication"]),project=workspace(t).getProject(i.resourceRef,a);
+   if(!token(i.expectedRevision)||project.versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");
+   const take=project.takes.find(x=>x.takeId===p.takeId);
+   if(!take||project.selectedTakeId!==take.takeId||take.status!=="COMPLETE"||!take.saved)fail(409,"STALE_STATE");
+   const request=await requireFn(t,"preparePublication")({actorRef:a,project,take,metadata:p.publication});
+   if(!request||request.creator?.ownerRef!==a||request.generationProvenance?.creatorAccountRef!==a||digest420(request.selectedTake)!==digest420(take))fail(403,"FORBIDDEN");
+   const result=await ensure(t.publication,RegisterPublishCoordinator420,true).publish(request);
+   return {status:result.status==="PUBLISHED"?"OK":result.status==="FAILED"?"FAILED":"PENDING",data:{requestId:result.requestId,status:result.status,refs:result.refs,completedStages:result.completedStages}};
+  }}
+ }),
+ community:Object.freeze({
+  readPlaylist:{run:(t,i,a)=>{const p=fields(i.payload,["viaDirectLink"]);return {data:ensure(t.community,CommunityStore420,true).readPlaylist(i.resourceRef,{viewer:a,viaDirectLink:p.viaDirectLink===undefined?false:boolean(p.viaDirectLink)})}}},
+  follow:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:ensure(t.community,CommunityStore420,true).follow(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
+  favorite:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:ensure(t.community,CommunityStore420,true).favorite(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}}
+ }),
+ charts:Object.freeze({
+  discover:{publicRead:true,run:(t,i)=>{const p=fields(i.payload,["genre","mood","disclosure","category","newOnly"]);return {data:ensure(t.charts,Charts420,true).discover({...p,asOf:Date.now()})}}},
+  snapshot:{run:async(t,i)=>{
+   const p=fields(i.payload,["family","window","windowEnd"],["family","window","windowEnd"]);
+   const checkpoint=await requireFn(t,"resolveChartCheckpoint")({resourceRef:i.resourceRef,sourceCheckpoint:i.sourceCheckpoint});
+   if(!checkpoint||checkpoint.final!==true||checkpoint.ready!==true||checkpoint.stale!==false||!token(checkpoint.ref)||checkpoint.ref!==i.sourceCheckpoint)fail(409,"STALE_STATE");
+   const results=ensure(t.charts,Charts420,true).historyFor({...p,checkpoint:checkpoint.ref});
+   return {status:results.length?"OK":"PENDING",data:results.at(-1)??null,sourceCheckpoint:checkpoint.ref};
+  }}
+ }),
+ awards:Object.freeze({
+  nominate:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).nominate(awardContext(actor,a),{id:"hznom:"+digest420([a,i.resourceRef,i.idempotencyKey]),categoryId:i.resourceRef,targetId:ref(p.targetId),at:Date.now()})}}},
+  vote:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId","proof"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof,at:Date.now()})}}}
+ })
+});
+export function composeProductionDomains420({config,runtime}){
+ const transact=requireFn(runtime,"withTransaction");
+ const result={};
+ for(const [domain,ops] of Object.entries(registry)){
+  const out={};
+  for(const [operation,spec] of Object.entries(ops))out[operation]=async({input,actor})=>{
+   if(input.domain!==domain||input.operation!==operation||!token(input.resourceRef))fail(400,"INVALID_ARGUMENT");
+   const a=actorFor(input,actor,config,spec.publicRead===true);
+   if(spec.mutation&&!token(input.idempotencyKey))fail(400,"INVALID_ARGUMENT");
+   const materialDigest=authorizationDigest(input,config);
+   const key=spec.mutation?digest420([config.chainId,config.networkId,a,domain,operation,input.resourceRef,input.idempotencyKey]):null;
+   // Driver must atomically bind idempotency and revisions, supply durable domain
+   // objects, enforce resource isolation, and commit the result or roll back.
+   const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null}),async tx=>{
+    if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
+    const data=await spec.run(tx,input,a,actor);
+    return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
+   });
+   if(!response||response.source!=="420hz:"+domain||response.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
+   return response;
+  };
+  result[domain]=Object.freeze(out);
+ }
+ return Object.freeze(result);
+}
+export function bindProductionDomains(config,bindings){
+ if(!config.production)return bindings;
+ requireFn(bindings.domainRuntime,"withTransaction");
+ return Object.freeze({...bindings,composeDomains:async()=>composeProductionDomains420({config,runtime:bindings.domainRuntime})});
+}

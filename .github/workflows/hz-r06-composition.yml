@@ -1,0 +1,46 @@
+name: HZ-R06 production composition qualification
+on:
+  push:
+    branches: [implementation/hz-r06-composition]
+    paths:
+      - 'hz/service/**'
+      - '.github/workflows/hz-r06-composition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Qualify changed Registry and route composition only
+        run: |
+          set -o pipefail
+          mkdir -p hz-r06-evidence
+          npm --prefix hz/service run build 2>&1 | tee hz-r06-evidence/build.txt
+          node --test hz/service/test/registry.test.mjs hz/service/test/domains.test.mjs 2>&1 | tee hz-r06-evidence/composition.txt
+      - name: Verify changed package and fail-closed startup
+        run: |
+          set -o pipefail
+          docker build -f hz/service/Dockerfile -t hz-r06-composition:qualification . 2>&1 | tee hz-r06-evidence/container.txt
+          set +e
+          docker run --rm hz-r06-composition:qualification > hz-r06-evidence/unsafe-start.txt 2>&1
+          code=$?
+          set -e
+          test "$code" -eq 1
+          grep -q 'startup rejected' hz-r06-evidence/unsafe-start.txt
+      - name: Seal exact source evidence
+        if: always()
+        run: |
+          git rev-parse HEAD > hz-r06-evidence/source-sha.txt
+          (cd hz-r06-evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r06-composition-${{ github.sha }}
+          path: hz-r06-evidence/

@@ -31,9 +31,11 @@
       "HZ_RPC_URL",
       "HZ_GENESIS_HASH",
       "HZ_REGISTRY_CODE_HASH",
-      "HZ_SERVICE_REF"
-    ]
+      "HZ_SERVICE_REF",
+      "HZ_SERVICE_DESCRIPTOR_HASH"
+    ],
+    "registryAnchorSource": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json"
   },
-  "authority": "Built-in read-only ProtocolRegistry adapter plus operator-provided qualified domain adapter bundle; no live binding or deployment asserted",
+  "authority": "Built-in read-only Registry discovery and concrete route composition; requires an operator-qualified durable domain transaction driver, authority adapters and playback/worker bindings. No live deployment asserted.",
   "workerPlacement": "in-process serialized per worker; durable cross-replica claims belong to HZ-R07; do not scale before qualification"
 }

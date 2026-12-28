@@ -67,14 +67,17 @@ test("rollback of local mutation does not retain state or idempotency receipt",a
  assert.equal(result.data.title,"committed");
 });
 test("uncertain external effects are durably fenced before invocation and never replayed",async()=>{
- const f=await fixture(),r=f.make(),ctx={domain:"generation",operation:"submit",resourceRef:"job-1",actorRef:"alice",authorizationRef:"proof",mutation:true,key:digest420("external"),materialDigest:digest420("material")};let calls=0;
+ const f=await fixture(),r=f.make(),p=(await f.route(r,input("workspace","create","alice",{title:"album"}))).data;
+ const j1=(await f.route(r,input("generation","create",p.projectId,{request:{prompt:"first"}},{idempotencyKey:"job1"}))).data;
+ const j2=(await f.route(r,input("generation","create",p.projectId,{request:{prompt:"second"}},{idempotencyKey:"job2"}))).data;
+ const ctx={domain:"generation",operation:"quote",resourceRef:j1.jobId,actorRef:"alice",authorizationRef:"proof",mutation:true,key:digest420("external"),materialDigest:digest420("material")};let calls=0;
  await assert.rejects(r.withTransaction(ctx,async()=>{
   calls++;const row=(await pool.query("SELECT state FROM hz_runtime_receipt WHERE namespace=$1 AND request_key=$2",[f.ns,ctx.key])).rows[0];assert.equal(row.state,"IN_DOUBT");
   throw Error("connection lost after external dispatch");
  },{surfaces:f.s}),/connection lost/);
  const r2=f.make();for(const c of [ctx,{...ctx,key:digest420("new-key")},{...ctx,operation:"getStatus",mutation:false,key:null}])await assert.rejects(r2.withTransaction(c,()=>{calls++;throw Error("must never run")},{surfaces:f.s}),/RECONCILIATION_REQUIRED/);
  assert.equal(calls,1);
- const other={...ctx,resourceRef:"job-2",key:digest420("other")};
+ const other={...ctx,resourceRef:j2.jobId,key:digest420("other")};
  const result=await r.withTransaction(other,()=>({status:"PENDING",source:"420hz:generation",sourceVersion:"1",data:{accepted:true}}),{surfaces:f.s});
  assert.equal(result.status,"PENDING");assert.deepEqual(await r2.withTransaction(other,()=>{throw Error("replayed")},{surfaces:f.s}),result);
  assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_receipt WHERE namespace=$1 AND state='IN_DOUBT'",[f.ns])).rows[0].n,1);
@@ -84,4 +87,20 @@ test("tampered encrypted database state is detected and prevents traffic",async(
  await pool.query("UPDATE hz_runtime_state SET payload=set_byte(payload,0,(get_byte(payload,0)+1)%256) WHERE namespace=$1",[f.ns]);
  assert.equal(await r.checkReady(f.config),false);
  await assert.rejects(f.route(r,input("workspace","list","alice")),/INTEGRITY_MISMATCH/);
+});
+
+test("unauthorized and structurally invalid effects cannot establish a durable fence",async()=>{
+ const f=await fixture(),r=f.make(),p=(await f.route(r,input("workspace","create","alice",{title:"album"}))).data;
+ const j=(await f.route(r,input("generation","create",p.projectId,{request:{prompt:"private"}},{idempotencyKey:"job"}))).data;
+ const q=input("generation","quote",j.jobId,{modelId:"model",modelVersion:"v1"},{actorRef:"bob",idempotencyKey:"foreign"});
+ await assert.rejects(f.route(r,q),/NOT_FOUND/);
+ await assert.rejects(f.route(r,{...q,actorRef:"alice",payload:{modelId:"model"},idempotencyKey:"malformed"}),/INVALID_ARGUMENT/);
+ await assert.rejects(f.route(r,input("generation","submit",j.jobId,{}, {idempotencyKey:"stale"})),/STALE_STATE/);
+ const publication=input("publication","publish",p.projectId,{takeId:"take",publication:{}},{actorRef:"bob",expectedRevision:p.versionHeadId,idempotencyKey:"foreign-project"});
+ await assert.rejects(f.route(r,publication),/NOT_FOUND/);
+ await assert.rejects(f.route(r,{...publication,actorRef:"alice",idempotencyKey:"no-take"}),/STALE_STATE/);
+ assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_receipt WHERE namespace=$1 AND state='IN_DOUBT'",[f.ns])).rows[0].n,0);
+ assert.equal((await f.route(r,input("generation","getStatus",j.jobId))).data.state,"DRAFT");
+ const next=await f.route(r,input("workspace","update",p.projectId,{title:"still available"},{expectedRevision:p.versionHeadId,idempotencyKey:"update"}));
+ assert.equal(next.data.title,"still available");
 });

@@ -1,0 +1,55 @@
+name: HZ-R06 external effect authority correction
+on:
+  push:
+    branches: [implementation/hz-r06-fence]
+    paths:
+      - 'hz/service/**'
+      - '.github/workflows/hz-r06-fence.yml'
+permissions:
+  contents: read
+jobs:
+  fence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz_qualification
+          POSTGRES_PASSWORD: qualification_only
+          POSTGRES_DB: hz_qualification
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz_qualification:qualification_only@127.0.0.1:5432/hz_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Qualify only external-effect ownership and durable fence
+        run: |
+          set -o pipefail
+          mkdir -p hz-fence-evidence
+          npm --prefix hz/service ci --omit=dev --ignore-scripts 2>&1 | tee hz-fence-evidence/install.txt
+          npm --prefix hz/service run build 2>&1 | tee hz-fence-evidence/build.txt
+          node --test --test-name-pattern='uncertain external effects|unauthorized and structurally invalid effects' hz/service/test/postgres-runtime.test.mjs 2>&1 | tee hz-fence-evidence/fence.txt
+      - name: Seal exact evidence
+        if: always()
+        run: |
+          mkdir -p hz-fence-evidence
+          git rev-parse HEAD > hz-fence-evidence/source-sha.txt
+          (cd hz-fence-evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r06-fence-${{ github.sha }}
+          path: hz-fence-evidence/

@@ -128,12 +128,31 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  for(const k of ["get","put","delete","has"])fn(dependencies.privateStorage,k);
  for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);
  for(const k of ["resolveGenerationProvider","preparePublication","resolveChartCheckpoint"])fn(dependencies,k);
- const scope=ctx=>digest420([ns,ctx.domain,ctx.resourceRef]);
+ const scope=ctx=>digest420([ns,ctx.domain==="publication"?"workspace":ctx.domain,ctx.resourceRef]);
  const receiptAAD=(ctx)=>ctx.key+":"+ctx.materialDigest;
  function validateContext(ctx){
   if(!ctx||!token(ctx.domain)||!token(ctx.operation)||!token(ctx.resourceRef)||!hex64(ctx.materialDigest)||typeof ctx.mutation!=="boolean")fail(400,"INVALID_ARGUMENT");
   if(ctx.mutation&&(!token(ctx.actorRef)||!token(ctx.authorizationRef)||!hex64(ctx.key)))fail(403,"FORBIDDEN");
   if(!ctx.mutation&&ctx.key!==null)fail(400,"INVALID_ARGUMENT");
+ }
+ function externalOwner(state,ctx){
+  if(ctx.domain==="generation"){
+   const j=state.jobs.get(ctx.resourceRef);
+   if(!j||j.actor!==ctx.actorRef)fail(404,"NOT_FOUND");
+   return j;
+  }
+  const p=state.workspace.projects.get(ctx.resourceRef);
+  if(!p||p.ownerRef!==ctx.actorRef||p.status==="DELETED")fail(404,"NOT_FOUND");
+  return p;
+ }
+ function externalPreflight(record,ctx){
+  if(ctx.domain==="generation"){
+   const states={quote:["DRAFT","QUOTED"],submit:["QUOTED","SUBMITTED","RUNNING","SUCCEEDED"],cancel:["DRAFT","QUOTED","SUBMITTED","RUNNING","SUCCEEDED","FAILED","CANCELLED"]};
+   if(!states[ctx.operation]?.includes(record.state))fail(409,"STALE_STATE");
+  }else{
+   const take=record.takes.get(record.selectedTakeId);
+   if(record.status!=="ACTIVE"||!token(ctx.expectedRevision)||record.versionHeadId!==ctx.expectedRevision||!take||take.status!=="COMPLETE"||!take.saved)fail(409,"STALE_STATE");
+  }
  }
  async function lockedState(c){
   await schemaVersion(c);
@@ -177,8 +196,10 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const external=ctx.mutation&&effects.has(ctx.domain+":"+ctx.operation);
    if(external){
     const claim=await transaction(pool,async c=>{
-     const row=await lockedState(c);validateState(crypt.open(row.payload,"state",String(row.revision)));
+     const row=await lockedState(c),state=validateState(crypt.open(row.payload,"state",String(row.revision)));
+     const record=externalOwner(state,ctx);
      const existing=await prior(c,ctx);if(existing)return {replayed:true,result:decodeReceipt(existing,ctx)};
+     externalPreflight(record,ctx);
      await fence(c,ctx);const id=randomUUID();
      await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,owner) VALUES($1,$2,$3,$4,'IN_DOUBT',$5)",[ns,ctx.key,ctx.materialDigest,scope(ctx),id]);
      return {owner:id};

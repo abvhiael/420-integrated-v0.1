@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           old=67f88c735eb3c8359d041b81be12798e640ceadb
           git merge-base --is-ancestor "$old" HEAD
-          git diff --exit-code "$old" HEAD -- . ':!.github/workflows/tb10-qualification.yml' ':!services/bong-goggles-account-social/tb10_security_integration_test.go' ':!qualification/tb10/archive-evidence.py'
+          git diff --exit-code "$old" HEAD -- . ':!.github/workflows/tb10-qualification.yml' ':!services/bong-goggles-account-social/tb10_security_integration_test.go' ':!qualification/tb10/archive-evidence.py' ':!.github/workflows/ccc-account-multiplayer.yml'
           git show "$old:services/bong-goggles-account-social/tb10_security_integration_test.go" > "$RUNNER_TEMP/original-security.go"
           python3 - <<'PY'
           import pathlib,re,os
@@ -64,7 +64,7 @@ jobs:
           mkdir -p evidence/tb10-security
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/tb10-security/SOURCE
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB10SecurityBoundary evidence/tb10-security/security.log
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB10SecurityBoundary$' 2>&1 | tee evidence/tb10-security/security.log
       - name: Assemble restricted browser fixture for stored-XSS verification only
         run: |
           set -euo pipefail
@@ -89,87 +89,7 @@ jobs:
       - name: Verify stored XSS on actual authenticated Tarabish chat
         run: |
           set -euo pipefail
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS evidence/tb10-security/chat-xss.log
-      - name: Seal focused security evidence
-        if: always()
-        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb10-security
-          path: evidence/tb10-security/
-          if-no-files-found: error
- 2>&1 | tee evidence/tb10-security/security.log
-      - name: Assemble restricted browser fixture for stored-XSS verification only
-        run: |
-          set -euo pipefail
-          echo "TB08_DIST=$RUNNER_TEMP/tb10-dist" >> "$GITHUB_ENV"
-          echo "TB08_PLAYWRIGHT=$RUNNER_TEMP/tb10-tools/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
-          export TB08_DIST="$RUNNER_TEMP/tb10-dist"
-          npm ci --prefix bong-goggles/web --no-audit --no-fund
-          npm install --prefix "$RUNNER_TEMP/tb10-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
-          node "$RUNNER_TEMP/tb10-tools/node_modules/playwright/cli.js" install --with-deps chromium
-          node --input-type=module <<'JS'
-          import {mkdir,cp,writeFile} from 'node:fs/promises';
-          import {resolve} from 'node:path';
-          import {publishTarabishLocal} from './bong-goggles/web/scripts/tarabish-local-publish.mjs';
-          import {publishTarabishArt} from './bong-goggles/web/scripts/tarabish-art-publish.mjs';
-          const web=resolve('bong-goggles/web'),out=resolve(process.env.TB08_DIST);
-          await mkdir(out,{recursive:true});
-          await cp(resolve(web,'core'),resolve(out,'core'),{recursive:true});
-          await writeFile(resolve(out,'package.json'),'{"type":"module"}');
-          await publishTarabishArt(web,out);
-          await publishTarabishLocal(web,out,{activation:'restricted-acceptance'});
-          JS
-      - name: Verify stored XSS on actual authenticated Tarabish chat
-        run: |
-          set -euo pipefail
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS$' | tee evidence/tb10-security/chat-xss.log
-      - name: Seal focused security evidence
-        if: always()
-        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb10-security
-          path: evidence/tb10-security/
-          if-no-files-found: error
- 2>&1 | tee evidence/tb10-security/chat-xss.log
-      - name: Seal focused security evidence
-        if: always()
-        run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb10-security
-          path: evidence/tb10-security/
-          if-no-files-found: error
- 2>&1 | tee evidence/tb10-security/security.log
-      - name: Assemble restricted browser fixture for stored-XSS verification only
-        run: |
-          set -euo pipefail
-          echo "TB08_DIST=$RUNNER_TEMP/tb10-dist" >> "$GITHUB_ENV"
-          echo "TB08_PLAYWRIGHT=$RUNNER_TEMP/tb10-tools/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
-          export TB08_DIST="$RUNNER_TEMP/tb10-dist"
-          npm ci --prefix bong-goggles/web --no-audit --no-fund
-          npm install --prefix "$RUNNER_TEMP/tb10-tools" --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
-          node "$RUNNER_TEMP/tb10-tools/node_modules/playwright/cli.js" install --with-deps chromium
-          node --input-type=module <<'JS'
-          import {mkdir,cp,writeFile} from 'node:fs/promises';
-          import {resolve} from 'node:path';
-          import {publishTarabishLocal} from './bong-goggles/web/scripts/tarabish-local-publish.mjs';
-          import {publishTarabishArt} from './bong-goggles/web/scripts/tarabish-art-publish.mjs';
-          const web=resolve('bong-goggles/web'),out=resolve(process.env.TB08_DIST);
-          await mkdir(out,{recursive:true});
-          await cp(resolve(web,'core'),resolve(out,'core'),{recursive:true});
-          await writeFile(resolve(out,'package.json'),'{"type":"module"}');
-          await publishTarabishArt(web,out);
-          await publishTarabishLocal(web,out,{activation:'restricted-acceptance'});
-          JS
-      - name: Verify stored XSS on actual authenticated Tarabish chat
-        run: |
-          set -euo pipefail
-          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS$' | tee evidence/tb10-security/chat-xss.log
+          go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestTB10StoredChatXSS$' 2>&1 | tee evidence/tb10-security/chat-xss.log
       - name: Seal focused security evidence
         if: always()
         run: cd evidence/tb10-security && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS

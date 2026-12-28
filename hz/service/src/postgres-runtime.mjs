@@ -429,6 +429,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},
   async recoverPublications({limit=8}={}){
    if(!dependencies.canonicalPublication)return 0;
    if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
@@ -519,7 +520,15 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    return transaction(pool,async c=>{
     const row=await lockedState(c),existing=await prior(c,ctx);
     if(owner){if(existing?.state!=="IN_DOUBT"||existing.owner!==owner)fail(409,"RECONCILIATION_REQUIRED")}
-    else{if(existing)return decodeReceipt(existing,ctx,row.state);await fence(c,ctx)}
+    else{if(existing){const result=decodeReceipt(existing,ctx,row.state);if(ctx.domain==="community"){
+      const community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);
+      try{
+       if(["createPlaylist","updatePlaylist","addItem","removeItem","reorderPlaylist"].includes(ctx.operation))result.data=community.readPlaylist(result.data.id,{viewer:ctx.actorRef});
+       else if(ctx.operation==="share")community.readShare(result.data.id,ctx.actorRef);
+       else if(["report","appeal"].includes(ctx.operation))result.data=community.readCase(ctx.resourceRef,ctx.actorRef);
+       else if(ctx.operation==="moderate")result.data=community.reviewCase(ctx.resourceRef,ctx.actorRef);
+      }catch{fail(404,"NOT_FOUND")}
+     }return result}await fence(c,ctx)}
     const state=row.state;
     const project=state.workspace.projects.get(ctx.resourceRef);
     if(dependencies.canonicalPublication&&ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&[...state.publication.attempts.values()].some(a=>a.projectId===ctx.resourceRef&&a.status==="RUNNING"))fail(409,"RECONCILIATION_REQUIRED");
@@ -591,5 +600,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

@@ -49,6 +49,11 @@ function awardContext(actor,a){
  return c;
 }
 const revised=(t,i,a)=>{const w=workspace(t),p=w.getProject(i.resourceRef,a);if(!token(i.expectedRevision)||p.versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return w};
+const community=t=>ensure(t.community,CommunityStore420,true);
+const playlistResult=(c,p,a)=>{try{return c.readPlaylist(p.id,{viewer:a})}catch{return {id:p.id,revision:p.revision,unavailable:true}}};
+const revision=i=>{if(typeof i.expectedRevision!=="string"||!/^\d{1,12}$/.test(i.expectedRevision)||Number(i.expectedRevision)<1)fail(400,"INVALID_ARGUMENT");return Number(i.expectedRevision)};
+const communityRevision=(store,s,i,cleanup=false)=>{if(store.owned(s,i.resourceRef,{cleanup}).revision!==revision(i))fail(409,"STALE_STATE")};
+const communityError=e=>{if(e.status)throw e;const code=e.message;const map={UNAUTHORIZED:[403,"FORBIDDEN"],SESSION_UNVERIFIED:[403,"FORBIDDEN"],FORBIDDEN:[403,"FORBIDDEN"],NOT_FOUND:[404,"NOT_FOUND"],SOURCE_UNAVAILABLE:[404,"NOT_FOUND"],STALE_REVISION:[409,"STALE_STATE"],PLAYLIST_EXISTS:[409,"CONFLICT"],DUPLICATE_RECORDING:[409,"CONFLICT"],IDEMPOTENCY_CONFLICT:[409,"REPLAY_DETECTED"],QUOTA_EXCEEDED:[429,"RATE_LIMITED"]};if(map[code])fail(...map[code]);if(/^(INVALID_|SELF_)/.test(code))fail(400,"INVALID_ARGUMENT");throw e};
 const registry=Object.freeze({
  generation:Object.freeze({
   getStatus:{run:(t,i,a)=>{fields(i.payload,[]);return jobResult(ownedJob(generation(t),i.resourceRef,a,t))}},
@@ -100,9 +105,29 @@ const registry=Object.freeze({
   }}
  }),
  community:Object.freeze({
-  readPlaylist:{run:(t,i,a)=>{const p=fields(i.payload,["viaDirectLink"]);return {data:ensure(t.community,CommunityStore420,true).readPlaylist(i.resourceRef,{viewer:a,viaDirectLink:p.viaDirectLink===undefined?false:boolean(p.viaDirectLink)})}}},
-  follow:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:ensure(t.community,CommunityStore420,true).follow(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
-  favorite:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:ensure(t.community,CommunityStore420,true).favorite(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}}
+  readPlaylist:{publicRead:true,run:(t,i,a)=>{const p=fields(i.payload,["viaDirectLink"]);return {data:community(t).readPlaylist(i.resourceRef,{viewer:a,viaDirectLink:p.viaDirectLink===undefined?false:boolean(p.viaDirectLink)})}}},
+  discover:{publicRead:true,run:(t,i,a)=>{fields(i.payload,[]);if(i.resourceRef!=="catalog")fail(400,"INVALID_ARGUMENT");return {data:community(t).discovery(a)}}},
+  activity:{publicRead:true,run:(t,i,a)=>{fields(i.payload,[]);if(i.resourceRef!=="catalog")fail(400,"INVALID_ARGUMENT");return {data:community(t).activity(a)}}},
+  readShare:{publicRead:true,run:(t,i,a)=>{fields(i.payload,[]);return {data:community(t).readShare(i.resourceRef,a)}}},
+  accountState:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:community(t).accountState(a)}}},
+  notifications:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:community(t).notifications(a)}}},
+  readReport:{run:(t,i,a)=>{fields(i.payload,[]);return {data:community(t).readCase(i.resourceRef,a)}}},
+  reviewReport:{run:(t,i,a)=>{fields(i.payload,[]);return {data:community(t).reviewCase(i.resourceRef,a)}}},
+  follow:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).follow(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
+  favorite:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).favorite(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
+  createPlaylist:{mutation:true,run:(t,i,a,actor)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","visibility","id"],["title","visibility","id"]);return {data:community(t).createPlaylist(communitySession(actor,a),{title:p.title,visibility:p.visibility,id:ref(p.id)})}}},
+  updatePlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["title","visibility"]);const c=community(t);return {data:playlistResult(c,c.updatePlaylist(communitySession(actor,a),i.resourceRef,revision(i),p),a)}}},
+  addItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["recordingId","itemId"],["recordingId","itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i);return {data:playlistResult(c,c.addItem(s,i.resourceRef,ref(p.recordingId),ref(p.itemId)),a)}}},
+  removeItem:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemId"],["itemId"]),s=communitySession(actor,a),c=community(t);communityRevision(c,s,i,true);return {data:playlistResult(c,c.removeItem(s,i.resourceRef,ref(p.itemId)),a)}}},
+  reorderPlaylist:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["itemIds"],["itemIds"]);const c=community(t);return {data:playlistResult(c,c.reorder(communitySession(actor,a),i.resourceRef,revision(i),p.itemIds),a)}}},
+  deletePlaylist:{mutation:true,run:(t,i,a,actor)=>{fields(i.payload,[]);const s=communitySession(actor,a),c=community(t);communityRevision(c,s,i,true);return {data:c.deletePlaylist(s,i.resourceRef)}}},
+  share:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["shareId"],["shareId"]);return {data:community(t).share(communitySession(actor,a),i.resourceRef,ref(p.shareId))}}},
+  setPreferences:{mutation:true,run:(t,i,a,actor)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["follows","favorites","playlists"],["follows","favorites","playlists"]);return {data:community(t).preference(communitySession(actor,a),p)}}},
+  block:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).block(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
+  mute:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["enabled"],["enabled"]);return {data:community(t).mute(communitySession(actor,a),i.resourceRef,boolean(p.enabled))}}},
+  report:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetType","targetId","reason"],["targetType","targetId","reason"]);return {data:community(t).report(communitySession(actor,a),{...p,id:i.resourceRef})}}},
+  moderate:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["action","reason","appealId"],["action","reason"]);return {data:community(t).decision(communitySession(actor,a),i.resourceRef,{...p,version:revision(i)})}}},
+  appeal:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["decisionId","reason"],["decisionId","reason"]);return {data:community(t).appeal(communitySession(actor,a),i.resourceRef,{...p,version:revision(i)})}}}
  }),
  charts:Object.freeze({
   discover:{publicRead:true,run:(t,i)=>{const p=fields(i.payload,["genre","mood","disclosure","category","newOnly"]);return {data:ensure(t.charts,Charts420,true).discover({...p,asOf:Date.now()})}}},
@@ -148,7 +173,7 @@ export function composeProductionDomains420({config,runtime,surfaces,assertActor
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
     if(actor&&assertActor)await assertActor(actor,{domain,operation,materialDigest});
     if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
-    const data=await spec.run(tx,input,a,actor);
+    let data;try{data=await spec.run(tx,input,a,actor)}catch(e){if(domain==="community")communityError(e);throw e}
     return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
    },{surfaces});
    if(!response||response.source!=="420hz:"+domain||response.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");

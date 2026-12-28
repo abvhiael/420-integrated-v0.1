@@ -1,0 +1,11 @@
+{
+  "source": "b9b9976adc0e5eae02e2d3d9ed450629a571ce18",
+  "run": 52395820618,
+  "artifact": 18091683695,
+  "sha256": "bd5d4d702c56ecf5be538ba1264724f930daf0dc8561aa028e410d58a2715079",
+  "internalChecksums": 6,
+  "passed": 16,
+  "failed": 1,
+  "scope": "Eleven affected community/projection regressions, four route and authorization regressions and real PostgreSQL authenticated community/moderation integration passed. Chromium exposed a pending-operation UI race and is not accepted.",
+  "readbackVerified": true
+}

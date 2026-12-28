@@ -396,9 +396,27 @@
       "qualificationSha": null,
       "evidence": null,
       "disposition": {
-        "status": "NEXT_ACTIVE_MILESTONE",
+        "status": "PARTIAL_LOCAL_EXECUTION_QUALIFICATION",
         "baseline": "21df7adebadb9d872a4903ba5d7ec0145c3bcd21",
-        "scope": "Original HZ-R09 — 420AI and Compute Market integration. Qualify canonical provider/candidate discovery, quote and accepted execution authority, Wallet-approved submit/cancel, canonical result and verification, settlement/refund observation, and durable interrupted-operation reconciliation within the existing approved HZ-R09 scope. Preserve HZ-R06–R08 evidence; only affected 420Hz qualification. No unrelated service or live deployment qualification."
+        "scope": "Original HZ-R09 — 420AI and Compute Market integration. Qualify canonical provider/candidate discovery, quote and accepted execution authority, Wallet-approved submit/cancel, canonical result and verification, settlement/refund observation, and durable interrupted-operation reconciliation within the existing approved HZ-R09 scope. Preserve HZ-R06–R08 evidence; only affected 420Hz qualification. No unrelated service or live deployment qualification.",
+        "implementation": "Repository-owned native Compute plan and canonical graph/state verification, committed model discovery, fixed-price quote/spend bounds, independent evidence checks, durable bindings and interrupted submission reconciliation, validated result artifacts and local financial lifecycle monitoring.",
+        "limitations": "Actual provider runtime and PostgreSQL exercised with non-production synthesized audio, signed receipts, simulated native ABI and integer ledger. No deployed native contract transaction execution is asserted; approved Wallet/Compute execution transport and end-to-end canonical non-production funding/settlement/recovery remain to qualify. Public-testnet provider execution retains its separate gate.",
+        "localQualification": {
+          "qualifiedSource": "51553fafee9da86730768e703db4cc21f6e47d6b",
+          "mergeCommit": "c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6",
+          "pr": 1882,
+          "distinctPassed": 6,
+          "initialRetainedPassed": 4,
+          "correctivePassed": 2,
+          "sourceBlobsPerRun": 89,
+          "initialRun": 52254040848,
+          "correctiveRun": 52254370242,
+          "archiveRun": 52254698993,
+          "archiveCommit": "61e9c13a141e2e17a25c55d5589411cd6d766435",
+          "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/61e9c13a141e2e17a25c55d5589411cd6d766435/qualification/c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6/closeout/RECEIPT.json",
+          "readbackVerified": true
+        },
+        "ciScope": "Eleven qualified service files only. Two focused qualification runs, one archival run; temporary workflows excluded, no additional PR or merge workflows. HZ-R06–R08 evidence retained."
       }
     },
     {

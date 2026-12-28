@@ -32,7 +32,7 @@ async function artifact(name){return JSON.parse(await readFile(resolve("contract
 async function deploy(name,args=[]){const art=await artifact(name);const c=await new ContractFactory(art.abi,art.bytecode.object,admin).deploy(...args);
  const r=await c.deploymentTransaction().wait();assert.equal(r.status,1);const addr=await A(c),code=await rpc.send("eth_getCode",[addr,"latest"]);
  assert.notEqual(code,"0x");deployments[name]={address:addr,tx:r.hash,codeHash:keccak256(code)};return c}
-async function tx(c,who,method,args=[],value=0n){const t=await c.connect(who).getFunction(method)(...args,{value});const r=await t.wait();assert.equal(r.status,1);
+async function tx(c,who,method,args=[],value=0n){console.log("native call "+method+" "+await A(c));const t=await c.connect(who).getFunction(method)(...args,{value});const r=await t.wait();assert.equal(r.status,1);
  records.push({method,target:await A(c),tx:r.hash,block:r.blockNumber,actor:(await who.getAddress()).toLowerCase()});return r}
 function event(c,r,name){for(const l of r.logs){try{const p=c.interface.parseLog(l);if(p?.name===name)return p.args}catch{}}throw Error("missing "+name)}
 async function now(){return Number((await rpc.getBlock("latest")).timestamp)}
@@ -64,9 +64,9 @@ await phase("actual contract deployment and role-scoped test participants",async
  disputes=await deploy("ComputeDisputeResolution420",[await A(matches),await A(auth),await A(policy)]);
  entitlements=await deploy("ComputeVerifiedEntitlement420",[await A(matches),await A(auth),await A(verification),await A(disputes)]);
  jobs=await deploy("ComputeJobRegistry420",[await A(requests),await A(funding),await A(matches),await A(workers),await A(verification),await A(entitlements)]);
- for(const c of [funding,matches,workers,verification,entitlements,disputes])await tx(c,admin,"bindJobs",[await A(jobs)]);
+ for(const c of [funding,matches,workers,verification,entitlements])await tx(c,admin,"bindJobs",[await A(jobs)]);
  await tx(verification,admin,"setApprovedProfile",[await verification.PROFILE_ID(),true]);
- await tx(disputes,admin,"bindEntitlements",[await A(entitlements)]);await tx(funding,admin,"bindSettlement",[await A(entitlements)]);
+ await tx(disputes,admin,"bindEntitlements",[await A(entitlements)]);await tx(disputes,admin,"bindJobs",[await A(jobs)]);await tx(funding,admin,"bindSettlement",[await A(entitlements)]);
  await tx(vaultPolicy,admin,"bindVault",[await A(vault)]);await tx(vaultPolicy,admin,"bindFunding",[await A(funding)]);await tx(vaultPolicy,admin,"bindSettlement",[await A(entitlements)]);
  const scope=await vaultPolicy.scopeForVault(VAULT);
  for(const action of ["CREATE_OBLIGATION","RELEASE_OBLIGATION","CANCEL_OBLIGATION"])await grant(await A(funding),COMPONENT,vid("ACTION/"+action),scope);
@@ -98,7 +98,7 @@ await phase("actual contract deployment and role-scoped test participants",async
  await tx(aiDeployment,operator,"registerDeployment",[deploymentId,aiProvider,version,offerId,pricing,keccak256(Buffer.from(manifest)),(await now())+86400,meta,meta]);
  await tx(aiDeployment,operator,"setState",[deploymentId,2]);workerId=id("hz-native-worker-advisory");
  const entryPoint=await deploy("EntryPoint420"),factory=await deploy("SmartAccountFactory420",[await A(entryPoint),await A(caps)]);
- const salt=id("hz-r09 disposable owner");actor=(await factory.getAddress(controller,controller,salt)).toLowerCase();
+ const salt=id("hz-r09 disposable owner");actor=(await factory.getFunction("getAddress")(controller,controller,salt)).toLowerCase();
  await tx(factory,owner,"createAccount",[controller,controller,salt]);const art=await artifact("SmartAccount420");smart=new Contract(actor,art.abi,owner);
  const funded=await owner.sendTransaction({to:actor,value:100000n});assert.equal((await funded.wait()).status,1);
  smartState={deployed:true,controllerIsOwner:true,owner:controller,smartAccount:actor,factoryAddress:await A(factory),entryPoint:await A(entryPoint),capabilityRegistry:await A(caps),authorizationEpoch:await smart.authorizationEpoch(),expectedChainId:CHAIN};

@@ -63,9 +63,6 @@ jobs:
         options: --health-cmd "pg_isready -U tb08 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://tb08:tb08_ci@localhost:5432/account420_test?sslmode=disable
-      TB08_DIST: ${{ runner.temp }}/tb08-dist
-      TB08_EVIDENCE: ${{ github.workspace }}/evidence/tb08-browser
-      TB08_PLAYWRIGHT: ${{ runner.temp }}/tb08-tools/node_modules/playwright/index.mjs
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,6 +75,10 @@ jobs:
           node-version: '22'
       - name: Install isolated publication and browser dependencies
         run: |
+          export TB08_EVIDENCE="$GITHUB_WORKSPACE/evidence/tb08-browser"
+          echo "TB08_DIST=$RUNNER_TEMP/tb08-dist" >> "$GITHUB_ENV"
+          echo "TB08_EVIDENCE=$TB08_EVIDENCE" >> "$GITHUB_ENV"
+          echo "TB08_PLAYWRIGHT=$RUNNER_TEMP/tb08-tools/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
           mkdir -p "$TB08_EVIDENCE"
           git rev-parse HEAD > "$TB08_EVIDENCE/SOURCE"
           npm ci --prefix bong-goggles/web --no-audit --no-fund

@@ -1,2 +1,4 @@
 import {mountTable} from "./table.mjs";
-mountTable(document.querySelector("#tb-shell"));
+import {createLocalHost} from "./local-session.mjs";
+let storage;try{storage=globalThis.localStorage;}catch{}
+mountTable(document.querySelector("#tb-shell"),{host:createLocalHost({storage})});

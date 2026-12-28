@@ -1,0 +1,185 @@
+{
+  "checks": 1184,
+  "commands": 785,
+  "scenarios": {
+    "human-pass": 1,
+    "opponent-call": 1,
+    "kitty-reveal": 1,
+    "valid-card-selection": 1,
+    "invalid-card-rejected": 1,
+    "made": 1,
+    "run-20": 2,
+    "competing-runs": 4,
+    "bella": 4,
+    "partner-call": 6,
+    "human-call": 8,
+    "bate": 10,
+    "run-50": 16,
+    "cancelled-runs": 27,
+    "mandatory-overtrumping": 43,
+    "half-bate": 122,
+    "human-forced-dealer": "explicit",
+    "all-pass-redeal": "explicit",
+    "match-completion": "multi-hand",
+    "save-reload-resume": "multi-hand",
+    "rematch": "multi-hand",
+    "difficulty-medium": "explicit",
+    "difficulty-hard": "explicit",
+    "storage-failure": "explicit"
+  },
+  "seeds": [
+    {
+      "seed": 1,
+      "outcome": "made",
+      "caller": 3,
+      "runAward": [
+        0,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2,
+      "outcome": "made",
+      "caller": 3,
+      "runAward": [
+        0,
+        20
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3,
+      "outcome": "made",
+      "caller": 1,
+      "runAward": [
+        0,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 4,
+      "outcome": "made",
+      "caller": 1,
+      "runAward": [
+        20,
+        0
+      ],
+      "bellaAward": [
+        20,
+        0
+      ]
+    },
+    {
+      "seed": 6,
+      "outcome": "made",
+      "caller": 2,
+      "runAward": [
+        0,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 8,
+      "outcome": "made",
+      "caller": 0,
+      "runAward": [
+        0,
+        20
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 10,
+      "outcome": "bate",
+      "caller": 3,
+      "runAward": [
+        20,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 16,
+      "outcome": "bate",
+      "caller": 3,
+      "runAward": [
+        50,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "outcome": "bate",
+      "caller": 0,
+      "runAward": [
+        0,
+        0
+      ],
+      "bellaAward": [
+        0,
+        20
+      ]
+    },
+    {
+      "seed": 43,
+      "outcome": "made",
+      "caller": 0,
+      "runAward": [
+        20,
+        0
+      ],
+      "bellaAward": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 122,
+      "outcome": "half-bate",
+      "caller": 3,
+      "runAward": [
+        0,
+        0
+      ],
+      "bellaAward": [
+        0,
+        20
+      ]
+    }
+  ],
+  "reloads": 27,
+  "match": {
+    "commands": 249,
+    "scores": [
+      337,
+      553
+    ],
+    "completed": 1
+  },
+  "status": "PASS"
+}

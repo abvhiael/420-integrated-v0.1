@@ -182,7 +182,7 @@ await publishFiveHundredArt(root,out);
 await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
 await publishTarabishArt(root,out);
-await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??'disabled',production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
+await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'?'production-local':'disabled'),production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});
 await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');
 // CA-09: real wallet-free production route; preserve restricted preview for qualification.

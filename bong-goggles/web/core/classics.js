@@ -1,4 +1,4 @@
-import {TB_LOCAL_ENABLED} from './tarabish-release.js';
+import {TB_LOCAL_ENABLED,TB_LOCAL_ONLY} from './tarabish-release.js';
 const item=(id,title,players,status='planned',description='')=>Object.freeze({id,title,players,status,description});
 export const CLASSIC_COLLECTIONS=Object.freeze([
  Object.freeze({id:'main',title:'Main Classics',games:Object.freeze([
@@ -28,7 +28,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
  ])}),
  Object.freeze({id:'canadian',title:'Canadian Classics',games:Object.freeze([
   item('500','500 — Cinq Cent','4','playable','Québécois partnership 500: local computer or four-seat play, no wallet required.'),
-  item('tarabish','Tarabish','4',TB_LOCAL_ENABLED?'local':'planned',TB_LOCAL_ENABLED?'Cape Breton partnership Tarabish; local computer opponents or four-seat online tables. Local: no account; online: existing 420ID. No wallet or wagers.':'Cape Breton partnership card tradition.'),
+  item('tarabish','Tarabish','4',TB_LOCAL_ENABLED?'local':'planned',TB_LOCAL_ENABLED?(TB_LOCAL_ONLY?'Cape Breton partnership Tarabish; play with three computer players. No account, wallet or wagers. Online multiplayer deferred.':'Cape Breton partnership Tarabish; local computer opponents or four-seat online tables. Local: no account; online: existing 420ID. No wallet or wagers.'):'Cape Breton partnership card tradition.'),
   item('45s','Forty-Fives (45s)','2–4','planned','Maritime trick-taking tradition; selectable local rules planned.'),
   item('120s','120s','4','planned','Newfoundland tradition; variant rules to be specified.'),
   item('hola','Hola','2 or 4','planned','Ukrainian-Canadian Prairie card tradition.'),

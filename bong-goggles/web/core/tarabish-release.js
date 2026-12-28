@@ -1,2 +1,3 @@
- // TB-06: production remains gated until TB-11. Candidate publisher replaces this literal only in restricted output.
+// TB-11: source remains disabled; the authorized publisher selects local or restricted output.
 export const TB_LOCAL_ENABLED=false;
+export const TB_LOCAL_ONLY=false;

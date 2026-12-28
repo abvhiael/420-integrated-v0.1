@@ -1,0 +1,11 @@
+{
+  "source": "cb41351b71f92375847b53dc0810a7044f17032f",
+  "run": 52379229211,
+  "artifact": 18085247361,
+  "sha256": "b030937d830ccc1cc8fce2ad3b9bcaff0a9eaffa4503543b01a0fac5c781eddf",
+  "internalChecksums": 6,
+  "passed": 45,
+  "failed": 0,
+  "scope": "actual PostgreSQL, actual provider bytes, isolated signed Resource transport fixture, Chromium desktop/tablet/mobile; no deployed Resource or Wallet authority assertion",
+  "readbackVerified": true
+}

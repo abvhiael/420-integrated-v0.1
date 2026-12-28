@@ -40,7 +40,8 @@ test("finalized Wallet owner proof and Identity predicate are bound to actual Re
  const fetcher=async(url,init)=>{
   const q=JSON.parse(init.body),p=q.params;let result;
   if(q.method==="eth_chainId")result="0x1a4";
-  else if(q.method==="eth_getBlockByNumber")result=p[0]==="0x0"?{number:"0x0",hash:genesis}:{number:"0x1",hash:checkpoint};
+  else if(q.method==="eth_getBlockByNumber")result=p[0]==="0x0"?{number:"0x0",hash:genesis}:{number:"0x1",hash:checkpoint,timestamp:"0x64"};
+  else if(q.method==="eth_getBlockByHash")result={number:"0x1",hash:checkpoint,timestamp:"0x64"};
   else if(q.method==="eth_getCode"){assert.deepEqual(p[1],{blockHash:checkpoint,requireCanonical:true});result=code}
   else if(q.method==="eth_call"){
    assert.deepEqual(p[1],{blockHash:checkpoint,requireCanonical:true});const {to,data}=p[0],sig=data.slice(0,10),args=data.slice(10);

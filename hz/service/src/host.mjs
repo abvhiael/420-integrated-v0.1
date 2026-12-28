@@ -33,6 +33,8 @@ async function body(req){
 }
 function bearer(req){const m=/^Bearer ([A-Za-z0-9._~-]{1,2048})$/.exec(req.headers.authorization??"");if(!m)throw failure(401,"UNAUTHORIZED");return m[1]}
 function envelope(input,domain,operation,mutation,config){
+ const allowed=new Set(["schemaVersion","requestId","domain","operation","resourceRef","payload","actorRef","idempotencyKey","chainId","networkId","deadline","capabilityRef","expectedRevision","sourceCheckpoint"]);
+ if(Object.keys(input).some(k=>!allowed.has(k)))throw failure(400,"INVALID_ARGUMENT");
  if(input.schemaVersion!==1||!token(input.requestId)||input.domain!==domain||input.operation!==operation||!token(input.resourceRef)||!input.payload||typeof input.payload!=="object"||Array.isArray(input.payload))throw failure(400,"INVALID_ARGUMENT");
  if(mutation&&(!token(input.actorRef)||!token(input.idempotencyKey)||input.chainId!==config.chainId||input.networkId!==config.networkId))throw failure(400,"INVALID_ARGUMENT");
  if(own(input,"chainId")&&input.chainId!==config.chainId||own(input,"networkId")&&input.networkId!==config.networkId)throw failure(400,"WRONG_NETWORK");

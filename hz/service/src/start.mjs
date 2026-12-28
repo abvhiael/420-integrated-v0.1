@@ -6,6 +6,7 @@ import {readCreativeConfig,createCreativeReader420} from "./creative-reader.mjs"
 import {createHost420} from "./host.mjs";
 import {createCanonicalReaders420} from "./canonical-readers.mjs";
 import {bindCanonicalPlayback420} from "./playback-adapter.mjs";
+import {bindCanonicalAuthorization420} from "./authorization.mjs";
 let host;
 try{
  const config=readConfig(process.env);
@@ -14,7 +15,8 @@ try{
  const readers=config.production?createCanonicalReaders420(config,process.env):null;
  const supplied=await loadBindings(config,Object.freeze({creativeReader,...readers}));
  const playbackBound=config.production?bindCanonicalPlayback420(config,supplied,readers,creativeReader):supplied;
- const qualified=config.production?Object.freeze({...playbackBound,checkDependencies:async c=>{await creativeReader.verifyDeployment();return await creativeReader.verifyPlaybackAttestor(supplied.playback.attestorRef)===true&&await supplied.checkDependencies(c)===true}}):supplied;
+ const authorizationBound=bindCanonicalAuthorization420(config,playbackBound,readers,process.env);
+ const qualified=config.production?Object.freeze({...authorizationBound,checkDependencies:async c=>{await creativeReader.verifyDeployment();return await creativeReader.verifyPlaybackAttestor(supplied.playback.attestorRef)===true&&await supplied.checkDependencies(c)===true}}):supplied;
  const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,qualified,process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();

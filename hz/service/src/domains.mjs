@@ -112,7 +112,7 @@ function validateEffectInput(domain,operation,input){
   if(!p.publication||typeof p.publication!=="object"||Array.isArray(p.publication)||!token(input.expectedRevision))fail(400,"INVALID_ARGUMENT");
  }
 }
-export function composeProductionDomains420({config,runtime,surfaces}){
+export function composeProductionDomains420({config,runtime,surfaces,assertActor}){
  const transact=requireFn(runtime,"withTransaction");
  const result={};
  for(const [domain,ops] of Object.entries(registry)){
@@ -123,11 +123,13 @@ export function composeProductionDomains420({config,runtime,surfaces}){
    if(spec.mutation&&!token(input.idempotencyKey))fail(400,"INVALID_ARGUMENT");
    validateEffectInput(domain,operation,input);
    const materialDigest=authorizationDigest(input,config);
+   if(actor&&assertActor)await assertActor(actor,{domain,operation,materialDigest});
    const key=spec.mutation?digest420([config.chainId,config.networkId,a,domain,operation,input.resourceRef,input.idempotencyKey]):null;
    // Driver must atomically bind idempotency and revisions, supply durable domain
    // objects, enforce resource isolation, and commit the result or roll back.
    const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null,material:authorizationMaterial(input,config)}),async tx=>{
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
+    if(actor&&assertActor)await assertActor(actor,{domain,operation,materialDigest});
     if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
     const data=await spec.run(tx,input,a,actor);
     return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
@@ -143,5 +145,5 @@ export function bindProductionDomains(config,bindings){
  if(!config.production)return bindings;
  requireFn(bindings.domainRuntime,"withTransaction");
  const ready=requireFn(bindings.domainRuntime,"checkReady"),check=requireFn(bindings,"checkDependencies");
- return Object.freeze({...bindings,checkDependencies:async c=>await check(c)===true&&await ready(c)===true,composeDomains:async({surfaces})=>{if(!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");return composeProductionDomains420({config,runtime:bindings.domainRuntime,surfaces})}});
+ return Object.freeze({...bindings,checkDependencies:async c=>await check(c)===true&&await ready(c)===true,composeDomains:async({surfaces})=>{if(!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");return composeProductionDomains420({config,runtime:bindings.domainRuntime,surfaces,assertActor:bindings.assertActor})}});
 }

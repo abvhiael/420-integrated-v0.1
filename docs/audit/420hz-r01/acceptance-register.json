@@ -229,14 +229,75 @@
               }
             ]
           }
+        },
+        "creativeAndFence": {
+          "archive": "40e4988a571a9bb6fcc082862a60c72d8baf5ed6",
+          "creative": {
+            "source": "7713770b1fba4597eb9d89726b0fe889d3cf500d",
+            "run": 52215292719,
+            "job": 161468392074,
+            "passed": 5,
+            "internalChecksums": 5
+          },
+          "fence": {
+            "source": "47fbe9806e1d21dd2141b446ec0117af144ff513",
+            "run": 52215719740,
+            "job": 161469734895,
+            "passed": 2,
+            "internalChecksums": 4
+          },
+          "scope": "Historical qualified results retained; superseded affected tests requalified in consolidated run."
+        },
+        "postMerge1875": {
+          "merge": "c6ce25ca42d95dfde60b102f878d66ba03bfc0b3",
+          "prQualification": 52214943982,
+          "mergeReceipt": "646a38c6bef30d0b31262196f542905b569130da",
+          "docsQualification": {
+            "run": 52215388689,
+            "conclusion": "success"
+          },
+          "pages": {
+            "run": 52215388470,
+            "conclusion": "success"
+          }
+        },
+        "consolidated": {
+          "qualifiedSource": "785f522aa94ff294953933d15759b7cfe1e1b8a3",
+          "workflowSource": "426e6b4ea1edf4840768feed3567ee4c3b8fd243",
+          "run": 52225887611,
+          "job": 161502274888,
+          "archive": "7c2c2d9df155c6e0926bc5d929bc8e317a69c1dd",
+          "artifact": 18021987900,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "sourceBlobCount": 71,
+          "internalChecksums": 7,
+          "originalZipSha256": "cddd26ecedb319f1d940ceba5989ad809eea314c7c648ab90ab31a0fbe76d7ed",
+          "scope": "Canonical read adapters, durable PostgreSQL recovery and integrated fixture startup/authorization/workers/shutdown. No actual external signing, service mutation or deployed network claim."
+        },
+        "playbackAttestation": {
+          "qualifiedSource": "ccca228b2059f6cc0123cff3c56f5c6d017946aa",
+          "run": 52227697832,
+          "job": 161508039607,
+          "archive": "52880086d27412d2097de400ac00f4675ab91ff5",
+          "artifact": 18021868732,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "retainedConsolidatedTests": 17,
+          "sourceBlobCount": 71,
+          "internalChecksums": 5,
+          "originalZipSha256": "a7fd6053526f7950b97b9d04d384c9b58a9836a388529709007efe72a43570ad",
+          "scope": "Canonical PlaybackAccounting420 intent construction, attestor authorization, finalized receipt and session verification via exact ABI fixture; authorized signing transport and actual live enrollment remain required."
         }
       },
       "disposition": {
         "status": "PARTIAL_LOCAL_QUALIFICATION",
         "registry": "Frozen Registry anchor and runtime code hash match retained predeploy manifest and current source. Startup verifies active extension approval, approved service descriptor, finality, chain identity, interface and runtime commitments. The authoritative predeploy mappings begin empty; logical HZ manifest retains null approved service identity. Actual approved chain-420 testnet Registry and governance extension receipt are not available. REG-AUDIT-8 remains unqualified on the official target network.",
         "hosting": "Connected Render workspace has no 420Hz service. Creation would attempt an initial deployment without required canonical environment values. Cloudflare ownership/alias records are unavailable through connected tools; public reachability checks could not verify either origin. No failed or unapproved deployment was intentionally started.",
-        "dependencies": "Built-in production route composition, exact authorization binding, Registry descriptor checking and PostgreSQL transaction runtime qualified locally. Remaining external Wallet/Identity, Creative, Compute, Resource, playback and worker adapters are not bound or fully implemented; durable automatic uncertain-effect reconciliation and normalized commercial-scale R07 state remain open. Existing 420ID application catalogue lacks 420Hz; account sessions cannot grant Wallet authority. No live activation or formal HZ-R06 closure asserted.",
-        "ciScope": "Temporary branch-only qualification workflow removed from final PR diff; ten exact qualified service paths and acceptance record only. No shared workflow changes. Use a distinct merge title to avoid the prior exact-source R06 gate matching subsequent remediation commits."
+        "dependencies": "Repository-owned Registry, Creative authorization, Wallet owner-proof, Identity credential predicate, Compute plan/projection and Resource v1 retrieval adapters; concrete production domains, encrypted PostgreSQL transaction runtime, durable external-effect recovery, generation worker and canonical playback attestation transaction/receipt verification qualified locally. Remaining implementation: actual approved Wallet session/capability and mutation authority, Creative multi-party registration and publication orchestration, Compute authorized execution/settlement and canonical candidate/result authority, Resource private upload/deletion, Identity unique-human ballot-scoped verifier and operator signing/attestor reconciliation, projection and retention adapters. Resource v1 HTTP explicitly returns unsupported for PrepareUpload; Compute job POST returns only READY_FOR_WALLET_AUTHORIZATION, canonicalState=false; Identity420 profiles and credentials do not implement ballot-scoped uniqueness; no approved verifier or signer may be fabricated. The remaining repository-side implementations are not treated as testnet-only or closed. HZ-R06 and HZ-F16 remain OPEN; HZ-R07 normalized commercial-scale state separate. Live canonical endpoints, deployed configuration and actual authority receipts remain unavailable.",
+        "ciScope": "All three temporary qualification workflows excluded from integration tree. Current main hz and contracts subtrees were unchanged from PR1875 base; exact qualified hz subtree 8890be55e8552178c21b103fd67df7bf3c3698cc integrated over current main. Retained evidence archives remain separate; docs qualification only expected on PR, Pages on merge. Do not use HZ-R06: merge-title prefix (legacy exact-source gate)."
       }
     },
     {

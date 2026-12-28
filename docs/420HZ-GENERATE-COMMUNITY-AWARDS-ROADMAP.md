@@ -498,6 +498,13 @@ Evidence-only closeout commits inherit the qualified SHA and do not require blin
 
 **Exit:** repository-side phase COMPLETE with durable evidence.
 
+
+### HZ-R06 repository-side integration status (2026-12-27)
+
+The authoritative pre-testnet acceptance register remains **OPEN** for HZ-R06. Consolidated local qualification: 19/19 passing ([run 52225887611](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52225887611)); the two affected Creative/playback tests passed again after canonical attestation verification was added ([run 52227697832](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52227697832)). Unaffected results retained. The exact implementation and both permanently verified evidence archives are recorded in `audit/420hz-r01/acceptance-register.json`.
+
+Repository-side Registry/Creative/Wallet owner-proof/Identity predicate/Compute planning/Resource retrieval, PostgreSQL persistence, recovery and canonical playback attestation verification are implemented and locally qualified. Canonical mutation adapters, approved ballot-scoped Identity eligibility, signer and worker authority integrations remain incomplete. Resource retrieval is not upload authority; Compute planning is not accepted matching or settlement; a credential predicate is not unique-human proof. These implementation obligations remain open, not silently transferred to the live testnet gate. HZ-GCA-18 retains its actual deployment and live authority acceptance requirements; HZ-GCA-19 remains deferred.
+
 ## HZ-GCA-18 — Production-equivalent public testnet qualification
 
 HZ-GCA-14 deferred live Notifications/Indexer/Search/Analytics/Explorer integration and same-object replay evidence are tracked in `docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md`. Its repository-local Level 1 PASS does not qualify live service behavior.

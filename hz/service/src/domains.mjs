@@ -102,6 +102,16 @@ const registry=Object.freeze({
   vote:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId","proof"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof,at:Date.now()})}}}
  })
 });
+// Reject structurally invalid effect requests before a durable external claim.
+function validateEffectInput(domain,operation,input){
+ if(domain==="generation"&&operation==="quote"){
+  const p=fields(input.payload,["modelId","modelVersion"],["modelId","modelVersion"]);ref(p.modelId);ref(p.modelVersion);
+ }else if(domain==="generation"&&["submit","cancel"].includes(operation))fields(input.payload,[]);
+ else if(domain==="publication"&&operation==="publish"){
+  const p=fields(input.payload,["takeId","publication"],["takeId","publication"]);ref(p.takeId);
+  if(!p.publication||typeof p.publication!=="object"||Array.isArray(p.publication)||!token(input.expectedRevision))fail(400,"INVALID_ARGUMENT");
+ }
+}
 export function composeProductionDomains420({config,runtime,surfaces}){
  const transact=requireFn(runtime,"withTransaction");
  const result={};
@@ -111,11 +121,12 @@ export function composeProductionDomains420({config,runtime,surfaces}){
    if(input.domain!==domain||input.operation!==operation||!token(input.resourceRef))fail(400,"INVALID_ARGUMENT");
    const a=actorFor(input,actor,config,spec.publicRead===true);
    if(spec.mutation&&!token(input.idempotencyKey))fail(400,"INVALID_ARGUMENT");
+   validateEffectInput(domain,operation,input);
    const materialDigest=authorizationDigest(input,config);
    const key=spec.mutation?digest420([config.chainId,config.networkId,a,domain,operation,input.resourceRef,input.idempotencyKey]):null;
    // Driver must atomically bind idempotency and revisions, supply durable domain
    // objects, enforce resource isolation, and commit the result or roll back.
-   const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null}),async tx=>{
+   const response=await transact(Object.freeze({domain,operation,resourceRef:input.resourceRef,actorRef:a,authorizationRef:actor?.authorizationRef??null,mutation:spec.mutation===true,key,materialDigest,expectedRevision:input.expectedRevision??null,material:authorizationMaterial(input,config)}),async tx=>{
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
     if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
     const data=await spec.run(tx,input,a,actor);

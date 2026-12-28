@@ -113,7 +113,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID||game==FiveHundredGameID||game=="go")&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID||(game==FiveHundredGameID||game==TarabishGameID)||game=="go")&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  // Bilateral acceptance and separate confirmation turns are not active-play turns.
  if game=="go"{
@@ -137,7 +137,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=s.verifyRulesTx(ctx,tx,rec,adapter);e!=nil{return false,fmt.Errorf("%w: bot journal verification: %v",ErrUnavailable,e)}
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
- if game==FiveHundredGameID&&now.Sub(rec.UpdatedAt)<1500*time.Millisecond{return false,nil}
+ if (game==FiveHundredGameID||game==TarabishGameID)&&now.Sub(rec.UpdatedAt)<1500*time.Millisecond{return false,nil}
  if game==RollinStonedGameID&&now.Sub(rec.UpdatedAt)<1250*time.Millisecond{return false,nil}
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
@@ -149,7 +149,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  chess:=isClassicChess(adapter)
  salad:=rec.GameID=="scrabble"
  goGame:=isClassicGo(adapter)
- if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"&&!goGame||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
+ if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"&&game!=TarabishGameID&&!goGame||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e}
   return false,tx.Commit()
  }
@@ -174,7 +174,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   }
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==RollinStonedGameID||game==HeartsGameID||game==FiveHundredGameID||goGame{
+ if game==RollinStonedGameID||game==HeartsGameID||(game==FiveHundredGameID||game==TarabishGameID)||goGame{
   // The policy may have been descheduled under the fractional CPU quota.
   // Recheck the database clock before committing the computed action.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
@@ -220,6 +220,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   if salad{frame,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=wordSaladDeadline(frame.Variant,now);deadline=rec.Deadline
   }else if game==BackgammonGameID{due:=now.Add(24*time.Hour);rec.Deadline=&due;deadline=due
   }else if goGame{frame,err:=adapter.decode(next);if err!=nil{return false,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return false,err};rec.Deadline=timing.deadline(frame.Phase,turn);deadline=rec.Deadline
+  }else if game==TarabishGameID{f,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=tbDeadline(f,now);deadline=rec.Deadline
   }else if !chess&&(game!="checkers"||rec.Deadline!=nil){due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
   }else if rec.Deadline!=nil{
    frame,err:=adapter.decode(next);if err!=nil{return false,err}

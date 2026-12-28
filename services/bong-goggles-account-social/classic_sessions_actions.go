@@ -95,6 +95,7 @@ func (s *ClassicSessions) startWithSeedSource(ctx context.Context,viewer,roomID,
  }else if room.GameID=="checkers"{if profile=="timed"{d:=now.Add(classicTurnSeconds*time.Second);deadline=&d}
  }else if isClassicGo(rule){
   if profile!=""&&profile!="untimed"{timing,err:=goInitialTiming(profile,now.UnixMilli());if err!=nil{return empty,err};state,err=goFrameWithTiming(adapter,state,timing);if err!=nil{return empty,err};deadline=timing.deadline("active",first)}
+ }else if room.GameID==TarabishGameID{f,err:=adapter.decode(state);if err!=nil{return empty,err};deadline=tbDeadline(f,now)
  }else if !isClassicChess(rule){d:=now.Add(classicTurnSeconds*time.Second);deadline=&d
  }else if profile!=""&&profile!="untimed"{
   clock,err:=chessClockForProfile(profile);if err!=nil{return empty,err}
@@ -147,7 +148,7 @@ func (s *ClassicSessions) Expire(ctx context.Context,id string)error{
 func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classicSessionRecord,now time.Time)error{
  if r.Status!="active"{return nil}
  due:=r.Deadline!=nil&&!now.Before(*r.Deadline)
- if r.GameID=="checkers"&&!due{
+ if (r.GameID=="checkers"||r.GameID==TarabishGameID)&&!due{
   // Allow a disconnected participant to return without forfeiting a casual game.
   // Expire only after 24 hours without moves or authenticated presence.
   if now.Sub(r.UpdatedAt)<24*time.Hour{return nil}
@@ -175,7 +176,7 @@ func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classic
 }
 func (s *ClassicSessions) Sweep(ctx context.Context)(int,error){
  rows,e:=s.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.classic_sessions "+
-  "WHERE status='active' AND (turn_deadline<=clock_timestamp() OR (game_id='checkers' AND updated_at<=clock_timestamp()-interval '24 hours' AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence p WHERE p.room_id=classic_sessions.room_id AND p.last_seen>clock_timestamp()-interval '24 hours'))) ORDER BY turn_deadline NULLS LAST,id LIMIT 32")
+  "WHERE status='active' AND (turn_deadline<=clock_timestamp() OR (game_id IN ('checkers','tarabish') AND updated_at<=clock_timestamp()-interval '24 hours' AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence p WHERE p.room_id=classic_sessions.room_id AND p.last_seen>clock_timestamp()-interval '24 hours'))) ORDER BY turn_deadline NULLS LAST,id LIMIT 32")
  if e!=nil{return 0,e}
  ids:=[]string{}
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return 0,e};ids=append(ids,id)}
@@ -224,13 +225,17 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  if versioned{
   if e=s.verifyRulesTx(ctx,tx,rec,replayAdapter);e!=nil{return empty,ErrUnavailable}
  }
- if rec.Status=="active"&&(rec.GameID=="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline)){
+ if rec.Status=="active"&&(rec.GameID=="checkers"||rec.GameID==TarabishGameID||rec.Deadline!=nil&&!now.Before(*rec.Deadline)){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return empty,e}
   if rec.Status!="active"{if e=tx.Commit();e!=nil{return empty,e};return empty,ErrConflict}
  }
  if rec.Status!="active"||room.Status!="in_game"||action.ExpectedSequence!=rec.Sequence+1{return empty,ErrConflict}
  // FH-05: a completed trick remains authoritative for at least one
  // second before another human command; bot workers already wait 1.5 s.
+ if rec.GameID==TarabishGameID&&action.Action=="move"&&versioned{
+  frame,err:=replayAdapter.decode(rec.State);if err!=nil{return empty,err}
+  if frame.Phase=="trick_complete"&&now.Sub(rec.UpdatedAt)<1050*time.Millisecond{return empty,ErrConflict}
+ }
  if rec.GameID==FiveHundredGameID&&action.Action=="move"&&versioned{
   frame,err:=replayAdapter.decode(rec.State);if err!=nil{return empty,err}
   if fhCompletedTrickHold(frame)&&now.Sub(rec.UpdatedAt)<1050*time.Millisecond{return empty,ErrConflict}
@@ -290,6 +295,7 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
    if salad{if kind!="resign"||turn!=oldTurn{rec.Deadline=wordSaladDeadline(room.Format,now)};deadline=rec.Deadline;kind="move"
    }else if rec.GameID==BackgammonGameID{d:=now.Add(24*time.Hour);rec.Deadline=&d;deadline=d
    }else if goGame{frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return empty,err};rec.Deadline=timing.deadline(frame.Phase,turn);deadline=rec.Deadline
+   }else if rec.GameID==TarabishGameID{f,err:=replayAdapter.decode(state);if err!=nil{return empty,err};rec.Deadline=tbDeadline(f,now);deadline=rec.Deadline
    }else if !chess&&(!checkers||rec.Deadline!=nil){d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
    }else if chess&&rec.Deadline!=nil{
     frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err}

@@ -1,0 +1,122 @@
+{
+  "head": "d863af5f49e78413d697deef5fa43d4d97ec5af0",
+  "id": 52209395026,
+  "name": "EXP-1.9 CI Qualification Automation",
+  "status": "completed",
+  "conclusion": "success",
+  "counts": {
+    "success": 1,
+    "skipped": 11
+  },
+  "jobs": [
+    {
+      "id": 161449464420,
+      "name": "hz-r02-scope / scope",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact HZ-R06 retained local qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify HZ-R05 exact source and 73 retained qualification results",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161449532892,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449533348,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449534753,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449534815,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449534928,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449536133,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449536693,
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449536979,
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449537246,
+      "name": "sb17-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449537620,
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449539522,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

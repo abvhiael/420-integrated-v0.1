@@ -1,0 +1,182 @@
+{
+  "head": "d863af5f49e78413d697deef5fa43d4d97ec5af0",
+  "id": 52209395253,
+  "name": "420Docs Qualification",
+  "status": "completed",
+  "conclusion": "success",
+  "counts": {
+    "success": 1,
+    "skipped": 21
+  },
+  "jobs": [
+    {
+      "id": 161449571706,
+      "name": "hz-r02-scope / scope",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact HZ-R06 retained local qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify HZ-R05 exact source and 73 retained qualification results",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact qualified source and restricted integration diff",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161449667781,
+      "name": "grow-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449668478,
+      "name": "grow-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449669150,
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449670166,
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449670251,
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449670924,
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449671402,
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449672883,
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449673064,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449674031,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449674632,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449674956,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449675394,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449676474,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449676792,
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449678105,
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449679033,
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449680216,
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449681103,
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449681404,
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161449682510,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

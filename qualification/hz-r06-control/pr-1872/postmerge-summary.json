@@ -1,0 +1,28 @@
+{
+  "merge": "d863af5f49e78413d697deef5fa43d4d97ec5af0",
+  "runs": [
+    {
+      "id": 52209395253,
+      "name": "420Docs Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52209395026,
+      "name": "EXP-1.9 CI Qualification Automation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52209395262,
+      "name": "420Indexer",
+      "conclusion": "success"
+    },
+    {
+      "id": 52209394947,
+      "name": "420Docs Pages",
+      "conclusion": "success"
+    }
+  ],
+  "skipped": 62,
+  "docsPublication": "qualified and deployed with successful deployed 420Docs smoke",
+  "applicationActivation": false
+}

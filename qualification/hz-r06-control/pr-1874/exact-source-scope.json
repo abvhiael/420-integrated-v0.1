@@ -1,0 +1,35 @@
+{
+  "pr": 1874,
+  "head": "2e05c934b4521f2cc331d8f88158ef9822ee05de",
+  "base": "0c4a5760023bd40af8e06466c68764f73f733ef6",
+  "qualifiedSource": "39b0143634b51a5fd5b3ad6580856b552046eaed",
+  "qualifiedBlobs": {
+    "hz/service/Dockerfile": "f08a705e0f56b305cdbcdf142401f0b82fe50e0a",
+    "hz/service/README.md": "ed87c3c827cb9b5d0b6b930b8476571d23c2ca70",
+    "hz/service/deployment.json": "68566ddb7fd06208ec07925d56004d473416c13e",
+    "hz/service/package.json": "0c91acdf12bbb251238a87c8767e133ccb07d4cb",
+    "hz/service/src/domains.mjs": "a8062074fd594c3da8604267833fd39e809c6cff",
+    "hz/service/src/host.mjs": "1a41c9008bb2f3ad14ff2df6ab617a04c6e10a3c",
+    "hz/service/src/registry.mjs": "ded498eed81dfd345e0d0b4bc933ba15518bb35c",
+    "hz/service/src/start.mjs": "5a94994d4ecdf2381889f5bd64545e64ba7c7c3a",
+    "hz/service/test/domains.test.mjs": "9a14b8ef1bfb69e054541f68b0da96d6898be810",
+    "hz/service/test/registry.test.mjs": "4ba58b5761fdb0b5c8ea74c3aac03a0ce536e34a"
+  },
+  "otherPaths": [
+    "docs/audit/420hz-r01/acceptance-register.json"
+  ],
+  "temporaryWorkflowRemoved": true,
+  "workflowPathsChanged": 0,
+  "expectedPRWorkflows": [
+    "420Docs Qualification"
+  ],
+  "observedPRWorkflows": [
+    {
+      "id": 52212282330,
+      "name": "420Docs Qualification",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "applicationQualification": "13 distinct passing tests; no requalification from PR required"
+}

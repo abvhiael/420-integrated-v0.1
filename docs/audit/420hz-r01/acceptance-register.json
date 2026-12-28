@@ -392,7 +392,7 @@
     {
       "id": "HZ-R09",
       "title": "420AI and Compute Market integration",
-      "status": "OPEN",
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
       "qualificationSha": "1ea72f8492c155374000b20ce1ef909aebe3d722",
       "evidence": {
         "archiveCommit": "4a87a6a03b10f4e1e3aac330e18c78351011acda",
@@ -402,10 +402,18 @@
         "originalZipSha256": "9a274ebc20df6adc6b61aafd0aa344904f03c6c756c487aa963a6400892b25ac",
         "readbackVerified": true,
         "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/4a87a6a03b10f4e1e3aac330e18c78351011acda/qualification/hz-r09-native-archive/1ea72f8492c155374000b20ce1ef909aebe3d722/summary.json",
-        "scope": "isolated non-production music artifact integrity and canonical Wallet/Compute settlement; no live public provider or production claim"
+        "scope": "isolated non-production music artifact integrity and canonical Wallet/Compute settlement; no live public provider or production claim",
+        "mergeCommit": "15e231aed835c9d1b9ee736107da05d1fea47ace",
+        "pr": 1885,
+        "prArchiveCommit": "d52d8179ec6d1cb6764808fc45474f20b84ac1eb",
+        "prArchiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/d52d8179ec6d1cb6764808fc45474f20b84ac1eb/qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+        "qualifiedPrHead": "6f4911bc0a63f765541b66133d161eb7d01d3646",
+        "prWorkflowPassed": 11,
+        "exactSourceScopeReceipts": 9,
+        "skippedJobs": 157
       },
       "disposition": {
-        "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
+        "status": "CLOSED_ISOLATED_NONPRODUCTION_NATIVE_QUALIFICATION",
         "baseline": "21df7adebadb9d872a4903ba5d7ec0145c3bcd21",
         "scope": "Original HZ-R09 — 420AI and Compute Market integration. Qualify canonical provider/candidate discovery, quote and accepted execution authority, Wallet-approved submit/cancel, canonical result and verification, settlement/refund observation, and durable interrupted-operation reconciliation within the existing approved HZ-R09 scope. Preserve HZ-R06–R08 evidence; only affected 420Hz qualification. No unrelated service or live deployment qualification.",
         "implementation": "Repository-owned native Compute plan and canonical graph/state verification, committed model discovery, fixed-price quote/spend bounds, independent evidence checks, durable bindings and interrupted submission reconciliation, validated result artifacts and local financial lifecycle monitoring.",
@@ -443,11 +451,11 @@
           ],
           "newNativeTestsExecuted": 2,
           "nativeQualification": "PASSED",
-          "closure": "PENDING_MAIN_INTEGRATION",
+          "closure": "CLOSED_ON_MAIN_INTEGRATION",
           "scopeRestriction": "No public-testnet or production deployment, no unrelated suites, no repetition of six retained local passes."
         },
         "nativeQualification": {
-          "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
+          "status": "CLOSED_ON_MAIN_INTEGRATION",
           "qualifiedSource": "1ea72f8492c155374000b20ce1ef909aebe3d722",
           "archiveCommit": "4a87a6a03b10f4e1e3aac330e18c78351011acda",
           "archiveRun": 52356977685,
@@ -483,6 +491,23 @@
             "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/original.zip": "f21ea5b7d919c396c81d6046d46cce471e52c08e",
             "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/summary.json": "abe05ddd3e3cc79c4f9752684605ef1cfd8bcb20"
           }
+        },
+        "mergeReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/d52d8179ec6d1cb6764808fc45474f20b84ac1eb/qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+        "closeout": {
+          "status": "CLOSED_ON_MAIN_INTEGRATION",
+          "pr": 1885,
+          "mergeCommit": "15e231aed835c9d1b9ee736107da05d1fea47ace",
+          "mergedAt": "2026-12-28T18:53:17Z",
+          "qualifiedPrHead": "6f4911bc0a63f765541b66133d161eb7d01d3646",
+          "qualifiedSource": "1ea72f8492c155374000b20ce1ef909aebe3d722",
+          "prArchiveCommit": "d52d8179ec6d1cb6764808fc45474f20b84ac1eb",
+          "prArchiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/d52d8179ec6d1cb6764808fc45474f20b84ac1eb/qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+          "prWorkflowPassed": 11,
+          "exactSourceScopeReceipts": 9,
+          "skippedJobs": 157,
+          "readbackVerified": true,
+          "scope": "Original HZ-R09 isolated non-production integrated native audio integrity and Wallet/Compute settlement; public-testnet and production gates remain open.",
+          "limitations": "PR receipt archive contains GitHub connector log text and run metadata, independently read back; raw HTTP log archival failed. Native artifacts remain original verified ZIP bytes. Unrelated Explorer regression ran and passed. GitHub aggregate unstable, mergeable true, merge accepted."
         }
       }
     },
@@ -491,7 +516,12 @@
       "title": "Generate Studio and private workspace",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "ACTIVE",
+        "baseline": "15e231aed835c9d1b9ee736107da05d1fea47ace",
+        "scope": "Original HZ-R10 Generate Studio and private workspace; qualify Resource Protocol private artifact upload, retrieval, integrity, owner/controller authorization, privacy/retention and application deletion, and address HZ-F09/HZ-F17 within original ownership. Preserve prior HZ-R07–R09 evidence. No production promotion."
+      }
     },
     {
       "id": "HZ-R11",
@@ -656,6 +686,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R09"
+    "nextActiveMilestone": "HZ-R10"
   }
 }

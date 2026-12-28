@@ -1,5 +1,5 @@
 {
-  "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
   "qualifiedSource": "1ea72f8492c155374000b20ce1ef909aebe3d722",
   "archiveCommit": "4a87a6a03b10f4e1e3aac330e18c78351011acda",
   "archiveRun": 52356977685,
@@ -13,7 +13,7 @@
   "changedJavascriptPassed": 2,
   "settlementReferencePassed": 1,
   "readbackVerified": true,
-  "scope": "isolated non-production music artifact integrity and canonical Wallet/Compute settlement; no live public provider or production claim",
+  "scope": "Original HZ-R09 isolated non-production integrated native audio integrity and Wallet/Compute settlement; public-testnet and production gates remain open.",
   "qualifiedBlobs": {
     "contracts/src/compute/ComputeJobAudioManifestVerification420.sol": "30da729c8581cc10ed2a349898b4a261ce1efc5f",
     "contracts/src/compute/ComputeJobIndependentVerification420.sol": "91b1b2c66afa0a8c8bd390191dea1a1e94acef00",
@@ -34,5 +34,15 @@
     "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/SHA256SUMS": "e4ccd77eab3816ae0a2c76d2b9ae32087888f44c",
     "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/original.zip": "f21ea5b7d919c396c81d6046d46cce471e52c08e",
     "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/summary.json": "abe05ddd3e3cc79c4f9752684605ef1cfd8bcb20"
-  }
+  },
+  "pr": 1885,
+  "mergeCommit": "15e231aed835c9d1b9ee736107da05d1fea47ace",
+  "mergedAt": "2026-12-28T18:53:17Z",
+  "qualifiedPrHead": "6f4911bc0a63f765541b66133d161eb7d01d3646",
+  "prArchiveCommit": "d52d8179ec6d1cb6764808fc45474f20b84ac1eb",
+  "prArchiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/d52d8179ec6d1cb6764808fc45474f20b84ac1eb/qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+  "prWorkflowPassed": 11,
+  "exactSourceScopeReceipts": 9,
+  "skippedJobs": 157,
+  "limitations": "PR receipt archive contains GitHub connector log text and run metadata, independently read back; raw HTTP log archival failed. Native artifacts remain original verified ZIP bytes. Unrelated Explorer regression ran and passed. GitHub aggregate unstable, mergeable true, merge accepted."
 }

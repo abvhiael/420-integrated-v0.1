@@ -1,0 +1,34 @@
+{
+  "checks": 114,
+  "scenarios": [
+    "catalogue guest launch, South/North seats, settings, practice, reload without autoplay, explicit resume",
+    "pause/resume, restart, new match replacement, rules popup, printable rules, full standard match, interrupted play recovery, terminal recovery and rematch"
+  ],
+  "screenshots": [
+    "practice-resumed.png",
+    "match-complete.png",
+    "rematch.png"
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "unrelatedArtworkExcluded": true,
+  "art": {
+    "sourceCount": 94,
+    "count": 90,
+    "total": 9783558
+  },
+  "publication": {
+    "enabled": true,
+    "entry": "games/tarabish/play/index.html",
+    "rules": "games/tarabish/play/rules.html"
+  },
+  "match": {
+    "scores": [
+      331,
+      539
+    ],
+    "humanPlays": 45,
+    "commands": 242
+  },
+  "status": "PASS"
+}

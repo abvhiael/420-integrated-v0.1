@@ -1,0 +1,25 @@
+{
+  "milestone": "TB-06",
+  "status": "QUALIFICATION_PASSED_INTEGRATION_PENDING",
+  "qualifiedSource": "4675eaa6eb76db83bf45f3a16147a0eaee3b5e72",
+  "runId": 52218096330,
+  "jobId": 161477350452,
+  "artifactId": 18019216489,
+  "artifactSHA256": "3f8b500d804381ebf61428b30fb63d9f30cf54ee21096cc40cf43286a6e7cbf3",
+  "verifiedMembers": 11,
+  "localAssertions": 1184,
+  "localAcceptedCommands": 785,
+  "recoveryChecks": 27,
+  "browserAssertions": 114,
+  "browserMatch": {
+    "scores": [
+      331,
+      539
+    ],
+    "humanPlays": 45,
+    "commands": 242
+  },
+  "browserErrors": 0,
+  "externalRequests": 0,
+  "productionActivated": false
+}

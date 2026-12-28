@@ -1,0 +1,80 @@
+name: HZ-R11 exact qualification evidence archival
+on:
+  push:
+    branches: [ci/hz-r11-archive]
+    paths: ['.github/workflows/hz-r11-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact artifact bytes and preserve original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,io,json,os,subprocess,zipfile
+          repo=os.environ["REPO"]
+          branch="qualification/hz-r11-retained"
+          parent="a7e3761d597f30f8fafe25661f978a48b571676a"
+          source="4285fdf0de021c34caa268e3d8d37ff3c2172d5c"
+          runid=52386668144
+          artifactid=18086489518
+          expected="0ed30bcaa37a6596c58f62e94c35a3369e6f82cda34d1677583c5204ec6a4af5"
+          def api(path,method="GET",payload=None,raw=False):
+              args=["gh","api","--method",method,"repos/"+repo+path]
+              kw={}
+              if payload is not None:
+                  args+=["--input","-"]
+                  kw["input"]=json.dumps(payload).encode()
+              if raw: args.append("--allow-escape-sequences")
+              b=subprocess.check_output(args,**kw)
+              return b if raw else json.loads(b)
+          run=api("/actions/runs/"+str(runid))
+          assert run["head_sha"]==source and run["conclusion"]=="failure"
+          artifact=api("/actions/artifacts/"+str(artifactid))
+          assert artifact["workflow_run"]["head_sha"]==source and artifact["digest"]=="sha256:"+expected
+          raw=api("/actions/artifacts/"+str(artifactid)+"/zip",raw=True)
+          assert hashlib.sha256(raw).hexdigest()==expected
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.read("source-sha.txt").decode().strip()==source
+              checks=z.read("SHA256SUMS").decode().splitlines()
+              names=set()
+              for row in checks:
+                  h,n=row.split(maxsplit=1);n=n.removeprefix("./")
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  names.add(n)
+              assert names|{"SHA256SUMS"}==set(z.namelist())
+              assert "Compiler run successful" in z.read("compile.txt").decode()
+              assert "ERR_MODULE_NOT_FOUND" in z.read("native.txt").decode()
+              assert "# fail 1\n" in z.read("native.txt").decode()
+              assert "hz/playback/src/server.mjs" in z.read("native.txt").decode()
+              sums=z.read("SHA256SUMS")
+          assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
+          tree=api("/git/commits/"+parent)["tree"]["sha"]
+          prefix="qualification/hz-r11-publication-archive/"+source+"/"
+          elements=[]
+          def store(path,data):
+              gitblob=api("/git/blobs","POST",{"encoding":"base64","content":base64.b64encode(data).decode()})["sha"]
+              assert gitblob==hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
+          store("original.zip",raw)
+          store("SHA256SUMS",sums)
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":0,"failed":1,"scope":"Successful service syntax and native contract compilation; integration blocked at module loading by omitted playback source; no functional result asserted","readbackVerified":True}
+          store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
+          nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
+          commit=api("/git/commits","POST",{"message":"HZ-R11: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
+          print("ARCHIVE_CANDIDATE",commit,flush=True)
+          assert api("/git/refs/heads/"+branch,"PATCH",{"sha":commit,"force":False})["object"]["sha"]==commit
+          for e in elements:
+              got=base64.b64decode(api("/git/blobs/"+e["sha"])["content"])
+              assert hashlib.sha1(b"blob "+str(len(got)).encode()+b"\0"+got).hexdigest()==e["sha"]
+              assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
+              if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
+              print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
+          print("ARCHIVE_COMMIT",commit,"PASSED",0,"CHECKSUMS",len(checks))
+          PY

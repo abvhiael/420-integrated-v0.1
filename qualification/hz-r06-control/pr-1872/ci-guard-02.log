@@ -1,0 +1,14 @@
+2026-12-28T02:23:42.9037779Z test_exp19_hz_r06_scope_matches_only_exact_extension (__main__.WorkflowIsolationTests.test_exp19_hz_r06_scope_matches_only_exact_extension) ... ok
+2026-12-28T02:23:42.9044395Z Ran 20 tests in 0.008s
+2026-12-28T02:23:42.9044946Z OK
+2026-12-28T02:23:43.0628762Z PASS historical HighCountry inventory; retirement ancestry and absence verified
+2026-12-28T02:23:43.0629402Z PASS 420compliance-c08-5-level3.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0629798Z PASS 420hz-gca-17-level3.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0630176Z PASS explorer-exp-1-9.yml scoped main regression; retained jobs
+2026-12-28T02:23:43.0630577Z PASS explorer-exp-1-10.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0631170Z PASS contracts-foundry.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0631594Z PASS contracts-genesis.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0631977Z PASS genesis-address-authority.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0632368Z PASS liftd-l02-13-level3.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0632782Z PASS mig-5-level3.yml manual-only; identical job inventory
+2026-12-28T02:23:43.0633122Z PASS qualification.yml manual-only; identical job inventory

@@ -1,0 +1,73 @@
+{
+  "runId": 52208938427,
+  "head": "1ea8af654fa78b6e4a1a7db0788bcb78bc5a3399",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 161447953382,
+      "name": "trigger-inventory",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact candidate SHA",
+          "conclusion": "success"
+        },
+        {
+          "name": "Assert eleven complete retained inventories with no implicit triggers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "policyTests": 20,
+  "externalChecks": [
+    {
+      "name": "Workers Builds: reeferreview",
+      "status": "in_progress",
+      "conclusion": null,
+      "detailsUrl": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/reeferreview/production/builds/5fb0778e-56b8-475d-ba33-49879520f2d8"
+    },
+    {
+      "name": "Workers Builds: 420-integrated-status",
+      "status": "completed",
+      "conclusion": "failure",
+      "detailsUrl": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/420-integrated-status/production/builds/c69401fd-5695-4de3-9e15-9b75da3b6433"
+    },
+    {
+      "name": "Workers Builds: doobtube",
+      "status": "completed",
+      "conclusion": "failure",
+      "detailsUrl": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/doobtube/production/builds/dd601fb0-58ae-4ad1-90bf-1506b1662f44"
+    },
+    {
+      "name": "Workers Builds: shutterbud",
+      "status": "completed",
+      "conclusion": "failure",
+      "detailsUrl": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/shutterbud/production/builds/e706b858-e596-499e-abf7-cb69c45c773c"
+    },
+    {
+      "name": "Workers Builds: 420-integrated-explorer",
+      "status": "completed",
+      "conclusion": "failure",
+      "detailsUrl": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/420-integrated-explorer/production/builds/5306024b-36b0-4732-a955-cd0fca5684f7"
+    }
+  ],
+  "scope": "CI policy and retained job inventory; Cloudflare external checks are not HZ-R06 qualification."
+}

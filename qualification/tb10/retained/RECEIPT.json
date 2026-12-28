@@ -1,0 +1,47 @@
+{
+  "milestone": "TB-10",
+  "scope": "retained",
+  "qualifiedSource": "67f88c735eb3c8359d041b81be12798e640ceadb",
+  "archivalRun": 52379156716,
+  "artifacts": [
+    {
+      "name": "tb10-dependencies",
+      "artifact": 18083686838,
+      "run": 52375532448,
+      "source": "67f88c735eb3c8359d041b81be12798e640ceadb",
+      "sha256": "720d631ee82f3a4dadbd612bca929a88353d6fe92b42a36977197e409bf34fc0",
+      "bytes": 1877,
+      "path": "qualification/tb10/retained/tb10-dependencies.zip",
+      "members": {
+        "SOURCE": "597b32dcd22036d37dc8a44bb8191baaf09569673b62d85d0d29e3dae9dcfc33",
+        "go-modules.json": "f7ea377010e7daed3022c02419e7b4aaa742bfbae99df4c0f95a12f69ae8bc72",
+        "go-version.txt": "16786534b3f9b86388a2a8cec9bd30656ede36985087ac7cacede25b2456272c",
+        "govulncheck.log": "3016e51e4eac0d421674d2128bbbdefb2924b4646e0c14a1ab034977ad73fae5",
+        "npm-audit.json": "e1adab236bf7329e353b6dd31a3e0156aed2d074b3cfd2b332f0b05874387486",
+        "status.json": "05482a4d353268ccf78afdbbbe7322d08777efd0627165af3929f9e6f3807aec"
+      }
+    },
+    {
+      "name": "tb10-preflight",
+      "artifact": 18084620704,
+      "run": 52375532448,
+      "source": "67f88c735eb3c8359d041b81be12798e640ceadb",
+      "sha256": "c8715879a655a3799381134c6f35e8210a26ec03079aef85d3c5de9625715be7",
+      "bytes": 153365,
+      "path": "qualification/tb10/retained/tb10-preflight.zip",
+      "members": {
+        "SOURCE": "597b32dcd22036d37dc8a44bb8191baaf09569673b62d85d0d29e3dae9dcfc33",
+        "fixtures.jsonl.gz": "ef274f8703020c818f695031a79d1b66ba98883fb64ed9395bf216ac688d5d45",
+        "frozen-corpus.json": "f7187f6aed1cd8626f1f315486a405a59fa36ee92b26164eb9174b318e658a8c",
+        "frozen-go.json": "30f76a13f9dc4d81b1d368f4dc056a2daa68d68b1714457a059b14f908a73518",
+        "frozen-go.log": "df6ae554cdb1279e4a76ee52274c3e6bcc28442eb96e38db7a5588e632b8ab11",
+        "frozen-js.log": "f5cf0fd202d35e22a629d909ea57288cf8b384d9a27dc54519e550980f5e49b9",
+        "go-endurance.json": "58354434ef96c1c59fdc56f77317408ec5bc7ca0d636da984e888b3d976e4293",
+        "js-parity.json": "23392cbc95d384f996c07770a733632b40571dbc124961d3a032e2734621844c",
+        "smoke-go.log": "d8773d497605b0cebfcea58a7272bc249f214513be56acbc5790a7dc37952951",
+        "smoke-js.log": "ae4449422bc3a1bffef877a56adf4573eab3be26f6f9ad6d0ae17e99df21e656"
+      }
+    }
+  ],
+  "productionActivated": false
+}

@@ -1,0 +1,29 @@
+name: TB-10 exact-source integration gate
+on:
+  pull_request:
+    paths:
+      - 'qualification/tb10/**'
+      - '.github/workflows/tb10-closeout-scope.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'implementation/tb-10-security-parity-endurance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qualification/tb10
+      - name: Verify exact source and permanent evidence
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          EVENT: ${{ github.event_name }}
+        run: python3 qualification/tb10/verify-closeout.py

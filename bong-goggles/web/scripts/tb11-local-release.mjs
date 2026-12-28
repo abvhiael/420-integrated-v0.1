@@ -129,14 +129,32 @@ async function before(){
  console.log('TB11 LOCAL PREDEPLOY PASS',current.deployment,kind);
 }
 async function live(){
- const current=await pages();assert.equal(checkSource(current.source),'local','Canonical release source missing local-only integration');
+ const current=await pages();await save('PAGES-OBSERVED.json',current);
+ assert.equal(checkSource(current.source),'local','Canonical release source missing local-only integration');
  const m=await readManifest(resolve(evidence,'PACKAGE.sha256'));assertManifest(await bytesManifest(),m);
  const delta=await json(resolve(evidence,'PACKAGE-DELTA.json'));
  const paths=[...new Set([...delta.changed,...catalogue,'runtime-config.json','core/canasta-release.js','core/potopoly-board.js','assets/games/tarabish/asset-manifest.json'])];
- for(const p of paths)assert(sameBytes(await liveBytes(canonical,p),await read(resolve(dist,p)),p),p+' canonical release bytes');
+ const records=[];
+ for(const p of paths){
+   const local=await read(resolve(dist,p)),immutable=await liveBytes(current.url,p);
+   const record={path:p,expected:sha(local),immutable:sha(immutable),immutableMode:sameBytes(immutable,local,p),observations:[]};
+   records.push(record);
+   await save('LIVE-IDENTITY.json',{deployment:current.deployment,source:current.source,records});
+   assert(record.immutableMode,p+' immutable deployed bytes differ from retained package');
+   let matched=false;
+   for(let attempt=0;attempt<4;attempt++){
+     const remote=await liveBytes(canonical,p),mode=sameBytes(remote,local,p);
+     record.observations.push({attempt:attempt+1,sha256:sha(remote),mode});
+     await save('LIVE-IDENTITY.json',{deployment:current.deployment,source:current.source,records});
+     if(mode){matched=true;break;}
+     if(attempt<3)await new Promise(resolve=>setTimeout(resolve,3000*(attempt+1)));
+   }
+   assert(matched,p+' canonical bytes differ from immutable qualified package after bounded rechecks');
+ }
  const online=(await liveBytes(canonical,'games/tarabish/online/index.html')).toString();assert(online.includes('Authenticated online multiplayer is deferred')&&online.includes("connect-src 'none'")&&!/<script\b(?![^>]*static\.cloudflareinsights\.com)/i.test(online),'Online route not fail closed');
- await save('PAGES-AFTER.json',{status:'PASS',...current,verifiedPaths:paths,localProduction:true,productionMultiplayer:false});
- console.log('TB11 LOCAL CANONICAL RELEASE PASS',current.deployment,current.source);
+ const final=await pages();assert.equal(checkSource(final.source),'local');assert.equal(final.deployment,current.deployment,'Canonical deployment changed during live byte qualification; retain the individual observations');
+ await save('PAGES-AFTER.json',{status:'PASS',...current,verifiedPaths:paths,localProduction:true,productionMultiplayer:false,reusedQualifiedArtifact:18095950970,republication:false});
+ console.log('TB11 LOCAL CANONICAL RELEASE PASS',current.deployment,current.source,records.length);
 }
 await mkdir(evidence,{recursive:true});
 const mode=process.argv[2];if(mode==='recover')await recover();else if(mode==='snapshot')await snapshot();else if(mode==='assemble')await assemble();else if(mode==='verify-candidate')await verifyCandidate();else if(mode==='before')await before();else if(mode==='live')await live();else throw Error('Unknown local release stage');

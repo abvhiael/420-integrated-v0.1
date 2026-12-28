@@ -1,4 +1,4 @@
-name: HZ-R05 retain 51 passing tests only
+name: HZ-R05 retain final acceptance evidence only
 on:
   push:
     branches: ['qualification/hz-r05-economics']
@@ -28,7 +28,7 @@ jobs:
           def jb(v):return (json.dumps(v,sort_keys=True,indent=2)+"\n").encode()
           def digest(v):return hashlib.sha256(v).hexdigest()
           payload={}
-          specs=[("initial",52193347467,18010240117,"6ec345befa2edee283373ec3dd858bf2d5117328"),("corrected",52193702563,18009678127,"6687b5446405affe6c2e666309e7872a819490b2")]
+          specs=[("acceptance",52197794595,18010128049,candidate)]
           for name,rid,aid,source in specs:
               run=api(f"actions/runs/{rid}")
               artifact=api(f"actions/artifacts/{aid}")
@@ -52,21 +52,16 @@ jobs:
               payload[f"{name}/jobs.json"]=jb(jobs)
               for j in jobs["jobs"]:
                   payload[f"{name}/job-{j['id']}.log"]=api(f"actions/jobs/{j['id']}/logs",raw=True)
-          assert b"44 tests passed, 1 failed" in payload["corrected/extracted/contracts-tests.log"]
-          assert b"# pass 7" in payload["corrected/extracted/postgres-tests.log"]
-          diff=api("compare/"+specs[1][3]+"..."+candidate)
-          assert diff["merge_base_commit"]["sha"]==specs[1][3]
-          assert len(diff["files"])==1 and diff["files"][0]["filename"]=="contracts/test/CreativeKernelAcceptance420.t.sol"
-          payload["source-correspondence.json"]=jb(diff)
-          payload["summary.json"]=jb({"candidate":candidate,"retainedSolidityPassed":44,"retainedPostgresPassed":7,"acceptanceSuiteDiscoveryFailure":True,"finalAcceptancePending":True})
+          assert b"22 tests passed, 0 failed" in payload["acceptance/extracted/contracts-tests.log"]
+          payload["summary.json"]=jb({"qualifiedSource":candidate,"retainedArchive":"fdbd00fa523e85cbe5944af1fe4b3e29ef17f621","solidityPassed":66,"postgresPassed":7,"acceptancePassed":22,"retainedPassed":51,"liveDeploymentClaimed":False})
           payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
-          prefix="qualification/"+candidate+"/retained/"
+          prefix="qualification/"+candidate+"/final/"
           blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
           parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
           tree=api("git/trees","POST",{"base_tree":api("git/commits/"+parent)["tree"]["sha"],"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
-          commit=api("git/commits","POST",{"message":"HZ-R05 retain 51 passing tests and discovery failure evidence","tree":tree,"parents":[parent]})["sha"]
+          commit=api("git/commits","POST",{"message":"HZ-R05 retain final 22 acceptance tests","tree":tree,"parents":[parent]})["sha"]
           current=tree
-          for component in ("qualification",candidate,"retained"):
+          for component in ("qualification",candidate,"final"):
               current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
           def walk(t,p=""):
               for e in api("git/trees/"+t)["tree"]:

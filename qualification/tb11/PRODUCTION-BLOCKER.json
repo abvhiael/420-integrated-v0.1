@@ -25,5 +25,30 @@
   },
   "consumptionPeriodEnds": "2027-01-01T00:00:00Z",
   "productionModified": false,
-  "disposition": "Preserve existing deployment. Recheck database availability and schema before migrations, Render activation, Pages publication or live acceptance. No billing modification authorized."
+  "disposition": "Preserve existing production. Free-plan quota blocks SQL and compute start. Recheck availability after quota renewal or user-authorized plan change. Verify schema before migrations, Render activation, canonical freshness, Pages publication and live acceptance. Do not repeat qualified checks or close TB-11 until production acceptance.",
+  "recheck": {
+    "date": "2026-12-28",
+    "plan": "free_v3",
+    "branchState": "archived",
+    "endpoint": "ep-bitter-tooth-bemncdoa",
+    "endpointState": "idle",
+    "readOnlyQuery": {
+      "status": 402,
+      "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
+    },
+    "explicitEndpointStart": {
+      "status": 423,
+      "message": "quota exceeded",
+      "requestId": "d310db38-09f2-45a3-b214-7c91bcc56fd3"
+    },
+    "billingChanged": false
+  },
+  "frontend": {
+    "status": "FRONTEND_QUALIFIED_PRODUCTION_HELD",
+    "archiveCommit": "ebc28adac516aa16b691bc4d4e40dbfdd01b0305",
+    "run": 52394430160,
+    "archiveMemberChecksums": 19,
+    "releaseArtifact": 18091986030,
+    "artifactExpiresAt": "2027-01-04T21:59:19Z"
+  }
 }

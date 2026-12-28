@@ -18,10 +18,10 @@ async function deadline(fn){let timer;try{return await Promise.race([Promise.res
 async function verifyDiscovery(config,b){
  const resolve=required(b.registry?.resolve,"registry.resolve");
  const expected=[{id:config.serviceId,commitment:config.commitment,version:1},...Object.values(config.dependencies)];
- for(const entry of expected){
+ await Promise.all(expected.map(async entry=>{
   const x=await deadline(()=>resolve({...entry,registry:config.registry,chainId:config.chainId,networkId:config.networkId}));
   if(!x||x.id!==entry.id||x.commitment!==entry.commitment||x.version!==entry.version||x.active!==true||x.chainId!==config.chainId||x.networkId!==config.networkId||!token(x.ref)||(entry.ref&&x.ref!==entry.ref))throw Error("REGISTRY_BINDING_MISMATCH");
- }
+ }));
 }
 function json(res,status,body){res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(body))}
 async function body(req){
@@ -79,7 +79,6 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    const route=routes.find(([d,o])=>path==="/v1/"+d+"/"+o);
    if(!route)throw failure(404,"NOT_FOUND");
    if(req.method!=="POST")throw failure(405,"NOT_SUPPORTED");
-   if(!await available())throw failure(503,"DEPENDENCY_UNAVAILABLE");
    const [domain,operation,publicRead,mutation]=route;
    const input=await body(req);requestId=token(input.requestId)?input.requestId:null;
    envelope(input,domain,operation,mutation,config);
@@ -90,6 +89,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    }else if(input.actorRef!==undefined)throw failure(403,"FORBIDDEN");
    // Adapters receive the authenticated actor separately and must implement domain
    // authorization, idempotency and canonical persistence; no client-provided role is trusted.
+   if(!await available())throw failure(503,"DEPENDENCY_UNAVAILABLE");
    const result=await domains[domain][operation]({input,actor,config});
    if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||!token(result.source)||!token(result.sourceVersion))throw failure(503,"DEPENDENCY_MISMATCH");
    const status={OK:200,ACCEPTED:202,PENDING:202,PARTIAL:200,REJECTED:403,FAILED:503}[result.status];

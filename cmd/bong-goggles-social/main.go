@@ -223,6 +223,7 @@ func main(){
    if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("FH-08 room chat schema/grants unavailable")}
    if e:=store.ReadyClassicMatchRequests(ctx);e!=nil{done();log.Fatal("FH-08 rematch schema/grants unavailable")};done()
   }
+  if err:=configureTarabishMultiplayer(os.Getenv("SOCIAL420_TARABISH_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureFiveHundredMultiplayer(os.Getenv("SOCIAL420_FIVE_HUNDRED_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureGoMultiplayer(os.Getenv("SOCIAL420_GO_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,

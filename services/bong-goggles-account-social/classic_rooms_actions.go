@@ -17,7 +17,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  r,e:=scanClassicRoom(tx.QueryRowContext(ctx,"SELECT "+classicRoomColumns+" FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",id))
  if errors.Is(e,sql.ErrNoRows){return empty,ErrNotFound};if e!=nil{return empty,e}
  // Mahjong private rooms must not disclose revision/status via rejected mutations.
- if (r.GameID=="mahjong"||r.GameID=="spades"||r.GameID==FiveHundredGameID||r.GameID=="canasta")&&r.Visibility=="private"&&r.Host!=viewer{
+ if (r.GameID=="mahjong"||r.GameID=="spades"||(r.GameID==FiveHundredGameID||r.GameID==TarabishGameID)||r.GameID=="canasta")&&r.Visibility=="private"&&r.Host!=viewer{
   var member bool
   if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2)",id,viewer).Scan(&member);e!=nil{return empty,e};if !member{return empty,ErrNotFound}
  }
@@ -32,7 +32,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  host:=r.Host==viewer
  // Uninvited people cannot learn whether a private room exists, even by
  // probing a random UUID at a mutation endpoint.
- if !host&&r.Visibility=="private"&&r.GameID!="mahjong"&&r.GameID!="spades"&&r.GameID!=FiveHundredGameID&&r.GameID!="canasta"{
+ if !host&&r.Visibility=="private"&&r.GameID!="mahjong"&&r.GameID!="spades"&&r.GameID!=FiveHundredGameID&&r.GameID!=TarabishGameID&&r.GameID!="canasta"{
   var member bool
   e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats
  WHERE room_id=$1 AND subject=$2)`,id,viewer).Scan(&member)
@@ -41,7 +41,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  // Alternating Go rematches keep the original roster and consent. Ordinary
  // rooms retain the original host-seat policy; a rematch cannot replace a peer.
  goRematch:=false
- if r.GameID=="go"||r.GameID==FiveHundredGameID{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
+ if r.GameID=="go"||(r.GameID==FiveHundredGameID||r.GameID==TarabishGameID){if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
  mjRematch:=false
  if r.GameID=="mahjong"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&mjRematch);e!=nil{return empty,e}}
  caRematch:=false
@@ -104,7 +104,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
    // server-created request, terminal source session, original human roster,
    // game, host and pending invitation; never trust a client-provided flag.
    var priorHearts bool
-   if r.GameID==HeartsGameID||r.GameID=="go"||r.GameID==FiveHundredGameID{
+   if r.GameID==HeartsGameID||r.GameID=="go"||(r.GameID==FiveHundredGameID||r.GameID==TarabishGameID){
     e=tx.QueryRowContext(ctx,`SELECT EXISTS(
       SELECT 1 FROM bg_account_social.classic_match_requests m
       JOIN bg_account_social.classic_sessions s ON s.id=m.source_session_id

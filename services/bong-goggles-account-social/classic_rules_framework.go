@@ -308,7 +308,7 @@ func (a *RulesAdapter)View(raw json.RawMessage,seat int)(json.RawMessage,error){
 func (a *RulesAdapter)Apply(raw json.RawMessage,seat int,move json.RawMessage)(json.RawMessage,int,bool,*int,error){
  frame,e:=a.decode(raw);if e!=nil{return nil,0,false,nil,e}
  chosen,e:=canonicalRuleAction(move);if e!=nil{return nil,0,false,nil,e}
- if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&(a.definition.GameID=="scrabble"||a.definition.GameID=="go"&&isCanonicalGoModule(a.module)||a.definition.GameID==FiveHundredGameID&&isCanonicalFHModule(a.module)) {
+ if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&(a.definition.GameID=="scrabble"||a.definition.GameID=="go"&&isCanonicalGoModule(a.module)||a.definition.GameID==FiveHundredGameID&&isCanonicalFHModule(a.module)||a.definition.GameID==TarabishGameID&&isCanonicalTarabishModule(a.module)) {
   if frame.Terminal||seat<0||seat>=frame.SeatCount{return nil,0,false,nil,ErrForbidden}
   for i:=0;i<2;i++{
    budget:=NewRuleBudget(100000)

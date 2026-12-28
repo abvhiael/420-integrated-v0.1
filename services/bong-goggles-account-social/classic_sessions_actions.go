@@ -231,6 +231,10 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  if rec.Status!="active"||room.Status!="in_game"||action.ExpectedSequence!=rec.Sequence+1{return empty,ErrConflict}
  // FH-05: a completed trick remains authoritative for at least one
  // second before another human command; bot workers already wait 1.5 s.
+ if rec.GameID==TarabishGameID&&action.Action=="move"&&versioned{
+  frame,err:=replayAdapter.decode(rec.State);if err!=nil{return empty,err}
+  if frame.Phase=="trick_complete"&&now.Sub(rec.UpdatedAt)<1050*time.Millisecond{return empty,ErrConflict}
+ }
  if rec.GameID==FiveHundredGameID&&action.Action=="move"&&versioned{
   frame,err:=replayAdapter.decode(rec.State);if err!=nil{return empty,err}
   if fhCompletedTrickHold(frame)&&now.Sub(rec.UpdatedAt)<1050*time.Millisecond{return empty,ErrConflict}

@@ -55,6 +55,14 @@ export function createCreativeReader420(config,options,{fetcher=fetch}={}){
  }
  return Object.freeze({
   async verifyDeployment(){const s=await snapshot();return Object.freeze({serviceId:options.serviceId,manifestHash:options.manifestHash,sourceCheckpoint:s.sourceCheckpoint,moduleCount:Object.keys(options.modules).length,finality:"FINALIZED"})},
+  async publishedPlayback({releaseId,recordingId}){
+   const s=await snapshot(),raw=await call(options.modules.resolver.address,"resolvePublished(uint256,uint256)",numberWord(releaseId)+numberWord(recordingId),s.block);
+   if(typeof raw!=="string"||!/^0x[0-9a-f]{640}$/.test(raw))reject();
+   const [id,revision,sourceId,manifest,master,provider,locator,integrity,duration,state]=raw.slice(2).match(/.{64}/g);
+   const ms=BigInt("0x"+duration),n=BigInt("0x"+state);
+   if(id!==numberWord(recordingId)||BigInt("0x"+revision)===0n||BigInt("0x"+sourceId)===0n||ms<=0n||ms>9007199254740991n||![1n,2n].includes(n)||[manifest,master,provider,locator,integrity].some(x=>/^0+$/.test(x)))reject();
+   return Object.freeze({releaseId,recordingId,revision:BigInt("0x"+revision).toString(),sourceId:BigInt("0x"+sourceId).toString(),manifestHash:"0x"+manifest,masterContentHash:"0x"+master,providerKey:"0x"+provider,locatorHash:"0x"+locator,integrityHash:"0x"+integrity,durationMs:Number(ms),state:n===1n?"ACTIVE":"DEGRADED",sourceCheckpoint:s.sourceCheckpoint});
+  },
   async creatorAuthorization({creatorId,account}){const s=await snapshot();return evidence(s,await creator(s,creatorId,account))},
   async scopedConsent({consentId,subjectCreatorId,granteeCreatorId,account,purpose,scopeCommitment}){
    const purposes={REFERENCE_AUDIO:0,VOICE_PERSONA:1,AI_TRANSFORMATION:2};

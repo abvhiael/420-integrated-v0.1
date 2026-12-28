@@ -119,9 +119,27 @@
     {
       "id": "HZ-R06",
       "title": "Production service architecture and deployment package",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "ccca228b2059f6cc0123cff3c56f5c6d017946aa",
+      "evidence": {
+        "archiveCommit": "fa82eaf0a3948b85bddc39c2ca4cf78f8200b8dc",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/fa82eaf0a3948b85bddc39c2ca4cf78f8200b8dc/qualification/a3df3f879793cf5e030684698c34f6bcd7995d60/closeout/RECEIPT.json",
+        "mergeCommit": "a3df3f879793cf5e030684698c34f6bcd7995d60",
+        "pr": 1878,
+        "consolidatedRun": 52225887611,
+        "consolidatedPassed": 19,
+        "correctiveRun": 52227697832,
+        "correctivePassed": 2,
+        "retainedUnaffectedTests": 17,
+        "originalAcceptance": "A reproducible, independently deployable 420Hz service package starts successfully with qualified dependencies and rejects incomplete or unsafe production configuration.",
+        "scope": "Repository-local architecture and packaging. Retained successful container builds; actual PostgreSQL host startup with qualified authority fixtures, authorization, workers and shutdown; unsafe production bootstrap rejection. The fully bound live production startup has not been executed.",
+        "docsQualification": {
+          "run": 52228824683,
+          "passedChecks": 33,
+          "strictMkdocs": "FAIL",
+          "disposition": "Three unrelated Tarabish TB-06 evidence links; user excluded remediation. Five unrelated Cloudflare application build checks failed. GitHub accepted the exact-head merge; no failed check relabeled as passing."
+        }
+      },
       "localQualification": {
         "hostSource": "6301089c150af8bfb193008b11957ac91f5552e7",
         "hostRun": 52201914638,
@@ -293,11 +311,11 @@
         }
       },
       "disposition": {
-        "status": "PARTIAL_LOCAL_QUALIFICATION",
+        "status": "CLOSED_LOCAL_ARCHITECTURE",
         "registry": "Frozen Registry anchor and runtime code hash match retained predeploy manifest and current source. Startup verifies active extension approval, approved service descriptor, finality, chain identity, interface and runtime commitments. The authoritative predeploy mappings begin empty; logical HZ manifest retains null approved service identity. Actual approved chain-420 testnet Registry and governance extension receipt are not available. REG-AUDIT-8 remains unqualified on the official target network.",
         "hosting": "Connected Render workspace has no 420Hz service. Creation would attempt an initial deployment without required canonical environment values. Cloudflare ownership/alias records are unavailable through connected tools; public reachability checks could not verify either origin. No failed or unapproved deployment was intentionally started.",
-        "dependencies": "Repository-owned Registry, Creative authorization, Wallet owner-proof, Identity credential predicate, Compute plan/projection and Resource v1 retrieval adapters; concrete production domains, encrypted PostgreSQL transaction runtime, durable external-effect recovery, generation worker and canonical playback attestation transaction/receipt verification qualified locally. Remaining implementation: actual approved Wallet session/capability and mutation authority, Creative multi-party registration and publication orchestration, Compute authorized execution/settlement and canonical candidate/result authority, Resource private upload/deletion, Identity unique-human ballot-scoped verifier and operator signing/attestor reconciliation, projection and retention adapters. Resource v1 HTTP explicitly returns unsupported for PrepareUpload; Compute job POST returns only READY_FOR_WALLET_AUTHORIZATION, canonicalState=false; Identity420 profiles and credentials do not implement ballot-scoped uniqueness; no approved verifier or signer may be fabricated. The remaining repository-side implementations are not treated as testnet-only or closed. HZ-R06 and HZ-F16 remain OPEN; HZ-R07 normalized commercial-scale state separate. Live canonical endpoints, deployed configuration and actual authority receipts remain unavailable.",
-        "ciScope": "All three temporary qualification workflows excluded from final PR tree. Initial PR inclusion of the older HZ-GCA roadmap triggered redundant GCA/Web suites; that document is restored to base and the HZ-R06 authoritative acceptance register plus live testnet roadmap retain the reconciliation. Obsolete runs 52228555044, 52228555068 and superseded documentation run 52228555387 are subject to exact-head cancellation via a separate administrative branch. Final PR diff contains no workflow paths and no GCA/Web trigger paths. Current main hz and contracts trees matched PR1875 base. No repeat of locally qualified tests is required for documentation reconciliation. Avoid legacy HZ-R06: merge-title prefix."
+        "dependencies": "Original HZ-R06 repository-local service composition, reproducible packaging, dependency-bound local host startup and unsafe configuration rejection accepted on the merged qualified source. Full production binding and live deployment are not asserted. Transfer outstanding domain-specific implementation and qualification to their original owners: HZ-R07 normalized persistence, distributed claims, retention and recovery; HZ-R08 Wallet and Identity session/capability authorization; HZ-R09 authorized Compute execution and provider/settlement authority; HZ-R10 private workspace Resource upload/deletion; HZ-R11 Creative mutations and publication; HZ-R13 playback attestor signing and accounting; HZ-R14 approved ballot-scoped eligibility; HZ-R15 cross-service projections; HZ-R16 website/activation. Canonical service identities and actual deployed endpoints remain HZ-GCA-18/HZ-TN live gates. None of these open obligations is marked qualified.",
+        "ciScope": "All three temporary qualification workflows excluded from final PR tree. Initial PR inclusion of the older HZ-GCA roadmap triggered redundant GCA/Web suites; that document is restored to base and the HZ-R06 authoritative acceptance register plus live testnet roadmap retain the reconciliation. Obsolete runs 52228555044, 52228555068 and superseded documentation run 52228555387 are subject to exact-head cancellation via a separate administrative branch. Final PR diff contains no workflow paths and no GCA/Web trigger paths. Current main hz and contracts trees matched PR1875 base. No repeat of locally qualified tests is required for documentation reconciliation. Avoid legacy HZ-R06: merge-title prefix. Exact PR #1878 merged on a3df3f879793cf5e030684698c34f6bcd7995d60. Final docs qualification had only unrelated TB-06 failures; no unrelated remediation or repeated functional qualification. This record-only closeout does not modify executable code or workflows."
       }
     },
     {
@@ -305,7 +323,17 @@
       "title": "Database schema, persistence and distributed consistency",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "NEXT_ACTIVE_MILESTONE",
+        "baseline": "a3df3f879793cf5e030684698c34f6bcd7995d60",
+        "retainedEvidence": [
+          "26600da76d6149c54bad03e7e3b360655bb9c425",
+          "7c2c2d9df155c6e0926bc5d929bc8e317a69c1dd",
+          "52880086d27412d2097de400ac00f4675ab91ff5"
+        ],
+        "scope": "Original HZ-R07: durable transactional persistence for authoritative domain state; normalized schema, migrations, integrity/uniqueness constraints, indexes, atomic replay and revision/authorization enforcement, concurrent multi-instance execution, interrupted-operation recovery, backup/restore and separation of disposable projections. Existing single-row encrypted PostgreSQL driver is retained as qualified baseline, not commercial-scale R07 completion. Qualify only changed database and distributed-consistency behavior."
+      }
     },
     {
       "id": "HZ-R08",
@@ -490,6 +518,7 @@
     "preTestnet": "HZ-R01–HZ-R18 (this canonical register and findings ownership)",
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
-    "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion."
+    "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
+    "nextActiveMilestone": "HZ-R07"
   }
 }

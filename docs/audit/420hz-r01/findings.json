@@ -127,8 +127,14 @@
       "priority": "P0",
       "description": "Production service entry point",
       "owner": "HZ-R06",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local production service entry point and deployable architecture implemented and qualified; live dependency bindings and application activation remain assigned to subsequent milestones and live gates.",
+      "evidence": {
+        "mergeCommit": "a3df3f879793cf5e030684698c34f6bcd7995d60",
+        "archiveCommit": "fa82eaf0a3948b85bddc39c2ca4cf78f8200b8dc",
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/fa82eaf0a3948b85bddc39c2ca4cf78f8200b8dc/qualification/a3df3f879793cf5e030684698c34f6bcd7995d60/closeout/RECEIPT.json"
+      }
     },
     {
       "id": "HZ-F17",

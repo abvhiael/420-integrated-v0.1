@@ -41,6 +41,7 @@ try{
  await page.getByRole('button',{name:'Start match',exact:true}).click();await page.locator('#game').waitFor({state:'visible'});await capture('local');
  await page.goto(online);await page.getByRole('heading',{name:'Scorecard'}).waitFor();
  await fullscreen('online',page.getByRole('button',{name:'Full screen',exact:true}));
+ await page.getByRole('textbox',{name:'Room message'}).waitFor();
  const onlineTree=await page.locator('main').ariaSnapshot();assert.match(onlineTree,/table "Partnership scores"/);assert.match(onlineTree,/textbox "Room message"/);assert.match(onlineTree,/button "Call /);
  await writeFile(resolve(evidence,name+'-online-aria.txt'),onlineTree);
  await platform('online',['Scorecard','Partnership scores','Room message']);await capture('online');

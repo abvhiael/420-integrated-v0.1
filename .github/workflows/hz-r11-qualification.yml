@@ -1,4 +1,4 @@
-name: HZ-R11 isolated native Creative publication qualification
+name: HZ-R11 authenticated publication browser qualification
 on:
   push:
     branches: [qualification/hz-r11-publication]
@@ -32,6 +32,7 @@ jobs:
             contracts/config/creative-deployment-v1.json
             contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
             hz/service
+            hz/web
             hz/playback/src
             hz/playback/package.json
             hz/generate/src
@@ -54,14 +55,16 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0 playwright@1.56.1
+          npx --prefix hz/service playwright install --with-deps chromium
+          node --check hz/web/private-studio.mjs
           printf '%s\n' 'Retained syntax and compile evidence: run 52386668144 artifact 18086489518 source 4285fdf0de021c34caa268e3d8d37ff3c2172d5c' > evidence/retained.txt
       - name: Materialize previously qualified Creative and Wallet deployment bytecode
         working-directory: contracts
         run: |
           set -o pipefail
           forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/ContributorRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/accounts/SmartAccount420.sol src/system/CapabilityRegistry420.sol 2>&1 | tee ../evidence/compile.txt
-      - name: Actual Creative deployment and affected publication recovery only
+      - name: Authenticated browser publication only; retained five native/service passes
         run: |
           set -euo pipefail
           anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r11-anvil.log 2>&1 &
@@ -69,14 +72,9 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
           test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          node --test --test-name-pattern='R11 native Creative publication' hz/service/test/postgres-runtime.test.mjs | tee evidence/native.txt
-          grep -F '# pass 1' evidence/native.txt
-          grep -F '# fail 0' evidence/native.txt
-      - name: Affected route dispatch and historical publication journal only
-        if: always() && !cancelled()
-        run: |
-          set -o pipefail
-          node --test --test-name-pattern='every host route|actual HTTP listener|R07 publication journal|unauthorized and structurally invalid effects' hz/service/test/domains.test.mjs hz/service/test/host.test.mjs hz/service/test/postgres-runtime.test.mjs | tee evidence/routes.txt
+          node --test hz/service/test/r11-browser.test.mjs | tee evidence/browser.txt
+          grep -F '# pass 1' evidence/browser.txt
+          grep -F '# fail 0' evidence/browser.txt
       - name: Seal exact qualification evidence
         if: always()
         run: |

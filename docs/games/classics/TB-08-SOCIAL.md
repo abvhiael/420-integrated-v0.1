@@ -1,6 +1,6 @@
 # TB-08 — Tarabish social and catalogue integration
 
-Status: implementation candidate; qualification pending. Production activation remains locked until TB-11.
+Status: FUNCTIONALLY QUALIFIED — integration pending. Production activation remains locked until TB-11.
 
 The restricted catalogue exposes local play without an account and authenticated online tables using existing 420ID/passkey session infrastructure. The approved logo and art are reused. Public discovery, private friend invitations, fixed partnerships, AI seats, resume and rematch use Classic Rooms and Classic Sessions. No wallet, wager or reward authority is added.
 
@@ -9,3 +9,9 @@ Room chat is below the scorecard. Reports are durable, categorized moderation ev
 History and the fourteen player statistics are computed from verified private replay journals. The view explicitly covers the most recent twenty authorized matches, not lifetime statistics. Calls and awarded declarations are individual; wins, sweeps and highest awarded hand points are partnership measures. Completed matches determine win percentage; only settled hands count. Private cards and seeds are not exposed.
 
 Acceptance: targeted PostgreSQL, restricted publication and real authenticated Chromium checks; retain TB-01 through TB-07 evidence. No production release.
+
+## Qualification and acceptance
+
+All three corrective tests passed: 190 authoritative match actions, four settled hands, social isolation and least privilege, authenticated Chromium and mobile layout. Prior compilation, statistics and restricted publication retained. [Corrective qualification #52336862871](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52336862871); [permanent evidence](https://github.com/abvhiael/420-integrated-v0.1/blob/fd3938784ebc97b5403c69dc738ef82845c74406/qualification/tb08/final/RECEIPT.json). All four ZIP digests and 13 member checksums verified. Production locked until TB-11.
+
+The migration runner now includes migration 032. The shared CCC workflow was unintentionally triggered by the migration registration, passed, and is excluded from TB-08 acceptance. PR scope is limited to the exact-source gate and documentation; unrelated workflows are skipped. No production activation or TB-09 through TB-11 completion is claimed.

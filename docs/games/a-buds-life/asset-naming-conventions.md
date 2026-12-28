@@ -30,8 +30,8 @@ Every D07 category has exactly one primary grammar below. Examples demonstrate n
 | `character-reference-sheet` | `characters/{character}/reference/` | `abl-character-{character}-reference.png` | `characters/racket-raccoon/reference/abl-character-racket-raccoon-reference.png` |
 | `character-ageing-sheet` | `characters/{character}/reference/` | `abl-character-{character}-ageing-sheet.png` | `characters/racket-raccoon/reference/abl-character-racket-raccoon-ageing-sheet.png` |
 | `character-body` | `characters/{character}/base/` | `abl-character-{character}-base-{view}.png` | `characters/racket-raccoon/base/abl-character-racket-raccoon-base-front-three-quarter.png` |
-| `character-pose` | `characters/{character}/{stage}/poses/` | `abl-character-{character}-{stage}-{pose}[--{variant}].png` | `characters/racket-raccoon/harvest/poses/abl-character-racket-raccoon-harvest-celebrating.png` |
-| `character-portrait` | `characters/{character}/{stage-or-base}/portraits/` | `abl-character-{character}-{stage-or-base}-portrait[--{variant}].png` | `characters/molasses-mortimer/taking-root/portraits/abl-character-molasses-mortimer-taking-root-portrait.png` |
+| `character-pose` | `characters/{character}/poses/` | `abl-character-{character}-{stage}-{pose}[--{variant}].png` | `characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-celebrating.png` |
+| `character-portrait` | `characters/{character}/portraits/` (age stages); `characters/{character}/base/portraits/` (base) | `abl-character-{character}-{stage-or-base}-portrait[--{variant}].png` | `characters/molasses-mortimer/portraits/abl-character-molasses-mortimer-taking-root-portrait.png` |
 | `supporting-character` | `characters/supporting/{support-id}/` | `abl-support-{support-id}-{stage-or-base}-{pose}[--{variant}].png` | `characters/supporting/example-shopkeeper/abl-support-example-shopkeeper-base-neutral.png` |
 | `vehicle-sprite` | `vehicles/{vehicle}/sprites/` | `abl-vehicle-{vehicle}-{view}[--{variant}].png` | `vehicles/hippie-van/sprites/abl-vehicle-hippie-van-front-three-quarter.png` |
 | `vehicle-accessory` | `vehicles/{vehicle}/accessories/` | `abl-vehicle-{vehicle}-accessory-{accessory}-{view}[--{variant}].png` | `vehicles/hippie-van/accessories/abl-vehicle-hippie-van-accessory-roof-luggage-front-three-quarter.png` |
@@ -190,3 +190,8 @@ For future validation, include positive and negative cases: valid existing ART-0
 
 ## 12. Acceptance and handoff
 D08 defines the 33-category naming contract, stable character/stage/pose/deck/stat IDs, proposed vehicle IDs, directory layout, sequence widths, derivative/archive grammar and manifest lookup rules. D07 remains unchanged; examples do not create production assets or assign new gameplay content. The proposed paths, numeric widths, variant syntax, support/scene namespaces and revision/profile conventions are new technical design decisions subject to milestone acceptance. Actual runtime profiles, currency denominations, content IDs, final topology and specialized component registries remain outstanding at their owning milestones. D09/D10 establish environmental storytelling metadata; D12 builds the real inventory. No broad application CI, gameplay, build or publication change is authorized. Formal ABL-GFX-01 qualification and merge into main remain outstanding.
+
+
+## Consolidated age artwork directories (GFX-04)
+
+All age-specific sprites share `characters/{character}/poses/`; all age-specific portraits share `characters/{character}/portraits/`. Stage and pose remain in each filename. Existing GFX-03 base paths remain unchanged. Original progression sheets and supplementary `abl-contact-gfx-04-{character}-portraits.png` belong in `characters/{character}/reference/`. No individual stage folders are required.

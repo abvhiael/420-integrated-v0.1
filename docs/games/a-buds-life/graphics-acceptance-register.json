@@ -1107,7 +1107,7 @@
       "milestoneId": "GFX-04",
       "title": "Character ageing system",
       "sequence": 4,
-      "status": "planned-ready",
+      "status": "qualified-closeout-pending-merge",
       "predecessor": "GFX-03",
       "additionalDependencies": [
         "GFX-03"
@@ -1115,88 +1115,144 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "12 progression sheets, 72 neutral age-specific bodies and 72 age-specific portraits across six stages.",
       "specificAcceptance": "12 × 6 age matrix, recognizable continuity, no age-stage swaps; approved contact anchors and independent transparent files.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/artwork-inventory.json",
+        "docs/games/a-buds-life/asset-naming-conventions.md",
+        "docs/games/a-buds-life/character-style-guide.md",
+        "qualification/abl-gfx04/preliminary-artwork-integrity.json",
+        "qualification/abl-gfx04/final/artwork-qualification.json",
+        "qualification/abl-gfx04/final/lifetime-progression-review.html",
+        "qualification/abl-gfx04/final/portrait-review.html",
+        "qualification/abl-gfx04/final/independent-readback.json",
+        "qualification/abl-gfx04/final/pr-scope-preflight.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "GFX-01–03 closed; original inventory exact-match and nine verified corrective blobs."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "168/168 candidates, 12 x 6 matrices and 24 reference/review source sheets."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "168 PNGs decoded, individual sRGB/alpha checks, 72 ground proxies, native-resolution disposition and full-cast visual review."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "Canonical source artwork, correction identities, technical evidence and both HTML/SVG review specimens retained; exact local PNG export hashes recorded."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/independent-readback.json"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "168/168 candidate source Git blob/size and manifest metadata matches; both 72-cell review links verified. HTML layout style refined to target the outer SVG only; no underlying artwork changes."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/independent-readback.json"
+          ],
+          "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+          "notes": "Native-resolution candidates accepted per user instruction; exact exceptions and scale/ground metadata recorded; no runtime activation. Next milestone remains blocked until merge/closure."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/pr-scope-preflight.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Preflight passed, actual PR and merge checks pending."
         },
         {
           "gateId": "GATE-08",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Pending independent readback or integration."
         },
         {
           "gateId": "GATE-09",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Pending independent readback or integration."
         },
         {
           "gateId": "GATE-10",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx04/final/artwork-qualification.json",
+            "qualification/abl-gfx04/final/lifetime-progression-review.html",
+            "qualification/abl-gfx04/final/portrait-review.html"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Pending independent readback or integration."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "qualifiedSourceCommit": "9d6874dbb6bda52fac1e874e990e488cb6bc753b",
+      "archiveRefs": [
+        "qualification/abl-gfx04/preliminary-artwork-integrity.json",
+        "qualification/abl-gfx04/final/artwork-qualification.json",
+        "qualification/abl-gfx04/final/lifetime-progression-review.html",
+        "qualification/abl-gfx04/final/portrait-review.html",
+        "qualification/abl-gfx04/final/independent-readback.json",
+        "qualification/abl-gfx04/final/pr-scope-preflight.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx04/final/independent-readback.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [],
+      "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
+      "openIssues": [
+        "PR/merge and independent main integration verification pending."
+      ],
       "deferredRequirementRefs": []
     },
     {
@@ -5121,20 +5177,20 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 3,
-    "milestonesPlanned": 37,
-    "milestonesInProgress": 0,
-    "physicalArtwork": 56,
-    "technicallyQualifiedArtwork": 56,
+    "milestonesPlanned": 36,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 224,
+    "technicallyQualifiedArtwork": 224,
     "sourceOnlyArtwork": 27,
     "productionMasters": 29,
     "runtimeApprovedArtwork": 0,
-    "artworkBytes": 126173319,
+    "artworkBytes": 274316154,
     "nonArtworkExcluded": 29,
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–03 formally closed; 38 GFX-03 native artworks accepted as reference/production candidates. GFX-04 eligible; no runtime activation."
+    "acceptanceBoundary": "GFX-01–03 closed; GFX-04 native candidates qualified, independent readback and merge pending; GFX-05 blocked until formal closure."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

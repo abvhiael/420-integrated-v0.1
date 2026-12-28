@@ -177,7 +177,7 @@ Shared vectors are specification examples, not evidence of an implemented engine
 | TB-07 | [Authoritative multiplayer and PostgreSQL](TB-07-MULTIPLAYER.md) | QUALIFIED AND CLOSED (PR #1879 merged) |
 | TB-08 | [Social, catalogue and room integration](TB-08-SOCIAL.md) | QUALIFIED AND CLOSED (PR #1883 merged) |
 | TB-09 | [Browser, responsive layouts and accessibility](TB-09-BROWSER-ACCESSIBILITY.md) | QUALIFIED AND CLOSED (PR #1887 merged) |
-| TB-10 | Security, actual-engine parity and endurance | Pending |
+| TB-10 | [Security, actual-engine parity and endurance](TB-10-SECURITY-PARITY-ENDURANCE.md) | IN PROGRESS — security passed; endurance pending |
 | TB-11 | Production activation, live verification and release | Pending |
 
 TB-02 is closed following successful specification qualification and integration. BC-18 remains planned/non-playable. Do not alter the TB-01 approved artwork or activate a gameplay route in this milestone.

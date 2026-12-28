@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r11-retained"
-          parent="a7e3761d597f30f8fafe25661f978a48b571676a"
-          source="4285fdf0de021c34caa268e3d8d37ff3c2172d5c"
-          runid=52386668144
-          artifactid=18086489518
-          expected="0ed30bcaa37a6596c58f62e94c35a3369e6f82cda34d1677583c5204ec6a4af5"
+          parent="9739c0bd14787606ab86aa3cb2fd5cf61e6b1aca"
+          source="7c4798b65bb470b4088f660a86225f2f9d558082"
+          runid=52390843964
+          artifactid=18088563788
+          expected="435d3c663d20543785e01a9489c695a8e3ab7dfdd96b6a316a204122655158c6"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -35,7 +35,7 @@ jobs:
               b=subprocess.check_output(args,**kw)
               return b if raw else json.loads(b)
           run=api("/actions/runs/"+str(runid))
-          assert run["head_sha"]==source and run["conclusion"]=="failure"
+          assert run["head_sha"]==source and run["conclusion"]=="success"
           artifact=api("/actions/artifacts/"+str(artifactid))
           assert artifact["workflow_run"]["head_sha"]==source and artifact["digest"]=="sha256:"+expected
           raw=api("/actions/artifacts/"+str(artifactid)+"/zip",raw=True)
@@ -49,10 +49,10 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              assert "Compiler run successful" in z.read("compile.txt").decode()
-              assert "ERR_MODULE_NOT_FOUND" in z.read("native.txt").decode()
-              assert "# fail 1\n" in z.read("native.txt").decode()
-              assert "hz/playback/src/server.mjs" in z.read("native.txt").decode()
+              for name,n in [("native.txt",1),("routes.txt",4)]:
+                  log=z.read(name).decode()
+                  assert f"# pass {n}\n" in log and "# fail 0\n" in log
+              assert "R11 canonical IDs, exact rights versions, public media/provenance bytes and no duplicate registrations after native response loss" in z.read("native.txt").decode()
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -64,7 +64,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":0,"failed":1,"scope":"Successful service syntax and native contract compilation; integration blocked at module loading by omitted playback source; no functional result asserted","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":5,"failed":0,"scope":"Actual Creative and SmartAccount contracts, isolated signer/media authority, real PostgreSQL recovery; four affected route and journal regressions","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R11: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -76,5 +76,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",0,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",5,"CHECKSUMS",len(checks))
           PY

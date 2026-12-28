@@ -1,0 +1,22 @@
+{
+  "source": "39b0143634b51a5fd5b3ad6580856b552046eaed",
+  "run": 52211692135,
+  "job": 161456869828,
+  "artifact": 18015713873,
+  "passed": 6,
+  "failed": 0,
+  "domainTests": 5,
+  "hostRegressionTests": 1,
+  "retainedRegistry": 3,
+  "retainedHost": 2,
+  "retainedPlayback": 2,
+  "uniquePassingTests": 13,
+  "zipSha256": "e018fbf31c23fa85b066454128a71421a8eae06ccc19af0c69227c7fa48f3130",
+  "zipBlob": "1df397323f0c9cc9c5a182f99d70fced40453058",
+  "internalChecksumsVerified": 6,
+  "failedPriorWorkflow": {
+    "id": 52211409921,
+    "reason": "malformed environment variable before tests, no functional tests executed"
+  },
+  "scope": "Local production route composition and HTTP authorization/readiness integration against qualification fixtures; no live governance, database, network or deployment approval."
+}

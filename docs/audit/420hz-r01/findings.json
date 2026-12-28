@@ -79,8 +79,14 @@
       "priority": "P0",
       "description": "Publication recovery and deterministic kernel exclusion",
       "owner": "HZ-R11",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local production publication path excludes deterministic kernel; signed native transaction bytes persist before submission and finalized receipt recovery is qualified across PostgreSQL pools. Original generated-recording publication qualified; deployed authority and derivative licensing remain fail-closed and gated.",
+      "evidence": {
+        "mergeCommit": "5e5a65f344253dad1cbfbda478412a6009436e92",
+        "archiveCommit": "c4885ada555cb9c86356029df234c1548b6fea92",
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r11-publication-archive/pr-1890/RECEIPT.json"
+      }
     },
     {
       "id": "HZ-F11",

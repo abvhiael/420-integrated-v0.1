@@ -1,0 +1,68 @@
+{
+  "status": "CLOSED_ON_MAIN_INTEGRATION",
+  "pr": 1890,
+  "mergeCommit": "5e5a65f344253dad1cbfbda478412a6009436e92",
+  "mergedAt": "2026-12-28T21:51:22Z",
+  "qualifiedPrHead": "42225df2ecb49d15ab740fd556edd94ccbbcc440",
+  "qualifiedSource": "58c0df8bc5071e2eabe2b1b9d008bdd962068512",
+  "retainedBackendSource": "7c4798b65bb470b4088f660a86225f2f9d558082",
+  "archiveCommit": "c4885ada555cb9c86356029df234c1548b6fea92",
+  "archiveRuns": [
+    52391040658,
+    52391415488,
+    52392083525
+  ],
+  "qualificationRuns": [
+    {
+      "run": 52386668144,
+      "artifact": 18086489518,
+      "disposition": "Initial service syntax and Creative/Wallet compilation passed; integration blocked by omitted playback source; superseded without claiming functional failure."
+    },
+    {
+      "run": 52390843964,
+      "artifact": 18088563788,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "run": 52391623802,
+      "artifact": 18090986264,
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "targeted": {
+    "distinctPassed": 6,
+    "failed": 0
+  },
+  "prScope": [
+    {
+      "run": 52392874676,
+      "job": 162061612709,
+      "skipped": 9
+    },
+    {
+      "run": 52392874261,
+      "job": 162061612577,
+      "skipped": 2
+    },
+    {
+      "run": 52392874626,
+      "job": 162061613477,
+      "skipped": 25
+    },
+    {
+      "run": 52392874727,
+      "job": 162061614793,
+      "skipped": 27
+    }
+  ],
+  "prScopePassed": 4,
+  "skippedJobs": 63,
+  "readbackVerified": true,
+  "pinnedBlobsVerifiedOnMerge": 24,
+  "temporaryQualificationWorkflowExcluded": true,
+  "scope": "Original generated recordings: authenticated service and browser handoff; actual isolated Creative/SmartAccount contracts, durable PostgreSQL stage journal, independent contributor/rights-holder signatures, signed test media authority and actual HTTPS readback, public provenance, release publication, interrupted native transaction recovery without duplicate registration; desktop/tablet/mobile Chromium cross-device resume.",
+  "limitations": "Repository-local isolated qualification only. Derivative and reference-audio publication remain fail-closed pending source-licensing integration. Deployed Wallet, Creative and Resource authority, live publication/withdrawal and Indexer projection readiness remain original HZ-TN-02/04 and HZ-R15 obligations. No testnet or production promotion.",
+  "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r11-publication-archive/pr-1890/RECEIPT.json"
+}

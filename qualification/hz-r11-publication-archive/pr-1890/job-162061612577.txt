@@ -1,0 +1,99 @@
+﻿2026-12-28T21:49:52.2135046Z Current runner version: '2.338.2'
+2026-12-28T21:49:52.2154309Z ##[group]Runner Image Provisioner
+2026-12-28T21:49:52.2155331Z Hosted Compute Agent
+2026-12-28T21:49:52.2155720Z Version: 20261111.635
+2026-12-28T21:49:52.2156137Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T21:49:52.2156924Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T21:49:52.2157366Z Worker ID: {108e0a6f-fae9-4da1-9755-381469adab0f}
+2026-12-28T21:49:52.2157852Z Region: eastus
+2026-12-28T21:49:52.2158214Z Cloud: Azure
+2026-12-28T21:49:52.2158568Z ##[endgroup]
+2026-12-28T21:49:52.2159585Z ##[group]Operating System
+2026-12-28T21:49:52.2159980Z Ubuntu
+2026-12-28T21:49:52.2160353Z 24.04.5
+2026-12-28T21:49:52.2160705Z LTS
+2026-12-28T21:49:52.2161047Z ##[endgroup]
+2026-12-28T21:49:52.2161477Z ##[group]Runner Image
+2026-12-28T21:49:52.2161900Z Image: ubuntu-24.04
+2026-12-28T21:49:52.2162296Z Version: 20261129.29.1
+2026-12-28T21:49:52.2163121Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T21:49:52.2164118Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T21:49:52.2164713Z ##[endgroup]
+2026-12-28T21:49:52.2165459Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T21:49:52.2167125Z Contents: read
+2026-12-28T21:49:52.2167581Z Metadata: read
+2026-12-28T21:49:52.2167964Z ##[endgroup]
+2026-12-28T21:49:52.2169622Z Secret source: Actions
+2026-12-28T21:49:52.2170276Z Cache mode: write
+2026-12-28T21:49:52.2170862Z Prepare workflow directory
+2026-12-28T21:49:52.2383189Z Prepare all required actions
+2026-12-28T21:49:52.2458740Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r11-closeout-scope.yml@refs/pull/1890/merge (a95640e6128d2f4019f98e308ebfab19d6266eee)
+2026-12-28T21:49:52.2461909Z Complete job name: hz-r11-scope / scope
+2026-12-28T21:49:52.3474584Z ##[group]Run python3 - <<'PY'
+2026-12-28T21:49:52.3475037Z [36;1mpython3 - <<'PY'[0m
+2026-12-28T21:49:52.3475514Z [36;1mimport base64,hashlib,io,json,os,subprocess,zipfile[0m
+2026-12-28T21:49:52.3475955Z [36;1mrepo=os.environ["REPO"][0m
+2026-12-28T21:49:52.3476320Z [36;1mhead,base=os.environ["HEAD"],os.environ["BASE"][0m
+2026-12-28T21:49:52.3476910Z [36;1manchor="27bf8dcc93c5d67bc5f0dfda2f0fde7488ba77e7"[0m
+2026-12-28T21:49:52.3483965Z [36;1mpinned=json.loads('''{"hz/service/package.json":"c471c4dd6df6f5def24ddc5db8cbe2b1746c49de","hz/service/src/creative-publication-reader.mjs":"27ddb4d6934a9813b25ddba7388ebed8df263512","hz/service/src/creative-publication.mjs":"03ace55b654c1ac9e821c5837d15fc629757978f","hz/service/src/creative-reader.mjs":"ea7df2d9ea2f8c220c00b11dfe7e5c75a01b029e","hz/service/src/domains.mjs":"b607e8a57c061e19beaa33a3f0a18090b2ed9feb","hz/service/src/host.mjs":"dea116e314955d705a15ec3601f659a3292da294","hz/service/src/postgres-runtime.mjs":"eb7df2399f415fd79718a3b587232abbd7ad9cc7","hz/service/src/start.mjs":"94107e25929de3934e8289eebe1a864bfc7f1354","hz/service/test/local-compute-fixture.mjs":"5cdca6856b1d27695d2183029ed7756df1fc618a","hz/service/test/postgres-runtime.test.mjs":"fa89da54610d004d811535c8f72303111191f50c","hz/service/test/r11-browser.test.mjs":"5b249cbe3ab17ecb258a8e6212eb54742ccd3618","hz/service/test/r11-native-creative-fixture.mjs":"200c80cb14f9dccecd778c654603aeb63ba6a206","hz/web/index.html":"314ce176986dc335e6ab6efefd99aa3335c7028f","hz/web/private-studio.mjs":"39ff48810b2e8dcd37191ceff1063ceba5becb59","hz/web/workspace-client.mjs":"427b96d02f47cad319bc61adc2ed8ece4bd67424","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/SHA256SUMS":"abc09ef3e961dd76d95667c0b8742c32f75964aa","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/original.zip":"76fade8f777411a32af51cbbde84836a081fb328","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/summary.json":"2554f04fb07b8d3f5586ec5cbc988dd53725593a","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/SHA256SUMS":"bfd237d5fbb03b37ff3a08b838ea41fe6921be78","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/original.zip":"25825c9034e9a33b92514e3c8a6c29e74e2bca64","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/summary.json":"eacc7424ef33c63b457c81eb4cd5901a41b23487"}''')[0m
+2026-12-28T21:49:52.3499417Z [36;1mallowed=set(json.loads('''[".github/workflows/420hz-gca-16.yml",".github/workflows/420hz-web.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/hz-r11-closeout-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","hz/service/package.json","hz/service/src/creative-publication-reader.mjs","hz/service/src/creative-publication.mjs","hz/service/src/creative-reader.mjs","hz/service/src/domains.mjs","hz/service/src/host.mjs","hz/service/src/postgres-runtime.mjs","hz/service/src/start.mjs","hz/service/test/local-compute-fixture.mjs","hz/service/test/postgres-runtime.test.mjs","hz/service/test/r11-browser.test.mjs","hz/service/test/r11-native-creative-fixture.mjs","hz/web/index.html","hz/web/private-studio.mjs","hz/web/workspace-client.mjs","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/SHA256SUMS","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/original.zip","qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/summary.json","qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/SHA256SUMS","qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/original.zip","qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/summary.json","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/SHA256SUMS","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/original.zip","qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/summary.json","qualification/hz-r11-publication-archive/INTEGRATION.json"]'''))[0m
+2026-12-28T21:49:52.3507015Z [36;1mchecks=json.loads('''[["4285fdf0de021c34caa268e3d8d37ff3c2172d5c",52386668144,18086489518,"0ed30bcaa37a6596c58f62e94c35a3369e6f82cda34d1677583c5204ec6a4af5",{}],["7c4798b65bb470b4088f660a86225f2f9d558082",52390843964,18088563788,"435d3c663d20543785e01a9489c695a8e3ab7dfdd96b6a316a204122655158c6",{"native.txt":1,"routes.txt":4}],["58c0df8bc5071e2eabe2b1b9d008bdd962068512",52391623802,18090986264,"029330111f78bd4999aae99626ae6efd13683f06ada46750a90ccca7bd5427f8",{"browser.txt":1}]]''')[0m
+2026-12-28T21:49:52.3508924Z [36;1mdef api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-28T21:49:52.3509430Z [36;1mdef compare(a,b):[0m
+2026-12-28T21:49:52.3509744Z [36;1m    d=api("compare/"+a+"..."+b)[0m
+2026-12-28T21:49:52.3510171Z [36;1m    assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a[0m
+2026-12-28T21:49:52.3510593Z [36;1m    return d["files"][0m
+2026-12-28T21:49:52.3510905Z [36;1mdef content(path,ref):[0m
+2026-12-28T21:49:52.3511331Z [36;1m    return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])[0m
+2026-12-28T21:49:52.3511778Z [36;1mif base!=anchor:[0m
+2026-12-28T21:49:52.3512368Z [36;1m    assert not any(f["filename"].startswith(("hz/","wallet/web/","services/420ai-provider/","contracts/")) for f in compare(anchor,base))[0m
+2026-12-28T21:49:52.3513072Z [36;1mchanges={f["filename"]:f for f in compare(base,head)}[0m
+2026-12-28T21:49:52.3513470Z [36;1massert set(changes)==allowed[0m
+2026-12-28T21:49:52.3513900Z [36;1massert all(f["status"] in ("added","modified") for f in changes.values())[0m
+2026-12-28T21:49:52.3514412Z [36;1massert all(changes[p]["sha"]==s for p,s in pinned.items())[0m
+2026-12-28T21:49:52.3514927Z [36;1m# The final browser archive is also pinned by its immutable ZIP[0m
+2026-12-28T21:49:52.3515407Z [36;1m# digest and independently validated archive metadata.[0m
+2026-12-28T21:49:52.3515860Z [36;1mfor source,run,artifact,digest,passes in checks:[0m
+2026-12-28T21:49:52.3516459Z [36;1m    prefix="qualification/hz-r11-publication-archive/"+source+"/"[0m
+2026-12-28T21:49:52.3517078Z [36;1m    summary=json.loads(content(prefix+"summary.json",head))[0m
+2026-12-28T21:49:52.3517750Z [36;1m    assert summary["source"]==source and summary["run"]==run and summary["artifact"]==artifact and summary["readbackVerified"] is True[0m
+2026-12-28T21:49:52.3518374Z [36;1m    raw=content(prefix+"original.zip",head)[0m
+2026-12-28T21:49:52.3518824Z [36;1m    assert hashlib.sha256(raw).hexdigest()==summary["sha256"]==digest[0m
+2026-12-28T21:49:52.3519291Z [36;1m    with zipfile.ZipFile(io.BytesIO(raw)) as z:[0m
+2026-12-28T21:49:52.3519732Z [36;1m        assert z.read("source-sha.txt").decode().strip()==source[0m
+2026-12-28T21:49:52.3520144Z [36;1m        sums=z.read("SHA256SUMS")[0m
+2026-12-28T21:49:52.3520518Z [36;1m        assert content(prefix+"SHA256SUMS",head)==sums[0m
+2026-12-28T21:49:52.3520886Z [36;1m        names=set()[0m
+2026-12-28T21:49:52.3521218Z [36;1m        for line in sums.decode().splitlines():[0m
+2026-12-28T21:49:52.3521596Z [36;1m            h,n=line.split(maxsplit=1)[0m
+2026-12-28T21:49:52.3521953Z [36;1m            n=n.removeprefix("./")[0m
+2026-12-28T21:49:52.3522339Z [36;1m            assert hashlib.sha256(z.read(n)).hexdigest()==h[0m
+2026-12-28T21:49:52.3522722Z [36;1m            names.add(n)[0m
+2026-12-28T21:49:52.3523074Z [36;1m        assert names|{"SHA256SUMS"}==set(z.namelist())[0m
+2026-12-28T21:49:52.3523459Z [36;1m        for name,n in passes.items():[0m
+2026-12-28T21:49:52.3523815Z [36;1m            log=z.read(name).decode()[0m
+2026-12-28T21:49:52.3524215Z [36;1m            assert f"# pass {n}\n" in log and "# fail 0\n" in log[0m
+2026-12-28T21:49:52.3524605Z [36;1m        if run==52386668144:[0m
+2026-12-28T21:49:52.3525168Z [36;1m            assert "Compiler run successful" in z.read("compile.txt").decode()[0m
+2026-12-28T21:49:52.3525698Z [36;1m            assert "ERR_MODULE_NOT_FOUND" in z.read("native.txt").decode()[0m
+2026-12-28T21:49:52.3526126Z [36;1m        if run==52390843964:[0m
+2026-12-28T21:49:52.3527038Z [36;1m            assert "R11 canonical IDs, exact rights versions, public media/provenance bytes and no duplicate registrations after native response loss" in z.read("native.txt").decode()[0m
+2026-12-28T21:49:52.3527791Z [36;1m        if run==52391623802:[0m
+2026-12-28T21:49:52.3528473Z [36;1m            assert "R11 browser explicit consent, native publication, cross-device journal resume and disconnect privacy verified" in z.read("browser.txt").decode()[0m
+2026-12-28T21:49:52.3529348Z [36;1mrec=json.loads(content("qualification/hz-r11-publication-archive/INTEGRATION.json",head))[0m
+2026-12-28T21:49:52.3530370Z [36;1massert rec["qualifiedSource"]=="58c0df8bc5071e2eabe2b1b9d008bdd962068512" and rec["uniquePassingTests"]==6 and rec["failedCurrentTests"]==0 and rec["temporaryQualificationWorkflowExcluded"] is True[0m
+2026-12-28T21:49:52.3531229Z [36;1massert rec["readbackVerified"] is True[0m
+2026-12-28T21:49:52.3531779Z [36;1mprint("HZ-R11 exact source, six passing tests, three archives and changed-path scope verified",head)[0m
+2026-12-28T21:49:52.3532415Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated=true\n")[0m
+2026-12-28T21:49:52.3532851Z [36;1mPY[0m
+2026-12-28T21:49:52.4139345Z shell: /usr/bin/bash -e {0}
+2026-12-28T21:49:52.4139864Z env:
+2026-12-28T21:49:52.4142565Z   GH_TOKEN: ***
+2026-12-28T21:49:52.4142837Z   REPO: abvhiael/420-integrated-v0.1
+2026-12-28T21:49:52.4143247Z   HEAD: 42225df2ecb49d15ab740fd556edd94ccbbcc440
+2026-12-28T21:49:52.4143607Z   BASE: c23a616ea8757526429cc625e503a69aff3f1a2a
+2026-12-28T21:49:52.4144018Z ##[endgroup]
+2026-12-28T21:49:56.0655520Z HZ-R11 exact source, six passing tests, three archives and changed-path scope verified 42225df2ecb49d15ab740fd556edd94ccbbcc440
+2026-12-28T21:49:56.0824689Z Evaluate and set job outputs
+2026-12-28T21:49:56.0832119Z Set output 'isolated'
+2026-12-28T21:49:56.0834111Z Cleaning up orphan processes

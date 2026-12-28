@@ -124,6 +124,9 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  if(!pool||typeof pool.connect!=="function")fail(503,"DEPENDENCY_UNAVAILABLE");
  const ns=runtimeNamespace(config),crypt=codec(key,ns);
  const ready=fn(dependencies,"checkReady");
+ if(!dependencies.privateStorage||dependencies.privateStorage instanceof DeterministicPrivateStorage420||!dependencies.creativeKernel||dependencies.creativeKernel instanceof DeterministicCreativeKernel420)fail(503,"DEPENDENCY_UNAVAILABLE");
+ for(const k of ["get","put","delete","has"])fn(dependencies.privateStorage,k);
+ for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);
  for(const k of ["resolveGenerationProvider","preparePublication","resolveChartCheckpoint"])fn(dependencies,k);
  const scope=ctx=>digest420([ns,ctx.domain,ctx.resourceRef]);
  const receiptAAD=(ctx)=>ctx.key+":"+ctx.materialDigest;

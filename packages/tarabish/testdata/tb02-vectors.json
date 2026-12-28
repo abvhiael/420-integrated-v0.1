@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "tarabish-cb-v1",
+  "profile": {
+    "id": "tarabish-cb-v1",
+    "forcedDealer": true,
+    "forceAbove400": false,
+    "allowFirstBella": false,
+    "target": 500
+  },
+  "suits": [
+    "C",
+    "D",
+    "H",
+    "S"
+  ],
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "J",
+    "Q",
+    "K",
+    "A"
+  ],
+  "deck": [
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "CJ",
+    "CQ",
+    "CK",
+    "CA",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10",
+    "DJ",
+    "DQ",
+    "DK",
+    "DA",
+    "H6",
+    "H7",
+    "H8",
+    "H9",
+    "H10",
+    "HJ",
+    "HQ",
+    "HK",
+    "HA",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "SJ",
+    "SQ",
+    "SK",
+    "SA"
+  ],
+  "ranking": {
+    "trump": [
+      "J",
+      "9",
+      "A",
+      "10",
+      "K",
+      "Q",
+      "8",
+      "7",
+      "6"
+    ],
+    "plain": [
+      "A",
+      "10",
+      "K",
+      "Q",
+      "J",
+      "9",
+      "8",
+      "7",
+      "6"
+    ],
+    "run": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "J",
+      "Q",
+      "K",
+      "A"
+    ],
+    "trumpPoints": [
+      20,
+      14,
+      11,
+      10,
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    "plainPoints": [
+      11,
+      10,
+      4,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "deal": {
+    "dealer": 3,
+    "deck": [
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "CJ",
+      "CQ",
+      "CK",
+      "CA",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "DJ",
+      "DQ",
+      "DK",
+      "DA",
+      "H6",
+      "H7",
+      "H8",
+      "H9",
+      "H10",
+      "HJ",
+      "HQ",
+      "HK",
+      "HA",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "SJ",
+      "SQ",
+      "SK",
+      "SA"
+    ],
+    "expected": [
+      {
+        "seat": 0,
+        "visible": [
+          "C6",
+          "C7",
+          "C8",
+          "D9",
+          "D10",
+          "DJ"
+        ],
+        "kitty": [
+          "HQ",
+          "HK",
+          "HA"
+        ]
+      },
+      {
+        "seat": 1,
+        "visible": [
+          "C9",
+          "C10",
+          "CJ",
+          "DQ",
+          "DK",
+          "DA"
+        ],
+        "kitty": [
+          "S6",
+          "S7",
+          "S8"
+        ]
+      },
+      {
+        "seat": 2,
+        "visible": [
+          "CQ",
+          "CK",
+          "CA",
+          "H6",
+          "H7",
+          "H8"
+        ],
+        "kitty": [
+          "S9",
+          "S10",
+          "SJ"
+        ]
+      },
+      {
+        "seat": 3,
+        "visible": [
+          "D6",
+          "D7",
+          "D8",
+          "H9",
+          "H10",
+          "HJ"
+        ],
+        "kitty": [
+          "SQ",
+          "SK",
+          "SA"
+        ]
+      }
+    ]
+  },
+  "legal": [
+    {
+      "id": "lead",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "H9",
+        "SA"
+      ],
+      "trick": [],
+      "expected": [
+        "C6",
+        "H9",
+        "SA"
+      ]
+    },
+    {
+      "id": "follow-plain-no-heading",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "CA",
+        "HJ"
+      ],
+      "trick": [
+        "C10"
+      ],
+      "expected": [
+        "C6",
+        "CA"
+      ]
+    },
+    {
+      "id": "follow-before-trump",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "HJ",
+        "SA"
+      ],
+      "trick": [
+        "C10",
+        "H9"
+      ],
+      "expected": [
+        "C6"
+      ]
+    },
+    {
+      "id": "void-must-trump",
+      "trump": "H",
+      "hand": [
+        "D6",
+        "H6",
+        "HJ"
+      ],
+      "trick": [
+        "C10"
+      ],
+      "expected": [
+        "H6",
+        "HJ"
+      ]
+    },
+    {
+      "id": "overtrump-best-not-last",
+      "trump": "H",
+      "hand": [
+        "D6",
+        "H6",
+        "HA",
+        "HJ"
+      ],
+      "trick": [
+        "C10",
+        "H9",
+        "H7"
+      ],
+      "expected": [
+        "HJ"
+      ]
+    },
+    {
+      "id": "undertrump-when-no-higher",
+      "trump": "H",
+      "hand": [
+        "D6",
+        "H6",
+        "HA"
+      ],
+      "trick": [
+        "C10",
+        "H9"
+      ],
+      "expected": [
+        "H6",
+        "HA"
+      ]
+    },
+    {
+      "id": "trump-led-must-head",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "H6",
+        "HA",
+        "H9"
+      ],
+      "trick": [
+        "HK"
+      ],
+      "expected": [
+        "H9",
+        "HA"
+      ]
+    },
+    {
+      "id": "trump-led-no-higher",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "H6",
+        "HA"
+      ],
+      "trick": [
+        "HJ"
+      ],
+      "expected": [
+        "H6",
+        "HA"
+      ]
+    },
+    {
+      "id": "void-both",
+      "trump": "H",
+      "hand": [
+        "D6",
+        "SA"
+      ],
+      "trick": [
+        "C10",
+        "HJ"
+      ],
+      "expected": [
+        "D6",
+        "SA"
+      ]
+    },
+    {
+      "id": "partner-winning-still-trump",
+      "trump": "H",
+      "hand": [
+        "D6",
+        "HJ",
+        "H7"
+      ],
+      "trick": [
+        "C10",
+        "H9"
+      ],
+      "expected": [
+        "HJ"
+      ]
+    },
+    {
+      "id": "only-trump-j",
+      "trump": "H",
+      "hand": [
+        "HJ",
+        "D6"
+      ],
+      "trick": [
+        "C6",
+        "H9"
+      ],
+      "expected": [
+        "HJ"
+      ]
+    },
+    {
+      "id": "plain-led-trumped-follow",
+      "trump": "H",
+      "hand": [
+        "C6",
+        "CA",
+        "H9"
+      ],
+      "trick": [
+        "CK",
+        "H7"
+      ],
+      "expected": [
+        "C6",
+        "CA"
+      ]
+    }
+  ],
+  "winners": [
+    {
+      "id": "plain-ace-ten",
+      "trump": "H",
+      "cards": [
+        "C10",
+        "CK",
+        "CA",
+        "SJ"
+      ],
+      "winnerOffset": 2,
+      "points": 27
+    },
+    {
+      "id": "trump-nine-beats-ace",
+      "trump": "H",
+      "cards": [
+        "C10",
+        "HA",
+        "H9",
+        "HK"
+      ],
+      "winnerOffset": 2,
+      "points": 39
+    },
+    {
+      "id": "jack-highest",
+      "trump": "H",
+      "cards": [
+        "H9",
+        "HJ",
+        "HA",
+        "H10"
+      ],
+      "winnerOffset": 1,
+      "points": 55
+    },
+    {
+      "id": "off-suit-ace-not-winner",
+      "trump": "H",
+      "cards": [
+        "C6",
+        "SA",
+        "D10",
+        "C7"
+      ],
+      "winnerOffset": 3,
+      "points": 21
+    },
+    {
+      "id": "zero-points",
+      "trump": "H",
+      "cards": [
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "winnerOffset": 3,
+      "points": 0
+    }
+  ],
+  "segments": [
+    {
+      "id": "twenty",
+      "cards": [
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "trump": "H",
+      "expected": [
+        {
+          "cards": [
+            "C6",
+            "C7",
+            "C8"
+          ],
+          "points": 20,
+          "key": [
+            20,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-card",
+      "cards": [
+        "H9",
+        "H10",
+        "HJ",
+        "HQ"
+      ],
+      "trump": "H",
+      "expected": [
+        {
+          "cards": [
+            "H9",
+            "H10",
+            "HJ",
+            "HQ"
+          ],
+          "points": 50,
+          "key": [
+            50,
+            6,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longer-not-overlapping",
+      "cards": [
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "CJ"
+      ],
+      "trump": "H",
+      "expected": [
+        {
+          "cards": [
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "CJ"
+          ],
+          "points": 50,
+          "key": [
+            50,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-disjoint",
+      "cards": [
+        "C6",
+        "C7",
+        "C8",
+        "C10",
+        "CJ",
+        "CQ",
+        "CK",
+        "CA",
+        "D6"
+      ],
+      "trump": "H",
+      "expected": [
+        {
+          "cards": [
+            "C6",
+            "C7",
+            "C8"
+          ],
+          "points": 20,
+          "key": [
+            20,
+            2,
+            0
+          ]
+        },
+        {
+          "cards": [
+            "C10",
+            "CJ",
+            "CQ",
+            "CK",
+            "CA"
+          ],
+          "points": 50,
+          "key": [
+            50,
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trump-top-not-run",
+      "cards": [
+        "HJ",
+        "H9",
+        "HA"
+      ],
+      "trump": "H",
+      "expected": []
+    },
+    {
+      "id": "no-wrap",
+      "cards": [
+        "CA",
+        "C6",
+        "C7"
+      ],
+      "trump": "H",
+      "expected": []
+    },
+    {
+      "id": "mixed",
+      "cards": [
+        "C6",
+        "D7",
+        "C8"
+      ],
+      "trump": "H",
+      "expected": []
+    },
+    {
+      "id": "all-nine",
+      "cards": [
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10",
+        "HJ",
+        "HQ",
+        "HK",
+        "HA"
+      ],
+      "trump": "H",
+      "expected": [
+        {
+          "cards": [
+            "H6",
+            "H7",
+            "H8",
+            "H9",
+            "H10",
+            "HJ",
+            "HQ",
+            "HK",
+            "HA"
+          ],
+          "points": 50,
+          "key": [
+            50,
+            8,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "contests": [
+    {
+      "id": "fifty-beats-twenty",
+      "keys": [
+        [
+          20,
+          8,
+          1
+        ],
+        [
+          50,
+          3,
+          0
+        ],
+        null,
+        null
+      ],
+      "totals": [
+        20,
+        50,
+        0,
+        0
+      ],
+      "winner": 1,
+      "award": [
+        0,
+        50
+      ]
+    },
+    {
+      "id": "trump-tiebreak",
+      "keys": [
+        [
+          50,
+          6,
+          0
+        ],
+        [
+          50,
+          6,
+          1
+        ],
+        null,
+        null
+      ],
+      "totals": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "winner": 1,
+      "award": [
+        0,
+        50
+      ]
+    },
+    {
+      "id": "plain-tie-partners",
+      "keys": [
+        [
+          20,
+          5,
+          0
+        ],
+        null,
+        [
+          20,
+          5,
+          0
+        ],
+        null
+      ],
+      "totals": [
+        40,
+        0,
+        20,
+        0
+      ],
+      "winner": null,
+      "award": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lower-tie-irrelevant",
+      "keys": [
+        [
+          20,
+          5,
+          0
+        ],
+        [
+          20,
+          5,
+          0
+        ],
+        [
+          50,
+          4,
+          0
+        ],
+        null
+      ],
+      "totals": [
+        20,
+        20,
+        70,
+        0
+      ],
+      "winner": 2,
+      "award": [
+        70,
+        0
+      ]
+    },
+    {
+      "id": "highest-tie-cancels-lower",
+      "keys": [
+        [
+          50,
+          6,
+          0
+        ],
+        [
+          50,
+          6,
+          0
+        ],
+        [
+          20,
+          8,
+          1
+        ],
+        null
+      ],
+      "totals": [
+        50,
+        70,
+        20,
+        0
+      ],
+      "winner": null,
+      "award": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "no-announcement",
+      "keys": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "totals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": null,
+      "award": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "three-twenties",
+      "keys": [
+        [
+          20,
+          8,
+          0
+        ],
+        null,
+        null,
+        null
+      ],
+      "totals": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "winner": 0,
+      "award": [
+        60,
+        0
+      ]
+    },
+    {
+      "id": "two-fifties",
+      "keys": [
+        null,
+        null,
+        null,
+        [
+          50,
+          8,
+          1
+        ]
+      ],
+      "totals": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "winner": 3,
+      "award": [
+        0,
+        100
+      ]
+    }
+  ],
+  "bidding": [
+    {
+      "dealer": 3,
+      "passes": 0,
+      "scores": [
+        0,
+        0
+      ],
+      "flags": {},
+      "seat": 0,
+      "passAllowed": true
+    },
+    {
+      "dealer": 3,
+      "passes": 3,
+      "scores": [
+        0,
+        0
+      ],
+      "flags": {},
+      "seat": 3,
+      "passAllowed": false
+    },
+    {
+      "dealer": 3,
+      "passes": 3,
+      "scores": [
+        0,
+        0
+      ],
+      "flags": {
+        "forcedDealer": false
+      },
+      "seat": 3,
+      "passAllowed": true,
+      "afterPass": "redeal_pending"
+    },
+    {
+      "dealer": 3,
+      "passes": 2,
+      "scores": [
+        401,
+        0
+      ],
+      "flags": {
+        "forceAbove400": true
+      },
+      "seat": 2,
+      "passAllowed": false
+    },
+    {
+      "dealer": 3,
+      "passes": 0,
+      "scores": [
+        401,
+        0
+      ],
+      "flags": {
+        "forceAbove400": true
+      },
+      "seat": 0,
+      "passAllowed": true
+    },
+    {
+      "dealer": 3,
+      "passes": 2,
+      "scores": [
+        400,
+        0
+      ],
+      "flags": {
+        "forceAbove400": true
+      },
+      "seat": 2,
+      "passAllowed": true
+    },
+    {
+      "dealer": 3,
+      "passes": 2,
+      "scores": [
+        420,
+        420
+      ],
+      "flags": {
+        "forceAbove400": true
+      },
+      "seat": 2,
+      "passAllowed": true
+    },
+    {
+      "dealer": 3,
+      "passes": 3,
+      "scores": [
+        420,
+        430
+      ],
+      "flags": {
+        "forceAbove400": true,
+        "forcedDealer": false
+      },
+      "seat": 3,
+      "passAllowed": false
+    }
+  ],
+  "bella": [
+    {
+      "id": "second-queen",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [
+        "HK"
+      ],
+      "card": "HQ",
+      "claim": true,
+      "award": 20
+    },
+    {
+      "id": "second-king",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [
+        "HQ"
+      ],
+      "card": "HK",
+      "claim": true,
+      "award": 20
+    },
+    {
+      "id": "early-default",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [],
+      "card": "HK",
+      "claim": true,
+      "error": "INVALID_DECLARATION"
+    },
+    {
+      "id": "early-option",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [],
+      "card": "HK",
+      "claim": true,
+      "allowFirstBella": true,
+      "award": 20
+    },
+    {
+      "id": "split-pair",
+      "original": [
+        "HK"
+      ],
+      "played": [],
+      "card": "HK",
+      "claim": true,
+      "error": "INVALID_DECLARATION"
+    },
+    {
+      "id": "forgot",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [
+        "HK"
+      ],
+      "card": "HQ",
+      "claim": false,
+      "award": 0
+    },
+    {
+      "id": "run-reveal",
+      "original": [
+        "HJ",
+        "HQ",
+        "HK",
+        "HA"
+      ],
+      "played": [
+        "HJ"
+      ],
+      "card": "HA",
+      "run": [
+        "HJ",
+        "HQ",
+        "HK",
+        "HA"
+      ],
+      "claim": true,
+      "award": 20
+    },
+    {
+      "id": "repeat",
+      "original": [
+        "HK",
+        "HQ"
+      ],
+      "played": [
+        "HK"
+      ],
+      "card": "HQ",
+      "claim": true,
+      "priorAward": 20,
+      "error": "INVALID_DECLARATION"
+    },
+    {
+      "id": "late-reveal",
+      "original": [
+        "HJ",
+        "HQ",
+        "HK"
+      ],
+      "played": [
+        "HQ",
+        "HK"
+      ],
+      "card": "HJ",
+      "run": [
+        "HJ",
+        "HQ",
+        "HK"
+      ],
+      "claim": true,
+      "error": "INVALID_DECLARATION"
+    }
+  ],
+  "declarations": [
+    {
+      "id": "missed-announce",
+      "firstAnnounced": false,
+      "secondRuns": [
+        [
+          "C6",
+          "C7",
+          "C8"
+        ]
+      ],
+      "error": "INVALID_DECLARATION"
+    },
+    {
+      "id": "missed-reveal",
+      "firstAnnounced": true,
+      "secondRuns": [],
+      "expectedPoints": 0
+    },
+    {
+      "id": "first-card-in-run",
+      "firstAnnounced": true,
+      "original": [
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "firstCard": "C6",
+      "secondRuns": [
+        [
+          "C6",
+          "C7",
+          "C8"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "id": "split-overlap",
+      "firstAnnounced": true,
+      "original": [
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "secondRuns": [
+        [
+          "C6",
+          "C7",
+          "C8"
+        ],
+        [
+          "C7",
+          "C8",
+          "C9"
+        ]
+      ],
+      "error": "INVALID_DECLARATION"
+    },
+    {
+      "id": "not-held",
+      "firstAnnounced": true,
+      "original": [
+        "C6",
+        "C7",
+        "D8"
+      ],
+      "secondRuns": [
+        [
+          "C6",
+          "C7",
+          "C8"
+        ]
+      ],
+      "error": "INVALID_DECLARATION"
+    }
+  ],
+  "settlements": [
+    {
+      "id": "made",
+      "raw": [
+        82,
+        80
+      ],
+      "callerTeam": 0,
+      "award": [
+        82,
+        80
+      ],
+      "outcome": "made"
+    },
+    {
+      "id": "bate",
+      "raw": [
+        80,
+        82
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        162
+      ],
+      "outcome": "bate"
+    },
+    {
+      "id": "half-bate",
+      "raw": [
+        81,
+        81
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        81
+      ],
+      "outcome": "half-bate"
+    },
+    {
+      "id": "ew-bate",
+      "raw": [
+        92,
+        90
+      ],
+      "callerTeam": 1,
+      "award": [
+        182,
+        0
+      ],
+      "outcome": "bate"
+    },
+    {
+      "id": "meld-target",
+      "raw": [
+        100,
+        102
+      ],
+      "callerTeam": 0,
+      "award": [
+        0,
+        202
+      ],
+      "outcome": "bate"
+    },
+    {
+      "id": "max",
+      "raw": [
+        282,
+        0
+      ],
+      "callerTeam": 0,
+      "award": [
+        282,
+        0
+      ],
+      "outcome": "made"
+    },
+    {
+      "id": "half-bate-ew-with-bonuses",
+      "raw": [
+        101,
+        101
+      ],
+      "callerTeam": 1,
+      "award": [
+        101,
+        0
+      ],
+      "outcome": "half-bate"
+    }
+  ],
+  "matches": [
+    {
+      "scores": [
+        418,
+        400
+      ],
+      "award": [
+        82,
+        80
+      ],
+      "expected": [
+        500,
+        480
+      ],
+      "winner": 0
+    },
+    {
+      "scores": [
+        420,
+        430
+      ],
+      "award": [
+        80,
+        82
+      ],
+      "expected": [
+        500,
+        512
+      ],
+      "winner": 1
+    },
+    {
+      "scores": [
+        430,
+        430
+      ],
+      "award": [
+        81,
+        81
+      ],
+      "expected": [
+        511,
+        511
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        511,
+        511
+      ],
+      "award": [
+        0,
+        162
+      ],
+      "expected": [
+        511,
+        673
+      ],
+      "winner": 1
+    },
+    {
+      "scores": [
+        0,
+        0
+      ],
+      "award": [
+        81,
+        0
+      ],
+      "expected": [
+        81,
+        0
+      ],
+      "winner": null
+    }
+  ],
+  "rejection": [
+    {
+      "phase": "bidding",
+      "type": "pass",
+      "forced": true,
+      "error": "FORCED_CALL"
+    },
+    {
+      "phase": "bidding",
+      "type": "play",
+      "error": "WRONG_PHASE"
+    },
+    {
+      "phase": "playing",
+      "type": "play",
+      "actor": 2,
+      "activeSeat": 1,
+      "error": "WRONG_TURN"
+    },
+    {
+      "phase": "playing",
+      "type": "play",
+      "card": "C5",
+      "error": "INVALID_CARD"
+    },
+    {
+      "phase": "playing",
+      "type": "play",
+      "card": "SA",
+      "legalCards": [
+        "C6"
+      ],
+      "error": "ILLEGAL_MOVE"
+    },
+    {
+      "phase": "playing",
+      "type": "play",
+      "expectedVersion": 6,
+      "version": 7,
+      "error": "STALE_VERSION"
+    },
+    {
+      "phase": "playing",
+      "type": "advance_trick",
+      "actor": 0,
+      "system": false,
+      "error": "UNAUTHORIZED"
+    },
+    {
+      "phase": "match_complete",
+      "type": "play",
+      "error": "TERMINAL"
+    }
+  ],
+  "visibility": {
+    "bidding": {
+      "ownCards": 6,
+      "ownKittyVisible": false,
+      "opponentCardsVisible": false
+    },
+    "playing": {
+      "ownCards": 9,
+      "opponentCardsVisible": false,
+      "deckVisible": false,
+      "sealedRunsVisible": false
+    },
+    "spectator": {
+      "ownCards": 0,
+      "legalActions": []
+    },
+    "settled": {
+      "completedDealVisibleToParticipants": true
+    },
+    "abandoned": {
+      "completedDealVisibleToParticipants": false
+    }
+  }
+}

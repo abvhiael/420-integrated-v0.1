@@ -114,7 +114,8 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
    if(evidence.sessionId!==sessionId||evidence.listener!==listener||evidence.release!==releaseId||evidence.recording!==recordingId||evidence.durationMs!==num(w[6])||qualified!==evidence.durationMs||!Number.isSafeInteger(evidence.deliveredBytes)||evidence.deliveredBytes<=0||evidence.deliveredBytes!==evidence.totalBytes)fail("CHART_DELIVERY_MISMATCH");
    const historical={block:{blockHash:l.blockHash,requireCanonical:true}};
    const resolution=await view(historical,"resolver","resolvePublished(uint256,uint256)",word420(releaseId)+word420(recordingId));
-   if(resolution.length!==10||id(resolution[0])!==recordingId||id(resolution[1])!==evidence.revision||resolution[4]!==evidence.sha256||"0x"+resolution[6]!==evidence.sourceRef||num(resolution[8])!==qualified||num(resolution[9])!==1||keccak256(Buffer.from(resolution.join(""),"hex"))!=="0x"+w[4])fail("CHART_DELIVERY_MISMATCH");
+   if(resolution.length!==10||id(resolution[0])!==recordingId||id(resolution[1])!==evidence.revision||resolution[4]!==evidence.sha256||"0x"+resolution[6]!==evidence.sourceRef||num(resolution[8])!==qualified||![1,2].includes(num(resolution[9]))||keccak256(Buffer.from(resolution.join(""),"hex"))!=="0x"+w[4])fail("CHART_DELIVERY_MISMATCH");
+   if(num(resolution[9])!==1)continue;
    const allowed=await view(s,"playback","attestors(address)",word420(attestor));if(allowed.length!==1||![word420(0),word420(1)].includes(allowed[0]))fail();if(allowed[0]!==word420(1))continue;
    // Canonical owner self-play excluded before the external anti-abuse decision.
    if(listener===listenerFor(target.creator.account)||listener===listenerFor(target.publisher.account))continue;

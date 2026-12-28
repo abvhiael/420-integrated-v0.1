@@ -74,9 +74,13 @@ export class Charts420 {
   const base={family,policyVersion:this.policyVersion,window,windowStart:start,windowEnd,checkpoint,rows,stale:false,...(inputCommitment?{inputCommitment}:{})};
   const resultCommitment=hash(base);const snap={...base,resultCommitment};
   const key=JSON.stringify([...(this.policyVersion==="2"?["2"]:[]),family,window,start,windowEnd,checkpoint]),old=this.history.get(key)||[];
-  if(old.length&&old.at(-1).resultCommitment===resultCommitment)return structuredClone(old.at(-1));
   const related=this.policyVersion==="2"?[...this.history.values()].flat().filter(x=>x.policyVersion==="2"&&x.family===family&&x.window===window&&x.windowStart===start&&x.windowEnd===windowEnd):[];
-  const final={...snap,supersedes:old.at(-1)?.resultCommitment||related.at(-1)?.resultCommitment||null};
+  // Link immutable V2 revisions even when a correction restores earlier bytes.
+  const referenced=new Set(related.map(x=>x.supersedesSnapshotId).filter(Boolean)),tips=related.filter(x=>!referenced.has(x.snapshotId));
+  if(this.policyVersion==="2"&&tips.length>1)throw Error("CHART_HISTORY_FORK");
+  const predecessor=this.policyVersion==="2"?tips[0]:old.at(-1);
+  if(predecessor?.resultCommitment===resultCommitment)return structuredClone(predecessor);
+  const final={...snap,supersedes:predecessor?.resultCommitment||null,...(this.policyVersion==="2"?{supersedesSnapshotId:predecessor?.snapshotId??null,snapshotId:hash([resultCommitment,predecessor?.snapshotId??null])}:{})};
   this.history.set(key,[...old,final]);return structuredClone(final);
  }
  historyFor({family,window,windowEnd,checkpoint}){return structuredClone(this.history.get(JSON.stringify([...(this.policyVersion==="2"?["2"]:[]),family,window,startFor(window,windowEnd,this.policyVersion),windowEnd,checkpoint]))||[]);}

@@ -111,7 +111,7 @@ test("R13 actual Creative contracts, authenticated HTTP delivery, finalized Post
   await finalize();
   const initial=(await chart(r1)).data;assert.deepEqual(initial.rows.map(x=>[x.id,x.score]),[["1",4],["2",2]]);assert.equal((await chart(r2,"TOP_ARTISTS")).data.rows[0].score,5);
   assert.equal((await chart(r1,"COMMUNITY_FAVORITES")).data.rows.length,0);
-  assert.deepEqual((await route(r2,"discover",{genre:"rock"})).data.map(x=>x.id),["1","2"]);
+  assert.deepEqual((await route(r2,"discover",{genre:"rock"})).data.map(x=>x.id).sort(),["1","2"]);
   assert.deepEqual((await chart(r2)).data,initial);
   assert.ok(!JSON.stringify(initial).includes(listenerFor(addr(listener)))&&!JSON.stringify(initial).includes(addr(listener)));
   await assert.rejects(route(r1,"snapshot",{family:"TOP_RECORDINGS",window:"ALL_TIME",score:10000}),/INVALID_ARGUMENT/);

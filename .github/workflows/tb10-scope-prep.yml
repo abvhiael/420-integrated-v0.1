@@ -1,0 +1,25 @@
+name: TB-10 isolated integration scope preparation
+on:
+  push:
+    branches: [implementation/tb-10-integration-prep]
+    paths: ['.github/workflows/tb10-scope-prep.yml']
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan PR trigger closure and apply narrow job-level guards
+        run: python3 qualification/tb10/prepare-integration.py
+      - name: Retain prepared scope separately from active qualification
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows qualification/tb10
+          git commit -m "[skip ci] [CF-Pages-Skip] TB-10 prepare exact-source integration restrictions"
+          git push origin HEAD:implementation/tb-10-integration-prep

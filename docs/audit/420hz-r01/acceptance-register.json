@@ -359,13 +359,34 @@
     {
       "id": "HZ-R08",
       "title": "Wallet, Identity and production authorization",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "3bd5ea7c710363bc4e1b37d12f29fe11fba059db",
+      "evidence": {
+        "archiveCommit": "2c4f9311ffc013b25f43cd602a5fb530d4bb0225",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/blob/2c4f9311ffc013b25f43cd602a5fb530d4bb0225/qualification/21df7adebadb9d872a4903ba5d7ec0145c3bcd21/closeout/RECEIPT.json",
+        "mergeCommit": "21df7adebadb9d872a4903ba5d7ec0145c3bcd21",
+        "pr": 1881,
+        "run": 52240858199,
+        "job": 161549755717,
+        "artifact": 18028076644,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "sourceBlobCount": 75,
+        "internalChecksums": 6,
+        "archiveRun": 52241251816,
+        "originalArchiveCommit": "506cdd86ab80059720733f8062f8a1b06b20e081",
+        "originalZipSha256": "f7fa0ff29090e2a7638b17c62393065901bbab815df687291933c808b1d5fc66",
+        "scope": "Local canonical Wallet and Identity authorization qualification, exact request and account/chain/network/audience binding, current epoch and credential revocation, privilege separation, playback scope and independently signed transaction intent."
+      },
       "disposition": {
-        "status": "NEXT_ACTIVE_MILESTONE",
+        "status": "CLOSED_LOCAL_AUTHORIZATION",
         "baseline": "71372cdba9eaf9a3c17d21eed0081aa920578172",
-        "scope": "Original HZ-R08 Wallet, Identity and production authorization. Preserve HZ-R06 and HZ-R07 qualified evidence; qualify only changed authorization boundaries. Actual unique-human awards eligibility remains HZ-R14."
+        "scope": "Original HZ-R08 Wallet, Identity and production authorization. Preserve HZ-R06 and HZ-R07 qualified evidence; qualify only changed authorization boundaries. Actual unique-human awards eligibility remains HZ-R14.",
+        "implementation": "Repository-owned ERC1271 owner proof verified against canonical Registry, SmartAccount factory and finalized/recent canonical latest checkpoints. Exact request commitment and expiry, revocation, scoped Identity predicate, branded community/award receipts, playback method/path/range binding, independent signed Compute transaction plan and pre-transaction authorization revalidation.",
+        "limitations": "Repository-local fixture qualification only. Owner ECDSA authorization is not delegated UserOperation/session-key or passkey ERC1271 authority. Actual canonical Compute execution remains HZ-R09, ballot-scoped unique-human eligibility remains HZ-R14, live deployment and binding gates remain open.",
+        "ciScope": "18/18 affected authorization and host tests passed. All 75 source blobs and six internal checksums verified; permanent ZIP readback verified. Eleven qualified 420Hz files integrated, no temporary workflows in PR, no PR or post-merge qualification runs. Prior HZ-R06/R07 evidence retained; record-only closeout does not trigger CI.",
+        "mergeReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/2c4f9311ffc013b25f43cd602a5fb530d4bb0225/qualification/21df7adebadb9d872a4903ba5d7ec0145c3bcd21/closeout/RECEIPT.json"
       }
     },
     {
@@ -373,7 +394,12 @@
       "title": "420AI and Compute Market integration",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "NEXT_ACTIVE_MILESTONE",
+        "baseline": "21df7adebadb9d872a4903ba5d7ec0145c3bcd21",
+        "scope": "Original HZ-R09 — 420AI and Compute Market integration. Qualify canonical provider/candidate discovery, quote and accepted execution authority, Wallet-approved submit/cancel, canonical result and verification, settlement/refund observation, and durable interrupted-operation reconciliation within the existing approved HZ-R09 scope. Preserve HZ-R06–R08 evidence; only affected 420Hz qualification. No unrelated service or live deployment qualification."
+      }
     },
     {
       "id": "HZ-R10",
@@ -545,6 +571,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R08"
+    "nextActiveMilestone": "HZ-R09"
   }
 }

@@ -89,7 +89,7 @@ jobs:
           ACCESSIBILITY_ENABLED: '1'
         run: |
           set -euo pipefail
-          dbus-run-session -- xvfb-run -a -s '-screen 0 1600x1200x24' go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB09FullscreenAssistive 2>&1 | tee "$TB08_EVIDENCE/browser.log"
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1600x1200x24' go test -tags 'account420_integration tb07_multiplayer' -count=1 -timeout=6m -v ./services/bong-goggles-account-social -run '^TestTB09FullscreenAssistive$' 2>&1 | tee "$TB08_EVIDENCE/browser.log"
       - name: Record evidence checksums
         if: always()
         run: cd "$TB08_EVIDENCE" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
@@ -99,12 +99,3 @@ jobs:
           name: tb09-supplemental-${{ matrix.browser }}-${{ github.sha }}
           path: evidence/tb09-browser/
           if-no-files-found: error
- 2>&1 | tee "$TB08_EVIDENCE/browser.log"
-      - name: Record evidence checksums
-        if: always()
-        run: cd "$TB08_EVIDENCE" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb09-${{ matrix.browser }}-${{ github.sha }}
-          path: evidence/tb08-browser/

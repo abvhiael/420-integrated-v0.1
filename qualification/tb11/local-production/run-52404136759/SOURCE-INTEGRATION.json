@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "previousMain": "894cec0a302386f200633d03b3743d0f72a923fc",
+  "integration": "5250d4631bf5a86bd64296aea7b8a3b34966426d",
+  "source": "5c8676e3138945d3e29032c2dd7212c9e0a73f1b",
+  "package": "18095950970",
+  "digest": "ac9f17ded1fe51a39788d6880061d97334de1e2a1b932d5eac48434a0dc567e5",
+  "paths": 7,
+  "neonModified": false,
+  "backendModified": false,
+  "multiplayerActivated": false
+}

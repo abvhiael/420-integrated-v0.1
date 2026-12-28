@@ -67,7 +67,8 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
  }
  if path=="/v1/classic-sessions/history-tarabish"&&r.Method=="GET"{
   if _,e:=h.Sessions.rule(TarabishGameID,"","");e!=nil{deny(w,404);return}
-  history,e:=h.Sessions.HistoryForGame(ctx,viewer,TarabishGameID);if e!=nil{classicRoomError(w,e);return}
+  if !h.rate(ctx,"tb08-history",viewer,12){deny(w,429);return}
+  history,e:=h.Sessions.TarabishHistory(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
  if path=="/v1/classic-sessions/history-500"&&r.Method=="GET"{

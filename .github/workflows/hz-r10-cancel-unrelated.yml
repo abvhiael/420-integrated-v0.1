@@ -1,0 +1,31 @@
+name: Cancel exact unrelated HZ-R10 Resource runs
+on:
+  push:
+    branches: [ci/hz-r10-cancel-unrelated]
+    paths: ['.github/workflows/hz-r10-cancel-unrelated.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Cancel only identified unrelated workflows for this exact PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 52382596868 52382595023; do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id")
+            test "$(jq -r .head_sha <<< "$run")" = "be7d3ea8add2e25df5b19f95176ad73bb00c2b17"
+            test "$(jq -r .head_branch <<< "$run")" = "implementation/hz-r10-workspace"
+            case "$(jq -r .name <<< "$run")" in
+              "Resource 8A8 capacity and manifest qualification"|"420ResourceProtocol Audit Qualification") ;;
+              *) exit 1 ;;
+            esac
+            if test "$(jq -r .status <<< "$run")" != completed; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel"
+              echo "Requested cancellation of $id"
+            fi
+          done

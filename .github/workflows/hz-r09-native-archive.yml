@@ -27,6 +27,7 @@ jobs:
           expected=[52358170129,52358169779,52358170232,52358170127,52358169810,52358169894,52358169958,52358169870,52358169787,52358170010,52358170241]
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
+              if raw: args.append("--allow-escape-sequences")
               kw={}
               if payload is not None:
                   args+=["--input","-"]

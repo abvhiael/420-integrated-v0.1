@@ -1,0 +1,219 @@
+{
+  "runId": 52208938697,
+  "name": "420ResourceProtocol Audit Qualification",
+  "headSha": "1ea8af654fa78b6e4a1a7db0788bcb78bc5a3399",
+  "runStatus": "completed",
+  "runConclusion": "success",
+  "jobCounts": {
+    "success": 1,
+    "skipped": 27
+  },
+  "jobs": [
+    {
+      "id": 161447955759,
+      "name": "grow-r10-scope / scope",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact HZ-R06 retained local qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify HZ-R05 exact source and 73 retained qualification results",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact source, retained qualification and scheduler-only integration",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161448094509,
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448095083,
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448096322,
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448096474,
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448096667,
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448098303,
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448098526,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448098679,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448098857,
+      "name": "hsm-ux01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448100236,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448100707,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448101711,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448102090,
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448102092,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103020,
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103286,
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103351,
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103926,
+      "name": "hsm-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103959,
+      "name": "hsm-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448103991,
+      "name": "sb17-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448105253,
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448105300,
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448105397,
+      "name": "dependency-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448106328,
+      "name": "resource-security",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448106572,
+      "name": "resource-runtime-sdk",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448106642,
+      "name": "resource-contract-core",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448107338,
+      "name": "resource-storage",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

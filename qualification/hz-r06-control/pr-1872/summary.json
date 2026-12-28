@@ -1,0 +1,16 @@
+{
+  "pr": 1872,
+  "head": "1ea8af654fa78b6e4a1a7db0788bcb78bc5a3399",
+  "scopeReceipts": [
+    52208938697,
+    52208938488,
+    52208938802,
+    52208938646,
+    52208938720,
+    52208938711
+  ],
+  "successfulScopeJobs": 6,
+  "skippedDownstreamJobs": 140,
+  "scope": "Exact-source integration receipt only; no application or Resource suite execution.",
+  "ciGuard": 52208938427
+}

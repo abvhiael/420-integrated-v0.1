@@ -1,0 +1,175 @@
+{
+  "runId": 52208938488,
+  "name": "BG Backgammon dependency qualification",
+  "headSha": "1ea8af654fa78b6e4a1a7db0788bcb78bc5a3399",
+  "runStatus": "completed",
+  "runConclusion": "success",
+  "jobCounts": {
+    "success": 1,
+    "skipped": 21
+  },
+  "jobs": [
+    {
+      "id": 161447954550,
+      "name": "hz-r02-scope / scope",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact HZ-R06 retained local qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify HZ-R05 exact source and 73 retained qualification results",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact qualified source and restricted integration diff",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 161447955998,
+      "name": "tb01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448042837,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448043408,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448043779,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448044427,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448044990,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448045396,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448045398,
+      "name": "sb17-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448045892,
+      "name": "scope-rules",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448046270,
+      "name": "scope-art",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448046496,
+      "name": "scope-integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448046508,
+      "name": "scope-frontend",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448046654,
+      "name": "scope-ai",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448046881,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448047065,
+      "name": "rules",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448047235,
+      "name": "scope-backend",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448047635,
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448047711,
+      "name": "art",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448047937,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448048056,
+      "name": "qualification-summary",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161448048243,
+      "name": "ai",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

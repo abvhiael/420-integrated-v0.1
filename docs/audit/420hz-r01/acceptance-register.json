@@ -121,7 +121,28 @@
       "title": "Production service architecture and deployment package",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "localQualification": {
+        "hostSource": "6301089c150af8bfb193008b11957ac91f5552e7",
+        "hostRun": 52201914638,
+        "hostArchive": "a2f08d3715e53253e1b6ac9e4b80e9c0ebc8fef7",
+        "hostPassed": 3,
+        "playbackPassed": 2,
+        "registrySource": "c2e22b24b42420850b6f5c29ed0053a35cc4ac77",
+        "registryRun": 52207396324,
+        "registryArchive": "554f6e9242d915a14b83c68e3c2ed55e1a9c23a3",
+        "registryPassed": 3,
+        "archiveReadbackFiles": 12,
+        "containerBuild": "PASS",
+        "unsafeStartupRejection": "PASS",
+        "scope": "Local host and playback fixture qualification plus concrete read-only ProtocolRegistry RPC adapter; not live production qualification."
+      },
+      "disposition": {
+        "status": "PARTIAL_LOCAL_QUALIFICATION",
+        "registry": "Production startup now binds concrete read-only RPC adapter and checks canonical Genesis service namespace, extension approval, finalized network and interface/code commitments. Approved 420Hz extension ID, actual Registry/network bindings and actual runtime domain adapters remain absent.",
+        "hosting": "Connected Render workspace has no 420Hz service; canonical static origin hz.420integrated.org and legacy navigation alias 420hz.420integrated.org are unverified. No production deployment or activation performed.",
+        "dependencies": "Durable domain composition still requires canonical adapters and persistence (HZ-R07 through HZ-R15). HZ-R06 cannot be fully closed while its composition and actual deployment acceptance remain unverified."
+      }
     },
     {
       "id": "HZ-R07",

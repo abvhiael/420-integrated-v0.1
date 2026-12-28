@@ -44,7 +44,8 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
   }
   return out.sort((a,b)=>a.height-b.height||compare(BigInt(a.index),BigInt(b.index)));
  }
- async function load({checkpoint=null}={}){
+ async function load({checkpoint=null,delivery}={}){
+  if(typeof delivery!=="function")fail("CHART_DELIVERY_AUTHORITY_REQUIRED");
   const s=await snapshot(),tipBlock=await rpc("eth_getBlockByHash",[s.sourceCheckpoint,false]),final=await rpc("eth_getBlockByNumber",["finalized",false]);
   if(!tipBlock||tipBlock.hash!==s.sourceCheckpoint||final?.hash!==s.sourceCheckpoint||checkpoint!==null&&checkpoint!==s.sourceCheckpoint)fail("STALE_CHART_CHECKPOINT");
   const tip=Number(quantity420(tipBlock.number)),asOf=Number(quantity420(tipBlock.timestamp))*1000;
@@ -107,13 +108,21 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
    if(w.length!==10||w[9]!==word420(1)||num(w[7])!==qualified||qualified<Math.min(num(w[6]),30000)||qualified>num(w[6])||l.at<ms(w[5])+qualified||l.at>=ms(w[5])+7200000||num(w[8])!==Math.floor(l.at/86400000)+1)fail("CHART_INVALID_SESSION");
    const attestor="0x"+w[0].slice(24),listener="0x"+w[1],recordingId=id(w[3]),releaseId=id(w[2]),target=releaseTracks.get(JSON.stringify([releaseId,recordingId]));
    if(attestor!==attestorRef||!isHash420(listener)||/^0x0+$/.test(listener)||!target)continue;
+   const evidence=delivery(sessionId);
+   if(!evidence)continue; // no authenticated complete server delivery, no credit
+   if(evidence.sessionId!==sessionId||evidence.listener!==listener||evidence.release!==releaseId||evidence.recording!==recordingId||evidence.durationMs!==num(w[6])||qualified!==evidence.durationMs||!Number.isSafeInteger(evidence.deliveredBytes)||evidence.deliveredBytes<=0||evidence.deliveredBytes!==evidence.totalBytes)fail("CHART_DELIVERY_MISMATCH");
+   const historical={block:{blockHash:l.blockHash,requireCanonical:true}};
+   const resolution=await view(historical,"resolver","resolvePublished(uint256,uint256)",word420(releaseId)+word420(recordingId));
+   if(resolution.length!==10||id(resolution[0])!==recordingId||id(resolution[1])!==evidence.revision||resolution[4]!==evidence.sha256||"0x"+resolution[6]!==evidence.sourceRef||num(resolution[8])!==qualified||num(resolution[9])!==1||keccak256(Buffer.from(resolution.join(""),"hex"))!=="0x"+w[4])fail("CHART_DELIVERY_MISMATCH");
    const allowed=await view(s,"playback","attestors(address)",word420(attestor));if(allowed.length!==1||![word420(0),word420(1)].includes(allowed[0]))fail();if(allowed[0]!==word420(1))continue;
    // Canonical owner self-play excluded before the external anti-abuse decision.
    if(listener===listenerFor(target.creator.account)||listener===listenerFor(target.publisher.account))continue;
-   const claim={sessionId,recordingId,releaseId,creatorId:target.creator.id,listenerCommitment:listener,transactionHash:l.transactionHash,blockHash:l.blockHash,qualifiedMs:qualified,at:l.at,checkpoint:s.sourceCheckpoint};
+   const historicOwner=async profileId=>{const p=await view(historical,"profiles","profile(uint256)",word420(profileId));if(p.length!==6||!/^0{24}[0-9a-f]{40}$/.test(p[0]))fail();return "0x"+p[0].slice(24)};
+   if(listener===listenerFor(await historicOwner(target.creator.id))||listener===listenerFor(await historicOwner(target.publisher.id)))continue;
+   const claim={sessionId,recordingId,releaseId,creatorId:target.creator.id,listenerCommitment:listener,transactionHash:l.transactionHash,blockHash:l.blockHash,qualifiedMs:qualified,at:l.at,checkpoint:s.sourceCheckpoint,deliveryCommitment:digest(evidence)};
    const verdict=await authority.qualifySession(claim);
-   if(!verdict||verdict.claimCommitment!==digest(claim)||verdict.checkpoint!==s.sourceCheckpoint||!text(verdict.policyRef)||!["ALLOW","DENY"].includes(verdict.decision))fail("CHART_ABUSE_UNVERIFIED");
-   if(verdict.decision!=="ALLOW")continue;
+   if(!verdict||verdict.claimCommitment!==digest(claim)||verdict.checkpoint!==s.sourceCheckpoint||!text(verdict.policyRef)||!["ALLOW","DENY"].includes(verdict.decision)||typeof verdict.publicAtEvent!=="boolean"||typeof verdict.authenticatedListener!=="boolean"||typeof verdict.abuseExcluded!=="boolean")fail("CHART_ABUSE_UNVERIFIED");
+   if(verdict.decision!=="ALLOW"||!verdict.publicAtEvent||!verdict.authenticatedListener||!verdict.abuseExcluded)continue;
    events.push({id:sessionId,recordingId,signal:"QUALIFIED_PLAY",at:l.at,listenerToken:scoreToken(listener),checkpoint:s.sourceCheckpoint,public:true,fixture:false});
   }
   // No reorg or checkpoint advance may silently mix source epochs.

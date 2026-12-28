@@ -53,11 +53,13 @@ export class Charts420 {
   if(family==="NEW_RECORDINGS"){
    rows=this.discover({asOf:windowEnd}).filter(r=>r.publishedAt>=start&&r.publishedAt<windowEnd).map(r=>({id:r.id,score:0,publishedAt:r.publishedAt})).sort((a,b)=>b.publishedAt-a.publishedAt||a.id.localeCompare(b.id,"en"));
   }else if(family==="TOP_ARTISTS"){
-   const totals=new Map();for(const [id,n] of count){const r=this.eligible(id);if(r&&this.creator(r.creatorId)?.visibility==="PUBLIC")totals.set(r.creatorId,(totals.get(r.creatorId)||0)+n+(listeners.get(id)||0));}
-   rows=[...totals].map(([id,score])=>({id,score})).sort(compare);
+   const totals=new Map(),artistListeners=new Map();
+   for(const [id,n] of count){const r=this.eligible(id);if(r&&this.creator(r.creatorId)?.visibility==="PUBLIC")totals.set(r.creatorId,(totals.get(r.creatorId)||0)+n);}
+   for(const e of records){if(e.at<start||e.at>=windowEnd||e.fixture||!e.public||e.checkpoint!==checkpoint||e.signal!=="QUALIFIED_PLAY")continue;const r=this.eligible(e.recordingId);if(!r||!totals.has(r.creatorId))continue;if(!artistListeners.has(r.creatorId))artistListeners.set(r.creatorId,new Set());artistListeners.get(r.creatorId).add(e.listenerToken)}
+   rows=[...totals].map(([id,n])=>({id,score:n+(artistListeners.get(id)?.size??0)})).sort(compare);
   }else if(family==="COMMUNITY_FAVORITES"){
    // V1 favorite weight is zero: present eligible public recordings without fabricating favoriting.
-   rows=[...count].map(([id])=>({id,score:0})).sort(compare);
+   rows=inputCommitment?[]:[...count].map(([id])=>({id,score:0})).sort(compare);
   }else {
    rows=[...count].map(([id,n])=>({id,score:n+(listeners.get(id)||0),qualifiedPlays:n,distinctListeners:listeners.get(id)||0})).sort(compare);
   }

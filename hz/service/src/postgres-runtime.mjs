@@ -266,7 +266,7 @@ function makeDomains(state,ctx,surfaces,deps){
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
   resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx),
   ...(deps.canonicalChartSource?{canonicalChartRead:async(op,request)=>{
-   const batch=await deps.canonicalChartSource.load({checkpoint:request.checkpoint??null});
+   const batch=await deps.canonicalChartSource.load({checkpoint:request.checkpoint??null,delivery:id=>charts.events.get("canonical-delivery:"+id)??null});
    const view=canonicalChartView420(batch,{history:charts.history});
    if(op==="discover")return {data:view.discover(request.filters),sourceCheckpoint:batch.checkpoint};
    const result=view.snapshot(request);
@@ -441,6 +441,12 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async recordQualifiedDelivery(record){
+   const hex=(x,n)=>typeof x==="string"&&new RegExp("^0x[0-9a-f]{"+n+"}$").test(x)&&!/^0x0+$/.test(x);
+   if(!dependencies.canonicalChartSource||!record||!hex(record.sessionId,64)||!hex(record.listener,64)||!/^([1-9][0-9]{0,77})$/.test(record.release)||!/^([1-9][0-9]{0,77})$/.test(record.recording)||!/^([1-9][0-9]{0,77})$/.test(record.revision)||!Number.isSafeInteger(record.durationMs)||record.durationMs<=0||!hex(record.sourceRef,64)||!hex64(record.sha256)||!Number.isSafeInteger(record.deliveredBytes)||record.deliveredBytes<=0||record.deliveredBytes!==record.totalBytes||record.totalBytes>33554432)fail(503,"INTEGRITY_MISMATCH");
+   const value={sessionId:record.sessionId,listener:record.listener,release:record.release,recording:record.recording,revision:record.revision,durationMs:record.durationMs,sourceRef:record.sourceRef,sha256:record.sha256,deliveredBytes:record.deliveredBytes,totalBytes:record.totalBytes};
+   return transaction(pool,async c=>{const row=await lockedState(c),k="canonical-delivery:"+record.sessionId,old=row.state.charts.events.get(k);if(old){if(!isDeepStrictEqual(old,value))fail(409,"CONFLICT");return false}row.state.charts.events.set(k,value);await save(c,row,row.state);return true});
+  },
   async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},
   async recoverPublications({limit=8}={}){
    if(!dependencies.canonicalPublication)return 0;
@@ -613,5 +619,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

@@ -130,9 +130,12 @@ const registry=Object.freeze({
   appeal:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["decisionId","reason"],["decisionId","reason"]);return {data:community(t).appeal(communitySession(actor,a),i.resourceRef,{...p,version:revision(i)})}}}
  }),
  charts:Object.freeze({
-  discover:{publicRead:true,run:(t,i)=>{const p=fields(i.payload,["genre","mood","disclosure","category","newOnly"]);return {data:ensure(t.charts,Charts420,true).discover({...p,asOf:Date.now()})}}},
-  snapshot:{run:async(t,i)=>{
-   const p=fields(i.payload,["family","window","windowEnd"],["family","window","windowEnd"]);
+  discover:{publicRead:true,run:async(t,i)=>{const p=fields(i.payload,["genre","mood","disclosure","category","newOnly"]);if(Object.entries(p).some(([k,v])=>k==="newOnly"?typeof v!=="boolean":!token(v)))fail(400,"INVALID_ARGUMENT");if(t.canonicalChartRead)return t.canonicalChartRead("discover",{filters:p,checkpoint:i.sourceCheckpoint});return {data:ensure(t.charts,Charts420,true).discover({...p,asOf:Date.now()})}}},
+  snapshot:{publicRead:true,run:async(t,i)=>{
+   const p=fields(i.payload,["family","window","windowEnd"],["family","window"]);
+   if(!["TOP_RECORDINGS","TRENDING_RECORDINGS","NEW_RECORDINGS","TOP_ARTISTS","COMMUNITY_FAVORITES"].includes(p.family)||!["DAILY","WEEKLY","MONTHLY","ALL_TIME"].includes(p.window)||p.windowEnd!==undefined&&(!Number.isSafeInteger(p.windowEnd)||p.windowEnd<0))fail(400,"INVALID_ARGUMENT");
+   if(t.canonicalChartRead){try{return await t.canonicalChartRead("snapshot",{...p,checkpoint:i.sourceCheckpoint})}catch(e){if(e.message==="INVALID_SNAPSHOT")fail(400,"INVALID_ARGUMENT");throw e}}
+   if(p.windowEnd===undefined)fail(400,"INVALID_ARGUMENT");
    const checkpoint=await requireFn(t,"resolveChartCheckpoint")({resourceRef:i.resourceRef,sourceCheckpoint:i.sourceCheckpoint});
    if(!checkpoint||checkpoint.final!==true||checkpoint.ready!==true||checkpoint.stale!==false||!token(checkpoint.ref)||checkpoint.ref!==i.sourceCheckpoint)fail(409,"STALE_STATE");
    const results=ensure(t.charts,Charts420,true).historyFor({...p,checkpoint:checkpoint.ref});

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 const families=new Set(["TOP_RECORDINGS","TRENDING_RECORDINGS","NEW_RECORDINGS","TOP_ARTISTS","COMMUNITY_FAVORITES"]);
-const windows={DAILY:86400000,WEEKLY:604800000,MONTHLY:2592000000};
+const windows=Object.freeze({DAILY:86400000,WEEKLY:604800000,MONTHLY:2592000000,ALL_TIME:null});
+const startFor=(window,end)=>window==="ALL_TIME"?0:Math.max(0,end-windows[window]);
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const validId=x=>typeof x==="string" && /^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$/.test(x);
 const compare=(a,b)=>b.score-a.score||a.id.localeCompare(b.id,"en");
@@ -33,10 +34,10 @@ export class Charts420 {
   if(!Number.isSafeInteger(asOf))throw Error("INVALID_TIME");
   return this.recording.list().filter(x=>this.eligible(x.id)&&(!genre||x.genre===genre)&&(!mood||x.mood===mood)&&(!disclosure||x.disclosure===disclosure)&&(!category||x.category===category)&&(!newOnly||(x.publishedAt<=asOf&&x.publishedAt>asOf-windows.MONTHLY))).sort((a,b)=>b.publishedAt-a.publishedAt||a.id.localeCompare(b.id,"en")).map(x=>({id:x.id,creatorId:x.creatorId,publishedAt:x.publishedAt,genre:x.genre,mood:x.mood,disclosure:x.disclosure,category:x.category}));
  }
- snapshot({family="TOP_RECORDINGS",window="WEEKLY",windowEnd,checkpoint,stale=false,sourceFinal=true,sourceReady=true}={}){
-  if(!families.has(family)||!(window in windows)||!Number.isSafeInteger(windowEnd)||windowEnd<0||!validId(checkpoint))throw Error("INVALID_SNAPSHOT");
+ snapshot({family="TOP_RECORDINGS",window="WEEKLY",windowEnd,checkpoint,stale=false,sourceFinal=true,sourceReady=true,inputCommitment=null}={}){
+  if(!families.has(family)||!Object.hasOwn(windows,window)||!Number.isSafeInteger(windowEnd)||windowEnd<0||!validId(checkpoint))throw Error("INVALID_SNAPSHOT");
   if(!sourceFinal||!sourceReady||stale||this.verifyCheckpoint&&this.verifyCheckpoint(checkpoint)!==true)throw Error("STALE_SOURCE");
-  const start=windowEnd-windows[window],count=new Map(),listeners=new Map(),seenListener=new Set();
+  const start=startFor(window,windowEnd),count=new Map(),listeners=new Map(),seenListener=new Set();
   const records=[...this.events.values()].sort((a,b)=>a.id.localeCompare(b.id,"en"));
   for(const e of records){
    if(e.at<start||e.at>=windowEnd||e.fixture||!e.public||e.checkpoint!==checkpoint)continue;
@@ -61,12 +62,35 @@ export class Charts420 {
    rows=[...count].map(([id,n])=>({id,score:n+(listeners.get(id)||0),qualifiedPlays:n,distinctListeners:listeners.get(id)||0})).sort(compare);
   }
   rows=rows.map((r,i)=>({...r,rank:i+1}));
-  const base={family,policyVersion:"1",window,windowStart:start,windowEnd,checkpoint,rows,stale:false};
+  const base={family,policyVersion:"1",window,windowStart:start,windowEnd,checkpoint,rows,stale:false,...(inputCommitment?{inputCommitment}:{})};
   const resultCommitment=hash(base);const snap={...base,resultCommitment};
   const key=JSON.stringify([family,window,start,windowEnd,checkpoint]),old=this.history.get(key)||[];
   if(old.length&&old.at(-1).resultCommitment===resultCommitment)return structuredClone(old.at(-1));
   const final={...snap,supersedes:old.at(-1)?.resultCommitment||null};
   this.history.set(key,[...old,final]);return structuredClone(final);
  }
- historyFor({family,window,windowEnd,checkpoint}){return structuredClone(this.history.get(JSON.stringify([family,window,windowEnd-windows[window],windowEnd,checkpoint]))||[]);}
+ historyFor({family,window,windowEnd,checkpoint}){return structuredClone(this.history.get(JSON.stringify([family,window,startFor(window,windowEnd),windowEnd,checkpoint]))||[]);}
+}
+
+// Exact finalized input batches, not mutable client events, are authoritative
+// inputs to production charts. The history map contains immutable outputs;
+// source batches in the encrypted runtime can reproduce historical bytes.
+export function canonicalChartView420(batch,{history=new Map()}={}){
+ if(!batch||!validId(batch.checkpoint)||!Number.isSafeInteger(batch.asOf)||batch.asOf<0||!Array.isArray(batch.records)||!Array.isArray(batch.artists)||!Array.isArray(batch.events)||batch.inputCommitment!==hash([batch.checkpoint,batch.records,batch.artists,batch.events]))throw Error("CHART_INPUT_INTEGRITY");
+ const recordingMap=new Map(batch.records.map(r=>[r.id,r])),artists=new Map(batch.artists.map(r=>[r.id,r])),eventMap=new Map(batch.events.map(e=>[e.id,e]));
+ if(recordingMap.size!==batch.records.length||artists.size!==batch.artists.length||eventMap.size!==batch.events.length||batch.events.some(e=>e.signal!=="QUALIFIED_PLAY"||e.checkpoint!==batch.checkpoint||e.public!==true||e.fixture!==false||e.at>batch.asOf||!recordingMap.has(e.recordingId))||batch.records.some(r=>!artists.has(r.creatorId)||r.publishedAt>batch.asOf))throw Error("CHART_INPUT_INTEGRITY");
+ const recording=id=>recordingMap.get(id);recording.list=()=>batch.records;
+ const engine=new Charts420({recording,creator:id=>artists.get(id),production:true,qualification:e=>eventMap.has(e.id)&&hash(eventMap.get(e.id))===hash(e),verifyCheckpoint:cp=>cp===batch.checkpoint});
+ engine.history=history;for(const e of batch.events)engine.ingest(e);
+ return Object.freeze({
+  discover:filters=>engine.discover({...filters,asOf:batch.asOf}),
+  snapshot:({family="TOP_RECORDINGS",window="WEEKLY",windowEnd=null}={})=>{
+   // The cutoff is UTC and cannot be advanced beyond finalized source time.
+   // Daily/weekly/monthly are trailing exact durations, aligned to UTC day
+   // boundaries; ALL_TIME is bounded by the finalized source checkpoint.
+   const cutoff=windowEnd??(window==="ALL_TIME"?batch.asOf+1:Math.floor(batch.asOf/86400000)*86400000);
+   if(!Object.hasOwn(windows,window)||!families.has(family)||!Number.isSafeInteger(cutoff)||cutoff<0||cutoff>batch.asOf+1||window!=="ALL_TIME"&&cutoff%86400000!==0)throw Error("INVALID_SNAPSHOT");
+   return engine.snapshot({family,window,windowEnd:cutoff,checkpoint:batch.checkpoint,inputCommitment:batch.inputCommitment});
+  }
+ });
 }

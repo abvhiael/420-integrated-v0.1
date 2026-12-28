@@ -1,4 +1,5 @@
 import pg from "pg";
+import {canonicalChartView420} from "../../generate/src/charts.js";
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {serialize,deserialize} from "node:v8";
 import {isDeepStrictEqual} from "node:util";
@@ -263,7 +264,17 @@ function makeDomains(state,ctx,surfaces,deps){
   },
   ...(deps.canonicalPublication?{canonicalPublish:async({project,take,metadata})=>deps.canonicalPublication.advance({attempts:publication.attempts,ctx,project,take,metadata,job:state.jobs.get(take.jobId),verifyRights:surfaces.security.verifyCreative,loadMaster:async index=>Buffer.from((await workspace.readArtifact(project.projectId,ctx.actorRef,take.takeId,index)).contentBase64,"base64")}),publicationStatus:({projectId,takeId})=>deps.canonicalPublication.status(publication.attempts,ctx.actorRef,projectId,takeId)}:{}),
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
-  resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
+  resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx),
+  ...(deps.canonicalChartSource?{canonicalChartRead:async(op,request)=>{
+   const batch=await deps.canonicalChartSource.load({checkpoint:request.checkpoint??null});
+   const view=canonicalChartView420(batch,{history:charts.history});
+   if(op==="discover")return {data:view.discover(request.filters),sourceCheckpoint:batch.checkpoint};
+   const result=view.snapshot(request);
+   const key="canonical-chart-input:"+batch.inputCommitment,prior=charts.events.get(key);
+   if(prior&&JSON.stringify(prior)!==JSON.stringify(batch))fail(503,"INTEGRITY_MISMATCH");
+   if(!prior)charts.events.set(key,structuredClone(batch));
+   return {data:result,sourceCheckpoint:batch.checkpoint};
+  }}:{})});
  return {tx,snapshot:()=>{
   for(const [prefix,provider] of providers)for(const field of ["quotes","bindings"]){
    for(const k of [...state.compute[field].keys()])if(k.startsWith(prefix))state.compute[field].delete(k);
@@ -280,6 +291,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  for(const k of ["get","put","delete","has"])fn(dependencies.privateStorage,k);
  if(dependencies.canonicalPublication){for(const k of ["advance","recover","status","checkReady"])fn(dependencies.canonicalPublication,k)}else{for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);fn(dependencies,"preparePublication")}
  for(const k of ["resolveGenerationProvider","resolveChartCheckpoint"])fn(dependencies,k);
+ if(dependencies.canonicalChartSource)fn(dependencies.canonicalChartSource,"load");
  const scope=ctx=>digest420([ns,ctx.domain==="publication"?"workspace":ctx.domain,ctx.resourceRef]);
  const receiptAAD=(ctx)=>ctx.key+":"+ctx.materialDigest;
  function validateContext(ctx){
@@ -536,6 +548,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
+    if(!ctx.mutation&&ctx.domain==="charts"&&ctx.operation==="snapshot"&&dependencies.canonicalChartSource){await save(c,row,domain.snapshot())}
     if(ctx.mutation){
      if(storageEffect){const project=domain.tx.workspace.projects.get(ctx.resourceRef);if(project)delete project.pendingStorage;}
      const snapshot=domain.snapshot();if(ctx.domain==="workspace"&&ctx.operation==="delete")await redactRevoked(c,snapshot,ctx.resourceRef,ctx.actorRef);

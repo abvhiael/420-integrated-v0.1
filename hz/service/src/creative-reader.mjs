@@ -1,5 +1,6 @@
 import {readFile} from "node:fs/promises";
 import {createCreativePublicationReader420} from "./creative-publication-reader.mjs";
+import {createCanonicalChartSource420} from "./chart-source.mjs";
 import {keccak256,registryOptions,createRegistry420} from "./registry.mjs";
 const plan=JSON.parse(await readFile(new URL("../../../contracts/config/creative-deployment-v1.json",import.meta.url),"utf8"));
 const hex=(s,n)=>typeof s==="string"&&new RegExp("^0x[0-9a-f]{"+n+"}$").test(s)&&!/^0x0+$/.test(s);
@@ -102,6 +103,7 @@ export function createCreativeReader420(config,options,{fetcher=fetch}={}){
  }
  return Object.freeze({
   publication:createCreativePublicationReader420({config,modules:options.modules,rpc,snapshot}),
+  chartSource:opts=>createCanonicalChartSource420({...opts,config,modules:options.modules,rpc,snapshot}),
   async verifyPlaybackAttestor(attestor){const s=await snapshot();return await attestorAllowed(s,attestor)},
   preparePlaybackAttestation,confirmPlaybackAttestation,
   async verifyDeployment(){const s=await snapshot();return Object.freeze({serviceId:options.serviceId,manifestHash:options.manifestHash,sourceCheckpoint:s.sourceCheckpoint,moduleCount:Object.keys(options.modules).length,finality:"FINALIZED"})},

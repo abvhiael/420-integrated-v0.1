@@ -1,0 +1,9 @@
+{
+  "source": "fae826f987a3162ece88b25c3b7ddab7ed97d355",
+  "run": 52350721872,
+  "artifact": 18072618376,
+  "sha256": "5bf2f97f3f3e8565d56d3f91c86f24a099a06061d514532c4502f63874b5ad7d",
+  "kind": "settlement-pass",
+  "verifiedInternalChecksums": 6,
+  "gitBlob": "f21ea5b7d919c396c81d6046d46cce471e52c08e"
+}

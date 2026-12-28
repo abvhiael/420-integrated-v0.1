@@ -36,6 +36,11 @@ on:
 permissions:
   contents: read
 jobs:
+  hz-r13-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r13-charts'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r13-closeout-scope.yml
   hz-r12-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r12-community'
     permissions:
@@ -47,8 +52,8 @@ jobs:
       contents: read
     uses: ./.github/workflows/hz-r02-closeout-scope.yml
   adversarial:
-    needs: [hz-r02-scope, hz-r12-scope]
-    if: always() && !cancelled() && (needs.hz-r12-scope.result == 'skipped' || (needs.hz-r12-scope.result == 'success' && needs.hz-r12-scope.outputs.isolated != 'true')) && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
+    needs: [hz-r02-scope, hz-r12-scope, hz-r13-scope]
+    if: always() && !cancelled() && (needs.hz-r13-scope.result == 'skipped' || (needs.hz-r13-scope.result == 'success' && needs.hz-r13-scope.outputs.isolated != 'true')) && (needs.hz-r12-scope.result == 'skipped' || (needs.hz-r12-scope.result == 'success' && needs.hz-r12-scope.outputs.isolated != 'true')) && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

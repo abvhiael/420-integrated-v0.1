@@ -14,7 +14,7 @@ function range(value,length){
 }
 function bearer(req){const m=/^Bearer ([A-Za-z0-9._~-]{1,2048})$/.exec(req.headers.authorization||"");if(!m)reject(401,"authentication required");return m[1];}
 function ref(x){if(!/^[1-9]\d{0,77}$/.test(x))reject(400,"invalid canonical ID");return x;}
-export function createPlaybackServer420({authenticate,resolvePublished,loadSource,openAttestation,closeAttestation,terminateAttestation,clock=Date.now}){
+export function createPlaybackServer420({authenticate,resolvePublished,loadSource,openAttestation,closeAttestation,terminateAttestation,recordQualifiedDelivery=null,clock=Date.now}){
   for(const f of [authenticate,resolvePublished,loadSource,openAttestation,closeAttestation,terminateAttestation])if(typeof f!=="function")throw Error("canonical playback adapters required");
   const sessions=new Map(),active=new Set();
   const lock=new Set();
@@ -74,6 +74,9 @@ export function createPlaybackServer420({authenticate,resolvePublished,loadSourc
       }
       if(req.method==="POST"&&action[2]==="finish"){
         if(s.delivered!==s.bytes.length||clock()-s.opened<s.r.durationMs)reject(409,"incomplete playback");
+        // Persist delivery evidence before the irreversible native close. A lost
+        // close response cannot invent a chart play, nor lose a finalized one.
+        if(recordQualifiedDelivery)await recordQualifiedDelivery({sessionId:"0x"+id,listener:"0x"+listener,release:s.r.release,recording:s.r.recording,revision:String(s.r.revision),durationMs:s.r.durationMs,sourceRef:s.r.sourceRef,sha256:s.r.sha256,deliveredBytes:s.delivered,totalBytes:s.bytes.length});
         await closeAttestation({id,observedMs:s.r.durationMs});
         sessions.delete(id);active.delete(listener);res.writeHead(204);return res.end();
       }

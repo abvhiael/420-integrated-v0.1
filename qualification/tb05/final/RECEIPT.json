@@ -1,0 +1,72 @@
+{
+  "milestone": "TB-05",
+  "source": "a5eb77411ed43fa7b385613af380167a740c087a",
+  "original": {
+    "source": "06a1395b35b257f8d6bb6a1f1fe06b2b93a55118",
+    "archiveSha256": "58010edb2442703776f20e5b53925964d4ff7ca70dc1b291f0f6ef65d7a8d938",
+    "bytes": 3742398,
+    "members": {
+      "BROWSER.json": "582484949cff942412fb15c1f4cc62d0bd9a163f5f9b24d7980fdbeb4a68e555",
+      "SOURCE": "933b415670e761eac2131182896ae27c32df21677faba2fdf89697e352bf9ec1",
+      "actual-tabletop.png": "07b7bc9a211ef2291956650fc36f940cce27f566249d50c1a31a988b9f98f001",
+      "browser.log": "582484949cff942412fb15c1f4cc62d0bd9a163f5f9b24d7980fdbeb4a68e555",
+      "declarations-2.png": "39af0e379e1cacde58776a510b5c831ccca33d6383991cce2f7205e17285d4d2",
+      "hand-results.png": "e35ff0288be00f3f50268f24fb00124c11717edd824d41242cb70b7d40a66cd0",
+      "scope.txt": "9d488967661a36330ef129afbf2f340c63db558cc1f4876e9876c8f79acbf9b0",
+      "six-card-bidding.png": "719f465470fc689007627dbbb4e2945924941e3cbb3c434ff15a957113ae76e1",
+      "source-blobs.txt": "da6a0f080f9b7bd4660100c0533a25bc3e38d9cfea711014626b03056fbd2cf3",
+      "stage.json": "9729452bdf9addb17282e3759ea61b04039049e51ada07eddf05065fcddd4391"
+    },
+    "results": {
+      "checks": 120,
+      "scenarios": [
+        "actual secure local entry"
+      ],
+      "screenshots": [
+        "actual-tabletop.png",
+        "six-card-bidding.png",
+        "declarations-2.png",
+        "hand-results.png"
+      ],
+      "commands": 46,
+      "browserErrors": []
+    },
+    "run": 52210775206,
+    "artifact": 18015378858,
+    "disposition": "120 successful browser assertions and complete frozen hand retained; native fullscreen observation assertion failed due to virtual-clock timing."
+  },
+  "corrective": {
+    "source": "a5eb77411ed43fa7b385613af380167a740c087a",
+    "archiveSha256": "b0cca601ac2b1baddebf2ae040964e38ca9c4931876cbc84deb7623426bb4d33",
+    "bytes": 672267,
+    "members": {
+      "BROWSER.json": "251b398087ad2d66d970701344cb5f228ba2cc8cb193827982a124f8cee8eb45",
+      "SOURCE": "8601ecb86df95e8232b3f8b9760626dc520a6e884a8afd253705e2b8d1f79755",
+      "browser.log": "251b398087ad2d66d970701344cb5f228ba2cc8cb193827982a124f8cee8eb45",
+      "mobile-bidding.png": "caf6b977e10fd47b602ddebd9f1eb8b5de00ba0402404ad84dbfec2b0fc2d195",
+      "mobile-match-results.png": "a3d5719af35273dc288bfecdae19727af81da25bad085e4def538cd184c99d3e",
+      "scope.txt": "9d488967661a36330ef129afbf2f340c63db558cc1f4876e9876c8f79acbf9b0",
+      "source-blobs.txt": "008b51a0acea4906021e0f0c9b4aee8189e44b62461f2faddd707321a6788ab6",
+      "stage.json": "9729452bdf9addb17282e3759ea61b04039049e51ada07eddf05065fcddd4391"
+    },
+    "results": {
+      "checks": 113,
+      "scenarios": [
+        "native fullscreen and exit",
+        "forced dealer",
+        "all-pass redeal",
+        "mobile full match, history and rematch"
+      ],
+      "screenshots": [
+        "mobile-bidding.png",
+        "mobile-match-results.png"
+      ],
+      "commands": 236,
+      "browserErrors": [],
+      "status": "PASS"
+    },
+    "run": 52211123723,
+    "artifact": 18014819287
+  },
+  "status": "qualified; integration pending"
+}

@@ -1,0 +1,14 @@
+{
+  "checks": 120,
+  "scenarios": [
+    "actual secure local entry"
+  ],
+  "screenshots": [
+    "actual-tabletop.png",
+    "six-card-bidding.png",
+    "declarations-2.png",
+    "hand-results.png"
+  ],
+  "commands": 46,
+  "browserErrors": []
+}

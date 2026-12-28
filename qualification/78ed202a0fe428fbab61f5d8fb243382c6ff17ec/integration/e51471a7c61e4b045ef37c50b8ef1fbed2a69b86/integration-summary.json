@@ -1,0 +1,16 @@
+{
+  "creativeIndexerEvidenceReused": true,
+  "integrationHead": "e51471a7c61e4b045ef37c50b8ef1fbed2a69b86",
+  "pr": 1869,
+  "preflightRun": 52198737105,
+  "priorCorrectedWorkflowFailures": [
+    52198592684,
+    52197653041
+  ],
+  "pushScopeRun": 52198888467,
+  "qualifiedSource": "78ed202a0fe428fbab61f5d8fb243382c6ff17ec",
+  "resourceFunctionalJobsExecuted": 0,
+  "scopeReceipts": 13,
+  "skippedOriginalJobs": 179,
+  "successfulPrWorkflows": 14
+}

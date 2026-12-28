@@ -1,0 +1,412 @@
+﻿2026-12-28T00:56:57.7207708Z Current runner version: '2.338.2'
+2026-12-28T00:56:57.7227872Z ##[group]Runner Image Provisioner
+2026-12-28T00:56:57.7228527Z Hosted Compute Agent
+2026-12-28T00:56:57.7228942Z Version: 20261111.635
+2026-12-28T00:56:57.7229458Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T00:56:57.7229987Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T00:56:57.7230495Z Worker ID: {d10375a8-df83-43d7-8e95-9b657ebd252b}
+2026-12-28T00:56:57.7231004Z Region: us-west-2
+2026-12-28T00:56:57.7231384Z Cloud: AWS
+2026-12-28T00:56:57.7231786Z ##[endgroup]
+2026-12-28T00:56:57.7232846Z ##[group]Operating System
+2026-12-28T00:56:57.7233299Z Ubuntu
+2026-12-28T00:56:57.7233678Z 24.04.5
+2026-12-28T00:56:57.7234044Z LTS
+2026-12-28T00:56:57.7234664Z ##[endgroup]
+2026-12-28T00:56:57.7235103Z ##[group]Runner Image
+2026-12-28T00:56:57.7235539Z Image: ubuntu-24.04
+2026-12-28T00:56:57.7235948Z Version: 20261129.29.1
+2026-12-28T00:56:57.7237111Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T00:56:57.7238219Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T00:56:57.7238902Z ##[endgroup]
+2026-12-28T00:56:57.7239707Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T00:56:57.7241417Z Contents: read
+2026-12-28T00:56:57.7241828Z Metadata: read
+2026-12-28T00:56:57.7242235Z ##[endgroup]
+2026-12-28T00:56:57.7243797Z Secret source: Actions
+2026-12-28T00:56:57.7244711Z Cache mode: write
+2026-12-28T00:56:57.7245332Z Prepare workflow directory
+2026-12-28T00:56:57.7597481Z Prepare all required actions
+2026-12-28T00:56:57.7651725Z Getting action download info
+2026-12-28T00:56:58.1879054Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-28T00:56:59.5749649Z Complete job name: scope
+2026-12-28T00:56:59.6327286Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-28T00:56:59.6328214Z with:
+2026-12-28T00:56:59.6328854Z   ref: bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:56:59.6329784Z   fetch-depth: 1
+2026-12-28T00:56:59.6330441Z   sparse-checkout: .github/workflows
+scripts/qualification-policy
+
+2026-12-28T00:56:59.6331147Z   repository: abvhiael/420-integrated-v0.1
+2026-12-28T00:56:59.6334820Z   token: ***
+2026-12-28T00:56:59.6335296Z   ssh-strict: true
+2026-12-28T00:56:59.6335708Z   ssh-user: git
+2026-12-28T00:56:59.6336170Z   persist-credentials: true
+2026-12-28T00:56:59.6336640Z   clean: true
+2026-12-28T00:56:59.6337076Z   sparse-checkout-cone-mode: true
+2026-12-28T00:56:59.6337581Z   fetch-tags: false
+2026-12-28T00:56:59.6338042Z   show-progress: true
+2026-12-28T00:56:59.6338525Z   lfs: false
+2026-12-28T00:56:59.6338932Z   submodules: false
+2026-12-28T00:56:59.6339367Z   set-safe-directory: true
+2026-12-28T00:56:59.6339966Z   allow-unsafe-pr-checkout: false
+2026-12-28T00:56:59.6340677Z env:
+2026-12-28T00:56:59.6343704Z   GH_TOKEN: ***
+2026-12-28T00:56:59.6344328Z   REPOSITORY: abvhiael/420-integrated-v0.1
+2026-12-28T00:56:59.6345045Z   HEAD: bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:56:59.6345701Z   BASE: b94973bb2cfd1dcdd640a5ade35acb9b4624a73a
+2026-12-28T00:56:59.6346259Z ##[endgroup]
+2026-12-28T00:57:01.6321103Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-28T00:57:01.6323361Z ##[group]Getting Git version info
+2026-12-28T00:57:01.6324870Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-28T00:57:01.6326737Z [command]/usr/bin/git version
+2026-12-28T00:57:01.7034813Z git version 2.56.1
+2026-12-28T00:57:01.7067932Z ##[endgroup]
+2026-12-28T00:57:01.7082481Z Temporarily overriding HOME='/home/runner/work/_temp/4ff15bac-83d8-4720-9c4f-0d4980887fa9' before making global git config changes
+2026-12-28T00:57:01.7087661Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:57:01.7091952Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:57:01.7135392Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-28T00:57:01.7139195Z ##[group]Determining repository object format
+2026-12-28T00:57:01.7142008Z ##[endgroup]
+2026-12-28T00:57:01.7144450Z ##[group]Initializing the repository
+2026-12-28T00:57:01.7146824Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:57:01.8298543Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T00:57:01.8300758Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T00:57:01.8302977Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T00:57:01.8304868Z hint: call:
+2026-12-28T00:57:01.8305807Z hint:
+2026-12-28T00:57:01.8307102Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T00:57:01.8308807Z hint:
+2026-12-28T00:57:01.8310835Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T00:57:01.8313210Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T00:57:01.8315294Z hint:
+2026-12-28T00:57:01.8316459Z hint: 	git branch -m <name>
+2026-12-28T00:57:01.8317681Z hint:
+2026-12-28T00:57:01.8319294Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T00:57:01.8322290Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-28T00:57:01.8327114Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-28T00:57:01.8388626Z ##[endgroup]
+2026-12-28T00:57:01.8390411Z ##[group]Disabling automatic garbage collection
+2026-12-28T00:57:01.8391866Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T00:57:01.8418136Z ##[endgroup]
+2026-12-28T00:57:01.8419848Z ##[group]Setting up auth
+2026-12-28T00:57:01.8420962Z Removing SSH command configuration
+2026-12-28T00:57:01.8422523Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:57:01.8451475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:57:02.0842892Z Removing HTTP extra header
+2026-12-28T00:57:02.0843674Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:57:02.0862174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:57:02.1009909Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:57:02.1014782Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:57:02.1039973Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:57:02.1198487Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T00:57:02.1227991Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:02.1249868Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:02.1272120Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:02.1295185Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:02.1315747Z ##[endgroup]
+2026-12-28T00:57:02.1316322Z ##[group]Fetching the repository
+2026-12-28T00:57:02.1320677Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:02.7094023Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-28T00:57:02.7094832Z  * branch            bdf2e57f52489b8439aa11a747e57ae97789056a -> FETCH_HEAD
+2026-12-28T00:57:02.7102020Z [command]/usr/bin/git rev-parse --verify --quiet bdf2e57f52489b8439aa11a747e57ae97789056a^{object}
+2026-12-28T00:57:02.7125295Z bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:02.7129715Z ##[endgroup]
+2026-12-28T00:57:02.7130469Z ##[group]Determining the checkout info
+2026-12-28T00:57:02.7131092Z ##[endgroup]
+2026-12-28T00:57:02.7131561Z ##[group]Setting up sparse checkout
+2026-12-28T00:57:02.7133685Z [command]/usr/bin/git sparse-checkout set .github/workflows scripts/qualification-policy
+2026-12-28T00:57:02.7196902Z ##[endgroup]
+2026-12-28T00:57:02.7197418Z ##[group]Checking out the ref
+2026-12-28T00:57:02.7199727Z [command]/usr/bin/git checkout --progress --force bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:03.7465137Z Updating files:   0% (1/1867)
+2026-12-28T00:57:03.7468108Z Updating files:   1% (19/1867)
+2026-12-28T00:57:03.7472780Z Updating files:   2% (38/1867)
+2026-12-28T00:57:03.7479350Z Updating files:   3% (57/1867)
+2026-12-28T00:57:03.7482453Z Updating files:   4% (75/1867)
+2026-12-28T00:57:03.7488060Z Updating files:   5% (94/1867)
+2026-12-28T00:57:03.7501347Z Updating files:   6% (113/1867)
+2026-12-28T00:57:03.7509116Z Updating files:   7% (131/1867)
+2026-12-28T00:57:03.7515906Z Updating files:   8% (150/1867)
+2026-12-28T00:57:03.7524290Z Updating files:   9% (169/1867)
+2026-12-28T00:57:03.7532799Z Updating files:  10% (187/1867)
+2026-12-28T00:57:03.7540148Z Updating files:  11% (206/1867)
+2026-12-28T00:57:03.7548532Z Updating files:  12% (225/1867)
+2026-12-28T00:57:03.7555647Z Updating files:  13% (243/1867)
+2026-12-28T00:57:03.7564186Z Updating files:  14% (262/1867)
+2026-12-28T00:57:03.7571807Z Updating files:  15% (281/1867)
+2026-12-28T00:57:03.7579413Z Updating files:  16% (299/1867)
+2026-12-28T00:57:03.7583222Z Updating files:  17% (318/1867)
+2026-12-28T00:57:03.7593534Z Updating files:  18% (337/1867)
+2026-12-28T00:57:03.7601962Z Updating files:  19% (355/1867)
+2026-12-28T00:57:03.7607801Z Updating files:  20% (374/1867)
+2026-12-28T00:57:03.7611442Z Updating files:  21% (393/1867)
+2026-12-28T00:57:03.7616888Z Updating files:  22% (411/1867)
+2026-12-28T00:57:03.7624540Z Updating files:  23% (430/1867)
+2026-12-28T00:57:03.7631081Z Updating files:  24% (449/1867)
+2026-12-28T00:57:03.7639148Z Updating files:  25% (467/1867)
+2026-12-28T00:57:03.7645938Z Updating files:  26% (486/1867)
+2026-12-28T00:57:03.7650462Z Updating files:  27% (505/1867)
+2026-12-28T00:57:03.7658006Z Updating files:  28% (523/1867)
+2026-12-28T00:57:03.7666544Z Updating files:  29% (542/1867)
+2026-12-28T00:57:03.7674003Z Updating files:  30% (561/1867)
+2026-12-28T00:57:03.7683763Z Updating files:  31% (579/1867)
+2026-12-28T00:57:03.7688733Z Updating files:  32% (598/1867)
+2026-12-28T00:57:03.7693700Z Updating files:  33% (617/1867)
+2026-12-28T00:57:03.7699314Z Updating files:  34% (635/1867)
+2026-12-28T00:57:03.7704534Z Updating files:  35% (654/1867)
+2026-12-28T00:57:03.7708172Z Updating files:  36% (673/1867)
+2026-12-28T00:57:03.7712169Z Updating files:  37% (691/1867)
+2026-12-28T00:57:03.7716566Z Updating files:  38% (710/1867)
+2026-12-28T00:57:03.7721545Z Updating files:  39% (729/1867)
+2026-12-28T00:57:03.7726046Z Updating files:  40% (747/1867)
+2026-12-28T00:57:03.7732098Z Updating files:  41% (766/1867)
+2026-12-28T00:57:03.7739490Z Updating files:  42% (785/1867)
+2026-12-28T00:57:03.7746870Z Updating files:  43% (803/1867)
+2026-12-28T00:57:03.7751797Z Updating files:  44% (822/1867)
+2026-12-28T00:57:03.7756951Z Updating files:  45% (841/1867)
+2026-12-28T00:57:03.7761153Z Updating files:  46% (859/1867)
+2026-12-28T00:57:03.7767364Z Updating files:  47% (878/1867)
+2026-12-28T00:57:03.7770967Z Updating files:  48% (897/1867)
+2026-12-28T00:57:03.7774961Z Updating files:  49% (915/1867)
+2026-12-28T00:57:03.7780359Z Updating files:  50% (934/1867)
+2026-12-28T00:57:03.7786300Z Updating files:  51% (953/1867)
+2026-12-28T00:57:03.7790376Z Updating files:  52% (971/1867)
+2026-12-28T00:57:03.7795627Z Updating files:  53% (990/1867)
+2026-12-28T00:57:03.7800428Z Updating files:  54% (1009/1867)
+2026-12-28T00:57:03.7804619Z Updating files:  55% (1027/1867)
+2026-12-28T00:57:03.7808895Z Updating files:  56% (1046/1867)
+2026-12-28T00:57:03.7814553Z Updating files:  57% (1065/1867)
+2026-12-28T00:57:03.7819067Z Updating files:  58% (1083/1867)
+2026-12-28T00:57:03.7823595Z Updating files:  59% (1102/1867)
+2026-12-28T00:57:03.7828043Z Updating files:  60% (1121/1867)
+2026-12-28T00:57:03.7832156Z Updating files:  61% (1139/1867)
+2026-12-28T00:57:03.7835292Z Updating files:  62% (1158/1867)
+2026-12-28T00:57:03.7838145Z Updating files:  63% (1177/1867)
+2026-12-28T00:57:03.7844784Z Updating files:  64% (1195/1867)
+2026-12-28T00:57:03.7850510Z Updating files:  65% (1214/1867)
+2026-12-28T00:57:03.7856043Z Updating files:  66% (1233/1867)
+2026-12-28T00:57:03.7865021Z Updating files:  67% (1251/1867)
+2026-12-28T00:57:03.7871272Z Updating files:  68% (1270/1867)
+2026-12-28T00:57:03.7880033Z Updating files:  69% (1289/1867)
+2026-12-28T00:57:03.7886016Z Updating files:  70% (1307/1867)
+2026-12-28T00:57:03.7891989Z Updating files:  71% (1326/1867)
+2026-12-28T00:57:03.7898008Z Updating files:  72% (1345/1867)
+2026-12-28T00:57:03.7904736Z Updating files:  73% (1363/1867)
+2026-12-28T00:57:03.7912366Z Updating files:  74% (1382/1867)
+2026-12-28T00:57:03.7917708Z Updating files:  75% (1401/1867)
+2026-12-28T00:57:03.7923661Z Updating files:  76% (1419/1867)
+2026-12-28T00:57:03.7928724Z Updating files:  77% (1438/1867)
+2026-12-28T00:57:03.7934689Z Updating files:  78% (1457/1867)
+2026-12-28T00:57:03.7940610Z Updating files:  79% (1475/1867)
+2026-12-28T00:57:03.7946944Z Updating files:  80% (1494/1867)
+2026-12-28T00:57:03.7955784Z Updating files:  81% (1513/1867)
+2026-12-28T00:57:03.7965650Z Updating files:  82% (1531/1867)
+2026-12-28T00:57:03.7972395Z Updating files:  83% (1550/1867)
+2026-12-28T00:57:03.7982663Z Updating files:  84% (1569/1867)
+2026-12-28T00:57:03.7985790Z Updating files:  85% (1587/1867)
+2026-12-28T00:57:03.7991134Z Updating files:  86% (1606/1867)
+2026-12-28T00:57:03.7996980Z Updating files:  87% (1625/1867)
+2026-12-28T00:57:03.8002136Z Updating files:  88% (1643/1867)
+2026-12-28T00:57:03.8008487Z Updating files:  89% (1662/1867)
+2026-12-28T00:57:03.8014273Z Updating files:  90% (1681/1867)
+2026-12-28T00:57:03.8021951Z Updating files:  91% (1699/1867)
+2026-12-28T00:57:03.8029436Z Updating files:  92% (1718/1867)
+2026-12-28T00:57:03.8036300Z Updating files:  93% (1737/1867)
+2026-12-28T00:57:03.8043734Z Updating files:  94% (1755/1867)
+2026-12-28T00:57:03.8049525Z Updating files:  95% (1774/1867)
+2026-12-28T00:57:03.8058971Z Updating files:  96% (1793/1867)
+2026-12-28T00:57:03.8064211Z Updating files:  97% (1811/1867)
+2026-12-28T00:57:03.8071012Z Updating files:  98% (1830/1867)
+2026-12-28T00:57:03.8076737Z Updating files:  99% (1849/1867)
+2026-12-28T00:57:03.8077468Z Updating files: 100% (1867/1867)
+2026-12-28T00:57:03.8078134Z Updating files: 100% (1867/1867), done.
+2026-12-28T00:57:03.8254845Z Note: switching to 'bdf2e57f52489b8439aa11a747e57ae97789056a'.
+2026-12-28T00:57:03.8255131Z 
+2026-12-28T00:57:03.8255362Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-28T00:57:03.8255889Z changes and commit them, and you can discard any commits you make in this
+2026-12-28T00:57:03.8256353Z state without impacting any branches by switching back to a branch.
+2026-12-28T00:57:03.8256595Z 
+2026-12-28T00:57:03.8256767Z If you want to create a new branch to retain commits you create, you may
+2026-12-28T00:57:03.8257231Z do so (now or later) by using -c with the switch command. Example:
+2026-12-28T00:57:03.8257641Z 
+2026-12-28T00:57:03.8257776Z   git switch -c <new-branch-name>
+2026-12-28T00:57:03.8257941Z 
+2026-12-28T00:57:03.8258096Z Or undo this operation with:
+2026-12-28T00:57:03.8258229Z 
+2026-12-28T00:57:03.8258337Z   git switch -
+2026-12-28T00:57:03.8258512Z 
+2026-12-28T00:57:03.8258697Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-28T00:57:03.8258959Z 
+2026-12-28T00:57:03.8259207Z HEAD is now at bdf2e57 HZ-R05: bind exact archived evidence and acceptance to existing scope gates
+2026-12-28T00:57:03.8270084Z ##[endgroup]
+2026-12-28T00:57:03.8311092Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T00:57:03.8331646Z bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:03.8499582Z ##[group]Run git fetch --no-tags --depth=1 origin "$BASE"
+2026-12-28T00:57:03.8499996Z [36;1mgit fetch --no-tags --depth=1 origin "$BASE"[0m
+2026-12-28T00:57:03.8500326Z [36;1mpython3 -m venv "$RUNNER_TEMP/scope-venv"[0m
+2026-12-28T00:57:03.8500786Z [36;1m"$RUNNER_TEMP/scope-venv/bin/pip" install --disable-pip-version-check 'PyYAML==6.0.2'[0m
+2026-12-28T00:57:03.8501302Z [36;1m"$RUNNER_TEMP/scope-venv/bin/python" scripts/qualification-policy/test_trigger_isolation.py[0m
+2026-12-28T00:57:04.2728099Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:57:04.2728560Z env:
+2026-12-28T00:57:04.2731124Z   GH_TOKEN: ***
+2026-12-28T00:57:04.2731407Z   REPOSITORY: abvhiael/420-integrated-v0.1
+2026-12-28T00:57:04.2731726Z   HEAD: bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:04.2732031Z   BASE: b94973bb2cfd1dcdd640a5ade35acb9b4624a73a
+2026-12-28T00:57:04.2732314Z ##[endgroup]
+2026-12-28T00:57:04.6620076Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-28T00:57:04.6620704Z  * branch            b94973bb2cfd1dcdd640a5ade35acb9b4624a73a -> FETCH_HEAD
+2026-12-28T00:57:08.1881253Z Collecting PyYAML==6.0.2
+2026-12-28T00:57:08.2324400Z   Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-12-28T00:57:08.2430039Z Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (767 kB)
+2026-12-28T00:57:08.2856491Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 767.5/767.5 kB 19.1 MB/s eta 0:00:00
+2026-12-28T00:57:08.2909438Z Installing collected packages: PyYAML
+2026-12-28T00:57:08.3306290Z Successfully installed PyYAML-6.0.2
+2026-12-28T00:57:08.5422021Z ...................
+2026-12-28T00:57:08.5422492Z ----------------------------------------------------------------------
+2026-12-28T00:57:08.5422864Z Ran 19 tests in 0.008s
+2026-12-28T00:57:08.5423035Z 
+2026-12-28T00:57:08.5423161Z OK
+2026-12-28T00:57:08.5520491Z ##[group]Run "$RUNNER_TEMP/scope-venv/bin/python" - <<'PY'
+2026-12-28T00:57:08.5520984Z [36;1m"$RUNNER_TEMP/scope-venv/bin/python" - <<'PY'[0m
+2026-12-28T00:57:08.5521370Z [36;1mimport os,json,subprocess,pathlib,re,tempfile,yaml,hashlib[0m
+2026-12-28T00:57:08.5521711Z [36;1mhead=os.environ["HEAD"][0m
+2026-12-28T00:57:08.5522001Z [36;1mbase=os.environ["BASE"][0m
+2026-12-28T00:57:08.5522255Z [36;1mrepo=os.environ["REPOSITORY"][0m
+2026-12-28T00:57:08.5522624Z [36;1mdef api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-28T00:57:08.5523041Z [36;1mdiff=api("compare/"+base+"..."+head)[0m
+2026-12-28T00:57:08.5523332Z [36;1mpaths={f["filename"] for f in diff["files"]}[0m
+2026-12-28T00:57:08.5523606Z [36;1massert len(paths)==40[0m
+2026-12-28T00:57:08.5523900Z [36;1massert diff["merge_base_commit"]["sha"]==base[0m
+2026-12-28T00:57:08.5524564Z [36;1mdef old(p):return subprocess.check_output(["git","show",base+":"+str(p)],text=True)[0m
+2026-12-28T00:57:08.5524998Z [36;1mdef load(s):return yaml.load(s,Loader=yaml.BaseLoader)[0m
+2026-12-28T00:57:08.5525401Z [36;1mfor p in sorted(x for x in paths if x.startswith(".github/workflows/")):[0m
+2026-12-28T00:57:08.5525747Z [36;1m    prev=load(old(p))[0m
+2026-12-28T00:57:08.5526017Z [36;1m    now=load(pathlib.Path(p).read_text())[0m
+2026-12-28T00:57:08.5526420Z [36;1m    assert prev["on"]==now["on"],p[0m
+2026-12-28T00:57:08.5526736Z [36;1m    assert set(prev["jobs"])<=set(now["jobs"]),p[0m
+2026-12-28T00:57:08.5527081Z [36;1m    for name,j in prev["jobs"].items():[0m
+2026-12-28T00:57:08.5527399Z [36;1m        assert all(k in now["jobs"][name] for k in j),(p,name)[0m
+2026-12-28T00:57:08.5527886Z [36;1m    if p.endswith(("resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml")):[0m
+2026-12-28T00:57:08.5528371Z [36;1m        assert len(prev["jobs"])==len(now["jobs"])[0m
+2026-12-28T00:57:08.5528705Z [36;1m        for k in prev["jobs"]:[0m
+2026-12-28T00:57:08.5529077Z [36;1m            if k!="grow-r10-scope":assert prev["jobs"][k]==now["jobs"][k],(p,k)[0m
+2026-12-28T00:57:08.5529521Z [36;1m    print("Preserved workflow inventory:",p,len(prev["jobs"]),len(now["jobs"]))[0m
+2026-12-28T00:57:08.5530044Z [36;1mfor p in (".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml"):[0m
+2026-12-28T00:57:08.5530537Z [36;1m    job=load(pathlib.Path(p).read_text())["jobs"]["scope"][0m
+2026-12-28T00:57:08.5530930Z [36;1m    step=next(s for s in job["steps"] if s.get("id")=="r05")[0m
+2026-12-28T00:57:08.5531878Z [36;1m    for test_head,test_base,event,ref,want in [(head,base,"pull_request","refs/pull/1/merge","true"),(head,base,"push","refs/heads/implementation/hz-r05-economics","true"),(head,base,"push","refs/heads/main","true"),(base,base,"pull_request","refs/pull/1/merge","false"),(head,"0"*40,"pull_request","refs/pull/1/merge","false")]:[0m
+2026-12-28T00:57:08.5532795Z [36;1m        with tempfile.NamedTemporaryFile() as f:[0m
+2026-12-28T00:57:08.5533257Z [36;1m            env=dict(os.environ,HEAD=test_head,BASE=test_base,EVENT=event,REF=ref,GITHUB_OUTPUT=f.name)[0m
+2026-12-28T00:57:08.5533739Z [36;1m            subprocess.run(["bash","-e","-c",step["run"]],env=env,check=True)[0m
+2026-12-28T00:57:08.5534490Z [36;1m            assert pathlib.Path(f.name).read_text().strip()=="isolated="+want,(p,test_head,event)[0m
+2026-12-28T00:57:08.5534938Z [36;1m    print("Exact positive and negative scope verified:",p)[0m
+2026-12-28T00:57:08.5535253Z [36;1mdef pattern(p):[0m
+2026-12-28T00:57:08.5535658Z [36;1m    return "^"+re.escape(p).replace(r"\*\*","@@").replace(r"\*","[^/]*").replace("@@",".*").replace(r"\?","[^/]")+"$"[0m
+2026-12-28T00:57:08.5536071Z [36;1mdef matches(pats,s):[0m
+2026-12-28T00:57:08.5536322Z [36;1m    yes=False[0m
+2026-12-28T00:57:08.5536579Z [36;1m    for p in pats:[0m
+2026-12-28T00:57:08.5536897Z [36;1m        if re.match(pattern(p.lstrip("!")),s):yes=not p.startswith("!")[0m
+2026-12-28T00:57:08.5537341Z [36;1m    return yes[0m
+2026-12-28T00:57:08.5537574Z [36;1mexpected={[0m
+2026-12-28T00:57:08.5537902Z [36;1m("push","implementation/hz-r05-economics"):{"420bet-dice-client.yml"},[0m
+2026-12-28T00:57:08.5539266Z [36;1m("pull_request","main"):{"420bet-dice-client.yml","420bet-dice-level1.yml","420bet-poker-ws7-consolidated-adversarial.yml","420indexer.yml","bg-backgammon-qualification.yml","ci-guard-02-trigger-isolation.yml","contracts-hardening.yml","creative-indexer.yml","docs-qualify.yml","explorer-exp-2-1.yml","registry-reg-audit-4.yml","resource-8a2-artifact-reconciliation.yml","resource-8a8-capacity-manifest.yml","resource-protocol-audit.yml"},[0m
+2026-12-28T00:57:08.5540790Z [36;1m("push","main"):{"420bet-dice-client.yml","420indexer.yml","contracts-hardening.yml","docs-pages.yml","docs-qualify.yml","explorer-exp-1-9.yml"}}[0m
+2026-12-28T00:57:08.5541353Z [36;1mfor (event,branch),want in expected.items():[0m
+2026-12-28T00:57:08.5541639Z [36;1m    hits=set()[0m
+2026-12-28T00:57:08.5541941Z [36;1m    for p in pathlib.Path(".github/workflows").glob("*.y*ml"):[0m
+2026-12-28T00:57:08.5542259Z [36;1m        w=load(p.read_text())[0m
+2026-12-28T00:57:08.5542502Z [36;1m        on=w.get("on") or {}[0m
+2026-12-28T00:57:08.5542825Z [36;1m        if isinstance(on,str):on={on:{}}[0m
+2026-12-28T00:57:08.5543130Z [36;1m        if isinstance(on,list):on={x:{} for x in on}[0m
+2026-12-28T00:57:08.5543479Z [36;1m        if event not in on:continue[0m
+2026-12-28T00:57:08.5543744Z [36;1m        cfg=on[event] or {}[0m
+2026-12-28T00:57:08.5544021Z [36;1m        if not isinstance(cfg,dict):cfg={}[0m
+2026-12-28T00:57:08.5544550Z [36;1m        if cfg.get("branches") and not matches(cfg["branches"],branch):continue[0m
+2026-12-28T00:57:08.5545004Z [36;1m        if cfg.get("branches-ignore") and matches(cfg["branches-ignore"],branch):continue[0m
+2026-12-28T00:57:08.5545663Z [36;1m        if any((not cfg.get("paths") or matches(cfg["paths"],f)) and (not cfg.get("paths-ignore") or not matches(cfg["paths-ignore"],f)) for f in paths):hits.add(p.name)[0m
+2026-12-28T00:57:08.5546246Z [36;1m    assert hits==want,(event,branch,sorted(hits-want),sorted(want-hits))[0m
+2026-12-28T00:57:08.5546647Z [36;1m    print("Exact trigger inventory:",event,branch,sorted(hits))[0m
+2026-12-28T00:57:08.5547039Z [36;1mprint("HZ-R05 exact integration preflight passed",head)[0m
+2026-12-28T00:57:08.5547342Z [36;1mPY[0m
+2026-12-28T00:57:08.5574942Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:57:08.5575244Z env:
+2026-12-28T00:57:08.5577199Z   GH_TOKEN: ***
+2026-12-28T00:57:08.5577444Z   REPOSITORY: abvhiael/420-integrated-v0.1
+2026-12-28T00:57:08.5577758Z   HEAD: bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:08.5578072Z   BASE: b94973bb2cfd1dcdd640a5ade35acb9b4624a73a
+2026-12-28T00:57:08.5578337Z ##[endgroup]
+2026-12-28T00:57:18.0565338Z Verified exact HZ-R05 integration scope bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:18.0566125Z HZ-R05 scope isolated: True
+2026-12-28T00:57:19.1833698Z Verified exact HZ-R05 integration scope bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:19.1834805Z HZ-R05 scope isolated: True
+2026-12-28T00:57:20.3257142Z Verified exact HZ-R05 integration scope bdf2e57f52489b8439aa11a747e57ae97789056a
+2026-12-28T00:57:20.3257761Z HZ-R05 scope isolated: True
+2026-12-28T00:57:20.7336014Z HZ-R05 scope isolated: False
+2026-12-28T00:57:21.0068894Z gh: Not Found (HTTP 404)
+2026-12-28T00:57:21.1086287Z Traceback (most recent call last):
+2026-12-28T00:57:21.1086725Z   File "<stdin>", line 37, in <module>
+2026-12-28T00:57:21.1086996Z   File "<stdin>", line 20, in decide
+2026-12-28T00:57:21.1087286Z   File "<stdin>", line 13, in compare
+2026-12-28T00:57:21.1087573Z   File "<stdin>", line 11, in api
+2026-12-28T00:57:21.1087891Z   File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+2026-12-28T00:57:21.1450524Z     return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+2026-12-28T00:57:21.1451268Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T00:57:21.1452112Z   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+2026-12-28T00:57:21.1452470Z     raise CalledProcessError(retcode, process.args,
+2026-12-28T00:57:21.1453265Z subprocess.CalledProcessError: Command '['gh', 'api', 'repos/abvhiael/420-integrated-v0.1/compare/b94973bb2cfd1dcdd640a5ade35acb9b4624a73a...0000000000000000000000000000000000000000']' returned non-zero exit status 1.
+2026-12-28T00:57:21.1607732Z Traceback (most recent call last):
+2026-12-28T00:57:21.1608206Z   File "<stdin>", line 30, in <module>
+2026-12-28T00:57:21.1608686Z   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+2026-12-28T00:57:21.1609149Z     raise CalledProcessError(retcode, process.args,
+2026-12-28T00:57:21.1609588Z Preserved workflow inventory: .github/workflows/420bet-dice-client.yml 8 8
+2026-12-28T00:57:21.1626235Z subprocess.CalledProcessError: Command '['bash', '-e', '-c', 'python3 - <<\'PY\'\nimport json,os,subprocess,base64\nrepo=os.environ["REPOSITORY"]\nhead=os.environ["HEAD"]\nbase=os.environ["BASE"]\noriginal="b94973bb2cfd1dcdd640a5ade35acb9b4624a73a"\nqualifiedBaseline="32cffd30a264d657cefae072cce13e539b7a7f51"\ncandidate="78ed202a0fe428fbab61f5d8fb243382c6ff17ec"\narchive="c04d8aa14c9dd2814b87ab55ac1974926b81c4da"\nexpected=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","contracts/config/creative-deployment-v1.json","contracts/script/CreativeDeployment420.s.sol","contracts/src/creative/economics/HzStreamEconomicsPlan420.sol","contracts/src/creative/economics/RoyaltyRouter420.sol","contracts/src/creative/economics/RoyaltyScheduleRegistry420.sol","contracts/src/creative/economics/RoyaltyVault420.sol","contracts/src/creative/economics/StreamingRevenueAllocator420.sol","contracts/src/creative/economics/StreamingRoyaltySettlement420.sol","contracts/src/creative/economics/StreamingSettlementEpoch420.sol","contracts/src/creative/media/PlaybackAccounting420.sol","contracts/src/creative/rights/LicenseRegistry420.sol","contracts/src/creative/rights/RightsRegistry420.sol","contracts/test/CreativeKernelAcceptance420.t.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/test/StreamingRevenueAllocator420.t.sol","contracts/test/StreamingRoyaltySettlement420.t.sol","contracts/test/StreamingSettlementEpoch420.t.sol","creative-indexer/sql/003_streaming_settlement.sql","creative-indexer/src/streaming-settlement-store.ts","creative-indexer/test/streaming-settlement-projection.test.ts","docs/audit/420hz-r01/acceptance-register.json","docs/audit/420hz-r05/README.md","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])\nfunctional={"contracts/config/creative-deployment-v1.json":"1e2137dfa71394f0e340cbf43c4182e2dabaa9bb","contracts/script/CreativeDeployment420.s.sol":"07a96f873398ec2ff04f820f85f1ddb5c7a40030","contracts/src/creative/economics/HzStreamEconomicsPlan420.sol":"f75f2169c2b1c4ebd400382dc47f6ca5ecaab991","contracts/src/creative/economics/RoyaltyRouter420.sol":"38b3aa1c38d69c6d505fa7304fe40986d41ed92e","contracts/src/creative/economics/RoyaltyScheduleRegistry420.sol":"d2b59c564b1ddc311118474236e7cec017f769c5","contracts/src/creative/economics/RoyaltyVault420.sol":"40f7b04e8e977d00b8d4403dd5c2be3f0c629e64","contracts/src/creative/economics/StreamingRevenueAllocator420.sol":"d42f829a8a57b3b0df74bbe968b9c6939adea98f","contracts/src/creative/economics/StreamingRoyaltySettlement420.sol":"3b587abfc2bba67c56e260643e914db6cb4ae7d1","contracts/src/creative/economics/StreamingSettlementEpoch420.sol":"967f6a8b056dd7b629ec6df15b2ecfb8a0e6b9bc","contracts/src/creative/media/PlaybackAccounting420.sol":"e27b03dab5e51ba889baf59ea58ef9203c9bc7c6","contracts/src/creative/rights/LicenseRegistry420.sol":"3ce6f57e995327b6e770ba4047ba213b8c1efba2","contracts/src/creative/rights/RightsRegistry420.sol":"057f4087afeb4415b3497c3bddc2ca75edcc4727","contracts/test/CreativeKernelAcceptance420.t.sol":"63270793bf02c7dc54df37874d2bacc79fe7463d","contracts/test/CreativeRegistryDeployment420.t.sol":"0a142bad1a0e99ddf8231ee3d4c11fbcbb6d5930","contracts/test/StreamingRevenueAllocator420.t.sol":"7fa6a72acf0d5cf3fe8fe4da6831194ac01c7630","contracts/test/StreamingRoyaltySettlement420.t.sol":"102a99e44e73918b06516f63b5cac3a43fb2a367","contracts/test/StreamingSettlementEpoch420.t.sol":"b4dbae8a50b807e3a8669ca0b40982ee231d8f22","creative-indexer/sql/003_streaming_settlement.sql":"c95bae62a0d985c3f02925653915bbeac404855b","creative-indexer/src/streaming-settlement-store.ts":"aa197ac5a40765c47f86d911f169e3a7de67933a","creative-indexer/test/streaming-settlement-projection.test.ts":"fdf5e954bc2c14afec2a06947066ee3e940e2c7b","docs/audit/420hz-r05/README.md":"57337fadcb19702c3696336edffb14a963250683"}\ndef api(p):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))\ndef compare(a,b):\n    r=api("compare/"+a+"..."+b)\n    assert len(r["files"])<300,"comparison truncated"\n    return r\ndef contents(p,ref):return base64.b64decode(api("contents/"+p+"?ref="+ref)["content"])\ndef decide():\n    current=base if os.environ["EVENT"]=="pull_request" or os.environ["REF"]=="refs/heads/main" else original\n    if current!=original:\n        advance=compare(original,current)\n        if advance["merge_base_commit"]["sha"]!=original:return False\n        if any(f["filename"] in expected or f["filename"].startswith(("contracts/","creative-indexer/","hz/","config/")) for f in advance["files"]):return False\n    change=compare(current,head)\n    if change["merge_base_commit"]["sha"] not in (current,original):return False\n    actual={f["filename"]:f for f in change["files"]}\n    if set(actual)!=expected:return False\n    if any(f["status"] not in ("modified","added") for f in actual.values()):return False\n    if any(actual[p]["sha"]!=sha for p,sha in functional.items()):return False\n    prefix="qualification/"+candidate+"/"\n    summary=json.loads(contents(prefix+"final/summary.json",archive))\n    if summary["qualifiedSource"]!=candidate or summary["solidityPassed"]!=66 or summary["postgresPassed"]!=7 or summary["acceptancePassed"]!=22:return False\n    advance=compare(qualifiedBaseline,current)\n    if advance["merge_base_commit"]["sha"]!=qualifiedBaseline:return False\n    if any(f["filename"].startswith(("contracts/","creative-indexer/","hz/","config/")) for f in advance["files"]):return False\n    print("Verified exact HZ-R05 integration scope",head)\n    return True\nisolated=decide()\nprint("HZ-R05 scope isolated:",isolated)\nwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\\n")\nPY\n']' returned non-zero exit status 1.
+2026-12-28T00:57:21.1642099Z Preserved workflow inventory: .github/workflows/420bet-dice-level1.yml 8 8
+2026-12-28T00:57:21.1642628Z Preserved workflow inventory: .github/workflows/420bet-poker-ws7-consolidated-adversarial.yml 10 10
+2026-12-28T00:57:21.1643178Z Preserved workflow inventory: .github/workflows/420indexer.yml 26 26
+2026-12-28T00:57:21.1643624Z Preserved workflow inventory: .github/workflows/bg-backgammon-qualification.yml 22 22
+2026-12-28T00:57:21.1644203Z Preserved workflow inventory: .github/workflows/contracts-hardening.yml 7 7
+2026-12-28T00:57:21.1644654Z Preserved workflow inventory: .github/workflows/creative-indexer.yml 2 2
+2026-12-28T00:57:21.1645154Z Preserved workflow inventory: .github/workflows/docs-qualify.yml 22 22
+2026-12-28T00:57:21.1645666Z Preserved workflow inventory: .github/workflows/explorer-exp-1-9.yml 12 12
+2026-12-28T00:57:21.1646126Z Preserved workflow inventory: .github/workflows/explorer-exp-2-1.yml 22 22
+2026-12-28T00:57:21.1646856Z Preserved workflow inventory: .github/workflows/hz-r02-closeout-scope.yml 1 1
+2026-12-28T00:57:21.1647406Z Preserved workflow inventory: .github/workflows/hz-r02-resource-scope.yml 1 1
+2026-12-28T00:57:21.1647907Z Preserved workflow inventory: .github/workflows/registry-reg-audit-4.yml 3 3
+2026-12-28T00:57:21.1648549Z Preserved workflow inventory: .github/workflows/resource-8a2-artifact-reconciliation.yml 8 8
+2026-12-28T00:57:21.1649164Z Preserved workflow inventory: .github/workflows/resource-8a8-capacity-manifest.yml 26 26
+2026-12-28T00:57:21.1649762Z Preserved workflow inventory: .github/workflows/resource-protocol-audit.yml 28 28
+2026-12-28T00:57:21.1689323Z ##[error]Process completed with exit code 1.
+2026-12-28T00:57:21.1793273Z Post job cleanup.
+2026-12-28T00:57:21.2469288Z [command]/usr/bin/git version
+2026-12-28T00:57:21.2514324Z git version 2.56.1
+2026-12-28T00:57:21.2545608Z Temporarily overriding HOME='/home/runner/work/_temp/6b104632-ca40-48d9-b757-0ec488847379' before making global git config changes
+2026-12-28T00:57:21.2548969Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:57:21.2549816Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-28T00:57:21.2578022Z Removing SSH command configuration
+2026-12-28T00:57:21.2582591Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:57:21.2608244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:57:21.2823469Z Removing HTTP extra header
+2026-12-28T00:57:21.2824409Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:57:21.2852272Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:57:21.3037938Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:57:21.3042876Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:57:21.3069317Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-28T00:57:21.3069901Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-28T00:57:21.3070314Z includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:57:21.3070629Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:57:21.3087054Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-28T00:57:21.3101326Z /home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:21.3108657Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-25ec558d\-6ecd\-4d59\-9b31\-b37462e704f4\.config
+2026-12-28T00:57:21.3135749Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-28T00:57:21.3156153Z /home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:21.3162975Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-25ec558d\-6ecd\-4d59\-9b31\-b37462e704f4\.config
+2026-12-28T00:57:21.3186258Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:57:21.3203061Z /github/runner_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:21.3208090Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-25ec558d\-6ecd\-4d59\-9b31\-b37462e704f4\.config
+2026-12-28T00:57:21.3233913Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:57:21.3251273Z /github/runner_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config
+2026-12-28T00:57:21.3255918Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-25ec558d\-6ecd\-4d59\-9b31\-b37462e704f4\.config
+2026-12-28T00:57:21.3284675Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:57:21.3456513Z Removing credentials config '/home/runner/work/_temp/git-credentials-25ec558d-6ecd-4d59-9b31-b37462e704f4.config'
+2026-12-28T00:57:21.3577585Z Cleaning up orphan processes

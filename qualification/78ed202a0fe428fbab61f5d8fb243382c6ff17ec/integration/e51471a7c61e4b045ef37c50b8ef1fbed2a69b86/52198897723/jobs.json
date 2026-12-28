@@ -1,0 +1,108 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161415863853",
+      "completed_at": "2026-12-28T00:59:45Z",
+      "conclusion": "success",
+      "created_at": "2026-12-28T00:59:35Z",
+      "head_branch": "implementation/hz-r05-economics",
+      "head_sha": "e51471a7c61e4b045ef37c50b8ef1fbed2a69b86",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52198897723/job/161415863853",
+      "id": 161415863853,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "hz-r02-scope / scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAllSKeLQ",
+      "run_attempt": 1,
+      "run_id": 52198897723,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52198897723",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220823,
+      "runner_name": "GitHub Actions 1000220823",
+      "started_at": "2026-12-28T00:59:38Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-28T00:59:39Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-28T00:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:59:43Z",
+          "conclusion": "success",
+          "name": "Verify HZ-R05 exact source and 73 retained qualification results",
+          "number": 2,
+          "started_at": "2026-12-28T00:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:59:43Z",
+          "conclusion": "skipped",
+          "name": "Verify exact HZ-R04 qualified source and restricted integration diff",
+          "number": 3,
+          "started_at": "2026-12-28T00:59:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:59:43Z",
+          "conclusion": "skipped",
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "number": 4,
+          "started_at": "2026-12-28T00:59:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:59:43Z",
+          "conclusion": "skipped",
+          "name": "Verify exact qualified source and restricted integration diff",
+          "number": 5,
+          "started_at": "2026-12-28T00:59:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:59:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 6,
+          "started_at": "2026-12-28T00:59:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161415863853",
+      "workflow_name": "Creative Reference Indexer"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161415928981",
+      "completed_at": "2026-12-28T00:59:45Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-28T00:59:46Z",
+      "head_branch": "implementation/hz-r05-economics",
+      "head_sha": "e51471a7c61e4b045ef37c50b8ef1fbed2a69b86",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52198897723/job/161415928981",
+      "id": 161415928981,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "rebuild",
+      "node_id": "CR_kwDOUDQ1jc8AAAAllSOclQ",
+      "run_attempt": 1,
+      "run_id": 52198897723,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52198897723",
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-28T00:59:46Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161415928981",
+      "workflow_name": "Creative Reference Indexer"
+    }
+  ],
+  "total_count": 2
+}

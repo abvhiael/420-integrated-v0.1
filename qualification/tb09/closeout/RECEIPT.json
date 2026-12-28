@@ -1,0 +1,202 @@
+{
+  "milestone": "TB-09",
+  "status": "QUALIFIED_AND_CLOSED",
+  "pr": 1887,
+  "qualifiedSource": "3059d5a839eb2f85bc6e882b372058682b5b500b",
+  "archiveCommit": "2ca1f18c7288355e2b7ea146c9147a81771aa64b",
+  "archiveRun": 52366832425,
+  "integratedHead": "9f267266ffc40602953239ce9ac14f51e22e6189",
+  "mergeCommit": "fb25b0dd3fd5337b0fc59dacf683f20fdaa837ed",
+  "verifiedIntegrationPaths": 57,
+  "mergedTreeMatchesHead": true,
+  "layoutScenarios": 24,
+  "browserEngines": [
+    "Chromium",
+    "Firefox",
+    "WebKit"
+  ],
+  "nativeFullscreen": true,
+  "chromiumLinuxATSPILocalAndOnline": true,
+  "archives": 3,
+  "memberChecksums": 47,
+  "scopeExcludedJobs": 163,
+  "prRuns": [
+    {
+      "id": 52373283435,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52373283313,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52373283126,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283043,
+      "name": "BC-1.1 Cribbage Rules Specification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283246,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283098,
+      "name": "BC-2.3 Labyrinth Cribbage Private Computer Opponents",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282954,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282980,
+      "name": "BC-1.7 Cribbage Integrity Accessibility and E2E Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283099,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283082,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283149,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283052,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282989,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283034,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282934,
+      "name": "Bong Goggles Games Verification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283030,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373283037,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282244,
+      "name": "TB-09 exact-source integration gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 52373282201,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282300,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282519,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282492,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282405,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282685,
+      "name": "BG Backgammon dependency qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282548,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282471,
+      "name": "Bong Goggles Media Verification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282552,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282419,
+      "name": "BC-1.2 Cribbage Deterministic Rules Engine",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282531,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282852,
+      "name": "BC-3.5 Chess Player Interface",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282563,
+      "name": "BC-3.4 Chess Player Interface",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282706,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282522,
+      "name": "BC-1.3 Cribbage Computer Opponents",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282155,
+      "name": "Bong Goggles Web Verification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52373282590,
+      "name": "420Docs Qualification",
+      "conclusion": "success"
+    }
+  ],
+  "productionActivated": false,
+  "next": "TB-10"
+}

@@ -1,0 +1,407 @@
+{
+  "milestone": "TB-07",
+  "status": "QUALIFIED_AND_CLOSED",
+  "qualifiedPRHead": "02742884cf214494c83d56cedc30d77145ebfc28",
+  "pr": 1879,
+  "mergeCommit": "57730fe04bd2699e390a7a118ce5e0d9e3a59d77",
+  "mergeParent": "028603668b763f897da4f28caf015bf8484de22f",
+  "premergeReceiptBlob": "0362790e340e33c163b9614ad108432acdd860c9",
+  "premergeReceipt": "qualification/tb07/closeout/PR-INTEGRATION.json",
+  "premergeReceiptComment": 8142648158,
+  "mergeVerified": true,
+  "mergedPathBlobs": [
+    {
+      "path": ".github/workflows/auth-8-wallet-independent-social.yml",
+      "sha": "abfaffc366d86f990ba7b5b4b6a2a347f535bf21"
+    },
+    {
+      "path": ".github/workflows/bc-0-12-classics-qualification.yml",
+      "sha": "86d2faa9abc2e5ef699f8a0ff5bbaa84e6e89f85"
+    },
+    {
+      "path": ".github/workflows/bc-0-5-classic-rooms.yml",
+      "sha": "ff68bfa9b5bbe1edf4dde739ae76f3f681ac9447"
+    },
+    {
+      "path": ".github/workflows/bc-1-1-cribbage-rules.yml",
+      "sha": "52c2a7c620965ef9f148b8f681e98b68dae102cc"
+    },
+    {
+      "path": ".github/workflows/bc-1-2-cribbage-engine.yml",
+      "sha": "1fa03ae5a3424d61a66ab502dca2aa628e54b650"
+    },
+    {
+      "path": ".github/workflows/bc-1-3-cribbage-bots.yml",
+      "sha": "1a85dc2e8600064c1ad296463e2a71977ced7d7f"
+    },
+    {
+      "path": ".github/workflows/bc-1-4-cribbage-frontend.yml",
+      "sha": "f779c2ba4a73999bcff158da976f7810366d552f"
+    },
+    {
+      "path": ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+      "sha": "ec5282f6fe1234886ddeb3f624e11819cf88efbf"
+    },
+    {
+      "path": ".github/workflows/bc-1-6-cribbage-social.yml",
+      "sha": "f6d0aec99a8aea38eb2e9351fe977eb4cf78ab05"
+    },
+    {
+      "path": ".github/workflows/bc-1-7-cribbage-qualification.yml",
+      "sha": "d8ab6bbae73f1ddcfabb99729114951caa38089f"
+    },
+    {
+      "path": ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+      "sha": "b83f75009285bff0e8f466c8f4f57f186c429cc5"
+    },
+    {
+      "path": ".github/workflows/bc-2-2-labyrinth-engine.yml",
+      "sha": "3edc3eb9021fad606224b222f3a8c625a893689d"
+    },
+    {
+      "path": ".github/workflows/bc-2-3-labyrinth-bots.yml",
+      "sha": "375f1dcdfe5b646ee31e888ce5ee5a734c4862e4"
+    },
+    {
+      "path": ".github/workflows/bc-2-4-labyrinth-ui.yml",
+      "sha": "2291452e2662a4b9337c2e28c992f5079320d275"
+    },
+    {
+      "path": ".github/workflows/bc-2-5-labyrinth-multiplayer.yml",
+      "sha": "54dbe81d32c2453af1fda7c7e7b87d82a4ec73f4"
+    },
+    {
+      "path": ".github/workflows/bc-2-6-labyrinth-social.yml",
+      "sha": "cf3660a38c48716459b98fedd0cef1dce6e7e03f"
+    },
+    {
+      "path": ".github/workflows/bc-2-7-labyrinth-final.yml",
+      "sha": "89fd498a60925a31ffebaa79aafff330209e2f29"
+    },
+    {
+      "path": ".github/workflows/bc-3-3-chess-bots.yml",
+      "sha": "347438e3e32dff52a62997cf6de51e711522a003"
+    },
+    {
+      "path": ".github/workflows/bc-3-4-chess-ui.yml",
+      "sha": "9ea20c1d2b2cd9887482f3a1c85c47ceb2d523f4"
+    },
+    {
+      "path": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+      "sha": "dbfb7a3b5bc70e4d9049443bad3ac1ee2fb001b0"
+    },
+    {
+      "path": ".github/workflows/bc-3-6-chess-history.yml",
+      "sha": "f23c5c5241496fc38a02b88ede12b41bd792dc3f"
+    },
+    {
+      "path": ".github/workflows/bc-3-7-chess-adversarial.yml",
+      "sha": "10978b604f250326c41755b32704f2e6f3064ef2"
+    },
+    {
+      "path": ".github/workflows/bc-4-2-word-salad.yml",
+      "sha": "13893a696c597bbcbd03c7c4db3ad06b65155300"
+    },
+    {
+      "path": ".github/workflows/bg-backgammon-qualification.yml",
+      "sha": "e60e6c7cdc47f21a0ca55b5876041638b468c4b4"
+    },
+    {
+      "path": ".github/workflows/bong-goggles-games.yml",
+      "sha": "26a5130513e2268b6cbd42add2148d46624a823c"
+    },
+    {
+      "path": ".github/workflows/bong-goggles-media.yml",
+      "sha": "cf78f0ec546abe4b06e789fd5000a0ea987f5b3b"
+    },
+    {
+      "path": ".github/workflows/bonggoggles-memory-qualification.yml",
+      "sha": "8c5139c1b2c7d98a81c6dd3cf1d16dc06674a08c"
+    },
+    {
+      "path": ".github/workflows/ccc-account-multiplayer.yml",
+      "sha": "25feea1b29cbeb1be08023134dde06b275c4d06c"
+    },
+    {
+      "path": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+      "sha": "06c940d8e68926d6f7bc8dec6a4e4d657956ff9a"
+    },
+    {
+      "path": ".github/workflows/ce6-crazy-eights-release.yml",
+      "sha": "f617c5f46951a85b0537bd21666e18ff1d09bd07"
+    },
+    {
+      "path": ".github/workflows/ck-2-1-checkers-rules.yml",
+      "sha": "97cf1414c1315f26d62a9bd19ead15c40f1d8cf3"
+    },
+    {
+      "path": ".github/workflows/ck-4-2-checkers-players.yml",
+      "sha": "7b7e39c51a78ab48261d62b021cc7a49136a708b"
+    },
+    {
+      "path": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+      "sha": "cefda1b134afd1132ce5083ae03041ca60a91f48"
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+      "sha": "1346d7cc00c910535bcd763178f49e63c10ab33a"
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-security-qualification.yml",
+      "sha": "cdaa0cd88757d4c592be063bf5d223628d93d33d"
+    },
+    {
+      "path": ".github/workflows/eu3-euchre-rules.yml",
+      "sha": "0ecc0e52531505167d99e2813bb80462319c966f"
+    },
+    {
+      "path": ".github/workflows/eu4-euchre-bots.yml",
+      "sha": "59cb40c73a1d1fe464eb67c6d0db012553d1ff07"
+    },
+    {
+      "path": ".github/workflows/eu6-euchre-multiplayer.yml",
+      "sha": "3197595fcd79c03952001e82bee6142fba92eea3"
+    },
+    {
+      "path": ".github/workflows/eu8-euchre-security.yml",
+      "sha": "f13d67e01421760704b19d0645b41998fcd95a8a"
+    },
+    {
+      "path": ".github/workflows/eu9-euchre-performance.yml",
+      "sha": "eb707f681c9dfe482f5c718dbc71656043d80567"
+    },
+    {
+      "path": ".github/workflows/gf6-authoritative.yml",
+      "sha": "4b15335c968c4fcbec5c3931423d0bab7d6569cb"
+    },
+    {
+      "path": ".github/workflows/gf7-lifecycle.yml",
+      "sha": "d32ddc91711c937e09151601d775454f6110a85d"
+    },
+    {
+      "path": ".github/workflows/gf8-go-fish-security.yml",
+      "sha": "c09696f35b350144810578d23998b0c75bdc9d5c"
+    },
+    {
+      "path": ".github/workflows/go3-rules.yml",
+      "sha": "260962b11c0ca585477dfb9d23b47e5352f59238"
+    },
+    {
+      "path": ".github/workflows/hz-r02-resource-scope.yml",
+      "sha": "24cc0206e47b6c87c3a08582c410ec32da784fb7"
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "sha": "bf7084014c3ed4f1e65cc635cc8e53c8d3e77758"
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "sha": "61ab8d542d7b7d7340891a9304fe6b1e9d8519bc"
+    },
+    {
+      "path": ".github/workflows/rs6-authoritative.yml",
+      "sha": "52f7c08fb917bc857d52bb6c8128d3e660eb147b"
+    },
+    {
+      "path": ".github/workflows/rs7-lifecycle.yml",
+      "sha": "e1d39edadeff39cfc2157102d1360a8531d97fbb"
+    },
+    {
+      "path": ".github/workflows/rs8-presentation.yml",
+      "sha": "af07d8f5051b037cb0fd8664c1a9dd5acf043bcb"
+    },
+    {
+      "path": ".github/workflows/rs9-security-capacity.yml",
+      "sha": "bc406e5b6126067b9ce59706f251ae066c084093"
+    },
+    {
+      "path": ".github/workflows/tb07-closeout-scope.yml",
+      "sha": "c831032e61b6688fb48c92cc03a09937fbb7c897"
+    },
+    {
+      "path": "cmd/bong-goggles-social/main.go",
+      "sha": "8233c8c60ab9e050dac14fc74b1f2c6acc0261b7"
+    },
+    {
+      "path": "cmd/bong-goggles-social/tarabish_activation_test.go",
+      "sha": "2867631dd5b70a016b80f27cf2e7f2e110e5cdd7"
+    },
+    {
+      "path": "cmd/bong-goggles-social/tarabish_activation.go",
+      "sha": "3d9bc3d25366e818827c59546290402f526d57d3"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "sha": "efb0fc178956a5b31dfc626c8a310cbe4634eced"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "sha": "4a013f24b2789b32c7776770f2fd74d8a3573fc9"
+    },
+    {
+      "path": "docs/games/classics/TB-02-RULES.md",
+      "sha": "fe37bb6764f0cff8a63156af7d2f43d378673c41"
+    },
+    {
+      "path": "docs/games/classics/TB-06-LOCAL.md",
+      "sha": "e51892c19d52d7580617df42863691d4ee468fdc"
+    },
+    {
+      "path": "docs/games/classics/TB-07-MULTIPLAYER.md",
+      "sha": "3274216abe802a9ddf85e891882ecab067f873d4"
+    },
+    {
+      "path": "packages/tarabish/testdata/verify-tb07-parity.mjs",
+      "sha": "acafaa34ed68e24c061b2d4aaada0698887a31d1"
+    },
+    {
+      "path": "qualification/tb07/final/adapter.zip",
+      "sha": "549ce33b6cc4ebb33125aed7d2f72a9dfdb05153"
+    },
+    {
+      "path": "qualification/tb07/final/postgres.zip",
+      "sha": "861c6bbfc6b5259b17ad04da1b0102409f548a5e"
+    },
+    {
+      "path": "qualification/tb07/final/PR-INITIAL-RECEIPT.json",
+      "sha": "2c415eef213ddc0681b83b8b98b7cce2bbae7f1e"
+    },
+    {
+      "path": "qualification/tb07/final/PR-SCOPE-INVENTORY.json",
+      "sha": "0e2bcbc0c0a128ee09e44511b2bda603395fd498"
+    },
+    {
+      "path": "qualification/tb07/final/RECEIPT.json",
+      "sha": "a4b00bea840dd1bf76777d0c1db53c2d7f4cc43d"
+    },
+    {
+      "path": "qualification/tb07/verify-closeout.py",
+      "sha": "fefff94d140e11d9b80826a29c94018869f8be9f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_bots.go",
+      "sha": "638c358dc3c726e8ac3f7c0c099f9f029b777efb"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_match_social.go",
+      "sha": "7037a815ebf554b447d3575519e77879eae3ae8b"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rooms_actions.go",
+      "sha": "32b40a5dddce7c36f9bcb3f48b343d5374cd57c6"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rooms.go",
+      "sha": "92e40f555ce2bce4c368baa82ad64a20287d879f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rules_framework.go",
+      "sha": "d2f05319545f155b2e7c4dc5e008bbedc332f032"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_sessions_actions.go",
+      "sha": "9ef9a2b0e9ea8b78c49ecdd96f3024bc105dafee"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_sessions_http.go",
+      "sha": "e1cc81f1e45ed0e415fe0e5c7268b9ec6c495f39"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_sessions.go",
+      "sha": "c2a1ecaa55ec8f24ae9d99cdb6eb2f9c3324561f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish_bots.go",
+      "sha": "084f1f74276e170c023d7fbd452563678f1eb598"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish_test.go",
+      "sha": "3bbac67d66bd334f475c9639f79b3ae24dd0d0a6"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_tarabish.go",
+      "sha": "c82b85c077ccf7576cd9542b95592bdebae04d4f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/migrations/031_tarabish_timing.sql",
+      "sha": "018fbd0e8f4959fecc19136704262ee54de9adf4"
+    },
+    {
+      "path": "services/bong-goggles-account-social/store.go",
+      "sha": "42446027398e4524403beb8e136a0618c6bcf9ed"
+    },
+    {
+      "path": "services/bong-goggles-account-social/tb07_lifecycle_integration_test.go",
+      "sha": "0f4e735701d8345fafc3bca6e0c4e6f5e787c156"
+    },
+    {
+      "path": "services/bong-goggles-account-social/tb07_multiplayer_integration_test.go",
+      "sha": "8cfa3c2a07d74a505044da4426401543800b579c"
+    },
+    {
+      "path": "services/bong-goggles-account-social/tb07_process_restart_integration_test.go",
+      "sha": "fa6dc4209bef55d1990e1afab705d4f4bc9d4f4f"
+    }
+  ],
+  "mergedPathsVerified": 83,
+  "concurrentMainAdditionalChanges": [
+    "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
+    "docs/audit/420hz-r01/acceptance-register.json"
+  ],
+  "integrationWorkflowsPassed": 51,
+  "scopePassed": 50,
+  "documentationRun": 52238276876,
+  "documentationJob": 161541725727,
+  "skippedJobs": 234,
+  "failedGitHubActions": 0,
+  "originalEvidence": {
+    "archiveCommit": "ca73c478d95b5a21a063fcb555b5c3e2c967eccb",
+    "artifacts": [
+      {
+        "name": "adapter",
+        "artifact": 18023870139,
+        "run": 52227842680,
+        "source": "da29371ce00782736fe57429fa3017628198ac9b",
+        "sha256": "1007b2c03f7f889ace660fad9e1fb50076dbe680404c944ba2c91c2e7df51d47",
+        "gitBlob": "549ce33b6cc4ebb33125aed7d2f72a9dfdb05153",
+        "bytes": 35260,
+        "members": {
+          "SOURCE": "723a1810b426b70cdaeea189411189a688f2cb4278acd6da1be5395c0e61b49a",
+          "activation.log": "b7c190ed798ca4258c7189d2fa120b8f54f588d73907d09ebf14cb7f053a31d0",
+          "adapter.log": "44b2ee198a72a40d76fd3c1cb20b2b3bbc39ebca06fc507a06199b4f8f8b54ba",
+          "changed-paths.txt": "48cf1dec743b332898a785edc36f79c38838097fa2381eca3325ba426d1bbf6c",
+          "parity.json": "10a3bc65f00b1de1b65a22ef8c09ca3d105b9ff3712fa88c144bbe7ee0885446",
+          "parity.log": "3a090b98701ab28a7afc1dc6a3212b22831cd7d7f6b7b448fca4547f4996e013",
+          "source-checksums.txt": "8d737a51482079b77341f9b1084a8dc2a2087eeb2de3fdb983ab89d8cbd14fdb"
+        }
+      },
+      {
+        "name": "postgres",
+        "artifact": 18023037528,
+        "run": 52228741747,
+        "source": "d69c3c787d5061c8392cdc42c6994040d0c427fd",
+        "sha256": "9f2ac753a1f881266106146aa7e257ae5ab1d77f7654750de9be0248fb73071a",
+        "gitBlob": "861c6bbfc6b5259b17ad04da1b0102409f548a5e",
+        "bytes": 3411,
+        "members": {
+          "SOURCE": "d1f475f29ced176bb318b3179e780bd07d1c9a81b10d260d2e9d40a1547cdb3e",
+          "activation.log": "64c7b620d7a50faf461865f82f99f62436de8e90e4f752af06473cefa7b82db6",
+          "changed-paths.txt": "6a773072df96f0191220d4958f685d6f67e656a11366a6ef54300bc0c4501994",
+          "postgres.log": "97ee4f4ff8c23e83f83ec2492f55d4a559a0553befc239135c428dd827892b22",
+          "source-checksums.txt": "4f18832d89d2d1c031e15e993f5991605a96c9766b56f59eeea8b0320eef6007"
+        }
+      }
+    ],
+    "memberChecksumsVerified": 12
+  },
+  "productionActivated": false,
+  "remainingMilestones": [
+    "TB-08",
+    "TB-09",
+    "TB-10",
+    "TB-11"
+  ],
+  "parentMilestone": "BC-18",
+  "parentStatus": "OPEN",
+  "disposition": "No functional source changes or repeated qualification in administrative closure; only acceptance records, canonical roadmaps, and immutable receipts."
+}

@@ -1,6 +1,6 @@
 # TB-07 — Authoritative multiplayer and PostgreSQL
 
-**Status:** FUNCTIONALLY QUALIFIED — integration pending. Parent BC-18; depends on [TB-06 local single-player](TB-06-LOCAL.md). Production release remains locked until TB-11.
+**Status:** QUALIFIED AND CLOSED — PR #1879 merged into main. Parent BC-18; depends on [TB-06 local single-player](TB-06-LOCAL.md). Production release remains locked until TB-11.
 
 ## Implementation boundary
 
@@ -21,8 +21,12 @@ Activation requires restricted room, rule and communications modes plus SOCIAL42
 | Five authenticated PostgreSQL table compositions, duplicates, stale/invalid/concurrent actions, persistence/restart, rematch and timeout | PASS: five complete matches, 1,150 authoritative actions, rematch, duplicate/stale/invalid action rejection, concurrency and cold process restart. |
 | Idle abandonment, presence, expired invitations and updated activation | PASS: presence-preserved reconnect, idle abandonment, expired private invitation denial and fail-closed activation. |
 | Permanent evidence archive and independent readback | PASS: two original archives; 12 member checksums and both Git blob identities independently verified |
-| Documentation, exact-source PR scope and integration | Pending |
+| Documentation, exact-source PR scope and integration | PASS: full documentation qualification, 50 exact-source scope workflows, and all 83 merged path identities verified |
 
 Adapter qualification source: `da29371ce00782736fe57429fa3017628198ac9b`. Corrected PostgreSQL qualification source: `d69c3c787d5061c8392cdc42c6994040d0c427fd`. The initial PostgreSQL/lifecycle runs were blocked by malformed migration 031; the corrected migration and all outstanding database and lifecycle tests passed in [run 52228741747](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52228741747). Original engine and parity results retained; no successful engine tests repeated. [Permanent evidence receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/ca73c478d95b5a21a063fcb555b5c3e2c967eccb/qualification/tb07/final/RECEIPT.json); [archival run 52229375727](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52229375727).
 
-No production activation, browser multiplayer UI publication, merge or final closure is claimed.
+## Final integration and closure
+
+[Final integration and closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb07/closeout/RECEIPT.json). [Documentation qualification #52238276876](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52238276876) and all 50 exact-source scope workflows passed; [PR #1879](https://github.com/abvhiael/420-integrated-v0.1/pull/1879) merged at [57730fe](https://github.com/abvhiael/420-integrated-v0.1/commit/57730fe04bd2699e390a7a118ce5e0d9e3a59d77). All 83 integration paths matched the qualified PR blobs. TB-08–TB-11 remain pending; BC-18 remains open. Production remains locked.
+
+Five nonrequired Cloudflare checks for unrelated projects failed; no required check was bypassed. The three inherited TB-06 documentation links were corrected and full documentation qualification passed. No production activation or browser multiplayer UI publication is claimed.

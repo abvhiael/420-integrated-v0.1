@@ -174,7 +174,7 @@ Shared vectors are specification examples, not evidence of an implemented engine
 | TB-04 | [Three AI difficulty levels and legal declarations](TB-04-AI.md) | QUALIFIED AND CLOSED (PR #1871 merged) |
 | TB-05 | [Cape Breton tabletop, rules dialog and declaration controls](TB-05-TABLETOP.md) | QUALIFIED AND CLOSED (PR #1873 merged) |
 | TB-06 | [Wallet-free local single-player](TB-06-LOCAL.md) | QUALIFIED AND CLOSED (PR #1876 merged) |
-| TB-07 | [Authoritative multiplayer and PostgreSQL](TB-07-MULTIPLAYER.md) | Functionally qualified; integration pending |
+| TB-07 | [Authoritative multiplayer and PostgreSQL](TB-07-MULTIPLAYER.md) | QUALIFIED AND CLOSED (PR #1879 merged) |
 | TB-08 | Social, catalogue and room integration | Pending |
 | TB-09 | Browser, responsive layouts and accessibility | Pending |
 | TB-10 | Security, actual-engine parity and endurance | Pending |

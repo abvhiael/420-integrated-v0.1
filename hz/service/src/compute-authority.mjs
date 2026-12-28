@@ -97,9 +97,19 @@ export function createComputeAuthority420(config,options,{fetcher=fetch,clock=Da
   if(!terminal.has(status)&&job[8]!==binding[1])bad("funding reference mismatch");
   if(!b(credit[8])&&!b(credit[9])&&status!=="REFUNDED"&&!b((await s.read(s.cmp.fundingAdapter,"funded(bytes32,address,bytes32)",binding[1]+job[0]+binding[1]))[0]))bad("escrow backing not proven");
   if(nonzero(job[10]))eq(job[11],a(c.workerOperator));
-  let earned=null,entitlementRef=null,settlementRef=null,refundRef=null;
+  let earned=null,entitlementRef=null,settlementRef=null,refundRef=null,outputManifestCommitment=null,providerReceiptHash=null;
   if(["VERIFIED","SETTLED"].includes(status)){
    if(!nonzero(job[12])||!nonzero(job[14])||!nonzero(binding[22])||binding[20]!==job[12]||binding[21]!==job[14])unavailable();
+   // The worker's canonical result is a compound Keccak commitment, not
+   // the raw SHA-256 output manifest. Independently resolve and verify its preimage
+   // at the same finalized checkpoint before accepting any artifact.
+   const worker=await s.read(s.cmp.workerEvidence,"getAssignment(bytes32)",job[10],10);
+   eq(worker[0],binding[1]);eq(worker[1],binding[12]);eq(worker[2],job[9]);eq(worker[3],binding[14]);eq(worker[4],job[11]);
+   if(!b(worker[9])||n(worker[5])===0n||!nonzero(worker[7])||!nonzero(worker[8]))bad("worker result preimage incomplete");
+   const resultDomain=h(keccak256(Buffer.from("420/COMPUTE/STRICT_RESULT/V1")));
+   const compound=keccak256(Buffer.from(resultDomain+w(config.chainId)+a(s.cmp.workerEvidence)+binding[1]+binding[0]+job[3]+worker[1]+worker[2]+job[10]+worker[3]+worker[5]+worker[4]+worker[7]+worker[8],"hex"));
+   eq(compound,id(job[12]));eq(worker[6],job[12]);
+   providerReceiptHash=id(worker[7]);outputManifestCommitment=id(worker[8]);
    const e=await s.read(s.cmp.settlementAdapter,"entitlement(bytes32)",binding[22],19);
    if(!b(e[18]))bad();eq(e[0],binding[1]);eq(e[1],binding[0]);eq(e[2],binding[12]);eq(e[3],priceRef[0]);eq(e[4],job[14]);eq(e[5],job[12]);eq(e[6],job[13]);eq(e[7],binding[15]);eq(e[8],binding[5]);eq(e[9],binding[14]);eq(e[10],binding[16]);eq(e[13],binding[18]);eq(e[15],credit[3]);if(n(e[14])>n(binding[18])||n(e[16])>n(binding[17]))bad();
    entitlementRef=id(binding[22]);earned=n(e[14]).toString();
@@ -113,7 +123,7 @@ export function createComputeAuthority420(config,options,{fetcher=fetch,clock=Da
    if(b(pr[8])){if(!nonzero(pr[3])||!b((await s.read(s.cmp.settlementAdapter,"refunded(bytes32,bytes32)",binding[1]+pr[3]))[0]))bad();refundAmount=n(pr[5]).toString();if(status==="SETTLED")residualRefundRef=id(pr[3]);else eq(refundRef,id(pr[3]));}
    else if(status==="REFUNDED")bad();
   }
-  return Object.freeze({authoritative:true,finality:"FINALIZED",sourceCheckpoint:s.checkpoint,status,computeRequestId:reqId,computeJobId:jobId,aiRequestId:expected.aiRequestId,acceptedMatchRef:id(binding[12]),fundingRef:jobId,computeProviderId:c.computeProviderId,workerId:c.workerId,resourceId:c.resourceId,acceptedPrice:c.quotedPrice,fundedAmount:n(credit[3]).toString(),maximumPrice:expected.maximumPrice,earnedAmount:earned,beneficiary:addr(binding[16]),payer:expected.actor,assignmentRef:nonzero(job[10])?id(job[10]):null,revision:n(job[20]).toString(),resultCommitment:nonzero(job[12])?id(job[12]):null,verificationRef:nonzero(job[14])?id(job[14]):null,verificationVerdict:entitlementRef?"PASS":null,entitlementRef,settlementRef,refundRef,refundAmount,residualRefundRef,residualObligationRef:nonzero(credit[12])?id(credit[12]):null});
+  return Object.freeze({authoritative:true,finality:"FINALIZED",sourceCheckpoint:s.checkpoint,status,computeRequestId:reqId,computeJobId:jobId,aiRequestId:expected.aiRequestId,acceptedMatchRef:id(binding[12]),fundingRef:jobId,computeProviderId:c.computeProviderId,workerId:c.workerId,resourceId:c.resourceId,acceptedPrice:c.quotedPrice,fundedAmount:n(credit[3]).toString(),maximumPrice:expected.maximumPrice,earnedAmount:earned,beneficiary:addr(binding[16]),payer:expected.actor,assignmentRef:nonzero(job[10])?id(job[10]):null,revision:n(job[20]).toString(),resultCommitment:nonzero(job[12])?id(job[12]):null,outputManifestCommitment,providerReceiptHash,verificationRef:nonzero(job[14])?id(job[14]):null,verificationVerdict:entitlementRef?"PASS":null,entitlementRef,settlementRef,refundRef,refundAmount,residualRefundRef,residualObligationRef:nonzero(credit[12])?id(credit[12]):null});
  }
  async function prepare(expected){
   const s=await snapshot();eq(s.graph,expected.computeGraphHash);

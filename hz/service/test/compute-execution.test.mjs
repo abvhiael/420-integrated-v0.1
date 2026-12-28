@@ -50,6 +50,6 @@ test("R09 exact Wallet authorization, funding proof, cancellation and timeout re
 test("R09 altered result bytes and canonical binding drift cannot become successful publication or settlement",async()=>{
  const f=await localCompute420(),m=new GenerationJobManager420();try{
   const {j,p}=await submitted(f,m,request());await f.execute(j.providerJobRef);f.verify(j.providerJobRef);f.setTamper("artifact");let got=await p.reconcileJob(j,m);assert.equal(got.state,"FAILED");assert.equal(got.outputManifest,null);assert.equal(got.executionEvidence.resultVerificationPending,true);
-  f.setTamper("price");await assert.rejects(p.reconcileJob(j,m),e=>e.code==="INTEGRITY_MISMATCH");f.setTamper(null);got=await p.reconcileJob(j,m);assert.equal(got.state,"SUCCEEDED");assert.equal(got.executionEvidence.settlementRef,null);
+  f.setTamper("workerOutput");await assert.rejects(p.reconcileJob(j,m),e=>e.code==="INTEGRITY_MISMATCH");f.setTamper("price");await assert.rejects(p.reconcileJob(j,m),e=>e.code==="INTEGRITY_MISMATCH");f.setTamper(null);got=await p.reconcileJob(j,m);assert.equal(got.state,"SUCCEEDED");assert.equal(got.executionEvidence.settlementRef,null);
  }finally{await f.close()}
 });

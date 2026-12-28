@@ -267,7 +267,7 @@ contract ComputeJobIndependentVerification420 is IComputeJobVerificationEvidence
     }
 
     function _validSignature(address signer, bytes32 digest, bytes calldata signature)
-        private view returns (bool) {
+        internal view returns (bool) {
         if (signer.code.length != 0) {
             (bool success, bytes memory result) = signer.staticcall(
                 abi.encodeWithSelector(ERC1271_MAGIC, digest, signature));

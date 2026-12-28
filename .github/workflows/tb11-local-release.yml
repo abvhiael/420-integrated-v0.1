@@ -1,4 +1,4 @@
-name: TB-11 wallet-free local production release
+name: TB-11 outstanding live local qualification and archival
 on:
   push:
     branches: [implementation/tb-11-local-release]
@@ -24,113 +24,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recover already qualified canonical package without a web rebuild
+      - name: Recover previously qualified local release artifact and permanent manifest
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
           mkdir -p "$TB_LOCAL_EVIDENCE"
           git rev-parse HEAD > "$TB_LOCAL_EVIDENCE/SOURCE"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18090877506/zip" > "$RUNNER_TEMP/tb-local-baseline.zip"
-          echo "b0ad6442afb6bb1ecede502e62ba4ec27515f85cf32ef6294a2020c0d8435f0f  $RUNNER_TEMP/tb-local-baseline.zip" | sha256sum -c -
-          stage=$(mktemp -d "$RUNNER_TEMP/tb-local.XXXXXXXX")
-          unzip -q "$RUNNER_TEMP/tb-local-baseline.zip" -d "$stage" < /dev/null
+          prior=../../qualification/tb11/local-production/run-52404136759
+          (cd "$prior"; sha256sum -c SHA256SUMS >/dev/null)
+          cp "$prior/PACKAGE.sha256" "$prior/PACKAGE-DELTA.json" "$prior/SOURCE-INTEGRATION.json" "$prior/PREDEPLOY.json" "$TB_LOCAL_EVIDENCE/"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18095950970/zip" > "$RUNNER_TEMP/tb-local-qualified.zip"
+          echo "ac9f17ded1fe51a39788d6880061d97334de1e2a1b932d5eac48434a0dc567e5  $RUNNER_TEMP/tb-local-qualified.zip" | sha256sum -c -
+          stage=$(mktemp -d "$RUNNER_TEMP/tb-local-live.XXXXXXXX")
+          unzip -q "$RUNNER_TEMP/tb-local-qualified.zip" -d "$stage" < /dev/null
           test -f "$stage/runtime-config.json"
           rm -rf -- dist
           mv -- "$stage" dist
           (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$TB_LOCAL_EVIDENCE/RECOVERED.sha256"
-          cmp "$TB_LOCAL_EVIDENCE/RECOVERED.sha256" ../../qualification/tb11/local-input/RECONCILED.sha256
-          npm ci --no-audit --no-fund
-          node --check scripts/tb11-local-release.mjs
-          node --check scripts/tarabish-local-publish.mjs
-      - name: Verify current immutable canonical package
+          cmp "$TB_LOCAL_EVIDENCE/RECOVERED.sha256" "$TB_LOCAL_EVIDENCE/PACKAGE.sha256"
+          echo 'TB11 retained local candidate verified; no rebuild, no repeat candidate tests, no deployment' | tee "$TB_LOCAL_EVIDENCE/retained.log"
+      - name: Reconcile deployed immutable and canonical identities only
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node scripts/tb11-local-release.mjs recover
-      - name: Assemble and verify only Tarabish local release differences
+        run: node scripts/tb11-local-release.mjs live
+      - name: Install only live browser qualification dependencies
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
-          node scripts/tb11-local-release.mjs snapshot before
-          node scripts/tb11-local-release.mjs assemble | tee "$TB_LOCAL_EVIDENCE/overlay.log"
-          node scripts/tb11-local-release.mjs snapshot after
-          node scripts/tb11-local-release.mjs verify-candidate
-          (cd dist; sha256sum -c "$TB_LOCAL_EVIDENCE/PACKAGE.sha256" >/dev/null)
-      - name: Qualify changed release entry points and online denial
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
+          npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
-          python3 -m http.server 18765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/tb-local-http.log" 2>&1 &
-          server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/tarabish/play/ >/dev/null; then break; fi; sleep 1; done
-          node --input-type=module <<'JS' | tee "$TB_LOCAL_EVIDENCE/candidate-browser.log"
-          import assert from 'node:assert/strict';import {chromium} from 'playwright';
-          const b=await chromium.launch(),origin='http://127.0.0.1:18765';
-          try{const p=await b.newPage(),errors=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(origin+'/'))requests.push(r.url())});await p.goto(origin+'/games/tarabish/play/');await p.locator('#avatar option').first().waitFor({state:'attached'});assert(await p.locator('#start').isEnabled());await p.locator('#start').click();assert(await p.locator('#game').isVisible());await p.goto(origin+'/games/tarabish/online/');assert((await p.locator('body').innerText()).includes('Authenticated online multiplayer is deferred'));assert.equal(await p.locator('script,form').count(),0);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);console.log('TB11 LOCAL CANDIDATE PASS: guest launch, script-free online denial, no external requests');}finally{await b.close()}
-          JS
-          (cd dist; sha256sum -c "$TB_LOCAL_EVIDENCE/PACKAGE.sha256" >/dev/null)
-      - uses: actions/upload-artifact@v4
-        id: package
-        with:
-          name: tb11-local-qualified-package
-          path: bong-goggles/web/dist/
-          include-hidden-files: true
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 30
-      - name: Integrate only seven qualified local publication source paths into main
-        env:
-          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
-          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git diff --name-only "$BASE_SOURCE" "$SOURCE_COMMIT" | sort > "$RUNNER_TEMP/tb-local-source-paths"
-          printf '%s\n' bong-goggles/web/core/classics.js bong-goggles/web/core/classics-ui.js bong-goggles/web/core/games-ui.js bong-goggles/web/core/tarabish-release.js bong-goggles/web/scripts/tarabish-local-publish.mjs bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/tarabish-online-locked.html | sort > "$RUNNER_TEMP/tb-local-allowed"
-          cmp "$RUNNER_TEMP/tb-local-source-paths" "$RUNNER_TEMP/tb-local-allowed"
-          git fetch origin refs/heads/main:refs/remotes/origin/main
-          main=$(git rev-parse origin/main)
-          git diff --exit-code "$BASE_SOURCE" "$main" -- bong-goggles/web packages/tarabish ':(exclude)bong-goggles/web/assets/games/a-buds-life/**'
-          export GIT_INDEX_FILE="$RUNNER_TEMP/tb-local-main.index"
-          git read-tree "$main"
-          git diff --binary "$BASE_SOURCE" "$SOURCE_COMMIT" | git apply --cached
-          tree=$(git write-tree)
-          unset GIT_INDEX_FILE
-          commit=$(printf '%s\n' '[skip ci] [CF-Pages-Skip] TB-11 publish qualified local-only Tarabish source; authenticated multiplayer deferred' | git commit-tree "$tree" -p "$main")
-          git diff --name-only "$main" "$commit" | sort > "$RUNNER_TEMP/tb-local-integrated-paths"
-          cmp "$RUNNER_TEMP/tb-local-integrated-paths" "$RUNNER_TEMP/tb-local-allowed"
-          while IFS= read -r path; do test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "$SOURCE_COMMIT:$path")"; done < "$RUNNER_TEMP/tb-local-allowed"
-          git push origin "$commit:refs/heads/main"
-          git fetch origin refs/heads/main:refs/remotes/origin/main
-          git merge-base --is-ancestor "$commit" origin/main
-          echo "TB_LOCAL_MAIN_SHA=$commit" >> "$GITHUB_ENV"
-          python3 - "$main" "$commit" <<'PY'
-          import json,os,pathlib,sys
-          pathlib.Path(os.environ['TB_LOCAL_EVIDENCE'],'SOURCE-INTEGRATION.json').write_text(json.dumps({'status':'PASS','previousMain':sys.argv[1],'integration':sys.argv[2],'source':os.environ['SOURCE_COMMIT'],'package':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'paths':7,'neonModified':False,'backendModified':False,'multiplayerActivated':False},indent=2)+'\n')
-          PY
-      - name: Reconcile canonical freshness and publish verified local bytes without rebuilding
-        working-directory: bong-goggles/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          node scripts/tb11-local-release.mjs before
-          (cd dist; sha256sum -c "$TB_LOCAL_EVIDENCE/PACKAGE.sha256" >/dev/null)
-          kind=$(python3 -c 'import json,os;print(json.load(open(os.environ["TB_LOCAL_EVIDENCE"]+"/PREDEPLOY.json"))["kind"])')
-          if [ "$kind" = baseline ]; then
-            CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
-            CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
-            export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
-            npx --yes wrangler@4 pages deploy dist --project-name=bonggoggles --branch=main --commit-hash="$TB_LOCAL_MAIN_SHA" --commit-message="TB-11 qualified wallet-free Tarabish local production" 2>&1 | tee "$TB_LOCAL_EVIDENCE/deploy.log"
-          else
-            echo 'Equivalent local-only source already canonical; verify actual bytes instead of deploying again' | tee "$TB_LOCAL_EVIDENCE/deploy.log"
-          fi
-          node scripts/tb11-local-release.mjs live
       - name: Verify canonical catalogue launch and online lock
         working-directory: bong-goggles/web
         run: |
@@ -158,8 +83,8 @@ jobs:
         if: always() && !cancelled()
         env:
           RESULT: ${{ job.status }}
-          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
-          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+          PACKAGE_ID: '18095950970'
+          PACKAGE_DIGEST: ac9f17ded1fe51a39788d6880061d97334de1e2a1b932d5eac48434a0dc567e5
         run: |
           set -euo pipefail
           mkdir -p "$TB_LOCAL_EVIDENCE"

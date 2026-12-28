@@ -1,6 +1,6 @@
 # TB-10 — Security, deterministic parity and endurance
 
-Status: QUALIFIED — permanent archive verified; PR integration and formal closure pending. Dependency TB-09 formally closed at 6b056a7a1f098e609a6b09ba87d4d46f05fb9c35. Production remains locked until TB-11.
+Status: QUALIFIED AND CLOSED — PR #1889 merged; exact-source integration and permanent evidence verified. Dependency TB-09 formally closed at 6b056a7a1f098e609a6b09ba87d4d46f05fb9c35. Production remains locked until TB-11.
 
 ## Qualification scope
 
@@ -17,7 +17,7 @@ Acceptance requires permanent archival and exact-source integration in addition 
 
 ## Retained and corrective qualification evidence
 
-[Original qualification #52375532448](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52375532448): frozen corpus, cryptographic shuffling, 20-hand/2-match pilot, npm and Go vulnerability scans passed. The security test did not compile because its Go `else` was incorrectly placed; the test syntax was corrected without modifying production code. [Retained archive receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/1de2b86e39d72143c42094e54a7954f7f1332f94/qualification/tb10/retained/RECEIPT.json): two original ZIPs and 16 member checksums verified from Git objects. [Corrective run #52379156716](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52379156716): authenticated PostgreSQL adversarial security and Chromium stored chat XSS passed. All ten endurance shards and the independent aggregate job passed. The complete permanent archive passed independent Git readback; integration receipt remains pending.
+[Original qualification #52375532448](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52375532448): frozen corpus, cryptographic shuffling, 20-hand/2-match pilot, npm and Go vulnerability scans passed. The security test did not compile because its Go `else` was incorrectly placed; the test syntax was corrected without modifying production code. [Retained archive receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/1de2b86e39d72143c42094e54a7954f7f1332f94/qualification/tb10/retained/RECEIPT.json): two original ZIPs and 16 member checksums verified from Git objects. [Corrective run #52379156716](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52379156716): authenticated PostgreSQL adversarial security and Chromium stored chat XSS passed. All ten endurance shards and the independent aggregate job passed. The complete permanent archive passed independent Git readback; final integration and closure receipts are retained.
 
 ## Final functional qualification — PASS
 
@@ -56,3 +56,7 @@ The trigger inventory inspected 617 PR workflow events, identified 33 matching w
 ## Permanent qualification archive — PASS
 
 [Final archive receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/77301bed30c7ce998aafb33bbbc07325fd6206b4/qualification/tb10/final/RECEIPT.json) at `77301bed30c7ce998aafb33bbbc07325fd6206b4`: all 12 final ZIPs (53,950,848 bytes), 66 member checksums and exact corrective source independently verified after the permanent Git push. The two original retained ZIPs and 16 internal checksums at `1de2b86e39d72143c42094e54a7954f7f1332f94` remain unchanged. Total: 14 permanent ZIP archives and 82 member checksums; all qualification evidence is sealed. No unrelated application tests are required to integrate this qualified source.
+
+## Final integration and closure — PASS
+
+[PR #1889](https://github.com/abvhiael/420-integrated-v0.1/pull/1889) merged at `4add3cf6b671cab0fed5dadc6281cecd8654f0af` on exact qualified PR head `5cb69d06c2bccc80d676fb8ced6ad80d11bf9ba1`. Final documentation qualification #52384188652 and the three exact-source checks (TB-10 #52384188194, ResourceProtocol scope #52384188978 and Resource 8A8 scope #52384188614) all passed. The dedicated scope gate's self-exclusion was corrected before merge; only documentation and integration checks ran on the final head. No application or resource suites were repeated. Of 33 final-head workflows, four passed and 29 skipped; 228 jobs skipped. GitHub reported overall `unstable` despite all applicable workflows succeeding; mergeability was confirmed, no protected source drift or overlap existed, and GitHub accepted the merge. Post-merge comparison verified all 63 pinned integration paths unchanged and preserved 16 disjoint concurrent A Bud's Life artwork paths. [Permanent closeout receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/tb10/closeout/RECEIPT.json). TB-10 is formally closed. BC-18 remains open and production stays locked until TB-11.

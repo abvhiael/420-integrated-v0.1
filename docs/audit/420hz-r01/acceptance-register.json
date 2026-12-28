@@ -135,13 +135,58 @@
         "archiveReadbackFiles": 12,
         "containerBuild": "PASS",
         "unsafeStartupRejection": "PASS",
-        "scope": "Local host and playback fixture qualification plus concrete read-only ProtocolRegistry RPC adapter; not live production qualification."
+        "scope": "Local host and playback fixture qualification plus concrete read-only ProtocolRegistry RPC adapter; not live production qualification.",
+        "composition": {
+          "initialSource": "f19ededa017bbea4f0eb5333d4a730a8ef7db663",
+          "initialRun": 52210803825,
+          "initialArchive": "49e8dd4917d16421fd5d4174d4e758fcc1b6a8eb",
+          "qualifiedSource": "39b0143634b51a5fd5b3ad6580856b552046eaed",
+          "finalRun": 52211692135,
+          "finalArchive": "d69f7c1b9119ab3c30086a47b496c6177deadfa1",
+          "domainTests": 5,
+          "hostRegressionTests": 1,
+          "retainedRegistry": 3,
+          "retainedHost": 2,
+          "retainedPlayback": 2,
+          "uniquePassingTests": 13,
+          "failedTests": 0,
+          "containerBuild": "PASS",
+          "unsafeStartupRejection": "PASS",
+          "originalZipSha256": "e018fbf31c23fa85b066454128a71421a8eae06ccc19af0c69227c7fa48f3130",
+          "sourceBlobs": {
+            "hz/service/Dockerfile": "f08a705e0f56b305cdbcdf142401f0b82fe50e0a",
+            "hz/service/README.md": "ed87c3c827cb9b5d0b6b930b8476571d23c2ca70",
+            "hz/service/deployment.json": "68566ddb7fd06208ec07925d56004d473416c13e",
+            "hz/service/package.json": "0c91acdf12bbb251238a87c8767e133ccb07d4cb",
+            "hz/service/src/domains.mjs": "a8062074fd594c3da8604267833fd39e809c6cff",
+            "hz/service/src/host.mjs": "1a41c9008bb2f3ad14ff2df6ab617a04c6e10a3c",
+            "hz/service/src/registry.mjs": "ded498eed81dfd345e0d0b4bc933ba15518bb35c",
+            "hz/service/src/start.mjs": "5a94994d4ecdf2381889f5bd64545e64ba7c7c3a",
+            "hz/service/test/domains.test.mjs": "9a14b8ef1bfb69e054541f68b0da96d6898be810",
+            "hz/service/test/registry.test.mjs": "4ba58b5761fdb0b5c8ea74c3aac03a0ce536e34a"
+          },
+          "scope": "Concrete production route dispatch and authorization material binding; locally exercised existing coordinators with qualification transaction driver and canonical Registry ABI transport fixture. No live production driver or authority asserted."
+        },
+        "postMerge1872": {
+          "merge": "d863af5f49e78413d697deef5fa43d4d97ec5af0",
+          "archive": "fb55d33027c5ee987c109af8c178d33ce93711e7",
+          "runs": [
+            52209395253,
+            52209395026,
+            52209395262,
+            52209394947
+          ],
+          "passed": 4,
+          "docsPublication": "PASS",
+          "applicationActivation": false
+        }
       },
       "disposition": {
         "status": "PARTIAL_LOCAL_QUALIFICATION",
-        "registry": "Production startup now binds concrete read-only RPC adapter and checks canonical Genesis service namespace, extension approval, finalized network and interface/code commitments. Approved 420Hz extension ID, actual Registry/network bindings and actual runtime domain adapters remain absent.",
-        "hosting": "Connected Render workspace has no 420Hz service; canonical static origin hz.420integrated.org and legacy navigation alias 420hz.420integrated.org are unverified. No production deployment or activation performed.",
-        "dependencies": "Durable domain composition still requires canonical adapters and persistence (HZ-R07 through HZ-R15). HZ-R06 cannot be fully closed while its composition and actual deployment acceptance remain unverified."
+        "registry": "Frozen Registry anchor and runtime code hash match retained predeploy manifest and current source. Startup verifies active extension approval, approved service descriptor, finality, chain identity, interface and runtime commitments. The authoritative predeploy mappings begin empty; logical HZ manifest retains null approved service identity. Actual approved chain-420 testnet Registry and governance extension receipt are not available. REG-AUDIT-8 remains unqualified on the official target network.",
+        "hosting": "Connected Render workspace has no 420Hz service. Creation would attempt an initial deployment without required canonical environment values. Cloudflare ownership/alias records are unavailable through connected tools; public reachability checks could not verify either origin. No failed or unapproved deployment was intentionally started.",
+        "dependencies": "Built-in domain route composition, exact authorization material binding and transaction-driver readiness are locally qualified. Durable application transaction driver, canonical Wallet/Identity and external domain adapters, worker bindings, approved deployment environment and integrated live qualification remain incomplete. HZ-R07 through HZ-R15 remain OPEN; no production promotion or formal HZ-R06 closure asserted.",
+        "ciScope": "Temporary branch-only qualification workflow removed from final PR diff. Exact retained source blobs recorded; no shared CI policy or unrelated workflows changed. Documentation-only acceptance update may trigger applicable documentation qualification."
       }
     },
     {

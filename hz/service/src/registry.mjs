@@ -1,4 +1,7 @@
 import {dependencyIds} from "./config.mjs";
+import {readFile} from "node:fs/promises";
+const predeploy=JSON.parse(await readFile(new URL("../../../contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",import.meta.url),"utf8"));
+export const canonicalRegistryAnchor=Object.freeze({address:predeploy.address,codeHash:predeploy.runtimeCodeHash});
 const RC=[0x1n,0x8082n,0x800000000000808an,0x8000000080008000n,0x808bn,0x80000001n,0x8000000080008081n,0x8000000000008009n,0x8an,0x88n,0x80008009n,0x8000000an,0x8000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,0x8000000000008002n,0x8000000000000080n,0x800an,0x800000008000000an,0x8000000080008081n,0x8000000000008080n,0x80000001n,0x8000000080008008n];
 const ROT=[[0,36,3,41,18],[1,44,10,45,2],[62,6,43,15,61],[28,55,25,21,56],[27,20,39,8,14]];
 const mask=(1n<<64n)-1n;
@@ -28,11 +31,12 @@ const quantity=s=>{if(typeof s!=="string"||!/^0x(?:0|[1-9a-f][0-9a-f]*)$/.test(s
 export function registryOptions(config,env){
  let u;try{u=new URL(env.HZ_RPC_URL)}catch{fail()}
  if(u.protocol!=="https:"||u.username||u.password||u.hash||u.search)fail();
- const genesisHash=env.HZ_GENESIS_HASH,registryCodeHash=env.HZ_REGISTRY_CODE_HASH,serviceRef=env.HZ_SERVICE_REF;
+ const genesisHash=env.HZ_GENESIS_HASH,registryCodeHash=env.HZ_REGISTRY_CODE_HASH,serviceRef=env.HZ_SERVICE_REF,descriptorHash=env.HZ_SERVICE_DESCRIPTOR_HASH;
+ if(config.registry!==canonicalRegistryAnchor.address||registryCodeHash!==canonicalRegistryAnchor.codeHash||!hex(descriptorHash,64))fail();
  if(!hex(genesisHash,64)||!hex(registryCodeHash,64)||!hex(serviceRef,40))fail();
  if(Object.values(config.dependencies).some(b=>!hex(b.ref,40)||b.version>0xffffffff))fail();
  if(config.dependencies.protocolRegistry.ref!==config.registry)fail();
- return Object.freeze({url:u.href,genesisHash,registryCodeHash,serviceRef});
+ return Object.freeze({url:u.href,genesisHash,registryCodeHash,serviceRef,descriptorHash});
 }
 // Operator-qualified RPC is a trust boundary, not a trustless light client.
 export function createRegistry420(config,options,{fetcher=fetch}={}){
@@ -77,7 +81,10 @@ export function createRegistry420(config,options,{fetcher=fetch}={}){
   const [addr,registeredCode,metadata,version,activated,active]=words(service,6);
   const [type,manifest,root,iface]=words(profile,4);
   if(words(approved,1)[0]!==word(1)||!/^0{24}[0-9a-f]{40}$/.test(addr)||"0x"+addr.slice(24)!==expected.ref||!hex("0x"+registeredCode,64)||BigInt("0x"+version)!==BigInt(expected.version)||BigInt("0x"+activated)===0n||active!==word(1)||BigInt("0x"+type)<1n||BigInt("0x"+type)>6n||!hex("0x"+manifest,64)||"0x"+iface!==expected.commitment)fail();
-  if(self&&words(await call("isGenesisCanonicalServiceId(bytes32)",arg,block),1)[0]!==word(0))fail();
+  if(self){
+   const [genesisId,descriptor]=await Promise.all([call("isGenesisCanonicalServiceId(bytes32)",arg,block),call("serviceDescriptorHash(bytes32)",arg,block)]);
+   if(words(genesisId,1)[0]!==word(0)||"0x"+words(descriptor,1)[0]!==options.descriptorHash)fail();
+  }
   if(await codeHash(expected.ref,block)!=="0x"+registeredCode)fail();
   return Object.freeze({id:request.id,ref:expected.ref,commitment:expected.commitment,version:expected.version,active:true,chainId:config.chainId,networkId:config.networkId});
  }});

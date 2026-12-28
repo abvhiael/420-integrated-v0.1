@@ -1,4 +1,5 @@
 import {createServer} from "node:http";
+import {authorizationMaterial,authorizationDigest} from "./domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
 import {createPlaybackServer420} from "../../playback/src/server.mjs";
 const required=(v,k)=>{if(typeof v!=="function")throw Error("MISSING_BINDING:"+k);return v};
@@ -35,6 +36,8 @@ function envelope(input,domain,operation,mutation,config){
  if(input.schemaVersion!==1||!token(input.requestId)||input.domain!==domain||input.operation!==operation||!token(input.resourceRef)||!input.payload||typeof input.payload!=="object"||Array.isArray(input.payload))throw failure(400,"INVALID_ARGUMENT");
  if(mutation&&(!token(input.actorRef)||!token(input.idempotencyKey)||input.chainId!==config.chainId||input.networkId!==config.networkId))throw failure(400,"INVALID_ARGUMENT");
  if(own(input,"chainId")&&input.chainId!==config.chainId||own(input,"networkId")&&input.networkId!==config.networkId)throw failure(400,"WRONG_NETWORK");
+ if(own(input,"deadline")&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))throw failure(400,"EXPIRED");
+ if(own(input,"capabilityRef")&&!token(input.capabilityRef))throw failure(400,"INVALID_ARGUMENT");
 }
 export async function createHost420(config,bindings,{workerIntervalMs=30000}={}){
  if(!bindings||bindings.mode!==config.mode)throw Error("BINDING_MODE_MISMATCH");
@@ -84,7 +87,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    envelope(input,domain,operation,mutation,config);
    let actor=null;
    if(!publicRead||req.headers.authorization){
-    actor=await deadline(()=>authenticate({token:bearer(req),domain,operation,resourceRef:input.resourceRef,payload:input.payload,chainId:config.chainId,networkId:config.networkId,idempotencyKey:input.idempotencyKey,audience:config.serviceId}));
+    actor=await deadline(()=>authenticate({token:bearer(req),...authorizationMaterial(input,config),materialDigest:authorizationDigest(input,config)}));
     if(!actor||!token(actor.actorRef)||actor.authorized!==true||actor.audience!==config.serviceId||!Number.isSafeInteger(actor.expiresAt)||actor.expiresAt<=Date.now()||(input.actorRef!==undefined&&input.actorRef!==actor.actorRef))throw failure(403,"FORBIDDEN");
    }else if(input.actorRef!==undefined)throw failure(403,"FORBIDDEN");
    // Adapters receive the authenticated actor separately and must implement domain

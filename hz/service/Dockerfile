@@ -7,6 +7,7 @@ COPY --chown=node:node hz/playback/src/ hz/playback/src/
 COPY --chown=node:node hz/config/gca-api-interface-contracts-v1.json hz/config/gca-api-interface-contracts-v1.json
 COPY --chown=node:node hz/service/package.json hz/service/package.json
 COPY --chown=node:node hz/service/src/ hz/service/src/
+COPY --chown=node:node contracts/config/predeploy/ProtocolRegistry-predeploy-state.json contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
 WORKDIR /app/hz/service
 RUN npm run build
 USER node

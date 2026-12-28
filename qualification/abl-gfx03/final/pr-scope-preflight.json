@@ -1,0 +1,36 @@
+{
+  "milestone": "GFX-03",
+  "qualifiedDocumentHead": "38207d92947dce208e34facaa77e03f309a9b3f3",
+  "integrationBase": "ec127110a1648273ffe67647394d370c358f085c",
+  "artworkSource": "ec127110a1648273ffe67647394d370c358f085c",
+  "changedPaths": [
+    "docs/games/a-buds-life/artwork-inventory.json",
+    "docs/games/a-buds-life/character-roster.json",
+    "docs/games/a-buds-life/character-style-guide.md",
+    "docs/games/a-buds-life/graphics-acceptance-register.json",
+    "docs/games/a-buds-life/graphics-roadmap.md",
+    "qualification/abl-gfx03/final/artwork-qualification.json",
+    "qualification/abl-gfx03/final/independent-readback.json",
+    "qualification/abl-gfx03/preliminary-artwork-integrity.json"
+  ],
+  "expectedAdditionalPath": "qualification/abl-gfx03/final/pr-scope-preflight.json",
+  "checks": {
+    "branch": true,
+    "exactScope": true,
+    "mainUnprotected": true,
+    "repositoryImages": true,
+    "independentReadback": true,
+    "inventory": true,
+    "roster": true,
+    "gates": true,
+    "noPushCI": true
+  },
+  "archivedBlobs": {
+    "qualification": "e260ff69369ad13f49b8556033c6a6895182336b",
+    "independentReadback": "c6e0e5c2c5c260c757d36fdfc12b1951c28bf21d",
+    "inventory": "40ba47e8b5eb2b5cca57eb59bd67975597831628",
+    "roster": "62d9407cf370c4515117e4de5e4eda5179b4888b"
+  },
+  "ciDisposition": "Documentation, registry and evidence only; artwork already uploaded to main and exact 38 source identities verified. No application/game tests applicable. Main has no enforced status checks. Exact-source [skip ci] preflight and merge retain normal GitHub merge enforcement; no skipped test reported as passing.",
+  "pushRuns": 0
+}

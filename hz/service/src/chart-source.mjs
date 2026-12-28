@@ -2,6 +2,7 @@
 // rank, listener or indexer aggregate. All source reads share one finalized block.
 import {createHash,createHmac} from "node:crypto";
 import {keccak256} from "./registry.mjs";
+import {digest420} from "../../generate/src/schema.js";
 import {calldata420,word420,words420,quantity420,isHash420,isAddress420} from "./creative-publication-reader.mjs";
 const fail=(code="CHART_SOURCE_UNAVAILABLE")=>{throw Object.assign(Error(code),{status:503,code:"DEPENDENCY_UNAVAILABLE"})};
 const digest=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -93,7 +94,7 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
     const res=await view(s,"resolver","resolvePublished(uint256,uint256)",word420(rid)+word420(recordingId));
     if(res.length!==10||id(res[0])!==recordingId||num(res[9])!==1||res.slice(3,8).some(x=>/^0+$/.test(x)))continue;
     const item={id:recordingId,creatorId:creator.id,status:"PUBLISHED",visibility:"PUBLIC",publishedAt:l.at,metadataHash:request.recordingMetadataHash};
-    for(const k of ["genre","mood","disclosure","category"])if(text(p[k]))item[k]=p[k];
+    if(p.metadata&&"0x"+digest420(p.metadata)===request.recordingMetadataHash)for(const k of ["genre","mood","disclosure","category"])if(text(p.metadata[k]))item[k]=p.metadata[k];
     const previous=recordings.get(recordingId);
     if(!previous||item.publishedAt<previous.publishedAt||item.publishedAt===previous.publishedAt&&compare(rid,previous.releaseId)<0)recordings.set(recordingId,{...item,releaseId:rid});
     creators.set(creator.id,{id:creator.id,status:"ACTIVE",visibility:"PUBLIC"});
@@ -123,13 +124,13 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
    const verdict=await authority.qualifySession(claim);
    if(!verdict||verdict.claimCommitment!==digest(claim)||verdict.checkpoint!==s.sourceCheckpoint||!text(verdict.policyRef)||!["ALLOW","DENY"].includes(verdict.decision)||typeof verdict.publicAtEvent!=="boolean"||typeof verdict.authenticatedListener!=="boolean"||typeof verdict.abuseExcluded!=="boolean")fail("CHART_ABUSE_UNVERIFIED");
    if(verdict.decision!=="ALLOW"||!verdict.publicAtEvent||!verdict.authenticatedListener||!verdict.abuseExcluded)continue;
-   events.push({id:sessionId,recordingId,signal:"QUALIFIED_PLAY",at:l.at,listenerToken:scoreToken(listener),checkpoint:s.sourceCheckpoint,public:true,fixture:false});
+   events.push({id:sessionId,recordingId,signal:"QUALIFIED_PLAY",at:l.at,listenerToken:scoreToken(listener),checkpoint:s.sourceCheckpoint,public:true,fixture:false,policyRef:verdict.policyRef,sourceEventCommitment:digest(claim)});
   }
   // No reorg or checkpoint advance may silently mix source epochs.
   const after=await rpc("eth_getBlockByNumber",["finalized",false]);if(after?.hash!==s.sourceCheckpoint)fail("STALE_CHART_CHECKPOINT");
   const records=[...recordings.values()].sort((a,b)=>compare(a.id,b.id)),artists=[...creators.values()].sort((a,b)=>compare(a.id,b.id));
   events.sort((a,b)=>compare(a.id,b.id));
-  return {checkpoint:s.sourceCheckpoint,asOf,records,artists,events,inputCommitment:digest([s.sourceCheckpoint,records,artists,events])};
+  return {policyVersion:"2",checkpoint:s.sourceCheckpoint,asOf,records,artists,events,inputCommitment:digest(["2",s.sourceCheckpoint,asOf,records,artists,events])};
  }
  return Object.freeze({load});
 }

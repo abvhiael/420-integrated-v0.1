@@ -31,7 +31,9 @@ export function readConfig(env){
   const b=bindings[role];if(!b||b.id!==id||!token(b.ref)||!nonzero(b.commitment,64)||!Number.isSafeInteger(b.version)||b.version<1)fail("dependency:"+role);
   Object.freeze(b);
  }
- return Object.freeze({mode,production,port,host,chainId,networkId,registry,serviceId,commitment,bindingPath,bindingHash,dependencies:Object.freeze(bindings)});
+ let webOrigin=null;
+ if(env.HZ_WEB_ORIGIN){let u;try{u=new URL(env.HZ_WEB_ORIGIN)}catch{fail("HZ_WEB_ORIGIN")}if(u.protocol!=="https:"||u.origin!==env.HZ_WEB_ORIGIN||u.username||u.password)fail("HZ_WEB_ORIGIN");webOrigin=u.origin;}
+ return Object.freeze({mode,production,port,host,chainId,networkId,registry,serviceId,commitment,bindingPath,bindingHash,dependencies:Object.freeze(bindings),webOrigin});
 }
 export async function loadBindings(config,canonicalReaders=Object.freeze({})){
  const bytes=await readFile(config.bindingPath);

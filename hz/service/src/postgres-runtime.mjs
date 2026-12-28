@@ -255,6 +255,12 @@ function makeDomains(state,ctx,surfaces,deps){
  const prizeSurface=prizes?Object.freeze({schedule:prizes.schedule.bind(prizes),plan:prizes.plan.bind(prizes),publicAccounting:prizes.publicAccounting.bind(prizes)}):null;
  const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,
   resolveGenerationProvider,
+  loadGenerationArtifact:async(job,item)=>{
+   if(job.actor!==ctx.actorRef||job.projectId!==ctx.resourceRef||job.state!=="SUCCEEDED")fail(403,"FORBIDDEN");
+   const binding=[...state.compute.bindings.values()].find(b=>b.providerJobRef===job.providerJobRef&&b.expected?.actor===job.actor);
+   if(!binding)fail(503,"DEPENDENCY_UNAVAILABLE");
+   return fn(deps,"loadGenerationArtifact")(job,item,binding.expected);
+  },
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
   resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
  return {tx,snapshot:()=>{
@@ -280,10 +286,11 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   if(ctx.mutation&&(!token(ctx.actorRef)||!token(ctx.authorizationRef)||!hex64(ctx.key)))fail(403,"FORBIDDEN");
   if(!ctx.mutation&&ctx.key!==null)fail(400,"INVALID_ARGUMENT");
  }
- function externalOwner(state,ctx){
+ function externalOwner(state,ctx,{reconcile=false}={}){
   if(ctx.domain==="generation"){
    const j=state.jobs.get(ctx.resourceRef);
    if(!j||j.actor!==ctx.actorRef)fail(404,"NOT_FOUND");
+   if(j.projectId&&!reconcile){const project=state.workspace.projects.get(j.projectId);if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED"||project.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())fail(404,"NOT_FOUND");if(ctx.operation!=="cancel"&&project.status!=="ACTIVE")fail(409,"STALE_STATE");}
    return j;
   }
   const p=state.workspace.projects.get(ctx.resourceRef);
@@ -317,6 +324,20 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   const r=await c.query("SELECT request_key FROM hz_runtime_receipt WHERE namespace=$1 AND resource_scope=$2 AND state='IN_DOUBT'",[ns,scope(ctx)]);
   if(r.rowCount)fail(409,"RECONCILIATION_REQUIRED");
  }
+ async function redactRevoked(c,state,projectId,actorRef){
+  const jobIds=[];
+  for(const j of state.jobs.values())if(j.projectId===projectId&&j.actor===actorRef){
+   jobIds.push(j.jobId);j.privateRevoked=true;j.request={mode:j.request?.mode??"VOCAL"};j.rightsProof=null;j.outputManifest=null;
+  }
+  const accountScope=scope({domain:"workspace",resourceRef:actorRef}),scopes=[accountScope,scope({domain:"workspace",resourceRef:projectId}),scope({domain:"generation",resourceRef:projectId}),...jobIds.map(resourceRef=>scope({domain:"generation",resourceRef}))];
+  const rows=(await c.query("SELECT request_key,material_digest,resource_scope,response FROM hz_runtime_receipt WHERE namespace=$1 AND state='DONE' AND resource_scope=ANY($2::text[])",[ns,scopes])).rows;
+  for(const r of rows){
+   const aad=r.request_key+":"+r.material_digest,prior=crypt.open(r.response,"receipt",aad);
+   if(r.resource_scope===accountScope&&prior.data?.projectId!==projectId||prior.data?.tombstoned===true)continue;
+   const safe={status:"REJECTED",source:prior.source,sourceVersion:prior.sourceVersion,data:{projectId,revoked:true}};
+   await c.query("UPDATE hz_runtime_receipt SET response=$3,updated_at=now() WHERE namespace=$1 AND request_key=$2",[ns,r.request_key,crypt.seal(safe,"receipt",aad)]);
+  }
+ }
  async function save(c,row,after){
   await persistRecords(c,row,after,crypt,key,ns);
  }
@@ -327,7 +348,15 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    if(r.rowCount!==1)fail(409,"RECONCILIATION_REQUIRED");
   }else await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,response) VALUES($1,$2,$3,$4,'DONE',$5)",[ns,ctx.key,ctx.materialDigest,scope(ctx),response]);
  }
- function decodeReceipt(x,ctx){if(x.state!=="DONE")fail(409,"RECONCILIATION_REQUIRED");return crypt.open(x.response,"receipt",receiptAAD(ctx))}
+ function decodeReceipt(x,ctx,state){
+  if(x.state!=="DONE")fail(409,"RECONCILIATION_REQUIRED");
+  const result=crypt.open(x.response,"receipt",receiptAAD(ctx));
+  const id=ctx.domain==="generation"?(state.jobs.get(ctx.resourceRef)?.projectId??result.data?.projectId):(ctx.domain==="workspace"||ctx.domain==="publication")?(result.data?.projectId??ctx.resourceRef):null;
+  const project=id?state.workspace.projects.get(id):null;
+  if(id&&(state.workspace.deletedProjectIds.has(id)||project?.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())&&!(ctx.domain==="workspace"&&ctx.operation==="delete"))fail(404,"NOT_FOUND");
+  if(ctx.domain==="workspace"&&ctx.operation==="export"&&result.data?.expiresAt<=Date.now())fail(404,"NOT_FOUND");
+  return result;
+ }
  async function recoverEffects({limit=8}={}){
   if(!Number.isInteger(limit)||limit<1||limit>32)fail(400,"INVALID_ARGUMENT");
   const observe=fn(dependencies,"observeExternalEffect"),verify=fn(dependencies,"verifyExternalEffect");
@@ -346,7 +375,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    const resolved=await transaction(pool,async c=>{
     const row=await lockedState(c),current=await prior(c,ctx);
     if(!current||current.state!=="IN_DOUBT"||current.owner!==candidate.owner)return false;
-    const state=row.state,old=externalOwner(state,ctx);
+    const state=row.state,old=externalOwner(state,ctx,{reconcile:true});
     let result;
     if(receipt.disposition==="NOT_APPLIED"){
      result={status:"FAILED",data:{code:"RECONCILED_NOT_APPLIED",proofRef:receipt.proofRef},source:"420hz:"+ctx.domain,sourceVersion:"1"};
@@ -364,7 +393,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
      }else if(old.providerJobRef&&next.providerJobRef!==old.providerJobRef)fail(503,"INTEGRITY_MISMATCH");
      if(canonicalCompute){const cb=receipt.computeBinding;if(!cb||typeof cb.key!=="string"||!cb.key.endsWith(":"+next.providerJobRef)||cb.value?.providerJobRef!==next.providerJobRef||cb.value.expected?.actor!==ctx.actorRef||cb.value.expected?.requestDigest!==old.requestDigest)fail(503,"INTEGRITY_MISMATCH");state.compute.bindings.set(cb.key,clone(cb.value));patched.executionEvidence=clone(cb.value.evidence);}
      state.jobs.set(old.jobId,patched);await save(c,row,state);
-     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,executionEvidence:patched.executionEvidence??null,lastError:null},source:"420hz:generation",sourceVersion:"1"};
+     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,projectId:patched.projectId??null,providerJobRef:patched.providerJobRef??null,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,executionEvidence:patched.executionEvidence??null,lastError:null},source:"420hz:generation",sourceVersion:"1"};
     }else{
      // All publication stages must be proven; partial stage receipts cannot
      // become a completed attempt or authorize another external registration.
@@ -398,6 +427,22 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async recoverWorkspace({surfaces,limit=4}={}){
+   const pending=await transaction(pool,async c=>{const row=await lockedState(c);return [...row.state.workspace.projects.values()].map(p=>p.pendingStorage?.context).filter(Boolean).slice(0,limit)});
+   let recovered=0;
+   for(const ctx of pending)try{
+    await transaction(pool,async c=>{
+     const row=await lockedState(c),p=row.state.workspace.projects.get(ctx.resourceRef);
+     if(!p||p.status==="DELETED"||p.pendingStorage?.key!==ctx.key)return;
+     const d=makeDomains(row.state,ctx,surfaces,dependencies),w=d.tx.workspace;
+     const data=ctx.operation==="ingest"?await w.ingestGeneration(p.projectId,p.ownerRef,row.state.jobs.get(ctx.material.payload.jobId),d.tx.loadGenerationArtifact):await w.exportPrivate(p.projectId,p.ownerRef,ctx.material.idempotencyKey);
+     delete p.pendingStorage;await save(c,row,d.snapshot());
+     await complete(c,ctx,null,{status:"OK",data,source:"420hz:workspace",sourceVersion:"1"});recovered++;
+    });
+   }catch{/* retain the durable claim for bounded retry */}
+   return recovered;
+  },
+  async sweepPrivate({surfaces}){return transaction(pool,async c=>{const row=await lockedState(c),d=makeDomains(row.state,{domain:"workspace",operation:"retention"},surfaces,dependencies);if(d.tx.workspace.storage.canonicalPrivateStorage!==true)fail(503,"DEPENDENCY_UNAVAILABLE");const priorProjects=[...row.state.workspace.projects.values()].filter(p=>p.status!=="DELETED").map(p=>({id:p.projectId,owner:p.ownerRef}));const n=await d.tx.workspace.sweepPrivate();const snapshot=d.snapshot();for(const x of priorProjects)if(snapshot.workspace.deletedProjectIds.has(x.id))await redactRevoked(c,snapshot,x.id,x.owner);await save(c,row,snapshot);return n})},
   async resetChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c);const removed=row.state.charts.history.size;row.state.charts.history.clear();await save(c,row,row.state);return removed})},
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
@@ -406,12 +451,40 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
   async withTransaction(ctx,work,{surfaces}={}){
    validateContext(ctx);if(typeof work!=="function"||!surfaces)fail(503,"DEPENDENCY_UNAVAILABLE");
    let owner=null;
+   const storageEffect=ctx.mutation&&ctx.domain==="workspace"&&["ingest","export"].includes(ctx.operation);
+   if(storageEffect){
+    const priorResult=await transaction(pool,async c=>{
+     const row=await lockedState(c),project=row.state.workspace.projects.get(ctx.resourceRef);
+     const existing=await prior(c,ctx);if(existing)return decodeReceipt(existing,ctx,row.state);
+     if(!project||project.ownerRef!==ctx.actorRef||project.status==="DELETED")fail(404,"NOT_FOUND");
+     if(project.versionHeadId!==ctx.expectedRevision)fail(409,"STALE_STATE");
+     const payload=ctx.material?.payload;
+     if(ctx.operation==="ingest"){
+      const j=row.state.jobs.get(payload?.jobId);
+      if(!j||j.actor!==ctx.actorRef||j.projectId!==project.projectId||!["SUCCEEDED","FAILED","CANCELLED"].includes(j.state)||project.status!=="ACTIVE"||Object.keys(payload).length!==1)fail(400,"INVALID_ARGUMENT");
+     }else if(!payload||Object.keys(payload).length)fail(400,"INVALID_ARGUMENT");
+     if(project.status==="ARCHIVED"&&project.archiveExpiresAt<=Date.now())fail(404,"NOT_FOUND");
+     if(project.pendingStorage){
+      if(project.pendingStorage.key!==ctx.key||project.pendingStorage.materialDigest!==ctx.materialDigest)fail(409,"RECONCILIATION_REQUIRED");
+      return null;
+     }
+     const intentKeys=ctx.operation==="export"?["hzexport:"+digest420([project.projectId,ctx.actorRef,ctx.material.idempotencyKey])]:(()=>{
+      const job=row.state.jobs.get(payload.jobId);
+      if(job.state!=="SUCCEEDED")return [];
+      const takeId="hztake:"+digest420({projectId:project.projectId,jobId:job.jobId,requestDigest:job.requestDigest,status:"COMPLETE"});
+      return (job.outputManifest?.artifacts??[]).map((_,i)=>"hzartifact:"+digest420([takeId,i]));
+     })();
+     project.pendingStorage={key:ctx.key,materialDigest:ctx.materialDigest,createdAt:Date.now(),context:ctx,intentKeys};
+     await save(c,row,row.state);return null;
+    });
+    if(priorResult)return priorResult;
+   }
    const external=ctx.mutation&&effects.has(ctx.domain+":"+ctx.operation)&&!(dependencies.canonicalCompute===true&&ctx.domain==="generation"&&ctx.operation==="quote");
    if(external){
     const claim=await transaction(pool,async c=>{
      const row=await lockedState(c),state=row.state;
      const record=externalOwner(state,ctx);
-     const existing=await prior(c,ctx);if(existing)return {replayed:true,result:decodeReceipt(existing,ctx)};
+     const existing=await prior(c,ctx);if(existing)return {replayed:true,result:decodeReceipt(existing,ctx,state)};
      externalPreflight(record,ctx);
      await fence(c,ctx);const id=randomUUID();
      await c.query("INSERT INTO hz_runtime_receipt(namespace,request_key,material_digest,resource_scope,state,owner) VALUES($1,$2,$3,$4,'IN_DOUBT',$5)",[ns,ctx.key,ctx.materialDigest,scope(ctx),id]);
@@ -424,13 +497,17 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    return transaction(pool,async c=>{
     const row=await lockedState(c),existing=await prior(c,ctx);
     if(owner){if(existing?.state!=="IN_DOUBT"||existing.owner!==owner)fail(409,"RECONCILIATION_REQUIRED")}
-    else{if(existing)return decodeReceipt(existing,ctx);await fence(c,ctx)}
+    else{if(existing)return decodeReceipt(existing,ctx,row.state);await fence(c,ctx)}
     const state=row.state;
+    const project=state.workspace.projects.get(ctx.resourceRef);
+    if(ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&project?.pendingStorage&&project.pendingStorage.key!==ctx.key)fail(409,"RECONCILIATION_REQUIRED");
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
     if(ctx.mutation){
-     await save(c,row,domain.snapshot());
+     if(storageEffect){const project=domain.tx.workspace.projects.get(ctx.resourceRef);if(project)delete project.pendingStorage;}
+     const snapshot=domain.snapshot();if(ctx.domain==="workspace"&&ctx.operation==="delete")await redactRevoked(c,snapshot,ctx.resourceRef,ctx.actorRef);
+     await save(c,row,snapshot);
      // A failed/partial external response is not proof that the side effect did
      // not happen. Keep its durable fence until canonical reconciliation.
      if(!owner||["OK","ACCEPTED","PENDING"].includes(result.status)){await complete(c,ctx,owner,result);if(owner)await c.query("DELETE FROM hz_runtime_effect WHERE namespace=$1 AND request_key=$2",[ns,ctx.key]);}
@@ -491,5 +568,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

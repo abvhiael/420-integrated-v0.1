@@ -67,7 +67,14 @@ export function createComputeExecutionClient420({config,authority,projection,tra
   }
   return out;
  }
- return Object.freeze({environment,discoverMusicGenerationCandidates,prepareSubmission,submitAuthorized,job,prepareCancellation,cancelAuthorized,result});
+ async function resultArtifact(expected,item){
+  const o=await job(expected);if(!success.has(o.status))fail();
+  const out=await result(expected,o,{providerId:"420ai-compute-market",providerRevision:"hz-gca-3-v1:"+graph});
+  if(!out.artifacts.some(x=>same(x,item)))fail("INTEGRITY_MISMATCH","artifact not in canonical result");
+  const bytes=await artifact({actorRef:expected.actor,aiRequestId:o.aiRequestId,computeJobId:o.computeJobId,storageRef:item.storageRef,integrity:item.integrity,maximumBytes:33554432});
+  if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>33554432||"sha256:"+createHash("sha256").update(bytes).digest("hex")!==item.integrity)fail();return bytes;
+ }
+ return Object.freeze({environment,discoverMusicGenerationCandidates,prepareSubmission,submitAuthorized,job,prepareCancellation,cancelAuthorized,result,resultArtifact});
 }
 export class CanonicalComputeGenerationProvider420 extends ComputeMarketGenerationProvider420{
  constructor({computeClient,config,computeGraphHash,context,maximumPrice,authorizeIntent=async()=>fail("PROVIDER_REJECTED","Wallet authority required"),now=Date.now}){
@@ -131,6 +138,7 @@ export class CanonicalComputeGenerationProvider420 extends ComputeMarketGenerati
   // A local timeout is not a canonical expiry/refund. Funded jobs remain
   // observable until real terminal evidence, including residual refunds.
   if(success.has(o.status)){
+   if(job.privateRevoked===true){next.state="SUCCEEDED";next.outputManifest=null;next.lastError=null;return next;}
    if(job.request.referenceAudio&&generation.verifyReferenceRights({actor:job.actor,proof:job.rightsProof,scope:"GENERATION_REFERENCE",action:"RESULT",resource:job.request.referenceAudio.sourceRecordingId,storageRef:job.request.referenceAudio.storageRef,authorizationRef:job.request.referenceAudio.authorizationRef,requestDigest:job.requestDigest,jobId:job.jobId,at:now})!==true){next.state="FAILED";next.outputManifest=null;next.lastError={code:"REFERENCE_AUDIO_NOT_AUTHORIZED",retryable:false};return next}
    try{next.outputManifest=await this.compute.result(binding.expected,o,this);next.state="SUCCEEDED";next.lastError=null}catch(e){next.state="FAILED";next.outputManifest=null;next.lastError={code:e.code??"PROVIDER_UNAVAILABLE",retryable:false,providerCode:"RESULT_UNAVAILABLE_OR_UNVERIFIED"};next.executionEvidence={...next.executionEvidence,resultVerificationPending:true};}
   }else if(o.status==="CANCELLED"||failure.has(o.status)){
@@ -151,7 +159,7 @@ export function bindComputeDomain420(config,bindings,client,graph,maximumPrice){
  const deps=bindings.domainDependencies,resolve=async req=>new CanonicalComputeGenerationProvider420({computeClient:client,config,computeGraphHash:graph,context:req,maximumPrice});
  const prefix=JSON.stringify([String(config.chainId),graph,"hz-gca-3-v1"])+":";
  const check=fn(bindings,"checkDependencies");
- return Object.freeze({...bindings,checkDependencies:async c=>await check(c)===true&&(await client.environment()).computeGraphHash===graph,domainDependencies:Object.freeze({...deps,canonicalCompute:true,resolveGenerationProvider:resolve,
+ return Object.freeze({...bindings,checkDependencies:async c=>await check(c)===true&&(await client.environment()).computeGraphHash===graph,domainDependencies:Object.freeze({...deps,canonicalCompute:true,resolveGenerationProvider:resolve,loadGenerationArtifact:async(job,item,expected)=>{if(job.actor!==expected.actor||job.requestDigest!==expected.requestDigest)fail();return client.resultArtifact(expected,item)},
   async recoverComputeEffect(ctx,state){
    const job=state.jobs.get(ctx.resourceRef);if(!job||job.actor!==ctx.actorRef||!job.quote||!job.provider)return null;
    const provider=await resolve({job,operation:ctx.operation});let expected,oldBinding;

@@ -7,8 +7,10 @@ const failure=(status,code)=>Object.assign(Error(code),{status,code});
 const token=s=>typeof s==="string"&&/^[A-Za-z0-9._:-]{1,128}$/.test(s);
 const own=(o,k)=>Object.hasOwn(o,k);
 const routes=Object.freeze([
- ["generation","getStatus",false,false],["generation","create",false,true],["generation","quote",false,true],["generation","submit",false,true],["generation","cancel",false,true],
+ ["generation","getStatus",false,false],["generation","models",false,false],["generation","create",false,true],["generation","quote",false,true],["generation","submit",false,true],["generation","cancel",false,true],
  ["workspace","list",false,false],["workspace","get",false,false],["workspace","create",false,true],["workspace","update",false,true],
+ ...["jobs","artifact","readExport"].map(o=>["workspace",o,false,false]),
+ ...["ingest","select","favorite","save","restoreVersion","export","archive","restore","delete"].map(o=>["workspace",o,false,true]),
  ["publication","publish",false,true],["community","readPlaylist",false,false],["community","follow",false,true],["community","favorite",false,true],
  ["charts","discover",true,false],["charts","snapshot",false,false],["awards","nominate",false,true],["awards","vote",false,true]
 ].map(Object.freeze));
@@ -83,6 +85,10 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    }
    const route=routes.find(([d,o])=>path==="/v1/"+d+"/"+o);
    if(!route)throw failure(404,"NOT_FOUND");
+   if(req.headers.origin&&config.webOrigin===req.headers.origin){
+    res.setHeader("Access-Control-Allow-Origin",config.webOrigin);res.setHeader("Vary","Origin");
+    if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Authorization, Content-Type","Cache-Control":"no-store"});return res.end()}
+   }else if(req.method==="OPTIONS")throw failure(403,"FORBIDDEN");
    if(req.method!=="POST")throw failure(405,"NOT_SUPPORTED");
    const [domain,operation,publicRead,mutation]=route;
    const input=await body(req);requestId=token(input.requestId)?input.requestId:null;

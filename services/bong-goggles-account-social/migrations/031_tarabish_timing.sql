@@ -21,14 +21,9 @@ ALTER TABLE bg_account_social.classic_rooms
    )
    OR (game_id = 'rollin-stoned' AND seat_count BETWEEN 2 AND 4 AND format IN ('classic','double','triple','deluxe'))
    OR (game_id = 'go-fish' AND seat_count BETWEEN 2 AND 4 AND format IN ('best-of-1','best-of-3','best-of-5'))
-   OR (game_id = 'go' AND seat_count = 2 AND format ~ '^handicap-[2-9]
- );
-
-ALTER TABLE bg_account_social.classic_sessions DROP CONSTRAINT IF EXISTS classic_sessions_active_state_check;
-ALTER TABLE bg_account_social.classic_sessions ADD CONSTRAINT classic_sessions_active_state_check CHECK ((status='active' AND turn_seat IS NOT NULL AND (turn_deadline IS NOT NULL OR game_id IN ('chess','scrabble','checkers','go','tarabish')) AND finished_reason IS NULL AND winner_seat IS NULL) OR (status<>'active' AND turn_seat IS NULL AND turn_deadline IS NULL AND finished_reason IS NOT NULL));
-)
+   OR (game_id = 'go' AND seat_count = 2 AND format ~ '^handicap-[2-9]$')
    OR (game_id = 'tarabish' AND seat_count = 4 AND format IN ('untimed','timed-120','timed-300'))
  );
 
 ALTER TABLE bg_account_social.classic_sessions DROP CONSTRAINT IF EXISTS classic_sessions_active_state_check;
-ALTER TABLE bg_account_social.classic_sessions ADD CONSTRAINT classic_sessions_active_state_check CHECK ((status='active' AND turn_seat IS NOT NULL AND (turn_deadline IS NOT NULL OR game_id IN ('chess','scrabble','checkers','go')) AND finished_reason IS NULL AND winner_seat IS NULL) OR (status<>'active' AND turn_seat IS NULL AND turn_deadline IS NULL AND finished_reason IS NOT NULL));
+ALTER TABLE bg_account_social.classic_sessions ADD CONSTRAINT classic_sessions_active_state_check CHECK ((status='active' AND turn_seat IS NOT NULL AND (turn_deadline IS NOT NULL OR game_id IN ('chess','scrabble','checkers','go','tarabish')) AND finished_reason IS NULL AND winner_seat IS NULL) OR (status<>'active' AND turn_seat IS NULL AND turn_deadline IS NULL AND finished_reason IS NOT NULL));

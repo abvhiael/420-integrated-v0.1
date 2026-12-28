@@ -1,0 +1,78 @@
+name: HZ-R09 immutable qualification evidence archival
+on:
+  push:
+    branches: [ci/hz-r09-native-archive]
+    paths: ['.github/workflows/hz-r09-native-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Independently verify and archive exact artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, subprocess, zipfile
+          repo=os.environ["REPO"]
+          branch="qualification/hz-r09-native-evidence"
+          parent="b537b43913b8695e75a50047f2b6e201538342b4"
+          expected=[{"source":"d766bdf19c1b45e85938a730b332129bd03ca03b","run":52344200308,"artifact":18071431146,"sha256":"9f6e3955bfcd5f768033b43f858b489b49afa38899d24ca66e4bd917533e2ee0","kind":"initial-failure"},{"source":"b537b43913b8695e75a50047f2b6e201538342b4","run":52348082456,"artifact":18071198831,"sha256":"fc4ad03aad6e5a8f67e57bf7d59c4357055f3d130073800352b4020e1712d3b0","kind":"native-pass"},{"source":"fae826f987a3162ece88b25c3b7ddab7ed97d355","run":52350721872,"artifact":18072618376,"sha256":"5bf2f97f3f3e8565d56d3f91c86f24a099a06061d514532c4502f63874b5ad7d","kind":"settlement-pass"}]
+          def api(path,method="GET",payload=None,raw=False):
+              args=["gh","api","--method",method,"repos/"+repo+path]
+              kwargs={}
+              if payload is not None:
+                  args+=["--input","-"]
+                  kwargs["input"]=json.dumps(payload).encode()
+              result=subprocess.check_output(args,**kwargs)
+              return result if raw else json.loads(result)
+          def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
+          tree=api("/git/commits/"+parent)["tree"]["sha"]
+          elements=[]
+          for item in expected:
+              meta=api("/actions/artifacts/"+str(item["artifact"]))
+              assert meta["workflow_run"]["head_sha"]==item["source"] and meta["workflow_run"]["id"]==item["run"]
+              data=api("/actions/artifacts/"+str(item["artifact"])+"/zip",raw=True)
+              assert hashlib.sha256(data).hexdigest()==item["sha256"]
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.read("source-sha.txt").decode().strip()==item["source"]
+                  checks=z.read("SHA256SUMS").decode().splitlines()
+                  assert len(checks)>0
+                  checked=set()
+                  for line in checks:
+                      h,n=line.split(maxsplit=1)
+                      n=n.removeprefix("./")
+                      assert n not in checked and hashlib.sha256(z.read(n)).hexdigest()==h
+                      checked.add(n)
+                  assert checked==set(n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS")
+                  if item["kind"]=="native-pass":
+                      log=z.read("native.txt").decode()
+                      for phase in ("actual contract deployment and role-scoped test participants","native Wallet consent, finalized funding, cancellation and original payer refund","interrupted native submission reconciles independently without duplicate funding"):
+                          assert "PASS "+phase in log
+                  if item["kind"]=="settlement-pass":
+                      log=z.read("settlement-reference.txt").decode()
+                      assert "[PASS] testE2ERealFundedVerifiedSettledAndResidualRefundTranscript(" in log
+                      assert "1 passed; 0 failed; 0 skipped" in log
+                  item["verifiedInternalChecksums"]=len(checks)
+              stored=api("/git/blobs","POST",{"encoding":"base64","content":base64.b64encode(data).decode()})
+              assert stored["sha"]==blob(data)
+              item["gitBlob"]=stored["sha"]
+              p="qualification/hz-r09-native-archive/"+item["source"]+"/"
+              elements.extend([{"path":p+"original.zip","mode":"100644","type":"blob","sha":stored["sha"]},{"path":p+"summary.json","mode":"100644","type":"blob","content":json.dumps(item,indent=2)+"\n"},{"path":p+"SHA256SUMS","mode":"100644","type":"blob","content":item["sha256"]+"  original.zip\n"}])
+          newtree=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
+          commit=api("/git/commits","POST",{"message":"Archive HZ-R09 qualification evidence [skip ci]","tree":newtree,"parents":[parent]})["sha"]
+          assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
+          assert api("/git/refs/heads/"+branch,"PATCH",{"sha":commit,"force":False})["object"]["sha"]==commit
+          for item in expected:
+              p="qualification/hz-r09-native-archive/"+item["source"]+"/original.zip"
+              got=api("/contents/"+p+"?ref="+commit)
+              raw=base64.b64decode(got["content"])
+              assert got["sha"]==item["gitBlob"] and blob(raw)==item["gitBlob"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              print("READBACK",item["run"],item["sha256"],item["gitBlob"])
+          print("ARCHIVE_COMMIT",commit)
+          PY

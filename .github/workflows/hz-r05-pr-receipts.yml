@@ -1,0 +1,85 @@
+name: HZ-R05 retain exact integration receipts only
+on:
+  push:
+    branches: ['qualification/hz-r05-economics']
+    paths: ['.github/workflows/hz-r05-pr-receipts.yml']
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Seal and independently verify all integration receipts
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="78ed202a0fe428fbab61f5d8fb243382c6ff17ec"
+          head="e51471a7c61e4b045ef37c50b8ef1fbed2a69b86"
+          prefix="qualification/"+candidate+"/integration/"+head+"/"
+          ids=[52198897729,52198898025,52198897726,52198897775,52198897763,52198897973,52198897723,52198898050,52198898037,52198897823,52198897937,52198897755,52198897851,52198898047]
+          extra=[52198737105,52198888467]
+          prior=[52198592684,52197653041]
+          def api(path,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+path]
+              if raw:args+=["--allow-escape-sequences"]
+              if data is not None:args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,indent=2,sort_keys=True)+"\n").encode()
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          pr=api("pulls/1869")
+          assert pr["head"]["sha"]==head
+          payload={"pull-request.json":jb(pr)}
+          skips=scope=0
+          for rid in ids+extra+prior:
+              r=api("actions/runs/"+str(rid))
+              assert r["status"]=="completed",rid
+              assert r["conclusion"]==("failure" if rid in prior else "success"),rid
+              if rid in ids:assert r["head_sha"]==head and r["event"]=="pull_request",rid
+              jobs=api("actions/runs/"+str(rid)+"/jobs?per_page=100")
+              assert jobs["total_count"]==len(jobs["jobs"])
+              payload[f"{rid}/run.json"]=jb(r)
+              payload[f"{rid}/jobs.json"]=jb(jobs)
+              for j in jobs["jobs"]:
+                  if rid not in prior:assert j["conclusion"] in ("success","skipped"),j["name"]
+                  if j["conclusion"]=="skipped":
+                      if rid in ids:skips+=1
+                      continue
+                  log=api("actions/jobs/"+str(j["id"])+"/logs",raw=True)
+                  assert log
+                  payload[f"{rid}/job-{j['id']}.log"]=log
+                  if rid in ids and (j["name"].startswith("hz-r02-scope") or j["name"].startswith("grow-r10-scope")):
+                      assert ("Verified exact HZ-R05 integration scope "+head).encode() in log
+                      scope+=1
+          assert scope==13 and skips==179,(scope,skips)
+          payload["integration-summary.json"]=jb({"qualifiedSource":candidate,"integrationHead":head,"pr":1869,"scopeReceipts":scope,"skippedOriginalJobs":skips,"successfulPrWorkflows":len(ids),"creativeIndexerEvidenceReused":True,"resourceFunctionalJobsExecuted":0,"preflightRun":extra[0],"pushScopeRun":extra[1],"priorCorrectedWorkflowFailures":prior})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          assert parent=="c04d8aa14c9dd2814b87ab55ac1974926b81c4da"
+          base=api("git/commits/"+parent)["tree"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":base,"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"Retain exact HZ-R05 integration receipts "+head,"tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate,"integration",head):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api("git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob":yield name,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("SCOPE_RECEIPTS="+str(scope))
+          print("SKIPPED_ORIGINAL_JOBS="+str(skips))
+          PY

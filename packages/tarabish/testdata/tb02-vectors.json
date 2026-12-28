@@ -1335,30 +1335,30 @@
     {
       "scores": [
         430,
-        430
+        432
       ],
       "award": [
-        81,
-        81
+        82,
+        80
       ],
       "expected": [
-        511,
-        511
+        512,
+        512
       ],
       "winner": null
     },
     {
       "scores": [
-        511,
-        511
+        512,
+        512
       ],
       "award": [
         0,
         162
       ],
       "expected": [
-        511,
-        673
+        512,
+        674
       ],
       "winner": 1
     },
@@ -1454,5 +1454,659 @@
     "abandoned": {
       "completedDealVisibleToParticipants": false
     }
-  }
+  },
+  "fullHands": [
+    {
+      "id": "nine-tricks-no-meld",
+      "dealer": 3,
+      "trump": "H",
+      "callerSeat": 0,
+      "bids": [
+        {
+          "seat": 0,
+          "type": "call",
+          "suit": "H"
+        }
+      ],
+      "tricks": [
+        {
+          "number": 1,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "C6"
+            },
+            {
+              "seat": 1,
+              "card": "C9"
+            },
+            {
+              "seat": 2,
+              "card": "CQ"
+            },
+            {
+              "seat": 3,
+              "card": "H9"
+            }
+          ],
+          "winner": 3,
+          "points": 17
+        },
+        {
+          "number": 2,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D6"
+            },
+            {
+              "seat": 0,
+              "card": "D9"
+            },
+            {
+              "seat": 1,
+              "card": "DQ"
+            },
+            {
+              "seat": 2,
+              "card": "H6"
+            }
+          ],
+          "winner": 2,
+          "points": 3
+        },
+        {
+          "number": 3,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "CK"
+            },
+            {
+              "seat": 3,
+              "card": "H10"
+            },
+            {
+              "seat": 0,
+              "card": "C7"
+            },
+            {
+              "seat": 1,
+              "card": "C10"
+            }
+          ],
+          "winner": 3,
+          "points": 24
+        },
+        {
+          "number": 4,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D7"
+            },
+            {
+              "seat": 0,
+              "card": "D10"
+            },
+            {
+              "seat": 1,
+              "card": "DK"
+            },
+            {
+              "seat": 2,
+              "card": "H7"
+            }
+          ],
+          "winner": 2,
+          "points": 14
+        },
+        {
+          "number": 5,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "CA"
+            },
+            {
+              "seat": 3,
+              "card": "HJ"
+            },
+            {
+              "seat": 0,
+              "card": "C8"
+            },
+            {
+              "seat": 1,
+              "card": "CJ"
+            }
+          ],
+          "winner": 3,
+          "points": 33
+        },
+        {
+          "number": 6,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D8"
+            },
+            {
+              "seat": 0,
+              "card": "DJ"
+            },
+            {
+              "seat": 1,
+              "card": "DA"
+            },
+            {
+              "seat": 2,
+              "card": "H8"
+            }
+          ],
+          "winner": 2,
+          "points": 13
+        },
+        {
+          "number": 7,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "S9"
+            },
+            {
+              "seat": 3,
+              "card": "SQ"
+            },
+            {
+              "seat": 0,
+              "card": "HQ"
+            },
+            {
+              "seat": 1,
+              "card": "S6"
+            }
+          ],
+          "winner": 0,
+          "points": 6
+        },
+        {
+          "number": 8,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "HK"
+            },
+            {
+              "seat": 1,
+              "card": "S7"
+            },
+            {
+              "seat": 2,
+              "card": "S10"
+            },
+            {
+              "seat": 3,
+              "card": "SK"
+            }
+          ],
+          "winner": 0,
+          "points": 18
+        },
+        {
+          "number": 9,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "HA"
+            },
+            {
+              "seat": 1,
+              "card": "S8"
+            },
+            {
+              "seat": 2,
+              "card": "SJ"
+            },
+            {
+              "seat": 3,
+              "card": "SA"
+            }
+          ],
+          "winner": 0,
+          "points": 34
+        }
+      ],
+      "expected": {
+        "trickPoints": [
+          88,
+          74
+        ],
+        "runs": [
+          0,
+          0
+        ],
+        "bella": [
+          0,
+          0
+        ],
+        "raw": [
+          88,
+          74
+        ],
+        "award": [
+          88,
+          74
+        ],
+        "outcome": "made",
+        "nextDealer": 0
+      }
+    },
+    {
+      "id": "nine-tricks-four-way-run-and-bella",
+      "dealer": 3,
+      "trump": "H",
+      "callerSeat": 0,
+      "bids": [
+        {
+          "seat": 0,
+          "type": "call",
+          "suit": "H"
+        }
+      ],
+      "tricks": [
+        {
+          "number": 1,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "C6",
+              "announceRun": true
+            },
+            {
+              "seat": 1,
+              "card": "C9",
+              "announceRun": true
+            },
+            {
+              "seat": 2,
+              "card": "CQ",
+              "announceRun": true
+            },
+            {
+              "seat": 3,
+              "card": "H9",
+              "announceRun": true
+            }
+          ],
+          "winner": 3,
+          "points": 17
+        },
+        {
+          "number": 2,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D6",
+              "runs": [
+                [
+                  "D6",
+                  "D7",
+                  "D8"
+                ],
+                [
+                  "H9",
+                  "H10",
+                  "HJ"
+                ],
+                [
+                  "SQ",
+                  "SK",
+                  "SA"
+                ]
+              ]
+            },
+            {
+              "seat": 0,
+              "card": "D9",
+              "runs": [
+                [
+                  "C6",
+                  "C7",
+                  "C8"
+                ],
+                [
+                  "D9",
+                  "D10",
+                  "DJ"
+                ],
+                [
+                  "HQ",
+                  "HK",
+                  "HA"
+                ]
+              ],
+              "bella": true
+            },
+            {
+              "seat": 1,
+              "card": "DQ",
+              "runs": [
+                [
+                  "C9",
+                  "C10",
+                  "CJ"
+                ],
+                [
+                  "DQ",
+                  "DK",
+                  "DA"
+                ],
+                [
+                  "S6",
+                  "S7",
+                  "S8"
+                ]
+              ]
+            },
+            {
+              "seat": 2,
+              "card": "H6",
+              "runs": [
+                [
+                  "CQ",
+                  "CK",
+                  "CA"
+                ],
+                [
+                  "H6",
+                  "H7",
+                  "H8"
+                ],
+                [
+                  "S9",
+                  "S10",
+                  "SJ"
+                ]
+              ]
+            }
+          ],
+          "winner": 2,
+          "points": 3
+        },
+        {
+          "number": 3,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "CK"
+            },
+            {
+              "seat": 3,
+              "card": "H10"
+            },
+            {
+              "seat": 0,
+              "card": "C7"
+            },
+            {
+              "seat": 1,
+              "card": "C10"
+            }
+          ],
+          "winner": 3,
+          "points": 24
+        },
+        {
+          "number": 4,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D7"
+            },
+            {
+              "seat": 0,
+              "card": "D10"
+            },
+            {
+              "seat": 1,
+              "card": "DK"
+            },
+            {
+              "seat": 2,
+              "card": "H7"
+            }
+          ],
+          "winner": 2,
+          "points": 14
+        },
+        {
+          "number": 5,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "CA"
+            },
+            {
+              "seat": 3,
+              "card": "HJ"
+            },
+            {
+              "seat": 0,
+              "card": "C8"
+            },
+            {
+              "seat": 1,
+              "card": "CJ"
+            }
+          ],
+          "winner": 3,
+          "points": 33
+        },
+        {
+          "number": 6,
+          "lead": 3,
+          "plays": [
+            {
+              "seat": 3,
+              "card": "D8"
+            },
+            {
+              "seat": 0,
+              "card": "DJ"
+            },
+            {
+              "seat": 1,
+              "card": "DA"
+            },
+            {
+              "seat": 2,
+              "card": "H8"
+            }
+          ],
+          "winner": 2,
+          "points": 13
+        },
+        {
+          "number": 7,
+          "lead": 2,
+          "plays": [
+            {
+              "seat": 2,
+              "card": "S9"
+            },
+            {
+              "seat": 3,
+              "card": "SQ"
+            },
+            {
+              "seat": 0,
+              "card": "HQ"
+            },
+            {
+              "seat": 1,
+              "card": "S6"
+            }
+          ],
+          "winner": 0,
+          "points": 6
+        },
+        {
+          "number": 8,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "HK"
+            },
+            {
+              "seat": 1,
+              "card": "S7"
+            },
+            {
+              "seat": 2,
+              "card": "S10"
+            },
+            {
+              "seat": 3,
+              "card": "SK"
+            }
+          ],
+          "winner": 0,
+          "points": 18
+        },
+        {
+          "number": 9,
+          "lead": 0,
+          "plays": [
+            {
+              "seat": 0,
+              "card": "HA"
+            },
+            {
+              "seat": 1,
+              "card": "S8"
+            },
+            {
+              "seat": 2,
+              "card": "SJ"
+            },
+            {
+              "seat": 3,
+              "card": "SA"
+            }
+          ],
+          "winner": 0,
+          "points": 34
+        }
+      ],
+      "expected": {
+        "trickPoints": [
+          88,
+          74
+        ],
+        "runWinner": 0,
+        "runs": [
+          60,
+          0
+        ],
+        "bella": [
+          20,
+          0
+        ],
+        "raw": [
+          168,
+          74
+        ],
+        "award": [
+          168,
+          74
+        ],
+        "outcome": "made",
+        "nextDealer": 0
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "bidding",
+      "command": "pass",
+      "condition": "pass-allowed-and-fewer-than-four",
+      "to": "bidding"
+    },
+    {
+      "from": "bidding",
+      "command": "pass",
+      "condition": "fourth-pass-allowed",
+      "to": "redeal_pending"
+    },
+    {
+      "from": "bidding",
+      "command": "call",
+      "condition": "valid-suit",
+      "to": "playing"
+    },
+    {
+      "from": "playing",
+      "command": "play",
+      "condition": "fewer-than-four-plays",
+      "to": "playing"
+    },
+    {
+      "from": "playing",
+      "command": "play",
+      "condition": "fourth-play",
+      "to": "trick_complete"
+    },
+    {
+      "from": "trick_complete",
+      "command": "advance_trick",
+      "condition": "trick-number-below-nine",
+      "to": "playing"
+    },
+    {
+      "from": "trick_complete",
+      "command": "advance_trick",
+      "condition": "ninth-trick-no-match-winner",
+      "to": "hand_complete"
+    },
+    {
+      "from": "trick_complete",
+      "command": "advance_trick",
+      "condition": "ninth-trick-match-winner",
+      "to": "match_complete"
+    },
+    {
+      "from": "hand_complete",
+      "command": "advance_hand",
+      "condition": "fresh-valid-deck",
+      "to": "bidding"
+    },
+    {
+      "from": "redeal_pending",
+      "command": "advance_hand",
+      "condition": "fresh-valid-deck",
+      "to": "bidding"
+    },
+    {
+      "from": "playing",
+      "command": "abandon",
+      "condition": "authorized-lifecycle",
+      "to": "abandoned"
+    }
+  ]
 }

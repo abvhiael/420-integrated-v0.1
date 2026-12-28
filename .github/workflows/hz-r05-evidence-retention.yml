@@ -1,0 +1,82 @@
+name: HZ-R05 retain 51 passing tests only
+on:
+  push:
+    branches: ['qualification/hz-r05-economics']
+    paths: ['.github/workflows/hz-r05-evidence-retention.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Seal and independently verify retained qualification
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib,zipfile,io
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="78ed202a0fe428fbab61f5d8fb243382c6ff17ec"
+          def api(p,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+p]
+              if data is not None:args+=["--input","-"]
+              if raw:args+=["--allow-escape-sequences"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,sort_keys=True,indent=2)+"\n").encode()
+          def digest(v):return hashlib.sha256(v).hexdigest()
+          payload={}
+          specs=[("initial",52193347467,18010240117,"6ec345befa2edee283373ec3dd858bf2d5117328"),("corrected",52193702563,18009678127,"6687b5446405affe6c2e666309e7872a819490b2")]
+          for name,rid,aid,source in specs:
+              run=api(f"actions/runs/{rid}")
+              artifact=api(f"actions/artifacts/{aid}")
+              jobs=api(f"actions/runs/{rid}/jobs?per_page=100")
+              assert run["status"]=="completed" and artifact["workflow_run"]["id"]==rid
+              z=api(f"actions/artifacts/{aid}/zip",raw=True)
+              assert "sha256:"+digest(z)==artifact["digest"]
+              with zipfile.ZipFile(io.BytesIO(z)) as f:
+                  files={k:f.read(k) for k in f.namelist() if not k.endswith("/")}
+              assert files["SOURCE"].decode().strip()==source
+              checked=set()
+              for line in files["SHA256SUMS"].decode().splitlines():
+                  h,k=line.split(maxsplit=1);k=k.lstrip("*").removeprefix("./")
+                  assert digest(files[k])==h,(name,k)
+                  checked.add(k)
+              assert checked==set(files)-{"SHA256SUMS"}
+              for k,v in files.items():payload[f"{name}/extracted/{k}"]=v
+              payload[f"{name}/artifact.zip"]=z
+              payload[f"{name}/artifact.json"]=jb(artifact)
+              payload[f"{name}/run.json"]=jb(run)
+              payload[f"{name}/jobs.json"]=jb(jobs)
+              for j in jobs["jobs"]:
+                  payload[f"{name}/job-{j['id']}.log"]=api(f"actions/jobs/{j['id']}/logs",raw=True)
+          assert b"44 tests passed, 1 failed" in payload["corrected/extracted/contracts-tests.log"]
+          assert b"# pass 7" in payload["corrected/extracted/postgres-tests.log"]
+          diff=api("compare/"+specs[1][3]+"..."+candidate)
+          assert diff["merge_base_commit"]["sha"]==specs[1][3]
+          assert len(diff["files"])==1 and diff["files"][0]["filename"]=="contracts/test/CreativeKernelAcceptance420.t.sol"
+          payload["source-correspondence.json"]=jb(diff)
+          payload["summary.json"]=jb({"candidate":candidate,"retainedSolidityPassed":44,"retainedPostgresPassed":7,"acceptanceSuiteDiscoveryFailure":True,"finalAcceptancePending":True})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          prefix="qualification/"+candidate+"/retained/"
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":api("git/commits/"+parent)["tree"]["sha"],"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"HZ-R05 retain 51 passing tests and discovery failure evidence","tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate,"retained"):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(t,p=""):
+              for e in api("git/trees/"+t)["tree"]:
+                  n=p+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],n+"/")
+                  elif e["type"]=="blob":yield n,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          PY

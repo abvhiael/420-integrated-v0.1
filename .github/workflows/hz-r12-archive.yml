@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r12-retained"
-          parent="dd6ace0c4e7ddcf444b6af7e8772e14e633005af"
-          source="b9b9976adc0e5eae02e2d3d9ed450629a571ce18"
-          runid=52395820618
-          artifactid=18091683695
-          expected="bd5d4d702c56ecf5be538ba1264724f930daf0dc8561aa028e410d58a2715079"
+          parent="363fa0422f5e1b1896508df508750786426245a9"
+          source="c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c"
+          runid=52396790284
+          artifactid=18091468317
+          expected="e60e3e8d14f6eacab08376e27cd93b80c34a77905d304bf877029a4778c5c7ac"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -49,10 +49,6 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              for name,n in [("core.txt",11),("routes.txt",4),("postgres.txt",1)]:
-                  log=z.read(name).decode()
-                  assert f"# pass {n}\n" in log and "# fail 0\n" in log
-              assert "R12 persistent account-scoped writes, visibility, moderation/appeals and current projection policy verified" in z.read("postgres.txt").decode()
               assert "# fail 1\n" in z.read("browser.txt").decode()
               assert "page.waitForFunction: Timeout" in z.read("browser.txt").decode()
               sums=z.read("SHA256SUMS")
@@ -66,7 +62,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":16,"failed":1,"scope":"Eleven affected community/projection regressions, four route and authorization regressions and real PostgreSQL authenticated community/moderation integration passed. Chromium exposed a pending-operation UI race and is not accepted.","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":0,"failed":1,"scope":"Superseded browser-only corrective attempt; playlist renderer re-enabled controls before request completion. Retained backend results unaffected.","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R12: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -78,5 +74,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",16,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",0,"CHECKSUMS",len(checks))
           PY

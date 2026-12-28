@@ -6,10 +6,12 @@ COPY --chown=node:node hz/generate/package.json hz/generate/package.json
 COPY --chown=node:node hz/playback/src/ hz/playback/src/
 COPY --chown=node:node hz/config/gca-api-interface-contracts-v1.json hz/config/gca-api-interface-contracts-v1.json
 COPY --chown=node:node hz/service/package.json hz/service/package.json
+COPY --chown=node:node hz/service/package-lock.json hz/service/package-lock.json
+COPY --chown=node:node hz/service/sql/ hz/service/sql/
 COPY --chown=node:node hz/service/src/ hz/service/src/
 COPY --chown=node:node contracts/config/predeploy/ProtocolRegistry-predeploy-state.json contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
 WORKDIR /app/hz/service
-RUN npm run build
+RUN npm ci --omit=dev --ignore-scripts && npm run build
 USER node
 ENV NODE_ENV=production HZ_ENV=production
 EXPOSE 8080

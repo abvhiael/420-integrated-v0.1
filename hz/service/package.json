@@ -7,9 +7,13 @@
     "node": ">=22 <23"
   },
   "scripts": {
-    "build": "node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs && node --check src/registry.mjs && node --check src/domains.mjs",
+    "build": "node --check src/config.mjs && node --check src/host.mjs && node --check src/start.mjs && node --check src/registry.mjs && node --check src/domains.mjs && node --check src/postgres-runtime.mjs && node --check src/migrate.mjs",
     "start": "node src/start.mjs",
     "test": "node --test test/*.test.mjs",
-    "qualify": "npm run build && npm test"
+    "qualify": "npm run build && npm test",
+    "migrate": "node src/migrate.mjs"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
   }
 }

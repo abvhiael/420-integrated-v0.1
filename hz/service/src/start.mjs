@@ -1,12 +1,13 @@
 import {readConfig,loadBindings} from "./config.mjs";
 import {bindProductionRegistry,registryOptions} from "./registry.mjs";
 import {bindProductionDomains} from "./domains.mjs";
+import {bindPostgresRuntime420} from "./postgres-runtime.mjs";
 import {createHost420} from "./host.mjs";
 let host;
 try{
  const config=readConfig(process.env);
  if(config.production)registryOptions(config,process.env);
- const bindings=bindProductionDomains(config,bindProductionRegistry(config,await loadBindings(config),process.env));
+ const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,await loadBindings(config),process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();
  console.log("420Hz service listening");

@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import pg from "pg";
+import {randomBytes,randomUUID} from "node:crypto";
+import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions} from "../src/postgres-runtime.mjs";
+import {composeProductionDomains420,authorizationDigest} from "../src/domains.mjs";
+import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
+import {AwardsDomain420} from "../../generate/src/awards.js";
+import {digest420} from "../../generate/src/schema.js";
+const url=process.env.HZ_TEST_DATABASE_URL;
+if(!url)throw Error("real PostgreSQL qualification database required");
+const pool=new pg.Pool({connectionString:url,max:6,connectionTimeoutMillis:3000});
+test.after(async()=>{await pool.end()});
+const yes=()=>true,denied=()=>{throw Error("canonical effect deliberately unavailable in qualification")};
+function deps(){
+ const privateStorage={get:denied,put:denied,delete:denied,has:()=>false};
+ const creativeKernel=Object.fromEntries(["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"].map(k=>[k,denied]));
+ return {privateStorage,creativeKernel,checkReady:async()=>true,resolveGenerationProvider:denied,preparePublication:denied,resolveChartCheckpoint:denied};
+}
+function surfaces(){
+ return createProductionSurfaces420({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:id=>({id,status:"ACTIVE",visibility:"PUBLIC"}),recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
+}
+async function fixture({initialize=true}={}){
+ const config={production:true,chainId:420,networkId:"qualification",serviceId:"hz:"+randomUUID()},key=randomBytes(32),dependencies=deps(),s=surfaces();
+ const make=(overrides={})=>createPostgresDomainRuntime420({pool,config,key,dependencies,...overrides});
+ if(initialize)await migrateRuntime420({pool,config,key});
+ const route=(runtime,i)=>composeProductionDomains420({config,runtime,surfaces:s})[i.domain][i.operation]({input:i,actor:{actorRef:i.actorRef,authorized:true,audience:config.serviceId,authorizationRef:"wallet-proof",expiresAt:Date.now()+60000,materialDigest:authorizationDigest(i,config),communitySession:{accountRef:i.actorRef,verified:true,scope:"420hz:community:write",domain:"420hz",expiresAt:Date.now()+60000}}});
+ return {config,key,make,route,s,dependencies,ns:runtimeNamespace(config)};
+}
+const input=(domain,operation,resourceRef,payload={},more={})=>({domain,operation,resourceRef,payload,actorRef:"alice",idempotencyKey:"idem",...more});
+test("migration and exact network namespace are required; wrong key fails closed",async()=>{
+ const f=await fixture({initialize:false}),r=f.make();assert.equal(await r.checkReady(f.config),false);
+ await migrateRuntime420({pool,config:f.config,key:f.key});await migrateRuntime420({pool,config:f.config,key:f.key});
+ assert.equal(await r.checkReady(f.config),true);
+ assert.equal(await f.make({key:randomBytes(32)}).checkReady(f.config),false);
+ assert.equal(await r.checkReady({...f.config,networkId:"other"}),false);
+ assert.throws(()=>postgresOptions({HZ_DATABASE_URL:"postgresql://u:p@host/db?sslmode=disable",HZ_STATE_KEY:f.key.toString("hex")}),/INVALID_CONFIG/);
+ assert.throws(()=>postgresOptions({HZ_DATABASE_URL:"postgresql://u:p@host/db",HZ_STATE_KEY:"0".repeat(64)}),/INVALID_CONFIG/);
+});
+test("actual workspace and generation coordinators persist across independent pools and concurrent requests",async()=>{
+ const f=await fixture(),r=f.make(),pool2=new pg.Pool({connectionString:url,max:3}),r2=f.make({pool:pool2});
+ try{
+  const create=input("workspace","create","alice",{title:"private-unreleased-title",lyricsDraft:"private-lyrics"}),[a,b]=await Promise.all([f.route(r,create),f.route(r2,create)]);
+  assert.equal(a.data.projectId,b.data.projectId);
+  await assert.rejects(f.route(r2,{...create,payload:{title:"different"}}),/REPLAY_DETECTED/);
+  const p=a.data,update=input("workspace","update",p.projectId,{title:"updated"},{expectedRevision:p.versionHeadId,idempotencyKey:"u"});
+  const updates=await Promise.allSettled([f.route(r,update),f.route(r2,{...update,idempotencyKey:"other",payload:{title:"competing"}})]);
+  assert.equal(updates.filter(x=>x.status==="fulfilled").length,1);assert.equal(updates.filter(x=>x.status==="rejected").length,1);
+  assert.match(updates.find(x=>x.status==="rejected").reason.message,/STALE_STATE/);
+  const read=input("workspace","get",p.projectId);
+  assert.ok(["updated","competing"].includes((await f.route(r2,read)).data.title));
+  await assert.rejects(f.route(r2,{...read,actorRef:"bob"}));
+  const createJob=input("generation","create",p.projectId,{request:{prompt:"private-generation-prompt"}},{idempotencyKey:"job"});
+  const job=(await f.route(r,createJob)).data;assert.equal((await f.route(r2,input("generation","getStatus",job.jobId))).data.jobId,job.jobId);
+  const row=(await pool.query("SELECT payload FROM hz_runtime_state WHERE namespace=$1",[f.ns])).rows[0];
+  for(const secret of ["private-unreleased-title","private-lyrics","private-generation-prompt"])assert.equal(row.payload.includes(Buffer.from(secret)),false);
+  const receipt=(await pool.query("SELECT response FROM hz_runtime_receipt WHERE namespace=$1 AND state='DONE'",[f.ns])).rows;
+  assert.ok(receipt.length>=3);for(const x of receipt)assert.equal(x.response.includes(Buffer.from("private-lyrics")),false);
+ }finally{await pool2.end()}
+});
+test("rollback of local mutation does not retain state or idempotency receipt",async()=>{
+ const f=await fixture(),r=f.make(),ctx={domain:"workspace",operation:"create",resourceRef:"alice",actorRef:"alice",authorizationRef:"proof",mutation:true,key:digest420("rollback"),materialDigest:digest420("material")};
+ await assert.rejects(r.withTransaction(ctx,tx=>{tx.workspace.createProject({ownerRef:"alice",title:"rolled-back"});throw Error("injected rollback")},{surfaces:f.s}),/injected rollback/);
+ assert.deepEqual((await f.route(r,input("workspace","list","alice"))).data,[]);
+ assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_receipt WHERE namespace=$1",[f.ns])).rows[0].n,0);
+ const result=await r.withTransaction(ctx,tx=>({status:"OK",source:"420hz:workspace",sourceVersion:"1",data:tx.workspace.createProject({ownerRef:"alice",title:"committed"})}),{surfaces:f.s});
+ assert.equal(result.data.title,"committed");
+});
+test("uncertain external effects are durably fenced before invocation and never replayed",async()=>{
+ const f=await fixture(),r=f.make(),ctx={domain:"generation",operation:"submit",resourceRef:"job-1",actorRef:"alice",authorizationRef:"proof",mutation:true,key:digest420("external"),materialDigest:digest420("material")};let calls=0;
+ await assert.rejects(r.withTransaction(ctx,async()=>{
+  calls++;const row=(await pool.query("SELECT state FROM hz_runtime_receipt WHERE namespace=$1 AND request_key=$2",[f.ns,ctx.key])).rows[0];assert.equal(row.state,"IN_DOUBT");
+  throw Error("connection lost after external dispatch");
+ },{surfaces:f.s}),/connection lost/);
+ const r2=f.make();for(const c of [ctx,{...ctx,key:digest420("new-key")},{...ctx,operation:"getStatus",mutation:false,key:null}])await assert.rejects(r2.withTransaction(c,()=>{calls++;throw Error("must never run")},{surfaces:f.s}),/RECONCILIATION_REQUIRED/);
+ assert.equal(calls,1);
+ const other={...ctx,resourceRef:"job-2",key:digest420("other")};
+ const result=await r.withTransaction(other,()=>({status:"PENDING",source:"420hz:generation",sourceVersion:"1",data:{accepted:true}}),{surfaces:f.s});
+ assert.equal(result.status,"PENDING");assert.deepEqual(await r2.withTransaction(other,()=>{throw Error("replayed")},{surfaces:f.s}),result);
+ assert.equal((await pool.query("SELECT count(*)::int AS n FROM hz_runtime_receipt WHERE namespace=$1 AND state='IN_DOUBT'",[f.ns])).rows[0].n,1);
+});
+test("tampered encrypted database state is detected and prevents traffic",async()=>{
+ const f=await fixture(),r=f.make();
+ await pool.query("UPDATE hz_runtime_state SET payload=set_byte(payload,0,(get_byte(payload,0)+1)%256) WHERE namespace=$1",[f.ns]);
+ assert.equal(await r.checkReady(f.config),false);
+ await assert.rejects(f.route(r,input("workspace","list","alice")),/INTEGRITY_MISMATCH/);
+});

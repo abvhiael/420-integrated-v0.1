@@ -179,14 +179,64 @@
           "passed": 4,
           "docsPublication": "PASS",
           "applicationActivation": false
+        },
+        "postgres": {
+          "qualifiedSource": "dcd5e794d35b8db41bfff0f2b04d636b962dcba4",
+          "run": 52214139446,
+          "archive": "26600da76d6149c54bad03e7e3b360655bb9c425",
+          "passed": 5,
+          "failed": 0,
+          "previousResultsRetained": 13,
+          "uniquePassingTests": 18,
+          "containerBuild": "PASS",
+          "unsafeStartupRejection": "PASS",
+          "zipSha256": "3b0b6d91aeab65390b3ea337aa4a75577d997ca0b9721c3b5690f0c60ef8686a",
+          "sourceBlobs": {
+            "hz/service/Dockerfile": "01dce879334ea4a8c5162df3e7e566cca4a85154",
+            "hz/service/README.md": "28acbf9bb0909990e01c487c88ca5929d440593c",
+            "hz/service/deployment.json": "58b74b52d0fdaf9473dd601109c726f0a89a8fe2",
+            "hz/service/package-lock.json": "2b9496bb40ea9919cba45d29eb9aa0e5ee1348f5",
+            "hz/service/package.json": "014dcbcb267e6784660a00c477acc8f236fd6d48",
+            "hz/service/sql/001-runtime.sql": "b45b5283f9535c918a8f6dbb2d04faee9a956847",
+            "hz/service/src/migrate.mjs": "223f673427f68405d0ff9021e5c1a68019c6c006",
+            "hz/service/src/postgres-runtime.mjs": "50cb7891c8db00c34411218b2aa651a12d75909a",
+            "hz/service/src/start.mjs": "9b8778b5031c1f8a5890a628bd1021d66f2e1f5a",
+            "hz/service/test/postgres-runtime.test.mjs": "f98ec1141fa50d49bce5bdc13178cfa5c33f4527"
+          },
+          "scope": "Actual PostgreSQL 16 transactions, isolated coordinator state, concurrency, rollback, encrypted state and external-effect fencing. Single-row bounded storage, not commercial-scale R07. No live external adapter claimed."
+        },
+        "postMerge1874": {
+          "merge": "f2f8dd803ce176454fd69bf13f0f36d619f08f7d",
+          "prQualification": 52212282330,
+          "mergeReceipt": "aaa12d49c0ae6ad7d70d442baf4fff773b3153fc",
+          "docsQualification": {
+            "run": 52213465812,
+            "conclusion": "failure",
+            "reason": "Previous exact-source HZ-R06 merge-title scope gate rejected the distinct composition diff; PR documentation qualification succeeded."
+          },
+          "pages": {
+            "run": 52213465510,
+            "jobs": [
+              {
+                "name": "build",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "deploy",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
         }
       },
       "disposition": {
         "status": "PARTIAL_LOCAL_QUALIFICATION",
         "registry": "Frozen Registry anchor and runtime code hash match retained predeploy manifest and current source. Startup verifies active extension approval, approved service descriptor, finality, chain identity, interface and runtime commitments. The authoritative predeploy mappings begin empty; logical HZ manifest retains null approved service identity. Actual approved chain-420 testnet Registry and governance extension receipt are not available. REG-AUDIT-8 remains unqualified on the official target network.",
         "hosting": "Connected Render workspace has no 420Hz service. Creation would attempt an initial deployment without required canonical environment values. Cloudflare ownership/alias records are unavailable through connected tools; public reachability checks could not verify either origin. No failed or unapproved deployment was intentionally started.",
-        "dependencies": "Built-in domain route composition, exact authorization material binding and transaction-driver readiness are locally qualified. Durable application transaction driver, canonical Wallet/Identity and external domain adapters, worker bindings, approved deployment environment and integrated live qualification remain incomplete. HZ-R07 through HZ-R15 remain OPEN; no production promotion or formal HZ-R06 closure asserted.",
-        "ciScope": "Temporary branch-only qualification workflow removed from final PR diff. Exact retained source blobs recorded; no shared CI policy or unrelated workflows changed. Documentation-only acceptance update may trigger applicable documentation qualification."
+        "dependencies": "Built-in production route composition, exact authorization binding, Registry descriptor checking and PostgreSQL transaction runtime qualified locally. Remaining external Wallet/Identity, Creative, Compute, Resource, playback and worker adapters are not bound or fully implemented; durable automatic uncertain-effect reconciliation and normalized commercial-scale R07 state remain open. Existing 420ID application catalogue lacks 420Hz; account sessions cannot grant Wallet authority. No live activation or formal HZ-R06 closure asserted.",
+        "ciScope": "Temporary branch-only qualification workflow removed from final PR diff; ten exact qualified service paths and acceptance record only. No shared workflow changes. Use a distinct merge title to avoid the prior exact-source R06 gate matching subsequent remediation commits."
       }
     },
     {

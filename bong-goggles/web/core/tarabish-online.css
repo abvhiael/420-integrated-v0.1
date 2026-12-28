@@ -33,3 +33,11 @@ table{width:100%;border-collapse:collapse}th,td{padding:.35rem;text-align:left;b
 .tb-stats dt{font-size:.85em;color:#e6d9bc}.tb-stats dd{font-size:1.3em;margin:0}
 [role=status]{overflow-wrap:anywhere}
 @media(max-width:740px){.tb-grid{grid-template-columns:1fr}main{padding:.4rem}header,.tb-panel{padding:.6rem}.tb-table{min-height:0}}
+
+/* TB-09: preserve usable targets and semantic focus at narrow viewport widths. */
+.tb-skip{position:absolute;left:.5rem;top:-5rem;z-index:10;background:#17251f;padding:.75rem;border:2px solid #ffe2a1}.tb-skip:focus{top:.5rem}
+button,select{min-height:44px;max-width:100%}a:focus-visible,input:focus-visible{outline:3px solid #fadb91;outline-offset:2px}
+.tb-row>*{min-width:0;overflow-wrap:anywhere}.tb-panel,header,header nav,header>div,.tb-seat{min-width:0;overflow-wrap:anywhere}
+.tb-chat-log button{min-height:44px}.tb-card{min-width:44px;min-height:44px}
+@media(max-width:380px){.tb-stats{grid-template-columns:minmax(0,1fr)}.tb-panel,.tb-table{padding:.4rem}.tb-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.tb-card[aria-pressed=true]{transform:none;outline:2px solid #ffe2a1}}

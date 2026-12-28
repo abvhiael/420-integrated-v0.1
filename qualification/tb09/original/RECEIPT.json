@@ -1,0 +1,39 @@
+{
+  "milestone": "TB-09",
+  "layoutPasses": 24,
+  "records": [
+    {
+      "browser": "chromium",
+      "job": 161919004257,
+      "run": 52351194725,
+      "source": "d2b4aad85a661e9823173f355f35f8a802519d2c",
+      "path": "qualification/tb09/original/chromium.log",
+      "gitBlob": "19f249f4585d85fd00bb8cfbe21a757b2e84603e",
+      "layoutPasses": 8,
+      "conclusion": "success"
+    },
+    {
+      "browser": "firefox",
+      "job": 161919003696,
+      "run": 52351194725,
+      "source": "d2b4aad85a661e9823173f355f35f8a802519d2c",
+      "path": "qualification/tb09/original/firefox.log",
+      "gitBlob": "d44efdff4dfe1690664758ee4a7b9d6b4c1bd3fe",
+      "layoutPasses": 8,
+      "conclusion": "success"
+    },
+    {
+      "browser": "webkit",
+      "job": 161919004315,
+      "run": 52351194725,
+      "source": "d2b4aad85a661e9823173f355f35f8a802519d2c",
+      "path": "qualification/tb09/original/webkit.log",
+      "gitBlob": "e9991f26e047f35fa1463b52197acf00964ae984",
+      "layoutPasses": 8,
+      "conclusion": "success"
+    }
+  ],
+  "originalArtifactsAvailable": false,
+  "disposition": "Original upload pointed to TB-08 directory. Original full job logs independently read back; screenshots to be recaptured with supplemental checks.",
+  "productionActivated": false
+}

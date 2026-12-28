@@ -1,0 +1,116 @@
+name: HZ-R04 isolated royalty and settlement qualification
+on:
+  push:
+    branches: ['qualification/hz-r05-economics']
+    paths: ['.github/workflows/hz-r05-isolated-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE: '6ec345befa2edee283373ec3dd858bf2d5117328'
+      FOUNDRY_PROFILE: ci
+      FOUNDRY_CODE_SIZE_LIMIT: '250000'
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: creative_indexer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d creative_indexer"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '6ec345befa2edee283373ec3dd858bf2d5117328'
+          persist-credentials: false
+          sparse-checkout: |
+            contracts
+            creative-indexer
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - name: Assemble exact economic contract import closure
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p /tmp/hz-r05-evidence /tmp/hz-r05-project/artifacts/contracts
+          printf '%s\n' "$CANDIDATE" > /tmp/hz-r05-evidence/SOURCE
+          forge --version > /tmp/hz-r05-evidence/FOUNDRY
+          python3 - <<'PY'
+          import pathlib, shutil, re, json, hashlib
+          root=pathlib.Path.cwd()
+          base=root/"contracts"
+          dest=pathlib.Path("/tmp/hz-r05-project/contracts")
+          dest.mkdir(parents=True,exist_ok=True)
+          tests=["CreativeKernel420","CreativeKernelAcceptance420","CreativeRegistryDeployment420","PlaybackAccounting420","StreamingSettlementEpoch420","StreamingRevenueAllocator420","StreamingRoyaltySettlement420"]
+          visited=set()
+          def visit(p):
+              p=p.resolve()
+              if p in visited:return
+              assert p.is_relative_to(base) and p.is_file(),p
+              visited.add(p)
+              out=dest/p.relative_to(base)
+              out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for spec in re.findall(r'\bimport\s+(?:[^;]*?\bfrom\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  assert spec.startswith("."),(p,spec)
+                  visit(p.parent/spec)
+          for name in tests:visit(base/"test"/(name+".t.sol"))
+          for name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))
+          shutil.copyfile(base/"foundry.toml",dest/"foundry.toml")
+          (dest/"config").mkdir()
+          for name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):
+              shutil.copyfile(base/"config"/name,dest/"config"/name)
+          pathlib.Path("/tmp/hz-r05-evidence/closure.json").write_text(json.dumps({"sourceFiles":[{"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(visited)],"testFiles":tests},indent=2)+"\n")
+          PY
+      - name: Qualify affected royalty and settlement contracts
+        working-directory: /tmp/hz-r05-project/contracts
+        run: |
+          set -euo pipefail
+          forge test -vv 2>&1 | tee /tmp/hz-r05-evidence/contracts-tests.log
+      - name: Generate exact Decision 10 fixture
+        if: success() || failure()
+        id: fixture
+        working-directory: /tmp/hz-r05-project/contracts
+        run: |
+          set -euo pipefail
+          forge script script/Decision10DeploySeed420.s.sol:Decision10DeploySeed420 --sig "run()" -vv 2>&1 | tee /tmp/hz-r05-evidence/fixture.log
+          cp ../artifacts/contracts/creative-kernel-v1.fixture.json /tmp/hz-r05-evidence/
+      - uses: actions/setup-node@v4
+        if: steps.fixture.outcome == 'success'
+        with:
+          node-version: '22'
+      - name: Actual PostgreSQL Creative projection qualification
+        if: steps.fixture.outcome == 'success'
+        working-directory: creative-indexer
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/creative_indexer
+          CREATIVE_FIXTURE_PATH: /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json
+        run: |
+          set -euo pipefail
+          node --version > /tmp/hz-r05-evidence/NODE
+          npm install --no-audit --no-fund 2>&1 | tee /tmp/hz-r05-evidence/npm-install.log
+          cp package-lock.json /tmp/hz-r05-evidence/package-lock.json
+          npm run build 2>&1 | tee /tmp/hz-r05-evidence/indexer-build.log
+          npm test 2>&1 | tee /tmp/hz-r05-evidence/postgres-tests.log
+      - name: Seal exact contract evidence
+        if: always()
+        run: |
+          cd /tmp/hz-r05-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r05-contracts
+          path: /tmp/hz-r05-evidence/
+          if-no-files-found: error

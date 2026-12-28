@@ -243,6 +243,7 @@ function makeDomains(state,ctx,surfaces,deps){
  const providers=new Map();
  async function resolveGenerationProvider(req){
   const supplied=await fn(deps,"resolveGenerationProvider")(req,ctx);
+  if(deps.canonicalCompute===true&&!(supplied instanceof CanonicalComputeGenerationProvider420))fail(503,"DEPENDENCY_MISMATCH");
   if(!(supplied instanceof ComputeMarketGenerationProvider420))return supplied;
   const prefix=JSON.stringify([supplied.chainId,supplied.computeGraphHash,supplied.adapterRevision])+":";
   if(providers.has(prefix))return providers.get(prefix);
@@ -350,7 +351,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     if(receipt.disposition==="NOT_APPLIED"){
      result={status:"FAILED",data:{code:"RECONCILED_NOT_APPLIED",proofRef:receipt.proofRef},source:"420hz:"+ctx.domain,sourceVersion:"1"};
     }else if(ctx.domain==="generation"){
-     const next=receipt.job,allowed={quote:["QUOTED"],submit:["SUBMITTED","RUNNING"],cancel:["CANCELLED"]};
+     const next=receipt.job,allowed={quote:["QUOTED"],submit:canonicalCompute?["SUBMITTED","RUNNING","FAILED","CANCELLED"]:["SUBMITTED","RUNNING"],cancel:canonicalCompute?["CANCELLED","FAILED"]:["CANCELLED"]};
      if(!next||next.jobId!==old.jobId||next.requestDigest!==old.requestDigest||!allowed[ctx.operation]?.includes(next.state))fail(503,"INTEGRITY_MISMATCH");
      const patched={...old,state:next.state,updatedAt:Date.now(),lastError:null};
      if(ctx.operation==="quote"){
@@ -363,7 +364,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
      }else if(old.providerJobRef&&next.providerJobRef!==old.providerJobRef)fail(503,"INTEGRITY_MISMATCH");
      if(canonicalCompute){const cb=receipt.computeBinding;if(!cb||typeof cb.key!=="string"||!cb.key.endsWith(":"+next.providerJobRef)||cb.value?.providerJobRef!==next.providerJobRef||cb.value.expected?.actor!==ctx.actorRef||cb.value.expected?.requestDigest!==old.requestDigest)fail(503,"INTEGRITY_MISMATCH");state.compute.bindings.set(cb.key,clone(cb.value));patched.executionEvidence=clone(cb.value.evidence);}
      state.jobs.set(old.jobId,patched);await save(c,row,state);
-     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,lastError:null},source:"420hz:generation",sourceVersion:"1"};
+     result={status:["SUBMITTED","RUNNING"].includes(patched.state)?"PENDING":"OK",data:{jobId:patched.jobId,state:patched.state,requestDigest:patched.requestDigest,createdAt:patched.createdAt,updatedAt:patched.updatedAt,deadlineAt:patched.deadlineAt,provider:patched.provider,quote:patched.quote,outputManifest:patched.outputManifest,executionEvidence:patched.executionEvidence??null,lastError:null},source:"420hz:generation",sourceVersion:"1"};
     }else{
      // All publication stages must be proven; partial stage receipts cannot
      // become a completed attempt or authorize another external registration.

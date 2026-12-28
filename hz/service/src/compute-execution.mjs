@@ -15,7 +15,7 @@ const canonicalStates=new Set(["ACCEPTED","RUNNING","RESULT_COMMITTED","VERIFIED
 const success=new Set(["VERIFIED","SETTLED"]),failure=new Set(["EXPIRED","FAILED","REFUNDED"]);
 const financialFields=["aiRequestId","computeRequestId","computeJobId","acceptedMatchRef","fundingRef","acceptedPrice","fundedAmount","maximumPrice","earnedAmount","payer","beneficiary","assignmentRef","resultCommitment","verificationRef","verificationVerdict","entitlementRef","settlementRef","refundRef","refundAmount","residualRefundRef","residualObligationRef","sourceCheckpoint","finality","status"];
 export const financialEvidence420=o=>Object.fromEntries(financialFields.map(k=>[k,o[k]??null]));
-export const financialClosed420=e=>e?.status==="REFUNDED"||e?.status==="SETTLED"&&e.settlementRef&&e.earnedAmount!==null&&(BigInt(e.fundedAmount)===BigInt(e.earnedAmount)||e.residualRefundRef&&BigInt(e.refundAmount??0)+BigInt(e.earnedAmount)===BigInt(e.fundedAmount));
+export const financialClosed420=e=>!e?.resultVerificationPending&&(e?.status==="REFUNDED"||e?.status==="SETTLED"&&e.settlementRef&&e.earnedAmount!==null&&(BigInt(e.fundedAmount)===BigInt(e.earnedAmount)||e.residualRefundRef&&BigInt(e.refundAmount??0)+BigInt(e.earnedAmount)===BigInt(e.fundedAmount)));
 export function createComputeExecutionClient420({config,authority,projection,transport,graph,clock=Date.now}){
  const discover=fn(transport,"discoverMusicDeployments"),submit=fn(transport,"submitAuthorized"),cancel=fn(transport,"cancelAuthorized"),manifest=fn(transport,"loadResultManifest"),artifact=fn(transport,"loadResultArtifact");
  async function environment(){const s=await authority.snapshot();if(s.graph!==graph)fail();return {chainId:String(config.chainId),computeGraphHash:graph}}
@@ -52,7 +52,7 @@ export function createComputeExecutionClient420({config,authority,projection,tra
  async function cancelAuthorized({plan,authorizationRef,idempotencyKey}){
   if(!authorizationRef||plan.action!=="CANCEL_MUSIC_GENERATION")fail("PROVIDER_REJECTED","unbound cancellation");
   await cancel({plan:copy(plan),authorizationRef,idempotencyKey});
-  const o=await job(plan.expected);if(o.status!=="CANCELLED"&&o.status!=="REFUNDED")fail("PROVIDER_UNAVAILABLE","cancellation not finalized");return o;
+  const o=await job(plan.expected);if(o.status!=="CANCELLED")fail("PROVIDER_UNAVAILABLE","cancellation not finalized");return o;
  }
  async function result(expected,o,provider){
   if(!success.has(o.status))fail();
@@ -118,7 +118,8 @@ export class CanonicalComputeGenerationProvider420 extends ComputeMarketGenerati
  }
  async cancel({providerJobRef}){
   const binding=this.bindings.get(providerJobRef),o=await this.observeBinding(binding);
-  if(o.status==="CANCELLED"||o.status==="REFUNDED")return {status:"CANCELLED",providerJobRef,refundRef:o.refundRef};
+  if(o.status==="CANCELLED")return {status:"CANCELLED",providerJobRef,refundRef:o.refundRef};
+  if(o.status==="REFUNDED")fail("PROVIDER_REJECTED","canonical job already refunded");
   const plan=await this.compute.prepareCancellation(binding.expected,o),authorizationRef=await this.authorizeIntent(copy(plan));
   const result=await this.compute.cancelAuthorized({plan,authorizationRef,idempotencyKey:"cancel:"+binding.expected.idempotencyKey});
   if(result.computeJobId!==providerJobRef)fail();binding.evidence=financialEvidence420(result);
@@ -131,7 +132,7 @@ export class CanonicalComputeGenerationProvider420 extends ComputeMarketGenerati
   // observable until real terminal evidence, including residual refunds.
   if(success.has(o.status)){
    if(job.request.referenceAudio&&generation.verifyReferenceRights({actor:job.actor,proof:job.rightsProof,scope:"GENERATION_REFERENCE",action:"RESULT",resource:job.request.referenceAudio.sourceRecordingId,storageRef:job.request.referenceAudio.storageRef,authorizationRef:job.request.referenceAudio.authorizationRef,requestDigest:job.requestDigest,jobId:job.jobId,at:now})!==true){next.state="FAILED";next.outputManifest=null;next.lastError={code:"REFERENCE_AUDIO_NOT_AUTHORIZED",retryable:false};return next}
-   next.outputManifest=await this.compute.result(binding.expected,o,this);next.state="SUCCEEDED";next.lastError=null;
+   try{next.outputManifest=await this.compute.result(binding.expected,o,this);next.state="SUCCEEDED";next.lastError=null}catch(e){next.state="FAILED";next.outputManifest=null;next.lastError={code:e.code??"PROVIDER_UNAVAILABLE",retryable:false,providerCode:"RESULT_UNAVAILABLE_OR_UNVERIFIED"};next.executionEvidence={...next.executionEvidence,resultVerificationPending:true};}
   }else if(o.status==="CANCELLED"||failure.has(o.status)){
    next.outputManifest=null;next.state=o.status==="CANCELLED"||job.state==="CANCELLED"&&o.status==="REFUNDED"?"CANCELLED":"FAILED";
    next.lastError={code:o.status==="EXPIRED"?"TIMEOUT":next.state==="CANCELLED"?"CANCELLED":"PROVIDER_REJECTED",retryable:false,providerCode:o.status};
@@ -144,6 +145,9 @@ export async function bindCanonicalCompute420(config,bindings,readers,env){
  const authority=createComputeAuthority420(config,registryOptions(config,env)),graph=(await authority.snapshot()).graph;
  const maximumPrice=env.HZ_COMPUTE_MAXIMUM_PRICE;if(typeof maximumPrice!=="string"||!/^([1-9][0-9]{0,77})$/.test(maximumPrice)||BigInt(maximumPrice)>=1n<<256n)throw Error("INVALID_CONFIG:HZ_COMPUTE_MAXIMUM_PRICE");
  const client=createComputeExecutionClient420({config,authority,projection:readers.compute,transport:bindings.computeTransport,graph});
+ return bindComputeDomain420(config,bindings,client,graph,maximumPrice);
+}
+export function bindComputeDomain420(config,bindings,client,graph,maximumPrice){
  const deps=bindings.domainDependencies,resolve=async req=>new CanonicalComputeGenerationProvider420({computeClient:client,config,computeGraphHash:graph,context:req,maximumPrice});
  const prefix=JSON.stringify([String(config.chainId),graph,"hz-gca-3-v1"])+":";
  const check=fn(bindings,"checkDependencies");
@@ -154,9 +158,9 @@ export async function bindCanonicalCompute420(config,bindings,readers,env){
    if(ctx.operation==="submit"){const q=state.compute.quotes.get(prefix+job.quote.quoteId);if(!q)return null;expected=provider.expected(job,q,computeRequestKey420(job))}
    else if(ctx.operation==="cancel"){oldBinding=state.compute.bindings.get(prefix+job.providerJobRef);if(!oldBinding)return null;expected=oldBinding.expected}else return null;
    let o;try{o=await client.job(expected)}catch{return null}
-   if(ctx.operation==="submit"&&!["ACCEPTED","RUNNING","RESULT_COMMITTED","VERIFIED","SETTLED"].includes(o.status)||ctx.operation==="cancel"&&!["CANCELLED","REFUNDED"].includes(o.status))return null;
+   if(ctx.operation==="submit"&&!canonicalStates.has(o.status)||ctx.operation==="cancel"&&!["CANCELLED","REFUNDED","EXPIRED","FAILED"].includes(o.status))return null;
    if(oldBinding&&oldBinding.providerJobRef!==o.computeJobId)return null;
-   return {requestKey:ctx.key,materialDigest:ctx.materialDigest,actorRef:ctx.actorRef,resourceRef:ctx.resourceRef,domain:ctx.domain,operation:ctx.operation,finality:"FINALIZED",proofRef:o.sourceCheckpoint,disposition:"APPLIED",job:{jobId:job.jobId,requestDigest:job.requestDigest,state:ctx.operation==="submit"?"SUBMITTED":"CANCELLED",providerJobRef:o.computeJobId,quoteId:job.quote.quoteId,provider:job.provider},computeBinding:{key:prefix+o.computeJobId,value:{expected,providerJobRef:o.computeJobId,evidence:financialEvidence420(o)}}};
+   return {requestKey:ctx.key,materialDigest:ctx.materialDigest,actorRef:ctx.actorRef,resourceRef:ctx.resourceRef,domain:ctx.domain,operation:ctx.operation,finality:"FINALIZED",proofRef:o.sourceCheckpoint,disposition:"APPLIED",job:{jobId:job.jobId,requestDigest:job.requestDigest,state:o.status==="CANCELLED"?"CANCELLED":failure.has(o.status)?"FAILED":ctx.operation==="submit"?"SUBMITTED":"CANCELLED",providerJobRef:o.computeJobId,quoteId:job.quote.quoteId,provider:job.provider},computeBinding:{key:prefix+o.computeJobId,value:{expected,providerJobRef:o.computeJobId,evidence:financialEvidence420(o)}}};
   }
  })});
 }

@@ -85,13 +85,17 @@ export function createComputeAuthority420(config,options,{fetcher=fetch,clock=Da
   const [job,credit,match,priceRef,signed]=await Promise.all([s.read(s.cmp.jobRegistry,"job(bytes32)",binding[1],22),s.read(s.cmp.fundingAdapter,"credit(bytes32)",binding[1],14),s.read(s.cmp.matchRegistry,"getMatch(bytes32)",binding[12],13),s.read(s.cmp.matchRegistry,"priceReservationForJob(bytes32)",binding[1]),s.read(s.requestAuthority,"getRequest(bytes32)",binding[0],12)]);
   const price=await s.read(s.cmp.matchRegistry,"priceReservation(bytes32)",priceRef[0],23);
   eq(job[0],a(expected.actor));eq(job[1],binding[0]);eq(job[2],binding[0]);eq(job[4],binding[7]);eq(job[5],expected.requestDigest);eq(job[6],binding[11]);eq(job[7],binding[12]);eq(job[19],binding[19]);
-  eq(signed[0],a(expected.actor));eq(signed[1],binding[15]);eq(signed[2],binding[0]);eq(signed[3],job[3]);eq(signed[4],job[4]);eq(signed[5],job[5]);eq(signed[6],job[6]);eq(signed[7],binding[19]);eq(signed[9],binding[17]);if(!b(signed[11])||n(signed[8])<n(signed[7]))bad();
+  const nativeManifest=(await s.read(s.ai.computeAdapter,"computeManifestHash(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint256,uint64)",aiId+binding[3]+binding[6]+binding[8]+binding[9]+binding[10]+binding[7]+expected.requestDigest+binding[11]+binding[17]+binding[19]))[0];eq(job[3],nativeManifest);
+  const expectedNonce="0x"+digest420(["420hz-compute-consent-v1",expected.aiRequestId,expected.requestDigest]);eq(signed[10],w(expectedNonce));
+  const nativeConsent=(await s.read(s.requestAuthority,"authorizationDigest((address,address,bytes32,bytes32,bytes32,bytes32,uint64,uint64,uint256,uint256))",signed[0]+signed[1]+signed[3]+signed[4]+signed[5]+signed[6]+signed[7]+signed[8]+signed[9]+signed[10]))[0];eq(nativeConsent,binding[0]);
+  eq(signed[0],a(expected.actor));eq(signed[1],binding[15]);eq(signed[2],binding[0]);eq(signed[3],job[3]);eq(signed[4],job[4]);eq(signed[5],job[5]);eq(signed[6],job[6]);eq(signed[7],binding[19]);eq(signed[9],binding[17]);if(!b(signed[11])||signed[8]!==signed[7])bad();
   if(!b(match[12])||!b(price[22])||!b(credit[7]))bad();
   eq(match[0],binding[1]);eq(match[1],binding[0]);eq(match[2],job[3]);eq(match[3],binding[13]);eq(match[4],binding[14]);eq(match[5],binding[5]);eq(match[6],h(c.nodeId));eq(match[8],a(expected.actor));eq(match[9],a(c.workerOperator));eq(match[10],priceRef[0]);eq(match[11],job[9]);
   eq(price[0],binding[1]);eq(price[1],binding[12]);eq(price[2],binding[13]);eq(price[3],binding[0]);eq(price[4],a(expected.actor));eq(price[5],binding[15]);eq(price[6],binding[5]);eq(price[7],binding[14]);eq(price[8],match[7]);eq(price[9],binding[16]);eq(price[12],binding[18]);
   eq(credit[0],binding[0]);eq(credit[1],a(expected.actor));eq(credit[2],binding[15]);eq(credit[4],binding[17]);eq(credit[5],binding[19]);if(!nonzero(credit[6])||n(credit[3])<n(binding[18])||n(credit[3])>n(binding[17])||n(price[13])!==n(credit[3])||n(price[14])>n(binding[17])||n(credit[10])>n(binding[18]))bad("funding or accepted price mismatch");
   const status=states[safeNumber(job[21])];if(!status||["NONE","CREATED","FUNDED","MATCHED"].includes(status))unavailable();
   if(!terminal.has(status)&&job[8]!==binding[1])bad("funding reference mismatch");
+  if(!b(credit[8])&&!b(credit[9])&&status!=="REFUNDED"&&!b((await s.read(s.cmp.fundingAdapter,"funded(bytes32,address,bytes32)",binding[1]+job[0]+binding[1]))[0]))bad("escrow backing not proven");
   if(nonzero(job[10]))eq(job[11],a(c.workerOperator));
   let earned=null,entitlementRef=null,settlementRef=null,refundRef=null;
   if(["VERIFIED","SETTLED"].includes(status)){

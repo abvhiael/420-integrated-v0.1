@@ -1,87 +1,88 @@
-name: HZ-R13 evidence retention only
+name: HZ-R13 supplemental adversarial native qualification
 on:
   push:
     branches: [qualification/hz-r13-charts]
     paths: ['.github/workflows/hz-r13-qualification.yml']
 permissions:
-  actions: read
-  contents: write
+  contents: read
 jobs:
-  archive:
+  charts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
           sparse-checkout: |
-            qualification/hz-r13-charts-archive
+            contracts/src/creative
+            contracts/src/system/SystemAccess.sol
+            contracts/foundry.toml
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            hz/service
+            hz/generate
+            hz/playback
+            hz/web
+            hz/config
+            services/420ai-provider
+            wallet/web/core
+            wallet/web/package.json
           sparse-checkout-cone-mode: false
-      - name: Download and verify original qualification archives
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import hashlib,io,json,os,pathlib,subprocess,zipfile
-          repo=os.environ["GITHUB_REPOSITORY"]
-          root=pathlib.Path("qualification/hz-r13-charts-archive")
-          entries=[
-            ("f5a20baeac77e41e49c3c329948719843daabe7c",52405654911,18096785740,"b7109ac734e54df10ae978c3bdb0f3c862421bc876caf4dfb395afaee5d8b3ce",10,1),
-            ("a48c8e2393a24e68769ad7b87df9aa56d94383f6",52405941303,18095647846,"d5353318b705dd8d79fc9c23315205d7aed543871b5472b8bba88abafaa29264",1,0)]
-          for source,run,artifact,digest,passed,failed in entries:
-              meta=json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{artifact}"]))
-              assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==source and meta["digest"]=="sha256:"+digest
-              raw=subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{artifact}/zip"])
-              assert hashlib.sha256(raw).hexdigest()==digest
-              with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                  assert z.read("source-sha.txt").decode().strip()==source
-                  sums=z.read("SHA256SUMS")
-                  names=set()
-                  for line in sums.decode().splitlines():
-                      h,n=line.split(maxsplit=1)
-                      n=n.removeprefix("./")
-                      assert hashlib.sha256(z.read(n)).hexdigest()==h
-                      names.add(n)
-                  assert names|{"SHA256SUMS"}==set(z.namelist())
-                  for name,n in ([("regressions.txt",8),("families.txt",1),("browser.txt",1)] if failed else [("native.txt",1)]):
-                      log=z.read(name).decode()
-                      assert f"# pass {n}\n" in log and "# fail 0\n" in log
-                  if failed:
-                      assert "# fail 1\n" in z.read("native.txt").decode()
-                      assert "SystemAccess.sol" in z.read("compile.txt").decode()
-                  else:
-                      assert "R13 actual finalized Creative sessions" in z.read("native.txt").decode()
-                  dest=root/source
-                  dest.mkdir(parents=True,exist_ok=False)
-                  (dest/"original.zip").write_bytes(raw)
-                  (dest/"SHA256SUMS").write_bytes(sums)
-                  (dest/"summary.json").write_text(json.dumps(dict(source=source,run=run,artifact=artifact,sha256=digest,passed=passed,failed=failed),indent=2)+"\n")
-          PY
-      - name: Permanently retain and independently read back both archives
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact changed syntax and dependencies
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f qualification/hz-r13-charts-archive
-          git commit -m "HZ-R13 retain original qualification evidence [skip ci]"
-          commit="$(git rev-parse HEAD)"
-          git push origin HEAD:refs/heads/qualification/hz-r13-charts
-          git fetch origin refs/heads/qualification/hz-r13-charts
-          test "$(git rev-parse FETCH_HEAD)" = "$commit"
-          python3 - <<'PY'
-          import hashlib,io,json,subprocess,zipfile,pathlib
-          root=pathlib.Path("qualification/hz-r13-charts-archive")
-          for folder in sorted(root.iterdir()):
-              def read(name):
-                  return subprocess.check_output(["git","show","FETCH_HEAD:"+str(folder/name)])
-              meta=json.loads(read("summary.json")); raw=read("original.zip")
-              assert hashlib.sha256(raw).hexdigest()==meta["sha256"]
-              with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                  assert z.read("source-sha.txt").decode().strip()==meta["source"]
-                  assert z.read("SHA256SUMS")==read("SHA256SUMS")
-                  for line in read("SHA256SUMS").decode().splitlines():
-                      h,n=line.split(maxsplit=1)
-                      assert hashlib.sha256(z.read(n.removeprefix("./"))).hexdigest()==h
-              print("Readback verified",folder,meta["sha256"])
-          PY
-          printf 'Verified original archive commit: %s\n' "$commit" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          for f in hz/generate/src/charts.js hz/service/src/{chart-source,creative-reader,start,postgres-runtime,domains,host}.mjs hz/playback/src/server.mjs hz/web/charts-studio.mjs hz/service/test/{r13-charts,r13-chart-browser}.test.mjs; do node --check "$f"; done
+          echo 'Retained original 11 passes; supplemental native assertions only' > evidence/syntax.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+      - name: Actual native Creative deployment bytecode only
+        id: compile
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/creative/media/PlaybackAccounting420.sol 2>&1 | tee ../evidence/compile.txt
+      - name: Actual finalized native playback, HTTP and PostgreSQL reconstruction
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r13-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
+          node --test --test-name-pattern='R13 actual Creative contracts' hz/service/test/r13-charts.test.mjs | tee evidence/native.txt
+          grep -F '# pass 1' evidence/native.txt
+          grep -F '# fail 0' evidence/native.txt
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r13-charts-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

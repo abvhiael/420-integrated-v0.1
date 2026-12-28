@@ -67,18 +67,27 @@ test("R13 actual Creative contracts, authenticated HTTP delivery, finalized Post
  await publish(1);await publish(2);
  const contracts={profiles,works,recordings,rights,authorization,catalog,manifests,sources,resolver,playback},modules={};
  for(const [k,c] of Object.entries(contracts)){const address=await A(c);modules[k]={address,codeHash:keccak256(await provider.getCode(address))}}
- const rpc=(method,params)=>provider.send(method,params);
+ let corruptReceipt=false,duplicateLog=false;
+ const rpc=async(method,params)=>{
+  const value=await provider.send(method,params);
+  if(corruptReceipt&&method==="eth_getTransactionReceipt"&&value)return {...value,transactionHash:"0x"+"0".repeat(64)};
+  if(duplicateLog&&method==="eth_getLogs"&&value.length)return [...value,value[0]];
+  return value;
+ };
  async function finalize(){await rpc("anvil_mine",["0x80","0x1"])}
  await finalize();
  const snapshot=async()=>{const b=await rpc("eth_getBlockByNumber",["finalized",false]),block={blockHash:b.hash,requireCanonical:true};for(const m of Object.values(modules))assert.equal(keccak256(await rpc("eth_getCode",[m.address,block])),m.codeHash);return {block,sourceCheckpoint:b.hash}};
  const key=randomBytes(32),listenerFor=account=>"0x"+createHmac("sha256",key).update(JSON.stringify(["420hz-listener-v1",config.chainId,config.networkId,config.serviceId,account])).digest("hex");
- const keys=generateKeyPairSync("ed25519");let privateTrack=null,invalidPolicy=false;
+ const keys=generateKeyPairSync("ed25519");let privateTrack=null,blockedTrack=null,unavailableTrack=null,invalidPolicy=false;
  const signed=x=>{const b=Buffer.from(JSON.stringify(x)),sig=sign(null,b,keys.privateKey);assert.equal(verify(null,b,keys.publicKey,sig),true);return JSON.parse(b)};
  const authority={
-  publicRecording:async req=>signed({...req,visibility:req.recordingId===privateTrack?"UNLISTED":"PUBLIC",rightsBlocked:false,creatorPublic:true,metadata}),
+  publicRecording:async req=>signed({...req,visibility:req.recordingId===privateTrack?"UNLISTED":req.recordingId===unavailableTrack?"UNAVAILABLE":"PUBLIC",rightsBlocked:req.recordingId===blockedTrack,creatorPublic:true,metadata}),
   qualifySession:async req=>signed({claimCommitment:invalidPolicy?"forged":hash(req),checkpoint:req.checkpoint,policyRef:"isolated-verified-anti-abuse-v2",decision:req.listenerCommitment===listenerFor(addr(colluder))?"DENY":"ALLOW",publicAtEvent:true,authenticatedListener:true,abuseExcluded:req.listenerCommitment!==listenerFor(addr(colluder))})
  };
- const source=createCanonicalChartSource420({config,modules,rpc,snapshot,listenerKey:key,attestorRef:gov,authority});
+ const chartSourceOptions={config,modules,rpc,snapshot,listenerKey:key,attestorRef:gov,authority};
+ assert.throws(()=>createCanonicalChartSource420({...chartSourceOptions,authority:null}),/CHART_SOURCE_UNAVAILABLE/);
+ assert.throws(()=>createCanonicalChartSource420({...chartSourceOptions,listenerKey:Buffer.alloc(32)}),/CHART_SOURCE_UNAVAILABLE/);
+ const source=createCanonicalChartSource420(chartSourceOptions);
  const pool=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:4}),pool2=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:3});
  const deps={canonicalChartSource:source,privateStorage:{get:denied,put:denied,delete:denied,has:()=>false},creativeKernel:Object.fromEntries(["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"].map(k=>[k,denied])),checkReady:async()=>true,resolveGenerationProvider:denied,preparePublication:denied,resolveChartCheckpoint:denied,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false};
  const surfaces=createProductionSurfaces420({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:()=>null,recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:()=>false},checkpoint:{verifyFinalized:()=>false},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
@@ -108,6 +117,8 @@ test("R13 actual Creative contracts, authenticated HTTP delivery, finalized Post
   // delivery record means the valid-looking direct native close is excluded.
   const direct=H("no-delivery");await send(playback.openSession(direct,listenerFor(addr(listener2)),2,2));await rpc("evm_increaseTime",[2]);await send(playback.closeSession(direct,duration));
   await assert.rejects(playback.openSession(first,listenerFor(addr(listener)),1,1));
+  await assert.rejects(playback.connect(artistSigner).openSession(H("unauthorized-attestor"),listenerFor(addr(listener)),1,1));
+  await assert.rejects(playback.connect(artistSigner).closeSession(first,duration));
   await finalize();
   const initial=(await chart(r1)).data;assert.deepEqual(initial.rows.map(x=>[x.id,x.score]),[["1",4],["2",2]]);assert.equal((await chart(r2,"TOP_ARTISTS")).data.rows[0].score,5);
   assert.equal((await chart(r1,"COMMUNITY_FAVORITES")).data.rows.length,0);
@@ -117,12 +128,27 @@ test("R13 actual Creative contracts, authenticated HTTP delivery, finalized Post
   await assert.rejects(route(r1,"snapshot",{family:"TOP_RECORDINGS",window:"ALL_TIME",score:10000}),/INVALID_ARGUMENT/);
   // Exact replay from the normalized encrypted journal and reconstruction.
   await r2.resetChartProjections();assert.ok(await r2.rebuildChartProjections()>0);assert.deepEqual((await chart(r2)).data,initial);
+  // Fresh runtime and connection pool: no in-memory projection or session state can establish the result.
+  const restartedPool=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:2});
+  try{
+   const restarted=createPostgresDomainRuntime420({pool:restartedPool,config,key,dependencies:deps});
+   assert.deepEqual((await chart(restarted)).data,initial);
+  }finally{await restartedPool.end()}
+  corruptReceipt=true;
+  try{await assert.rejects(chart(r1),/CHART_SOURCE_UNAVAILABLE/)}finally{corruptReceipt=false}
+  duplicateLog=true;
+  try{await assert.rejects(chart(r1),/CHART_DUPLICATE_SOURCE_LOG/)}finally{duplicateLog=false}
+  assert.deepEqual((await chart(r1)).data,initial);
+  console.log("R13 unauthorized attestor, forged receipt, duplicate source log, and fresh runtime recovery verified");
   const evm=await rpc("evm_snapshot",[]);await play(listener2,2);await finalize();
   const more=(await chart(r1)).data;assert.equal(more.rows.find(x=>x.id==="2").score,4);
   assert.equal(await rpc("evm_revert",[evm]),true);await rpc("evm_increaseTime",[10]);await finalize();
   await assert.rejects(chart(r2,"TOP_RECORDINGS","ALL_TIME",more.checkpoint),/STALE_CHART_CHECKPOINT/);
   const after=(await chart(r2)).data;assert.deepEqual(after.rows.map(x=>[x.id,x.score]),[["1",4],["2",2]]);
   privateTrack="2";assert.deepEqual((await chart(r1)).data.rows.map(x=>x.id),["1"]);privateTrack=null;
+  blockedTrack="2";assert.deepEqual((await chart(r1)).data.rows.map(x=>x.id),["1"]);assert.deepEqual((await route(r2,"discover",{})).data.map(x=>x.id),["1"]);blockedTrack=null;
+  unavailableTrack="2";assert.deepEqual((await chart(r1)).data.rows.map(x=>x.id),["1"]);assert.deepEqual((await route(r2,"discover",{})).data.map(x=>x.id),["1"]);unavailableTrack=null;
+  console.log("R13 rights-blocked and unavailable recordings excluded from ranking and discovery");
   invalidPolicy=true;await assert.rejects(chart(r1),/CHART_ABUSE_UNVERIFIED/);invalidPolicy=false;
   await send(catalog.connect(artistSigner).withdrawRelease(1));await finalize();
   const withdrawn=(await chart(r2)).data;assert.deepEqual(withdrawn.rows.map(x=>x.id),["2"]);assert.equal((await route(r1,"discover",{})).data.length,1);

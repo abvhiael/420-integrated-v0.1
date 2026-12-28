@@ -148,7 +148,7 @@ func (s *ClassicSessions) Expire(ctx context.Context,id string)error{
 func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classicSessionRecord,now time.Time)error{
  if r.Status!="active"{return nil}
  due:=r.Deadline!=nil&&!now.Before(*r.Deadline)
- if r.GameID=="checkers"&&!due{
+ if (r.GameID=="checkers"||r.GameID==TarabishGameID)&&!due{
   // Allow a disconnected participant to return without forfeiting a casual game.
   // Expire only after 24 hours without moves or authenticated presence.
   if now.Sub(r.UpdatedAt)<24*time.Hour{return nil}
@@ -176,7 +176,7 @@ func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classic
 }
 func (s *ClassicSessions) Sweep(ctx context.Context)(int,error){
  rows,e:=s.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.classic_sessions "+
-  "WHERE status='active' AND (turn_deadline<=clock_timestamp() OR (game_id='checkers' AND updated_at<=clock_timestamp()-interval '24 hours' AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence p WHERE p.room_id=classic_sessions.room_id AND p.last_seen>clock_timestamp()-interval '24 hours'))) ORDER BY turn_deadline NULLS LAST,id LIMIT 32")
+  "WHERE status='active' AND (turn_deadline<=clock_timestamp() OR (game_id IN ('checkers','tarabish') AND updated_at<=clock_timestamp()-interval '24 hours' AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence p WHERE p.room_id=classic_sessions.room_id AND p.last_seen>clock_timestamp()-interval '24 hours'))) ORDER BY turn_deadline NULLS LAST,id LIMIT 32")
  if e!=nil{return 0,e}
  ids:=[]string{}
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return 0,e};ids=append(ids,id)}
@@ -225,7 +225,7 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  if versioned{
   if e=s.verifyRulesTx(ctx,tx,rec,replayAdapter);e!=nil{return empty,ErrUnavailable}
  }
- if rec.Status=="active"&&(rec.GameID=="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline)){
+ if rec.Status=="active"&&(rec.GameID=="checkers"||rec.GameID==TarabishGameID||rec.Deadline!=nil&&!now.Before(*rec.Deadline)){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return empty,e}
   if rec.Status!="active"{if e=tx.Commit();e!=nil{return empty,e};return empty,ErrConflict}
  }

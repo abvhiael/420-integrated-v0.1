@@ -20,11 +20,11 @@ jobs:
           import base64,hashlib,io,json,os,subprocess,zipfile
           repo=os.environ["REPO"]
           branch="qualification/hz-r12-retained"
-          parent="363fa0422f5e1b1896508df508750786426245a9"
-          source="c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c"
-          runid=52396790284
-          artifactid=18091468317
-          expected="e60e3e8d14f6eacab08376e27cd93b80c34a77905d304bf877029a4778c5c7ac"
+          parent="9a6d4d7f3ff99df8f9ea2afdd8c5ad1aef1ad196"
+          source="143ffabeae21a8040d37a6f55c644710f921aef9"
+          runid=52397429730
+          artifactid=18092134236
+          expected="521710d2e14527ddae6ef58eb90d8ad16532e7aec966e6d9e8c63ccebf0fffd3"
           def api(path,method="GET",payload=None,raw=False):
               args=["gh","api","--method",method,"repos/"+repo+path]
               kw={}
@@ -35,7 +35,7 @@ jobs:
               b=subprocess.check_output(args,**kw)
               return b if raw else json.loads(b)
           run=api("/actions/runs/"+str(runid))
-          assert run["head_sha"]==source and run["conclusion"]=="failure"
+          assert run["head_sha"]==source and run["conclusion"]=="success"
           artifact=api("/actions/artifacts/"+str(artifactid))
           assert artifact["workflow_run"]["head_sha"]==source and artifact["digest"]=="sha256:"+expected
           raw=api("/actions/artifacts/"+str(artifactid)+"/zip",raw=True)
@@ -49,8 +49,9 @@ jobs:
                   assert hashlib.sha256(z.read(n)).hexdigest()==h
                   names.add(n)
               assert names|{"SHA256SUMS"}==set(z.namelist())
-              assert "# fail 1\n" in z.read("browser.txt").decode()
-              assert "page.waitForFunction: Timeout" in z.read("browser.txt").decode()
+              assert "# pass 1\n" in z.read("browser.txt").decode()
+              assert "# fail 0\n" in z.read("browser.txt").decode()
+              assert "R12 desktop/mobile authenticated community and anonymous unlisted reference privacy verified" in z.read("browser.txt").decode()
               sums=z.read("SHA256SUMS")
           assert api("/git/ref/heads/"+branch)["object"]["sha"]==parent
           tree=api("/git/commits/"+parent)["tree"]["sha"]
@@ -62,7 +63,7 @@ jobs:
               elements.append({"path":prefix+path,"mode":"100644","type":"blob","sha":gitblob})
           store("original.zip",raw)
           store("SHA256SUMS",sums)
-          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":0,"failed":1,"scope":"Superseded browser-only corrective attempt; playlist renderer re-enabled controls before request completion. Retained backend results unaffected.","readbackVerified":True}
+          summary={"source":source,"run":runid,"artifact":artifactid,"sha256":expected,"internalChecksums":len(checks),"passed":1,"failed":0,"scope":"Corrected authenticated desktop/mobile Chromium community, playlist revision, anonymous unlisted reference and disconnect privacy.","readbackVerified":True}
           store("summary.json",(json.dumps(summary,indent=2)+"\n").encode())
           nt=api("/git/trees","POST",{"base_tree":tree,"tree":elements})["sha"]
           commit=api("/git/commits","POST",{"message":"HZ-R12: permanently retain exact qualification artifact [skip ci]","tree":nt,"parents":[parent]})["sha"]
@@ -74,5 +75,5 @@ jobs:
               assert api("/contents/"+e["path"]+"?ref="+commit)["sha"]==e["sha"]
               if e["path"].endswith("original.zip"):assert hashlib.sha256(got).hexdigest()==expected
               print("READBACK",e["path"],hashlib.sha256(got).hexdigest())
-          print("ARCHIVE_COMMIT",commit,"PASSED",0,"CHECKSUMS",len(checks))
+          print("ARCHIVE_COMMIT",commit,"PASSED",1,"CHECKSUMS",len(checks))
           PY

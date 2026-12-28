@@ -1,4 +1,4 @@
-name: TB-11 exact production release candidate preflight
+name: TB-11 corrective canonical recovery and frontend-only qualification
 on:
   push:
     branches: [implementation/tb-11-production]
@@ -6,65 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  backend:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-      - name: Verify exact TB-10 closure and preceding acceptance register
-        run: |
-          set -euo pipefail
-          mkdir -p evidence/tb11-backend
-          git rev-parse HEAD > evidence/tb11-backend/SOURCE
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor 04be19c794818a2bb7b767fde38b82627c553802 HEAD
-          git diff --exit-code f44a3b6d4a8a038f66328f5202ece27ef0026774 HEAD -- packages/tarabish/engine.go packages/tarabish/engine.mjs packages/tarabish/ai.mjs packages/tarabish/tabletop services/bong-goggles-account-social
-          python3 - <<'PY' | tee evidence/tb11-backend/retained.log
-          import json,pathlib,re,subprocess
-          r=pathlib.Path('qualification/tb10/closeout/RECEIPT.json')
-          j=json.loads(r.read_text())
-          assert j['status']=='QUALIFIED_AND_CLOSED' and j['productionActivated'] is False
-          assert j['coverage']['hands']==100000 and j['coverage']['matches']==10000
-          assert all(v==0 for v in j['failures'].values())
-          s=pathlib.Path('docs/games/classics/TB-02-RULES.md').read_text()
-          for i in range(1,11):
-              lines=[l for l in s.splitlines() if l.startswith(f'| TB-{i:02d} |')]
-              assert len(lines)==1 and 'closed' in lines[0].lower(),lines
-          for mode,commit in [('retained','1de2b86e39d72143c42094e54a7954f7f1332f94'),('final','77301bed30c7ce998aafb33bbbc07325fd6206b4')]:
-              p=f'qualification/tb10/{mode}'
-              receipt=json.loads(pathlib.Path(p+'/RECEIPT.json').read_text())
-              paths=[p+'/RECEIPT.json']+[x['path'] for x in receipt['artifacts']]
-              for f in paths:
-                  assert subprocess.check_output(['git','rev-parse','HEAD:'+f])==subprocess.check_output(['git','rev-parse',commit+':'+f]),f
-          print('TB11 PREDECESSORS PASS: TB-01 through TB-10 closed; frozen engines, service, migrations and archived evidence unchanged')
-          PY
-      - name: Qualify new backend activation controls and compile actual Render command
-        run: |
-          set -euo pipefail
-          go test ./cmd/bong-goggles-social -count=1 -run '^Test(TB07ActivationFailClosed|TB11ReleaseAuthorization)$' -v 2>&1 | tee evidence/tb11-backend/activation.log
-          go build -trimpath -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
-          sha256sum "$RUNNER_TEMP/bg-social" > evidence/tb11-backend/binary.sha256
-          go version -m "$RUNNER_TEMP/bg-social" > evidence/tb11-backend/binary-build.txt
-          grep -F 'go1.26.12' evidence/tb11-backend/binary-build.txt
-          printf '%s\n' 'TB11 BACKEND BUILD PASS' | tee evidence/tb11-backend/build.log
-      - name: Seal backend evidence
-        if: always()
-        run: cd evidence/tb11-backend && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tb11-backend-preflight
-          path: evidence/tb11-backend/
-          if-no-files-found: error
   candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
       actions: read
@@ -79,6 +23,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Independently verify retained backend evidence and unchanged backend source
+        run: |
+          set -euo pipefail
+          git diff --exit-code aaf8af3698aa25e8ba69ce2970ef0f6d25e6a6f3 HEAD -- cmd/bong-goggles-social services/bong-goggles-account-social packages/tarabish go.mod go.sum
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          root=pathlib.Path('qualification/tb11/retained')
+          receipt=json.loads((root/'RECEIPT.json').read_text())
+          raw=(root/'backend-preflight.zip').read_bytes()
+          assert len(raw)==receipt['bytes'] and hashlib.sha256(raw).hexdigest()==receipt['sha256']
+          with zipfile.ZipFile(root/'backend-preflight.zip') as z:
+              assert z.testzip() is None
+              assert z.read('SOURCE').decode().strip()==receipt['source']
+              members={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  digest,p=line.split(maxsplit=1);p=p.removeprefix('./')
+                  assert hashlib.sha256(z.read(p)).hexdigest()==digest,p
+                  members[p]=digest
+              assert set(members)==set(z.namelist())-{'SHA256SUMS'} and len(members)==6
+              assert all('--- PASS: '+t in z.read('activation.log').decode() for t in receipt['tests'])
+              assert 'TB11 BACKEND BUILD PASS' in z.read('build.log').decode()
+              assert 'TB11 PREDECESSORS PASS' in z.read('retained.log').decode()
+          print('TB11 RETAINED BACKEND VERIFIED: two tests, build and six member checksums; no backend rerun')
+          PY
       - name: Install pinned frontend dependencies for production verification
         working-directory: bong-goggles/web
         run: npm ci --no-audit --no-fund
@@ -106,6 +74,36 @@ jobs:
           mv -- "$stage" dist
           (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$TB11_EVIDENCE/BASELINE.sha256"
           cmp "$TB11_EVIDENCE/BASELINE.sha256" ../../qualification/ca09/run-52141887650/candidate/package.sha256
+      - name: Reconcile new canonical deployment from retained bytes and pinned source
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/tb11-production-package.mjs reconcile | tee "$TB11_EVIDENCE/recovery.log"
+          (cd dist; sha256sum -c "$TB11_EVIDENCE/RECONCILED.sha256" >/dev/null)
+      - uses: actions/upload-artifact@v4
+        id: baseline
+        with:
+          name: tb11-reconciled-canonical-package
+          path: bong-goggles/web/dist/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record recovered canonical package
+        env:
+          BASELINE_ID: ${{ steps.baseline.outputs.artifact-id }}
+          BASELINE_DIGEST: ${{ steps.baseline.outputs.artifact-digest }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path(os.environ['TB11_EVIDENCE'])
+          j=json.loads((root/'CANONICAL.json').read_text());assert j['status']=='PASS'
+          j.update({'artifact':os.environ['BASELINE_ID'],'digest':os.environ['BASELINE_DIGEST'],'run':int(os.environ['GITHUB_RUN_ID']),'recoverySource':os.environ['GITHUB_SHA']})
+          (root/'RECONCILED-PACKAGE-RECEIPT.json').write_text(json.dumps(j,indent=2)+'\n')
+          PY
       - name: Assemble and verify Tarabish-only production overlay
         working-directory: bong-goggles/web
         run: |

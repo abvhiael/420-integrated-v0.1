@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   tb01-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'TB-01:'))
+    if: (github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))
     permissions:
       contents: read
     uses: ./.github/workflows/tb01-closeout-scope.yml

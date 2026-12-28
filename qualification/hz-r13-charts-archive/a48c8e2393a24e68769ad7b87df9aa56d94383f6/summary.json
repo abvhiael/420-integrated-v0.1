@@ -1,0 +1,11 @@
+{
+  "source": "a48c8e2393a24e68769ad7b87df9aa56d94383f6",
+  "run": 52405941303,
+  "artifact": 18095647846,
+  "sha256": "d5353318b705dd8d79fc9c23315205d7aed543871b5472b8bba88abafaa29264",
+  "internalChecksums": 4,
+  "passed": 1,
+  "failed": 0,
+  "scope": "Actual finalized native Creative contracts, authenticated full HTTP delivery, PostgreSQL reconstruction, duplicate/self/collusion exclusion, reorg and withdrawal.",
+  "readbackVerified": true
+}

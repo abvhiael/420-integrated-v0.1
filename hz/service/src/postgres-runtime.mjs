@@ -1,4 +1,5 @@
 import pg from "pg";
+import {canonicalChartView420} from "../../generate/src/charts.js";
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {serialize,deserialize} from "node:v8";
 import {isDeepStrictEqual} from "node:util";
@@ -263,7 +264,20 @@ function makeDomains(state,ctx,surfaces,deps){
   },
   ...(deps.canonicalPublication?{canonicalPublish:async({project,take,metadata})=>deps.canonicalPublication.advance({attempts:publication.attempts,ctx,project,take,metadata,job:state.jobs.get(take.jobId),verifyRights:surfaces.security.verifyCreative,loadMaster:async index=>Buffer.from((await workspace.readArtifact(project.projectId,ctx.actorRef,take.takeId,index)).contentBase64,"base64")}),publicationStatus:({projectId,takeId})=>deps.canonicalPublication.status(publication.attempts,ctx.actorRef,projectId,takeId)}:{}),
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
-  resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
+  resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx),
+  ...(deps.canonicalChartSource?{canonicalChartRead:async(op,request)=>{
+   const batch=await deps.canonicalChartSource.load({checkpoint:request.checkpoint??null,delivery:id=>charts.events.get("canonical-delivery:"+id)??null});
+   const view=canonicalChartView420(batch,{history:charts.history});
+   if(op==="discover")return {data:view.discover(request.filters),sourceCheckpoint:batch.checkpoint};
+   const result=view.snapshot(request);
+   const key="canonical-chart-input:"+batch.inputCommitment,prior=charts.events.get(key);
+   if(prior&&JSON.stringify(prior)!==JSON.stringify(batch))fail(503,"INTEGRITY_MISMATCH");
+   if(!prior)charts.events.set(key,structuredClone(batch));
+   const factKey="canonical-chart-snapshot:"+result.snapshotId,definition={inputCommitment:batch.inputCommitment,family:result.family,window:result.window,windowEnd:result.windowEnd,resultCommitment:result.resultCommitment,supersedes:result.supersedes,snapshotId:result.snapshotId,supersedesSnapshotId:result.supersedesSnapshotId};
+   const old=charts.events.get(factKey);
+   if(old&&!isDeepStrictEqual(old,definition))fail(503,"INTEGRITY_MISMATCH");if(!old)charts.events.set(factKey,definition);
+   return {data:result,sourceCheckpoint:batch.checkpoint};
+  }}:{})});
  return {tx,snapshot:()=>{
   for(const [prefix,provider] of providers)for(const field of ["quotes","bindings"]){
    for(const k of [...state.compute[field].keys()])if(k.startsWith(prefix))state.compute[field].delete(k);
@@ -280,6 +294,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  for(const k of ["get","put","delete","has"])fn(dependencies.privateStorage,k);
  if(dependencies.canonicalPublication){for(const k of ["advance","recover","status","checkReady"])fn(dependencies.canonicalPublication,k)}else{for(const k of ["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"])fn(dependencies.creativeKernel,k);fn(dependencies,"preparePublication")}
  for(const k of ["resolveGenerationProvider","resolveChartCheckpoint"])fn(dependencies,k);
+ if(dependencies.canonicalChartSource)fn(dependencies.canonicalChartSource,"load");
  const scope=ctx=>digest420([ns,ctx.domain==="publication"?"workspace":ctx.domain,ctx.resourceRef]);
  const receiptAAD=(ctx)=>ctx.key+":"+ctx.materialDigest;
  function validateContext(ctx){
@@ -429,6 +444,12 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async recordQualifiedDelivery(record){
+   const hex=(x,n)=>typeof x==="string"&&new RegExp("^0x[0-9a-f]{"+n+"}$").test(x)&&!/^0x0+$/.test(x);
+   if(!dependencies.canonicalChartSource||!record||!hex(record.sessionId,64)||!hex(record.listener,64)||!/^([1-9][0-9]{0,77})$/.test(record.release)||!/^([1-9][0-9]{0,77})$/.test(record.recording)||!/^([1-9][0-9]{0,77})$/.test(record.revision)||!Number.isSafeInteger(record.durationMs)||record.durationMs<=0||!hex(record.sourceRef,64)||!hex64(record.sha256)||!Number.isSafeInteger(record.deliveredBytes)||record.deliveredBytes<=0||record.deliveredBytes!==record.totalBytes||record.totalBytes>33554432)fail(503,"INTEGRITY_MISMATCH");
+   const value={sessionId:record.sessionId,listener:record.listener,release:record.release,recording:record.recording,revision:record.revision,durationMs:record.durationMs,sourceRef:record.sourceRef,sha256:record.sha256,deliveredBytes:record.deliveredBytes,totalBytes:record.totalBytes};
+   return transaction(pool,async c=>{const row=await lockedState(c),k="canonical-delivery:"+record.sessionId,old=row.state.charts.events.get(k);if(old){if(!isDeepStrictEqual(old,value))fail(409,"CONFLICT");return false}row.state.charts.events.set(k,value);await save(c,row,row.state);return true});
+  },
   async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},
   async recoverPublications({limit=8}={}){
    if(!dependencies.canonicalPublication)return 0;
@@ -452,6 +473,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
    return recovered;
   },
   async sweepPrivate({surfaces}){return transaction(pool,async c=>{const row=await lockedState(c),d=makeDomains(row.state,{domain:"workspace",operation:"retention"},surfaces,dependencies);if(d.tx.workspace.storage.canonicalPrivateStorage!==true)fail(503,"DEPENDENCY_UNAVAILABLE");const priorProjects=[...row.state.workspace.projects.values()].filter(p=>p.status!=="DELETED").map(p=>({id:p.projectId,owner:p.ownerRef}));const n=await d.tx.workspace.sweepPrivate();const snapshot=d.snapshot();for(const x of priorProjects)if(snapshot.workspace.deletedProjectIds.has(x.id))await redactRevoked(c,snapshot,x.id,x.owner);await save(c,row,snapshot);return n})},
+  async rebuildChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c),history=new Map([...row.state.charts.history].filter(([k])=>!k.startsWith('["2",')));for(const [k,def] of row.state.charts.events){if(!k.startsWith("canonical-chart-snapshot:"))continue;const batch=row.state.charts.events.get("canonical-chart-input:"+def.inputCommitment);if(!batch)fail(503,"INTEGRITY_MISMATCH");const snap=canonicalChartView420(batch,{history}).snapshot({family:def.family,window:def.window,windowEnd:def.windowEnd});if(snap.resultCommitment!==def.resultCommitment||snap.supersedes!==def.supersedes||snap.snapshotId!==def.snapshotId||snap.supersedesSnapshotId!==def.supersedesSnapshotId||k!=="canonical-chart-snapshot:"+snap.snapshotId)fail(503,"INTEGRITY_MISMATCH")}row.state.charts.history=history;await save(c,row,row.state);return history.size})},
   async resetChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c);const removed=row.state.charts.history.size;row.state.charts.history.clear();await save(c,row,row.state);return removed})},
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
@@ -536,6 +558,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     const domain=makeDomains(state,ctx,surfaces,dependencies);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
+    if(!ctx.mutation&&ctx.domain==="charts"&&ctx.operation==="snapshot"&&dependencies.canonicalChartSource){await save(c,row,domain.snapshot())}
     if(ctx.mutation){
      if(storageEffect){const project=domain.tx.workspace.projects.get(ctx.resourceRef);if(project)delete project.pendingStorage;}
      const snapshot=domain.snapshot();if(ctx.domain==="workspace"&&ctx.operation==="delete")await redactRevoked(c,snapshot,ctx.resourceRef,ctx.actorRef);
@@ -600,5 +623,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

@@ -13,6 +13,7 @@
   <script src="/app.js" defer></script>
   <script type="module" src="/private-studio.mjs"></script>
   <script type="module" src="/community-studio.mjs"></script>
+  <script type="module" src="/charts-studio.mjs"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -273,9 +274,19 @@
       </div>
     </section>
     <section id="charts" class="section product-preview" aria-labelledby="chartsHeading">
-      <div class="section-heading"><p class="eyebrow">charts • pre-testnet</p><h2 id="chartsHeading">Discovery with verifiable signals.</h2>
-      <p>Charts use source-qualified public listening activity and rebuildable snapshots. Live rankings cannot be shown until a finalized Indexer checkpoint is available.</p></div>
-      <div class="empty-state" role="status"><strong>Charts awaiting verified data</strong><span>No rankings, plays or trending counts are fabricated for this preview.</span></div>
+      <div class="section-heading"><p class="eyebrow">charts</p><h2 id="chartsHeading">Discovery with verifiable signals.</h2><p>Organic rankings use finalized, eligible Creative recordings and qualified public listening. No synthetic rankings or paid placements are mixed into charts.</p></div>
+      <div class="studio-panel">
+        <label for="chartFamily">Chart family</label><select id="chartFamily"><option value="TOP_RECORDINGS">Top recordings</option><option value="TRENDING_RECORDINGS">Trending recordings</option><option value="NEW_RECORDINGS">New recordings</option><option value="TOP_ARTISTS">Top artists</option><option value="COMMUNITY_FAVORITES">Community favorites (not yet scored)</option></select>
+        <label for="chartPeriod">Ranking period</label><select id="chartPeriod"><option value="DAILY">Daily</option><option value="WEEKLY" selected>Weekly</option><option value="MONTHLY">Monthly</option><option value="ALL_TIME">All time</option></select>
+        <button id="chartRefresh" type="button">Load finalized chart</button>
+        <p id="chartStatus" role="status" aria-live="polite">Verified chart service not connected.</p>
+        <p id="chartContext" style="overflow-wrap:anywhere"></p><ol id="chartRows"></ol>
+        <h3>Music discovery</h3>
+        <label for="chartGenre">Genre</label><input id="chartGenre" autocomplete="off" maxlength="128">
+        <label for="chartMood">Mood</label><input id="chartMood" autocomplete="off" maxlength="128">
+        <label><input id="chartNewOnly" type="checkbox"> New recordings only</label><button id="chartDiscover" type="button">Discover recordings</button>
+        <p id="chartDiscoveryStatus" role="status" aria-live="polite"></p><div id="chartDiscoveryRows"></div>
+      </div>
     </section>
     <section id="awards" class="section product-preview" aria-labelledby="awardsHeading">
       <div class="section-heading"><p class="eyebrow">420Hz awards • pre-testnet</p><h2 id="awardsHeading">Celebrate the work. Preserve the history.</h2>

@@ -1,0 +1,11 @@
+{
+  "source": "f5a20baeac77e41e49c3c329948719843daabe7c",
+  "run": 52405654911,
+  "artifact": 18096785740,
+  "sha256": "b7109ac734e54df10ae978c3bdb0f3c862421bc876caf4dfb395afaee5d8b3ce",
+  "internalChecksums": 7,
+  "passed": 10,
+  "failed": 1,
+  "scope": "Eight affected chart/playback regressions, all-family/period ranking scenario and Chromium desktop/mobile passed. Native test blocked at missing sparse-checkout SystemAccess dependency; not a qualified native result.",
+  "readbackVerified": true
+}

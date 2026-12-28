@@ -20,7 +20,14 @@ on:
 permissions:
   contents: read
 jobs:
+  hz-r13-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r13-charts'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r13-closeout-scope.yml
   charts:
+    needs: [hz-r13-scope]
+    if: always() && !cancelled() && (needs.hz-r13-scope.result == 'skipped' || (needs.hz-r13-scope.result == 'success' && needs.hz-r13-scope.outputs.isolated != 'true'))
     name: HZ-GCA-9 exact SHA targeted qualification
     runs-on: ubuntu-latest
     steps:

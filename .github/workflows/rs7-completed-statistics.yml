@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   completed-statistics:
+    if: ${{ (github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && success() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     services:

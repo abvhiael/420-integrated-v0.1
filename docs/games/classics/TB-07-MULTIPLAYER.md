@@ -1,6 +1,6 @@
 # TB-07 — Authoritative multiplayer and PostgreSQL
 
-Status: IMPLEMENTATION COMMITTED; QUALIFICATION IN PROGRESS. Parent BC-18; depends on [TB-06 local single-player](TB-06-LOCAL.md). Production release remains locked until TB-11.
+**Status:** FUNCTIONALLY QUALIFIED — integration pending. Parent BC-18; depends on [TB-06 local single-player](TB-06-LOCAL.md). Production release remains locked until TB-11.
 
 ## Implementation boundary
 
@@ -17,11 +17,12 @@ Activation requires restricted room, rule and communications modes plus SOCIAL42
 | Retained engine, AI and single-player source identity | Passed exact-source check in run [52227842680](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52227842680) |
 | Actual Go adapter replay, privacy and timing | Passed: 235 accepted commands; complete match |
 | Independent JavaScript server-command replay | Passed: 235 commands, 940 matching seat projections; final team scores 355/535 |
-| Initial fail-closed activation | Passed; updated presence prerequisite separately under qualification |
-| Five authenticated PostgreSQL table compositions, duplicates, stale/invalid/concurrent actions, persistence/restart, rematch and timeout | Initial attempt blocked at migration syntax; corrective source committed. [52227842680](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52227842680) |
-| Idle abandonment, presence, expired invitations and updated activation | Initial attempt blocked at migration syntax; corrective source committed. [52228434240](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52228434240) |
-| Permanent evidence archive, independent checksum verification, documentation/PR scope and merge | Pending |
+| Initial fail-closed activation | PASS; corrected activation also passed |
+| Five authenticated PostgreSQL table compositions, duplicates, stale/invalid/concurrent actions, persistence/restart, rematch and timeout | PASS: five complete matches, 1,150 authoritative actions, rematch, duplicate/stale/invalid action rejection, concurrency and cold process restart. |
+| Idle abandonment, presence, expired invitations and updated activation | PASS: presence-preserved reconnect, idle abandonment, expired private invitation denial and fail-closed activation. |
+| Permanent evidence archive and independent readback | PASS: two original archives; 12 member checksums and both Git blob identities independently verified |
+| Documentation, exact-source PR scope and integration | Pending |
 
-Adapter qualification source: da29371ce00782736fe57429fa3017628198ac9b. Adapter artifact: 18023870139. Lifecycle candidate source: c40679e03cf80d27d0dd90fbfec1a11fbab6f675. The latter preserves the engine and adapter source and changes only the related room/session/activation boundaries and targeted tests.
+Adapter qualification source: `da29371ce00782736fe57429fa3017628198ac9b`. Corrected PostgreSQL qualification source: `d69c3c787d5061c8392cdc42c6994040d0c427fd`. The initial PostgreSQL/lifecycle runs were blocked by malformed migration 031; the corrected migration and all outstanding database and lifecycle tests passed in [run 52228741747](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52228741747). Original engine and parity results retained; no successful engine tests repeated. [Permanent evidence receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/ca73c478d95b5a21a063fcb555b5c3e2c967eccb/qualification/tb07/final/RECEIPT.json); [archival run 52229375727](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52229375727).
 
 No production activation, browser multiplayer UI publication, merge or final closure is claimed.

@@ -5,8 +5,8 @@
   "uniquePassingTests": 6,
   "failedCurrentTests": 0,
   "temporaryQualificationWorkflowExcluded": true,
-  "readbackVerified": false,
-  "status": "PENDING_FINAL_BROWSER_ARCHIVE",
+  "readbackVerified": true,
+  "status": "QUALIFIED_PENDING_MAIN_INTEGRATION",
   "scope": "Original generated recordings, isolated actual Creative/SmartAccount and PostgreSQL, authenticated Studio. Derivative and live deployment gates remain unqualified.",
   "evidence": [
     {
@@ -57,6 +57,15 @@
     "qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/summary.json": "2554f04fb07b8d3f5586ec5cbc988dd53725593a",
     "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/SHA256SUMS": "bfd237d5fbb03b37ff3a08b838ea41fe6921be78",
     "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/original.zip": "25825c9034e9a33b92514e3c8a6c29e74e2bca64",
-    "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/summary.json": "eacc7424ef33c63b457c81eb4cd5901a41b23487"
-  }
+    "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/summary.json": "eacc7424ef33c63b457c81eb4cd5901a41b23487",
+    "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/SHA256SUMS": "fa5b9883a2728def4d2a6bb8856daf419e10dd13",
+    "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/original.zip": "9377571dbc9ad52e14a1946ddb570bac02a2296b",
+    "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/summary.json": "8cd08b73d7b0779474983a87fa331ca0e3296fa9"
+  },
+  "archiveCommit": "c4885ada555cb9c86356029df234c1548b6fea92",
+  "archiveRuns": [
+    52391040658,
+    52391415488,
+    52392083525
+  ]
 }

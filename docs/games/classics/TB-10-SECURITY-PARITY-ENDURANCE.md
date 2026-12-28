@@ -51,7 +51,7 @@ TB-04 corrective source `7326c9af681aeb600d0c1f601c11e5337afcb029` and TB-10 exa
 
 ### Integration policy
 
-The trigger inventory inspected 617 PR workflow events, identified 33 matching workflows and prepared branch-scoped guards for 156 unrelated jobs. Retain documentation qualification and independent exact-source gates, including the resource wrapper scope checks (not resource application suites). Temporary qualification/preparation workflows are excluded from the final candidate. Only evidence, tests, documentation and scheduler guards are integrated. Final closure requires successful PR qualification, permanent archive readback and verified merge into main; TB-11 remains locked until this is complete.
+The trigger inventory inspected 617 PR workflow events, identified 33 matching workflows and prepared branch-scoped guards for 155 unrelated jobs. Retain documentation qualification and independent exact-source gates, including the resource wrapper scope checks (not resource application suites). Temporary qualification/preparation workflows are excluded from the final candidate. Only evidence, tests, documentation and scheduler guards are integrated. Final closure requires successful PR qualification, permanent archive readback and verified merge into main; TB-11 remains locked until this is complete.
 
 ## Permanent qualification archive — PASS
 

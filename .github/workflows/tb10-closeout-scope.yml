@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ (github.head_ref != 'implementation/tb-10-security-parity-endurance' && github.ref != 'refs/heads/implementation/tb-10-security-parity-endurance') && (github.head_ref == 'implementation/tb-10-security-parity-endurance') }}
+    if: github.head_ref == 'implementation/tb-10-security-parity-endurance'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:

@@ -719,10 +719,11 @@
     "services/bong-goggles-account-social/tb10_security_integration_test.go",
     "services/bong-goggles-account-social/tb10_shuffle_test.go"
   ],
-  "guardedJobs": 156,
+  "guardedJobs": 155,
   "status": "EXACT_SCOPE_FINALIZED",
   "integrationBase": "568a7bf51ba3928398870bbf9a2b78a1dabd9a12",
   "qualifiedSource": "f44a3b6d4a8a038f66328f5202ece27ef0026774",
   "finalArchiveCommit": "77301bed30c7ce998aafb33bbbc07325fd6206b4",
-  "baseAdvanceDisposition": "Intervening A Bud's Life assets and 420Hz R10 integration were disjoint from all TB-10 paths; five intervening workflow trigger definitions were inspected and do not match TB-10."
+  "baseAdvanceDisposition": "Intervening A Bud's Life assets and 420Hz R10 integration were disjoint from all TB-10 paths; five intervening workflow trigger definitions were inspected and do not match TB-10.",
+  "standaloneGateCorrection": "Remove erroneous self-exclusion from the dedicated TB-10 gate; all 155 unrelated job-level guards remain. Resource wrappers passed exact-source verification on the initial PR head. No runtime tests repeated."
 }

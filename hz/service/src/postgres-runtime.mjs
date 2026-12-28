@@ -255,6 +255,12 @@ function makeDomains(state,ctx,surfaces,deps){
  const prizeSurface=prizes?Object.freeze({schedule:prizes.schedule.bind(prizes),plan:prizes.plan.bind(prizes),publicAccounting:prizes.publicAccounting.bind(prizes)}):null;
  const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,
   resolveGenerationProvider,
+  loadGenerationArtifact:async(job,item)=>{
+   if(job.actor!==ctx.actorRef||job.projectId!==ctx.resourceRef||job.state!=="SUCCEEDED")fail(403,"FORBIDDEN");
+   const binding=[...state.compute.bindings.values()].find(b=>b.providerJobRef===job.providerJobRef&&b.expected?.actor===job.actor);
+   if(!binding)fail(503,"DEPENDENCY_UNAVAILABLE");
+   return fn(deps,"loadGenerationArtifact")(job,item,binding.expected);
+  },
   preparePublication:req=>fn(deps,"preparePublication")(req,ctx),
   resolveChartCheckpoint:req=>fn(deps,"resolveChartCheckpoint")(req,ctx)});
  return {tx,snapshot:()=>{
@@ -398,6 +404,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
  }
  return Object.freeze({
   recoverEffects,pollGeneration,
+  async sweepPrivate({surfaces}){return transaction(pool,async c=>{const row=await lockedState(c),d=makeDomains(row.state,{domain:"workspace",operation:"retention"},surfaces,dependencies);if(d.tx.workspace.storage.canonicalPrivateStorage!==true)fail(503,"DEPENDENCY_UNAVAILABLE");const n=await d.tx.workspace.sweepPrivate();await save(c,row,d.snapshot());return n})},
   async resetChartProjections(){return transaction(pool,async c=>{const row=await lockedState(c);const removed=row.state.charts.history.size;row.state.charts.history.clear();await save(c,row,row.state);return removed})},
   async checkReady(c){
    if(runtimeNamespace(c)!==ns)return false;
@@ -491,5 +498,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,workers:Object.freeze({...bindings.workers,generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

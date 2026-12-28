@@ -78,7 +78,7 @@ export class GenerationJobManager420 {
     this.verifyReferenceRights = verifyReferenceRights;
   }
 
-  create(input, { clientRequestId = null, timeoutMs = 10 * 60_000, actor = null, rightsProof = null } = {}) {
+  create(input, { clientRequestId = null, timeoutMs = 10 * 60_000, actor = null, rightsProof = null, projectId = null } = {}) {
     if (!Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 60 * 60_000) {
       throw new GenerationError420("INVALID_REQUEST", "timeoutMs must be a positive integer no greater than one hour");
     }
@@ -88,7 +88,7 @@ export class GenerationJobManager420 {
     if (this.requireCanonicalResult && request.referenceAudio && (typeof actor !== "string" || !actor || typeof rightsProof !== "string" || !rightsProof || typeof this.verifyReferenceRights !== "function")) throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "canonical actor-bound reference consent required");
     const existing = this.store.getByClientRequestId(request.clientRequestId);
     if (existing) {
-      if (existing.requestDigest !== requestDigest || (this.requireCanonicalResult && existing.actor !== actor)) {
+      if (existing.requestDigest !== requestDigest || (this.requireCanonicalResult && (existing.actor !== actor || (existing.projectId??null)!==projectId))) {
         throw new GenerationError420("REPLAY_CONFLICT", "client request id is already bound to different material");
       }
       return existing;
@@ -102,6 +102,7 @@ export class GenerationJobManager420 {
       requestDigest,
       request,
       actor,
+      ...(projectId?{projectId}:{}),
       rightsProof: typeof rightsProof === "string" ? rightsProof : null,
       state: "DRAFT",
       quote: null,

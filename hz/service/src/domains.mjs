@@ -18,7 +18,7 @@ const boolean=v=>{if(typeof v!=="boolean")fail(400,"INVALID_ARGUMENT");return v}
 const ref=v=>{if(!token(v))fail(400,"INVALID_ARGUMENT");return v};
 const accountResource=(r,a)=>{if(r!==a)fail(403,"FORBIDDEN")};
 const ownedJob=(g,id,actor)=>{const job=g.get(id);if(!job||job.actor!==actor)fail(404,"NOT_FOUND");return job};
-const jobView=j=>({jobId:j.jobId,state:j.state,requestDigest:j.requestDigest,createdAt:j.createdAt,updatedAt:j.updatedAt,deadlineAt:j.deadlineAt,provider:j.provider,quote:j.quote,outputManifest:j.outputManifest,executionEvidence:j.executionEvidence??null,lastError:j.lastError?{code:j.lastError.code,retryable:j.lastError.retryable}:null});
+const jobView=j=>({jobId:j.jobId,projectId:j.projectId??null,state:j.state,requestDigest:j.requestDigest,createdAt:j.createdAt,updatedAt:j.updatedAt,deadlineAt:j.deadlineAt,provider:j.provider,quote:j.quote,outputManifest:j.outputManifest,executionEvidence:j.executionEvidence??null,lastError:j.lastError?{code:j.lastError.code,retryable:j.lastError.retryable}:null});
 const jobStatus=j=>["SUBMITTED","RUNNING"].includes(j.state)?"PENDING":j.state==="FAILED"?"FAILED":"OK";
 const jobResult=j=>({status:jobStatus(j),data:jobView(j)});
 const ensure=(obj,Class,production=false)=>{
@@ -48,13 +48,15 @@ function awardContext(actor,a){
  if(!c||c.account!==a)fail(403,"FORBIDDEN");
  return c;
 }
+const revised=(t,i,a)=>{const w=workspace(t),p=w.getProject(i.resourceRef,a);if(!token(i.expectedRevision)||p.versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return w};
 const registry=Object.freeze({
  generation:Object.freeze({
   getStatus:{run:(t,i,a)=>{fields(i.payload,[]);return jobResult(ownedJob(generation(t),i.resourceRef,a))}},
   create:{mutation:true,run:(t,i,a)=>{
    const p=fields(i.payload,["request","rightsProof","timeoutMs"],["request"]);
-   workspace(t).getProject(i.resourceRef,a);
-   return jobResult(generation(t).create(p.request,{actor:a,rightsProof:p.rightsProof,timeoutMs:p.timeoutMs}));
+   const project=workspace(t).getProject(i.resourceRef,a);
+   if(project.status!=="ACTIVE")fail(409,"STALE_STATE");
+   return jobResult(generation(t).create({...p.request,workspaceIntent:digest420([a,i.resourceRef,i.idempotencyKey])},{actor:a,projectId:i.resourceRef,rightsProof:p.rightsProof,timeoutMs:p.timeoutMs}));
   }},
   quote:{mutation:true,run:async(t,i,a)=>{
    const p=fields(i.payload,["modelId","modelVersion"],["modelId","modelVersion"]),g=generation(t);
@@ -67,8 +69,20 @@ const registry=Object.freeze({
  workspace:Object.freeze({
   list:{run:(t,i,a)=>{fields(i.payload,[]);accountResource(i.resourceRef,a);return {data:workspace(t).listProjects(a)}}},
   get:{run:(t,i,a)=>{fields(i.payload,[]);return {data:workspace(t).getProject(i.resourceRef,a)}}},
-  create:{mutation:true,run:(t,i,a)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","lyricsDraft","metadataDraft"]);return {data:workspace(t).createProject({...p,ownerRef:a})}}},
-  update:{mutation:true,run:(t,i,a)=>{const w=workspace(t),p=fields(i.payload,["title","lyricsDraft","metadataDraft"]);if(!token(i.expectedRevision)||w.getProject(i.resourceRef,a).versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return {data:w.updateDraft(i.resourceRef,a,p)}}}
+  create:{mutation:true,run:(t,i,a)=>{accountResource(i.resourceRef,a);const p=fields(i.payload,["title","promptDraft","lyricsDraft","metadataDraft"]);return {data:workspace(t).createProject({...p,ownerRef:a})}}},
+  update:{mutation:true,run:(t,i,a)=>{const w=workspace(t),p=fields(i.payload,["title","promptDraft","lyricsDraft","metadataDraft"]);if(!token(i.expectedRevision)||w.getProject(i.resourceRef,a).versionHeadId!==i.expectedRevision)fail(409,"STALE_STATE");return {data:w.updateDraft(i.resourceRef,a,p)}}},
+  jobs:{run:(t,i,a)=>{fields(i.payload,[]);workspace(t).getProject(i.resourceRef,a);return {data:generation(t).store.list().filter(j=>j.actor===a&&j.projectId===i.resourceRef).map(jobView)}}},
+  ingest:{mutation:true,run:async(t,i,a)=>{const p=fields(i.payload,["jobId"],["jobId"]),w=revised(t,i,a),j=ownedJob(generation(t),ref(p.jobId),a);return {data:await w.ingestGeneration(i.resourceRef,a,j,requireFn(t,"loadGenerationArtifact"))}}},
+  select:{mutation:true,run:(t,i,a)=>{const p=fields(i.payload,["takeId"],["takeId"]);return {data:revised(t,i,a).selectTake(i.resourceRef,a,ref(p.takeId))}}},
+  favorite:{mutation:true,run:(t,i,a)=>{const p=fields(i.payload,["takeId","enabled"],["takeId","enabled"]);return {data:revised(t,i,a).favoriteTake(i.resourceRef,a,ref(p.takeId),boolean(p.enabled))}}},
+  save:{mutation:true,run:(t,i,a)=>{const p=fields(i.payload,["takeId"],["takeId"]);return {data:revised(t,i,a).saveTake(i.resourceRef,a,ref(p.takeId))}}},
+  restoreVersion:{mutation:true,run:(t,i,a)=>{const p=fields(i.payload,["versionId"],["versionId"]);return {data:revised(t,i,a).restoreVersion(i.resourceRef,a,ref(p.versionId))}}},
+  artifact:{run:async(t,i,a)=>{const p=fields(i.payload,["takeId","index"],["takeId","index"]);if(!Number.isInteger(p.index)||p.index<0||p.index>=32)fail(400,"INVALID_ARGUMENT");return {data:await workspace(t).readArtifact(i.resourceRef,a,ref(p.takeId),p.index)}}},
+  export:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);return {data:await revised(t,i,a).exportPrivate(i.resourceRef,a,i.idempotencyKey)}}},
+  readExport:{run:async(t,i,a)=>{const p=fields(i.payload,["exportId"],["exportId"]);return {data:await workspace(t).readPrivateExport(i.resourceRef,a,ref(p.exportId))}}},
+  archive:{mutation:true,run:(t,i,a)=>{fields(i.payload,[]);return {data:revised(t,i,a).archive(i.resourceRef,a)}}},
+  restore:{mutation:true,run:(t,i,a)=>{fields(i.payload,[]);return {data:revised(t,i,a).restore(i.resourceRef,a)}}},
+  delete:{mutation:true,run:async(t,i,a)=>{fields(i.payload,[]);return {data:await revised(t,i,a).deletePrivate(i.resourceRef,a)}}}
  }),
  publication:Object.freeze({
   publish:{mutation:true,run:async(t,i,a)=>{

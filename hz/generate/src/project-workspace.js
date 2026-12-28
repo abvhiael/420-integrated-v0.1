@@ -69,9 +69,9 @@ export class ProjectWorkspace420 {
     this.projects=new Map();this.deletedProjectIds=new Set();this.exports=new Map();
   }
 
-  createProject({ownerRef,title="Untitled project",lyricsDraft="",metadataDraft={}}){
+  createProject({ownerRef,title="Untitled project",promptDraft="",lyricsDraft="",metadataDraft={}}){
     const now=this.now(),owner=String(req(ownerRef,"ownerRef"));
-    const seed={ownerRef:owner,title:clean(title,"title",256)??"Untitled project",createdAt:now,nonce:this.projects.size};
+    const seed={ownerRef:owner,title:clean(title,"title",256)??"Untitled project",createdAt:now,nonce:this.projects.size+this.deletedProjectIds.size};
     const projectId="hzproject:"+digest420(seed);
     if(this.deletedProjectIds.has(projectId))throw new GenerationError420("REPLAY_CONFLICT","deleted project identity cannot be reused");
     const p={
@@ -82,7 +82,7 @@ export class ProjectWorkspace420 {
       storageRefs:new Set(),tombstone:false
     };
     this.projects.set(projectId,p);
-    this.#appendVersion(p,"PROJECT_CREATED",{title:p.title,lyricsDraft:String(lyricsDraft??""),metadataDraft:clone(metadataDraft??{})});
+    this.#appendVersion(p,"PROJECT_CREATED",{title:p.title,promptDraft:clean(promptDraft,"promptDraft",16384)??"",lyricsDraft:clean(lyricsDraft,"lyricsDraft",32768)??"",metadataDraft:clone(metadataDraft??{})});
     return this.getProject(projectId,owner);
   }
 
@@ -90,6 +90,7 @@ export class ProjectWorkspace420 {
     const p=this.#project(projectId,actorRef);
     return Object.freeze({
       ...projectSummary(p),
+      promptDraft:this.#headPayload(p).promptDraft??"",
       lyricsDraft:this.#headPayload(p).lyricsDraft??"",
       metadataDraft:clone(this.#headPayload(p).metadataDraft??{}),
       takes:[...p.takes.values()].map(clone),
@@ -104,13 +105,14 @@ export class ProjectWorkspace420 {
 
   publicIndexRecords(){return [];}
 
-  updateDraft(projectId,actorRef,{lyricsDraft,metadataDraft,title}={}){
+  updateDraft(projectId,actorRef,{promptDraft,lyricsDraft,metadataDraft,title}={}){
     const p=this.#active(projectId,actorRef);
     const prev=this.#headPayload(p);
     if(title!==undefined)p.title=clean(title,"title",256)??p.title;
     const payload={
       title:p.title,
-      lyricsDraft:lyricsDraft===undefined?(prev.lyricsDraft??""):String(lyricsDraft),
+      promptDraft:promptDraft===undefined?(prev.promptDraft??""):(clean(promptDraft,"promptDraft",16384)??""),
+      lyricsDraft:lyricsDraft===undefined?(prev.lyricsDraft??""):(clean(lyricsDraft,"lyricsDraft",32768)??""),
       metadataDraft:metadataDraft===undefined?clone(prev.metadataDraft??{}):clone(metadataDraft??{})
     };
     this.#appendVersion(p,"DRAFT_UPDATED",payload);
@@ -146,6 +148,88 @@ export class ProjectWorkspace420 {
     });
     p.takes.set(takeId,take);this.#appendVersion(p,"GENERATION_RECORDED",{takeId,status,artifactCount:artifacts.length});
     this.#touch(p);return clone(take);
+  }
+
+  // The production path stores the actual verified bytes, never a JSON pointer
+  // masquerading as audio. Deterministic keys make interrupted writes replayable.
+  async ingestGeneration(projectId,actorRef,job,loadArtifact){
+    const p=this.#active(projectId,actorRef);
+    if(job.actor!==actorRef||job.projectId!==projectId)throw new GenerationError420("INVALID_REQUEST","job unavailable");
+    if(job.state!=="SUCCEEDED")return this.recordGeneration(projectId,actorRef,job,{saveArtifacts:false});
+    if(this.storage.canonicalPrivateStorage!==true||typeof loadArtifact!=="function")throw new GenerationError420("INVALID_REQUEST","canonical storage required");
+    const takeId="hztake:"+digest420({projectId,jobId:job.jobId,requestDigest:job.requestDigest,status:"COMPLETE"});
+    if(p.takes.has(takeId))return clone(p.takes.get(takeId));
+    const sources=job.outputManifest?.artifacts;
+    if(!Array.isArray(sources)||sources.length>32||!sources.some(x=>x.kind==="MIX"))throw new GenerationError420("INTEGRITY_MISMATCH","invalid result manifest");
+    const pending=[];let size=0;const seen=new Set();
+    for(const source of sources){
+      if(seen.has(source.storageRef)||!/^sha256:[0-9a-f]{64}$/.test(source.integrity))throw new GenerationError420("INTEGRITY_MISMATCH","invalid artifact");
+      seen.add(source.storageRef);const body=await loadArtifact(job,source);
+      if(!Buffer.isBuffer(body)||!body.length||body.length>33554432||"sha256:"+sha256(body)!==source.integrity||(size+=body.length)>67108864)throw new GenerationError420("INTEGRITY_MISMATCH","artifact bytes mismatch");
+      pending.push({source,body});
+    }
+    this.#assertQuota(p,size);
+    const artifacts=[];
+    for(const [i,{source,body}] of pending.entries()){
+      const stored=await this.storage.put({accountRef:actorRef,projectId,kind:source.kind,label:source.label,content:body,idempotencyKey:takeId+":"+i});
+      artifacts.push({...artifactFromProvider(source),storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,storageClass:"HZ_PRIVATE_PRIMARY"});
+    }
+    for(const a of artifacts){p.storageRefs.add(a.storageRef);p.usage.privatePrimaryBytes+=a.bytes;p.usage.objectCount++;}
+    const take={takeId,jobId:job.jobId,requestDigest:job.requestDigest,status:"COMPLETE",createdAt:this.now(),saved:false,selected:false,favorite:false,artifacts,retentionExpiresAt:this.now()+30*DAY,failureCode:null};
+    p.takes.set(takeId,take);this.#appendVersion(p,"GENERATION_RECORDED",{takeId,status:"COMPLETE",artifactCount:artifacts.length});this.#touch(p);return clone(take);
+  }
+  saveTake(projectId,actorRef,takeId){
+    const p=this.#active(projectId,actorRef),t=this.#take(p,takeId);
+    if(t.status!=="COMPLETE"||!t.artifacts.length||t.artifacts.some(a=>!a.storageRef))throw new GenerationError420("INVALID_REQUEST","take unavailable");
+    const saved={...t,saved:true,retentionExpiresAt:null};p.takes.set(takeId,saved);this.#appendVersion(p,"TAKE_SAVED",{takeId});this.#touch(p);return clone(saved);
+  }
+  restoreVersion(projectId,actorRef,versionId){
+    const p=this.#active(projectId,actorRef),v=p.versions.get(versionId);
+    if(!v||!["PROJECT_CREATED","DRAFT_UPDATED"].includes(v.kind))throw new GenerationError420("INVALID_REQUEST","draft version unavailable");
+    return this.updateDraft(projectId,actorRef,v.payload);
+  }
+  async readArtifact(projectId,actorRef,takeId,index){
+    const p=this.#project(projectId,actorRef),t=this.#take(p,takeId),a=t.artifacts[index];
+    if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=this.now()||t.retentionExpiresAt!==null&&t.retentionExpiresAt<=this.now()&&!t.saved&&!t.favorite&&!t.selected||!a?.storageRef)throw new GenerationError420("INVALID_REQUEST","artifact unavailable");
+    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:a.storageRef,integrity:a.integrity,bytes:a.bytes});
+    return {kind:a.kind,label:a.label,integrity:a.integrity,bytes:a.bytes,contentBase64:x.content.toString("base64")};
+  }
+  async exportPrivate(projectId,actorRef,idempotencyKey){
+    const p=this.#project(projectId,actorRef),now=this.now();
+    if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=now)throw new GenerationError420("INVALID_REQUEST","project unavailable");
+    const exportId="hzexport:"+digest420([projectId,actorRef,idempotencyKey]),prior=this.exports.get(exportId);
+    if(prior)return clone(prior);
+    const payload={schemaVersion:1,project:projectSummary(p),versions:[...p.versions.values()],takes:[...p.takes.values()],canonicalRefsOnly:true,secretsIncluded:false,createdAt:now,expiresAt:now+DAY};
+    const body=Buffer.from(JSON.stringify(payload));this.#assertQuota(p,body.length);
+    const stored=await this.storage.put({accountRef:actorRef,projectId,kind:"EXPORT",label:"project-export",content:body,idempotencyKey:exportId,expiresAt:now+DAY});
+    const e={exportId,projectId,ownerRef:actorRef,storageRef:stored.storageRef,integrity:stored.integrity,bytes:stored.bytes,createdAt:now,expiresAt:now+DAY};
+    this.exports.set(exportId,e);return clone(e);
+  }
+  async readPrivateExport(projectId,actorRef,exportId){
+    this.#project(projectId,actorRef);const e=this.exports.get(exportId);
+    if(!e||e.projectId!==projectId||e.ownerRef!==actorRef||e.expiresAt<=this.now())throw new GenerationError420("INVALID_REQUEST","export unavailable");
+    const x=await this.storage.get({accountRef:actorRef,projectId,storageRef:e.storageRef,integrity:e.integrity,bytes:e.bytes});
+    return JSON.parse(x.content.toString("utf8"));
+  }
+  async deletePrivate(projectId,actorRef){
+    const p=this.#project(projectId,actorRef);
+    for(const ref of p.storageRefs)await this.storage.delete({accountRef:actorRef,projectId,storageRef:ref});
+    for(const [id,e] of this.exports)if(e.projectId===projectId){await this.storage.delete({accountRef:actorRef,projectId,storageRef:e.storageRef});this.exports.delete(id);}
+    this.deletedProjectIds.add(projectId);this.projects.delete(projectId);
+    return {projectId,deletedAt:this.now(),tombstoned:true,servingRevoked:true,indexingRevoked:true};
+  }
+  async sweepPrivate(){
+    const now=this.now();let removed=0;
+    for(const p of [...this.projects.values()]){
+      if(p.status==="ARCHIVED"&&p.archiveExpiresAt<=now){await this.deletePrivate(p.projectId,p.ownerRef);removed++;continue;}
+      if(p.status==="ACTIVE"&&p.lastActivityAt+365*DAY<=now)this.archive(p.projectId,p.ownerRef);
+      for(const [id,t] of p.takes)if(t.retentionExpiresAt!==null&&t.retentionExpiresAt<=now&&!t.saved&&!t.favorite&&!t.selected){
+        for(const a of t.artifacts)if(a.storageRef){await this.storage.delete({accountRef:p.ownerRef,projectId:p.projectId,storageRef:a.storageRef});p.storageRefs.delete(a.storageRef);const k=p.status==="ARCHIVED"?"archivedBytes":"privatePrimaryBytes";p.usage[k]-=a.bytes;p.usage.objectCount--;}
+        p.takes.delete(id);removed++;
+      }
+    }
+    for(const [id,e] of this.exports)if(e.expiresAt<=now){await this.storage.delete({accountRef:e.ownerRef,projectId:e.projectId,storageRef:e.storageRef});this.exports.delete(id);removed++;}
+    return removed;
   }
 
   favoriteTake(projectId,actorRef,takeId,value=true){
@@ -265,7 +349,7 @@ export class ProjectWorkspace420 {
   #active(id,actorRef){const p=this.#project(id,actorRef);if(p.status!=="ACTIVE")throw new GenerationError420("INVALID_REQUEST","project is not active");return p;}
   #take(p,id){const t=p.takes.get(id);if(!t)throw new GenerationError420("INVALID_REQUEST","take unavailable");return t;}
   #touch(p){p.updatedAt=this.now();p.lastActivityAt=p.updatedAt;}
-  #headPayload(p){return p.versionHeadId?p.versions.get(p.versionHeadId).payload:{};}
+  #headPayload(p){return [...p.versions.values()].reverse().find(v=>["PROJECT_CREATED","DRAFT_UPDATED"].includes(v.kind))?.payload??{};}
   #appendVersion(p,kind,payload){
     const versionNo=p.versions.size+1,createdAt=this.now(),parentVersionId=p.versionHeadId;
     const versionId="hzversion:"+digest420({projectId:p.projectId,versionNo,parentVersionId,kind,payload,createdAt});
@@ -273,8 +357,10 @@ export class ProjectWorkspace420 {
     p.versions.set(versionId,v);p.versionHeadId=versionId;return v;
   }
   #assertQuota(p,additionalBytes){
-    const projectBytes=p.usage.privatePrimaryBytes+p.usage.archivedBytes;
-    const account=this.usage(p.ownerRef).privatePrimaryBytes+this.usage(p.ownerRef).archivedBytes;
+    const exportBytes=[...this.exports.values()].filter(e=>e.ownerRef===p.ownerRef).reduce((n,e)=>n+(e.bytes??0),0);
+    const projectExports=[...this.exports.values()].filter(e=>e.projectId===p.projectId).reduce((n,e)=>n+(e.bytes??0),0);
+    const projectBytes=p.usage.privatePrimaryBytes+p.usage.archivedBytes+projectExports;
+    const account=this.usage(p.ownerRef).privatePrimaryBytes+this.usage(p.ownerRef).archivedBytes+exportBytes;
     if(projectBytes+additionalBytes>this.projectQuotaBytes||account+additionalBytes>this.accountQuotaBytes)
       throw new GenerationError420("NO_CAPACITY","private project storage quota exceeded");
   }

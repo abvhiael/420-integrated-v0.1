@@ -1,0 +1,30 @@
+name: HZ-R06 cancel superseded qualification runs
+on:
+  push:
+    branches: [ci/hz-r06-cancel-obsolete]
+    paths: ['.github/workflows/hz-r06-cancel-obsolete.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Cancel only identified obsolete HZ-R06 PR jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: 149c2a393e87468058893e91c76b60b84d687341
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for id in 52228555044 52228555068 52228555387; do
+            data="$(gh api "repos/$REPOSITORY/actions/runs/$id")"
+            jq -e --arg head "$EXPECTED_HEAD" '.head_sha==$head and .head_branch=="integration/hz-r06-final" and .event=="pull_request" and (.name=="420Hz GCA Qualification" or .name=="420Hz Web Qualification" or .name=="420Docs Qualification")' <<< "$data" >/dev/null
+            if [[ "$(jq -r .status <<< "$data")" != completed ]]; then
+              gh api -X POST "repos/$REPOSITORY/actions/runs/$id/cancel"
+              echo "Requested cancellation for superseded run $id"
+            else
+              echo "Run $id already completed"
+            fi
+          done

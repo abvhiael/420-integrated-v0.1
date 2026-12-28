@@ -1,0 +1,35 @@
+{
+  "pr": 1872,
+  "merged": true,
+  "mergeCommit": "d863af5f49e78413d697deef5fa43d4d97ec5af0",
+  "head": "1ea8af654fa78b6e4a1a7db0788bcb78bc5a3399",
+  "acceptanceStatus": "OPEN",
+  "localQualification": "8 passing tests and 20 CI policy tests",
+  "postMergeRuns": [
+    {
+      "id": 52209394947,
+      "name": "420Docs Pages",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 52209395026,
+      "name": "EXP-1.9 CI Qualification Automation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52209395262,
+      "name": "420Indexer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52209395253,
+      "name": "420Docs Qualification",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Locally qualified source integrated; no live activation or complete HZ-R06 acceptance asserted."
+}

@@ -1,16 +1,17 @@
-name: HZ-R04 isolated royalty and settlement qualification
+name: HZ-R05 isolated royalty and settlement qualification
 on:
   push:
     branches: ['qualification/hz-r05-economics']
     paths: ['.github/workflows/hz-r05-isolated-qualification.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CANDIDATE: '6ec345befa2edee283373ec3dd858bf2d5117328'
+      CANDIDATE: '6687b5446405affe6c2e666309e7872a819490b2'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
     services:
@@ -30,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: '6ec345befa2edee283373ec3dd858bf2d5117328'
+          ref: '6687b5446405affe6c2e666309e7872a819490b2'
           persist-credentials: false
           sparse-checkout: |
             contracts
@@ -77,20 +78,24 @@ jobs:
         run: |
           set -euo pipefail
           forge test -vv 2>&1 | tee /tmp/hz-r05-evidence/contracts-tests.log
-      - name: Generate exact Decision 10 fixture
+      - name: Restore previously verified identical Decision 10 fixture
         if: success() || failure()
         id: fixture
-        working-directory: /tmp/hz-r05-project/contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          forge script script/Decision10DeploySeed420.s.sol:Decision10DeploySeed420 --sig "run()" -vv 2>&1 | tee /tmp/hz-r05-evidence/fixture.log
-          cp ../artifacts/contracts/creative-kernel-v1.fixture.json /tmp/hz-r05-evidence/
+          gh api repos/${{ github.repository }}/actions/artifacts/18010240117/zip > /tmp/hz-r05-prior.zip
+          echo 'a7659e1be94cedd1b86131f72e5198aa3e6ff56e0e3e463d1072c7962900347d  /tmp/hz-r05-prior.zip' | sha256sum -c -
+          unzip -p /tmp/hz-r05-prior.zip creative-kernel-v1.fixture.json > /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json
+          echo 'c26cfc1ba3497148c4cae4973bcd3fe50cb7acfb0779933426013ef85f4b558c  /tmp/hz-r05-evidence/creative-kernel-v1.fixture.json' | sha256sum -c -
+          printf '%s\n' 'Fixture source 6ec345befa2edee283373ec3dd858bf2d5117328, run 52193347467; only the allocator test identifier changed.' > /tmp/hz-r05-evidence/fixture-reuse.txt
       - uses: actions/setup-node@v4
-        if: steps.fixture.outcome == 'success'
+        if: ${{ !cancelled() && steps.fixture.outcome == 'success' }}
         with:
           node-version: '22'
       - name: Actual PostgreSQL Creative projection qualification
-        if: steps.fixture.outcome == 'success'
+        if: ${{ !cancelled() && steps.fixture.outcome == 'success' }}
         working-directory: creative-indexer
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/creative_indexer

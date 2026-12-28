@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "milestone": "TB-02",
+  "rulesVersion": "tarabish-cb-v1",
+  "sourceCandidate": "b09b9c35552bda7806ff157af2cb7a0b1ee63d63",
+  "baseline": "27b5f0318d0b27b8e5394be05da8912ea1cb9f34",
+  "status": "specification-qualified-integration-pending",
+  "execution": "Read back committed fixture and verifier Git blobs, execute the authored validation function in an isolated JavaScript runtime. Node CLI and production JS/Go engines not executed.",
+  "results": {
+    "counts": {
+      "deal": 1,
+      "legal": 12,
+      "winners": 5,
+      "segments": 8,
+      "contests": 8,
+      "bidding": 8,
+      "bella": 9,
+      "declarations": 5,
+      "settlements": 7,
+      "matches": 5,
+      "rejectionContract": 8,
+      "transitions": 11,
+      "fullHands": 2
+    },
+    "assertions": 406,
+    "scope": "specification vectors only; no actual JS/Go runtime engine executed"
+  },
+  "verifiedFiles": {
+    "packages/tarabish/testdata/tb02-vectors.json": {
+      "gitBlob": "998095706fd0c28df86cddc12df9fc438d0b4293",
+      "sha256": "1e6900d7bf05affa24ec34d9654ee0c0fc02a9832c874019e516783afd81b750",
+      "bytes": 33839
+    },
+    "packages/tarabish/testdata/tb02-contract.json": {
+      "gitBlob": "1ad3e769e3490ef6cd873c789bbb98f8849170c1",
+      "sha256": "6379fe4b8390bb99396aa69c89988f6355688818a6127695057edaaeec9178a9",
+      "bytes": 2160
+    },
+    "packages/tarabish/testdata/verify-tb02.mjs": {
+      "gitBlob": "bf37037087e6d92f9db003f29db5f5744089fdf0",
+      "sha256": "6bb2283d4d8e77be4013ca01572f98efdc757017c9554044059c93024df7d2c0",
+      "bytes": 9512
+    }
+  },
+  "documentation": {
+    "path": "docs/games/classics/TB-02-RULES.md",
+    "sha256": "e0e03ad736bf1d423d42e5442ee0d1b610f57a5667a223207208f99e3ba523aa",
+    "bytes": 25057
+  },
+  "ci": {
+    "remoteRunsInitiated": 0,
+    "policy": "No workflow or application source modified. Only docs and package testdata; no application tests appropriate."
+  },
+  "scopeExclusions": [
+    "runtime engine qualification",
+    "actual JS/Go parity",
+    "browser",
+    "backend",
+    "authentication",
+    "ResourceProtocol",
+    "Resource8A8",
+    "deployment"
+  ]
+}

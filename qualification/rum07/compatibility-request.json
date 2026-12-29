@@ -1,0 +1,6 @@
+{
+  "candidate": "c1972f937b2ab0f4ec4f47644fc68cd05b8616bd",
+  "base": "e9611ef8b35fbed6b2ede3740805096dd387ac6d",
+  "priorQualified": "c6a3cfde847a673af12ddb956b4a0ef5f90c0518",
+  "scope": "Only authenticated transaction qualification invalidated by merged media/api dependency; preserve engine, activation, grants and prior receipts."
+}

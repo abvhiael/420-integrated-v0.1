@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "deployment": "62fbb773-9e79-4f7e-8fe3-1e41564e3700",
+  "source": "5250d4631bf5a86bd64296aea7b8a3b34966426d",
+  "priorDeployment": "62fbb773-9e79-4f7e-8fe3-1e41564e3700",
+  "witnesses": [
+    {
+      "path": "core/tarabish-release.js",
+      "sha256": "f25a3764f7e013482632390c3b9e9be5186d31386d8d1eed4438e008ebb8172a"
+    },
+    {
+      "path": "core/classics.js",
+      "sha256": "f2476289a05898a5752e65898935be593a574870e5e9c5dfb1085cc3145d08fb"
+    },
+    {
+      "path": "core/classics-ui.js",
+      "sha256": "bc161f6ac7247fecbce06694820e61c899c4898afbc58da9a832708ca46bb82b"
+    },
+    {
+      "path": "core/games-ui.js",
+      "sha256": "a7ddb7c3ec28a0221b4e81647809aa81052bdcb1aa10f58b7764a41bdc4aff9f"
+    },
+    {
+      "path": "runtime-config.json",
+      "sha256": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15"
+    },
+    {
+      "path": "assets/games/tarabish/asset-manifest.json",
+      "sha256": "879f5e3d0556ed928e159800ccb59ab37ea94e79cb58a783609fad9fc4631f33"
+    },
+    {
+      "path": "games/tarabish/ai.mjs",
+      "sha256": "627bcd305a756cd373d52038fed9f26caf0042779e6146d6dbfb47bce098fb13"
+    },
+    {
+      "path": "games/tarabish/engine.mjs",
+      "sha256": "759c53f086c4ebd0c89eb22c313003e890390cb2ae77010d5a118c0299ae6e2f"
+    },
+    {
+      "path": "games/tarabish/play/art.mjs",
+      "sha256": "b87707464c8a2afb7e167e5dcc8858955fc669384341cd2c9e8dff53be23d6fa"
+    },
+    {
+      "path": "games/tarabish/play/entry.mjs",
+      "sha256": "0c4d42d2f26f70fdf7881a1a35a580fb665cd57cb51c44800d24a54e2374e0ff"
+    },
+    {
+      "path": "games/tarabish/play/local-session.mjs",
+      "sha256": "97359b061600da311de4e009b7bc9e043e5b73f61f23f5636f4336998ffe0804"
+    },
+    {
+      "path": "games/tarabish/play/table.css",
+      "sha256": "ad40ac13383b0a2fef7c15e31770c740273b1a9a6186e49a35d074b7b3e2592a"
+    },
+    {
+      "path": "games/tarabish/play/table.mjs",
+      "sha256": "c165a9868e9a2b2395d39a514a30cbc006d35f9892ae499070e418b49283f201"
+    }
+  ]
+}

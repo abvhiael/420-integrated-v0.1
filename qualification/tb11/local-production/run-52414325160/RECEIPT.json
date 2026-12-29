@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "source": "1a8f387e18666bb8a506e922d01e036733d24665",
+  "run": 52414325160,
+  "artifact": "18095950970",
+  "digest": "ac9f17ded1fe51a39788d6880061d97334de1e2a1b932d5eac48434a0dc567e5",
+  "localProductionVerified": true,
+  "productionMultiplayer": false,
+  "neonDeferred": true
+}

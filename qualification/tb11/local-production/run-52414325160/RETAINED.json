@@ -1,0 +1,108 @@
+{
+  "archive": "213016c45923b70a42017d6ed29809547a44cf9c",
+  "run": 52406703822,
+  "desktop": {
+    "device": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "checks": 96,
+    "scenarios": [
+      "direct guest launch, South/North seats, settings, practice, reload without autoplay, explicit resume",
+      "pause/resume, restart, new match replacement, rules popup, printable rules, full standard match, interrupted play recovery, terminal recovery and rematch"
+    ],
+    "screenshots": [
+      "practice-resumed.png",
+      "match-complete.png",
+      "rematch.png"
+    ],
+    "browserErrors": [],
+    "externalRequests": [],
+    "analyticsBlocked": 0,
+    "match": {
+      "scores": [
+        30,
+        678
+      ],
+      "humanPlays": 36,
+      "commands": 194
+    },
+    "status": "PASS"
+  },
+  "tablet": {
+    "device": "tablet",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "checks": 106,
+    "scenarios": [
+      "direct guest launch, South/North seats, settings, practice, reload without autoplay, explicit resume",
+      "pause/resume, restart, new match replacement, rules popup, printable rules, full standard match, interrupted play recovery, terminal recovery and rematch"
+    ],
+    "screenshots": [
+      "practice-resumed.png",
+      "match-complete.png",
+      "rematch.png"
+    ],
+    "browserErrors": [],
+    "externalRequests": [],
+    "analyticsBlocked": 0,
+    "match": {
+      "scores": [
+        298,
+        662
+      ],
+      "humanPlays": 45,
+      "commands": 243
+    },
+    "status": "PASS"
+  },
+  "deployment": {
+    "status": "PASS",
+    "deployment": "62fbb773-9e79-4f7e-8fe3-1e41564e3700",
+    "url": "https://62fbb773.bonggoggles.pages.dev",
+    "source": "5250d4631bf5a86bd64296aea7b8a3b34966426d",
+    "domains": [
+      "bonggoggles.pages.dev",
+      "bonggoggles.420integrated.org"
+    ],
+    "productionBranch": "main",
+    "environmentNames": [
+      "BG_ACCOUNT_SOCIAL_ACTIVATION",
+      "BG_BACKGAMMON_ACTIVATION",
+      "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+      "BG_GO_ACTIVATION",
+      "BG_HEARTS_ACTIVATION",
+      "BG_HEARTS_RELEASE_AUTHORIZATION",
+      "BG_SOCIAL_API_URL",
+      "NODE_VERSION"
+    ],
+    "verifiedPaths": [
+      "core/classics-ui.js",
+      "core/classics.js",
+      "core/games-ui.js",
+      "core/tarabish-release.js",
+      "games/tarabish/ai.mjs",
+      "games/tarabish/engine.mjs",
+      "games/tarabish/online/index.html",
+      "games/tarabish/play/art.mjs",
+      "games/tarabish/play/entry.mjs",
+      "games/tarabish/play/index.html",
+      "games/tarabish/play/local-session.mjs",
+      "games/tarabish/play/rules.html",
+      "games/tarabish/play/table.css",
+      "games/tarabish/play/table.mjs",
+      "runtime-config.json",
+      "core/canasta-release.js",
+      "core/potopoly-board.js",
+      "assets/games/tarabish/asset-manifest.json"
+    ],
+    "localProduction": true,
+    "productionMultiplayer": false,
+    "reusedQualifiedArtifact": 18095950970,
+    "republication": false
+  },
+  "priorTestsRepeated": false
+}

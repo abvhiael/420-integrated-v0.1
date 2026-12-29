@@ -1,0 +1,23 @@
+{
+  "status": "LOCAL_PRODUCTION_QUALIFIED",
+  "productionMultiplayer": false,
+  "neonDeferred": true,
+  "desktopChecks": 96,
+  "tabletChecks": 106,
+  "mobileChecks": 108,
+  "totalChecks": 310,
+  "qualifiedDeployment": "62fbb773-9e79-4f7e-8fe3-1e41564e3700",
+  "qualifiedSource": "5250d4631bf5a86bd64296aea7b8a3b34966426d",
+  "priorRun": 52406703822,
+  "run": 52414325160,
+  "hint": {
+    "phase": "playing",
+    "action": "play",
+    "text": "Legal cards: 9 of Hearts. Consider 9 of Hearts.",
+    "legal": true,
+    "nonMutating": true
+  },
+  "gameplayUrl": "https://bonggoggles.420integrated.org/games/tarabish/play/",
+  "tb11": "LOCAL_ACCEPTED_MULTIPLAYER_DEFERRED",
+  "bc18": "OPEN_MULTIPLAYER_DEFERRED"
+}

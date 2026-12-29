@@ -18,6 +18,6 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | OPEN |
 | DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | OPEN |
 | DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | OPEN |
-| DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | Path restrictions implemented and inventory qualification passed; shared Resource workflow self-trigger remains PR preflight requirement |
+| DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
 | DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |
-| DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | Baseline and architecture documentation reconciled; release remains disabled |
+| DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | CLOSED — baseline and architecture reconciliation integrated; release remains disabled |

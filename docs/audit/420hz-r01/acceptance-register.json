@@ -1371,13 +1371,121 @@
     {
       "id": "HZ-R18",
       "title": "Pre-testnet freeze, final qualification and programme closeout",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null,
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "7da348fc27c56f2c25ac2a8da319eead95e0b74c",
+      "evidence": {
+        "status": "CLOSED_ON_MAIN_INTEGRATION",
+        "pr": 1904,
+        "head": "3bf6906c0a3389bdfab37938f32e6cf27df72dc3",
+        "mergeCommit": "662a0a4022e103fbe164f12b13d8e481f520778d",
+        "qualificationSha": "7da348fc27c56f2c25ac2a8da319eead95e0b74c",
+        "integrityQualificationSha": "7181901afa6d2d1cc532b8129158b4ff8c512e4d",
+        "archiveCommit": "c8c139d7254ded2f2f41ac7912582295aeecce69",
+        "archiveRun": 52447871531,
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json",
+        "qualificationRuns": [
+          {
+            "run": 52446943340,
+            "disposition": "Runtime and contracts passed; historical source-map ZIP member resolution failed, superseded."
+          },
+          {
+            "run": 52447548086,
+            "disposition": "Only corrected integrity job passed; 17 milestones, 2502 source blobs, 404 evidence blobs, 57 ZIPs, 2269 checksum entries."
+          },
+          {
+            "run": 52447742551,
+            "disposition": "Archival-only manifest-coverage failure: extra nested fixture checksum manifests were not in the original outer payload manifest."
+          },
+          {
+            "run": 52447871531,
+            "disposition": "Archive-only correction independently checksummed extra members and verified all four original ZIP digests, payload checksums and remote Git readback."
+          }
+        ],
+        "archiveVerification": [
+          {
+            "run": 52446943340,
+            "artifact": 18113557684,
+            "sha256": "7ee3987d1613c654e8f6f9b3dd1b85e0ba58e51c6e578110f4192cdeb4a50048",
+            "result": "PASS contracts",
+            "sha256Readback": "PASS"
+          },
+          {
+            "run": 52446943340,
+            "artifact": 18111849938,
+            "sha256": "4448a57d067588f660c84dc6498f6717f0cd1b83059d611c209883796450d19b",
+            "result": "PASS runtime/package; 3 reconstructable ZIP chunks",
+            "sha256Readback": "PASS"
+          },
+          {
+            "run": 52446943340,
+            "artifact": 18112604081,
+            "sha256": "be2f2361160e9e32615b20fc7de47d4f69d200ab966453708ee8688f1b9a6f6d",
+            "result": "Superseded integrity failure retained",
+            "sha256Readback": "PASS"
+          },
+          {
+            "run": 52447548086,
+            "artifact": 18114630319,
+            "sha256": "19ca03c8a3fb245d5d2a6a723a18dde2013dee412555dd82df74c7cb823521f0",
+            "result": "PASS corrected integrity",
+            "sha256Readback": "PASS"
+          }
+        ],
+        "sourcePins": 2502,
+        "historicalArchiveBlobs": 404,
+        "historicalZipArchives": 57,
+        "historicalChecksumEntries": 2269,
+        "restoredHistoricalFiles": 203,
+        "sourceAndEvidenceBlobsVerifiedOnMerge": 224,
+        "integrationManifestVerified": true,
+        "qualifiedTests": {
+          "contracts": 7,
+          "postgresqlMigrationStartupRecovery": 4,
+          "securitySmoke": 3
+        },
+        "failedCurrentTests": 0,
+        "compiledCreativeDeploymentModules": 20,
+        "literalAbiSignatures": 13,
+        "containerHighCritical": 0,
+        "containerScanDisposition": "Exact rebuilt runtime file payload matches HZ-R17 final zero-high/critical scanned payload; no independent new scan or live penetration test claimed.",
+        "temporaryWorkflowsExcluded": [
+          ".github/workflows/hz-r18-freeze.yml",
+          ".github/workflows/hz-r18-archive.yml"
+        ],
+        "deploymentCandidate": {
+          "status": "ESTABLISHED_REPOSITORY_LOCAL_UNBOUND",
+          "runtimeArtifact": 18111849938,
+          "contractsArtifact": 18113557684,
+          "packageComponents": [
+            "shell-free service image",
+            "static web archive",
+            "Creative Indexer build and Go projection binary",
+            "20 compiled Creative modules and AwardPrizeInvoiceGuard artifact",
+            "001–004 migration inventory",
+            "exact dependency lockfiles and manifests"
+          ],
+          "liveActivation": false
+        },
+        "ciObservations": {
+          "scopedRuns": 4,
+          "unrelatedRunsObserved": 0,
+          "integrationPushRuns": 0,
+          "pullRequestRuns": 0,
+          "mergePushRuns": 0,
+          "requiredChecks": [],
+          "mergeableState": "clean"
+        },
+        "scope": "Exact repository-local freeze of original-recording generation, Creative rights/publication/playback, private workspace, Community, Charts, Awards, cross-service projections, web and security boundaries; retain prior applicable qualification and reconcile all 17 preceding milestones.",
+        "limitations": "Public testnet deployment, live approved identities/authority and provider enrollment, service credentials/secret custody, DNS/alias ownership, actual external propagation, broader reference/voice/derivative/media format paths, live security/privacy/load/DR and settlement remain governed by HZ-GCA-18/HZ-TN-01–12. Fail closed for unapproved functions; no production or testnet activation. Historical HZGCA artifacts previously unavailable remain documentary only, no checksum or execution claim.",
+        "liveActivation": false
+      },
       "disposition": {
-        "status": "ACTIVE",
+        "status": "CLOSED_REPOSITORY_LOCAL_QUALIFICATION",
         "baseline": "4fd4b376690f2f6bc39100f6e0af5bcb5444a5e9",
-        "scope": "Pre-testnet freeze, final qualification and programme closeout; preserve HZ-R01–R17 exact-source evidence and requalify only applicable changed or mandatory freeze scope, including current evidence where historical originals are unavailable. Retain all HZ-GCA-18/HZ-TN-01–12 live gates and HZ-GCA-19 production deferral."
+        "scope": "Exact repository-local freeze of original-recording generation, Creative rights/publication/playback, private workspace, Community, Charts, Awards, cross-service projections, web and security boundaries; retain prior applicable qualification and reconcile all 17 preceding milestones.",
+        "implementation": "Deployment manifest corrected for shell-free migration/backup/restore, 28 required runtime variables and migration inventory; 203 historic files restored and exact source/evidence reconciled; package and contract artifacts permanently retained.",
+        "limitations": "Public testnet deployment, live approved identities/authority and provider enrollment, service credentials/secret custody, DNS/alias ownership, actual external propagation, broader reference/voice/derivative/media format paths, live security/privacy/load/DR and settlement remain governed by HZ-GCA-18/HZ-TN-01–12. Fail closed for unapproved functions; no production or testnet activation. Historical HZGCA artifacts previously unavailable remain documentary only, no checksum or execution claim.",
+        "ciScope": "Four scoped runs, only failed integrity and archive gates repeated; no unrelated suites or redundant integration qualification."
       }
     }
   ],
@@ -1455,14 +1563,16 @@
     "status": "DEFERRED"
   },
   "readiness": {
-    "pretestnetRemediationComplete": false,
+    "pretestnetRemediationComplete": true,
     "testnetReady": false,
-    "productionReady": false
+    "productionReady": false,
+    "repositorySideReleaseBlockers": 0,
+    "publicTestnetDeploymentCandidate": "ESTABLISHED_REPOSITORY_LOCAL_UNBOUND"
   },
   "r01Outstanding": [],
   "r01ScopeDisposition": {
     "static": "PASS — full-checkout literal scanner, inventory/graph/logical interface correspondence and explicit known-reference dispositions",
-    "semantic": "Runtime, ABI, actual API/schema and dynamic deployment compatibility not qualified; responsible milestones remain OPEN. Keyword discovery is not exhaustive semantic language analysis.",
+    "semantic": "Reconciled through HZ-R02–R18 scoped local native contract, ABI, API/schema, runtime and integration qualification; deployed compatibility remains HZ-GCA-18.",
     "historical": "Dispositioned unavailable originals; no integrity claim.",
     "prScope": {
       "baselineTarget": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
@@ -1486,7 +1596,7 @@
     "preTestnet": "HZ-R01–HZ-R18 (this canonical register and findings ownership)",
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
-    "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R18"
+    "rule": "HZ-R01–18 repository-local remediation closed. Preserve historical HZ-GCA identifiers and HZ-GCA-18/HZ-TN-01–12 open; HZ-GCA-19 deferred. HZ-AUDIT-7 activation references legacy only. No live readiness or production promotion.",
+    "nextActiveMilestone": "HZ-GCA-18"
   }
 }

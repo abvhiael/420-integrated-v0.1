@@ -7,72 +7,90 @@
       "priority": "P0",
       "description": "Creative deployment/registry lineage",
       "owner": "HZ-R02",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R02 local canonical Creative Registry deployment/role binding and R18 compiled deployment/ABI qualification; live service and genesis enrollment HZ-TN-01/02.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F02",
       "priority": "P0",
       "description": "Release distribution authority",
       "owner": "HZ-R03",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R03 local distribution/license/consent authority and HZ-R11 actual native original-recording publication; external binding and revocation receipts remain HZ-TN-02/04.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F03",
       "priority": "P0",
       "description": "Playback withdrawal/entitlement",
       "owner": "HZ-R04",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R04 local authenticated playback, media integrity and withdrawal/entitlement; HZ-R13/16/17 retained regression evidence; live Resource and playback authority HZ-TN-03/06.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F04",
       "priority": "P0",
       "description": "Qualified-play source dedupe",
       "owner": "HZ-R04",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R04 repository-local qualified-play source/replay and HZ-R13 chart dedupe/rebuild; public finality and adversarial capacity HZ-TN-06/10.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F05",
       "priority": "P0",
       "description": "Streaming royalty settlement",
       "owner": "HZ-R05",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R05 local native royalty accounting, sealed epochs and settlement; real testnet funding/settlement and external authority remain applicable HZ-GCA-18 live gates.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F06",
       "priority": "P0",
       "description": "Test fixture isolation",
       "owner": "HZ-R02",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R02 isolated test-fixture separation and HZ-R06/17 fail-closed runtime; real deployment identity and non-production bypass absence HZ-TN-01/02.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F07",
       "priority": "P0",
       "description": "Contract administration and dependencies",
       "owner": "HZ-R02",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R02 local actual Creative administration/dependency wiring and R18 20 compiled module constructor/governance/ABI checks; live governance binding HZ-TN-01/02.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F08",
       "priority": "P0",
       "description": "Durable job and Compute quote/binding persistence",
       "owner": "HZ-R07/HZ-R09",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R07 actual PostgreSQL durable consistency and HZ-R09 native AI/Compute plan, quote, binding and interruption recovery; live provider and deployed authority HZ-TN-02/03.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F09",
       "priority": "P0",
       "description": "Private workspace persistence",
       "owner": "HZ-R07/HZ-R10",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R07 actual PostgreSQL private persistence and HZ-R10 owner-scoped Studio, private signed Resource custody/recovery/deletion; deployed storage placement and physical erasure limitations HZ-TN-02/03.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F10",
@@ -209,8 +227,10 @@
       "priority": "P0",
       "description": "Voice consent revocation",
       "owner": "HZ-R03",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "HZ-R03 local scoped consent/revocation authority and HZ-R11/17 fail-closed original-recording publication boundary; unapproved voice/reference/derivative paths remain disabled. Live provider consent and revocation, not an assertion of qualified broader voice generation, HZ-TN-02/03/04.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json"
     },
     {
       "id": "HZ-F23",
@@ -248,44 +268,45 @@
       "description": "Public-testnet end-to-end",
       "owner": "HZ-GCA-18",
       "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "OPEN_TESTNET_GATED: actual public-testnet end-to-end evidence HZ-TN-01–12; no local evidence substitutes for it."
     }
   ],
   "discrepancies": [
     {
       "id": "R01-D01",
       "description": "Runtime-config placeholder service ID and logical manifest hzCanonicalServiceId null must not be interpreted as canonical binding.",
-      "disposition": "HZ-R02/HZ-R06: verify Registry binding; preserve fail-closed configuration"
+      "disposition": "Local fail-closed unbound deployment candidate verified; actual Registry/service binding HZ-TN-01/02."
     },
     {
       "id": "R01-D02",
       "description": "Legacy HZ-AUDIT-7 web activation reference and HZ-TN numbering",
-      "disposition": "Reconcile in register; executable web change HZ-R16"
+      "disposition": "Canonical HZ-R01–18 closed; HZ-GCA-18/HZ-TN-01–12 open; HZ-AUDIT-7 historical only."
     },
     {
       "id": "R01-D03",
       "description": "Creative Indexer has no checked-in package lock within its directory",
-      "disposition": "HZ-R17: reproducibility and dependency lock qualification"
+      "disposition": "Creative Indexer lockfile and provenance qualified HZ-R17; final frozen dependency build verified HZ-R18."
     },
     {
       "id": "R01-D04",
       "description": "BongGoggles/Wallet navigation uses 420hz.420integrated.org but HZ web deployment config identifies hz.420integrated.org; no alias or redirect qualification evidence.",
-      "disposition": "HZ-R06/HZ-R16: verify deployment ownership/alias/redirect then reconcile affected navigation links."
+      "disposition": "Canonical repository origin hz.420integrated.org retained; ownership and actual alias/redirect reconciliation require live deployment evidence HZ-TN-01; no claim that alternate domain works."
     },
     {
       "id": "R01-D05",
       "description": "420ID PostgreSQL fixture enrolls 420hz subjects; fixture does not establish production enrolment, authentication or canonical Wallet/Identity bindings.",
-      "disposition": "HZ-R08: qualify actual authorized app-scoped identity boundary."
+      "disposition": "Repository-local canonical Wallet/Identity boundary qualified HZ-R08/14; actual external enrollment HZ-TN-02/07."
     },
     {
       "id": "R01-D06",
       "description": "Shared SystemAccess reverse closure includes unrelated contracts and consumers; not an indication of app-to-app dependency.",
-      "disposition": "815 additional reverse consumers through shared infrastructure are excluded from 420Hz-specific test scope unless shared source changes. No direct reverse consumers beyond owned roots were found in scanned literal graph."
+      "disposition": "Retained scope exclusions; unchanged unrelated reverse consumers not requalified."
     },
     {
       "id": "R01-D07",
       "description": "Historical workflow receipts 37960659496, 37960449378 and 37869728517 and corresponding exact-SHA archive paths unavailable.",
-      "disposition": "Historical documentary evidence retained; no historical artifact checksum qualification claimed, no reliance for current freeze; HZ-R18 requires new applicable evidence."
+      "disposition": "Previously unavailable HZGCA originals remain documentary only; current exact-source HZ-R01–18 evidence and 57 independently verified retained archives establish applicable local qualification."
     }
   ],
   "fullCheckoutReview": {

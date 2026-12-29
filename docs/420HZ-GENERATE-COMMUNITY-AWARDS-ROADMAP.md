@@ -559,3 +559,14 @@ Before testnet, this phase is complete only when a user can exercise a determini
 **Generate song → review provenance/disclosure → register Work/Recording → publish release → discover/favorite/follow → nominate → vote → finalize award → show permanent badge/history**
 
 using qualified local/dev providers and fixtures, with live-only actions still fail-closed where public infrastructure is unavailable.
+
+
+---
+
+## Canonical repository remediation closeout — HZ-R18
+
+**HZ-R18 — CLOSED on main (repository-local freeze and programme closeout).** PR [#1904](https://github.com/abvhiael/420-integrated-v0.1/pull/1904), merge `662a0a4022e103fbe164f12b13d8e481f520778d`, runtime/contract source `7da348fc27c56f2c25ac2a8da319eead95e0b74c`, corrected integrity source `7181901afa6d2d1cc532b8129158b4ff8c512e4d`. All HZ-R01–17 acceptance records reconciled: 2,502 source blobs, 404 historical evidence blobs, 57 ZIPs and 2,269 checksum entries independently verified; 203 historical files restored to permanent paths. Four original final qualification artifacts permanently retained and independently SHA-256 read back. Seven contract tests, four PostgreSQL migration/startup/recovery cases and three security smoke cases passed; 20 compiled Creative modules and 13 literal ABI signatures verified. Exact rebuilt runtime payload matches the prior zero-high/critical scanned payload. Final contract, service, web and Indexer deployment candidate established, unbound and fail-closed. No known repository-side blocker within the approved original-recording release scope. HZ-F01–09 and HZ-F22 repository-local dispositions reconciled; HZ-F26 remains live-gated. [Closeout receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r18-final-archive/pr-1904/RECEIPT.json).
+
+**Next active milestone: HZ-GCA-18 — production-equivalent public testnet qualification.** HZ-TN-01–12 retain all original live acceptance criteria; HZ-GCA-19 remains deferred. Pre-testnet remediation complete; TESTNET READY = NO; PRODUCTION READY = NO. Live provider, network/identity/authority enrollment, actual endpoints and DNS/alias reconciliation, external service propagation, funded settlement, broader media/voice/reference permissions, deployed security/privacy/capacity and operational recovery acceptance require live evidence. No activation is authorized by this repository qualification.
+
+The canonical [HZ-R01–18 acceptance register](audit/420hz-r01/acceptance-register.json) and [deferred live-integration roadmap](audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md) supersede earlier historical repository execution-order and readiness wording. Prior HZ-GCA numbering and live exit criteria are preserved. Repository-side readiness applies only to the qualified release scope, not to public testnet or production operation.

@@ -238,7 +238,7 @@
     "qualification/rum07/receipts/registration.log": "fd6282de1ac32a0ce8931b7aef97f7ec08de9946",
     "qualification/rum07/request.json": "61dcf870bb68c8023aa51bca3b7edcc7371c7d7f",
     "qualification/rum07/run.json": "8296c79fcddf9ebb044ebaecbab393da46e48274",
-    "qualification/rum07/verify-closeout.py": "9a8d09f784191568e94c937f195e982d3f784fba",
+    "qualification/rum07/verify-closeout.py": "2b4b59710efcbf9b47228da91c5dbc9aed41aef9",
     "qualification/rum07/verify-triggers.py": "c509c9be65c6fe337552f71cf5489aca36245be3",
     "services/bong-goggles-account-social/classic_rooms.go": "2fd9636f6bab2060fd5ea211072c6d7cf9a6d3ef",
     "services/bong-goggles-account-social/classic_rooms_actions.go": "40aa70eaa98c8e20982b08038a97c81a8680559e",

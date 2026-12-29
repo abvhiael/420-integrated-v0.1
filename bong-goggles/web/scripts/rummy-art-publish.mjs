@@ -29,7 +29,7 @@ return {name:n,bytes:data.length,sha256:hash('sha256',data),blob:pin.blob,width:
 function checksumDigest(records){return hash('sha256',Buffer.from(records.map(r=>r.sha256+'  '+r.name+'\n').join('')));}
 // This is the same publication path used by the complete build. The complete
 // entry point below additionally validates the full source inventory first.
-export async function publishVerifiedRummyRuntime(root,out,records,{publicBuild=false}={}){
+export async function publishVerifiedRummyRuntime(root,out,records,{publicBuild=false,verifyOnly=false}={}){
  const selected=records.filter(r=>runtime.has(r.name)).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
  assert.deepEqual(selected.map(r=>r.name),[...runtime].sort(),'complete verified runtime inventory');
  assert.equal(checksumDigest(selected),manifest.runtimeSha256ListSha256,'runtime SHA-256 list identity');
@@ -38,12 +38,21 @@ export async function publishVerifiedRummyRuntime(root,out,records,{publicBuild=
   const b=await readFile(resolve(root,manifest.root,n));assert.equal(hash('sha256',b),r.sha256,n+' source changed during publication');assert.equal(blob(b),manifest.assets[n].blob,n+' source Git identity');
   const data=backOptions.has(n)?await png(b).resize(300,420,{fit:'fill'}).png().toBuffer():b;
   const meta=await png(data).metadata();if(backOptions.has(n)){assert.deepEqual([meta.width,meta.height],manifest.cardDimensions,n+' normalized back');assert.ok(meta.hasAlpha);const raw=await png(data).ensureAlpha().raw().toBuffer();for(const [x,y] of [[0,0],[299,0],[0,419],[299,419]])assert.equal(raw[(y*300+x)*4+3],0,n+' normalized back corner');}
-  const target=resolve(out,manifest.root,n);await mkdir(dirname(target),{recursive:true});await writeFile(target,data);assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});
+  const target=resolve(out,manifest.root,n);if(!verifyOnly){await mkdir(dirname(target),{recursive:true});await writeFile(target,data);}assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});
  }
  assert.deepEqual((await walk(resolve(out,manifest.root))).sort(),publicBuild?['rummy-logo.png']:[...runtime].sort(),'Rummy publication allowlist');return published;
 }
-export async function publishRummyArt(root,out,{publicBuild=false}={}){const dir=resolve(root,manifest.root);assert.ok((await lstat(dir)).isDirectory());assert.deepEqual((await walk(dir)).sort(),[...names,...manifest.ignoredNonArtwork].sort(),'Rummy source inventory');
+export async function publishRummyArt(root,out,{publicBuild=false,verifyOnly=false}={}){const dir=resolve(root,manifest.root);assert.ok((await lstat(dir)).isDirectory());assert.deepEqual((await walk(dir)).sort(),[...names,...manifest.ignoredNonArtwork].sort(),'Rummy source inventory');
  for(const n of manifest.ignoredNonArtwork)assert.deepEqual(await readFile(resolve(dir,n)),Buffer.from('\n'),n+' marker');
  const source=[],seen=new Set();for(const n of names){const record=await verifyRummyAsset(n,await readFile(resolve(dir,n)));assert.ok(!seen.has(record.sha256),n+' duplicate');seen.add(record.sha256);source.push(record);}
  assert.equal(checksumDigest(source),manifest.sourceSha256ListSha256,'full source SHA-256 list identity');
- const published=await publishVerifiedRummyRuntime(root,out,source,{publicBuild});return {source,published,publicBuild};}
+ const published=await publishVerifiedRummyRuntime(root,out,source,{publicBuild,verifyOnly});return {source,published,publicBuild};}
+
+// Read-only verification of the actual frontend output; never repair output during qualification.
+export async function verifyPublishedRummyArt(root,out,{publicBuild=false}={}){
+ for(const n of ['core/rummy-art.js','core/rummy-art.json'])assert.deepEqual(await readFile(resolve(out,n)),await readFile(resolve(root,n)),n+' published source identity');
+ const report=await publishRummyArt(root,out,{publicBuild,verifyOnly:true});
+ const total=report.published.reduce((s,r)=>s+r.bytes,0);
+ assert.ok(total<=24*1024*1024,'RUM-01 independent compressed artwork allocation');
+ return {...report,total,paths:new Set(report.published.map(r=>manifest.root+'/'+r.name))};
+}

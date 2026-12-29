@@ -1,0 +1,87 @@
+{
+  "milestone": "GFX-05.03",
+  "status": "closed",
+  "closedAt": "2026-12-28",
+  "pullRequest": 1900,
+  "mergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+  "qualifiedHead": "9eada05628689ad549292cd3d2713fe8841888cb",
+  "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+  "independentMergedReadback": {
+    "prState": "closed",
+    "merged": true,
+    "preMergeMain": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+    "mergeParents": [
+      "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+      "9eada05628689ad549292cd3d2713fe8841888cb"
+    ],
+    "qualifiedHeadTree": "ab556382b7cbc48dca1a903bce73b8804e8cca0e",
+    "mergedTree": "ab556382b7cbc48dca1a903bce73b8804e8cca0e",
+    "identicalTrees": true,
+    "artworkRecordsVerified": 54,
+    "mismatches": 0,
+    "archives": [
+      {
+        "path": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+        "gitBlob": "15dd1269390ad90ca9101d405b0dae4aedc836ea",
+        "bytes": 3864890,
+        "sha256": "2c2955a8a0045bcdceb70d1f07a83ce2cdc81dce82824e03b654925ff0ab0ba1"
+      },
+      {
+        "path": "qualification/abl-gfx05-03/final-qualification.json",
+        "gitBlob": "1431cf288fc40d4e7c5966711bb87596a1afef3d",
+        "bytes": 95861,
+        "sha256": "7e0eee242cc16513bff7e6c2829a7fbe3a56f5432d3d9140eae61165d3e7272c"
+      },
+      {
+        "path": "qualification/abl-gfx05-03/final-anchor-calibration.json",
+        "gitBlob": "dbee21f4ba92cb6d6fa8cc2be7069ad3205bc3a0",
+        "bytes": 178485
+      },
+      {
+        "path": "qualification/abl-gfx05-03/archive-and-reconciliation.json",
+        "gitBlob": "573f72d0f40d478d332b44972045bdd9cac7a50d",
+        "bytes": 14909
+      }
+    ],
+    "archiveMatch": true
+  },
+  "qualification": {
+    "expressiveNativePoses": 42,
+    "retainedCanonicalNeutrals": 6,
+    "sourceOnlyAssembledMasters": 6,
+    "projectionExceptionsAcceptedArtOnly": 28,
+    "withinThreshold": 14,
+    "primaryContactAndDepthSort": 42,
+    "standing": 36,
+    "seated": 6,
+    "handPoints": 24,
+    "outOfCanvas": 0,
+    "runtimeApproved": 0
+  },
+  "transfer": {
+    "workflowRun": 52438445530,
+    "conclusion": "success",
+    "isolatedCommit": "ccfb68976348f7c80fa29e043b99827f322262a7",
+    "temporaryTransferFilesIncludedInMain": false
+  },
+  "ci": {
+    "prMergeableState": "clean",
+    "branchProtected": false,
+    "requiredChecks": [],
+    "finalHeadPullRequestWorkflowRuns": [],
+    "unrelatedWorkerChecksSkipped": 5,
+    "scope": "Artwork and evidence only; no unrelated qualification."
+  },
+  "nextMilestone": {
+    "id": "GFX-05.04",
+    "character": "Marigold Marten",
+    "status": "planned-ready",
+    "newExpressivePoses": 42,
+    "stages": 6,
+    "posesPerStage": 7
+  },
+  "limits": [
+    "Native artwork and visually estimated art-layout anchors accepted; no runtime prop/grip/seat/scene binding approval.",
+    "Original generation-source variants excluded by user instruction."
+  ]
+}

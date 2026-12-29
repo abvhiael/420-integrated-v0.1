@@ -1,6 +1,6 @@
 {
   "milestone": "GFX-05.03",
-  "status": "artwork-and-art-layout-qualification-passed; pending integration",
+  "status": "closed; merged and independently verified",
   "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
   "verifiedAssetCount": 54,
   "verifiedGitBlobAndByteLengthCount": 54,
@@ -48,7 +48,7 @@
       "transferCommit": "ccfb68976348f7c80fa29e043b99827f322262a7",
       "workflowRun": 52438445530,
       "workflowConclusion": "success",
-      "repositoryReadback": "Exact Git blob and length independently confirmed on isolated transfer branch; insert the same blob into the closeout tree."
+      "repositoryReadback": "Exact PNG blob and byte length independently verified on merged main; transfer workflow and chunks excluded."
     }
   },
   "visualReview": "Re-inspected native consolidated review and interaction pose columns; documented art-only exceptions and visual anchors. No runtime qualification claimed.",
@@ -337,7 +337,7 @@
     "The six assembled masters contain visually equivalent earlier neutral exports, not exact final GFX-04 binaries; exact canonical neutrals used in the consolidated review. Assembled masters are source-only. Original generation-source variants excluded per user."
   ],
   "scope": "No artwork replacement, original generation-source sheets excluded, no runtime approval or gameplay/deployment work.",
-  "outstanding": [
-    "Final PR merge eligibility and independent merged-source readback only."
-  ]
+  "outstanding": [],
+  "mergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+  "closureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
 }

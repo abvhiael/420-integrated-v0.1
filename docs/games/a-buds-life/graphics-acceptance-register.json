@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.03 art-only qualification passed; final PR integration and closure pending. GFX-05.04 Marigold Marten and 462 other-character standard poses, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
+        "GFX-05.04 Marigold Marten ready: 42 additional standard poses. 462 other-character standard poses (including Marigold), expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1416,7 +1416,7 @@
         {
           "id": "GFX-05.03",
           "title": "Racket Raccoon — 42 additional standard poses",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1427,22 +1427,25 @@
             "qualification/abl-gfx05-03/final-qualification.json",
             "qualification/abl-gfx05-03/archive-and-reconciliation.json",
             "qualification/abl-gfx05-03/final-anchor-calibration.json",
-            "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
+            "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+            "qualification/abl-gfx05-03/merge-and-closure.json"
           ],
           "nativeArtworkQualified": true,
-          "openIssues": [
-            "Final merge and independent integration readback."
-          ],
+          "openIssues": [],
           "artScaleQualified": true,
           "interactionAnchorsQualifiedArtOnly": true,
           "acceptedProjectionExceptions": 28,
-          "pullRequest": 1900
+          "pullRequest": 1900,
+          "closedAt": "2026-12-28",
+          "mergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+          "closureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
         },
         {
           "id": "GFX-05.04",
           "title": "Marigold Marten — 42 additional standard poses",
-          "status": "planned-blocked",
-          "predecessor": "GFX-05.03"
+          "status": "planned-ready",
+          "predecessor": "GFX-05.03",
+          "predecessorClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
         }
       ]
     },

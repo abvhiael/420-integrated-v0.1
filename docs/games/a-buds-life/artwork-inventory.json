@@ -26,7 +26,9 @@
     "gfx05RacketQualification": "qualification/abl-gfx05-03/final-qualification.json",
     "gfx05RacketReconciliation": "qualification/abl-gfx05-03/archive-and-reconciliation.json",
     "gfx05RacketCalibration": "qualification/abl-gfx05-03/final-anchor-calibration.json",
-    "gfx05RacketConsolidatedReview": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
+    "gfx05RacketConsolidatedReview": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+    "gfx05RacketMergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+    "gfx05RacketClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

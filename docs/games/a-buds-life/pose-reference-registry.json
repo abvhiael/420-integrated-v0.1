@@ -22046,10 +22046,12 @@
     "retainedNeutrals": 6,
     "sourceMasters": 6,
     "reviewArchive": "https://chatgpt.com/library/d/6b3320e74c08819180f618a4a011b0ec",
-    "status": "native artwork and art-only calibration qualified; pending merge",
+    "status": "closed; native artwork and art-only calibration qualified",
     "neutralPolicy": "Existing GFX-04 canonical neutral anchors retained unchanged.",
     "calibrationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
-    "projectionExceptions": 28
+    "projectionExceptions": 28,
+    "mergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+    "closureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
   }
 }

@@ -1,4 +1,4 @@
-# RUM-07 — Authoritative multiplayer backend (ACTIVE)
+# RUM-07 — Authoritative multiplayer backend (QUALIFIED — pending integration)
 
 RUM-06 is closed. [Local acceptance](RUM-06-LOCAL.md), [engine acceptance](RUM-03-ENGINES.md), [AI acceptance](RUM-05-AI.md), [frozen v1 rules](rummy/v1/README.md). Preserve wallet-free local play and all qualified local persistence and presentation paths; do not introduce a backend dependency for local gameplay. Production multiplayer remains a later milestone.
 
@@ -12,8 +12,14 @@ RUM-06 is closed. [Local acceptance](RUM-06-LOCAL.md), [engine acceptance](RUM-0
 
 Closure requires a working authenticated backend on qualified local/test infrastructure, not production activation.
 
-## Implementation (qualification pending)
+## Implementation
 
 Rummy reuses the existing authenticated classic-room creation, joining, reservation/invitation, roster revision and account-social handler. `/v1/rummy-matches/rooms/{roomId}/config` binds variant and match target to a new lobby revision; `ready` binds each human's avatar and consent to that revision. Start is host-only, with server entropy and immutable seat assignments. `/v1/rummy-matches/{id}/action` accepts only rules version, UUID request ID, expected revision, command type and payload; actor, shuffle, deadline and scores are server-owned. A request replay returns the original accepted revision with current authorized projection, not another mutation. No private receipt/card, stock, ledger or other player's hand is emitted. A 500 ms bounded scheduler executes computer actions from active-seat projections and handles deadlines and next hands. Explicit disconnect/reconnect retains the same authenticated seat and clock; silent network loss is bounded by the existing turn deadline (transport presence signalling belongs to RUM-08).
 
-Migration 033 registers the Rummy game and adds immutable seats, private snapshot/digest, replay events, request receipts, hand/match results and per-account statistics. Updates and settlement are in one row-locked PostgreSQL transaction. Cold reads replay and verify each event's digest, then restore secure shuffling; a bounded verified-tip cache accelerates unchanged snapshots. Restricted runtime grants exclude destructive and journal-update privileges. The service is opt-in only via `SOCIAL420_RUMMY_MODE=restricted-acceptance`; production is denied. No separate service, wallet, chain or deployment. Both engines reject protected-discard stranded-card meld/layoff directly; cross-language regressions exercise both. RUM-05-F01 correction is committed but not yet qualified. Existing local-tabletop guard remains defense in depth.
+Migration 033 registers the Rummy game and adds immutable seats, private snapshot/digest, replay events, request receipts, hand/match results and per-account statistics. Updates and settlement are in one row-locked PostgreSQL transaction. Cold reads replay and verify each event's digest, then restore secure shuffling; a bounded verified-tip cache accelerates unchanged snapshots. Restricted runtime grants exclude destructive and journal-update privileges. The service is opt-in only via `SOCIAL420_RUMMY_MODE=restricted-acceptance`; production is denied. No separate service, wallet, chain or deployment. Both engines reject protected-discard stranded-card meld/layoff directly; cross-language regressions exercise both. RUM-05-F01 correction passed direct-authority qualification in both languages. Existing local-tabletop guard remains defense in depth.
+
+## Technical qualification — passed
+
+- Corrected run [52633461681](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52633461681): 33 shared scenarios and 3,790 commands, exact JavaScript/Go state, projection and receipt parity, Go race detector, direct protected-discard and secure cold-recycle regressions.
+- Final run [52636162505](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52636162505): real isolated PostgreSQL 16; authenticated 2/3/4-seat transactions, concurrent idempotency, actual cold OS process, restricted grants, terminal settlement and migration replay. Both earlier artifacts were checksum-verified and passing tests reused. Final and original receipts are retained in [qualification/rum07](../../../qualification/rum07/).
+- Source `c6a3cfde847a673af12ddb956b4a0ef5f90c0518`; archive `f15e359bbdfb12492305a8789bed634ed48610cc`. RUM-05-F01 resolved. RUM-01-F01 and public artwork rights hold remain open. Production multiplayer remains disabled. Closure is effective only on verified merge.

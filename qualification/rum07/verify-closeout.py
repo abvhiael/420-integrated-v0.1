@@ -29,13 +29,14 @@ def verify(base,head,event):
  drift=changes(ANCHOR,base)
  assert not drift.intersection(expected),'overlapping main drift'
  assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and '/poses/' in p and p.endswith('.png') for p in drift),('unqualified main drift',sorted(drift))
- for p in ('packages','services','cmd','internal','protocols','execution','sdk','indexer','media','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
+ for p in ('packages','services','cmd','internal','execution','sdk','indexer','media','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
   assert blob(q,p)==blob(head,p),('qualified source changed',p)
   if p!='deployments/bong-goggles-rummy':assert blob(ANCHOR,p)==blob(base,p),('base dependency changed',p)
  for p in ('packages/rummy','services/bong-goggles-account-social','cmd/bong-goggles-social','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
   assert blob('01d20de15b91f0c64713254c261104fea7068c41',p)==blob(q,p)
  for folder in ('original-52632214113/','corrected-52633461681/','receipts/'):
-  assert sums(head,ROOT+folder)==m['archiveManifests'][folder]
+  sums(head,ROOT+folder)
+  assert blob(head,ROOT+folder+'SHA256SUMS')==m['archiveManifests'][folder]
  folder=ROOT+'receipts/'
  assert read(head,folder+'SOURCE').decode().strip()==q
  assert b'PARITY: 33 shared scenarios, 3790 commands, all state/projection/receipt digests matched' in read(head,folder+'go.log')

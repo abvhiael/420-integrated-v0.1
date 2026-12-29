@@ -1,0 +1,79 @@
+name: DT-R01 supplemental Go reference and catalogue verification
+on:
+  push:
+    branches: [dt-r01-inventory-only]
+    paths: ['dt-r01-go.request']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  supplement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/doobtube-dt-r01-baseline
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/doobtube/
+            /media/api/
+            /services/420id/
+            /services/smoke-signals/
+            /config/genesis-application-decision-2.json
+            /config/genesis-applications.json
+            /config/genesis-consumer-services.json
+            /docs/doobtube/
+            /qualification/doobtube-dt-r01/
+      - name: Parse previously identified Go candidates; validate catalogue and archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GO111MODULE: 'off'
+          GOWORK: 'off'
+          GOTOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "86e27930eb640c857bc9b9291b59cfdd55d48533"
+          A=qualification/doobtube-dt-r01
+          python3 - <<'PY' > /tmp/dt-go-paths.json
+          import json
+          x=json.load(open('qualification/doobtube-dt-r01/source-inventory.json'))
+          paths=[r['path'] for r in x['reverse_references'] if r['path'].endswith('.go')]
+          assert len(paths)==31
+          print(json.dumps(paths+['media/api/server.go']))
+          PY
+          go run scripts/doobtube/inventory-go.go < /tmp/dt-go-paths.json > "$A/go-reference-inventory.json"
+          python3 - <<'PY'
+          import json
+          a='qualification/doobtube-dt-r01/'
+          rows=json.load(open(a+'go-reference-inventory.json'))
+          assert len(rows)==32
+          assert sum(r['class']=='test_fixture' for r in rows)==29
+          assert all(r['references'] for r in rows if r['class']!='upstream_api')
+          assert any(r['routes'] for r in rows if r['class']=='upstream_api')
+          decision=json.load(open('config/genesis-application-decision-2.json'))
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values(): yield from walk(y)
+              elif isinstance(x,list):
+                  for y in x: yield from walk(y)
+          entry=next(x for x in walk(decision) if x.get('name')=='DoobTube' and 'release_enabled' in x)
+          assert entry['release_enabled'] is False and entry['contracts_required'] is False and entry['existing_authority']=='420Media'
+          cf=json.load(open('docs/doobtube/DOOBTUBE-CLOUDFLARE-BUILD-REGISTER.json'))
+          assert [x['conclusion'] for x in cf['checks']]==['failure','failure','failure','skipped']
+          print('32 Go files parsed, 31 reference candidates plus Media API; catalogue release disabled; 3 failures and 1 skipped recorded')
+          PY
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/162282319016/logs" > "$A/job.log"
+          (cd "$A" && sha256sum -c ARCHIVE-SHA256SUMS && sha256sum go-reference-inventory.json > GO-SHA256SUMS)
+          printf '%s\n' '86e27930eb640c857bc9b9291b59cfdd55d48533' > "$A/go-reference-source-sha.txt"
+      - name: Retain supplemental static evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/doobtube-dt-r01/job.log
+          git add qualification/doobtube-dt-r01/go-reference-inventory.json qualification/doobtube-dt-r01/GO-SHA256SUMS qualification/doobtube-dt-r01/go-reference-source-sha.txt
+          git commit -m 'DT-R01 retain Go AST supplement and original log [skip ci]'
+          git push origin HEAD:refs/heads/audit/doobtube-dt-r01-baseline

@@ -1,70 +1,71 @@
-name: HZ-R14 corrective PostgreSQL awards lifecycle only
+name: HZ-R14 evidence retention only
 on:
   push:
     branches: [qualification/hz-r14-awards]
     paths: ['.github/workflows/hz-r14-qualification.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  awards:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: hz
-          POSTGRES_PASSWORD: qualification-only
-          POSTGRES_DB: hz
-        ports: ['5432:5432']
-        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
           sparse-checkout: |
-            hz/service
-            hz/generate
-            hz/playback
-            hz/config
-            hz/web
-            contracts/config/creative-deployment-v1.json
-            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
-            services/420ai-provider
-            wallet/web/core
-            wallet/web/package.json
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - name: Exact changed source syntax and dependencies
+            qualification/hz-r14-awards-archive
+      - name: Archive exact original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD > evidence/source-sha.txt
-          node --check hz/service/src/award-lifecycle.mjs
-          echo 'Corrective lifecycle syntax; retain twenty original passing tests' > evidence/syntax.txt
-          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-      - name: Actual PostgreSQL awards and signed authority lifecycle
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          node --test --test-name-pattern='R14 PostgreSQL lifecycle' hz/service/test/r14-awards.test.mjs | tee evidence/awards.txt
-          grep -F '# pass 1' evidence/awards.txt
-          grep -F '# fail 0' evidence/awards.txt
-      - name: Seal evidence
-        if: always()
-        run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          (cd evidence && sha256sum *.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hz-r14-awards-${{ github.sha }}
-          path: evidence/
-          if-no-files-found: error
+          python3 - <<'PY'
+          import os,json,pathlib,subprocess,hashlib,zipfile,io
+          root=pathlib.Path("qualification/hz-r14-awards-archive")
+          records=json.loads('[{"source":"579648154eaa278149c773d5aaa47da21a734c22","run":52415242795,"artifact":18098164561,"digest":"1c3ca4d418836d4773fb4a37a5da8f89f27da3e03eff65d1e443e25caa122956","retained":20},{"source":"1d1856fe71d527d430ec1e30689362f804eeff1b","run":52415455547,"artifact":18099823564,"digest":"170dda19d0dc1f35b4eeed8a728edd6588137d1ab22b34e5c439bc00af2b5f2b","retained":1}]')
+          for r in records:
+              api=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{r['artifact']}"
+              meta=json.loads(subprocess.check_output(["gh","api",api]))
+              assert meta["workflow_run"]["id"]==r["run"] and meta["workflow_run"]["head_sha"]==r["source"]
+              assert meta["digest"]=="sha256:"+r["digest"]
+              data=subprocess.check_output(["gh","api",api+"/zip"])
+              assert hashlib.sha256(data).hexdigest()==r["digest"]
+              out=root/r["source"];out.mkdir(parents=True,exist_ok=True)
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert len(z.namelist())==len(set(z.namelist()))
+                  assert z.read("source-sha.txt").decode().strip()==r["source"]
+                  sums=z.read("SHA256SUMS")
+                  seen=set()
+                  for line in sums.decode().splitlines():
+                      digest,name=line.split(maxsplit=1);name=name.strip().lstrip("*")
+                      assert name not in seen and hashlib.sha256(z.read(name)).hexdigest()==digest
+                      seen.add(name)
+                  assert seen==set(z.namelist())-{"SHA256SUMS"}
+                  if r["retained"]==1:
+                      log=z.read("awards.txt").decode()
+                      assert "# pass 1" in log and "# fail 0" in log
+                  else:
+                      logs=[z.read(n).decode() for n in seen if n.endswith(".txt")]
+                      import re
+                      assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# pass (\d+)$",log,re.M))==20
+                      assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# fail (\d+)$",log,re.M))==1
+                  (out/"SHA256SUMS").write_bytes(sums)
+              (out/"original.zip").write_bytes(data)
+              (out/"summary.json").write_text(json.dumps(r,indent=2)+"\n")
+              print("Verified archive",r["artifact"],r["digest"])
+          PY
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f qualification/hz-r14-awards-archive
+          git commit -m 'HZ-R14 permanently archive exact qualification evidence [skip ci]'
+          git push origin HEAD:refs/heads/qualification/hz-r14-awards
+          git fetch origin refs/heads/qualification/hz-r14-awards
+          python3 - <<'PY'
+          import json,subprocess,hashlib
+          for r in json.loads('[{"source":"579648154eaa278149c773d5aaa47da21a734c22","run":52415242795,"artifact":18098164561,"digest":"1c3ca4d418836d4773fb4a37a5da8f89f27da3e03eff65d1e443e25caa122956","retained":20},{"source":"1d1856fe71d527d430ec1e30689362f804eeff1b","run":52415455547,"artifact":18099823564,"digest":"170dda19d0dc1f35b4eeed8a728edd6588137d1ab22b34e5c439bc00af2b5f2b","retained":1}]'):
+              p="qualification/hz-r14-awards-archive/"+r["source"]+"/original.zip"
+              assert hashlib.sha256(subprocess.check_output(["git","show","FETCH_HEAD:"+p])).hexdigest()==r["digest"]
+              print("Independent readback verified",r["artifact"],r["digest"])
+          PY

@@ -144,7 +144,7 @@ test("R12 real PostgreSQL and authenticated HTTP community, privacy, moderation,
 test("R12 authenticated Chromium community controls and disconnect privacy", {timeout:120000},async()=>{
  const {chromium}=await import("playwright"),f=await fixture();let web,browser;
  try{
-  let origin;const files=new Set(["index.html","styles.css","app.js","420hz-logo.svg","favicon.svg","private-studio.mjs","community-studio.mjs","workspace-client.mjs"]);
+  let origin;const files=new Set(["index.html","styles.css","app.js","420hz-logo.svg","favicon.svg","private-studio.mjs","community-studio.mjs","workspace-client.mjs","presentation-studio.mjs","charts-studio.mjs"]);
   const headers=(await readFile(new URL("../../web/_headers",import.meta.url),"utf8")).split("\n").find(x=>x.trim().startsWith("Content-Security-Policy:")).trim().slice("Content-Security-Policy:".length).trim();
   web=createServer(async(req,res)=>{try{
    if(req.url.startsWith("/v1/")){const chunks=[];for await(const c of req)chunks.push(c);const r=await fetch(f.origin+req.url,{method:req.method,headers:{"content-type":"application/json",...(req.headers.authorization?{authorization:req.headers.authorization}:{})},body:Buffer.concat(chunks)});res.writeHead(r.status,{"content-type":"application/json","cache-control":"no-store"});res.end(Buffer.from(await r.arrayBuffer()));return}
@@ -162,7 +162,7 @@ test("R12 authenticated Chromium community controls and disconnect privacy", {ti
   const addResponse=p.waitForResponse(r=>r.url().endsWith("/v1/community/addItem"));await p.locator("#communityAddItem").click();const added=await (await addResponse).json();assert.equal(added.status,"OK",JSON.stringify(added));assert.equal(added.data.revision,2);await p.waitForFunction(()=>document.querySelector("#communityRevision").textContent==="Revision 2");
   assert.ok((await p.locator("#communityItems").textContent()).includes("201"));
   await p.locator("#communityVisibility").selectOption("UNLISTED");await p.locator("#communityUpdatePlaylist").click();await p.waitForFunction(()=>document.querySelector("#communityRevision").textContent==="Revision 3");
-  await p.locator("#communityDisconnect").click();assert.equal(await p.locator("#communityOwner").isHidden(),true);assert.equal(await p.locator("#communityPrivate").textContent(),"");assert.equal(await p.locator("#communityPlaylistTitle").inputValue(),"");
+  await p.locator("#accountConnect").click();await p.waitForFunction(()=>document.querySelector("#accountStatus").textContent.startsWith("Verified Wallet connected"));await p.locator("#accountDisconnect").click();assert.equal(await p.locator("#communityOwner").isHidden(),true);assert.equal(await p.locator("#communityPrivate").textContent(),"");assert.equal(await p.locator("#communityPlaylistTitle").inputValue(),"");
   await first.context.close();
   f.restart();const mobile=await page(alice,{width:390,height:844}),m=mobile.p;await m.locator("#communityConnect").click();await m.waitForFunction(()=>document.querySelector("#communityStatus").textContent==="Verified account community refreshed.");
   assert.ok((await m.locator("#communityPrivate").textContent()).includes(id));await m.locator("#communityPlaylistId").fill(id);await m.locator("#communityOpenPlaylist").click();await m.waitForFunction(()=>document.querySelector("#communityRevision").textContent==="Revision 3");

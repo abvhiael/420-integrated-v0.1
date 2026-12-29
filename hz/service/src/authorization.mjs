@@ -2,7 +2,7 @@
 // over an exact, short-lived operation. No claims from a bearer are trusted.
 import {createHmac} from "node:crypto";
 import {digest420} from "../../generate/src/schema.js";
-import {routeTable} from "./host.mjs";
+import {routeTable,presentationRoutes} from "./host.mjs";
 import {authorizationMaterial} from "./domains.mjs";
 import {ComputeMarketGenerationProvider420} from "../../generate/src/compute-adapter.js";
 const deny=()=>{throw Object.assign(Error("FORBIDDEN"),{status:403,code:"FORBIDDEN"})};
@@ -13,7 +13,7 @@ const digest=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
 const ref=x=>typeof x==="string"&&/^[A-Za-z0-9._:-]{1,128}$/.test(x);
 const exact=(o,ks)=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k));
 const proofFields=["account","initialOwner","recoveryAuthority","salt","epoch","expiresAt","signature"];
-const actions=new Set(routeTable.map(([d,o])=>d+":"+o));
+const actions=new Set([...routeTable,...presentationRoutes].map(([d,o])=>d+":"+o));
 const communityMutations=new Set(routeTable.filter(([d,o,p,m])=>d==="community"&&m).map(([d,o])=>d+":"+o));
 const playbackActions=new Set(["playback:open","playback:media","playback:finish","playback:terminate"]);
 export const sessionDigest420=(config,materialDigest,action,identity=null)=>digest420(["420hz-http-owner-session-v1",config.chainId,config.networkId,config.serviceId,action,materialDigest,identity]);

@@ -57,6 +57,7 @@ export function buildCrossServiceSnapshot420({config,state,batch,community,confi
   requireThat([x.releaseId,x.recordingId,x.creatorId,x.publisherId].every(decimal)&&Number.isSafeInteger(x.position)&&x.position>=0&&safeTime(x.publishedAt)&&ethHash(x.recordingMetadataHash)&&ethHash(x.releaseMetadataHash)&&ethHash(x.source?.transactionHash)&&ethHash(x.source?.blockHash)&&safeTime(x.source.height)&&x.source.height<=batch.height&&/^(0|[1-9][0-9]*)$/.test(x.source.logIndex));
   const id=idFor("RELEASE_TRACK",x.releaseId,x.recordingId);requireThat(!keys.has(id));keys.add(id);artists.add(x.creatorId);artists.add(x.publisherId);
   const item={id,kind:"RELEASE_TRACK",releaseId:x.releaseId,recordingId:x.recordingId,creatorId:x.creatorId,publisherId:x.publisherId,position:x.position,publishedAt:x.publishedAt,recordingMetadataHash:x.recordingMetadataHash,releaseMetadataHash:x.releaseMetadataHash,disclosure:["HUMAN","AI_ASSISTED","AI_GENERATED","AI_DERIVATIVE"].includes(x.disclosure)?x.disclosure:null,source:{transactionHash:x.source.transactionHash,blockHash:x.source.blockHash,height:x.source.height,logIndex:x.source.logIndex,address:x.source.address}};
+  for(const k of ["recordingTitle","artistName","releaseTitle"])if(typeof x[k]==="string"&&x[k].length>0&&x[k].length<=256)item[k]=x[k];
   catalog.push(item);if(!recordings.has(x.recordingId))recordings.set(x.recordingId,item);
  }
  const search=catalog.map(({source,...x})=>x),explorer=catalog.map(x=>({id:x.id,kind:x.kind,releaseId:x.releaseId,recordingId:x.recordingId,creatorId:x.creatorId,source:x.source}));

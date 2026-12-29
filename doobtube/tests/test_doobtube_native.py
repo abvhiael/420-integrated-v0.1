@@ -148,6 +148,24 @@ class NativeTests(unittest.TestCase):
         begin=time.monotonic()
         with self.assertRaises(NativeError):t.request("GET","/v1/slow")
         self.assertLess(time.monotonic()-begin,.55)
+    def test_pinned_tls_and_hostname_validation(self):
+        import ssl
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td);cert=root/"tls.pem";key=root/"tls.key"
+            subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-keyout",str(key),"-out",str(cert),"-days","1","-subj","/CN=localhost","-addext","subjectAltName=DNS:localhost"],check=True,capture_output=True)
+            srv=ThreadingHTTPServer(("127.0.0.1",0),Handler)
+            srv.calls=[];srv.chain=420;srv.search=False
+            ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(cert,key)
+            srv.socket=ctx.wrap_socket(srv.socket,server_side=True)
+            thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+            try:
+                trust=ssl.create_default_context(cafile=str(cert))
+                valid=Transport(Endpoint("https://localhost:"+str(srv.server_port),"127.0.0.1",True),tls=trust,attempts=1)
+                self.assertEqual(valid.request("GET","/v1/compatibility")["data"]["chain_id"],420)
+                invalid=Transport(Endpoint("https://127.0.0.1:"+str(srv.server_port),"127.0.0.1",True),tls=trust,attempts=1)
+                with self.assertRaises(NativeError):invalid.request("GET","/v1/compatibility")
+                self.assertEqual(len(srv.calls),1)
+            finally:srv.shutdown();srv.server_close();thread.join(2)
     def test_connection_bound(self):
         t=Transport(Endpoint(self.origin,"127.0.0.1",True),deadline=.25,connections=1)
         self.assertTrue(t.slots.acquire())

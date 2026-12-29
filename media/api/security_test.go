@@ -50,6 +50,18 @@ func secureServerFixture(t *testing.T) *httptest.Server {
 				"media.sign": true, "media.report": true, "media.appeal": true,
 			},
 		},
+		"creator-refresh": {
+			SessionID: "creator-refreshed", Actor: "CREATOR",
+			Wallet: "0x1111111111111111111111111111111111111111",
+			ChainID: 420, Network: "testnet", ExpiresAt: now.Add(time.Hour),
+			Capabilities: map[string]bool{"media.upload": true},
+		},
+		"other-creator": {
+			SessionID: "other-creator-session", Actor: "OTHER",
+			Wallet: "0x3333333333333333333333333333333333333333",
+			ChainID: 420, Network: "testnet", ExpiresAt: now.Add(time.Hour),
+			Capabilities: map[string]bool{"media.upload": true},
+		},
 		"moderator": {
 			SessionID: "moderator-session", Actor: "MODERATOR",
 			Wallet:  "0x2222222222222222222222222222222222222222",
@@ -188,4 +200,26 @@ func TestSecureServerRejectsUnsafeLivestreamAndInvalidUploadMetadata(t *testing.
 		t.Fatalf("invalid upload status=%d", resp.StatusCode)
 	}
 	_ = resp.Body.Close()
+}
+
+func TestSecureServerScopesIdempotencyReplayToVerifiedActor(t *testing.T) {
+	ts := secureServerFixture(t)
+	defer ts.Close()
+	body := `{"id":"asset-1","owner_ref":"CREATOR","mime_type":"video/mp4","visibility":"PRIVATE","provenance_ref":"prov","object_id":"obj","manifest_id":"manifest","shard_index":0,"shard_root":"aaaaaaaa","size_bytes":42,"commitment_id":"commit","preconditions":{"agreement_id":"agreement","capacity_reservation_id":"capacity","commitment_id":"commit"}}`
+	send := func(session, payload string, want int) {
+		t.Helper()
+		req, _ := http.NewRequest(http.MethodPost, ts.URL+"/v1/uploads/prepare", strings.NewReader(payload))
+		req.Header.Set("Authorization", "Bearer "+session)
+		req.Header.Set("Idempotency-Key", "shared-client-key")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil { t.Fatal(err) }
+		defer resp.Body.Close()
+		if resp.StatusCode != want { t.Fatalf("session %s status=%d want=%d", session,resp.StatusCode,want) }
+	}
+	send("creator",body,http.StatusCreated)
+	send("other-creator",body,http.StatusForbidden)
+	send("creator-refresh",body,http.StatusCreated)
+	send("creator-refresh",strings.Replace(body,"asset-1","asset-2",1),http.StatusConflict)
+	send("other-creator",strings.Replace(body,`"owner_ref":"CREATOR"`,`"owner_ref":"OTHER"`,1),http.StatusCreated)
+	send("creator",body,http.StatusCreated)
 }

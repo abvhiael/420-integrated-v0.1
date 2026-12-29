@@ -143,7 +143,14 @@ class Transport:
         # Bypass DNS and environment proxies: the operator pins the connection IP.
         # HTTPSConnection still verifies the original hostname and SNI.
         def connect(_address,timeout,source_address=None):
-            return socket.create_connection((self.endpoint.address,port),timeout,source_address)
+            sock=socket.create_connection((self.endpoint.address,port),min(timeout,max(.001,end-time.monotonic())),source_address)
+            remaining=end-time.monotonic()
+            if remaining<=0:
+                sock.close()
+                raise TimeoutError()
+            # TLS handshake shares the original attempt deadline.
+            sock.settimeout(remaining)
+            return sock
         conn._create_connection=connect
         timer=None
         try:

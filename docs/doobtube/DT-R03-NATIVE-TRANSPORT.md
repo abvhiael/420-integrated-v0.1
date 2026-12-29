@@ -21,3 +21,6 @@ Transport: TLS verified hostname/SNI, explicit IP pin, no redirects, DNS/proxy o
 
 ### Native schema reconciliation
 Media /v1/search accepts only cursor and limit. The consumer filters text locally per owner projection page, exposes the exact continuation and verifies each returned asset against current PUBLIC/READY state. An empty page with a continuation is not an assertion of zero global matches. Native ecosystem Search is separate and validates the checkpoint chain, block hash and finality ordering. Media subscription deletion requires user_ref, a scoped bearer and Idempotency-Key; the returned deletion identity is checked.
+
+### Shared Media authority correction
+Secure Media replay receipts are now namespaced by verified stable actor, wallet, chain, network and client key; cross-actor replay cannot bypass the actor check, while refreshed sessions of the same principal retain idempotency. The internal unsecured compatibility constructor retains its prior behavior. Durable distributed replay storage and atomic concurrent effect claims remain owning-service deployment obligations, not proven by in-memory receipts. Pinned TLS uses the configured IP with the original hostname/SNI, and the handshake shares the operation deadline.

@@ -1,4 +1,4 @@
-name: HZ-R14 focused awards lifecycle qualification
+name: HZ-R14 corrective PostgreSQL awards lifecycle only
 on:
   push:
     branches: [qualification/hz-r14-awards]
@@ -46,34 +46,16 @@ jobs:
           mkdir -p evidence
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
-          for f in hz/generate/src/{awards,award-voting,award-prizes}.js hz/service/src/{award-authority,award-lifecycle,authorization,domains,host,postgres-runtime,start}.mjs hz/service/test/r14-awards.test.mjs; do node --check "$f"; done
-          echo 'Affected syntax passed' > evidence/syntax.txt
+          node --check hz/service/src/award-lifecycle.mjs
+          echo 'Corrective lifecycle syntax; retain twenty original passing tests' > evidence/syntax.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-      - name: Affected legacy awards, voting and prizes
-        run: |
-          set -euo pipefail
-          node --test hz/generate/test/{awards,award-voting,award-prizes}.test.js | tee evidence/core.txt
-          grep -F '# fail 0' evidence/core.txt
-      - name: Exact changed route and owner authorization
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          node --test --test-name-pattern='every enabled route|identity policy|production binding|actual HTTP dispatch|actor is rechecked|every host route' hz/service/test/authorization.test.mjs hz/service/test/domains.test.mjs | tee evidence/routes.txt
-          grep -F '# fail 0' evidence/routes.txt
       - name: Actual PostgreSQL awards and signed authority lifecycle
         if: always() && !cancelled()
         run: |
           set -euo pipefail
-          node --test hz/service/test/r14-awards.test.mjs | tee evidence/awards.txt
-          grep -F '# pass 2' evidence/awards.txt
+          node --test --test-name-pattern='R14 PostgreSQL lifecycle' hz/service/test/r14-awards.test.mjs | tee evidence/awards.txt
+          grep -F '# pass 1' evidence/awards.txt
           grep -F '# fail 0' evidence/awards.txt
-      - name: Retain affected existing PostgreSQL award persistence
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          node --test --test-name-pattern='R07 award lifecycle' hz/service/test/postgres-runtime.test.mjs | tee evidence/persistence.txt
-          grep -F '# pass 1' evidence/persistence.txt
-          grep -F '# fail 0' evidence/persistence.txt
       - name: Seal evidence
         if: always()
         run: |

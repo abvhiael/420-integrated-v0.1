@@ -4,7 +4,7 @@ import {digest420} from "../../generate/src/schema.js";
 const fail=(code,status=409)=>{throw Object.assign(Error(code),{code,status})};
 const ref=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$/.test(x);
 const hash=x=>typeof x==="string"&&/^0x[0-9a-f]{64}$/.test(x)&&!/^0x0+$/.test(x);
-const clone=structuredClone;
+const clone=x=>structuredClone(x);
 export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,request}){
  const d=awards.domain;
  // Only request-scoped, validated receipts may produce positive decisions.

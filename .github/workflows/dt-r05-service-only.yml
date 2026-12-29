@@ -1,0 +1,73 @@
+name: DT-R05 isolated HTTP control plane qualification
+on:
+  push:
+    branches: [dt-r05-service-only]
+    paths: [dt-r05-qualification.request]
+permissions:
+  contents: read
+jobs:
+  service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e86465b515a4c0ac448423c4f88aee70c72a2ada
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify new HTTP service and directly affected Python boundaries
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e86465b515a4c0ac448423c4f88aee70c72a2ada"
+          mkdir -p "$RUNNER_TEMP/dt-r05-service"
+          python -m compileall -q doobtube
+          npm --prefix doobtube/web run build
+          python -m unittest -v doobtube.tests.test_doobtube_service doobtube.tests.test_doobtube_backend doobtube.tests.test_doobtube_edge doobtube.tests.test_doobtube_ops doobtube.tests.test_doobtube_native 2>&1 | tee "$RUNNER_TEMP/dt-r05-service/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r05-service
+          path: ${{ runner.temp }}/dt-r05-service/
+          if-no-files-found: error
+          retention-days: 7
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e86465b515a4c0ac448423c4f88aee70c72a2ada
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - name: Build exact-source non-root service container and validate deploy definition
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e86465b515a4c0ac448423c4f88aee70c72a2ada"
+          mkdir -p "$RUNNER_TEMP/dt-r05-build"
+          docker pull node:22.14.0-bookworm-slim
+          docker pull python:3.12.10-slim-bookworm
+          export NODE_IMAGE="$(docker image inspect node:22.14.0-bookworm-slim --format '{{index .RepoDigests 0}}')"
+          export PYTHON_IMAGE="$(docker image inspect python:3.12.10-slim-bookworm --format '{{index .RepoDigests 0}}')"
+          export SOURCE_SHA="e86465b515a4c0ac448423c4f88aee70c72a2ada"
+          printf '%s\n' "$NODE_IMAGE" "$PYTHON_IMAGE" > "$RUNNER_TEMP/dt-r05-build/base-images.txt"
+          docker build -f doobtube/deploy/Dockerfile --build-arg SOURCE_SHA --build-arg NODE_IMAGE --build-arg PYTHON_IMAGE -t doobtube-dt-r05:qualified . 2>&1 | tee "$RUNNER_TEMP/dt-r05-build/build.log"
+          docker image inspect doobtube-dt-r05:qualified --format '{{.Id}} {{.Config.User}} {{index .Config.Labels "org.opencontainers.image.revision"}}' | tee "$RUNNER_TEMP/dt-r05-build/image.txt"
+          docker run --rm --entrypoint python doobtube-dt-r05:qualified -c 'import os, pathlib, subprocess; from doobtube.ops.service import ServiceConfig; assert os.getuid()==10001; assert pathlib.Path("/app/doobtube/web/dist/index.html").is_file(); subprocess.run(["openssl","version"],check=True); print("DT-R05 container import and non-root runtime PASS")' | tee "$RUNNER_TEMP/dt-r05-build/smoke.log"
+          export DOOBTUBE_CONFIG_DIR="$RUNNER_TEMP/config" DOOBTUBE_DATA_DIR="$RUNNER_TEMP/data" DOOBTUBE_EDGE_KEY="test-only-not-a-secret" DOOBTUBE_OPERATOR_KEY="test-only-not-a-secret"
+          docker compose -f doobtube/deploy/compose.service.yml config --quiet
+          echo 'Compose definition validated; no service deployed' >> "$RUNNER_TEMP/dt-r05-build/smoke.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r05-build
+          path: ${{ runner.temp }}/dt-r05-build/
+          if-no-files-found: error
+          retention-days: 7

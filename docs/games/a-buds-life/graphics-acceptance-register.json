@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.04 Marigold Marten ready: 42 additional standard poses. 462 other-character standard poses (including Marigold), expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
+        "GFX-05.04 Marigold art-only qualification passed; final integration pending. 420 other-character standard poses, expression studies, applicable specialized poses/props and composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1443,9 +1443,35 @@
         {
           "id": "GFX-05.04",
           "title": "Marigold Marten — 42 additional standard poses",
-          "status": "planned-ready",
+          "status": "qualified-pending-merge",
           "predecessor": "GFX-05.03",
-          "predecessorClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
+          "predecessorClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json",
+          "qualifiedSourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-harvest-poses.png",
+            "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json",
+            "qualification/abl-gfx05-04/native-integrity-partial.json",
+            "qualification/abl-gfx05-04/final-native-qualification.json",
+            "qualification/abl-gfx05-04/final-anchor-calibration.json",
+            "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
+          ],
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 39,
+          "openIssues": [
+            "Final merge and independent integration readback."
+          ]
         }
       ]
     },

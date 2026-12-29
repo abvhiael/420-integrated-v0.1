@@ -28,7 +28,9 @@
     "gfx05RacketCalibration": "qualification/abl-gfx05-03/final-anchor-calibration.json",
     "gfx05RacketConsolidatedReview": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
     "gfx05RacketMergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
-    "gfx05RacketClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
+    "gfx05RacketClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json",
+    "gfx05MarigoldCalibration": "qualification/abl-gfx05-04/final-anchor-calibration.json",
+    "gfx05MarigoldConsolidatedReview": "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -17408,6 +17410,4662 @@
         "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 265506,
+      "sha256": "12ec3f8c5553b5f02e654d55a17c0fbd1ab923a8ce838531ecee15415bb4879f",
+      "gitBlob": "9c9f6944c4f09878b2716f6f6574c8768a825b25",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "celebrating",
+      "alphaBounds": [
+        39,
+        61,
+        393,
+        552
+      ],
+      "transparentPixels": 164230,
+      "opaquePixels": 82951,
+      "intermediatePixels": 1651,
+      "renderScalePerBuddyHeight": 0.0023940488,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          223,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              158,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "9c9f6944c4f09878b2716f6f6574c8768a825b25",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 215649,
+      "sha256": "f6d3180596d3478afc937a43561df0034441f6596b69b82fa2f9ac3f270dd56c",
+      "gitBlob": "8c883e33ed71102419cd15be04bb4624e8daae42",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "disappointed",
+      "alphaBounds": [
+        87,
+        63,
+        345,
+        552
+      ],
+      "transparentPixels": 178651,
+      "opaquePixels": 69022,
+      "intermediatePixels": 1159,
+      "renderScalePerBuddyHeight": 0.0021413023,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          232,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              198,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              266,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "8c883e33ed71102419cd15be04bb4624e8daae42",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 258355,
+      "sha256": "208928709ce5c7c236bf4faae9d98a1202875b1fe775a871b23362cf4077baad",
+      "gitBlob": "de5797bf247898ec4a023fd3bcf5eeb8e3affefe",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "working",
+      "alphaBounds": [
+        28,
+        65,
+        404,
+        552
+      ],
+      "transparentPixels": 166542,
+      "opaquePixels": 80732,
+      "intermediatePixels": 1558,
+      "renderScalePerBuddyHeight": 0.00181278,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          187,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              187,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              187,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              236,
+              526
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              286,
+              286
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              374,
+              220
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "de5797bf247898ec4a023fd3bcf5eeb8e3affefe",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 259477,
+      "sha256": "d4f3834a63ce3d0ff2ce856a8d75dbb79547bb8c086716aa1405e7dd7f94daf4",
+      "gitBlob": "9dbd87473c4bd5a8b5c0d941e745655c88c06c90",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "relaxing",
+      "alphaBounds": [
+        27,
+        163,
+        404,
+        552
+      ],
+      "transparentPixels": 163383,
+      "opaquePixels": 84401,
+      "intermediatePixels": 1048,
+      "renderScalePerBuddyHeight": 0.0019120923,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          180,
+          522
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              180,
+              522
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              180,
+              522
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              314,
+              546
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "9dbd87473c4bd5a8b5c0d941e745655c88c06c90",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 283603,
+      "sha256": "497af134ab911c258b0562518f82c96afc664bc058bdff0b5ea50f7a92da113a",
+      "gitBlob": "eb9d561fc244f867086fbaf75ee91c47ea5190c4",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "surprised",
+      "alphaBounds": [
+        70,
+        48,
+        361,
+        552
+      ],
+      "transparentPixels": 159953,
+      "opaquePixels": 86960,
+      "intermediatePixels": 1919,
+      "renderScalePerBuddyHeight": 0.0020997197,
+      "scaleDisposition": "accepted-art-only-projection-exception; Recoil, lifted palms and backward torso lean change projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          262,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              262,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              262,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              208,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              316,
+              530
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "eb9d561fc244f867086fbaf75ee91c47ea5190c4",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 237231,
+      "sha256": "65201e3193f84271dc73956f221d9e31e3771f2e143b7e9f33e775d0016a5ed8",
+      "gitBlob": "ecce816e0de0b1b54cc10811ad8b96917297ced7",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "contemplating",
+      "alphaBounds": [
+        96,
+        46,
+        335,
+        552
+      ],
+      "transparentPixels": 172363,
+      "opaquePixels": 75173,
+      "intermediatePixels": 1296,
+      "renderScalePerBuddyHeight": 0.0020044793,
+      "scaleDisposition": "accepted-art-only-projection-exception; Chin-hand contact, folded near arm, shifted hip and tilted face change projections. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          238,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              238,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              238,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              188,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "ecce816e0de0b1b54cc10811ad8b96917297ced7",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 266659,
+      "sha256": "2c57ceaad46411f3b12507533a1b74939427d3f7b851259e6917c7ea1af5c110",
+      "gitBlob": "bc60e5c2443a79ef45701baa8b5d841dbee09fc1",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "pose": "affectionate",
+      "alphaBounds": [
+        23,
+        41,
+        408,
+        552
+      ],
+      "transparentPixels": 163875,
+      "opaquePixels": 83300,
+      "intermediatePixels": 1657,
+      "renderScalePerBuddyHeight": 0.0018909246,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          195,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              195,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              195,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              162,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              228,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              94,
+              266
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              376,
+              252
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "bc60e5c2443a79ef45701baa8b5d841dbee09fc1",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 327641,
+      "sha256": "07bdf9dda5afba56fa90ce10cd43c67b75c930591a10c8c9b6e7b5c7967d4889",
+      "gitBlob": "24c87363b4b5ce08bc6fe1b9a34c9b8a1334372f",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        55,
+        420,
+        552
+      ],
+      "transparentPixels": 138403,
+      "opaquePixels": 101430,
+      "intermediatePixels": 8999,
+      "renderScalePerBuddyHeight": 0.0021324918,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          224,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              224,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              224,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              160,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "24c87363b4b5ce08bc6fe1b9a34c9b8a1334372f",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 253935,
+      "sha256": "c7436ae4bc5eb0d27f661eeb8237fdfaedff5cfcde825e29fc9915a650e09e62",
+      "gitBlob": "bdce6d6f2cfc5d92e94b178e61aba0ac3a2a13b4",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "alphaBounds": [
+        79,
+        51,
+        353,
+        552
+      ],
+      "transparentPixels": 160406,
+      "opaquePixels": 86641,
+      "intermediatePixels": 1785,
+      "renderScalePerBuddyHeight": 0.0020412343,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          238,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              238,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              238,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              200,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              276,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "bdce6d6f2cfc5d92e94b178e61aba0ac3a2a13b4",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 301883,
+      "sha256": "2acef0b740d00701973279f975bf228426577b137eb10d84fc6cffc342f89b42",
+      "gitBlob": "f3e2619adb5bc12d463206a3f781cdd76cb8c443",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        77,
+        420,
+        552
+      ],
+      "transparentPixels": 148461,
+      "opaquePixels": 92345,
+      "intermediatePixels": 8026,
+      "renderScalePerBuddyHeight": 0.0015807321,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          194,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              250,
+              532
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              304,
+              298
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              384,
+              222
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "f3e2619adb5bc12d463206a3f781cdd76cb8c443",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 278241,
+      "sha256": "63aa6788da02f7b41d546ec90bee4c066d2a90c41f9407f2a1e0c22d25f069ae",
+      "gitBlob": "1c3e85db84d616ed7ed419ada49b895b05599f90",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        89,
+        416,
+        487
+      ],
+      "transparentPixels": 150718,
+      "opaquePixels": 96608,
+      "intermediatePixels": 1506,
+      "renderScalePerBuddyHeight": 0.0013505781,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          192,
+          474
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              192,
+              474
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              192,
+              474
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              346,
+              478
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "1c3e85db84d616ed7ed419ada49b895b05599f90",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 308208,
+      "sha256": "1ccecd053ffd43483adf2ef490ef0bb540d835e0deb0e99bb6ebebc56eff3dcb",
+      "gitBlob": "f352ed02aeb9b39db87a4f8b6209f55ed1149822",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "surprised",
+      "alphaBounds": [
+        54,
+        42,
+        378,
+        552
+      ],
+      "transparentPixels": 141689,
+      "opaquePixels": 104905,
+      "intermediatePixels": 2238,
+      "renderScalePerBuddyHeight": 0.0015006424,
+      "scaleDisposition": "accepted-art-only-projection-exception; Recoil, lifted palms and backward torso lean change projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          276,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              276,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              276,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              220,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              332,
+              534
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "f352ed02aeb9b39db87a4f8b6209f55ed1149822",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 272263,
+      "sha256": "33fa54df0b8f500b514b6dc90bf7171b6e9aa2a4d8a1f595409cc97851098f45",
+      "gitBlob": "977affe63fe315a6a59fbb30b8b11a350479a70b",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "alphaBounds": [
+        83,
+        42,
+        349,
+        552
+      ],
+      "transparentPixels": 153345,
+      "opaquePixels": 93579,
+      "intermediatePixels": 1908,
+      "renderScalePerBuddyHeight": 0.0013971498,
+      "scaleDisposition": "accepted-art-only-projection-exception; Chin-hand contact, folded near arm, shifted hip and tilted face change projections. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          253,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              253,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              253,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              198,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              308,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "977affe63fe315a6a59fbb30b8b11a350479a70b",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 325886,
+      "sha256": "1d7e0356a1ee7c110398550d9ea576a950fefea938366e82d023101a65665861",
+      "gitBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "alphaBounds": [
+        13,
+        54,
+        420,
+        552
+      ],
+      "transparentPixels": 138638,
+      "opaquePixels": 102010,
+      "intermediatePixels": 8184,
+      "renderScalePerBuddyHeight": 0.0014844406,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          200,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              200,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              164,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              236,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              46,
+              262
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              380,
+              248
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 297284,
+      "sha256": "2c51a5a00937342293a6322582c41f4b5e0aa23d36c684c331998225e4a84fda",
+      "gitBlob": "e4f04c34580569e743a459e93b2bddce95ee716f",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "alphaBounds": [
+        36,
+        53,
+        396,
+        552
+      ],
+      "transparentPixels": 148637,
+      "opaquePixels": 99263,
+      "intermediatePixels": 932,
+      "renderScalePerBuddyHeight": 0.0019676057,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          219,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              219,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              219,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              154,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              284,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "e4f04c34580569e743a459e93b2bddce95ee716f",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 228327,
+      "sha256": "55b6f7dbf84f526d5a6b0d69b8bc6e3fcfe891f296f3980343834add6fa2dbc1",
+      "gitBlob": "ae77bb4fef9b78db4f18e7ab8d46c98403f64fe0",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "alphaBounds": [
+        95,
+        55,
+        336,
+        552
+      ],
+      "transparentPixels": 171109,
+      "opaquePixels": 76993,
+      "intermediatePixels": 730,
+      "renderScalePerBuddyHeight": 0.0018419519,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          241,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              241,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              241,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              206,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              276,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "ae77bb4fef9b78db4f18e7ab8d46c98403f64fe0",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 290424,
+      "sha256": "849b4016b8705b66b6fbe888984e009715b244b785473415410e4668829f8c1d",
+      "gitBlob": "24a4b5b84d7fd60dacdaa4750045dfcfd148b3ea",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "alphaBounds": [
+        17,
+        55,
+        414,
+        552
+      ],
+      "transparentPixels": 150680,
+      "opaquePixels": 97352,
+      "intermediatePixels": 800,
+      "renderScalePerBuddyHeight": 0.0017326462,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          194,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              250,
+              532
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              292,
+              286
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              374,
+              214
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "24a4b5b84d7fd60dacdaa4750045dfcfd148b3ea",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 283274,
+      "sha256": "1efb558501dc55507688297e31c951d6120310b78a0152816872c4a5dd98a2e1",
+      "gitBlob": "5279e554944121629edecbe58687ede080b2f5b8",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "alphaBounds": [
+        20,
+        149,
+        411,
+        552
+      ],
+      "transparentPixels": 153042,
+      "opaquePixels": 95175,
+      "intermediatePixels": 615,
+      "renderScalePerBuddyHeight": 0.0016638131,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          188,
+          520
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              188,
+              520
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188,
+              520
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              338,
+              546
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "5279e554944121629edecbe58687ede080b2f5b8",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 295839,
+      "sha256": "ac0e9e68625a0d0cb82918448c10a059fc8a998f0254d56bd6fb446e91cc489b",
+      "gitBlob": "afc99431b8df6104137cff43199082532b4cf5da",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "alphaBounds": [
+        68,
+        39,
+        364,
+        552
+      ],
+      "transparentPixels": 149085,
+      "opaquePixels": 98854,
+      "intermediatePixels": 893,
+      "renderScalePerBuddyHeight": 0.0017957996,
+      "scaleDisposition": "accepted-art-only-within-threshold; Independent projected segment ratios are within 10% of facial ratio; retain uniform facial-reference art scale.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          259,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              259,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              259,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              204,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              314,
+              532
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "afc99431b8df6104137cff43199082532b4cf5da",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 261374,
+      "sha256": "a73b39c6a43cc12fec80b1a0eebc3dafb1a010c8b132f91c55887a7e8ce14793",
+      "gitBlob": "4703a0b06f37735773342f14dc0dfe3510012ef9",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "alphaBounds": [
+        88,
+        38,
+        343,
+        552
+      ],
+      "transparentPixels": 159503,
+      "opaquePixels": 88563,
+      "intermediatePixels": 766,
+      "renderScalePerBuddyHeight": 0.0015806714,
+      "scaleDisposition": "accepted-art-only-projection-exception; Chin-hand contact, folded near arm, shifted hip and tilted face change projections. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          243,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              192,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              294,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "4703a0b06f37735773342f14dc0dfe3510012ef9",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 302725,
+      "sha256": "752c240eb005b49a5686883c5ffaf94bf11a1e327255bb91aa9f09c9c66f6974",
+      "gitBlob": "524dc1270b33e68e7f2564f939b40d2cf7433433",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "alphaBounds": [
+        19,
+        39,
+        413,
+        552
+      ],
+      "transparentPixels": 146043,
+      "opaquePixels": 101994,
+      "intermediatePixels": 795,
+      "renderScalePerBuddyHeight": 0.0014937219,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          191,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              156,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              226,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              86,
+              258
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              374,
+              246
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "524dc1270b33e68e7f2564f939b40d2cf7433433",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 335512,
+      "sha256": "2251e54ea014e1b98c1bea6c49218c669195a892c38d99ffbbdd8bda0f8349e5",
+      "gitBlob": "75e4fd7d7ae627db7560e59c92d14b394ad65818",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "alphaBounds": [
+        2,
+        40,
+        430,
+        552
+      ],
+      "transparentPixels": 128735,
+      "opaquePixels": 118251,
+      "intermediatePixels": 1846,
+      "renderScalePerBuddyHeight": 0.0016858408,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          226,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              226,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              156,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              296,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "75e4fd7d7ae627db7560e59c92d14b394ad65818",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 282135,
+      "sha256": "fff161c392d64d5f078cd89a99d20b0ab7ea8cbf84d8b7a7fad831ba9087fe31",
+      "gitBlob": "725ac4f4abd456ae0693816e862525ac17450cea",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "alphaBounds": [
+        82,
+        12,
+        349,
+        552
+      ],
+      "transparentPixels": 155102,
+      "opaquePixels": 86486,
+      "intermediatePixels": 7244,
+      "renderScalePerBuddyHeight": 0.0020460172,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          242,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              202,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              282,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "725ac4f4abd456ae0693816e862525ac17450cea",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 326150,
+      "sha256": "5ff75edf917309b86646bff9f107ded94259c9b581783aa29479fe0e477e5b71",
+      "gitBlob": "87a4b0ee20631721727b8bfdb557a7e1f3c3b0ef",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "working",
+      "alphaBounds": [
+        3,
+        43,
+        428,
+        552
+      ],
+      "transparentPixels": 133434,
+      "opaquePixels": 113584,
+      "intermediatePixels": 1814,
+      "renderScalePerBuddyHeight": 0.0019232299,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          208,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              208,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              208,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              276,
+              530
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              308,
+              296
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              390,
+              214
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "87a4b0ee20631721727b8bfdb557a7e1f3c3b0ef",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 285854,
+      "sha256": "e3b495e40085fbe807905c4ebdbb1d059919ce664a8bd573042fb7e34c845c41",
+      "gitBlob": "0d84ace0617221ccf3cd54e9fb699eec2ace10ed",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "alphaBounds": [
+        25,
+        144,
+        406,
+        552
+      ],
+      "transparentPixels": 147683,
+      "opaquePixels": 99747,
+      "intermediatePixels": 1402,
+      "renderScalePerBuddyHeight": 0.0016034325,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          198,
+          522
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              198,
+              522
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198,
+              522
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              346,
+              544
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "0d84ace0617221ccf3cd54e9fb699eec2ace10ed",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 319308,
+      "sha256": "f7d6a55e14e0466c2f0351f126e14d1bbf460285d0e1af28daac26650f6da9e6",
+      "gitBlob": "466b4d8d3c475ac2ade12edf68a5002247c0a491",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "surprised",
+      "alphaBounds": [
+        61,
+        39,
+        371,
+        552
+      ],
+      "transparentPixels": 136653,
+      "opaquePixels": 110303,
+      "intermediatePixels": 1876,
+      "renderScalePerBuddyHeight": 0.0017205468,
+      "scaleDisposition": "accepted-art-only-projection-exception; Recoil, lifted palms and backward torso lean change projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          265,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              265,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              265,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              202,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              328,
+              530
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "466b4d8d3c475ac2ade12edf68a5002247c0a491",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 285203,
+      "sha256": "f5be74d03c8a6816079421278bdbb8f517812c1631ddbc790d03d6080e955416",
+      "gitBlob": "182cfd9b524332888ad8f879eaed97c9602d799d",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "alphaBounds": [
+        69,
+        48,
+        363,
+        552
+      ],
+      "transparentPixels": 147608,
+      "opaquePixels": 99672,
+      "intermediatePixels": 1552,
+      "renderScalePerBuddyHeight": 0.0016175186,
+      "scaleDisposition": "accepted-art-only-within-threshold; Independent projected segment ratios are within 10% of facial ratio; retain uniform facial-reference art scale.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          260,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              260,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              260,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              206,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              314,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "182cfd9b524332888ad8f879eaed97c9602d799d",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 332296,
+      "sha256": "6cdd28ba299eaebfb89310d4a4ca995bbada352a568a0746e6803aac301358c8",
+      "gitBlob": "f5b7d875664d2b68a18d861d55a00a35bf0dca16",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "alphaBounds": [
+        9,
+        36,
+        423,
+        552
+      ],
+      "transparentPixels": 131717,
+      "opaquePixels": 115224,
+      "intermediatePixels": 1891,
+      "renderScalePerBuddyHeight": 0.001687189,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          191,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              148,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              234,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              48,
+              252
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              384,
+              240
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "f5b7d875664d2b68a18d861d55a00a35bf0dca16",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 363494,
+      "sha256": "60b81b1c0f88032bc8da99657577773244af5c5d572360c6086abc19fd093749",
+      "gitBlob": "bf3c6aaf5a811834c771963ece34bb3effa0cd58",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "celebrating",
+      "alphaBounds": [
+        10,
+        48,
+        421,
+        552
+      ],
+      "transparentPixels": 125233,
+      "opaquePixels": 123086,
+      "intermediatePixels": 513,
+      "renderScalePerBuddyHeight": 0.0015881985,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          240,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              172,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              308,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "bf3c6aaf5a811834c771963ece34bb3effa0cd58",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 310975,
+      "sha256": "c65c07bf65819630d94ae33e2785fcc506b85171a1225f6e4a377caef1e5e4d7",
+      "gitBlob": "a11e9ec352c10a90ee44cd225b5df434e8b23cba",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "disappointed",
+      "alphaBounds": [
+        75,
+        12,
+        356,
+        552
+      ],
+      "transparentPixels": 146427,
+      "opaquePixels": 95294,
+      "intermediatePixels": 7111,
+      "renderScalePerBuddyHeight": 0.0019852482,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          241,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              241,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              241,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              202,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              280,
+              536
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "a11e9ec352c10a90ee44cd225b5df434e8b23cba",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 367860,
+      "sha256": "0614c5ea96a38bab13bb400e560311f926882c58905ffaa5abeb57aea3776cb1",
+      "gitBlob": "4c675a4b82fbc21d81f9d36f5a4b3530cf768ed5",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "working",
+      "alphaBounds": [
+        6,
+        54,
+        426,
+        552
+      ],
+      "transparentPixels": 126382,
+      "opaquePixels": 114354,
+      "intermediatePixels": 8096,
+      "renderScalePerBuddyHeight": 0.0019259736,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          217,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              217,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              217,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              146,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              314,
+              302
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              394,
+              224
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "4c675a4b82fbc21d81f9d36f5a4b3530cf768ed5",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 311218,
+      "sha256": "dc6679b3c7d73567089dc9233f59fba931d39cfb85b486288050db17265ce946",
+      "gitBlob": "1ae7fab1b18883d40e7ab6ef8aa581632f07cdee",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "relaxing",
+      "alphaBounds": [
+        19,
+        137,
+        413,
+        552
+      ],
+      "transparentPixels": 143827,
+      "opaquePixels": 104713,
+      "intermediatePixels": 292,
+      "renderScalePerBuddyHeight": 0.0016415982,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          202,
+          522
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              202,
+              522
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              202,
+              522
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              354,
+              544
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "1ae7fab1b18883d40e7ab6ef8aa581632f07cdee",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 339466,
+      "sha256": "54356165cb7b10c765830c4100f27fa3ea85afc386c9899964c70e60b8c1523e",
+      "gitBlob": "0c7513ff2829692ab3a82a7f20ec032473db0a09",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "surprised",
+      "alphaBounds": [
+        49,
+        44,
+        383,
+        552
+      ],
+      "transparentPixels": 134098,
+      "opaquePixels": 114261,
+      "intermediatePixels": 473,
+      "renderScalePerBuddyHeight": 0.0015573568,
+      "scaleDisposition": "accepted-art-only-projection-exception; Recoil, lifted palms and backward torso lean change projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          276,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              276,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              276,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              210,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              342,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "0c7513ff2829692ab3a82a7f20ec032473db0a09",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 300288,
+      "sha256": "40bd7495a976d87b837ec63f8b84a3bf61b1e410b214107859158eb2e09a0316",
+      "gitBlob": "cf2ba39b167538a264efff268f005b874382119d",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "contemplating",
+      "alphaBounds": [
+        76,
+        50,
+        356,
+        552
+      ],
+      "transparentPixels": 146740,
+      "opaquePixels": 101715,
+      "intermediatePixels": 377,
+      "renderScalePerBuddyHeight": 0.0014180344,
+      "scaleDisposition": "accepted-art-only-within-threshold; Independent projected segment ratios are within 10% of facial ratio; retain uniform facial-reference art scale.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          254,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              254,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              254,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              200,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              308,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "cf2ba39b167538a264efff268f005b874382119d",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 367873,
+      "sha256": "3321289ca1f408325325be54cccb68bb80d546f28663af5e532f834872227a58",
+      "gitBlob": "c47962371bba6294275071b205eedad9500bf91a",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "pose": "affectionate",
+      "alphaBounds": [
+        6,
+        59,
+        426,
+        552
+      ],
+      "transparentPixels": 128019,
+      "opaquePixels": 112730,
+      "intermediatePixels": 8083,
+      "renderScalePerBuddyHeight": 0.0013492296,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          201,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              201,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              160,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              242,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              48,
+              272
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              386,
+              250
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "c47962371bba6294275071b205eedad9500bf91a",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-celebrating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 374114,
+      "sha256": "cb4f1d314dac516482297f08914f2fc178c963fe46a6b1a6e9ab33eeff42c8ad",
+      "gitBlob": "9d6b170b7067c8c1b7fae33ddb7a0d490df2559b",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        58,
+        424,
+        552
+      ],
+      "transparentPixels": 125013,
+      "opaquePixels": 114759,
+      "intermediatePixels": 9060,
+      "renderScalePerBuddyHeight": 0.0017640825,
+      "scaleDisposition": "accepted-art-only-projection-exception; Elevated hands and shoulder rotation, upward head tilt and closed-eye proxy change projected lengths. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          228,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              228,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              160,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              296,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "9d6b170b7067c8c1b7fae33ddb7a0d490df2559b",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-disappointed.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 290571,
+      "sha256": "fe2a6052718dd2589391b646da54c05f9e6de78e9fa413f20fb34e0b98deb33a",
+      "gitBlob": "d7d796a108af0b9875e2d78064aaa0d90b9be448",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "alphaBounds": [
+        70,
+        49,
+        361,
+        552
+      ],
+      "transparentPixels": 149824,
+      "opaquePixels": 97704,
+      "intermediatePixels": 1304,
+      "renderScalePerBuddyHeight": 0.0017341358,
+      "scaleDisposition": "accepted-art-only-projection-exception; Head inclination, dropped shoulders and loose arms alter projection; garment layers obscure exact hip and elbow joints. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          242,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              198,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              286,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "d7d796a108af0b9875e2d78064aaa0d90b9be448",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-working.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 346562,
+      "sha256": "b3aae438aaf1645ab4c3119a70730407ff6f5acf4e244d4ec1b5915d9da43a0b",
+      "gitBlob": "56d384590d0d1f8eee4074afb58b3ad9dc35e4a2",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        68,
+        424,
+        552
+      ],
+      "transparentPixels": 135066,
+      "opaquePixels": 106390,
+      "intermediatePixels": 7376,
+      "renderScalePerBuddyHeight": 0.0018091301,
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward reach, flexed hips and knees, and angled arms foreshorten projected segments. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          205,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              205,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              205,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              270,
+              540
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              314,
+              286
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              390,
+              214
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "56d384590d0d1f8eee4074afb58b3ad9dc35e4a2",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-relaxing.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 311187,
+      "sha256": "1c090296f5e589fe2478d1efa730244d575546e59950a4268ca9957b857ba4e7",
+      "gitBlob": "74cbf1c44ab4477b147ae989e3cdc8cffee1278a",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "alphaBounds": [
+        20,
+        141,
+        412,
+        552
+      ],
+      "transparentPixels": 143588,
+      "opaquePixels": 104062,
+      "intermediatePixels": 1182,
+      "renderScalePerBuddyHeight": 0.0014889617,
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated flexion and draped fabric change torso/limb projection and hide exact hip; use distinct seat contact. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          204,
+          524
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              204,
+              524
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              204,
+              524
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              360,
+              546
+            ],
+            "precision": "visible boot support; scene-specific surface must match"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "74cbf1c44ab4477b147ae989e3cdc8cffee1278a",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-surprised.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 351289,
+      "sha256": "8fb48b689ef63f2a9adcf199d4ad6086cc7ec0d7a6d3b753aca80191e6c83091",
+      "gitBlob": "cb09cd57861e0ef76d8d6c1d115f8874cf6fce0e",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "surprised",
+      "alphaBounds": [
+        50,
+        40,
+        381,
+        552
+      ],
+      "transparentPixels": 130403,
+      "opaquePixels": 116616,
+      "intermediatePixels": 1813,
+      "renderScalePerBuddyHeight": 0.0016181352,
+      "scaleDisposition": "accepted-art-only-projection-exception; Recoil, lifted palms and backward torso lean change projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          267,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              267,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              267,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              204,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              330,
+              530
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "cb09cd57861e0ef76d8d6c1d115f8874cf6fce0e",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-contemplating.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 306950,
+      "sha256": "4d2e0c0997b183e784b73f3cc45a88fcb6375a1b15aecc671e47ede7351f6016",
+      "gitBlob": "798e336503dbe2703a70b3643994aed5815a7bc6",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "alphaBounds": [
+        77,
+        42,
+        355,
+        552
+      ],
+      "transparentPixels": 144738,
+      "opaquePixels": 102685,
+      "intermediatePixels": 1409,
+      "renderScalePerBuddyHeight": 0.0014393845,
+      "scaleDisposition": "accepted-art-only-projection-exception; Chin-hand contact, folded near arm, shifted hip and tilted face change projections. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          257,
+          546
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              257,
+              546
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              257,
+              546
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              210,
+              546
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              304,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "798e336503dbe2703a70b3643994aed5815a7bc6",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-marigold-marten-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-affectionate.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native art candidate and art-only scale/contact proxies; no runtime or prop-binding approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 338128,
+      "sha256": "3ab8b4a6e0598b104ace72332b3222adc72619c3858ac9297e65cde9cf372b82",
+      "gitBlob": "3660af68098891c573bb38647b4513c433a39bd0",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        81,
+        424,
+        552
+      ],
+      "transparentPixels": 137848,
+      "opaquePixels": 103460,
+      "intermediatePixels": 7524,
+      "renderScalePerBuddyHeight": 0.0015587942,
+      "scaleDisposition": "accepted-art-only-projection-exception; Open arms, rotated shoulders and mild forward inclination alter torso and limb projection. Retain uniform facial-reference scale for illustration composition; exact anatomical length is not asserted.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          200,
+          544
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              200,
+              544
+            ],
+            "precision": "visually selected contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              544
+            ],
+            "precision": "same as primary"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              158,
+              544
+            ],
+            "laterality": "character-right near boot; visually inferred"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              242,
+              538
+            ],
+            "laterality": "character-left far boot; visually inferred"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              48,
+              270
+            ],
+            "laterality": "near arm, character-right, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near palm, potential foreground layer; no prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              380,
+              256
+            ],
+            "laterality": "far arm, character-left, visually inferred from sleeve/palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far palm, potential background layer; no prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific 432×576 native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
+        "sourceBlob": "3660af68098891c573bb38647b4513c433a39bd0",
+        "origin": "Existing approved sprites or two new missing-expression corrective PNGs; exact native qualification."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-germination-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2004865,
+      "sha256": "cf478b58b0eb4f62e69d5d9221974f4f26bf6a074029f47ef94903c850933e43",
+      "gitBlob": "45a82bb745711d34d09148aab451f826f3e31307",
+      "characterId": "marigold-marten",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "45a82bb745711d34d09148aab451f826f3e31307",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-taking-root-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2286304,
+      "sha256": "ea7d24f13ed58bbaa2db4db97c8ac8c284fe4135fed291fb81964fdce017bc37",
+      "gitBlob": "2423ff1f694e12ebab86e343c0e3918ba9bca1d7",
+      "characterId": "marigold-marten",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "2423ff1f694e12ebab86e343c0e3918ba9bca1d7",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-vegetative-growth-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2199080,
+      "sha256": "87ecfbf1440b227c5e3875242f681e7c3252b2b3867d9f4aada061260cc9609c",
+      "gitBlob": "1b3f85025288a9b54f9878369f9a81f6d928b765",
+      "characterId": "marigold-marten",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "1b3f85025288a9b54f9878369f9a81f6d928b765",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-flowering-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2414262,
+      "sha256": "2864c7235e2a76e9cc03b59725990aa151d0b593ab88ee60d1260692192a4ce5",
+      "gitBlob": "a0d66f980b6ea0ab86ef23311782fc2cf4025ddb",
+      "characterId": "marigold-marten",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "a0d66f980b6ea0ab86ef23311782fc2cf4025ddb",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-ripening-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2609644,
+      "sha256": "232e6e1bd86f8c19b757167302fa95930f11cfbdb8b2a2bcb650663dd6d6cde0",
+      "gitBlob": "cad67909454fc9a7c98674135baf83cd5d24d0d3",
+      "characterId": "marigold-marten",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "cad67909454fc9a7c98674135baf83cd5d24d0d3",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-marigold-marten-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-harvest-poses.png",
+      "milestone": "GFX-05.04",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master using canonical neutral and seven expressive sprite pixels.",
+      "width": 1728,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2593957,
+      "sha256": "7f3a53d321681991bb3b0d9309265c87aea874cfadd595b9b1eb6f49b4c1fb45",
+      "gitBlob": "bfa892a1c827e3adecb196161cb1e3d90ab178ab",
+      "characterId": "marigold-marten",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "67b872b01f3a6c8ed8e6399352c803d793fa214d",
+        "sourceBlob": "bfa892a1c827e3adecb196161cb1e3d90ab178ab",
+        "origin": "Pixel-exact assembled master verified by isolated workflow."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-04/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -17704,8 +22362,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 114,
-      "technicallyQualifiedCount": 114,
+      "registeredAssetCount": 156,
+      "technicallyQualifiedCount": 156,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -18101,8 +22759,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 18,
-      "technicallyQualifiedCount": 18,
+      "registeredAssetCount": 24,
+      "technicallyQualifiedCount": 24,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -19292,17 +23950,17 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 29,
-    "sourceOnlyAssets": 27,
+    "runtimeCandidateAssets": 257,
+    "sourceOnlyAssets": 63,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 272,
-    "technicallyQualified": 272,
-    "sourceOnly": 57,
+    "physicalAssets": 320,
+    "technicallyQualified": 320,
+    "sourceOnly": 63,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 303676848,
+    "totalArtworkBytes": 330445177,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -19314,7 +23972,13 @@
     "gfx05RacketRetainedNeutrals": 6,
     "gfx05RacketRuntimeApproved": 0,
     "gfx05RacketArtScaleAccepted": 42,
-    "gfx05RacketProjectionExceptions": 28
+    "gfx05RacketProjectionExceptions": 28,
+    "gfx05MarigoldExpressiveNativeCandidates": 42,
+    "gfx05MarigoldSourceMasters": 6,
+    "gfx05MarigoldRetainedNeutrals": 6,
+    "gfx05MarigoldRuntimeApproved": 0,
+    "gfx05MarigoldArtScaleAccepted": 42,
+    "gfx05MarigoldProjectionExceptions": 39
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

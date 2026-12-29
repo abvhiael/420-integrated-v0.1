@@ -14,7 +14,7 @@ const routes=Object.freeze([
  ["publication","publish",false,true],["publication","status",false,false],...["readPlaylist","discover","activity","readShare"].map(o=>["community",o,true,false]),
  ...["accountState","notifications","readReport","reviewReport"].map(o=>["community",o,false,false]),
  ...["follow","favorite","createPlaylist","updatePlaylist","addItem","removeItem","reorderPlaylist","deletePlaylist","share","setPreferences","block","mute","report","moderate","appeal"].map(o=>["community",o,false,true]),
- ["charts","discover",true,false],["charts","snapshot",true,false],["awards","nominate",false,true],["awards","vote",false,true]
+ ["charts","discover",true,false],["charts","snapshot",true,false],["awards","nominate",false,true],["awards","vote",false,true],["awards","manage",false,true],["awards","read",true,false],["awards","settlePrize",false,true]
 ].map(Object.freeze));
 export const routeTable=routes;
 const workerNames=Object.freeze(["generationReconcile","playbackReconcile","projectionReconcile","retentionSweep"]);

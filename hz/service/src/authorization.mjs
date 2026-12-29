@@ -64,7 +64,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   if(communityMutations.has(action)){
    actor.communitySession=Object.freeze({accountRef:a.actorRef,verified:true,scope:"420hz:community:write",domain:"420hz",expiresAt:a.expiresAt});community.set(actor.communitySession,entry);
   }
-  if(action==="awards:nominate"||action==="awards:vote"){
+  if(["awards:nominate","awards:vote","awards:manage","awards:settlePrize"].includes(action)){
    actor.awardContext=Object.freeze({account:a.actorRef,action:action.split(":")[1],role:"OWNER",approved:true});awards.set(actor.awardContext,entry);
   }
   const result=Object.freeze(actor);actors.set(result,entry);return result;
@@ -86,7 +86,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
    return Object.freeze({listenerCommitment:createHmac("sha256",listenerKey).update(JSON.stringify(["420hz-listener-v1",config.chainId,config.networkId,config.serviceId,actor.actorRef])).digest("hex")});
   },
   verifyCommunitySession({session,actor,scope,audience}){const e=community.get(session);return Boolean(fresh(e)&&e.proof.account===actor&&scope==="420hz:community:write"&&audience==="420hz"&&communityMutations.has(e.action))},
-  verifyAwardAction({context,action,audience}){const e=awards.get(context);return Boolean(fresh(e)&&e.proof.account===context.account&&e.action==="awards:"+action&&["nominate","vote"].includes(action)&&audience==="420hz-awards")},
+  verifyAwardAction({context,action,audience}){const e=awards.get(context);return Boolean(fresh(e)&&e.proof.account===context.account&&e.action==="awards:"+action&&["nominate","vote","manage","settlePrize"].includes(action)&&audience==="420hz-awards")},
   // The legacy synchronous guard cannot issue async canonical proof. It accepts
   // only the exact repository-issued receipt, never an assertion or raw token.
   verifySession({actor,scope,resource,proof,expiry,audience}){const e=actors.get(proof);return Boolean(fresh(e)&&proof.actorRef===actor&&e.action===scope&&proof.expiresAt===expiry&&audience==="420hz"&&resource===proof.resourceRef)},

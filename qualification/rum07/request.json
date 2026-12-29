@@ -1,5 +1,6 @@
 {
-  "candidate": "d7fede8d27beb279feedf227137b7e91bbc71f07",
-  "scope": "RUM-07 only: corrected engine parity, affected AI, shared room registration, activation and authenticated PostgreSQL backend lifecycle",
-  "attempt": 1
+  "candidate": "6fc6384664d1dfe8dfbf62711a2c3d4ca5530f94",
+  "attempt": 2,
+  "scope": "RUM-07 corrected authority parity and pending PostgreSQL integration; reuse registration and activation evidence",
+  "prior_run": 52632214113
 }

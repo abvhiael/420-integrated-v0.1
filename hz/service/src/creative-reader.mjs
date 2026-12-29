@@ -1,4 +1,5 @@
 import {readFile} from "node:fs/promises";
+import {createPresentationReader420} from "./presentation-reader.mjs";
 import {createCreativePublicationReader420} from "./creative-publication-reader.mjs";
 import {createCanonicalChartSource420} from "./chart-source.mjs";
 import {keccak256,registryOptions,createRegistry420} from "./registry.mjs";
@@ -103,6 +104,7 @@ export function createCreativeReader420(config,options,{fetcher=fetch}={}){
  }
  return Object.freeze({
   publication:createCreativePublicationReader420({config,modules:options.modules,rpc,snapshot}),
+  presentation:createPresentationReader420({modules:options.modules,rpc,snapshot}),
   chartSource:opts=>createCanonicalChartSource420({...opts,config,modules:options.modules,rpc,snapshot}),
   async verifyPlaybackAttestor(attestor){const s=await snapshot();return await attestorAllowed(s,attestor)},
   preparePlaybackAttestation,confirmPlaybackAttestation,

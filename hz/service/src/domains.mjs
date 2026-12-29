@@ -53,6 +53,11 @@ const community=t=>ensure(t.community,CommunityStore420,true);
 const playlistResult=(c,p,a)=>{try{return c.readPlaylist(p.id,{viewer:a})}catch{return {id:p.id,revision:p.revision,unavailable:true}}};
 const revision=i=>{if(typeof i.expectedRevision!=="string"||!/^\d{1,12}$/.test(i.expectedRevision)||Number(i.expectedRevision)<1)fail(400,"INVALID_ARGUMENT");return Number(i.expectedRevision)};
 const communityRevision=(store,s,i,cleanup=false)=>{if(store.owned(s,i.resourceRef,{cleanup}).revision!==revision(i))fail(409,"STALE_STATE")};
+const awardError=e=>{
+ if(e.status)throw e;
+ const map={VOTE_REPLAY:[409,"VOTE_REPLAY"],DUPLICATE_NOMINATION:[409,"DUPLICATE_NOMINATION"],NOMINATION_CAP:[409,"NOMINATION_CAP"],NOMINATION_ABUSE:[403,"NOMINATION_ABUSE"],VOTE_CLOSED:[409,"VOTE_CLOSED"],IDENTITY_INVALID:[403,"IDENTITY_INVALID"],JURY_INVALID:[403,"JURY_INVALID"],VOTE_ABUSE:[403,"VOTE_ABUSE"],SOURCE_NOT_ELIGIBLE:[403,"SOURCE_NOT_ELIGIBLE"],SELF_NOMINATION:[403,"SELF_NOMINATION"],CURATOR_REQUIRED:[403,"CURATOR_REQUIRED"],THRESHOLD_NOT_MET:[403,"THRESHOLD_NOT_MET"],ELIGIBILITY_INVALID:[403,"ELIGIBILITY_INVALID"],INVALID_CHOICE:[400,"INVALID_CHOICE"],VOTING_CLOSED:[409,"VOTING_CLOSED"],NOMINATIONS_CLOSED:[409,"NOMINATIONS_CLOSED"],NOT_FOUND:[404,"NOT_FOUND"]};
+ if(Object.hasOwn(map,e.message))fail(...map[e.message]);throw e;
+};
 const communityError=e=>{if(e.status)throw e;const code=e.message;const map={UNAUTHORIZED:[403,"FORBIDDEN"],SESSION_UNVERIFIED:[403,"FORBIDDEN"],FORBIDDEN:[403,"FORBIDDEN"],NOT_FOUND:[404,"NOT_FOUND"],SOURCE_UNAVAILABLE:[404,"NOT_FOUND"],STALE_REVISION:[409,"STALE_STATE"],PLAYLIST_EXISTS:[409,"CONFLICT"],DUPLICATE_RECORDING:[409,"CONFLICT"],IDEMPOTENCY_CONFLICT:[409,"REPLAY_DETECTED"],QUOTA_EXCEEDED:[429,"RATE_LIMITED"]};if(map[code])fail(...map[code]);if(/^(INVALID_|SELF_)/.test(code))fail(400,"INVALID_ARGUMENT");throw e};
 const registry=Object.freeze({
  generation:Object.freeze({
@@ -179,7 +184,7 @@ export function composeProductionDomains420({config,runtime,surfaces,assertActor
     if(actor&&actor.expiresAt<=Date.now())fail(403,"FORBIDDEN");
     if(actor&&assertActor)await assertActor(actor,{domain,operation,materialDigest});
     if(input.deadline!==undefined&&(!Number.isSafeInteger(input.deadline)||input.deadline<=Date.now()))fail(400,"EXPIRED");
-    let data;try{data=await spec.run(tx,input,a,actor)}catch(e){if(domain==="community")communityError(e);throw e}
+    let data;try{data=await spec.run(tx,input,a,actor)}catch(e){if(domain==="community")communityError(e);if(domain==="awards")awardError(e);throw e}
     return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
    },{surfaces});
    if(!response||response.source!=="420hz:"+domain||response.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");

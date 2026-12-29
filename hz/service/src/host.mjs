@@ -16,6 +16,7 @@ const routes=Object.freeze([
  ...["follow","favorite","createPlaylist","updatePlaylist","addItem","removeItem","reorderPlaylist","deletePlaylist","share","setPreferences","block","mute","report","moderate","appeal"].map(o=>["community",o,false,true]),
  ["charts","discover",true,false],["charts","snapshot",true,false],["awards","nominate",false,true],["awards","vote",false,true],["awards","manage",false,true],["awards","read",true,false],["awards","settlePrize",false,true]
 ].map(Object.freeze));
+export const presentationRoutes=Object.freeze([["presentation","catalog",true,false],["presentation","detail",true,false],["presentation","offer",true,false],["presentation","royalties",false,false]].map(Object.freeze));
 export const routeTable=routes;
 const workerNames=Object.freeze(["generationReconcile","playbackReconcile","projectionReconcile","retentionSweep"]);
 const sleepLimit=5000;
@@ -83,10 +84,15 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    if(req.method==="GET"&&path==="/healthz")return json(res,closing?503:200,{status:closing?"stopping":"alive"});
    if(req.method==="GET"&&path==="/readyz"){const ok=await available();return json(res,ok?200:503,{status:ok?"ready":"not_ready"})}
    if(/^\/(playback|session)\//.test(path)){
+    if(req.headers.origin===config.webOrigin&&config.webOrigin){
+     res.setHeader("Access-Control-Allow-Origin",config.webOrigin);res.setHeader("Vary","Origin");
+     res.setHeader("Access-Control-Expose-Headers","Content-Range, Content-Length");
+     if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"GET, POST","Access-Control-Allow-Headers":"Authorization, Range","Cache-Control":"no-store"});return res.end()}
+    }else if(req.headers.origin||req.method==="OPTIONS")throw failure(403,"FORBIDDEN");
     if(!await available())throw failure(503,"DEPENDENCY_UNAVAILABLE");
     return playbackHandler(req,res);
    }
-   const route=routes.find(([d,o])=>path==="/v1/"+d+"/"+o);
+   const route=[...routes,...(bindings.webPresentation?presentationRoutes:[])].find(([d,o])=>path==="/v1/"+d+"/"+o);
    if(!route)throw failure(404,"NOT_FOUND");
    if(req.headers.origin&&config.webOrigin===req.headers.origin){
     res.setHeader("Access-Control-Allow-Origin",config.webOrigin);res.setHeader("Vary","Origin");
@@ -104,7 +110,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    // Adapters receive the authenticated actor separately and must implement domain
    // authorization, idempotency and canonical persistence; no client-provided role is trusted.
    if(!await available())throw failure(503,"DEPENDENCY_UNAVAILABLE");
-   const result=await domains[domain][operation]({input,actor,config});
+   const result=domain==="presentation"?{status:"OK",source:"420hz:presentation",sourceVersion:"1",...await bindings.webPresentation({operation,resourceRef:input.resourceRef,payload:input.payload,actor})}:await domains[domain][operation]({input,actor,config});
    if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||!token(result.source)||!token(result.sourceVersion))throw failure(503,"DEPENDENCY_MISMATCH");
    const status={OK:200,ACCEPTED:202,PENDING:202,PARTIAL:200,REJECTED:403,FAILED:503}[result.status];
    return json(res,status,{...result,schemaVersion:1,requestId});

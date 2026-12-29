@@ -1,0 +1,117 @@
+name: RUM-06 isolated local gameplay and persistence qualification
+on:
+  push:
+    branches: ['implementation/rum-06-local']
+    paths: ['qualification/rum06/request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  tabletop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            /packages/rummy/
+            /docs/games/classics/rummy/v1/
+            /bong-goggles/web/assets/games/rummy/
+            /bong-goggles/web/core/rummy-art.js
+            /bong-goggles/web/core/rummy-art.json
+            /bong-goggles/web/scripts/rummy-art-publish.mjs
+            /bong-goggles/web/package.json
+            /bong-goggles/web/package-lock.json
+            /qualification/rum06/
+            /qualification/rum05/receipts/internal-manifest.json
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source and unchanged qualified engine and artwork
+        run: |
+          set -euo pipefail
+          mkdir -p rum06-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 06d009ed54363f357c007200f9819ace4d52afbb
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          r=json.loads(pathlib.Path('qualification/rum06/request.json').read_text())
+          assert git('rev-parse','HEAD^')==r['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum06/request.json'
+          pinned=['packages/rummy/ai.mjs','packages/rummy/ai-worker.mjs','packages/rummy/ai-runtime.mjs','packages/rummy/engine.mjs','packages/rummy/profile.json','docs/games/classics/rummy/v1/profile.json','bong-goggles/web/assets/games/rummy','bong-goggles/web/core/rummy-art.js','bong-goggles/web/core/rummy-art.json','bong-goggles/web/scripts/rummy-art-publish.mjs','bong-goggles/web/package-lock.json']
+          for p in pinned: assert git('rev-parse','HEAD:'+p)==git('rev-parse','06d009ed54363f357c007200f9819ace4d52afbb:'+p),p
+          pathlib.Path('rum06-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum06-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy')+'\n')
+          pathlib.Path('rum06-output/DEPENDENCIES').write_text('\n'.join(git('rev-parse','HEAD:'+p)+'  '+p for p in pinned)+'\n')
+          PY
+          node --version | tee rum06-output/NODE
+      - name: Install pinned artwork publisher and browser tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Internal publication and release-lock checks
+        env:
+          RUMMY_INTERNAL_TABLETOP: '1'
+        run: |
+          set -euo pipefail
+          export RUMMY_TABLETOP_OUTPUT="$RUNNER_TEMP/rummy-local-tabletop"
+          test ! -e "$RUMMY_TABLETOP_OUTPUT"
+          # Compare unchanged artwork and preserve the internal publication lock.
+          node packages/rummy/tabletop/build-internal.mjs "$RUMMY_TABLETOP_OUTPUT" | tee rum06-output/publication.log
+          cp "$RUMMY_TABLETOP_OUTPUT/internal-manifest.json" rum06-output/
+          python3 - <<'PY'
+          import json
+          a=json.load(open('qualification/rum05/receipts/internal-manifest.json')); b=json.load(open('rum06-output/internal-manifest.json'))
+          assert a['art']==b['art'] and a['artCount']==b['artCount']==203
+          PY
+          echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
+      - name: Local persistence, scoring, practice and affected controller qualification
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/tabletop/local.test.mjs packages/rummy/tabletop/ai-model.test.mjs packages/rummy/tabletop/model.test.mjs | tee rum06-output/model.tap
+      - name: Actual local recovery and affected tabletop regressions
+        run: |
+          set -euo pipefail
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum06-output" node packages/rummy/tabletop/local-browser.test.mjs | tee rum06-output/local-browser.log
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum06-output" node packages/rummy/tabletop/ai-browser.test.mjs | tee rum06-output/ai-browser.log
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum06-output" node packages/rummy/tabletop/browser.test.mjs | tee rum06-output/browser.log
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum06-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum06-tabletop
+          path: rum06-output/
+          retention-days: 30
+      - name: Archive passing receipts and independently verify repository readback
+        if: success()
+        run: |
+          set -euo pipefail
+          grep -q '# fail 0' rum06-output/model.tap
+          grep -q 'RUM-06 actual browser local persistence qualification PASS' rum06-output/local-browser.log
+          grep -q 'RUM-05 actual AI worker and tabletop browser qualification PASS' rum06-output/ai-browser.log
+          grep -q 'actual Chromium tabletop qualification PASS' rum06-output/browser.log
+          mkdir -p qualification/rum06/receipts
+          cp rum06-output/* qualification/rum06/receipts/
+          (cd qualification/rum06/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum06/receipts
+          git commit -m 'RUM-06: retain local and affected tabletop qualification evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-06-local
+          git fetch --depth=1 origin refs/heads/implementation/rum-06-local
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum06/receipts && sha256sum -c SHA256SUMS)

@@ -386,9 +386,23 @@
   },
   "raw_historical_artifacts": "NOT_RECOVERED_HTTP_404",
   "catalogue": {
-    "doobtube_genesis_app": false,
+    "doobtube_genesis_app": true,
     "doobtube_genesis_consumer_service": false,
     "media_service": "420/service/media/v1",
-    "optional_420id_origin": "https://doobtube.420integrated.org"
+    "optional_420id_origin": "https://doobtube.420integrated.org",
+    "original_frozen_decision_1_entry": false,
+    "genesis_decision_2": {
+      "path": "config/genesis-application-decision-2.json",
+      "blob": "914b1d6290f4e0fa42cf79d4d53807ac51e21983",
+      "owner_authorized_at": "2026-10-18",
+      "class": "GENESIS_USER_APP",
+      "contracts_required": false,
+      "existing_authority": "420Media",
+      "readiness": "release_gated",
+      "release_enabled": false
+    },
+    "consumer_registry_blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+    "decision_1_blob": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+    "account_capability": "account-only"
   }
 }

@@ -249,3 +249,7 @@ DOOBTUBE-0's exit criterion is satisfied when this architecture is committed and
 - the authority/trust/data/privacy/moderation/custody boundaries above remain present.
 
 **Next canonical roadmap step: DOOBTUBE-1 — Product scope and canonical user workflows.**
+
+## DT-R01 reconciliation — Genesis Decision 2
+
+The October 6 historical decision above is preserved. The owner-authorized 2026-10-18 expansion in `config/genesis-application-decision-2.json` now explicitly includes DoobTube as `GENESIS_USER_APP`, `release_gated`, `release_enabled=false`, `contracts_required=false`, existing authority `420Media`. Decision 1's original frozen entries and the consumer-service registry remain unchanged. This does not authorize a second Media protocol, new contract ownership or release. See [current baseline](doobtube/DOOBTUBE-TESTNET-AUDIT.md).

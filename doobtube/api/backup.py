@@ -18,11 +18,16 @@ def export_snapshot(store,path):
     # Repeatable-read PostgreSQL snapshot / SQLite write-lock snapshot.
     with store.tx(snapshot=True):
         store.require_schema()
-        tables={}
+        tables={};size=0
         for name in TABLES:
             cols=COLUMNS[name]
-            rows=store.db.execute("SELECT "+",".join(cols)+" FROM "+name+" ORDER BY "+",".join(cols[:1])).fetchall()
-            tables[name]=[{k:r[k] for k in cols} for r in rows]
+            rows=store.db.execute("SELECT "+",".join(cols)+" FROM "+name+" ORDER BY "+",".join(cols[:1])+" LIMIT 100001").fetchall()
+            if len(rows)>100000:raise PersistenceError("snapshot row limit")
+            tables[name]=[]
+            for r in rows:
+                row={k:r[k] for k in cols};size+=len(encode(row))+1
+                if size>MAX_BYTES:raise PersistenceError("snapshot exceeds bounded logical backup size")
+                tables[name].append(row)
         payload={"schema":SCHEMA_VERSION,"tables":tables}
     envelope={"payload":payload,"sha256":digest(payload)}
     raw=encode(envelope)

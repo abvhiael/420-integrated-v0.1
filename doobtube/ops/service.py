@@ -317,6 +317,8 @@ def create_service(cfg):
         dsn=os.environ.get("DOOBTUBE_DATABASE_DSN")
         if not dsn:raise ValueError("runtime PostgreSQL credential required")
         store=Store(cfg.database_path,dsn=dsn,pool_size=min(cfg.connections,16))
+        try:store.verify_runtime_role()
+        except BaseException:store.close();raise
     else:
         if os.environ.get("DOOBTUBE_DATABASE_DSN"):raise ValueError("SQLite isolation must be explicit")
         Path(cfg.database_path).parent.mkdir(parents=True,exist_ok=True)

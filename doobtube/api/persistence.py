@@ -1,4 +1,4 @@
-"""SQLite durable state for DOOBTUBE-5."""
+"""Transaction-safe SQLite (isolated) and PostgreSQL (distributed) persistence."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -46,6 +46,11 @@ class Store:
         if not row or int(row["v"])!=SCHEMA_VERSION:raise PersistenceError("incompatible database schema")
         return SCHEMA_VERSION
 
+    def verify_runtime_role(self):
+        if not self.db.postgres:return
+        row=self.db.execute("SELECT current_user AS role, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls, has_schema_privilege(current_user,'doobtube','CREATE') AS ddl, has_table_privilege(current_user,'doobtube.meta','UPDATE') AS metadata_write FROM pg_roles WHERE rolname=current_user").fetchone()
+        if not row or any(row[k] for k in ('rolsuper','rolcreatedb','rolcreaterole','rolbypassrls','ddl','metadata_write')) or row['role']!='doobtube_runtime':raise PersistenceError('dedicated least-privilege runtime role required')
+
     def lock_scope(self,scope):
         if self.db.postgres:
             self.db.execute("SELECT pg_advisory_xact_lock(hashtextextended(?,0))",(scope,))
@@ -53,8 +58,8 @@ class Store:
     def migrate(self):
         with self.tx() as db:
             if db.postgres:
-                db.execute("CREATE SCHEMA IF NOT EXISTS doobtube")
                 self.lock_scope("doobtube:migrations")
+                db.execute("CREATE SCHEMA IF NOT EXISTS doobtube")
             db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)")
             row=db.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
             version=int(row["v"]) if row else 0
@@ -79,21 +84,21 @@ class Store:
 
     def lease_now(self,now):
         if self.db.postgres:
-            return int(self.db.execute("SELECT floor(EXTRACT(EPOCH FROM clock_timestamp()))::bigint AS n").fetchone()["n"])
-        return int(now.timestamp())
+            return int(self.db.execute("SELECT floor(EXTRACT(EPOCH FROM clock_timestamp())*1000000)::bigint AS n").fetchone()["n"])
+        return int(now.timestamp()*1000000)
 
     def claim_job(self,worker,now,lease_seconds=30):
         if not worker or len(worker)>128 or not 1<=lease_seconds<=300:raise ValueError("invalid lease")
         with self.tx():
             epoch=self.lease_now(now)
-            stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
+            stamp=datetime.fromtimestamp(epoch/1000000,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             # Expired final attempts cannot silently replay an ambiguous external effect.
             expired=self.db.execute("SELECT job_id FROM jobs WHERE state='RUNNING' AND lease_until<=? AND attempts>=max_attempts"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(epoch,)).fetchall()
             for row in expired:self._terminal(row["job_id"],stamp,"LEASE_EXHAUSTED")
             row=self.db.execute("SELECT * FROM jobs WHERE attempts<max_attempts AND ((state IN ('PENDING','RETRY') AND next_attempt_at<=?) OR (state='RUNNING' AND lease_until<=?)) ORDER BY next_attempt_at,job_id LIMIT 1"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(stamp,epoch)).fetchone()
             if not row:return None
             token=uuid.uuid4().hex
-            self.db.execute("UPDATE jobs SET state='RUNNING',attempts=attempts+1,lease_owner=?,lease_token=?,lease_until=?,updated_at=? WHERE job_id=?",(worker,token,epoch+lease_seconds,stamp,row["job_id"]))
+            self.db.execute("UPDATE jobs SET state='RUNNING',attempts=attempts+1,lease_owner=?,lease_token=?,lease_until=?,updated_at=? WHERE job_id=?",(worker,token,epoch+lease_seconds*1000000,stamp,row["job_id"]))
             return self.db.execute("SELECT * FROM jobs WHERE job_id=?",(row["job_id"],)).fetchone()
 
     def fence(self,job,now):
@@ -106,7 +111,7 @@ class Store:
         if not 1<=seconds<=300:raise ValueError("invalid lease")
         with self.tx():
             self.fence(job,now)
-            self.db.execute("UPDATE jobs SET lease_until=? WHERE job_id=?",(self.lease_now(now)+seconds,job["job_id"]))
+            self.db.execute("UPDATE jobs SET lease_until=? WHERE job_id=?",(self.lease_now(now)+seconds*1000000,job["job_id"]))
 
     def _terminal(self,job_id,stamp,reason):
         effect=self.db.execute("SELECT state FROM job_effects WHERE job_id=?",(job_id,)).fetchone()
@@ -117,11 +122,11 @@ class Store:
     def finish_job(self,job,now,*,success,error="HANDLER_FAILED",base=2):
         with self.tx():
             row=self.fence(job,now)
-            epoch=self.lease_now(now);stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
+            epoch=self.lease_now(now);stamp=datetime.fromtimestamp(epoch/1000000,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             if not success and row["attempts"]>=row["max_attempts"]:
                 self._terminal(job["job_id"],stamp,error);return
             state="DONE" if success else "RETRY"
-            due=datetime.fromtimestamp(epoch+(0 if success else min(base*2**(row["attempts"]-1),300)),timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
+            due=datetime.fromtimestamp(epoch/1000000+(0 if success else min(base*2**(row["attempts"]-1),300)),timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             self.db.execute("UPDATE jobs SET state=?,next_attempt_at=?,last_error=?,updated_at=?,lease_owner=NULL,lease_token=NULL,lease_until=NULL WHERE job_id=?",(state,due,"" if success else error,stamp,job["job_id"]))
 
     def prepare_effect(self,job,now,payload):
@@ -137,6 +142,8 @@ class Store:
     def confirm_effect(self,job,now,receipt):
         with self.tx():
             self.fence(job,now)
+            effect=self.db.execute('SELECT * FROM job_effects WHERE job_id=?',(job['job_id'],)).fetchone()
+            if not effect or effect['state']!='PREPARED' or not isinstance(receipt,dict) or receipt.get('effect_key')!=effect['effect_key'] or receipt.get('confirmed') is not True:raise PersistenceError('unverified external receipt')
             encoded=json.dumps(receipt,sort_keys=True,allow_nan=False)
             if len(encoded)>131072:raise ValueError("receipt too large")
             self.db.execute("UPDATE job_effects SET state='CONFIRMED',receipt_json=? WHERE job_id=? AND state='PREPARED'",(encoded,job["job_id"]))

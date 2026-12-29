@@ -1,4 +1,4 @@
-# RUM-01 — Artwork inventory and publication (OPEN)
+# RUM-01 — Artwork inventory and publication (QUALIFIED; closure effective on merge)
 
 Pinned source commit: 856d80c764eb7d7fe62df517eea7d79d9b6664ef; artwork tree: 79ba1cbdd4d2dfb938c746ee8dce863ca1a7d831. Repository inventory: 230 PNGs, 14 newline markers, 23,545,117 source PNG bytes. All source Git identities reconcile exactly. 223 available PNGs passed the committed verifier in the local environment; the seven remaining reference assets were independently PNG-CRC/zlib decoded and SHA-256 hashed directly from GitHub. The full source and runtime SHA-256 list digests are pinned in the manifest. All 36 numerical pip counts passed; the 55 original card images are 300×420 and the 25 avatars are 256×256. No numbered card redraw was warranted. Five alternate backs normalize to 300×420 without altering approved originals.
 
@@ -15,3 +15,7 @@ The shared static publication verifier now has a read-only Rummy output check an
 ## Exact-toolchain recovery
 
 Run 52439422157 established the requested source identity and trigger inventory, but its package-metadata import was rejected by Sharp's exports. Run 52439744616 installed locked Sharp 0.35.6 and passed the three initial Rummy subtests (resolver, planned catalogue, pinned-source publication and rights gate). Its runner received a shutdown signal during the fourth readback mutation test; no final TAP summary or artifact was produced. The original job log is permanently retained separately. Recovery is restricted to the outstanding mutation test, affected catalogue regression, build and static publication; the readback comparison uses Buffer.equals to avoid allocating a large diagnostic for intentionally corrupt output. The successful original source/artwork tests remain applicable to unchanged inputs and equal-byte publication semantics.
+
+## Final repository qualification
+
+Exact source f5d0b86921b5dd32b88fbe70864ad31f64b4b313 qualified using locked Sharp 0.35.6. [Original qualification receipt](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52440645666). Retained earlier three passing artwork subtests, successful corrective mutation check and affected catalogue regression, full frontend build and Rummy-specific publication verification. The overall static verifier stopped on the pre-existing BG-11 budget failure in unchanged core/classics.js (722 > 395); recorded separately, not a successful global static gate. All 230 source and 203 internal runtime assets reconciled; the rights restriction remains in force. Original CI receipts and independently checked checksums are archived in the RUM-01 qualification directory. RUM-02 may commence only after this integration merges.

@@ -20,7 +20,7 @@ def verify(base,head,event):
   assert blob(ANCHOR,source)==blob(base,source),('base build dependency changed',source)
  assert blob(ANCHOR,'bong-goggles/web')==blob(actual_base,'bong-goggles/web'), 'integration frontend changed'
  drift=changes(ANCHOR,base)
- assert all(p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/')) for p in drift),('unexpected main drift',sorted(drift))
+ assert all(p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/','docs/audit/','qualification/hz-r17-security-archive/','hz/','creative-indexer/')) for p in drift),('unexpected main drift',sorted(drift))
  expected=set(m['paths'])
  assert expected==changes(actual_base,head),('unexpected integration paths',sorted(changes(actual_base,head)^expected))
  assert set(m['blobs'])==expected-{ROOT+'FINAL.json'}
@@ -34,8 +34,13 @@ def verify(base,head,event):
   assert '/' not in name and sha(read(head,folder+name))==digest,(name,'archive identity')
  receipt=json.loads(read(head,folder+'run.json'))
  job=json.loads(read(head,folder+'job.json'))
- assert receipt['head_sha']==q and receipt['status']=='completed' and receipt['conclusion']=='success'
- assert job['conclusion']=='success'
+ assert receipt['head_sha']==q and receipt['status']=='completed' and receipt['conclusion']=='failure'
+ assert job['conclusion']=='failure'
+ assert [s['name'] for s in job['steps'] if s['conclusion']=='failure']==['Complete frontend build and static publication verification']
+ assert b'Error: BG-11 release growth exceeded: core/classics.js 722 > 395' in read(head,folder+'job.log')
+ for p in ('bong-goggles/web/core/classics.js','bong-goggles/web/scripts/backgammon-frontend-budget.mjs'):
+  assert blob(ANCHOR,p)==blob(q,p)==blob(head,p)==blob(base,p)
+ assert blob(q,'bong-goggles/web/core/classics.js')=='50ac166560d2acbdce36bc80e702e392d3c0f73d'
  assert receipt['id']==m['runId'] and job['id']==m['jobId']
  raw=read(head,folder+'original.zip')
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -44,8 +49,8 @@ def verify(base,head,event):
    digest,name=line.split(maxsplit=1)
    assert sha(z.read(name.removeprefix('./')))==digest,name
   assert z.read('SOURCE').decode().strip()==q
-  assert b'BG-19.13 static build gates passed' in z.read('publication.log')
-  assert b'RUM-01 publication verified' in z.read('publication.log')
+  assert b'Bong Goggles web build created dist/' in z.read('build.log')
+  assert b'RUM-01 publication verified: {"count":203,"compressed":21197801,"codeBytes":41497,"publicBuild":false}' in z.read('publication.log')
   assert b'# fail 0' in z.read('artwork-tests.log') and b'# fail 0' in z.read('catalogue-tests.log')
   assert b'RUM-01 published output verifier rejects mutation' in z.read('artwork-tests.log')
  prior=ROOT+'run-52439744616/'

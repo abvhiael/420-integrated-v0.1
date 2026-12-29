@@ -22,7 +22,7 @@ jobs:
             /docs/BONG-GOGGLES-CLASSICS-ROADMAP.md
             /docs/games/classics/RUM-01-ARTWORK.md
           sparse-checkout-cone-mode: false
-      - name: Archive original successful receipt and validate exact PR triggers
+      - name: Archive original Rummy qualification receipt and validate exact PR triggers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

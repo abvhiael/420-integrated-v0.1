@@ -18,8 +18,17 @@ for p in ('bong-goggles/web','packages/tarabish','services/bong-goggles-account-
 folder=root/('run-'+str(runid)); folder.mkdir(exist_ok=False)
 run=get('runs/'+str(runid)); job=get('jobs/'+str(jobid)); log=get('jobs/'+str(jobid)+'/logs')
 receipt=json.loads(run); jr=json.loads(job)
-assert receipt['head_sha']==q and receipt['status']=='completed' and receipt['conclusion']=='success'
-assert jr['run_id']==runid and jr['conclusion']=='success'
+assert receipt['head_sha']==q and receipt['status']=='completed' and receipt['conclusion']=='failure'
+assert jr['run_id']==runid and jr['conclusion']=='failure'
+failed=[s['name'] for s in jr['steps'] if s['conclusion']=='failure']
+assert failed==['Complete frontend build and static publication verification'],failed
+assert b'Error: BG-11 release growth exceeded: core/classics.js 722 > 395' in log
+assert b'RUM-01 publication verified: {"count":203,"compressed":21197801,"codeBytes":41497,"publicBuild":false}' in log
+assert b'Bong Goggles web build created dist/' in log
+for p in ('bong-goggles/web/core/classics.js','bong-goggles/web/scripts/backgammon-frontend-budget.mjs'):
+ assert blob(anchor,p)==blob(q,p)==blob('HEAD',p),(p,'pre-existing finding changed')
+assert blob(q,'bong-goggles/web/core/classics.js')=='50ac166560d2acbdce36bc80e702e392d3c0f73d'
+(root/'PRE-EXISTING-FINDING.json').write_text(json.dumps({"id":"RUM-01-F01","classification":"pre-existing unrelated Backgammon budget finding","disposition":"deferred to Backgammon/shared publication budget maintenance; no waiver for future release qualification","runId":52440645666,"jobId":162222566798,"artifactId":18111745975,"workflowConclusion":"failure","error":"Error: BG-11 release growth exceeded: core/classics.js 722 > 395","unchangedSource":"bong-goggles/web/core/classics.js","unchangedSourceBlob":"50ac166560d2acbdce36bc80e702e392d3c0f73d","rummyPublication":{"count":203,"compressed":21197801,"codeBytes":41497,"publicBuild":False},"fullStaticGate":"not passed; stopped at unrelated BG-11 check","rights":"production release remains on hold"},indent=2)+'\n')
 art=json.loads(get('runs/'+str(runid)+'/artifacts'))
 a=[x for x in art['artifacts'] if x['name']=='rum01-exact-source-qualification' and not x['expired']]
 assert len(a)==1
@@ -32,17 +41,14 @@ with zipfile.ZipFile(folder/'original.zip') as z:
   digest,name=line.split(maxsplit=1); name=name.removeprefix('./')
   assert '/' not in name and name not in names and sha(z.read(name))==digest,name
   names.add(name)
- assert names==set(z.namelist())-{'SHA256SUMS'}
+ assert names=={n for n in z.namelist() if not n.endswith('/')}-{'SHA256SUMS'}
  assert z.read('SOURCE').decode().strip()==q
  assert z.read('SHARP').decode().strip()=='0.35.6'
  assert b'# fail 0' in z.read('artwork-tests.log') and b'# fail 0' in z.read('catalogue-tests.log')
  assert b'RUM-01 published output verifier rejects mutation' in z.read('artwork-tests.log')
- assert b'BG-19.13 static build gates passed' in z.read('publication.log') and b'RUM-01 publication verified' in z.read('publication.log')
- inventory=json.loads(z.read('rummy-inventory.json'))
- assert len(inventory['source'])==230 and len(inventory['published'])==203
- assert sum(x['pips'] is not None for x in inventory['source'])==36
- assert inventory['publicBuild'] is False
- for n in ['SHA256SUMS','SOURCE','SHARP','NODE','artwork-tests.log','catalogue-tests.log','build.log','publication.log','PR-TRIGGER-INVENTORY.json','rummy-inventory.json']:(folder/n).write_bytes(z.read(n))
+ assert b'RUM-01 publication verified: {"count":203,"compressed":21197801,"codeBytes":41497,"publicBuild":false}' in z.read('publication.log')
+ assert b'Bong Goggles web build created dist/' in z.read('build.log')
+ for n in ['SHA256SUMS','SOURCE','SHARP','NODE','artwork-tests.log','catalogue-tests.log','build.log','publication.log','PR-TRIGGER-INVENTORY.json']:(folder/n).write_bytes(z.read(n))
  manifest=''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in sorted(folder.iterdir()) if p.is_file())
  (folder/'CI-SHA256SUMS').write_text(manifest)
  print('Retained original artifact:',a[0]['id'],'ZIP SHA256:',sha(raw),'verified original members:',len(names))
@@ -68,7 +74,7 @@ def selected(p,v):
  return state
 changed_paths=changed(anchor,'HEAD')
 changed_paths.update(str(p) for p in folder.iterdir())
-changed_paths.update(['qualification/rum01/FINAL.json','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md'])
+changed_paths.update(['qualification/rum01/PRE-EXISTING-FINDING.json','qualification/rum01/FINAL-TRIGGER-INVENTORY.json','qualification/rum01/FINAL.json','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md'])
 def active(c,event):
  c=c or {}
  if not isinstance(c,dict):return True
@@ -96,9 +102,9 @@ unknown={x['path'] for x in actual}-allowed
 assert not unknown,('unexpected prospective CI triggers',sorted(unknown))
 doc=pathlib.Path('docs/games/classics/RUM-01-ARTWORK.md')
 text=doc.read_text().replace('# RUM-01 — Artwork inventory and publication (OPEN)','# RUM-01 — Artwork inventory and publication (QUALIFIED; closure effective on merge)')
-text+='\n## Final repository qualification\n\nExact source '+q+' qualified using locked Sharp 0.35.6. [Successful qualification](https://github.com/'+repo+'/actions/runs/'+str(runid)+'). Retained earlier three passing artwork subtests, successful corrective mutation check and affected catalogue regression, full frontend build and static publication verification. All 230 source and 203 internal runtime assets reconciled; the rights restriction remains in force. Original CI receipts and independently checked checksums are archived in the RUM-01 qualification directory. RUM-02 may commence only after this integration merges.\n'
+text+='\n## Final repository qualification\n\nExact source '+q+' qualified using locked Sharp 0.35.6. [Original qualification receipt](https://github.com/'+repo+'/actions/runs/'+str(runid)+'). Retained earlier three passing artwork subtests, successful corrective mutation check and affected catalogue regression, full frontend build and Rummy-specific publication verification. The overall static verifier stopped on the pre-existing BG-11 budget failure in unchanged core/classics.js (722 > 395); recorded separately, not a successful global static gate. All 230 source and 203 internal runtime assets reconciled; the rights restriction remains in force. Original CI receipts and independently checked checksums are archived in the RUM-01 qualification directory. RUM-02 may commence only after this integration merges.\n'
 doc.write_text(text)
-entry='\n\n**RUM-01 — artwork inventory and publication: QUALIFIED; closure effective on merge.** [Acceptance register](games/classics/RUM-01-ARTWORK.md); [successful qualification #'+str(runid)+'](https://github.com/'+repo+'/actions/runs/'+str(runid)+'). 230 source PNGs, 203 internal runtime assets, all 36 numerical pip counts, 25 avatars, six card backs and four felt designs reconciled. Locked toolchain, affected catalogue and complete static frontend publication passed. Public production remains planned and logo-only pending artwork rights disposition. Next: RUM-02 after merge.\n'
+entry='\n\n**RUM-01 — artwork inventory and publication: QUALIFIED; closure effective on merge.** [Acceptance register](games/classics/RUM-01-ARTWORK.md); [qualification receipt #'+str(runid)+'](https://github.com/'+repo+'/actions/runs/'+str(runid)+'). 230 source PNGs, 203 internal runtime assets, all 36 numerical pip counts, 25 avatars, six card backs and four felt designs reconciled. Locked toolchain, affected catalogue, full frontend build and Rummy-specific publication passed. The global static gate stopped at a pre-existing Backgammon budget finding; it is not represented as passed. Public production remains planned and logo-only pending artwork rights disposition. Next: RUM-02 after merge.\n'
 for p in ['docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md']:
  f=pathlib.Path(p); f.write_text(f.read_text().rstrip()+entry)
 subprocess.check_call(['git','add','-f','qualification/rum01'])

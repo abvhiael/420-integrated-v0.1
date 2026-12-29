@@ -1,0 +1,22 @@
+# DoobTube findings register
+
+Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observations, not new executable vulnerability certifications. All open unless expressly qualified.
+
+| ID | Priority | Finding | Owner | Disposition |
+|---|---|---|---|---|
+| DT-F01 | critical | Loopback HTTP launcher disables authority-bearing writes | DT-R05 | OPEN |
+| DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 | OPEN |
+| DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | OPEN |
+| DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | OPEN |
+| DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | OPEN |
+| DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | OPEN |
+| DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | OPEN |
+| DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | OPEN |
+| DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
+| DT-F10 | high | Required deletion and export disabled; upstream API gap | DT-R14 | OPEN |
+| DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | OPEN |
+| DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | OPEN |
+| DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | OPEN |
+| DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | OPEN |
+| DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | Correction proposed; qualification pending |
+| DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |

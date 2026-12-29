@@ -3,7 +3,13 @@ name: DoobTube Level 2 integration
 on:
   pull_request:
     paths:
-      - "docs/audit/DOOBTUBE-PHASE-CLOSEOUT.md"
+      - "doobtube/**"
+      - "!doobtube/**/*.md"
+      - "media/api/**"
+      - "media/security/**"
+      - "scripts/verify-doobtube-level2.py"
+      - "config/genesis-consumer-services.json"
+      - "config/genesis-applications.json"
       - ".github/workflows/doobtube-integration.yml"
   workflow_dispatch:
 

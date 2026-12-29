@@ -1,0 +1,394 @@
+{
+  "schema": "doobtube-baseline-inventory-v1",
+  "source_sha": "aba59602b870803858769718884b5fa8c9713a80",
+  "app_tree": "c3b89b103af4ca82450de44dad0cdec552b17bee",
+  "historical_sha": "c71bc027d284fc9bbb7a68f2ac0e068aecd10cd7",
+  "historical_app_tree": "442a7917a648201274890df519c620afd7bbc237",
+  "files": [
+    {
+      "path": "doobtube/README.md",
+      "blob": "3c85f9d38dd435c953351f2fc35ee582373b6dd8",
+      "bytes": 4589
+    },
+    {
+      "path": "doobtube/__init__.py",
+      "blob": "55e51818f4a88568137679fb164682215009e334",
+      "bytes": 132
+    },
+    {
+      "path": "doobtube/api/__init__.py",
+      "blob": "bb8207eb803206c4c8df9bb8b584b17b433a060d",
+      "bytes": 111
+    },
+    {
+      "path": "doobtube/api/errors.py",
+      "blob": "4bc08fbfdb65ebee9045e33ebc50080b0da3f306",
+      "bytes": 555
+    },
+    {
+      "path": "doobtube/api/persistence.py",
+      "blob": "feb157d0818d46a4f38d305dab92d424478c6280",
+      "bytes": 11512
+    },
+    {
+      "path": "doobtube/api/service.py",
+      "blob": "b0c38ad93363f6cdadc068822c52306281dca3cc",
+      "bytes": 15110
+    },
+    {
+      "path": "doobtube/api/types.py",
+      "blob": "bed144cbe03d289766afc68093fbe29106318bcb",
+      "bytes": 2292
+    },
+    {
+      "path": "doobtube/deploy/nonproduction.example.json",
+      "blob": "13968d646a36efd7ef291f9da020dddf49b386e7",
+      "bytes": 574
+    },
+    {
+      "path": "doobtube/integration/__init__.py",
+      "blob": "bc32577468393a00605eeb14d381838afc5584b6",
+      "bytes": 156
+    },
+    {
+      "path": "doobtube/integration/milestone.py",
+      "blob": "3bf7f138519ebf386bee2b8b2ea8882d14bfb96b",
+      "bytes": 7147
+    },
+    {
+      "path": "doobtube/integrations/__init__.py",
+      "blob": "dc180a9d5334927703cdf044feddb575d08a1bbb",
+      "bytes": 25
+    },
+    {
+      "path": "doobtube/integrations/ecosystem.py",
+      "blob": "0ab70b6f072661b2efb99333d7f39a54e4e94843",
+      "bytes": 12341
+    },
+    {
+      "path": "doobtube/media/__init__.py",
+      "blob": "c11161b01c83d6b61a84ce4c7fb1a75c8fe99325",
+      "bytes": 257
+    },
+    {
+      "path": "doobtube/media/security.py",
+      "blob": "c407aeb72e85043ec9ea18d9d56cbb47f4847ef3",
+      "bytes": 6429
+    },
+    {
+      "path": "doobtube/media/service.py",
+      "blob": "3237b36347a4a9903874090802f89ad4c1c980a9",
+      "bytes": 9278
+    },
+    {
+      "path": "doobtube/media/types.py",
+      "blob": "977a7dc344558ec7f6d0b84e888b754c200e9a5d",
+      "bytes": 2904
+    },
+    {
+      "path": "doobtube/ops/__init__.py",
+      "blob": "e0b0fb9e313e915d1208e7c268cf73f14a0be553",
+      "bytes": 40
+    },
+    {
+      "path": "doobtube/ops/config.py",
+      "blob": "8893771231fb9dd7f0b1419431aef6c3cad31f1c",
+      "bytes": 2335
+    },
+    {
+      "path": "doobtube/ops/server.py",
+      "blob": "57358ebd0b87217c0a74bd197446e2eca573bc95",
+      "bytes": 6027
+    },
+    {
+      "path": "doobtube/release/manifest-v1.json",
+      "blob": "afc6b0d19bc53adc350a69f5c02856481a2530c3",
+      "bytes": 1038
+    },
+    {
+      "path": "doobtube/security/__init__.py",
+      "blob": "12f984c34da2aedf4f3422201eed3df0ff24bde0",
+      "bytes": 121
+    },
+    {
+      "path": "doobtube/security/policy.py",
+      "blob": "184f425db2016725e289b82ebf9cecec506d9218",
+      "bytes": 3432
+    },
+    {
+      "path": "doobtube/tests/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_adapters.py",
+      "blob": "05c99d9a506e899232218f18bf9086808e893d29",
+      "bytes": 7885
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_backend.py",
+      "blob": "9590cd3e51dc9e333fecc011c95727d8d6804f63",
+      "bytes": 10856
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_level2_integration.py",
+      "blob": "cf9c752d12b6c62bf5877578c4f4f0b9bacc2c95",
+      "bytes": 6881
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_media.py",
+      "blob": "4193a8527545394bd66dc3d98f465bcd6b7133a5",
+      "bytes": 9774
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_ops.py",
+      "blob": "f8e918d8ceaa38cbb623400dfa806ca33bce229e",
+      "bytes": 3442
+    },
+    {
+      "path": "doobtube/tests/test_doobtube_security.py",
+      "blob": "86b29e62c499ce747b3c7705bec4311535ae9d53",
+      "bytes": 7236
+    },
+    {
+      "path": "doobtube/web/420id-client.mjs",
+      "blob": "dc0a6d32607b7225581a388e13f9a207ef9ae8ee",
+      "bytes": 5288
+    },
+    {
+      "path": "doobtube/web/app.js",
+      "blob": "3f28e15b5b708a811a62d4840320a2da2f8d26b5",
+      "bytes": 17104
+    },
+    {
+      "path": "doobtube/web/core/config.js",
+      "blob": "1649cafed34339cb850c08bbcaf91be5c1ee0375",
+      "bytes": 1975
+    },
+    {
+      "path": "doobtube/web/core/routes.js",
+      "blob": "5f0a9709823f8fb4b4882acb78eccf606acc6b34",
+      "bytes": 500
+    },
+    {
+      "path": "doobtube/web/core/service.js",
+      "blob": "f67c0b70b5aae18ef347d3932e4e8a08c58a92bf",
+      "bytes": 4800
+    },
+    {
+      "path": "doobtube/web/core/state.js",
+      "blob": "4696b48f77ee971669bf8b189c25ffcbf5c3dc8c",
+      "bytes": 498
+    },
+    {
+      "path": "doobtube/web/core/wallet.js",
+      "blob": "d7e00a5e54906086cd6e6279da03bc1503e262de",
+      "bytes": 1199
+    },
+    {
+      "path": "doobtube/web/doobtube-logo.webp",
+      "blob": "592e9f8285086598ce6d9b8cb8682d758db7cf9e",
+      "bytes": 10200
+    },
+    {
+      "path": "doobtube/web/index.html",
+      "blob": "e3c5396a6f7382636b6cd934a0b8d818e7380859",
+      "bytes": 9985
+    },
+    {
+      "path": "doobtube/web/package.json",
+      "blob": "eef57d98f55b9530869c533a3905920146316726",
+      "bytes": 325
+    },
+    {
+      "path": "doobtube/web/runtime-config.example.json",
+      "blob": "2c6daaac2e391e2f77877483937555e97a052295",
+      "bytes": 853
+    },
+    {
+      "path": "doobtube/web/runtime-config.json",
+      "blob": "e5c4a9b0e9a1d8ec94e7d2135d68adace2f5b148",
+      "bytes": 758
+    },
+    {
+      "path": "doobtube/web/scripts/build.mjs",
+      "blob": "d99605135fba3d90b048df17855c3fe3afed5de4",
+      "bytes": 1037
+    },
+    {
+      "path": "doobtube/web/scripts/check.mjs",
+      "blob": "be881bbe5a544e10ca6d40d7d73e5e071d21aad0",
+      "bytes": 2923
+    },
+    {
+      "path": "doobtube/web/security-headers.json",
+      "blob": "b257ff46627d3c389cdd0605310391c2ec1daa76",
+      "bytes": 520
+    },
+    {
+      "path": "doobtube/web/styles.css",
+      "blob": "5a8fb49a6567b17896818335f672700bf102a31a",
+      "bytes": 4016
+    },
+    {
+      "path": "doobtube/web/test/web.test.js",
+      "blob": "05a3f74a59f9d57e951f6aa7d5575713cc92f804",
+      "bytes": 5972
+    }
+  ],
+  "changed_since_historical": [
+    {
+      "path": "doobtube/web/420id-client.mjs",
+      "old_blob": null,
+      "new_blob": "dc0a6d32607b7225581a388e13f9a207ef9ae8ee"
+    },
+    {
+      "path": "doobtube/web/doobtube-logo.webp",
+      "old_blob": null,
+      "new_blob": "592e9f8285086598ce6d9b8cb8682d758db7cf9e"
+    },
+    {
+      "path": "doobtube/web/index.html",
+      "old_blob": "fdc49b5a5ec232d1459be34ffa949c5e315c7683",
+      "new_blob": "e3c5396a6f7382636b6cd934a0b8d818e7380859"
+    },
+    {
+      "path": "doobtube/web/scripts/build.mjs",
+      "old_blob": "cbc833889358f2836190eb7a495bdeab01ee99d4",
+      "new_blob": "d99605135fba3d90b048df17855c3fe3afed5de4"
+    },
+    {
+      "path": "doobtube/web/scripts/check.mjs",
+      "old_blob": "4de3ab2c90fee95d115fa8766fa2a254f9b0c8c2",
+      "new_blob": "be881bbe5a544e10ca6d40d7d73e5e071d21aad0"
+    },
+    {
+      "path": "doobtube/web/styles.css",
+      "old_blob": "3ba13e183a131bafd83cb1a845cf43bf323f4253",
+      "new_blob": "5a8fb49a6567b17896818335f672700bf102a31a"
+    }
+  ],
+  "removed_since_historical": [
+    "web/brand.svg"
+  ],
+  "historical_records": [
+    {
+      "path": "docs/audit/DOOBTUBE-0-QUALIFICATION.md",
+      "blob": "3cd92329568220ffd52af63d9ed1e7b3419a590a",
+      "run_ids": [
+        "37557194952",
+        "37557139871"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-1-QUALIFICATION.md",
+      "blob": "68512eb0af59477fd80cc17138a9184b48c0ab92",
+      "run_ids": [
+        "37558335660",
+        "37558268348"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-2-QUALIFICATION.md",
+      "blob": "c9400ee87230d33866d3e10549ac813455d1f365",
+      "run_ids": [
+        "37559441715"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-3-QUALIFICATION.md",
+      "blob": "0ef976023a4e3f08cb4475b333960ee974e8c55c",
+      "run_ids": [
+        "37560004137",
+        "37559896571",
+        "37559953309"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-4-QUALIFICATION.md",
+      "blob": "b90eeafa242b1730fea074de70647e0c926f2c6a",
+      "run_ids": [
+        "37560619954",
+        "37560570331"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-5-QUALIFICATION.md",
+      "blob": "9d141da6c376aabfd313a72d08f4de8b25863010",
+      "run_ids": [
+        "37563773221"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-6-QUALIFICATION.md",
+      "blob": "354e0ae8a5392a5584bb006ba817652f98839075",
+      "run_ids": [
+        "37567244055",
+        "37567198547"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-7-QUALIFICATION.md",
+      "blob": "28c158618049f5228e3ab2a044259fa543249550",
+      "run_ids": [
+        "37568824018",
+        "37568639935",
+        "37568687094",
+        "37568775243"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-8-QUALIFICATION.md",
+      "blob": "4fed04220818c20a1779afcfaa2e4ef00fd022da",
+      "run_ids": [
+        "37570789461",
+        "37570789352",
+        "37570675795",
+        "37570738008"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-9-QUALIFICATION.md",
+      "blob": "0eee437bd0d3ac172742b6da2f79ce278659fe65",
+      "run_ids": [
+        "37572375344"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-10-QUALIFICATION.md",
+      "blob": "79e0815c2d143a1fa1436529ef2ccfb0b7e58456",
+      "run_ids": [
+        "37574315271",
+        "37574037672",
+        "37574147461"
+      ]
+    },
+    {
+      "path": "docs/audit/DOOBTUBE-PHASE-CLOSEOUT.md",
+      "blob": "5fbc3fd470af6865d7905dbdf1862022ec8d6a42",
+      "run_ids": [
+        "37668006480",
+        "37668006465",
+        "37668006514",
+        "37668006493",
+        "37668006458",
+        "37668006614",
+        "37668006462",
+        "37668006332"
+      ]
+    }
+  ],
+  "historical_pr": {
+    "number": 553,
+    "head": "a91910d9290cf74ba018a43d76af4e96c75a80c0",
+    "merge_sha": "8d8e89058b6badb08156e16562b39d5ae8e526b4",
+    "merged_at": "2026-10-07T21:12:18Z"
+  },
+  "raw_historical_artifacts": "NOT_RECOVERED_HTTP_404",
+  "catalogue": {
+    "doobtube_genesis_app": false,
+    "doobtube_genesis_consumer_service": false,
+    "media_service": "420/service/media/v1",
+    "optional_420id_origin": "https://doobtube.420integrated.org"
+  }
+}

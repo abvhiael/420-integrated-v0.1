@@ -1,6 +1,6 @@
 {
   "milestone": "GFX-05.04",
-  "status": "artwork-and-art-layout-qualification-passed; pending integration",
+  "status": "closed; merged and independently verified",
   "sourceCommit": "aba59602b870803858769718884b5fa8c9713a80",
   "scope": "Marigold Marten only; retain six canonical neutrals; no gameplay, runtime approval, unrelated CI or generated source-sheet upload.",
   "initialInventory": {
@@ -88,7 +88,7 @@
       "gitBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e"
     }
   ],
-  "remaining": "Exact-scope PR integration and independent merged readback only.",
+  "remaining": "None for GFX-05.04 art-only acceptance.",
   "partialNativeIntegrity": {
     "workflowRun": 52457974452,
     "conclusion": "success",
@@ -327,5 +327,7 @@
       "Visual landmarks, sole/seat/hand contacts and laterality are approximate art-layout proxies. Specific scene support, occlusion, props, paired-character placement and runtime anchors require separate qualification.",
       "Wardrobe variants accepted; drafts/alternate self-embrace excluded from 42 standard expressions. No redundant generation-source required."
     ]
-  }
+  },
+  "mergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
+  "closureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
 }

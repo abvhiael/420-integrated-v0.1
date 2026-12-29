@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.04 Marigold art-only qualification passed; final integration pending. 420 other-character standard poses, expression studies, applicable specialized poses/props and composition qualification remain outstanding."
+        "GFX-05.03 Racket Raccoon and GFX-05.04 Marigold Marten closed. Remaining 420 other-character standard expressive poses, expression studies, applicable specialized poses/props and later composition qualification."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1443,7 +1443,7 @@
         {
           "id": "GFX-05.04",
           "title": "Marigold Marten — 42 additional standard poses",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "predecessor": "GFX-05.03",
           "predecessorClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json",
           "qualifiedSourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80",
@@ -1463,15 +1463,18 @@
             "qualification/abl-gfx05-04/native-integrity-partial.json",
             "qualification/abl-gfx05-04/final-native-qualification.json",
             "qualification/abl-gfx05-04/final-anchor-calibration.json",
-            "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
+            "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png",
+            "qualification/abl-gfx05-04/merge-and-closure.json"
           ],
           "nativeArtworkQualified": true,
           "artScaleQualified": true,
           "interactionAnchorsQualifiedArtOnly": true,
           "acceptedProjectionExceptions": 39,
-          "openIssues": [
-            "Final merge and independent integration readback."
-          ]
+          "openIssues": [],
+          "closedAt": "2026-12-28",
+          "pullRequest": 1905,
+          "mergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
+          "closureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
         }
       ]
     },

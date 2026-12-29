@@ -28409,9 +28409,11 @@
     "closureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json"
   },
   "marigoldMartenQualification": {
-    "status": "native artwork and art-only calibration qualified; pending merge",
+    "status": "closed; native artwork and art-only calibration qualified",
     "calibrationRef": "qualification/abl-gfx05-04/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png",
-    "projectionExceptions": 39
+    "projectionExceptions": 39,
+    "mergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
+    "closureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
   }
 }

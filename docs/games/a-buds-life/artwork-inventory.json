@@ -30,7 +30,9 @@
     "gfx05RacketMergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
     "gfx05RacketClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json",
     "gfx05MarigoldCalibration": "qualification/abl-gfx05-04/final-anchor-calibration.json",
-    "gfx05MarigoldConsolidatedReview": "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
+    "gfx05MarigoldConsolidatedReview": "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png",
+    "gfx05MarigoldMergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
+    "gfx05MarigoldClosureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

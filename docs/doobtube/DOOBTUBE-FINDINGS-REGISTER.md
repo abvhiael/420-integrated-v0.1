@@ -21,3 +21,6 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
 | DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |
 | DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | CLOSED — baseline and architecture reconciliation integrated; release remains disabled |
+| DT-F18 | critical | Registry dependency-key substitution and malformed snapshot types | DT-R02 | Corrected; 24 adapter/integration tests passed; integration pending |
+| DT-F19 | high | Wallet unsafe chain comparison and Media browser compatibility not bound to expected chain/network | DT-R02 | Corrected; Wallet and browser handshake regressions passed; integration pending |
+| DT-F20 | high | Live Media extension publication and owner graph/runtime code identities unresolved | DT-R03 / DT-R19 / DOOBTUBE-12 | Repository ABI graph reconciled; live deployment verification remains a release gate |

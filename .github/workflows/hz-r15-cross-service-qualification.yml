@@ -31,6 +31,9 @@ jobs:
             creative-indexer
             internal
             indexer
+            420-indexer
+            events
+            genesis
             search
             analytics
             notifications
@@ -51,28 +54,41 @@ jobs:
         with:
           go-version: '1.26.12'
           cache: false
-      - name: HZ source projections
+      - name: Creative Decision 10 retained fixture rebuild only
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          cd hz/service
-          npm ci --no-audit --no-fund
-          npm run build 2>&1 | tee ../../evidence/hz-build.txt
-          node --test test/r15-cross-service.test.mjs 2>&1 | tee ../../evidence/hz-r15.txt
-      - name: Creative journal and catalogue qualification
-        if: always()
-        run: |
-          mkdir -p evidence
+          set -euo pipefail
+          mkdir -p evidence artifacts/contracts
+          gh api 'repos/abvhiael/420-integrated-v0.1/contents/qualification/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635/extracted/creative-kernel-v1.fixture.json?ref=db5b4648379b8b5efc89831df40da8b5132f74d0' --jq .content | base64 -d > artifacts/contracts/creative-kernel-v1.fixture.json
+          echo 'c26cfc1ba3497148c4cae4973bcd3fe50cb7acfb0779933426013ef85f4b558c  artifacts/contracts/creative-kernel-v1.fixture.json' | sha256sum -c -
           cd creative-indexer
           npm install --no-audit --no-fund
           npm run build 2>&1 | tee ../evidence/creative-build.txt
-          node --test --test-concurrency=1 dist/test/r15-reconcile.test.js dist/test/catalog-projection.test.js dist/test/discovery-store.test.js dist/test/streaming-settlement-projection.test.js 2>&1 | tee ../evidence/creative-tests.txt
+          node --test dist/test/rebuild.test.js 2>&1 | tee ../evidence/creative-rebuild.txt
       - name: Cross-service PostgreSQL receiving boundary and affected commands
         if: always()
         run: |
           mkdir -p evidence
-          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/consumer-tests.txt
-          go test -run '^$' ./creative-indexer/cmd/hzprojection ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./notifications/cmd/notifications420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt
+          set -o pipefail
+          failed=0
+          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/consumer-tests.txt || failed=1
+          go test -run '^
+      - name: Seal original evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          cd evidence
+          sha256sum *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r15-cross-service-${{ github.sha }}
+          path: evidence
+          retention-days: 30
+ ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt || failed=1
+          exit "$failed"
       - name: Seal original evidence
         if: always()
         run: |

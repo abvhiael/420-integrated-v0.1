@@ -62,13 +62,15 @@ class Backend:
         *,
         store: Store | None = None,
         dependency_probe: Callable[[], Mapping[str, bool]] | None = None,
+        native_runtime=None,
         now: Callable[[], datetime] = utc_now,
         abuse_guard: AbuseGuard | None = None,
     ):
         config.validate()
         self.config = config
         self.store = store or Store(config.database_path)
-        self.dependency_probe = dependency_probe or (lambda: {"420Media": True, "420Registry": True})
+        self.native_runtime = native_runtime
+        self.dependency_probe = dependency_probe or (lambda: {})
         self.now = now
         self.metrics = Metrics()
         self.abuse = abuse_guard or AbuseGuard(now=now)
@@ -126,16 +128,20 @@ class Backend:
         })
 
     def readiness(self) -> Response:
-        deps = dict(self.dependency_probe())
+        detail = self.native_runtime.status() if self.native_runtime else None
+        deps = detail["dependencies"] if detail is not None else dict(self.dependency_probe())
         required = {"420Media", "420Registry"}
-        ready = all(deps.get(name, False) for name in required)
+        ready = detail["public_ready"] if detail is not None else all(deps.get(name) is True for name in required)
         data = {
             "status": "ready" if ready else "not_ready",
             "chain_id": self.config.chain_id,
             "network": self.config.network,
             "dependencies": deps,
             "schema_version": 1,
+            "dependency_mode": "native" if detail is not None else "explicit_probe_or_unconfigured",
         }
+        if detail is not None:
+            data.update({k:v for k,v in detail.items() if k != "dependencies"})
         return self._ok(200 if ready else 503, data)
 
     def _auth(self, request: Request, *, capability: str | None = None) -> AuthContext:

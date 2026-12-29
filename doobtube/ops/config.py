@@ -1,7 +1,7 @@
 """DOOBTUBE-10 non-production deployment configuration."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import ipaddress
 import json
 from pathlib import Path
@@ -18,6 +18,7 @@ class NonProductionConfig:
     web_root: str
     media_available: bool=False
     registry_available: bool=False
+    native_discovery: dict=field(default_factory=dict)
 
     @classmethod
     def load(cls,path: str | Path) -> "NonProductionConfig":
@@ -38,11 +39,16 @@ class NonProductionConfig:
             web_root=str(runtime.get("webRoot") or ""),
             media_available=bool(deps.get("420Media",False)),
             registry_available=bool(deps.get("420Registry",False)),
+            native_discovery=raw.get("nativeDiscovery") or {},
         )
         cfg.validate()
         return cfg
 
     def validate(self) -> None:
+        if self.media_available or self.registry_available:
+            raise ValueError("boolean readiness cannot authorize native dependencies")
+        if not isinstance(self.native_discovery,dict):
+            raise ValueError("nativeDiscovery must be an object")
         host=self.host.strip().lower()
         if host not in LOOPBACK_NAMES:
             try:

@@ -10,6 +10,7 @@ import argparse
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -91,12 +92,17 @@ class Handler(BaseHTTPRequestHandler):
                 data=client.search(q.get("q",""),q.get("cursor",""),int(q.get("limit","24")))
                 # Search is a projection; verify each result's current public Media state.
                 items=[]
+                deadline=time.monotonic()+8
                 for item in data["items"][:24]:
+                    if time.monotonic()>=deadline: raise NativeError("SEARCH_VERIFICATION_DEADLINE")
                     try:
-                        asset=client.asset(item.get("id",""))
-                        if asset.get("status")=="READY" and asset.get("visibility")=="PUBLIC": items.append(item)
+                        from urllib.parse import urlsplit, unquote
+                        canonical=urlsplit(item.get("canonical_url",""))
+                        asset_id=unquote(canonical.path.removeprefix("/media/")) if not canonical.netloc and not canonical.scheme and canonical.path.startswith("/media/") and not canonical.query and not canonical.fragment else item.get("id","")
+                        asset=client.asset(asset_id)
+                        if asset.get("status")=="READY" and asset.get("visibility")=="PUBLIC": items.append({**item,"id":asset_id})
                     except NativeError as exc:
-                        if exc.status!=404: raise
+                        if exc.status not in (400,404): raise
                 data={"items":items,"next_cursor":data.get("next_cursor","")}
             else: raise NativeError("NOT_FOUND",404)
             return self._json(200,{"version":"v1","data":data})

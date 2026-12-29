@@ -8,6 +8,8 @@ from __future__ import annotations
 from urllib.parse import quote,urlencode
 import re
 import threading
+import time
+from datetime import datetime, timezone
 from .transport import Transport, NativeError
 from .ecosystem import SERVICE_IDS, assert_direct_call_allowed
 
@@ -33,10 +35,12 @@ def media_page(data):
     return data
 
 class MediaClient:
-    def __init__(self, transport, chain_id, network):
+    def __init__(self, transport, chain_id, network, *, guard=None):
         self.transport,self.chain_id,self.network=transport,chain_id,network
+        self.guard=guard
 
     def _call(self,method,path,*,payload=None,session=None,key=None):
+        if self.guard: self.guard()
         if method!="GET" and not session: raise NativeError("MEDIA_SESSION_REQUIRED",401)
         if method=="POST" and not key: raise NativeError("IDEMPOTENCY_REQUIRED",400)
         value=self.transport.request(method,path,payload=payload,token=session,key=key)
@@ -75,17 +79,27 @@ class MediaClient:
         return media_page(self._call("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
 
     def prepare_upload(self,payload,session,key):
-        return self._call("POST","/v1/uploads/prepare",payload=payload,session=session,key=key)
+        data=self._call("POST","/v1/uploads/prepare",payload=payload,session=session,key=key)
+        asset=obj(data.get("asset"))
+        if asset.get("id")!=payload.get("id") or asset.get("owner_ref")!=payload.get("owner_ref") or not data.get("upload_id"):
+            raise NativeError("UPLOAD_RESPONSE_SUBSTITUTION",502)
+        return data
 
     def livestream_create(self,payload,session,key):
-        return self._call("POST","/v1/livestreams",payload=payload,session=session,key=key)
+        data=self._call("POST","/v1/livestreams",payload=payload,session=session,key=key)
+        if data.get("id")!=payload.get("id") or data.get("controller")!=payload.get("controller"):
+            raise NativeError("LIVESTREAM_RESPONSE_SUBSTITUTION",502)
+        return data
 
     def livestream_action(self,session_id,action,payload,session,key):
         if action not in ("start","stop"): raise NativeError("INVALID_ACTION",400)
         return self._call("POST","/v1/livestreams/"+segment(session_id)+"/"+action,payload=payload,session=session,key=key)
 
     def subscribe(self,payload,session,key):
-        return self._call("POST","/v1/notifications/subscriptions",payload=payload,session=session,key=key)
+        data=self._call("POST","/v1/notifications/subscriptions",payload=payload,session=session,key=key)
+        if any(data.get(k)!=payload.get(k) for k in ("id","user_ref","topic","channel","promotional_opt_in")):
+            raise NativeError("SUBSCRIPTION_RESPONSE_SUBSTITUTION",502)
+        return data
 
     def unsubscribe(self,subscription_id,session):
         return self._call("DELETE","/v1/notifications/subscriptions/"+segment(subscription_id),session=session)
@@ -96,6 +110,11 @@ class MediaClient:
         value=self._call("POST","/v1/signing/intents",payload=payload,session=session,key=key)
         if value.get("domain")!="420/MEDIA/API/SIGNING/V1" or any(value.get(k)!=payload.get(k) for k in ("wallet","chain_id","network","action","resource_id","payload_hash")) or not value.get("nonce") or not value.get("expires_at"):
             raise NativeError("SIGNING_INTENT_MISMATCH",502)
+        try:
+            expiry=datetime.fromisoformat(value["expires_at"].replace("Z","+00:00"))
+            if expiry.tzinfo is None or expiry<=datetime.now(timezone.utc): raise ValueError()
+        except (ValueError,TypeError,AttributeError):
+            raise NativeError("SIGNING_INTENT_EXPIRED",502) from None
         return value
 
     def report(self,payload,session,key):
@@ -105,9 +124,10 @@ class MediaClient:
         return self._call("POST","/v1/moderation/decisions/"+segment(decision_id)+"/appeals",payload=payload,session=session,key=key)
 
 class SearchClient:
-    def __init__(self,transport): self.transport=transport
+    def __init__(self,transport,guard=None): self.transport,self.guard=transport,guard
 
     def readiness(self):
+        if self.guard: self.guard()
         c=obj(self.transport.request("GET","/v1/capabilities"))
         if c.get("api")!="420-search-http-v1" or not isinstance(c.get("endpoints"),list) or "search" not in c["endpoints"]:
             raise NativeError("SEARCH_API_MISMATCH",502)
@@ -117,6 +137,7 @@ class SearchClient:
 
     def search(self,query,cursor="",limit=24):
         if not isinstance(query,str) or not query.strip() or len(query.encode())>512: raise NativeError("INVALID_QUERY",400)
+        if self.guard: self.guard()
         data=obj(self.transport.request("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
         if not isinstance(data.get("results"),list) or not isinstance(data.get("snapshot"),dict):
             raise NativeError("SEARCH_SCHEMA",502)
@@ -137,8 +158,12 @@ class NativeRuntime:
             if not transport or transport.endpoint!=service.endpoint:
                 transport=Transport(service.endpoint)
                 self.transports[name]=transport
-        if name=="420Media": return MediaClient(transport,self.discovery.chain_id,self.discovery.network)
-        if name=="420Search": return SearchClient(transport)
+        def guard():
+            latest=self.discovery.load().get(name)
+            if latest is None or latest.revision!=service.revision or latest.endpoint!=service.endpoint:
+                raise NativeError("DEPENDENCY_ADMISSION_CHANGED")
+        if name=="420Media": return MediaClient(transport,self.discovery.chain_id,self.discovery.network,guard=guard)
+        if name=="420Search": return SearchClient(transport,guard=guard)
         raise NativeError("NO_NATIVE_HTTP_CONTRACT")
 
     def media(self):

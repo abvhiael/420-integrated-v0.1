@@ -11,6 +11,7 @@ function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
 function requireWallet(){
+  if(state.config?.execution?.status?.startsWith("NONPRODUCTION"))throw Error("Authenticated mutation gateway unavailable.");
   const chain=state.config?.network?.chainId;
   if(!state.wallet)throw Error('Connect Wallet before this action.');
   if(!validNetwork(state.wallet,chain))throw Error('WRONG_NETWORK');
@@ -87,7 +88,7 @@ async function loadFeed({append=false}={}){
 }
 async function search(event){
   event.preventDefault();setChildren('#search-results',[]);status('#search-state','Searching qualified public projection…','pending');
-  if(!state.media)return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
+  if(!state.media||!feature(state.config,'search'))return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
   try{
     const p=await state.media.search($('#search-query').value,{limit:24});const items=p.items||p.results||[];
     renderItems('#search-results',items);status('#search-state',items.length?items.length+' public result(s).':'No public results.','success');
@@ -131,7 +132,7 @@ async function subscribeCreator(){
   }catch(e){status('#subscriptions-state',e.message||String(e),'error');}
 }
 async function loadLibrary({append=false}={}){
-  if(!state.media){show('#library-empty',true);return;}
+  if(!state.media||!feature(state.config,'library')){show('#library-empty',true);return;}
   if(!state.wallet){show('#library-error',true);text('#library-error','Connect Wallet to view creator-authorized library state.');return;}
   show('#library-loading',true);show('#library-error',false);
   try{const p=await state.media.assets({cursor:append?state.assetCursor:'',limit:24});const items=p.items||[];state.assets=append?[...state.assets,...items]:items;state.assetCursor=p.next_cursor||'';renderItems('#library-grid',state.assets);show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);}

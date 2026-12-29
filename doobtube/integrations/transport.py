@@ -114,10 +114,8 @@ class Transport:
         end=time.monotonic()+self.deadline
         if not self.slots.acquire(timeout=self.deadline):
             raise NativeError("CONNECTION_LIMIT")
-        admitted=False
         try:
             self._admit()
-            admitted=True
             for attempt in range(self.attempts if method=="GET" else 1):
                 try:
                     value=self._once(method,path,headers,body,end)

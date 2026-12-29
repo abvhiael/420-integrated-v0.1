@@ -1,0 +1,41 @@
+{
+  "source": "d352451b3f825ce0820aacaaf69969997ef313f7",
+  "baseline": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+  "blobs": {
+    "creative-indexer/package-lock.json": "1e3badd33ccedd9b453ada24e00ba1b3df14803f",
+    "creative-indexer/package.json": "2d632232f51c3ec1cd0bcda22933ca01497928ce",
+    "docs/audit/420hz-r17-security-qualification.md": "fde9509dd281861ca3b62ef84bc0473f4e1f32e9",
+    "docs/audit/HZ-GCA-15-QUALIFICATION.md": "cb57a286746f2e267ff67363096f62de8f5aafc0",
+    "hz/generate/src/media-safety.js": "12a9fb62323fc5ec099b6d98de6795092a91e63c",
+    "hz/generate/src/schema.js": "238dac54264d7524b80d07138b328463ca9bcd4f",
+    "hz/playback/src/server.mjs": "1e6c6b12084954f9a7b5c9a26d7f3fb5d24c35a8",
+    "hz/playback/test/server.test.mjs": "501d3af6c681e583e2f1ac66ba490f1491f82e73",
+    "hz/service/Dockerfile": "7c4af4e41bd1b7d2325ecfd0e461ad0a74a922c6",
+    "hz/service/package.json": "ef6ae511a832265cb3e44307713ccf5e3fadcb15",
+    "hz/service/sql/004-admission.sql": "a835bce62ccce49a58292ef0bdde5a107c21b0cb",
+    "hz/service/src/admission.mjs": "b792c1070710dcda49e63aac773997ace065fd3f",
+    "hz/service/src/authorization.mjs": "733d7bda615ad26a8c741b2395351625159077bb",
+    "hz/service/src/award-native.mjs": "c5b67806230b9bddbec917ca34cfbdbd295813d3",
+    "hz/service/src/backup.mjs": "e270ce9349630debab55e76546a34076303081bc",
+    "hz/service/src/canonical-readers.mjs": "ab5222218f0b055eebcb3fbb2d4bf8cec450fd19",
+    "hz/service/src/compute-authority.mjs": "ec158a36be537a2b06464bd2a6e5dbbacabb7fa8",
+    "hz/service/src/compute-execution.mjs": "25e32e03f1a00aadd97411bf613b4e3e8ebd4d5c",
+    "hz/service/src/creative-publication.mjs": "4c97f400d2a86c0f7bf0b7849f8ef1d299917edb",
+    "hz/service/src/creative-reader.mjs": "f7a6a89a84252617a25d4c5cb97bdb7895cd3368",
+    "hz/service/src/cross-service-runtime.mjs": "966d409297cd4746d0bf4e53e0ea31a913f66dbd",
+    "hz/service/src/host.mjs": "eaba2e107027339f7dea861d07584763c38321b3",
+    "hz/service/src/indexer-projection-reader.mjs": "0f75884d3c10cc984ed9e681a2b03b99238d05ee",
+    "hz/service/src/outbound.mjs": "38632a2bfd300e358d452f456621123872b798f1",
+    "hz/service/src/postgres-runtime.mjs": "380ca986aba44246c25ceb7ccd9c4b98c9c836ea",
+    "hz/service/src/registry.mjs": "6b507abd7c0b34ea87eb0d2215f3f4dcf623ea1b",
+    "hz/service/test/host.test.mjs": "c9027eabd7f837a30bcd9d510232510913beea32",
+    "hz/service/test/postgres-runtime.test.mjs": "e4e83655cb00d787bd60402bdf02ea638e5d67d9",
+    "hz/service/test/r14-native-awards.test.mjs": "fa4d37fbb0e3c09d4d0ee308c5dcde648de57e90",
+    "hz/service/test/r17-security.test.mjs": "7a68405d404bd420fcdd9fb3a73418eccb8a1d93"
+  },
+  "credentialLiteralAudit": {
+    "scanned": 68,
+    "hits": [],
+    "scope": "high-confidence literal patterns only; not live secret management"
+  }
+}

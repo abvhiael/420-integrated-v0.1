@@ -1259,7 +1259,7 @@
       "milestoneId": "GFX-05",
       "title": "Character poses and expressions",
       "sequence": 5,
-      "status": "planned-ready",
+      "status": "in-progress",
       "predecessor": "GFX-04",
       "additionalDependencies": [
         "GFX-03",
@@ -1268,7 +1268,11 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "504 additional non-neutral pose combinations; eight standard poses including 72 retained neutrals, 576 total. Expression studies and necessary modular props.",
       "specificAcceptance": "Complete 12 × 6 × 8 matrix, pose compatibility and scale; avoid double-counting neutrals, verify scene reuse.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/character-pose-standard.json",
+        "docs/games/a-buds-life/character-pose-standard.md",
+        "qualification/abl-gfx05-01/standard-validation.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
@@ -1342,15 +1346,38 @@
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
+      "archiveRefs": [
+        "qualification/abl-gfx05-01/standard-validation.json"
+      ],
       "independentVerificationRefs": [],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
-      "deferredRequirementRefs": []
+      "openIssues": [
+        "GFX-05.01 integration and independent readback pending; GFX-05.02 and all 504 new standard illustrations remain outstanding."
+      ],
+      "deferredRequirementRefs": [],
+      "submilestones": [
+        {
+          "id": "GFX-05.01",
+          "title": "Character expression and pose standard",
+          "status": "qualified-pending-merge",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/character-pose-standard.json",
+            "docs/games/a-buds-life/character-pose-standard.md"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-01/standard-validation.json"
+          ]
+        },
+        {
+          "id": "GFX-05.02",
+          "title": "Canonical ageing artwork reconciliation and pose templates",
+          "status": "planned-blocked-by-predecessor"
+        }
+      ]
     },
     {
       "milestoneId": "GFX-06",
@@ -5193,8 +5220,8 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 4,
-    "milestonesPlanned": 36,
-    "milestonesInProgress": 0,
+    "milestonesPlanned": 35,
+    "milestonesInProgress": 1,
     "physicalArtwork": 224,
     "technicallyQualifiedArtwork": 224,
     "sourceOnlyArtwork": 51,
@@ -5206,7 +5233,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 formally closed; GFX-05 ready; no runtime approval or live publication. GFX-06–40 predecessor-blocked."
+    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01 design standard produced, integration pending; GFX-05 overall open. No runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

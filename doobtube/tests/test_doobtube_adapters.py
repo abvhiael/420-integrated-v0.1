@@ -73,6 +73,22 @@ class DoobTubeAdapterTests(unittest.TestCase):
             good,
         )
 
+    def test_registry_dependency_revision_and_malformed_context(self):
+        good = self.snap(version=4, observed_at_epoch=250)
+        self.assertEqual(admit_registry_snapshot(good, expected_dependency="420Media",
+            expected_revision=4, expected_chain_id=420, now_epoch=500), good)
+        for kwargs in ({"expected_dependency":"420Rights"}, {"expected_revision":1},
+                       {"expected_revision":True}, {"max_age_seconds":-1},
+                       {"expected_chain_id":True}, {"now_epoch":float("nan")}):
+            context = dict(expected_chain_id=420, now_epoch=500)
+            context.update(kwargs)
+            with self.assertRaises(AdapterDenied):
+                admit_registry_snapshot(good, **context)
+        for kwargs in ({"version":True}, {"version":2**32}, {"chain_id":True},
+                       {"active":"false"}, {"deprecated":0}):
+            with self.assertRaises(AdapterDenied):
+                self.snap(**kwargs)
+
     def test_media_compatibility_is_fail_closed(self):
         good = MediaCompatibility(
             SERVICE_IDS["420Media"], "v1", 1, 420, "testnet",

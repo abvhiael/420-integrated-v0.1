@@ -137,6 +137,7 @@ class EcosystemMilestone:
                 expected_chain_id=value.expected_chain_id,
                 now_epoch=value.now_epoch,
                 max_age_seconds=300,
+                expected_dependency=name,
             )
 
     def _wallet_identity(self, value: EcosystemInput) -> None:

@@ -65,3 +65,13 @@ test('upload transport and mutation idempotency remain safe',async()=>{
 test('retry state is memory-only and resets on authority invalidation',()=>{
  resetAuthorityState();const key=idempotencyKey('upload');rememberRetry('upload',key,{asset:'a'});assert.equal(retryState('upload').key,key);resetAuthorityState();assert.equal(retryState('upload'),null);
 });
+
+test('wallet chain validation rejects malformed, zero, unsafe and rounded chain identifiers',async()=>{
+ const account='0x1111111111111111111111111111111111111111';
+ const eth={async request({method}){return method==='eth_requestAccounts'?[account]:'0x20000000000001';}};
+ await assert.rejects(()=>connectWallet(eth,9007199254740992),/WRONG_NETWORK/);
+ for(const chainId of ['bad','0x0','0x','-0x1',undefined,'0x20000000000001'])assert.equal(validNetwork({account,chainId},420),false);
+ assert.equal(validNetwork({account,chainId:'0x1a4'},'420'),false);
+ assert.equal(validNetwork({account:'0x'+'0'.repeat(40),chainId:'0x1a4'},420),false);
+ assert.equal(validNetwork({account,chainId:'0x1a4'},420),true);
+});

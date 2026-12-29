@@ -1,86 +1,66 @@
-name: HZ-R14 exact funded-prize replay and merchant-binding hardening
+name: HZ-R14 archive original native qualification evidence only
 on:
   push:
     branches: [qualification/hz-r14-native]
     paths: ['.github/workflows/hz-r14-native-qualification.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  native-awards:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: hz
-          POSTGRES_PASSWORD: qualification-only
-          POSTGRES_DB: hz
-        ports: ['5432:5432']
-        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
-      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            contracts/src
-            contracts/test/helpers/GenesisMocks420.sol
-            contracts/foundry.toml
-            contracts/config/creative-deployment-v1.json
-            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
-            hz/service
-            hz/generate
-            hz/playback
-            hz/config
-            services/420ai-provider
-            wallet/web/core
-            wallet/web/package.json
-          sparse-checkout-cone-mode: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - name: Exact native integration syntax and dependency preparation
+          sparse-checkout: qualification/hz-r14-native-archive
+      - name: Download and verify original immutable evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD > evidence/source-sha.txt
-          for f in hz/service/src/{award-native,award-authority,award-lifecycle,start}.mjs hz/service/test/r14-native-awards.test.mjs; do node --check "$f"; done
-          echo 'Retain 21 earlier tests and native Identity/jury pass from run 52419746794; requalify changed native financial security path only' > evidence/syntax.txt
-          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
-      - name: Compile only native awards contract dependencies
-        working-directory: contracts
-        run: |
-          set -euo pipefail
-          forge build src/apps/{ProtocolRegistry,Identity420}.sol src/system/CapabilityRegistry420.sol src/treasury/{TreasuryAuthorization420,TreasuryPolicyRegistry420,TreasuryBudgetRegistry420,TreasuryDisbursementRegistry420,TreasuryRouter420,TreasuryReleaseExecutor420}.sol src/vault/{VaultAuthorization420,VaultPolicyRegistry420,VaultRegistry420,VaultAccounting420,VaultRouter420,AssetVault420}.sol src/grants/{GrantAuthorization420,GrantProgramRegistry420,GrantApplicationRegistry420,GrantAwardRegistry420,GrantMilestoneRegistry420,GrantRouter420}.sol src/pay/{InvoiceRegistry420,MerchantRegistry420,PaymentRegistry420,PaymentRouter420,SettlementRouter420,CanonicalPayQuote420}.sol src/hz/AwardPrizeInvoiceGuard420.sol test/helpers/GenesisMocks420.sol 2>&1 | tee ../evidence/compile.txt
-      - name: Native awards qualification only
-        run: |
-          set -euo pipefail
-          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > /tmp/hz-awards-anvil.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          node --test --test-name-pattern='R14 native Treasury, Grants and Pay' hz/service/test/r14-native-awards.test.mjs | tee evidence/native.txt
-          grep -F '# pass 1' evidence/native.txt
-          grep -F '# fail 0' evidence/native.txt
-      - name: Seal evidence
-        if: always()
-        run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          (cd evidence && sha256sum *.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hz-r14-native-${{ github.sha }}
-          path: evidence/
-          if-no-files-found: error
+          python3 - <<'PY'
+          import pathlib, subprocess, hashlib, json, zipfile, io, os
+          repo=os.environ['GITHUB_REPOSITORY']
+          def gh(path):
+              return subprocess.check_output(['gh','api',path])
+          for sha,run,aid,digest,passed,failed in [["5da366141fa76e356cd1d7478baba220f7f3ace0",52419746794,18101833192,"87847e68e85aec181e23716387177e18eed493d75c384b3f4413d7c446ac6669",1,1],["3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6",52420126069,18103060327,"49458498a8fe41abbacb2acf2375ae94243ed8e0ed2ebfc2f33746bba1712eb3",1,0],["f811e4b5110f0d83b2f3901f63a9afe5046b9cf9",52420650083,18102538778,"2ce3af4cf0541d6ae37df653692f10f7bd9e1d59bbbc85772139bd9f2ab2be71",1,0]]:
+              meta=json.loads(gh(f'repos/{repo}/actions/artifacts/{aid}'))
+              assert meta['workflow_run']['head_sha']==sha and meta['workflow_run']['id']==run
+              assert meta['digest']=='sha256:'+digest
+              raw=gh(f'repos/{repo}/actions/artifacts/{aid}/zip')
+              assert hashlib.sha256(raw).hexdigest()==digest
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names)) and set(names)=={'source-sha.txt','syntax.txt','compile.txt','native.txt','SHA256SUMS'}, names
+                  assert z.read('source-sha.txt').decode().strip()==sha
+                  sums=z.read('SHA256SUMS').decode().splitlines()
+                  assert len(sums)==4
+                  for line in sums:
+                      h,n=line.split(maxsplit=1)
+                      assert hashlib.sha256(z.read(n.strip().lstrip('*'))).hexdigest()==h
+                  log=z.read('native.txt').decode()
+                  assert f'# pass {passed}' in log and f'# fail {failed}' in log
+                  p=pathlib.Path('qualification/hz-r14-native-archive')/sha
+                  p.mkdir(parents=True,exist_ok=True)
+                  (p/'original.zip').write_bytes(raw)
+                  for n in names:
+                      (p/n).write_bytes(z.read(n))
+                  (p/'summary.json').write_text(json.dumps(dict(source=sha,run=run,artifact=aid,sha256=digest,passed=passed,failed=failed),indent=2)+'\n')
+          print('All three original artifacts and inner manifests verified')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/hz-r14-native-archive
+          git commit -m 'HZ-R14 archive original native qualification artifacts [skip ci]'
+          git push origin HEAD:refs/heads/qualification/hz-r14-native
+          git fetch origin qualification/hz-r14-native
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for dir in qualification/hz-r14-native-archive/*; do
+            (cd "$dir" && sha256sum -c SHA256SUMS)
+            expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$dir/summary.json")
+            actual=$(git show "FETCH_HEAD:$dir/original.zip" | sha256sum | cut -d' ' -f1)
+            test "$expected" = "$actual"
+            echo "Independent remote readback verified $dir $actual"
+          done

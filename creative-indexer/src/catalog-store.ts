@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { Pool, type PoolClient } from 'pg';
 import type { CanonicalEvent } from './types.js';
+import {creativeTransaction,appendCreativeEvents} from './journal.js';
 
 export interface CatalogTrackProjection {
   recordingId: string;
@@ -72,38 +73,10 @@ export class CatalogProjectionStore420 {
   }
 
   async ingest(events: CanonicalEvent[]): Promise<void> {
-    for (const event of events) {
-      const client = await this.pool.connect();
-      try {
-        await client.query('BEGIN');
-        const inserted = await client.query(
-          `INSERT INTO event_journal
-            (event_key, block_number, block_hash, tx_hash, log_index, module_key, event_type, payload)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)
-           ON CONFLICT (event_key) DO NOTHING
-           RETURNING event_key`,
-          [event.eventKey, event.blockNumber, event.blockHash, event.txHash, event.logIndex, event.moduleKey, event.eventType, JSON.stringify(event.payload)],
-        );
-        if (inserted.rowCount === 1) {
-          await client.query(
-            `INSERT INTO indexed_blocks(block_number, block_hash, canonical, finalized)
-             VALUES ($1,$2,true,true)
-             ON CONFLICT (block_number) DO UPDATE SET block_hash=EXCLUDED.block_hash, canonical=true, finalized=true`,
-            [event.blockNumber, event.blockHash],
-          );
-          await this.project(client, event);
-        }
-        await client.query('COMMIT');
-      } catch (error) {
-        await client.query('ROLLBACK');
-        throw error;
-      } finally {
-        client.release();
-      }
-    }
+    await creativeTransaction(this.pool,c=>appendCreativeEvents(c,events,(db,event)=>this.projectCanonicalEvent(db,event),true));
   }
 
-  private async project(c: PoolClient, e: CanonicalEvent): Promise<void> {
+  async projectCanonicalEvent(c: PoolClient, e: CanonicalEvent): Promise<void> {
     const p = e.payload;
     switch (e.eventType) {
       case 'RELEASE_CREATED':

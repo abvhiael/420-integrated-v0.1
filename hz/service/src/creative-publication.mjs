@@ -1,3 +1,4 @@
+import {validatePcmWave420} from "../../generate/src/media-safety.js";
 // Durable, monotonic publication journal. Every native transaction is signed
 // separately and its exact bytes are persisted before submission. A missing
 // receipt is never permission to register the same asset a second time.
@@ -131,6 +132,9 @@ export function createCanonicalPublication420({config,reader,wallet,media,mediaA
   let a=attempts.get(key);
   if(a&&(a.metadataDigest!==md||a.masterHash!==masterHash||a.jobId!==job.jobId||a.actorRef!==ctx.actorRef||a.projectRevision!==ctx.expectedRevision))fail(409,"REPLAY_DETECTED");
   if(!a){
+   const body=await loadMaster(take.artifacts.indexOf(mix[0]));
+   if(!Buffer.isBuffer(body)||body.length!==mix[0].bytes||sourceHash(body)!==masterHash)fail();
+   try{if(validatePcmWave420(body).durationMs!==durationMs)fail(400,"INVALID_ARGUMENT")}catch{fail(400,"INVALID_ARGUMENT")}
    const provenance=provenanceFromSucceededJob420(job,{creatorAccountRef:ctx.actorRef,aiDisclosureClass:"AI_GENERATED",declarationCommitment:m.declarationCommitment});
    if(!provenance.artifactCommitments.includes(mix[0].integrity)||!isAddress420(ctx.actorRef)||!verifyRights({creator:{ownerRef:ctx.actorRef},recording:{recordingClass:"ORIGINAL"},provenance,action:"PUBLISH"}))fail(403,"FORBIDDEN");
    a={requestId:key,requestKey:ctx.key,materialDigest:ctx.materialDigest,actorRef:ctx.actorRef,projectId:project.projectId,projectRevision:ctx.expectedRevision,takeId:take.takeId,jobId:job.jobId,metadata:m,metadataDigest:md,provenance,provenanceCommitment:hash(provenance),masterHash,bytes:mix[0].bytes,durationMs,createdAt:clock(),status:"RUNNING",refs:{},steps:[],completedStages:[],pending:null};
@@ -153,6 +157,7 @@ export function createCanonicalPublication420({config,reader,wallet,media,mediaA
   if(a.completedStages.includes("RECORDING_ACTIVE")&&!a.placement){
    await verifyState(a,reader);const body=await loadMaster(take.artifacts.indexOf(mix[0]));
    if(!Buffer.isBuffer(body)||body.length!==a.bytes||sourceHash(body)!==a.masterHash)fail();
+   try{if(validatePcmWave420(body).durationMs!==a.durationMs)fail()}catch{fail()}
    const placed=await place({plan:a.mediaPlan,content:body,requestId:key,actorRef:a.actorRef});
    if(await verifyPlacement({plan:a.mediaPlan,placement:placed,requestId:key,actorRef:a.actorRef})!==true||placed?.locatorHash!==a.mediaPlan.locatorHash||placed.masterHash!==a.masterHash||placed.requestId!==key)fail();
    const readback=await retrieve({object:a.mediaPlan.object,access:{mode:"public"}},a.bytes);

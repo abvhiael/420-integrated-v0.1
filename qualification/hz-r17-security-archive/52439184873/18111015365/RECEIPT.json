@@ -1,0 +1,18 @@
+{
+  "run": 52439184873,
+  "artifact": 18111015365,
+  "source": "e7f55340ef9550d9da098fa35f8c7c58ae97184d",
+  "sha256": "2535143169d566bbadf6ad3512692eb3685daf703dcd2fea96169061f04a3461",
+  "name": "r17-container-e7f55340ef9550d9da098fa35f8c7c58ae97184d",
+  "verified": [
+    "base-digest.txt",
+    "container-vulnerabilities.json",
+    "image.txt",
+    "node-version.txt",
+    "runtime-first.txt",
+    "runtime-second.txt",
+    "scanner.txt",
+    "source-sha.txt"
+  ],
+  "extraEntries": 0
+}

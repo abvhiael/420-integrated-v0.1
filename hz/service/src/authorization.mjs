@@ -42,7 +42,7 @@ export function createAuthorization420(config,readers,{identityPolicies={},liste
   policies.set(action,Object.freeze({...p}));
  }
  const actors=new WeakMap(),community=new WeakMap(),awards=new WeakMap();
- const fresh=entry=>entry&&entry.expiresAt>clock();
+ const fresh=entry=>entry&&entry.expiresAt>clock()&&entry.expiresAt<=clock()+300000;
  async function verifyEntry(entry){
   if(!fresh(entry))deny();
   const expected=sessionDigest420(config,entry.materialDigest,entry.action,entry.identity);

@@ -1,0 +1,53 @@
+# HZ-R17 — scoped security, privacy, resilience and supply-chain qualification
+
+Repository-local release scope: the original-recording Generate / Workspace / Publish / Playback / Community / Charts / Awards and read-only website surfaces, production service composition, Creative Indexer and HZ projection integration. No live deployment, actual external authority enrollment, or activation is asserted. Preserve all HZ-R01–R16 receipts; historical HZ-GCA-15 fixture-only findings must not be represented as independently qualified live controls.
+
+## Findings and implemented corrections
+
+| Finding | Correction and executable evidence |
+| --- | --- |
+| HZ-F20: per-process admission and resource exhaustion | `004-admission.sql`, `admission.mjs`, production PostgreSQL binding and HTTP gate; database-clock minute buckets, serialized atomic global/peer/actor admission, HMAC identifiers, stale-bucket cleanup, 32 in-flight HTTP operations per process, 128 connections, request/response timeouts and 64 outstanding dependency probes; 16 simultaneous peer/actor quota requests and restart/concurrency tests in host/R17 suite. No trust in client X-Forwarded-For. Fixed-window limits bound the app, not internet-scale DDoS. |
+| HZ-F21: hash-only media acceptance and unbounded/unsafe content | `media-safety.js`, bounded JSON/prototype protection, strict UTF-8, 32 artifact manifest limit, PCM RIFF parsing and canonical duration checks in actual provider acceptance/retrieval, publication, playback. Active or unknown containers/codecs rejected. Static rectangle-only SVG grammar for the approved local provider; lyrics timing JSON only. Test hash-valid malformed bytes, duration mismatch, unsafe artwork and prototype metadata. No arbitrary third-party codec support. |
+| Egress and oversized authority payloads | `outbound.mjs` used by production Registry, Creative, Compute, Award, canonical and projection readers. Reject credential-bearing or non-HTTPS URLs, nonpublic/private/reserved IPs, mixed DNS, redirects, compression and host overrides. Pin the vetted address to the TLS socket; certificate verification retained; bounded streamed response. Injected loopback RPC permitted only in isolated test fixtures. |
+| Replay, privacy, recovery | Signed operation/chain/audience binding and expiry, current canonical authorities, atomic receipts and external effect fencing retained. Restore CLI requires independently recorded SHA-256 and minimum revision; stale and mismatched checkpoints rejected before restore. Recovery suite covers separate pools, uncertain external effect recovery, encrypted state backup, interrupted submission/upload/deletion, voter replay, and worker restart. |
+| HZ-F24: dependency and image vulnerabilities | Exact Creative Indexer lockfile; npm ci repeat installs and build payload hashes; npm audit and signature/provenance scans; Go dependency verification, vulnerability scan and reproducible projection binary. Original candidate rejected: BusyBox high and bundled npm high/critical. Fixed BusyBox package unavailable in selected repository. Final shell-free runtime assembled from pinned Node 22.24.0 Alpine base, exact loader/linked library and certificate package records; no npm, yarn or shell, non-root uid 1000, root-owned app. Trivy OS and Node package scan returned zero high/critical. Runtime payload identical across rebuilds; image metadata timestamps/digests need not be identical. |
+
+## Cumulative HZGCA threat catalogue reconciliation
+
+| Threat IDs | Repository-local evidence and limit |
+| --- | --- |
+| 001, 002 | R09 signed canonical Compute binding and independent result verification; R17 actual Compute tests, bounded manifest and fixed structured input; prompt text grants no tool, payment or Rights authority. Model behavior and external worker sandbox require approved live provider. |
+| 003, 004 | R17 content structure/size/hash and safe egress; R16 browser text rendering/authorization. Unsupported file types fail closed; deployed CSP, DNS/egress policy and media-processing sandbox still require live verification. |
+| 005, 006, 007 | R03/R10/R11 current consent/rights and owner boundaries; original generated-recording publication only, restricted reference/voice/derivative paths remain fail-closed until canonical permissions and live provider are qualified. No claim of universal consent verification. |
+| 008, 009 | R07 encrypted durable records, R08 scoped Wallet proof, R10 actual private Resource and deletion, R12/R15 private notification/projection boundaries, R16 browser disconnect; R17 sanitized service errors, bounded request metadata and no private data in admission identifiers. Operator-managed secret store, read-only hash-pinned binding bundle and rotation remain required. |
+| 010, 011 | R17 actual two-pool distributed request admission, bounded host capacity and current signed authorization; R07/R09 durable replay/uncertain effects. Shared NAT/edge routing and commercial-scale DDoS/Sybil load require operational testing. |
+| 012 | R09 funded generation/accounting and interrupted accepted submission recovery; R14/R17 native Treasury/Grants/Pay authorization and receipt substitution/replay denial. No live funds or settlement claims. |
+| 013 | R10 authenticated Resource bytes, tombstones and interrupted deletion; R17 exact restore checkpoint gate and backup recovery. Operators must keep independent latest revision and hash, retain deletion journal and reconcile external Resource/finalized receipts before reopening. |
+| 014, 015 | R12 scoped community persistence, R13 current canonical source reads, R15 signed replacement snapshots and withdrawal; R16 source-backed website invalidation. Actual network reorg, public transport and external indexing remain live gates. |
+| 016 | R13 finalized qualified-play evidence, dedupe and deterministic ranking; R15/R17 native playback path. External anti-bot authority and unknown collusion are not proven by local fixtures. |
+| 017, 018, 019 | R14 and R17 actual native Identity issuer/jury membership, revocation, frozen results and concurrent ballot/settlement replay. Wallet-one-account-one-vote is not unique-human proof; real approved Identity verifier enrollment and anti-collusion policy remain live gates. |
+| 020, 021 | R12 real PostgreSQL scoped moderation/report/block/mute and private recipient isolation, R15 visibility withdrawal, R16 browser tests. External moderation operations/evidence host must be enrolled and verified. |
+| 022 | No 420Hz Arbitration remedy executor activated. No ambient ruling authority or custody is granted. |
+| 023, 024 | R08/R09/R11/R14 canonical authority checks, R15/R16 signed cross-service sources, R17 DNS-pinned transport, secret/error bounds and actual native regressions. Deployment binding bundle and external authority credentials remain operator-controlled and independently verified. |
+
+## Operational residual risks and recovery procedure
+
+- Repository-local qualification is not an independent penetration test or live load/availability certification. No unresolved high/critical issue from the executed release-scope checks remains; operational risks below must not be interpreted as permission to activate.
+- Only qualified PCM and inert structured artifacts are accepted. A broader media scanner/transcoder and isolated third-party provider execution require separate qualification before enabling formats, voice/reference/derivative features or network/tool capabilities.
+- Database admission uses fixed database-clock windows. Defaults: global 2,400, peer 600, actor 360 requests/minute per namespace, not deployment capacity promises. Reverse proxies/NAT can aggregate peer identities; do not trust unsigned forwarding headers. Apply independently authenticated edge limits and observe actual demand before live launch. Admission counters are ephemeral; suspend ingress for a full window when restoring.
+- Before restore: stop writers/worker admission and external dispatch; obtain the independently stored, latest approved backup SHA-256 and minimum committed revision, including deletion/tombstone horizon and external settlement fences. Do not derive the approved checkpoint solely from a backup supplied for restoration. Restore into a clean target with `HZ_RESTORE_EXPECTED_SHA256` and `HZ_RESTORE_MIN_REVISION`; reject stale/mismatched records. Reconcile canonical accepted effects and private deletion before resuming. Retain independent encrypted backup and witness securely. Testnet restore/time-to-recovery objectives and disaster recovery drills remain mandatory.
+- The runtime is shell-free; run migration and backup/restore through the controlled administrative environment using `node src/migrate.mjs` or `node src/backup.mjs backup|restore <path>` rather than npm. Mount approved read-only adapter bundles and secrets externally; enforce isolated provider tools/network policy, key rotation, least privilege, TLS and incident response on actual deployment. Do not mount Docker socket into the application runtime.
+- Dependency/provenance checks are point-in-time; rerun on changed locks, base or toolchain and on a new release decision. No broad unrelated suite is implied. Maintain HZ-GCA-18/HZ-TN-01–12 and HZ-GCA-19 deployment/production gates.
+
+## Run inventory
+
+| Run | Result |
+| --- | --- |
+| 52439096001 | 55 security tests + 9 recovery tests pass; npm lock/install/build/audit/signatures, Go scan/reproducibility and Creative Indexer replay pass; native publication and browser pass. Native Awards fixture fails because new production egress rejects loopback. |
+| 52439184873 | Runtime payload reproducibility pass, candidate scan fails on BusyBox and bundled npm high/critical vulnerabilities. Reject candidate. |
+| 52439575804 | Pinned fixed BusyBox revisions unavailable in base repository. Reject candidate. |
+| 52439803509 | Corrected explicit isolated Awards RPC fixture; scoped compile omission of CapabilityRegistry artifact prevents tests. |
+| 52439920577 | Final minimal runtime: repeated payload manifest equal, non-root/no shell/no npm, missing configuration fail-closed, import validation, Trivy zero high/critical in OS and Node results. |
+| 52440061958 | Two native Awards Identity/jury and Treasury/Grants/Pay tests pass with explicit isolated RPC transport and complete exact dependency fixture. |
+
+All earlier unaffected evidence preserved, no unrelated qualification authorized. Source/ZIP/checksum readback receipts are retained in `qualification/hz-r17-security-archive/`. Final source equivalence and merge verification belong to the closeout receipt.

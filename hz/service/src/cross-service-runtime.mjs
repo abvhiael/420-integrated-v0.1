@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 // Source-side durable cross-service replacement journal. All canonical writes
 // remain in their original domains; consumers have no authority to settle or vote.
 import {createHash,createPrivateKey,sign,timingSafeEqual} from "node:crypto";
@@ -132,14 +133,14 @@ export function readCrossServiceConfig420(config,env){
  async function readInbox(account){
   requireThat(ref(account));
   const url=sinks.notifications.origin+"/internal/420hz/projection/inbox?account="+encodeURIComponent(account);
-  const res=await fetch(url,{headers:{Authorization:"Bearer "+inboxCredential},redirect:"error",signal:AbortSignal.timeout(10000)});
-  if(!res.ok)fail();const raw=await res.text();requireThat(raw.length<=8*1024*1024);
+  const res=await safeFetch420(url,{headers:{Authorization:"Bearer "+inboxCredential},redirect:"error",signal:AbortSignal.timeout(10000)});
+  if(!res.ok)fail();const raw=await boundedText420(res,8*1024*1024);
   const body=JSON.parse(raw);requireThat(body?.role==="notifications"&&Array.isArray(body.data)&&body.data.every(n=>n.account===account));return body;
  }
  async function deliver(snapshot,role){
   const body=signCrossServiceView420(snapshot,role,privateKey),target=sinks[role];
-  const res=await fetch(target.origin+"/internal/420hz/projection",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+target.credential},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(10000)});
-  if(!res.ok)fail();const raw=await res.text();requireThat(raw.length<=4096);
+  const res=await safeFetch420(target.origin+"/internal/420hz/projection",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+target.credential},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(10000)});
+  if(!res.ok)fail();const raw=await boundedText420(res,4096);
   const ack=JSON.parse(raw);
   requireThat(ack.role===role&&ack.sequence===snapshot.roleVersions[role].sequence&&ack.snapshotCommitment===snapshot.roleVersions[role].commitment&&ack.accepted===true);
   return ack;
@@ -148,8 +149,8 @@ export function readCrossServiceConfig420(config,env){
  // the current canonical RPC and independent Indexer before projecting it.
  let serial=0;
  async function rpcRead(method,params){
-  const id=++serial,res=await fetch(rpc.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id,method,params}),redirect:"error",signal:AbortSignal.timeout(5000)});
-  requireThat(res.ok);const raw=await res.text();requireThat(raw.length<=8*1024*1024);const x=JSON.parse(raw);requireThat(x.id===id&&!x.error&&Object.hasOwn(x,"result"));return x.result;
+  const id=++serial,res=await safeFetch420(rpc.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id,method,params}),redirect:"error",signal:AbortSignal.timeout(5000)});
+  requireThat(res.ok);const raw=await boundedText420(res,8*1024*1024);const x=JSON.parse(raw);requireThat(x.id===id&&!x.error&&Object.hasOwn(x,"result"));return x.result;
  }
  async function verifyPrizeReceipt(receipt){
   requireThat(ethHash(receipt?.transactionHash)&&ethHash(receipt.sourceCheckpoint));

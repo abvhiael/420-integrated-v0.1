@@ -1,0 +1,8 @@
+96b16c2632030fb47bc06cf214c717991bbf63b7ff66709b7a9a899f64ad92c0  ./base-digest.txt
+c9aceb1e1c1bb68a1b7845f9b18e23cfcb8114f0df694279a50d192d048d4c39  ./container-vulnerabilities.json
+5a354a33a97c7576c52aea0895d47787e016728715abda7a48501dee3bf20151  ./image.txt
+b36f7c4d8fb16d88a0a85cf2795a20c609a2f0db7a037dbe37caf5e02fff801e  ./node-version.txt
+a1d79ca168c269d1bd50f49fdfe3a1dadef3ea8419fba88c448b2a26553e4444  ./runtime-first.txt
+a1d79ca168c269d1bd50f49fdfe3a1dadef3ea8419fba88c448b2a26553e4444  ./runtime-second.txt
+99a07dbb7dff3d1bc8c466470172d4697fb1a431d98ae58e762b6d0c0996be26  ./scanner.txt
+0e6571fb4dd3d14fa3d963ef5754c122d395c0d9f72a19cdf0fc579d54c2f9f9  ./source-sha.txt

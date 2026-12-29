@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 // Direct finalized AI/Compute graph and economic evidence. Indexer projections
 // are discovery hints only; no application signing, custody or settlement.
 import {createRegistry420,keccak256} from "./registry.mjs";
@@ -30,12 +31,12 @@ export function computeRequestKey420(job){
 export function nativeAIRequest420(config,graph,actor,key){
  return "0x"+digest420(["420hz-ai-request-v1",config.chainId,config.networkId,config.serviceId,graph,actor,key]);
 }
-export function createComputeAuthority420(config,options,{fetcher=fetch,clock=Date.now}={}){
+export function createComputeAuthority420(config,options,{fetcher=safeFetch420,clock=Date.now}={}){
  const registry=createRegistry420(config,options,{fetcher});let serial=0;
  async function rpc(method,params){
   const requestId=++serial;
   const res=await fetcher(options.url,{method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:requestId,method,params}),signal:AbortSignal.timeout(5000)});
-  if(!res.ok)unavailable();const raw=await res.text();if(raw.length>4194304)bad();
+  if(!res.ok)unavailable();const raw=await boundedText420(res,4194304);
   let out;try{out=JSON.parse(raw)}catch{bad()}
   if(out?.id!==requestId||out.jsonrpc!=="2.0"||out.error||!Object.hasOwn(out,"result"))unavailable();return out.result;
  }

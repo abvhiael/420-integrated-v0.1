@@ -1,3 +1,4 @@
+import {validateArtifactBytes420} from "../../generate/src/media-safety.js";
 // 420Hz production Compute provider. An approved operator transport executes
 // Wallet/Compute-authorized intents; the app independently reads canonical state.
 import {createHash} from "node:crypto";
@@ -64,6 +65,7 @@ export function createComputeExecutionClient420({config,authority,projection,tra
    if(seen.has(item.storageRef)||!expected.candidate.outputKinds.includes(item.kind)||!/^sha256:[0-9a-f]{64}$/.test(item.integrity)||expected.mode==="INSTRUMENTAL"&&item.kind==="LYRICS_TIMING")fail("MALFORMED_RESULT","unsupported result artifact");seen.add(item.storageRef);
    const bytes=await artifact({actorRef:expected.actor,aiRequestId:o.aiRequestId,computeJobId:o.computeJobId,storageRef:item.storageRef,integrity:item.integrity,maximumBytes:33554432});
    if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>33554432||(size+=bytes.length)>67108864||"sha256:"+createHash("sha256").update(bytes).digest("hex")!==item.integrity)fail("INTEGRITY_MISMATCH","result artifact content mismatch");
+   validateArtifactBytes420(item.kind,bytes);
   }
   return out;
  }
@@ -72,7 +74,7 @@ export function createComputeExecutionClient420({config,authority,projection,tra
   const out=await result(expected,o,{providerId:"420ai-compute-market",providerRevision:"hz-gca-3-v1:"+graph});
   if(!out.artifacts.some(x=>same(x,item)))fail("INTEGRITY_MISMATCH","artifact not in canonical result");
   const bytes=await artifact({actorRef:expected.actor,aiRequestId:o.aiRequestId,computeJobId:o.computeJobId,storageRef:item.storageRef,integrity:item.integrity,maximumBytes:33554432});
-  if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>33554432||"sha256:"+createHash("sha256").update(bytes).digest("hex")!==item.integrity)fail();return bytes;
+  if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>33554432||"sha256:"+createHash("sha256").update(bytes).digest("hex")!==item.integrity)fail();validateArtifactBytes420(item.kind,bytes);return bytes;
  }
  return Object.freeze({environment,discoverMusicGenerationCandidates,prepareSubmission,submitAuthorized,job,prepareCancellation,cancelAuthorized,result,resultArtifact});
 }

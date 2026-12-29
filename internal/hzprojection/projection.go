@@ -67,7 +67,13 @@ func (c Config) Verify(e Envelope,now time.Time)(Snapshot,error){
  if er!=nil||seq==0||strconv.FormatUint(seq,10)!=s.Sequence||s.SchemaVersion!=1||s.Role!=c.Role||s.ChainID!=c.ChainID||s.NetworkID!=c.NetworkID||s.ServiceID!=c.ServiceID||s.CanonicalAuthority||s.Checkpoint.Height>9007199254740991||s.Checkpoint.AsOf<0||!strings.HasPrefix(s.Checkpoint.Hash,"0x")||!hashRE.MatchString(s.Checkpoint.Hash)||!hashRE.MatchString(s.Commitment)||len(s.Commitment)!=64||s.IssuedAt>n+5000||s.ExpiresAt<=n||s.ExpiresAt-s.IssuedAt!=60000{return s,errUnavailable}
  if _,er=rows(s);er!=nil{return s,er};return s,nil
 }
-type Public struct{Catalog,Search,Explorer,Activities []json.RawMessage;Analytics json.RawMessage}
+type Public struct{
+ Catalog []json.RawMessage `json:"catalog"`
+ Search []json.RawMessage `json:"search"`
+ Explorer []json.RawMessage `json:"explorer"`
+ Activities []json.RawMessage `json:"activities"`
+ Analytics json.RawMessage `json:"analytics"`
+}
 type notice struct{ID,Type,ObjectID,Account string;At int64;RelatedID *string}
 type projectedRow struct{view,id string; data json.RawMessage}
 func rows(s Snapshot)([]projectedRow,error){
@@ -103,7 +109,7 @@ func Open(ctx context.Context,dsn string,c Config,key []byte)(*Store,error){
 }
 func(s *Store)Close()error{return s.db.Close()}
 func(s *Store) seal(e Envelope)([]byte,error){b,er:=json.Marshal(e);if er!=nil{return nil,er};n:=make([]byte,s.aead.NonceSize());if _,er=rand.Read(n);er!=nil{return nil,er};return s.aead.Seal(n,n,b,[]byte(s.namespace)),nil}
-func(s *Store) unseal(b []byte)(Envelope,error){var e Envelope;n:=s.aead.NonceSize();if len(b)<n{return e,errUnavailable};raw,er:=s.aead.Open(nil,b[:n],b[n:],[]byte(s.namespace));if er!=nil{return e,er};return e,decode(raw,&e)}
+func(s *Store) unseal(b []byte)(Envelope,error){var e Envelope;n:=s.aead.NonceSize();if len(b)<n{return e,errUnavailable};raw,er:=s.aead.Open(nil,b[:n],b[n:],[]byte(s.namespace));if er!=nil{return e,er};er=decode(raw,&e);return e,er}
 func(s *Store) Apply(ctx context.Context,e Envelope,v VerifyCheckpoint)(Snapshot,error){
  p,er:=s.cfg.Verify(e,time.Now());if er!=nil{return p,er};if er=v(ctx,p.Checkpoint);er!=nil{return p,er}
  items,er:=rows(p);if er!=nil{return p,er};sealed,er:=s.seal(e);if er!=nil{return p,er}

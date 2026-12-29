@@ -11,11 +11,16 @@ export async function createWorkspaceClient420({config,wallet,fetcher=fetch,now=
  const identity=await wallet.connect({chainId:config.chainId,networkId:config.networkId,serviceId:config.serviceId});
  if(!identity||![identity.account,identity.initialOwner,identity.recoveryAuthority,identity.owner].every(addr)||!hash(identity.salt)||!Number.isSafeInteger(identity.epoch)||identity.epoch<1)throw Error("Verified smart-account owner context required");
  const {account,initialOwner,recoveryAuthority,salt,epoch,owner}=identity;
+ const controller=new AbortController();
+ const ensureActive=()=>{if(controller.signal.aborted)throw Error("Wallet disconnected")};
+ const signal=()=>AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]);
  async function authorize(action,materialDigest,resourceRef){
+  ensureActive();
   const sessionDigest=await digest420(["420hz-http-owner-session-v1",config.chainId,config.networkId,config.serviceId,action,materialDigest,null]);
   const expiresAt=now()+120000;
   const message="0x"+await digest420(["420hz-owner-authorization-v1",config.chainId,config.networkId,config.serviceId,account,initialOwner,recoveryAuthority,salt,epoch,expiresAt,sessionDigest]);
   const signature=String(await wallet.signMessage({owner,message,operation:action,resourceRef,chainId:config.chainId})).toLowerCase();
+  ensureActive();
   if(!/^0x[0-9a-f]{130}$/.test(signature))throw Error("Wallet authorization unavailable");
   const proof={account,initialOwner,recoveryAuthority,salt,epoch,expiresAt,signature};
   return btoa(JSON.stringify({version:1,proof,identity:null})).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
@@ -29,8 +34,8 @@ export async function createWorkspaceClient420({config,wallet,fetcher=fetch,now=
   const bearer=await authorize(domain+":"+operation,materialDigest,resourceRef);
   const requestId=crypto.randomUUID();
   const body={schemaVersion:1,requestId,domain,operation,resourceRef,payload,actorRef:account,chainId:config.chainId,networkId:config.networkId,...(idempotencyKey?{idempotencyKey}:{}),...(expectedRevision?{expectedRevision}:{})};
-  const response=await fetcher(new URL("/v1/"+domain+"/"+operation,endpoint),{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+bearer},body:JSON.stringify(body),cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(30000)});
-  const result=await response.json();
+  const response=await fetcher(new URL("/v1/"+domain+"/"+operation,endpoint),{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+bearer},body:JSON.stringify(body),cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:signal()});
+  const result=await response.json();ensureActive();
   if(result.requestId!==requestId||result.schemaVersion!==1||result.source!=="420hz:"+domain||result.sourceVersion!=="1"||(!response.ok&&!(result.status==="FAILED"&&(result.data?.jobId||domain==="publication"&&result.data?.requestId)))||!["OK","ACCEPTED","PENDING","FAILED"].includes(result.status))throw Error(result.error??"Workspace request rejected");
   return result.data;
  }
@@ -40,10 +45,10 @@ export async function createWorkspaceClient420({config,wallet,fetcher=fetch,now=
   if(!op||op!=="media"&&range!==null||range!==null&&!/^bytes=\d{1,12}-\d{1,12}$/.test(range))throw Error("Invalid playback request");
   const digest=await digest420(["420hz-playback-request-v1",config.chainId,config.networkId,config.serviceId,method,path,range]);
   const bearer=await authorize("playback:"+op,digest,path);
-  const response=await fetcher(new URL(path,endpoint),{method,headers:{Authorization:"Bearer "+bearer,...(range?{Range:range}:{})},cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(30000)});
-  if(!response.ok)throw Error("Playback request rejected ("+response.status+")");return response;
+  const response=await fetcher(new URL(path,endpoint),{method,headers:{Authorization:"Bearer "+bearer,...(range?{Range:range}:{})},cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:signal()});
+  ensureActive();if(!response.ok)throw Error("Playback request rejected ("+response.status+")");return response;
  }
- return Object.freeze({account,call,playback});
+ return Object.freeze({account,call,playback,disconnect:()=>controller.abort()});
 }
 
 // Existing 420 Wallet EIP-1193 personal_sign approval path; server verifies

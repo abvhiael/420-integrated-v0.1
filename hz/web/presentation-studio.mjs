@@ -30,7 +30,7 @@ export function mountPresentation420(doc=document,{config=globalThis.HZ420_CONFI
  const audio=q("recordingPlayer");
  function clearAudio(){audio.pause();audio.removeAttribute("src");audio.load();audio.hidden=true;if(url)URL.revokeObjectURL(url);url=null}
  function closeLocal(){playerEpoch++;clearAudio();session=null;q("playerStop").disabled=true}
- function reset(){epoch++;api=null;awardPending.clear();closeLocal();q("royaltyInfo").replaceChildren();q("awardProof").value="";q("awardTarget").value="";for(const k of ["royaltyCreator","royaltyAsset"])q(k).value="";say("accountStatus","Wallet disconnected. Private account data cleared.");say("playerStatus","Wallet disconnected. Local playback stopped; an unclosed native session expires under service policy.");sync()}
+ function reset(){api?.disconnect?.();epoch++;api=null;awardPending.clear();closeLocal();q("royaltyInfo").replaceChildren();q("awardProof").value="";q("awardTarget").value="";for(const k of ["royaltyCreator","royaltyAsset"])q(k).value="";say("accountStatus","Wallet disconnected. Private account data cleared.");say("playerStatus","Wallet disconnected. Local playback stopped; an unclosed native session expires under service policy.");sync()}
  globalThis.addEventListener?.("hz:disconnect",reset);globalThis.addEventListener?.("pagehide",reset,{once:true});
  for(const e of ["accountsChanged","chainChanged","disconnect"])wallet?.on?.(e,()=>globalThis.dispatchEvent(new Event("hz:disconnect")));
  function currentBallot(){return season?.ballots?.find(b=>b.id===val("awardBallot"))}
@@ -46,10 +46,10 @@ export function mountPresentation420(doc=document,{config=globalThis.HZ420_CONFI
  }
  async function ownerCall(d,o,r,p={},opts={}){if(!api)throw Error("Connect verified Wallet first");const at=epoch,value=await api.call(d,o,r,p,opts);if(at!==epoch)throw stale();return value}
  async function connect(){if(ownerBusy||api)return;ownerBusy=true;sync();say("accountStatus","Checking Wallet ownership…");const at=epoch;try{
-  originFor(config);const connected=await createWorkspaceClient420({config,wallet,fetcher});if(at!==epoch)throw stale();
+  originFor(config);const connected=await createWorkspaceClient420({config,wallet,fetcher});if(at!==epoch){connected.disconnect();throw stale()}
   // Wallet context is not proof. Verify the exact account read before
   // enabling private actions or claiming that ownership is connected.
-  await connected.call("workspace","list",connected.account);if(at!==epoch)throw stale();api=connected;say("accountStatus","Verified Wallet connected: "+api.account);
+  await connected.call("workspace","list",connected.account);if(at!==epoch){connected.disconnect();throw stale()}api=connected;say("accountStatus","Verified Wallet connected: "+api.account);
  }catch(e){if(at===epoch)say("accountStatus",e.message)}finally{ownerBusy=false;sync()}}
  q("accountConnect").addEventListener("click",connect);q("walletButton").addEventListener("click",()=>{q("account").scrollIntoView();q(api?"accountDisconnect":"accountConnect").focus();if(!api)void connect()});
  q("accountDisconnect").addEventListener("click",()=>globalThis.dispatchEvent(new Event("hz:disconnect")));

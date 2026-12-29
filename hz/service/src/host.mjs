@@ -21,7 +21,10 @@ export const presentationRoutes=Object.freeze([["presentation","catalog",true,fa
 export const routeTable=routes;
 const workerNames=Object.freeze(["generationReconcile","playbackReconcile","projectionReconcile","retentionSweep"]);
 const sleepLimit=5000;
-async function deadline(fn){let timer;try{return await Promise.race([Promise.resolve().then(fn),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("DEPENDENCY_TIMEOUT")),sleepLimit)})])}finally{clearTimeout(timer)}}
+// Timed-out upstream work owns a slot until it settles; a stalled adapter
+// cannot create an unbounded detached background queue.
+let outstanding=0;
+async function deadline(fn){if(outstanding>=64)throw failure(503,"CAPACITY_EXCEEDED");outstanding++;let timer;const work=Promise.resolve().then(fn).finally(()=>{outstanding--});try{return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("DEPENDENCY_TIMEOUT")),sleepLimit)})])}finally{clearTimeout(timer)}}
 async function verifyDiscovery(config,b){
  const resolve=required(b.registry?.resolve,"registry.resolve");
  const expected=[{id:config.serviceId,commitment:config.commitment,version:1},...Object.values(config.dependencies)];
@@ -34,7 +37,7 @@ function json(res,status,body){res.writeHead(status,{"Content-Type":"application
 async function body(req){
  if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers["content-type"]??""))throw failure(415,"INVALID_ARGUMENT");
  let size=0,parts=[];for await(const chunk of req){size+=chunk.length;if(size>65536)throw failure(413,"INVALID_ARGUMENT");parts.push(chunk)}
- let value;try{value=JSON.parse(Buffer.concat(parts).toString("utf8"))}catch{throw failure(400,"INVALID_ARGUMENT")}
+ let value;try{value=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(parts)))}catch{throw failure(400,"INVALID_ARGUMENT")}
  if(!value||typeof value!=="object"||Array.isArray(value))throw failure(400,"INVALID_ARGUMENT");try{boundedJson420(value)}catch{throw failure(400,"INVALID_ARGUMENT")}return value;
 }
 function bearer(req){const m=/^Bearer ([A-Za-z0-9._~-]{1,2048})$/.exec(req.headers.authorization??"");if(!m)throw failure(401,"UNAUTHORIZED");return m[1]}

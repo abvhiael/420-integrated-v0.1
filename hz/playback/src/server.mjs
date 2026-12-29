@@ -50,7 +50,7 @@ export function createPlaybackServer420({authenticate,resolvePublished,loadSourc
           const release=ref(start[1]),recording=ref(start[2]),r=await resolve(release,recording,listener);
           const bytes=await loadSource(r.sourceRef,MAX_MEDIA);
           if(!Buffer.isBuffer(bytes)||!bytes.length||bytes.length>MAX_MEDIA||hash(bytes)!==r.sha256)reject(422,"media integrity mismatch");
-          try{validatePcmWave420(bytes)}catch{reject(422,"unsafe media structure")}
+          try{if(validatePcmWave420(bytes).durationMs!==r.durationMs)reject(422,"media duration mismatch")}catch{reject(422,"unsafe media structure")}
           if(!same(r,await resolve(release,recording,listener)))reject(403,"authority changed");
           id=randomBytes(32).toString("hex");
           await openAttestation({id,listener,release,recording});

@@ -7,7 +7,7 @@ export function boundedJson420(value,{maxDepth=24,maxNodes=8192,maxKeys=256}={})
   if(v===null||typeof v==="boolean"||typeof v==="string")return;
   if(typeof v==="number"){if(!Number.isFinite(v))invalid();return}
   if(!v||typeof v!=="object")invalid();
-  const keys=Object.keys(v);if(keys.length>maxKeys)invalid();
+  const keys=Object.keys(v);if(keys.length>(Array.isArray(v)?2048:maxKeys))invalid();
   for(const k of keys){if(k==="__proto__"||k==="constructor"||k==="prototype"||k.length>256)invalid();visit(v[k],d+1)}
  };visit(value,0);return value;
 }

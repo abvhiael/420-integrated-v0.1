@@ -1,0 +1,20 @@
+{
+  "id": "RUM-01-F01",
+  "classification": "pre-existing unrelated Backgammon budget finding",
+  "disposition": "deferred to Backgammon/shared publication budget maintenance; no waiver for future release qualification",
+  "runId": 52440645666,
+  "jobId": 162222566798,
+  "artifactId": 18111745975,
+  "workflowConclusion": "failure",
+  "error": "Error: BG-11 release growth exceeded: core/classics.js 722 > 395",
+  "unchangedSource": "bong-goggles/web/core/classics.js",
+  "unchangedSourceBlob": "50ac166560d2acbdce36bc80e702e392d3c0f73d",
+  "rummyPublication": {
+    "count": 203,
+    "compressed": 21197801,
+    "codeBytes": 41497,
+    "publicBuild": false
+  },
+  "fullStaticGate": "not passed; stopped at unrelated BG-11 check",
+  "rights": "production release remains on hold"
+}

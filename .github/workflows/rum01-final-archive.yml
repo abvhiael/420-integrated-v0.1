@@ -1,0 +1,45 @@
+name: RUM-01 final CI evidence archive and exact-scope readback
+on:
+  push:
+    branches: ['implementation/rum-01-artwork']
+    paths: ['qualification/rum01/archive-request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            /.github/workflows/
+            /qualification/rum01/
+            /docs/BONG-GOGGLES-ROADMAP.md
+            /docs/BONG-GOGGLES-CLASSICS-ROADMAP.md
+            /docs/games/classics/RUM-01-ARTWORK.md
+          sparse-checkout-cone-mode: false
+      - name: Archive original Rummy qualification receipt and validate exact PR triggers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 qualification/rum01/archive-final.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'RUM-01: archive exact CI qualification and seal closeout scope [skip ci]'
+          git fetch --no-tags origin main
+          git push origin HEAD:refs/heads/implementation/rum-01-artwork
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/rum01-scope" python3 qualification/rum01/verify-closeout.py
+      - name: Independently verify repository readback
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/implementation/rum-01-artwork
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/rum01-readback" python3 qualification/rum01/verify-closeout.py
+          echo 'Independent RUM-01 archive and exact-scope readback PASS'

@@ -1,0 +1,311 @@
+{
+  "actual": [
+    {
+      "path": ".github/workflows/auth-8-wallet-independent-social.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-0-12-classics-qualification.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-0-5-classic-rooms.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-1-cribbage-rules.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-2-cribbage-engine.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-3-cribbage-bots.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-4-cribbage-frontend.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-7-cribbage-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-1-8-public-target.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-2-3-labyrinth-bots.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-2-4-labyrinth-ui.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-2-6-labyrinth-social.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-2-7-labyrinth-final.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-4-chess-ui.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-6-chess-history.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-7-chess-adversarial.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-4-2-word-salad.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-4-4-2-browser.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/bg-backgammon-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bg-cribbage-catalogue-logos.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bong-goggles-games.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/bong-goggles-media.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/bong-goggles-web.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/bonggoggles-memory-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ce6-crazy-eights-release.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-4-1-checkers-board.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-4-2-checkers-players.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-5-1-checkers-creation.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-art-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-ui-qualification.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "events": [
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ]
+    },
+    {
+      "path": ".github/workflows/eu5-euchre-local.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/gf2-visual.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/gf7-lifecycle.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/go3-rules.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/hr10-production.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/rs10-production-authorization.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/rs2-rollin-stoned-artwork.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/rs3-rules.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/rs4-bots.yml",
+      "events": [
+        "pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/rs7-lifecycle.yml",
+      "events": [
+        "pull_request"
+      ]
+    }
+  ],
+  "unexpected": []
+}

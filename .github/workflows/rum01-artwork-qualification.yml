@@ -1,0 +1,126 @@
+name: RUM-01 artwork and frontend publication qualification
+on:
+  push:
+    branches: ['implementation/rum-01-artwork']
+    paths: ['qualification/rum01/qualification-request.json']
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+          sparse-checkout: |
+            bong-goggles/web
+            packages/tarabish
+            services/bong-goggles-account-social
+            .github/workflows
+            qualification/rum01
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source, artwork and dependency identity
+        run: |
+          set -euo pipefail
+          mkdir -p qualification-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 856d80c764eb7d7fe62df517eea7d79d9b6664ef
+          python3 - <<'PY'
+          import json, subprocess, pathlib
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          request=json.loads(pathlib.Path('qualification/rum01/qualification-request.json').read_text())
+          assert git('rev-parse','HEAD^')==request['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum01/qualification-request.json'
+          assert git('rev-parse','HEAD:bong-goggles/web/assets/games/rummy')=='79ba1cbdd4d2dfb938c746ee8dce863ca1a7d831'
+          assert git('rev-parse','HEAD:bong-goggles/web/package-lock.json')==git('rev-parse','856d80c764eb7d7fe62df517eea7d79d9b6664ef:bong-goggles/web/package-lock.json')
+          pathlib.Path('qualification-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('qualification-output/CHANGED-PATHS').write_text(git('diff','--name-only','856d80c764eb7d7fe62df517eea7d79d9b6664ef','HEAD')+'\n')
+          print('Exact requested checkout and original artwork/dependency identities verified')
+          PY
+          git ls-tree -r HEAD bong-goggles/web packages/tarabish services/bong-goggles-account-social > qualification-output/WEB-SOURCE-BLOBS
+          node --version | tee qualification-output/NODE
+      - name: Install locked frontend dependencies
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node -e "const v=JSON.parse(require('node:fs').readFileSync('node_modules/sharp/package.json','utf8')).version;if(v!=='0.35.6')throw Error(v);console.log(v)" | tee ../../qualification-output/SHARP
+      - name: Focused Rummy artwork and affected catalogue regression
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='RUM-01 published output verifier rejects mutation' test/rummy-art.test.js | tee ../../qualification-output/artwork-tests.log
+          node --test --test-name-pattern='Catalogue games use their own approved catalogue artwork|Catalogue housekeeping' test/classics-menu.test.js | tee ../../qualification-output/catalogue-tests.log
+      - name: Complete frontend build and static publication verification
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm run build | tee ../../qualification-output/build.log
+          node scripts/qualify-web.mjs | tee ../../qualification-output/publication.log
+          node --input-type=module - <<'JS'
+          import {verifyPublishedRummyArt} from './scripts/rummy-art-publish.mjs';
+          import {writeFile} from 'node:fs/promises';
+          const result=await verifyPublishedRummyArt(process.cwd(),process.cwd()+'/dist');
+          await writeFile('../../qualification-output/rummy-inventory.json',JSON.stringify({source:result.source,published:result.published,publicBuild:result.publicBuild},null,2)+'\n');
+          JS
+      - name: Classify exact prospective PR and main push triggers
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          base='856d80c764eb7d7fe62df517eea7d79d9b6664ef'
+          changed=set(git('diff','--name-only',base,'HEAD').splitlines())
+          changed.update(['docs/BONG-GOGGLES-CLASSICS-ROADMAP.md','docs/BONG-GOGGLES-ROADMAP.md','qualification/rum01/FINAL.json','qualification/rum01/CI-SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in changed):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in changed):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered,'jobs':list(d.get('jobs',{}))})
+          pathlib.Path('qualification-output/PR-TRIGGER-INVENTORY.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd qualification-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum01-exact-source-qualification
+          path: qualification-output/
+          retention-days: 30

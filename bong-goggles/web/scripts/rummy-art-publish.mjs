@@ -38,7 +38,7 @@ export async function publishVerifiedRummyRuntime(root,out,records,{publicBuild=
   const b=await readFile(resolve(root,manifest.root,n));assert.equal(hash('sha256',b),r.sha256,n+' source changed during publication');assert.equal(blob(b),manifest.assets[n].blob,n+' source Git identity');
   const data=backOptions.has(n)?await png(b).resize(300,420,{fit:'fill'}).png().toBuffer():b;
   const meta=await png(data).metadata();if(backOptions.has(n)){assert.deepEqual([meta.width,meta.height],manifest.cardDimensions,n+' normalized back');assert.ok(meta.hasAlpha);const raw=await png(data).ensureAlpha().raw().toBuffer();for(const [x,y] of [[0,0],[299,0],[0,419],[299,419]])assert.equal(raw[(y*300+x)*4+3],0,n+' normalized back corner');}
-  const target=resolve(out,manifest.root,n);if(!verifyOnly){await mkdir(dirname(target),{recursive:true});await writeFile(target,data);}assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});
+  const target=resolve(out,manifest.root,n);if(!verifyOnly){await mkdir(dirname(target),{recursive:true});await writeFile(target,data);}assert.ok((await readFile(target)).equals(data),n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});
  }
  assert.deepEqual((await walk(resolve(out,manifest.root))).sort(),publicBuild?['rummy-logo.png']:[...runtime].sort(),'Rummy publication allowlist');return published;
 }

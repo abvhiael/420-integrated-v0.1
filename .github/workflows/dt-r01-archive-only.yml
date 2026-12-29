@@ -1,0 +1,62 @@
+name: DT-R01 original inventory evidence archive
+on:
+  push:
+    branches: [dt-r01-inventory-only]
+    paths: ['dt-r01-archive.request']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/doobtube-dt-r01-baseline
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/doobtube/
+            /qualification/doobtube-dt-r01/
+      - name: Recover and validate original qualified evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "fcadc0d835dd749f70ff5acb2e5cb07125293c8d"
+          mkdir -p qualification/doobtube-dt-r01
+          cd qualification/doobtube-dt-r01
+          gh api "repos/$REPO/actions/artifacts/18116959877/zip" > inventory-original.zip
+          printf '%s  %s\n' f7450150239a85cb597b7bfa9742cce4062243831f407c67fcf5897c3164ec09 inventory-original.zip | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,pathlib
+          z=zipfile.ZipFile('inventory-original.zip')
+          assert set(z.namelist())=={'SHA256SUMS','receipt.json','source-inventory.json'}
+          z.extractall('.')
+          PY
+          sha256sum -c SHA256SUMS
+          test "$(python3 -c 'import json;print(json.load(open("receipt.json"))["source_sha"])')" = "fcadc0d835dd749f70ff5acb2e5cb07125293c8d"
+          gh api "repos/$REPO/actions/jobs/162282319016/logs" > job.log
+          grep -F 'Inventoried 46 tracked application files and 68 reverse-reference candidates' job.log
+          gh api "repos/$REPO/actions/runs/52458771126" > run-receipt.json
+          gh api "repos/$REPO/actions/artifacts/18116959877" > artifact-receipt.json
+          python3 - <<'PY'
+          import json
+          run=json.load(open('run-receipt.json'))
+          artifact=json.load(open('artifact-receipt.json'))
+          assert run['conclusion']=='success'
+          assert run['head_sha']=='9c75c9788ec839a41aadb0166b3d7da172cd342e'
+          assert artifact['digest']=='sha256:f7450150239a85cb597b7bfa9742cce4062243831f407c67fcf5897c3164ec09'
+          PY
+          sha256sum inventory-original.zip source-inventory.json receipt.json SHA256SUMS job.log run-receipt.json artifact-receipt.json > ARCHIVE-SHA256SUMS
+          sha256sum -c ARCHIVE-SHA256SUMS
+      - name: Permanently retain original archive without requalification
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/doobtube-dt-r01
+          git diff --cached --stat
+          git commit -m 'DT-R01 retain original inventory evidence [skip ci]'
+          git push origin HEAD:refs/heads/audit/doobtube-dt-r01-baseline

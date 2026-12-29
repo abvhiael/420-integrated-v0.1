@@ -176,6 +176,9 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   awardNow=voteEnd+1;await change("ballot","ballot","CLOSED");await change("season","season","VOTING_CLOSED");await manage("finalize","ballot",{resultId:"result"});await change("season","season","FINALIZED");await change("season","season","ARCHIVED");
   await page.locator("#awardArchive").click();await page.waitForFunction(()=>document.querySelector("#awardHistory").textContent.includes("Result result"));console.log("R16 browser nomination, vote, duplicate denial and immutable award archive assertions passed");
   await page.locator("#accountDisconnect").click();
+  await page.locator("#startGenerateButton").click();await page.locator("#workspacePanel").waitFor({state:"visible"});
+  await page.locator("#workspaceDisconnect").click();assert.equal(await page.locator("#workspacePanel").isHidden(),true);
+  console.log("R16 retained Studio entry, verified owner connection and shared disconnection passed");
   assert.deepEqual(errors,[]);await context.close();await browser.close();browser=null;
   await finalize();assert.equal((await fetch(indexerOrigin+"/test/catchup",{method:"POST"})).status,204);await r1.reconcileCrossService({surfaces});
   for(const [name,engine,width,height] of [["firefox",firefox,820,1180],["webkit",webkit,390,844]]){

@@ -1,0 +1,84 @@
+name: DT-R02 supplementary ABI reconciliation and chain replay
+on:
+  push:
+    branches: [dt-r02-authority-only]
+    paths: [dt-r02-supplement.request]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  descriptor-abi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08666697fe44f64e6ea3d7f2ac12556027bb3479
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /contracts/src/
+            /contracts/config/
+            /wallet/deployment-inventory.json
+            /docs/420-MEDIA-PAY-COMPUTE.md
+            /scripts/doobtube/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original archive and compile only additional descriptor roots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EXPECTED_SHA: 08666697fe44f64e6ea3d7f2ac12556027bb3479
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$RUNNER_TEMP/dt-r02-supplement"
+          gh api "repos/$REPO/actions/artifacts/18120561687/zip" > "$RUNNER_TEMP/original-abi.zip"
+          printf '%s  %s\n' aa4c596f7f6eaf71a0874191bbddadee497c2420e679e9f7a850876a25fcfbf9 "$RUNNER_TEMP/original-abi.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/original-abi.zip" compiled-abi.json > "$RUNNER_TEMP/original-abi.json"
+          npm install --prefix "$RUNNER_TEMP/dt-r02-solc" --ignore-scripts --no-audit --no-fund --no-save solc@0.8.24 js-sha3@0.9.3
+          node scripts/doobtube/contract-abi-supplement.cjs "$RUNNER_TEMP/dt-r02-solc/node_modules/solc" "$RUNNER_TEMP/dt-r02-solc/node_modules/js-sha3" "$RUNNER_TEMP/original-abi.json" "$RUNNER_TEMP/dt-r02-supplement/descriptor-abi.json" | tee "$RUNNER_TEMP/dt-r02-supplement/summary.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-descriptor-abi
+          path: ${{ runner.temp }}/dt-r02-supplement/
+          if-no-files-found: error
+          retention-days: 7
+  cross-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08666697fe44f64e6ea3d7f2ac12556027bb3479
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /contracts/src/
+            /contracts/test/EntryPoint420.t.sol
+            /contracts/test/SmartAccountSignature420.t.sol
+            /contracts/test/RegistryIdentityNames420.t.sol
+            /contracts/test/MediaPhase1PayCompute420.t.sol
+            /scripts/doobtube/
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Run only new cross-chain signature rejection scenario
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "08666697fe44f64e6ea3d7f2ac12556027bb3479"
+          mkdir -p "$RUNNER_TEMP/dt-r02-chain"
+          python3 scripts/doobtube/isolated-contract-tests.py "$RUNNER_TEMP/dt-r02-chain-foundry"
+          cp scripts/doobtube/authority-cross-chain.t.sol "$RUNNER_TEMP/dt-r02-chain-foundry/test/"
+          cd "$RUNNER_TEMP/dt-r02-chain-foundry"
+          forge --version | tee "$RUNNER_TEMP/dt-r02-chain/toolchain.log"
+          forge test --match-contract DoobTubeCrossChainAuthorityTest --match-test '^testDoobTubeCrossChainSignedOperationDenied$' -vv | tee "$RUNNER_TEMP/dt-r02-chain/forge.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-cross-chain
+          path: ${{ runner.temp }}/dt-r02-chain/
+          if-no-files-found: error
+          retention-days: 7

@@ -21,5 +21,6 @@
     "Authority-bearing HTTP writes remain disabled without a qualified auth/session gateway.",
     "To enable public native reads, configure a verified signed descriptor, pinned public key and independently pinned service origins/IPs. See docs/doobtube/DT-R03-NATIVE-TRANSPORT.md."
   ],
-  "nativeDiscovery": {}
+  "nativeDiscovery": {},
+  "authEdge": false
 }

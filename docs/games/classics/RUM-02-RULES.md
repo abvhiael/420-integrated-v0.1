@@ -1,16 +1,15 @@
-# RUM-02 — Rules specification and canonical game model (ACTIVE)
+# RUM-02 — Rules specification and canonical game model (QUALIFIED; closure effective on merge)
 
-Predecessor RUM-01 is closed at merge `8ab0457d4726090a36b3b0844dfb96727c871586`; [closure receipt](../../../qualification/rum01/CLOSURE.json). Rummy remains planned, without a public play route.
+The immutable v1.0.0 [rules profile](rummy/v1/profile.json), [state and command contract](rummy/v1/contract.json), [shared JSON fixtures](rummy/v1/fixtures.json) and [player-facing rules](rummy/v1/README.md) form the canonical specification for both JavaScript and Go. The executable fixture oracle is `rummy/v1/validate.mjs`. [Qualification receipt](rummy/v1/qualification.json) pins the exact source files.
 
-## Scope
+## Accepted scope
 
-- Freeze versioned Straight/Basic Rummy rules and determine optional Joker Rummy variation, including 2–4 player configurations, dealing, dealer rotation, draw/discard, valid sets/runs and layoffs, ace handling, scoring, going out, going rummy, blocked hands, stock recycling, tie resolution and match completion.
-- Specify canonical card identifiers, commands, state transitions, private/public/seat-specific projections, timeout and abandonment policy, and deterministic shared JSON qualification fixtures for JavaScript and Go.
-- Preserve mandatory avatar selection (25 choices), six registered card back assets, four table colours, wallet-free local play, and customization documented in Rules and implemented in gameplay. Cosmetics must not affect scoring or authority.
-- Record the proposed match lengths, initial hand sizes, scoring targets and joker behaviour as design proposals until frozen in the rules profile.
-- No gameplay implementation or release activation in RUM-02. Retain RUM-01-F01 and artwork rights hold as separately tracked release findings; do not expand rules qualification into unrelated remediation.
-- Scope CI to affected rules/model/fixture validation only; archive exact-source evidence and merge before closure.
+Classic 52-card and optional 54-card Joker Rummy; 2–4 players; clockwise deal and dealer rotation; canonical card IDs and order; sets, runs, layoffs, permanent explicit joker assignments; single draw and protected discard; going out and doubled going-rummy award; blocked-hand zero scoring; finite stock and turn caps; fixed-hand and point-target match completion with tied co-winners; command/revision/idempotency contracts; private/public/seat projections; authority-only shuffle, timer priority, abandonment and authenticated reconnection.
 
-## Acceptance
+All 25 selectable avatars, six card backs and four felt colours are mandatory, with local cosmetic persistence and independent presentation preferences. Wallet-free local play and an authenticated online mode remain architectural requirements. No gameplay route or release is activated.
 
-OPEN: complete machine-readable rules profile, command contracts, shared JSON fixture coverage, readable rules documentation, validation evidence and formal merge/acceptance reconciliation.
+## Qualification
+
+Initial 71 specification vectors passed. Corrected deadline priority and command boundary cases expanded the fixture set to 81; all 81 passed an independent connector-runtime oracle using committed JSON at the qualified source SHA. All 89 artwork identities and three README references matched. Standalone Node entrypoint and broad repository documentation CI were not executed; the local sandbox cannot retrieve GitHub files directly, and the committed fixtures were instead fetched through the authorized connector. No application test was needed. Production engine implementation, full-state command traces and JavaScript/Go parity belong to RUM-03.
+
+RUM-01-F01 and the documented celebrity-artwork rights hold remain recorded. RUM-02 is a specification freeze, not an authorization to release the game.

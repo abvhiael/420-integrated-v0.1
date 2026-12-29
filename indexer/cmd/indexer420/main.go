@@ -1,6 +1,7 @@
 package main
 
 import (
+ "github.com/420integrated/420-integrated/internal/hzprojection"
 	"context"
 	"encoding/json"
 	"errors"
@@ -168,9 +169,20 @@ func run() error {
  if sciencePath := os.Getenv("INDEXER_EXTERNAL_SCIENCE_SNAPSHOT_PATH"); sciencePath != "" {
 		backend.WithScienceReader(api.ScienceSnapshotReader{Path: sciencePath})
 	}
-	server := &http.Server{
+ mux:=http.NewServeMux()
+ mux.Handle("/",api.NewServer(backend).Handler())
+ if origin:=os.Getenv("HZ_CREATIVE_INDEXER_ORIGIN");origin!=""{
+  c,e:=hzprojection.ConfigFromEnv("public",420,os.Getenv);if e!=nil{return fmt.Errorf("invalid HZ projection configuration: %w",e)}
+  source,e:=hzprojection.Fetch(origin,"/internal/420hz/projection/public",os.Getenv("HZ_PROJECTION_READ_CREDENTIAL"));if e!=nil{return e}
+  mux.Handle("/v1/420hz/",hzprojection.IndexerHandler(c,source,func(ctx context.Context,cp hzprojection.Checkpoint)error{
+   h,e:=backend.Health();if e!=nil||h.ChainID!=420||h.State!="HEALTHY"||h.FinalizedHeight<cp.Height{return errors.New("HZ checkpoint unavailable")}
+   b,ok,e:=backend.Block(cp.Height);if e!=nil||!ok||b.Hash!=cp.Hash||string(b.Finality)!="FINALIZED"{return errors.New("HZ checkpoint mismatch")}
+   g,ok,e:=backend.Block(0);if e!=nil||!ok||g.Hash!=expectedGenesisHash{return errors.New("HZ genesis mismatch")};return nil
+  }))
+ }
+ 	server := &http.Server{
 		Addr:              httpAddr,
-		Handler:           api.NewServer(backend).Handler(),
+		Handler:           mux,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

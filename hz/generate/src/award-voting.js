@@ -69,7 +69,9 @@ export class AwardVoting420 {
   const max=Math.max(0,...count.values());let winners=[...count].filter(([,n])=>n===max&&n>0).map(([id])=>id).sort();
   if(r.winnerMode==="MIN_SHARE_BPS"&&max*10000<r.winnerValue*cast.length)winners=[];
   if(winners.length>1){if(r.tieMode==="NO_WINNER")winners=[];if(r.tieMode==="RUNOFF_REQUIRED")throw Error("RUNOFF_REQUIRED");}
-  const result=this.domain.result("admin",{id:resultId,ballotId,winnerTargetIds:winners,resultCommitment:sha([ballotId,cast.map(x=>x.id).sort(),winners,b.policyCommitment]),finalizedAt:at});
+  const tally={validVotes:cast.length,abstentions:votes.length-cast.length,counts:[...count].sort(([a],[b])=>a.localeCompare(b)).map(([targetId,total])=>({targetId,total})),candidateSetCommitment:b.candidateSetCommitment};
+  const resultCommitment=this.resultVersion===2?sha(["2",ballotId,b.policyCommitment,tally,winners,votes.map(x=>[x.id,x.targetId]).sort(([a],[b])=>a.localeCompare(b))]):sha([ballotId,cast.map(x=>x.id).sort(),winners,b.policyCommitment]);
+  const result=this.domain.result("admin",{id:resultId,ballotId,winnerTargetIds:winners,resultCommitment,finalizedAt:at,...(this.resultVersion===2?{tally}: {})});
   this.domain.change("admin","ballot",ballotId,"FINALIZED");return result;
  }
 }

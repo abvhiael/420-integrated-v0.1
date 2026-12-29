@@ -239,7 +239,7 @@ function makeDomains(state,ctx,surfaces,deps){
  // settlement authority remains a separate external-effect boundary (HZ-R14).
  let prizes=null;
  if(deps.prizeAuthorities||deps.awardAuthority){
-  const a=deps.prizeAuthorities??{authorize:(actor)=>actor==="admin",source:()=>null,compliance:()=>({eligible:false})};
+  const a=deps.awardAuthority?{authorize:(actor)=>actor==="admin",source:()=>null,compliance:()=>({eligible:false})}:deps.prizeAuthorities;
   prizes=hydrate(new AwardPrizes420({domain:awardDomain,authorize:fn(a,"authorize"),source:fn(a,"source"),compliance:fn(a,"compliance"),pay:()=>fail(503,"EXTERNAL_SETTLEMENT_REQUIRES_QUALIFIED_AUTHORITY")}),state.prizes,fields.prizes);
  }
  const providers=new Map();

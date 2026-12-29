@@ -1,19 +1,19 @@
 // Repository-owned awards orchestration. Authority methods are supplied only by
 // the hash-pinned production binding; every answer is bound to its exact claim.
 import {digest420} from "../../generate/src/schema.js";
-import {AwardPrizes420} from "../../generate/src/award-prizes.js";
 const fail=(code,status=409)=>{throw Object.assign(Error(code),{code,status})};
 const ref=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$/.test(x);
 const hash=x=>typeof x==="string"&&/^0x[0-9a-f]{64}$/.test(x)&&!/^0x0+$/.test(x);
 const clone=structuredClone;
-const exact=(o,keys)=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,request}){
  const d=awards.domain;
+ // Only request-scoped, validated receipts may produce positive decisions.
+ awards.verifyJury=()=>({eligible:false});awards.verifyIdentity=()=>({eligible:false});awards.resultVersion=2;
  const now=()=>{const n=clock();if(!Number.isSafeInteger(n)||n<0)fail("INVALID_CLOCK",503);return n};
  async function decision(method,claim){
   const issued=now(),material={audience:"420hz-awards",...claim,at:issued,requestCommitment:request.materialDigest};
   const receipt=await authority[method](Object.freeze(clone(material)));
-  if(!receipt||receipt.claimCommitment!==digest420(material)||receipt.finality!=="FINALIZED"||!hash(receipt.sourceCheckpoint)||!Number.isSafeInteger(receipt.expiresAt)||receipt.expiresAt<=now()||receipt.verified!==true)fail("AWARD_AUTHORITY_UNVERIFIED",503);
+  if(!receipt||receipt.claimCommitment!==digest420(material)||receipt.finality!=="FINALIZED"||!hash(receipt.sourceCheckpoint)||!Number.isSafeInteger(receipt.expiresAt)||receipt.expiresAt<=now()||receipt.expiresAt>issued+120000||receipt.verified!==true)fail("AWARD_AUTHORITY_UNVERIFIED",503);
   return receipt;
  }
  async function authorize(context,action,resource,args){
@@ -58,6 +58,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
   async nominate(context,args){
    return scoped(context,"nominate",args.categoryId,args,async permission=>{
     const c=category(args.categoryId),rules=d.get(d.policies,c.policyId).rules,source=await sources(c,[args.targetId]);
+    if(now()>=season(c.seasonId).nominationEnd)fail("NOMINATIONS_CLOSED");
     const abuse=await decision("abuse",{action:"NOMINATE",actor:context.account,categoryId:c.id,targetId:args.targetId,policyCommitment:c.policyCommitment});
     let support=null;
     if(rules.nominationMode==="COMMUNITY_THRESHOLD"){
@@ -65,7 +66,8 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
      if(!Number.isSafeInteger(r.count)||r.count<0||r.publicOnly!==true)fail("THRESHOLD_UNVERIFIED",503);support=r.count;
     }
     const cur=Object.freeze({...context,curatorAuthorized:permission.curatorAuthorized===true});
-    return withAdapters({source,authorize:(x,a)=>x===cur&&a==="nominate",verifyAbuse:()=>abuse.allowed===true,publicSupport:()=>support},()=>awards.nominate(cur,{...args,at:now()}));
+    const at=now();if(at>=season(c.seasonId).nominationEnd)fail("NOMINATIONS_CLOSED");
+    return withAdapters({source,authorize:(x,a)=>x===cur&&a==="nominate",verifyAbuse:()=>abuse.allowed===true,publicSupport:()=>support},()=>awards.nominate(cur,{...args,at}));
    });
   },
   async vote(context,args){
@@ -79,7 +81,8 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
      if(r.eligible!==true||r.revoked!==false||r.ballotScoped!==true||!ref(r.voterKey))fail("ELIGIBILITY_INVALID",403);
      proof={eligible:true,ballotId:b.id,policyCommitment:b.policyCommitment,audience:"420hz-awards",expiresAt:r.expiresAt,revoked:false,nullifier:r.voterKey,memberKey:r.voterKey};
     }
-    return withAdapters({verifyAbuse:()=>abuse.allowed===true,verifyIdentity:()=>proof,verifyJury:()=>proof},()=>awards.vote(context,{...args,at:now()}));
+    const at=now();if(at>=season(b.seasonId).votingEnd)fail("VOTE_CLOSED");
+    return withAdapters({verifyAbuse:()=>abuse.allowed===true,verifyIdentity:()=>proof,verifyJury:()=>proof},()=>awards.vote(context,{...args,at}));
    });
   },
   async manage(context,{command,resourceRef,args}){
@@ -91,6 +94,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
     if(!Object.hasOwn(keys,command)||Object.keys(args).some(k=>!keys[command].includes(k)))fail("INVALID_ARGUMENT",400);
     if(["program","policy","season","category"].includes(command)){
      if(command==="season"&&(!Number.isSafeInteger(args.nominationStart)||args.nominationStart<at))fail("INVALID_WINDOWS");
+     if(command==="policy"){const r=args.rules;if(!r||typeof r!=="object"||Array.isArray(r)||Object.keys(r).some(k=>!["nominationMode","selfNomination","maxNominationsPerNominator","voterEligibility","quorumMode","quorumValue","winnerMode","winnerValue","tieMode","allowAbstain","releaseStart","releaseEnd","aiClasses","thresholdValue","thresholdType","eligibleElectorate"].includes(k)))fail("INVALID_POLICY",400);if(r.releaseStart!==undefined||r.releaseEnd!==undefined){if(!Number.isSafeInteger(r.releaseStart)||!Number.isSafeInteger(r.releaseEnd)||r.releaseStart<0||r.releaseStart>r.releaseEnd)fail("INVALID_POLICY",400)}if(r.quorumMode==="MIN_PARTICIPATION_BPS"&&(!Number.isSafeInteger(r.eligibleElectorate)||r.eligibleElectorate<1))fail("INVALID_POLICY",400);if(r.aiClasses!==undefined&&(!Array.isArray(r.aiClasses)||!r.aiClasses.length||r.aiClasses.some(x=>!ref(x))))fail("INVALID_POLICY",400)}
      const x=d[command]("admin",{...args,id:resourceRef});
      if(command==="category"){const duplicate=[...d.categories.values()].filter(c=>c.seasonId===x.seasonId&&c.key===x.key);if(duplicate.length!==1)fail("CATEGORY_EXISTS");awards.policy(x.id)}
      return x;
@@ -108,15 +112,16 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
     if(command==="plan"){
      const result=d.get(d.results,args.resultId),schedule=prizes.schedules.get(args.scheduleId);if(!schedule)fail("NOT_FOUND",404);
      const plan=prizes.plan("admin",{id:resourceRef,...args,recipients:[...result.winnerTargetIds].sort()});
-     // Stable reservation key is independent of request and plan IDs. The
-     // approved canonical funding authority must atomically deduplicate it.
+     // The plan is committed before any external reservation or transfer. Each
+     // canonical beneficiary is independently resolved against the frozen result.
      if(plan.totalMinor>0){
-      const claim={reservationKey:digest420([schedule.commitment,result.resultCommitment]),sourceRef:plan.sourceRef,currency:plan.currency,amountMinor:plan.totalMinor,scheduleCommitment:schedule.commitment,resultCommitment:result.resultCommitment};
-      const r=await decision("reserve",claim);
-      if(r.reserved!==true||!ref(r.reservationRef))fail("FUNDING_NOT_RESERVED",503);
-      prizes.reserve.set(plan.id,{...claim,reservationRef:r.reservationRef});
+      const c=category(result.categoryId),source=await sources(c,result.winnerTargetIds);
+      const stored=prizes.records.get(plan.id);
+      for(const t of stored.transfers){const item=source(c.targetType,t.recipient);if(!ref(item?.beneficiaryRef)||item.rightsBlocked||item.deleted||item.visibility!=="PUBLIC")fail("PRIZE_BENEFICIARY_UNVERIFIED",503);t.beneficiaryRef=item.beneficiaryRef}
+      stored.status="AWAITING_RESERVATION";
+      return {id:stored.id,resultId:stored.resultId,currency:stored.currency,totalMinor:stored.totalMinor,status:stored.status};
      }
-     return plan;
+     return {id:plan.id,resultId:plan.resultId,currency:plan.currency,totalMinor:plan.totalMinor,status:plan.status};
     }
     fail("INVALID_ARGUMENT",400);
    });
@@ -125,21 +130,33 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
    await authorize(context,"settlePrize",id,{});
    if(!prizes)fail("PRIZE_AUTHORITY_REQUIRED",503);
    const r=prizes.records.get(id);if(!r)fail("NOT_FOUND",404);if(r.status==="ZERO_PRIZE"||r.status==="SETTLED")return prizes.publicAccounting(id);
-   const reservation=prizes.reserve.get(id),schedule=prizes.schedules.get(r.scheduleId),result=d.get(d.results,r.resultId);
-   if(!reservation||schedule.commitment!==r.scheduleCommitment||result.resultCommitment!==r.resultCommitment||reservation.amountMinor!==r.totalMinor)fail("FUNDING_NOT_RESERVED",503);
+   let reservation=prizes.reserve.get(id);const schedule=prizes.schedules.get(r.scheduleId),result=d.get(d.results,r.resultId);
+   if(!schedule||schedule.commitment!==r.scheduleCommitment||result.resultCommitment!==r.resultCommitment||r.transfers.some(t=>!ref(t.beneficiaryRef)))fail("COMMITMENT_DRIFT",503);
+   if(!reservation){
+    const claim={reservationKey:digest420([schedule.commitment,result.resultCommitment]),sourceRef:r.sourceRef,currency:r.currency,amountMinor:r.totalMinor,scheduleCommitment:schedule.commitment,resultCommitment:result.resultCommitment,transfersCommitment:digest420(r.transfers)};
+    const verified=await decision("reserve",claim);
+    if(verified.reserved!==true||verified.atomicIdempotency!==true||!ref(verified.reservationRef))fail("FUNDING_NOT_RESERVED",503);
+    reservation={...claim,reservationRef:verified.reservationRef};prizes.reserve.set(id,reservation);
+    // Persist the canonical reservation before initiating any Pay effect.
+    r.status="RESERVED";return prizes.publicAccounting(id);
+   }
+   if(reservation.amountMinor!==r.totalMinor||reservation.transfersCommitment!==digest420(r.transfers))fail("FUNDING_NOT_RESERVED",503);
    const done=new Map((r.outcomes??[]).map(x=>[x.transferKey,x]));
    for(const t of r.transfers){
     if(done.get(t.transferKey)?.status==="SETTLED")continue;
     if(t.amountMinor===0){done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:0,status:"SETTLED"});continue}
-    const claim={transferKey:t.transferKey,recipient:t.recipient,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment};
+    const claim={transferKey:t.transferKey,recipient:t.recipient,beneficiaryRef:t.beneficiaryRef,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment};
     let receipt=await decision("observePayment",claim);
+    if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     if(receipt.status==="ABSENT"){
      const permission=await decision("funding",{...claim,action:"SETTLE"});
      if(permission.allowed!==true){done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"BLOCKED"});continue}
      // The canonical Pay adapter must make the exact stable transferKey
      // idempotent. Never retry an ambiguous or pending observation as absent.
-     await decision("submitPayment",claim);
+     const submitted=await decision("submitPayment",claim);
+     if(submitted.atomicIdempotency!==true||submitted.transferCommitment!==digest420(claim)||!["ACCEPTED","PENDING","CONFIRMED"].includes(submitted.status))fail("PAYMENT_UNVERIFIED",503);
      receipt=await decision("observePayment",claim);
+     if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     }
     if(receipt.status==="CONFIRMED"&&ref(receipt.paymentRef)&&receipt.transferCommitment===digest420(claim))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"SETTLED",confirmationRef:receipt.paymentRef});
     else if(["PENDING","ABSENT","FAILED"].includes(receipt.status))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:receipt.status});

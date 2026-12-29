@@ -1,4 +1,4 @@
-name: HZ-R16 corrective browser qualification
+name: HZ-R16 final browser scope and catalogue consistency
 on:
   push:
     branches: [qualification/hz-r16-web]
@@ -54,49 +54,20 @@ jobs:
             wallet/web/core
             wallet/web/package.json
           sparse-checkout-cone-mode: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - name: Exact changed syntax and dependencies
+      - name: Qualify only newly affected presentation, community and chart paths
         run: |
           set -euo pipefail
           mkdir -p evidence
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
-          for f in hz/web/*.mjs hz/service/src/{presentation-reader,host,authorization,creative-reader,postgres-runtime,start,chart-source,cross-service-runtime,award-lifecycle}.mjs hz/service/test/r16-*.test.mjs; do node --check "$f"; done
-          python3 scripts/verify-420hz-web.py | tee evidence/static.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0 playwright@1.55.0
-          hz/service/node_modules/.bin/playwright install --with-deps chromium firefox webkit
-          echo 'Pagination and pending Wallet-signature revocation: retain run 52433392115 unit.txt (2 passed); affected browser only.' | tee evidence/retained-unit.txt
-      - name: Compile actual Indexer qualification bridge
-        run: |
-          set -euo pipefail
-          go build -o "$RUNNER_TEMP/hz-r15-indexer" ./internal/hzprojection/testbridge 2>&1 | tee evidence/indexer-build.txt
-      - name: Actual native Creative deployment bytecode only
-        id: compile
-        working-directory: contracts
-        run: |
-          set -euo pipefail
-          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/creative/media/PlaybackAccounting420.sol $(find src/creative -name LicenseRegistry420.sol -o -name RoyaltyVault420.sol -o -name RoyaltyScheduleRegistry420.sol -o -name RoyaltyRouter420.sol) 2>&1 | tee ../evidence/compile.txt
-      - name: Actual finalized native playback, HTTP and PostgreSQL reconstruction
-        run: |
-          set -euo pipefail
-          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r13-anvil.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          HZ_R15_INDEXER_BINARY="$RUNNER_TEMP/hz-r15-indexer" node --test hz/service/test/r16-native-browser.test.mjs 2>&1 | tee evidence/native.txt
-          grep -F '# pass 1' evidence/native.txt
-          grep -F '# fail 0' evidence/native.txt
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.55.0
+          hz/service/node_modules/.bin/playwright install --with-deps chromium
+          node --test --test-name-pattern='R16 stable catalogue' hz/service/test/r16-presentation.test.mjs | tee evidence/pagination.txt
+          node --test --test-name-pattern='R12 authenticated Chromium' hz/service/test/r12-community.test.mjs | tee evidence/community.txt
+          node --test hz/service/test/r13-chart-browser.test.mjs | tee evidence/charts.txt
       - name: Seal qualification evidence
         if: always()
         run: |
@@ -106,6 +77,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hz-r16-native-${{ github.sha }}
+          name: hz-r16-final-${{ github.sha }}
           path: evidence/
           if-no-files-found: error

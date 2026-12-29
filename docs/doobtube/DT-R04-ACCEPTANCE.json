@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r04-acceptance-v1",
   "milestone": "DT-R04",
-  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "baseline": "06d009ed54363f357c007200f9819ace4d52afbb",
   "qualified_final": "c499e10503749e998026f75387edc52aa51942bd",
   "source_candidates": [
@@ -90,7 +90,7 @@
   },
   "live": {
     "ready": false,
-    "reason": "No deployed issuer or canonical service endpoints, production ingress, live contract proofs, private TLS operator provisioning or production session activation verified. Smart account passkey UserOperations remain Wallet/EntryPoint authority. DT-R05 deployable backend remains open.",
+    "reason": "No deployed issuer or canonical service endpoints, production ingress, live contract proofs, private TLS operator provisioning or production session activation verified. Smart account passkey UserOperations remain Wallet/EntryPoint authority. DT-R05 deployable backend is locally qualified and integrated; live deployment remains unverified.",
     "reference": "docs/doobtube/DT-R04-AUTHORITY.md"
   },
   "archive": {
@@ -159,6 +159,11 @@
     ],
     "independent_download_digest_and_blob_verified": true
   },
-  "integration_pending": true,
-  "next": "DT-R05 after formal integration"
+  "integration_pending": false,
+  "next": "DT-R05 closed in same integration",
+  "integration": {
+    "merge": "019ce55f27d727d35564b7febecb0c7a7c6f04a8",
+    "receipt": "qualification/doobtube-dt-r04-r05-merge-receipt.json",
+    "verified": true
+  }
 }

@@ -4,9 +4,9 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 
 | ID | Priority | Finding | Owner | Disposition |
 |---|---|---|---|---|
-| DT-F01 | critical | Loopback-only launcher and incomplete HTTP surface | DT-R05 | REPOSITORY QUALIFIED — private deployable service, complete supported v1 routes, verified authenticated edge and owner handler; integration pending |
+| DT-F01 | critical | Loopback-only launcher and incomplete HTTP surface | DT-R05 | CLOSED — repository qualified and merged — private deployable service, complete supported v1 routes, verified authenticated edge and owner handler |
 | DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 | OPEN |
-| DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | REPOSITORY QUALIFIED — confidential account binding, separate Wallet proof, actual protected API path; integration pending |
+| DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | CLOSED — repository qualified and merged — confidential account binding, separate Wallet proof, actual protected API path |
 | DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | CLOSED — native workflow readiness corrected, qualified and merged. Schema version 1 remains the public API schema, not SQLite migration version. |
 | DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | OPEN |
 | DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | OPEN |
@@ -17,7 +17,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | OPEN |
 | DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | OPEN |
 | DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | OPEN |
-| DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | REPOSITORY QUALIFIED — explicit opt-in composition and browser invalidation; integration pending; live provisioning remains default-off |
+| DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | CLOSED — repository qualified and merged — explicit opt-in composition and browser invalidation; live provisioning remains default-off |
 | DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
 | DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |
 | DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | CLOSED — baseline and architecture reconciliation integrated; release remains disabled |
@@ -27,5 +27,5 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F21 | critical | Secure Media idempotency replay lookup not scoped to verified actor | DT-R03 | CLOSED — corrected, cross-actor denial and same-principal refresh qualified and merged |
 | DT-F22 | high | Media search query and subscription deletion did not match native owner routes; Search checkpoint chain not enforced | DT-R03 | CLOSED — corrected, actual Go handler and native checkpoint tests passed, merged |
 | DT-F23 | critical | Canonical Media secure server deployment, external Registry issuer and owner transport endpoints not materialized | DT-R04 / DT-R05 / DT-R19 / DOOBTUBE-12 | Native client and consumer verification implemented; live owner materialization remains blocked by documented release prerequisites |
-| DT-F24 | high | Media livestream read lacked authenticated controller scope | DT-R04 | REPOSITORY QUALIFIED — actual handler rejects anonymous and mismatched controller; integration pending |
-| DT-F25 | high | Unbounded HTTP thread admission, missing request-wide cancellation, and schema readiness ambiguity | DT-R05 | REPOSITORY QUALIFIED — bounded connection admission, deadlines/cancellation, actual DB schema readiness, serialized local DB operations; integration pending |
+| DT-F24 | high | Media livestream read lacked authenticated controller scope | DT-R04 | CLOSED — repository qualified and merged — actual handler rejects anonymous and mismatched controller |
+| DT-F25 | high | Unbounded HTTP thread admission, missing request-wide cancellation, and schema readiness ambiguity | DT-R05 | CLOSED — repository qualified and merged — bounded connection admission, deadlines/cancellation, actual DB schema readiness, serialized local DB operations |

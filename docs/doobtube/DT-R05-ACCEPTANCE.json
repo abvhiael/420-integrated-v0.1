@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r05-acceptance-v1",
   "milestone": "DT-R05",
-  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "baseline_dt_r04": "a7aca89846531d19bf6d48b57b5b8bb14c64f3ad",
   "qualified_final": "4c52ca91858303332de9df579dc63cfce64bde99",
   "tests": {
@@ -108,6 +108,11 @@
     "ready": false,
     "reason": "Actual live Registry issuer, owner services, public TLS ingress and operator credentials remain unprovisioned/unverified; no production deployment. Single process SQLite and operator queue only; durable multi-process claims, workers and recovery belong to DT-R06/07. OS package repository is an external build input; no bit-identical OCI reproducibility claimed."
   },
-  "integration_pending": true,
-  "next": "DT-R06 after DT-R04/05 integration"
+  "integration_pending": false,
+  "next": "DT-R06",
+  "integration": {
+    "merge": "019ce55f27d727d35564b7febecb0c7a7c6f04a8",
+    "receipt": "qualification/doobtube-dt-r04-r05-merge-receipt.json",
+    "verified": true
+  }
 }

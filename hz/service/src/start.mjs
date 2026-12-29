@@ -1,3 +1,4 @@
+import {createWebPresentation420} from "./presentation-reader.mjs";
 import {readCrossServiceConfig420} from "./cross-service-runtime.mjs";
 import {readConfig,loadBindings} from "./config.mjs";
 import {createAwardAuthority420} from "./award-authority.mjs";
@@ -33,7 +34,7 @@ try{
  const awardBound=config.production?Object.freeze({...chartBound,domainDependencies:Object.freeze({...chartBound.domainDependencies,awardAuthority})}):chartBound;
  const crossBound=config.production?Object.freeze({...awardBound,domainDependencies:Object.freeze({...awardBound.domainDependencies,crossServiceProjection:readCrossServiceConfig420(config,process.env)})}):awardBound;
  const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,crossBound,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
- host=await createHost420(config,bindings);
+ host=await createHost420(config,config.production?Object.freeze({...bindings,webPresentation:createWebPresentation420(bindings.domainRuntime,creativeReader.presentation)}):bindings);
  await host.start();
  console.log("420Hz service listening");
  const shutdown=async()=>{const timeout=setTimeout(()=>process.exit(1),15000);timeout.unref();try{await host.stop();clearTimeout(timeout)}catch{process.exitCode=1}};

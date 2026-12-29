@@ -493,6 +493,11 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies,awa
     return expected.map(({account:_,...n})=>n);
    });
   },
+  async readPublicPresentation(){
+   const dep=dependencies.crossServiceProjection;if(!dep)fail(503,"DEPENDENCY_UNAVAILABLE");
+   const read=()=>transaction(pool,async c=>{const row=await lockedState(c),s=row.state.crossService.snapshots.get("current");if(!s||s.runtimeRevision!==String(row.revision)||Date.now()-s.builtAt>120000)fail(503,"STALE_STATE");return {checkpoint:clone(s.checkpoint),commitment:s.roleVersions.public.commitment,catalog:clone(s.views.public.catalog)}});
+   const before=await read();await dep.indexer.checkpoint(before.checkpoint);const after=await read();if(before.commitment!==after.commitment)fail(409,"STALE_STATE");return after;
+  },
   async readCrossService(role,header){
    const dep=dependencies.crossServiceProjection;if(!dep?.authorized(role,header))fail(403,"FORBIDDEN");
    const read=()=>transaction(pool,async c=>{const row=await lockedState(c),s=row.state.crossService.snapshots.get("current");if(!s||s.runtimeRevision!==String(row.revision)||Date.now()-s.builtAt>120000)fail(503,"STALE_STATE");return clone(s)});

@@ -3,18 +3,34 @@ import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
 import {DoobTubeService,MediaService,safeMediaURL} from './core/service.js';
+import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
+import {mountAppSession} from './420id-client.mjs';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null};
+const state={auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null};
 function text(sel,value){const n=$(sel);if(n)n.textContent=String(value??'—');}
 function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
-function requireWallet(){
-  if(state.config?.execution?.status?.startsWith("NONPRODUCTION"))throw Error("Authenticated mutation gateway unavailable.");
+function clearSensitive(){
+  state.authorityEpoch++;state.session=null;state.live=null;state.assets=[];state.assetCursor='';
+  resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
+  if($('#upload-file'))$('#upload-file').value='';
+  if($('#pref-autoplay'))$('#pref-autoplay').checked=false;
+  if($('#pref-reduced'))$('#pref-reduced').checked=false;
+}
+function acceptSession(value){
+  const old=state.session;
+  if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet))clearSensitive();
+  state.session=value;
+  renderRuntime();
+}
+function requireWallet(scope){
+  if(scope&&!feature(state.config,scope))throw Error('Workflow unavailable until its owning service is qualified.');
+  if(!state.auth||!state.session?.walletVerified||state.session.expiresAt<=Date.now()/1000)throw Error('Authenticated Wallet session required.');
   const chain=state.config?.network?.chainId;
   if(!state.wallet)throw Error('Connect Wallet before this action.');
-  if(!validNetwork(state.wallet,chain))throw Error('WRONG_NETWORK');
+  if(!validNetwork(state.wallet,chain)||state.wallet.account.toLowerCase()!==state.session.wallet)throw Error('WRONG_NETWORK_OR_ACCOUNT');
   return state.wallet;
 }
 function card(item){
@@ -36,7 +52,7 @@ function route(){
 function renderRuntime(){
   const ready=state.config?readiness(state.config):{ready:false,missing:['config']};
   text('#runtime-state',ready.ready?'Runtime resolved':'Runtime unresolved');
-  text('#wallet-state',state.wallet?'Wallet '+state.wallet.account.slice(0,8)+'…':'Wallet disconnected');
+  text('#wallet-state',state.session?.walletVerified?'Wallet verified '+state.session.wallet.slice(0,8)+'…':state.wallet?'Wallet connected; API proof required':'Wallet disconnected');
   $('#connect-wallet').textContent=state.wallet?'Reconnect wallet':'Connect wallet';
 }
 function renderStatus(){
@@ -55,10 +71,21 @@ async function boot(){
     const res=await fetch('./runtime-config.json',{cache:'no-store'});
     if(!res.ok)throw Error('DoobTube runtime configuration unavailable');
     state.config=validateRuntimeConfig(await res.json());renderRuntime();
+    if(state.config.execution?.accountGateway===true&&location.origin===AUTH_ORIGIN){
+      state.auth=new SessionClient({expected:state.config.network,onChange:acceptSession});
+      state.accountPanel=mountAppSession({root:document.querySelector('[data-420id-app]'),app:'doobtube',enabled:true,onSessionChange:account=>{
+        // 420ID display identity never authorizes Wallet operations.
+        if(state.session&&(state.session.account||'')!==(account?.subject||'')){clearSensitive();state.auth.invalidate();}
+        if(document.visibilityState!=='hidden')void state.auth.refresh().catch(()=>{});
+      }});
+      show('#disconnect-wallet',true);
+      await state.auth.refresh().catch(()=>{});
+    }
+    if(state.config.services.doobtube.baseUrl)state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl,auth:state.auth});
     const r=readiness(state.config);
     if(!r.ready){status('#global-status','Repository preview is fail-closed: '+r.missing.join(', ')+' unresolved. Public fixture/browser tests remain available in qualification.','pending');route();return;}
-    state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl});
-    state.media=new MediaService({baseUrl:state.config.services.media.baseUrl});
+    state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl,auth:state.auth});
+    state.media=new MediaService({baseUrl:state.config.services.media.baseUrl,auth:state.auth});
     [state.compat,state.caps]=await Promise.all([state.media.compatibility(),state.media.capabilities()]);
     validateMediaAuthority(state.compat,state.caps,state.config.network);
     status('#global-status','Runtime resolved. Public viewing is available without Wallet connection.','success');
@@ -68,11 +95,13 @@ async function boot(){
 }
 async function connect(){
   try{
+    clearSensitive();state.auth?.invalidate();
     state.wallet=await connectWallet(globalThis.ethereum,state.config?.network?.chainId);
     state.disposeWallet?.();
-    state.disposeWallet=installInvalidation(globalThis.ethereum,reason=>{state.wallet=null;state.live=null;resetAuthorityState();renderRuntime();status('#global-status','Wallet authority invalidated: '+reason+'. Public viewing remains available.','error');});
-    status('#global-status','Wallet connected and expected network validated.','success');
-  }catch(e){state.wallet=null;status('#global-status',e.message||String(e),'error');}
+    state.disposeWallet=installInvalidation(globalThis.ethereum,reason=>{state.wallet=null;clearSensitive();state.auth?.invalidate();void state.auth?.logout().catch(()=>{});renderRuntime();status('#global-status','Wallet authority invalidated: '+reason+'. Public viewing remains available.','error');});
+    if(state.auth)await state.auth.prove(globalThis.ethereum,state.wallet);
+    status('#global-status',state.auth?'Wallet proof verified for application access only.':'Wallet connected; authenticated gateway not configured.','success');
+  }catch(e){state.wallet=null;clearSensitive();state.auth?.invalidate();status('#global-status',e.message||String(e),'error');}
   renderRuntime();renderStatus();
 }
 async function loadFeed({append=false}={}){
@@ -129,7 +158,7 @@ function renderCreator(ref){
 }
 async function subscribeCreator(){
   try{
-    const w=requireWallet();const creator=parseRoute(location.hash).param;if(!creator)throw Error('Creator reference required.');
+    const w=requireWallet('subscriptions');const creator=parseRoute(location.hash).param;if(!creator)throw Error('Creator reference required.');
     if(!state.media)throw Error('Media subscription service unavailable.');
     const id='dt-'+creator.replace(/[^A-Za-z0-9]/g,'').slice(0,40)+'-'+w.account.slice(2,10);
     const payload={id,user_ref:w.account,topic:'creator:'+creator,channel:'in_app',minimum_severity:0,minimum_finality:'FINALIZED',promotional_opt_in:false};
@@ -159,7 +188,7 @@ async function doTransport(plan,file){
 async function prepareUpload(event){
   event.preventDefault();
   try{
-    const w=requireWallet();const file=$('#upload-file').files?.[0];if(!file?.type?.startsWith('video/'))throw Error('Choose a video/* file.');
+    const w=requireWallet('upload');const file=$('#upload-file').files?.[0];if(!file?.type?.startsWith('video/'))throw Error('Choose a video/* file.');
     const form=new FormData(event.currentTarget);const hash=await digest(file);const payload=uploadPayload(form,file,hash,w);const key=idempotencyKey('upload');
     const retry=rememberRetry('upload',key,{payload,file,plan:null});status('#upload-state','Preparing idempotent upload…','pending');
     retry.payload.plan=await state.media.prepareUpload(payload,key);show('#retry-upload',true);await doTransport(retry.payload.plan,file);
@@ -167,28 +196,28 @@ async function prepareUpload(event){
 }
 async function retryUpload(){
   const r=retryState('upload');if(!r)return status('#upload-state','No in-memory upload retry exists.','error');
-  try{if(!r.payload.plan)r.payload.plan=await state.media.prepareUpload(r.payload.payload,r.key);await doTransport(r.payload.plan,r.payload.file);}
+  try{requireWallet('upload');if(!r.payload.plan)r.payload.plan=await state.media.prepareUpload(r.payload.payload,r.key);await doTransport(r.payload.plan,r.payload.file);}
   catch(e){status('#upload-state','Retry paused: '+(e.message||String(e)),'error');}
 }
 async function createLive(event){
   event.preventDefault();
   try{
-    const w=requireWallet(),f=new FormData(event.currentTarget);
+    const w=requireWallet('livestreaming'),f=new FormData(event.currentTarget);
     const payload={id:String(f.get('id')).trim(),controller:w.account,protocol:String(f.get('protocol')),direction:String(f.get('direction')),endpoint:String(f.get('endpoint')).trim(),credential_ref:String(f.get('credentialRef')).trim(),stream_ref:String(f.get('streamRef')).trim(),max_duration_seconds:Number(f.get('maxDuration'))};
     state.live=await state.media.createLive(payload,idempotencyKey('live-create'));status('#live-state','Session '+(state.live.status||'CREATED')+'.','success');
   }catch(e){status('#live-state','Create failed safely: '+(e.message||String(e)),'error');}
 }
 async function refreshLive(){
-  try{const w=requireWallet();if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.live(state.live.id,w.account);status('#live-state','Canonical session '+(state.live.status||'UNKNOWN')+'.','success');}
+  try{const w=requireWallet('livestreaming');if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.live(state.live.id,w.account);status('#live-state','Canonical session '+(state.live.status||'UNKNOWN')+'.','success');}
   catch(e){status('#live-state','Status unavailable: '+(e.message||String(e)),'error');}
 }
 async function liveAction(action){
-  try{const w=requireWallet();if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.liveAction(state.live.id,action,{controller:w.account},idempotencyKey('live-'+action));status('#live-state','Canonical '+action+' result: '+(state.live.status||'UNKNOWN')+'.','success');}
+  try{const w=requireWallet('livestreaming');if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.liveAction(state.live.id,action,{controller:w.account},idempotencyKey('live-'+action));status('#live-state','Canonical '+action+' result: '+(state.live.status||'UNKNOWN')+'.','success');}
   catch(e){status('#live-state',action+' failed. Refresh canonical status before retry: '+(e.message||String(e)),'error');}
 }
 async function savePreferences(event){
   event.preventDefault();
-  try{requireWallet();if(!state.dt)throw Error('DoobTube preference service unavailable.');const payload={autoplay:$('#pref-autoplay').checked,reduced_motion:$('#pref-reduced').checked};await state.dt.savePreferences(payload,idempotencyKey('preferences'));status('#subscriptions-state','Preferences saved by DoobTube control plane.','success');}
+  try{if(!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified)throw Error('Authenticated account or wallet required.');if(!state.dt)throw Error('DoobTube preference service unavailable.');const payload={autoplay:$('#pref-autoplay').checked,reduced_motion:$('#pref-reduced').checked};await state.dt.savePreferences(payload,idempotencyKey('preferences'));status('#subscriptions-state','Preferences saved by DoobTube control plane.','success');}
   catch(e){status('#subscriptions-state',e.message||String(e),'error');}
 }
 async function report(event){
@@ -198,11 +227,13 @@ async function report(event){
 }
 async function appeal(event){
   event.preventDefault();
-  try{const w=requireWallet(),f=new FormData(event.currentTarget),decision=String(f.get('decisionId')).trim();if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'appeal-'+crypto.randomUUID(),appellant_ref:w.account,reason:String(f.get('reason')).trim()};await state.media.appeal(decision,payload,idempotencyKey('appeal'));status('#moderation-state','Appeal submitted without rewriting prior decision history.','success');}
+  try{const w=requireWallet('moderation'),f=new FormData(event.currentTarget),decision=String(f.get('decisionId')).trim();if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'appeal-'+crypto.randomUUID(),appellant_ref:w.account,reason:String(f.get('reason')).trim()};await state.media.appeal(decision,payload,idempotencyKey('appeal'));status('#moderation-state','Appeal submitted without rewriting prior decision history.','success');}
   catch(e){status('#moderation-state',e.message||String(e),'error');}
 }
 
 window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
+$('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSensitive();void state.auth?.logout().then(()=>state.auth.refresh()).catch(()=>{});renderRuntime();});
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
 $('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));

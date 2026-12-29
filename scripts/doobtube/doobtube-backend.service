@@ -1,0 +1,26 @@
+[Unit]
+Description=DoobTube private API control plane
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=doobtube
+Group=doobtube
+WorkingDirectory=/opt/doobtube/current
+EnvironmentFile=/etc/doobtube/service.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m doobtube.ops.service --config /etc/doobtube/service.json
+Restart=on-failure
+TimeoutStopSec=35
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/doobtube
+TasksMax=160
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

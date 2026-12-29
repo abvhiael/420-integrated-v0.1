@@ -1,6 +1,7 @@
 package main
 
 import (
+ "github.com/420integrated/420-integrated/internal/hzprojection"
  "github.com/420integrated/420-integrated/internal/smokeprojection"
  "github.com/420integrated/420-integrated/internal/shutterprojection"
 	"context"
@@ -176,6 +177,7 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	}
 	indexerIdentity := qualification.IndexerIdentity(cfg.IndexerURL)
 	mux := http.NewServeMux()
+ mux.Handle("GET /v1/discovery/420hz",hzprojection.ConsumerHandler(cfg.IndexerURL,"search",cfg.RequiredChainID))
  smokeSource,_:=smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"),smokeprojection.ScopeSearch,os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"),nil)
  mux.Handle("/v1/discovery/smoke-signals",smokeSource.Handler())
  shutterSource,_:=shutterprojection.New(os.Getenv("SHUTTERBUD_SOURCE_ORIGIN"),shutterprojection.ScopeSearch,os.Getenv("SHUTTERBUD_SOURCE_CREDENTIAL"),nil)

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { Pool, type PoolClient } from 'pg';
 import type { CanonicalEvent } from './types.js';
+import {creativeTransaction,appendCreativeEvents} from './journal.js';
 
 export interface StreamingSettlementOverview420 {
   settlementId: string;
@@ -46,40 +47,7 @@ export class StreamingSettlementProjectionStore420 {
   }
 
   async ingest(events: CanonicalEvent[]): Promise<void> {
-    const client = await this.pool.connect();
-    try {
-      await client.query('BEGIN');
-      // Serialize this projection's writers. The journal and all projected changes commit atomically.
-      await client.query("SELECT pg_advisory_xact_lock(420, 5)");
-      for (const event of events) {
-        const prior = await client.query(
-          `SELECT event_key FROM event_journal WHERE event_key=$1 AND block_number=$2 AND block_hash=$3
-             AND tx_hash=$4 AND log_index=$5 AND module_key=$6 AND event_type=$7 AND payload=$8::jsonb`,
-          [event.eventKey,event.blockNumber,event.blockHash,event.txHash,event.logIndex,event.moduleKey,event.eventType,JSON.stringify(event.payload)]
-        );
-        const block = await client.query(
-          `INSERT INTO indexed_blocks(block_number,block_hash,canonical,finalized)
-             VALUES($1,$2,true,false) ON CONFLICT(block_number) DO UPDATE SET canonical=true
-             WHERE indexed_blocks.block_hash=EXCLUDED.block_hash RETURNING block_number`,
-          [event.blockNumber,event.blockHash]
-        );
-        if (block.rowCount !== 1) throw new Error('indexed block provenance conflict');
-        if (prior.rowCount === 1) continue;
-        const inserted = await client.query(
-          `INSERT INTO event_journal(event_key,block_number,block_hash,tx_hash,log_index,module_key,event_type,payload)
-             VALUES($1,$2,$3,$4,$5,$6,$7,$8::jsonb) ON CONFLICT DO NOTHING RETURNING event_key`,
-          [event.eventKey,event.blockNumber,event.blockHash,event.txHash,event.logIndex,event.moduleKey,event.eventType,JSON.stringify(event.payload)]
-        );
-        if (inserted.rowCount !== 1) throw new Error('event replay provenance or payload mismatch');
-        await this.projectCanonicalEvent(client,event);
-      }
-      await client.query('COMMIT');
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw error;
-    } finally {
-      client.release();
-    }
+    await creativeTransaction(this.pool,c=>appendCreativeEvents(c,events,(db,event)=>this.projectCanonicalEvent(db,event),false));
   }
 
   async projectCanonicalEvent(c: PoolClient, e: CanonicalEvent): Promise<void> {

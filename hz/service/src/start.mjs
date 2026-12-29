@@ -1,3 +1,4 @@
+import {readCrossServiceConfig420} from "./cross-service-runtime.mjs";
 import {readConfig,loadBindings} from "./config.mjs";
 import {createAwardAuthority420} from "./award-authority.mjs";
 import {createAwardNativeReader420,readAwardNativeConfig420} from "./award-native.mjs";
@@ -30,7 +31,8 @@ try{
  const awardNative=config.production?createAwardNativeReader420(config,readAwardNativeConfig420(config,process.env,awardKeys)):null;
  const awardAuthority=config.production?createAwardAuthority420(config,supplied.awardAuthority,awardKeys,{nativeReader:awardNative}):null;
  const awardBound=config.production?Object.freeze({...chartBound,domainDependencies:Object.freeze({...chartBound.domainDependencies,awardAuthority})}):chartBound;
- const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,awardBound,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
+ const crossBound=config.production?Object.freeze({...awardBound,domainDependencies:Object.freeze({...awardBound.domainDependencies,crossServiceProjection:readCrossServiceConfig420(config,process.env)})}):awardBound;
+ const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,crossBound,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();
  console.log("420Hz service listening");

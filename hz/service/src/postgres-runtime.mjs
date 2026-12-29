@@ -1,4 +1,5 @@
 import pg from "pg";
+import {recordCrossServiceFacts420,buildCrossServiceSnapshot420,stageCrossServiceSnapshot420,signCrossServiceView420} from "./cross-service-runtime.mjs";
 import {canonicalChartView420} from "../../generate/src/charts.js";
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {serialize,deserialize} from "node:v8";
@@ -28,7 +29,8 @@ const fields=Object.freeze({
  awards:["nominationKeys","voteKeys","accepted","audit"],
  awardDomain:["programs","seasons","categories","policies","nominations","ballots","votes","results","badges"],
  prizes:["schedules","records","keys","reserve"],
- compute:["quotes","bindings"]
+ compute:["quotes","bindings"],
+ crossService:["facts","snapshots","deliveries"]
 });
 const setFields=new Set(["deletedProjectIds","blocks","mutes"]);
 function emptyState(){
@@ -205,13 +207,13 @@ export async function migrateRuntime420({pool,config,key}){
  const ns=runtimeNamespace(config),crypt=codec(key,ns),sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),normalized=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
  await transaction(pool,async c=>{
   await c.query("SELECT pg_advisory_xact_lock(420,6007)");
-  await c.query(sql);await c.query(normalized);await schemaVersion(c);
+  await c.query(sql);await c.query(normalized);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await schemaVersion(c);
   await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload) VALUES($1,0,$2) ON CONFLICT DO NOTHING",[ns,crypt.seal(emptyState(),"state","0")]);
   const row=(await c.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1 FOR UPDATE",[ns])).rows[0];
   const legacy=crypt.open(row.payload,"state",String(row.revision));
   if(legacy?.layout===2){await loadNormalized(c,row,crypt,key,ns);return}
   // Only the two newly introduced collections may be absent in v1.
-  legacy.prizes??=emptyState().prizes;legacy.compute??=emptyState().compute;
+  legacy.prizes??=emptyState().prizes;legacy.compute??=emptyState().compute;legacy.crossService??=emptyState().crossService;
   validateState(legacy);if((await selectRecords(c,ns)).length)fail(503,"INTEGRITY_MISMATCH");
   await persistRecords(c,{...row,records:[]},legacy,crypt,key,ns);
  });
@@ -285,7 +287,7 @@ function makeDomains(state,ctx,surfaces,deps,awardClock=Date.now){
    for(const k of [...state.compute[field].keys()])if(k.startsWith(prefix))state.compute[field].delete(k);
    for(const [k,v] of provider[field])state.compute[field].set(prefix+k,clone(v));
   }
-  return {schemaVersion:version,jobs:state.jobs,...Object.fromEntries(Object.entries(fields).map(([d,names])=>[d,d==="compute"?state.compute:d==="prizes"?(prizes?capture(prizes,names):state.prizes):capture(d==="awardDomain"?awardDomain:tx[d],names)]))};
+  return {schemaVersion:version,jobs:state.jobs,...Object.fromEntries(Object.entries(fields).map(([d,names])=>[d,d==="crossService"?state.crossService:d==="compute"?state.compute:d==="prizes"?(prizes?capture(prizes,names):state.prizes):capture(d==="awardDomain"?awardDomain:tx[d],names)]))};
  }};
 }
 export function createPostgresDomainRuntime420({pool,config,key,dependencies,awardClock=Date.now}){
@@ -358,6 +360,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies,awa
   }
  }
  async function save(c,row,after){
+  if(dependencies.crossServiceProjection)recordCrossServiceFacts420(after);
   await persistRecords(c,row,after,crypt,key,ns);
  }
  async function complete(c,ctx,owner,result){
@@ -451,6 +454,50 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies,awa
    if(!dependencies.canonicalChartSource||!record||!hex(record.sessionId,64)||!hex(record.listener,64)||!/^([1-9][0-9]{0,77})$/.test(record.release)||!/^([1-9][0-9]{0,77})$/.test(record.recording)||!/^([1-9][0-9]{0,77})$/.test(record.revision)||!Number.isSafeInteger(record.durationMs)||record.durationMs<=0||!hex(record.sourceRef,64)||!hex64(record.sha256)||!Number.isSafeInteger(record.deliveredBytes)||record.deliveredBytes<=0||record.deliveredBytes!==record.totalBytes||record.totalBytes>33554432)fail(503,"INTEGRITY_MISMATCH");
    const value={sessionId:record.sessionId,listener:record.listener,release:record.release,recording:record.recording,revision:record.revision,durationMs:record.durationMs,sourceRef:record.sourceRef,sha256:record.sha256,deliveredBytes:record.deliveredBytes,totalBytes:record.totalBytes};
    return transaction(pool,async c=>{const row=await lockedState(c),k="canonical-delivery:"+record.sessionId,old=row.state.charts.events.get(k);if(old){if(!isDeepStrictEqual(old,value))fail(409,"CONFLICT");return false}row.state.charts.events.set(k,value);await save(c,row,row.state);return true});
+  },
+  async reconcileCrossService({surfaces}){
+   const dep=dependencies.crossServiceProjection;if(!dep||!dependencies.canonicalChartSource)fail(503,"DEPENDENCY_UNAVAILABLE");
+   const seed=await transaction(pool,async c=>{const row=await lockedState(c);return {revision:String(row.revision),delivery:new Map([...row.state.charts.events].filter(([k])=>k.startsWith("canonical-delivery:"))),prizes:clone([...row.state.prizes.records.values()])}});
+   const batch=await dependencies.canonicalChartSource.load({delivery:id=>seed.delivery.get("canonical-delivery:"+id)??null,indexed:dep.indexer.batch()});
+   const confirmedPrizes=new Set();
+   for(const prize of seed.prizes){
+    if(prize.status!=="SETTLED"||!(prize.totalMinor>0))continue;
+    const outcomes=prize.outcomes??[];let total=0,valid=outcomes.length>0;
+    for(const outcome of outcomes){if(!Number.isSafeInteger(outcome.amountMinor)||outcome.amountMinor<0||outcome.status!=="SETTLED"){valid=false;break}if(outcome.amountMinor>0&&(!outcome.nativeReceipt||!await dep.verifyPrizeReceipt(outcome.nativeReceipt))){valid=false;break}total+=outcome.amountMinor}
+    if(valid&&total===prize.totalMinor&&total===prize.settledMinor)confirmedPrizes.add(prize.id);
+   }
+   const snapshot=await transaction(pool,async c=>{
+    const row=await lockedState(c);if(String(row.revision)!==seed.revision)fail(409,"STALE_STATE");
+    recordCrossServiceFacts420(row.state);
+    const community=hydrate(surfaces.createCommunity(),row.state.community,fields.community).projection(null);
+    const snap=buildCrossServiceSnapshot420({config,state:row.state,batch,community,confirmedPrizes});
+    const next=stageCrossServiceSnapshot420(row.state,snap,String(BigInt(row.revision)+1n));
+    await persistRecords(c,row,row.state,crypt,key,ns);return clone(next);
+   });
+   for(const role of ["public","notifications"]){
+    const pending=await transaction(pool,async c=>{const row=await lockedState(c),cur=row.state.crossService.snapshots.get("current"),d=row.state.crossService.deliveries.get(role);if(!cur||cur.commitment!==snapshot.commitment||cur.runtimeRevision!==String(row.revision))fail(409,"STALE_STATE");return d?.status!=="DELIVERED"||Date.now()-(d.deliveredAt??0)>=30000});
+    if(!pending)continue;
+    await dep.deliver(snapshot,role);
+    await transaction(pool,async c=>{const row=await lockedState(c),cur=row.state.crossService.snapshots.get("current"),d=row.state.crossService.deliveries.get(role);if(!cur||cur.commitment!==snapshot.commitment||cur.runtimeRevision!==String(row.revision)||!d)fail(409,"STALE_STATE");d.status="DELIVERED";d.deliveredAt=Date.now();cur.runtimeRevision=String(BigInt(row.revision)+1n);await persistRecords(c,row,row.state,crypt,key,ns)});
+   }
+   return snapshot.sequence;
+  },
+  async notificationInbox(account){
+   const dep=dependencies.crossServiceProjection;if(!dep)return [];
+   const response=await dep.readInbox(account);
+   return transaction(pool,async c=>{
+    const row=await lockedState(c),s=row.state.crossService.snapshots.get("current"),v=s?.roleVersions?.notifications;
+    if(!v||s.runtimeRevision!==String(row.revision)||Date.now()-s.builtAt>120000||response.sequence!==v.sequence||response.snapshotCommitment!==v.commitment)fail(503,"STALE_STATE");
+    const expected=s.views.notifications.filter(x=>x.account===account);
+    if(digest420(expected)!==digest420(response.data))fail(503,"DEPENDENCY_MISMATCH");
+    return expected.map(({account:_,...n})=>n);
+   });
+  },
+  async readCrossService(role,header){
+   const dep=dependencies.crossServiceProjection;if(!dep?.authorized(role,header))fail(403,"FORBIDDEN");
+   const read=()=>transaction(pool,async c=>{const row=await lockedState(c),s=row.state.crossService.snapshots.get("current");if(!s||s.runtimeRevision!==String(row.revision)||Date.now()-s.builtAt>120000)fail(503,"STALE_STATE");return clone(s)});
+   const s=await read();await dep.indexer.checkpoint(s.checkpoint);const current=await read();if(current.commitment!==s.commitment)fail(503,"STALE_STATE");
+   return signCrossServiceView420(current,role,dep.privateKey);
   },
   async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},
   async recoverPublications({limit=8}={}){
@@ -608,7 +655,7 @@ export async function restoreRuntime420({pool,config,key,backup}){
  for(const e of b.effects){const r=receipts.get(e.request_key);if(r?.state!=="IN_DOUBT")fail(503,"INTEGRITY_MISMATCH");const ctx=crypt.open(e.context,"effect",r.request_key+":"+r.material_digest);if(ctx.key!==r.request_key||ctx.materialDigest!==r.material_digest)fail(503,"INTEGRITY_MISMATCH")}
  const sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),v2=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
  return transaction(pool,async c=>{
-  await c.query("SELECT pg_advisory_xact_lock(420,6007)");await c.query(sql);await c.query(v2);await schemaVersion(c);
+  await c.query("SELECT pg_advisory_xact_lock(420,6007)");await c.query(sql);await c.query(v2);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await schemaVersion(c);
   const inserted=await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload,updated_at) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",[ns,b.header.revision,b.header.payload,b.header.updated_at]);
   if(inserted.rowCount!==1)fail(409,"RESTORE_TARGET_EXISTS");
   await applyRecords(c,ns,b.records,[]);
@@ -625,5 +672,5 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ return Object.freeze({...bindings,domainRuntime:runtime,...(deps.crossServiceProjection?{crossServiceRead:(role,header)=>runtime.readCrossService(role,header)}:{}),...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>deps.crossServiceProjection?runtime.reconcileCrossService(context):runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

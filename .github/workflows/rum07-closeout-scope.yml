@@ -18,6 +18,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             qualification/rum07
+            .github/workflows
           sparse-checkout-cone-mode: false
       - name: Verify source, receipts and exact integration paths
         env:

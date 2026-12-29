@@ -1,16 +1,7 @@
-# RUM-02 — Rules specification and canonical game model (ACTIVE)
+# RUM-02 — Rules specification and canonical game model (QUALIFIED; closure pending integration)
 
-Predecessor RUM-01 is closed at merge `8ab0457d4726090a36b3b0844dfb96727c871586`; [closure receipt](../../../qualification/rum01/CLOSURE.json). Rummy remains planned, without a public play route.
+RUM-01 is closed. Rummy remains planned and no gameplay route is enabled.
 
-## Scope
+The v1.0.0 canonical rules profile, command and state contract, deterministic shared JSON fixtures and executable specification oracle are retained under [rummy/v1](rummy/v1/README.md). The rules freeze covers Classic and Joker Rummy, 2–4 players, dealing, meld/layoff validity, joker restrictions, draw/discard, finite stock recycling, scoring, match settlement, privacy projections, replay, timeout and reconnection. Mandatory 25 avatars, six card backs and four table colours are included in the rules/help specification. No engine implementation in this phase.
 
-- Freeze versioned Straight/Basic Rummy rules and determine optional Joker Rummy variation, including 2–4 player configurations, dealing, dealer rotation, draw/discard, valid sets/runs and layoffs, ace handling, scoring, going out, going rummy, blocked hands, stock recycling, tie resolution and match completion.
-- Specify canonical card identifiers, commands, state transitions, private/public/seat-specific projections, timeout and abandonment policy, and deterministic shared JSON qualification fixtures for JavaScript and Go.
-- Preserve mandatory avatar selection (25 choices), six registered card back assets, four table colours, wallet-free local play, and customization documented in Rules and implemented in gameplay. Cosmetics must not affect scoring or authority.
-- Record the proposed match lengths, initial hand sizes, scoring targets and joker behaviour as design proposals until frozen in the rules profile.
-- No gameplay implementation or release activation in RUM-02. Retain RUM-01-F01 and artwork rights hold as separately tracked release findings; do not expand rules qualification into unrelated remediation.
-- Scope CI to affected rules/model/fixture validation only; archive exact-source evidence and merge before closure.
-
-## Acceptance
-
-OPEN: complete machine-readable rules profile, command contracts, shared JSON fixture coverage, readable rules documentation, validation evidence and formal merge/acceptance reconciliation.
+Qualification: 71 deterministic contract vectors passed in the specification oracle, zero failures. Exact repository readback and integration still required. RUM-03 owns production engines, full-state traces and cross-language parity. RUM-01-F01 and the artwork rights production hold remain unchanged.

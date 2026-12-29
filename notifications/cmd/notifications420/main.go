@@ -1,6 +1,8 @@
 package main
 
 import (
+ "encoding/hex"
+ "github.com/420integrated/420-integrated/internal/hzprojection"
 	"context"
  "encoding/json"
 	"log"
@@ -82,7 +84,15 @@ func main() {
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("SmokeSignals notice config unavailable")};var c notifyruntime.SmokeNoticeConfig
   if json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid SmokeSignals notice config")};h,e:=notifyruntime.NewSmokeNoticeHandlerWithDevices(c,nil,devices);if e!=nil||service.ConfigureSmokeSignalsNotice(h)!=nil{log.Fatal("SmokeSignals notice configuration rejected")}
  }
-	server := &http.Server{Addr: cfg.ListenAddr, Handler: service.Handler(), ReadHeaderTimeout: 5 * time.Second}
+ mux:=http.NewServeMux();mux.Handle("/",service.Handler())
+ if dsn:=os.Getenv("HZ_PROJECTION_DATABASE_URL");dsn!=""{
+  c,e:=hzprojection.ConfigFromEnv("notifications",cfg.ChainID,os.Getenv);if e!=nil{log.Fatal("invalid HZ notification configuration")}
+  key,e:=hex.DecodeString(os.Getenv("HZ_PROJECTION_STORAGE_KEY"));if e!=nil{log.Fatal("invalid HZ notification storage key")}
+  store,e:=hzprojection.Open(ctx,dsn,c,key);if e!=nil{log.Fatal("HZ notification store unavailable")};defer store.Close()
+  source,e:=hzprojection.Fetch(os.Getenv("HZ_PROJECTION_SOURCE_ORIGIN"),"/internal/420hz/projection/notifications",os.Getenv("HZ_PROJECTION_SOURCE_CREDENTIAL"));if e!=nil{log.Fatal("invalid HZ notification source")}
+  mux.Handle("/internal/420hz/",store.Handler(hzprojection.HTTPCheckpoint(cfg.IndexerURL,cfg.ChainID,os.Getenv("HZ_PROJECTION_GENESIS_HASH")),source))
+ }
+ server := &http.Server{Addr: cfg.ListenAddr, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("420Notifications listening on %s", cfg.ListenAddr)
 	// Graceful stop releases the exclusive delivery writer lock and avoids
 	// abandoning active receipt files during supervised container shutdown.

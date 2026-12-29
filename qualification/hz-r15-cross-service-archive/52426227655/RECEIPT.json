@@ -1,0 +1,15 @@
+{
+  "run": 52426227655,
+  "artifact": 18103324777,
+  "source": "d8fa44f52a7126b3ad2aba6f3a7ece1357cc1f27",
+  "sha256": "f6d98df421cdb683e56432adc1c3d145d8d184a79d458d304855780e482a64f5",
+  "verified": [
+    "consumer-build.txt",
+    "consumer-tests.txt",
+    "creative-build.txt",
+    "creative-tests.txt",
+    "hz-build.txt",
+    "hz-r15.txt",
+    "source-sha.txt"
+  ]
+}

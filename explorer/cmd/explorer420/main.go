@@ -1,6 +1,7 @@
 package main
 
 import (
+ "github.com/420integrated/420-integrated/internal/hzprojection"
 	"context"
 	"encoding/json"
 	"errors"
@@ -147,9 +148,12 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	if err != nil {
 		return nil, err
 	}
+ mux:=http.NewServeMux()
+ mux.Handle("/",apiServer.Handler())
+ mux.Handle("GET /v1/420hz/objects",hzprojection.ConsumerHandler(cfg.IndexerURL,"explorer",cfg.RequiredChainID))
 	return &http.Server{
 		Addr:              cfg.ListenAddr,
-		Handler:           apiServer.Handler(),
+		Handler:           mux,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,

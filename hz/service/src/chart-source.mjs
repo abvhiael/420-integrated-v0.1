@@ -21,7 +21,7 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
  const listenerFor=account=>"0x"+createHmac("sha256",listenerKey).update(JSON.stringify(["420hz-listener-v1",config.chainId,config.networkId,config.serviceId,account])).digest("hex");
  const scoreToken=listener=>createHmac("sha256",listenerKey).update(JSON.stringify(["420hz-chart-listener-v1",config.chainId,config.networkId,listener])).digest("hex");
  async function blockAt(n){const b=await rpc("eth_getBlockByNumber",[q(n),false]);if(!b||!isHash420(b.hash)||quantity420(b.number)!==BigInt(n))fail();return b}
- async function logs(s,k,event,tip){
+ async function logs(s,k,event,tip,indexed=null){
   // No truncation or incomplete source pages are publishable. Deployment
   // boundary is independently checked below, not accepted as a cursor assertion.
   const out=[],seen=new Set(),blocks=new Map();
@@ -40,12 +40,13 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
     // Check the exact successful transaction receipt, not just an index entry.
     const receipt=await rpc("eth_getTransactionReceipt",[l.transactionHash]);
     if(receipt?.status!=="0x1"||receipt.blockHash!==l.blockHash||receipt.blockNumber!==l.blockNumber||receipt.transactionHash!==l.transactionHash||!receipt.logs?.some(x=>x.address===l.address&&x.logIndex===l.logIndex&&x.data===l.data&&JSON.stringify(x.topics)===JSON.stringify(l.topics)))fail();
+    if(indexed)await indexed.log({...l,height,index:ix.toString()});
     out.push({...l,at,height,index:ix.toString()});
    }
   }
   return out.sort((a,b)=>a.height-b.height||compare(BigInt(a.index),BigInt(b.index)));
  }
- async function load({checkpoint=null,delivery}={}){
+ async function load({checkpoint=null,delivery,indexed=null}={}){
   if(typeof delivery!=="function")fail("CHART_DELIVERY_AUTHORITY_REQUIRED");
   const s=await snapshot(),tipBlock=await rpc("eth_getBlockByHash",[s.sourceCheckpoint,false]),final=await rpc("eth_getBlockByNumber",["finalized",false]);
   if(!tipBlock||tipBlock.hash!==s.sourceCheckpoint||final?.hash!==s.sourceCheckpoint||checkpoint!==null&&checkpoint!==s.sourceCheckpoint)fail("STALE_CHART_CHECKPOINT");
@@ -56,7 +57,9 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
    const prior=await blockAt(startBlock-1);
    for(const k of ["catalog","playback"])if(await rpc("eth_getCode",[address(k),{blockHash:prior.hash,requireCanonical:true}])!=="0x")fail("CHART_SCAN_ORIGIN");
   }
-  const [releases,closes]=await Promise.all([logs(s,"catalog",publishedTopic,tip),logs(s,"playback",closedTopic,tip)]);
+  if(indexed)await indexed.checkpoint({height:tip,hash:s.sourceCheckpoint});
+  const [releases,closes]=await Promise.all([logs(s,"catalog",publishedTopic,tip,indexed),logs(s,"playback",closedTopic,tip,indexed)]);
+  const catalog=[];
   const recordings=new Map(),creators=new Map(),releaseTracks=new Map(),profiles=new Map();
   async function profile(cid){
    if(profiles.has(cid))return profiles.get(cid);
@@ -99,6 +102,7 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
     if(!previous||item.publishedAt<previous.publishedAt||item.publishedAt===previous.publishedAt&&compare(rid,previous.releaseId)<0)recordings.set(recordingId,{...item,releaseId:rid});
     creators.set(creator.id,{id:creator.id,status:"ACTIVE",visibility:"PUBLIC"});
     releaseTracks.set(JSON.stringify([rid,recordingId]),{creator,publisher,recordingId});
+    if(indexed)catalog.push({releaseId:rid,recordingId,creatorId:creator.id,publisherId:publisher.id,position:i,publishedAt:l.at,recordingMetadataHash:request.recordingMetadataHash,releaseMetadataHash:request.releaseMetadataHash,disclosure:item.disclosure??null,source:{transactionHash:l.transactionHash,blockHash:l.blockHash,height:l.height,logIndex:l.index,address:l.address}});
    }
   }
   const events=[],seenSessions=new Set();
@@ -131,7 +135,8 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
   const after=await rpc("eth_getBlockByNumber",["finalized",false]);if(after?.hash!==s.sourceCheckpoint)fail("STALE_CHART_CHECKPOINT");
   const records=[...recordings.values()].sort((a,b)=>compare(a.id,b.id)),artists=[...creators.values()].sort((a,b)=>compare(a.id,b.id));
   events.sort((a,b)=>compare(a.id,b.id));
-  return {policyVersion:"2",checkpoint:s.sourceCheckpoint,asOf,records,artists,events,inputCommitment:digest(["2",s.sourceCheckpoint,asOf,records,artists,events])};
+  if(indexed){await indexed.checkpoint({height:tip,hash:s.sourceCheckpoint});catalog.sort((a,b)=>compare(a.releaseId,b.releaseId)||a.position-b.position);}
+  return {policyVersion:"2",checkpoint:s.sourceCheckpoint,asOf,records,artists,events,inputCommitment:digest(["2",s.sourceCheckpoint,asOf,records,artists,events]),...(indexed?{height:tip,catalog}: {})};
  }
  return Object.freeze({load});
 }

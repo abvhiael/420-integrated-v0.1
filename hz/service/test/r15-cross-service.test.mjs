@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {generateKeyPairSync,verify} from "node:crypto";
+import {recordCrossServiceFacts420,buildCrossServiceSnapshot420,stageCrossServiceSnapshot420,signCrossServiceView420} from "../src/cross-service-runtime.mjs";
+import {createIndexerProjectionReader420} from "../src/indexer-projection-reader.mjs";
+const H=n=>"0x"+n.repeat(64), config={chainId:420,networkId:"qualification",serviceId:"hz:qualification"};
+test("R15 source facts, public identity, separate commitments, tombstones",()=>{
+ const p={projectId:"project",ownerRef:"alice",status:"ACTIVE",takes:new Map()};
+ const state={jobs:new Map([["job",{jobId:"job",actor:"alice",projectId:"project",state:"SUCCEEDED",updatedAt:100}]]),workspace:{projects:new Map([["project",p]])},awardDomain:{nominations:new Map(),results:new Map(),categories:new Map()},prizes:{records:new Map()},charts:{events:new Map()},crossService:{facts:new Map(),snapshots:new Map(),deliveries:new Map()}};
+ const batch={height:4,checkpoint:H("1"),asOf:500,records:[],events:[],catalog:[{releaseId:"9007199254740993",recordingId:"9007199254740995",creatorId:"3",publisherId:"3",position:0,publishedAt:100,recordingMetadataHash:H("2"),releaseMetadataHash:H("3"),source:{transactionHash:H("4"),blockHash:H("5"),height:2,logIndex:"0",address:"0x"+"a".repeat(40)}}]};
+ recordCrossServiceFacts420(state);const build=()=>buildCrossServiceSnapshot420({config,state,batch,community:{activity:[]},now:1000});
+ let s=stageCrossServiceSnapshot420(state,build(),"1");assert.equal(s.views.public.catalog[0].recordingId,"9007199254740995");assert.equal(s.views.notifications[0].objectId,"job");
+ const {privateKey,publicKey}=generateKeyPairSync("ed25519"),signed=signCrossServiceView420(s,"public",privateKey);const raw=Buffer.from(signed.payload,"base64url");assert(verify(null,raw,publicKey,Buffer.from(signed.signature,"base64url")));assert(!raw.toString().includes("alice"));
+ const pv=s.roleVersions.public.sequence;
+ state.jobs.get("job").updatedAt=200;recordCrossServiceFacts420(state);assert.equal(stageCrossServiceSnapshot420(state,build(),"2").sequence,s.sequence);
+ p.status="DELETED";recordCrossServiceFacts420(state);s=stageCrossServiceSnapshot420(state,build(),"3");assert.equal(s.views.notifications.length,0);assert.equal(s.roleVersions.public.sequence,pv);assert(!JSON.stringify([...state.crossService.facts.values()]).includes("alice"));
+ batch.catalog=[];batch.checkpoint=H("6");s=stageCrossServiceSnapshot420(state,build(),"4");assert.equal(s.views.public.catalog.length,0);assert.equal(s.roleVersions.public.sequence,"2");
+});
+test("R15 Indexer reader rejects wrong block, incomplete log and unsuccessful receipt",async()=>{
+ const l={height:4,blockHash:H("1"),transactionHash:H("2"),index:"0",address:"0x"+"a".repeat(40),data:"0x1234",topics:[H("3")]};
+ const indexed={chainId:420,blockNumber:4,blockHash:l.blockHash,transactionHash:l.transactionHash,logIndex:0,address:l.address,data:l.data,topics:l.topics};let bad=false;
+ const fetcher=async url=>{const path=new URL(url).pathname;let obj=path==="/v1/health"?{canonicalAuthority:false,health:{chainId:420,state:"HEALTHY",finalizedHeight:4}}:path==="/v1/blocks/0"?{chainId:420,number:0,hash:H("0")}:path.endsWith("/logs")?{canonicalAuthority:false,data:bad?[]:[indexed]}:path.startsWith("/v1/receipts/")?{canonicalAuthority:false,data:{...indexed,status:1}}:{chainId:420,number:4,hash:l.blockHash,finality:"FINALIZED"};return new Response(JSON.stringify(obj),{headers:{"content-type":"application/json"}})};
+ const reader=createIndexerProjectionReader420({origin:"https://indexer.example",chainId:420,genesisHash:H("0"),fetcher});
+ await reader.checkpoint({height:4,hash:l.blockHash});await reader.batch().log(l);await assert.rejects(reader.checkpoint({height:4,hash:H("9")}));bad=true;await assert.rejects(reader.batch().log(l));
+});

@@ -44,3 +44,7 @@ DT-R02 acceptance is retained in `DT-R02-ACCEPTANCE.json`; DT-R03 acceptance is 
 - Next: DT-R04 — 420ID, Wallet and authenticated session authority.
 
 Permanent integration receipt: `qualification/doobtube-dt-r02-r03-merge-receipt.json`.
+
+## DT-R04 repository qualification — 2026-12-29
+
+Exact final source `c499e10503749e998026f75387edc52aa51942bd`. 49 distinct passing tests: 23 Python, 13 browser-unit, 13 Go; app-gateway command compiled. Actual account gateway with PostgreSQL and confidential provider fixture, separate actual central passkey-to-SSO test, EIP-191 and EIP-1271 proof, optional Identity display, and actual authenticated edge → Python HTTP → Media security boundary qualified locally. Three initial gateway passes and two corrective gateway passes retained; corrected Registry fixture and sparse checkout diagnostics retained. Six original archives independently checked against GitHub SHA-256 and Git blob identities. Acceptance: `DT-R04-ACCEPTANCE.json`; evidence: `qualification/doobtube-dt-r04/RECEIPT.json`. No unrelated tests executed. Integration pending; no live issuer, deployment, production or on-chain authority claimed.

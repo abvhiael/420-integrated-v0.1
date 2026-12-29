@@ -285,3 +285,7 @@ The remaining live-environment phases have been transferred to the canonical tes
 - **DOOBTUBE-13 — Genesis / production release**.
 
 Those phases require real deployment/environment evidence and must not be completed from repository CI, loopback/local fixtures or synthetic manifests. This app-specific roadmap has no remaining repository-side implementation task before the testnet gate.
+
+## Current pre-testnet remediation programme
+
+See [DT-R01–DT-R20](doobtube/DOOBTUBE-REMEDIATION-ROADMAP.md), [acceptance](doobtube/DOOBTUBE-ACCEPTANCE-REGISTER.md) and [findings](doobtube/DOOBTUBE-FINDINGS-REGISTER.md). This supplements historical qualification; DOOBTUBE-12/13 remain live gates.

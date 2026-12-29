@@ -1,0 +1,42 @@
+{
+  "schema": "doobtube-cloudflare-history-v1",
+  "source": "GitHub commit check-runs API; COMP-R09 acceptance",
+  "current_deployment_verified": false,
+  "root_cause_verified": false,
+  "checks": [
+    {
+      "sha": "c06952d7f04edfecf68774e716706aeb4289077d",
+      "check_id": 158951510729,
+      "name": "Workers Builds: doobtube",
+      "conclusion": "failure",
+      "build_id": "cf828fad-b90f-4eb0-a730-9c30f986cfba",
+      "completed_at": "2026-12-23T21:12:28Z"
+    },
+    {
+      "sha": "7d9a0527361407a86095ce27e66447310ea88f30",
+      "check_id": 158956038988,
+      "name": "Workers Builds: doobtube",
+      "conclusion": "failure",
+      "build_id": "21f57e81-5f19-49fd-b41e-65430f14c0c5",
+      "completed_at": "2026-12-23T21:19:49Z"
+    },
+    {
+      "sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+      "check_id": 158959059458,
+      "name": "Workers Builds: doobtube",
+      "conclusion": "failure",
+      "build_id": "0c0b1f32-c44b-4ca4-8657-81479187b80b",
+      "completed_at": "2026-12-23T21:24:32Z"
+    },
+    {
+      "sha": "25b4c08f7a799b89eeae47201a4eb6671b2840b7",
+      "check_id": 158963295067,
+      "name": "Workers Builds: doobtube",
+      "conclusion": "skipped",
+      "build_id": "d570feb8-e695-48da-a77d-3f2cd37cda4b",
+      "completed_at": "2026-12-23T21:29:48Z"
+    }
+  ],
+  "owner": "DT-R19",
+  "note": "No DoobTube check on pinned baseline. Skipped is not passed. No Cloudflare project configuration or build log access established."
+}

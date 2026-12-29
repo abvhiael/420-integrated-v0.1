@@ -80,7 +80,8 @@ assert "forge build --sizes" in hard
 
 level2=need(".github/workflows/doobtube-integration.yml",[
     "name: DoobTube Level 2 integration",
-    "docs/audit/DOOBTUBE-PHASE-CLOSEOUT.md",
+    '"doobtube/**"',
+    '"media/api/**"',
     "Run Level 2 ecosystem integration suite",
     "Verify Level 2 ecosystem integration",
 ])

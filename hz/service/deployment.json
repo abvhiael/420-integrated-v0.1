@@ -38,15 +38,46 @@
       "HZ_CREATIVE_BINDINGS_JSON",
       "HZ_COMPUTE_API_ORIGIN",
       "HZ_RESOURCE_API_ORIGIN",
-      "HZ_COMPUTE_MAXIMUM_PRICE"
+      "HZ_COMPUTE_MAXIMUM_PRICE",
+      "HZ_AWARD_AUTHORITY_KEYS_JSON",
+      "HZ_AWARD_NATIVE_BINDINGS_JSON",
+      "HZ_INDEXER_ORIGIN",
+      "HZ_PROJECTION_SIGNING_KEY_PEM",
+      "HZ_PROJECTION_SINKS_JSON",
+      "HZ_PROJECTION_READ_CREDENTIAL",
+      "HZ_NOTIFICATION_SOURCE_READ_CREDENTIAL"
     ],
     "registryAnchorSource": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
-    "migration": "npm run migrate",
+    "migration": "node src/migrate.mjs",
     "persistence": "Normalized authenticated encrypted PostgreSQL record collections, independent chart projections, committed namespace header, receipt/fence uniqueness, transactional v1 migration, durable Compute bindings and prize plans; namespace lock retained",
     "creativeAuthority": "Finalized direct Creative Registry extension and 20 active module code/manifest checks",
-    "backup": "npm run backup -- <new-secure-file>; npm run restore -- <file> (empty target namespace only)",
+    "backup": "node src/backup.mjs backup <new-secure-file>",
     "authorization": "Repository-owned exact-operation ERC1271 owner proof, recent canonical revocation check, route-scoped Identity credential policy, branded community/award receipts and separately signed Compute transaction intents",
-    "computeExecution": "Canonical finalized AI/Compute graph, committed music capabilities, exact fixed-price quote, owner/payer-signed native execution plan, independent accepted funding/match/assignment/result/entitlement/refund readback; reviewed Wallet and Compute operator transport required"
+    "computeExecution": "Canonical finalized AI/Compute graph, committed music capabilities, exact fixed-price quote, owner/payer-signed native execution plan, independent accepted funding/match/assignment/result/entitlement/refund readback; reviewed Wallet and Compute operator transport required",
+    "environmentOptional": {
+      "HZ_HOST": "0.0.0.0 production; 127.0.0.1 development",
+      "HZ_WEB_ORIGIN": "Required for live browser use; exact HTTPS origin",
+      "HZ_CHART_START_BLOCK": "Default 0; select approved history boundary",
+      "NODE_ENV": "production in runtime"
+    },
+    "databaseMigrations": [
+      "001-runtime.sql",
+      "002-normalized-runtime.sql",
+      "003-cross-service.sql",
+      "004-admission.sql"
+    ],
+    "restore": {
+      "command": "node src/backup.mjs restore <file>",
+      "environmentRequired": [
+        "HZ_RESTORE_EXPECTED_SHA256",
+        "HZ_RESTORE_MIN_REVISION"
+      ],
+      "preconditions": "Stop ingress and dispatch; independently witness latest approved checkpoint and deletion/settlement horizon; empty target namespace; reconcile uncertain effects before resuming."
+    },
+    "runtimeBase": "node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+    "runtime": "Shell-free Node 22 runtime, uid/gid 1000:1000; no npm or shell in runtime.",
+    "liveBindingStatus": "UNBOUND_TESTNET_GATED",
+    "admission": "Shared atomic PostgreSQL fixed-window admission and bounded host concurrency; no commercial-scale capacity claim."
   },
   "authority": "Repository-owned Registry, Creative, Wallet owner-proof and Identity predicate readers, Compute plan/projection and Resource retrieval clients, canonical playback resolver, durable generation and effect reconciliation; approved operator mutation, attestation, eligibility and observation/verifier adapters required. Playback attestation constructs exact canonical intents and verifies finalized transaction/session state; operator-approved attestor signer required.",
   "workerPlacement": "in-process workers, namespace-wide PostgreSQL transaction lock and durable resource fences across replicas; no unqualified commercial-scale throughput claim"

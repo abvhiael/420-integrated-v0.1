@@ -1,4 +1,4 @@
-name: HZ-R14 outstanding native awards authority qualification
+name: HZ-R14 corrective funded-prize native qualification only
 on:
   push:
     branches: [qualification/hz-r14-native]
@@ -53,7 +53,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
           for f in hz/service/src/{award-native,award-authority,award-lifecycle,start}.mjs hz/service/test/r14-native-awards.test.mjs; do node --check "$f"; done
-          echo 'Retain all 21 HZ-R14 earlier passing tests; only native integration scope' > evidence/syntax.txt
+          echo 'Retain 21 earlier tests and native Identity/jury pass from run 52419746794; correct only financial scenario' > evidence/syntax.txt
           npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
           npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
       - name: Compile only native awards contract dependencies
@@ -69,8 +69,8 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
           test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          node --test hz/service/test/r14-native-awards.test.mjs | tee evidence/native.txt
-          grep -F '# pass 2' evidence/native.txt
+          node --test --test-name-pattern='R14 native Treasury, Grants and Pay' hz/service/test/r14-native-awards.test.mjs | tee evidence/native.txt
+          grep -F '# pass 1' evidence/native.txt
           grep -F '# fail 0' evidence/native.txt
       - name: Seal evidence
         if: always()

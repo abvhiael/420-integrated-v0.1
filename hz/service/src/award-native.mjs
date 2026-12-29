@@ -191,7 +191,13 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
      await code(options.executor.ref,block,options.executor.codeHash);
      requireThat(address((await call(options.executor.ref,"registry()","",block,1))[0])===config.registry);
      const preview=await rpc("eth_call",[{to:options.executor.ref,data:hash("preview(bytes32)").slice(0,10)+id(b.disbursementId)},block]);
-     requireThat(typeof preview==="string"&&/^0x[0-9a-f]{192,}$/.test(preview));
+     requireThat(typeof preview==="string"&&/^0x[0-9a-f]{192,}$/.test(preview)&&preview.slice(2,66)===word(64));
+     const commitment=preview.slice(66,130),operator=address((await call(options.executor.ref,"operator()","",block,1))[0]);
+     requireThat(hex("0x"+commitment,64));
+     // eth_call simulates the exact current canonical release without sending a
+     // transaction or obtaining authority. Preview alone cannot prove capabilities.
+     const simulated=await rpc("eth_call",[{from:operator,to:options.executor.ref,data:hash("execute(bytes32,bytes32)").slice(0,10)+id(b.disbursementId)+commitment},block]);
+     requireThat(simulated==="0x"+commitment);
     }
    }
   }

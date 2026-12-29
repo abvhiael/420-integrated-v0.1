@@ -113,7 +113,7 @@ async function reserveNative(c,t){
  const id=await disb.canonicalId(ids.budget,t.beneficiaryRef,amount,ts-1n,ts+10000n,ids.civic,purpose);
  await send(disb.schedule(id,ids.budget,t.beneficiaryRef,amount,ts-1n,ts+10000n,ids.civic,purpose));
  await send(caps.createGrant(H("treasury:"+t.transferKey),await A(executor),H("420/TREASURY/COMPONENT/V1"),H("420/TREASURY/ACTION/EXECUTE_DISBURSEMENT/V1"),await treasuryAuth.scopeForDisbursement(id),amount,0,0,0,0));
- await send(caps.createGrant(H("vault:"+t.transferKey),await A(executor),H("420/COMPONENT/VAULT/V1"),H("420/VAULT/ACTION/WITHDRAW/V1"),await vaultAuth.scopeForRoute(ids.vault,none,t.beneficiaryRef,H("420/VAULT/ACTION/WITHDRAW/V1")),amount,0,0,0,0));
+ if(c.sourceKind==="TREASURY")await send(caps.createGrant(H("vault shared exact beneficiary route"),await A(executor),H("420/COMPONENT/VAULT/V1"),H("420/VAULT/ACTION/WITHDRAW/V1"),await vaultAuth.scopeForRoute(ids.vault,none,t.beneficiaryRef,H("420/VAULT/ACTION/WITHDRAW/V1")),101,0,0,0,0));
  if(c.sourceKind==="TREASURY")return {transferKey:t.transferKey,disbursementId:id};
  const content=H("grant application:"+t.transferKey),app=await applications.canonicalId(ids.program,t.beneficiaryRef,1,content);
  await send(applications.connect(beneficiary).submit(app,ids.program,t.beneficiaryRef,1,amount,content));
@@ -193,6 +193,9 @@ test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substi
   for(const [cat] of cases)assert.equal((await settle("plan-"+cat)).status,"RESERVED");
   assert.equal(counts.size,0);
   const before=BigInt(await rpc("eth_getBalance",[beneficiaryRef,"latest"]));
+  await send(caps.revokeGrant(H("vault shared exact beneficiary route")));await finalize();
+  await assert.rejects(settle("plan-treasury"),/AWARD_NATIVE_EVIDENCE_UNVERIFIED/);assert.equal(counts.size,0);
+  await send(caps.createGrant(H("vault restored exact beneficiary route"),await A(executor),H("420/COMPONENT/VAULT/V1"),H("420/VAULT/ACTION/WITHDRAW/V1"),await vaultAuth.scopeForRoute(ids.vault,none,beneficiaryRef,H("420/VAULT/ACTION/WITHDRAW/V1")),101,0,0,0,0));await finalize();
   await assert.rejects(settle("plan-treasury"),/lost native transport response/);
   forgeReceipt=true;await assert.rejects(settle("plan-treasury",runtime(pool2)),/AWARD_NATIVE_EVIDENCE_UNVERIFIED/);forgeReceipt=false;
   assert.equal((await settle("plan-treasury",runtime(pool2))).settledMinor,101);assert.equal(counts.get("TREASURY"),1);

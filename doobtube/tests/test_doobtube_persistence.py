@@ -130,6 +130,31 @@ class Shared:
         d=json.loads(f.read_bytes());d["payload"]["tables"]["preferences"][0]["actor"]="other"
         tampered.write_text(json.dumps(d))
         with self.assertRaises(PersistenceError):restore_snapshot(self.owner,tampered)
+    def test_registered_kind_and_external_completion_fence(self):
+        enqueue(self.s,"one",3)
+        self.s.db.execute("UPDATE jobs SET kind='other' WHERE job_id='one'")
+        self.assertEqual(Worker(self.s,{"test":lambda p:None},worker_id="a").run(),0)
+        self.assertEqual(row(self.s,"one")["attempts"],0)
+        j=self.s.claim_job("b",now(),kinds=["other"])
+        with self.assertRaises(PersistenceError):self.s.prepare_effect(j,now(),{"value":"different"})
+        self.s.prepare_effect(j,now(),{"value":"one"})
+        with self.assertRaises(PersistenceError):self.other.finish_job(j,now(),success=True)
+        self.assertEqual(row(self.s,"one")["state"],"RUNNING")
+        key="doobtube-job:one"
+        self.s.confirm_effect(j,now(),{"effect_key":key,"confirmed":True})
+        self.assertEqual(row(self.s,"one")["state"],"DONE")
+    def test_shared_edge_nonce_ledger(self):
+        import hashlib
+        from doobtube.security.edge import EdgeAuthority
+        from doobtube.tests.test_doobtube_service import assertion,EDGE
+        path="/v1/preferences";body=b'{"autoplay":true}'
+        raw=assertion("PUT",path,body,"same")
+        a=EdgeAuthority(EDGE,420,"testnet",nonce_store=self.s)
+        b=EdgeAuthority(EDGE,420,"testnet",nonce_store=self.other)
+        a.verify(raw,"PUT",path,body,"same")
+        with self.assertRaisesRegex(Exception,"AUTH_REPLAY"):b.verify(raw,"PUT",path,body,"same")
+        self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM edge_nonces").fetchone()["n"],1)
+        self.assertEqual(self.other.consume_nonce("other-hash",int(time.time())+5,int(time.time())),"OK")
     def test_schema_constraints(self):
         enqueue(self.s,"constraint")
         with self.assertRaises(Exception):self.s.db.execute("UPDATE jobs SET state='RUNNING' WHERE job_id='constraint'")
@@ -201,6 +226,45 @@ class PostgreSQLTests(Shared,unittest.TestCase):
     def tearDown(self):
         for s in (self.s,self.other,self.backup_store,self.owner):s.close()
         self.temp.cleanup()
+    def test_actual_http_postgresql_runtime_and_cross_replica_replay(self):
+        import http.client, socket, threading
+        from unittest.mock import patch
+        from doobtube.ops.service import ServiceConfig,create_service
+        from doobtube.tests.test_doobtube_service import assertion,EDGE,OP,b64
+        (self.root/"index.html").write_text("DoobTube")
+        def port():
+            with socket.socket() as sock:sock.bind(("127.0.0.1",0));return sock.getsockname()[1]
+        d={"manifest":str(self.root/"registry.json"),"publicKey":str(self.root/"pub.pem"),"publicKeySha256":"a"*64,"pins":{"420Media":{"origin":"https://media.example","address":"8.8.8.8"}},"revisionFloors":{}}
+        def cfg():return ServiceConfig("127.0.0.1",port(),420,"testnet",str(self.root/"unused"),str(self.root),d,"operator:ci",12,4,5,"postgresql")
+        services=[]
+        try:
+            with patch.dict(os.environ,{"DOOBTUBE_EDGE_KEY":b64(EDGE),"DOOBTUBE_OPERATOR_KEY":b64(OP),"DOOBTUBE_DATABASE_DSN":self.dsn}):
+                for _ in range(2):
+                    service=create_service(cfg())
+                    t=threading.Thread(target=service.serve_forever,kwargs={"poll_interval":.05});t.start();services.append((service,t))
+            def req(i,method,path,body=None,headers=None):
+                c=http.client.HTTPConnection("127.0.0.1",services[i][0].server_port,timeout=6)
+                try:
+                    c.request(method,path,body=body,headers=headers or {})
+                    res=c.getresponse();return res.status,json.loads(res.read())
+                finally:c.close()
+            path="/v1/preferences";body=b'{"autoplay":true}'
+            raw=assertion("PUT",path,body,"pg-http")
+            headers={"Content-Type":"application/json","X-DoobTube-Assertion":raw,"Idempotency-Key":"pg-http"}
+            self.assertEqual(req(0,"PUT",path,body,headers)[0],200)
+            self.assertEqual(req(1,"PUT",path,body,headers)[0],401)
+            headers["X-DoobTube-Assertion"]=assertion("PUT",path,body,"pg-http")
+            self.assertEqual(req(1,"PUT",path,body,headers)[0],200)
+            self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM idempotency").fetchone()["n"],1)
+            self.assertEqual(req(1,"GET",path,headers={"X-DoobTube-Assertion":assertion("GET",path)})[1]["data"]["preferences"],{"autoplay":True})
+            # No Registry fixture is provisioned here: readiness stays fail closed,
+            # but actual PostgreSQL schema status is reported.
+            code,data=req(1,"GET","/v1/readiness")
+            self.assertEqual(code,503);self.assertTrue(data["data"]["database_ready"])
+            self.assertEqual(data["data"]["persistence_mode"],"postgresql")
+            self.assertFalse((self.root/"unused").exists())
+        finally:
+            for service,t in services:service.drain();t.join(3)
     def test_role_separation_and_postgres_restore(self):
         with self.assertRaises(PersistenceError):self.owner.verify_runtime_role()
         for sql in ("CREATE TABLE forbidden(id int)","UPDATE meta SET v='99'","DELETE FROM idempotency","TRUNCATE jobs"):

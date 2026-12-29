@@ -87,15 +87,20 @@ class Store:
             return int(self.db.execute("SELECT floor(EXTRACT(EPOCH FROM clock_timestamp())*1000000)::bigint AS n").fetchone()["n"])
         return int(now.timestamp()*1000000)
 
-    def claim_job(self,worker,now,lease_seconds=30):
+    def claim_job(self,worker,now,lease_seconds=30,*,kinds=None):
         if not worker or len(worker)>128 or not 1<=lease_seconds<=300:raise ValueError("invalid lease")
+        if kinds is not None:
+            kinds=tuple(sorted(set(kinds)))
+            if not kinds:return None
+            if len(kinds)>32 or any(not isinstance(k,str) or not k or len(k)>128 for k in kinds):raise ValueError('invalid worker registration')
         with self.tx():
             epoch=self.lease_now(now)
             stamp=datetime.fromtimestamp(epoch/1000000,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             # Expired final attempts cannot silently replay an ambiguous external effect.
             expired=self.db.execute("SELECT job_id FROM jobs WHERE state='RUNNING' AND lease_until<=? AND attempts>=max_attempts"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(epoch,)).fetchall()
             for row in expired:self._terminal(row["job_id"],stamp,"LEASE_EXHAUSTED")
-            row=self.db.execute("SELECT * FROM jobs WHERE attempts<max_attempts AND ((state IN ('PENDING','RETRY') AND next_attempt_at<=?) OR (state='RUNNING' AND lease_until<=?)) ORDER BY next_attempt_at,job_id LIMIT 1"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(stamp,epoch)).fetchone()
+            kind_filter=' AND kind IN ('+','.join('?' for _ in kinds)+')' if kinds is not None else ''
+            row=self.db.execute("SELECT * FROM jobs WHERE attempts<max_attempts AND ((state IN ('PENDING','RETRY') AND next_attempt_at<=?) OR (state='RUNNING' AND lease_until<=?))"+kind_filter+" ORDER BY next_attempt_at,job_id LIMIT 1"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(stamp,epoch,*(kinds or ()))).fetchone()
             if not row:return None
             token=uuid.uuid4().hex
             self.db.execute("UPDATE jobs SET state='RUNNING',attempts=attempts+1,lease_owner=?,lease_token=?,lease_until=?,updated_at=? WHERE job_id=?",(worker,token,epoch+lease_seconds*1000000,stamp,row["job_id"]))
@@ -103,7 +108,7 @@ class Store:
 
     def fence(self,job,now):
         row=self.db.execute("SELECT * FROM jobs WHERE job_id=?"+(" FOR UPDATE" if self.db.postgres else ""),(job["job_id"],)).fetchone()
-        if not row or row["state"]!="RUNNING" or row["lease_token"]!=job["lease_token"] or row["lease_until"]<=self.lease_now(now):
+        if not row or row["state"]!="RUNNING" or row["lease_token"]!=job["lease_token"] or row["lease_owner"]!=job["lease_owner"] or row["lease_until"]<=self.lease_now(now):
             raise PersistenceError("job lease lost")
         return row
 
@@ -122,6 +127,9 @@ class Store:
     def finish_job(self,job,now,*,success,error="HANDLER_FAILED",base=2):
         with self.tx():
             row=self.fence(job,now)
+            if success:
+                intent=self.db.execute('SELECT state FROM job_effects WHERE job_id=?',(job['job_id'],)).fetchone()
+                if intent and intent['state']!='CONFIRMED':raise PersistenceError('unreconciled external effect')
             epoch=self.lease_now(now);stamp=datetime.fromtimestamp(epoch/1000000,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             if not success and row["attempts"]>=row["max_attempts"]:
                 self._terminal(job["job_id"],stamp,error);return
@@ -131,7 +139,8 @@ class Store:
 
     def prepare_effect(self,job,now,payload):
         with self.tx():
-            self.fence(job,now)
+            current=self.fence(job,now)
+            if self.request_hash(json.loads(current['payload_json']))!=self.request_hash(payload):raise PersistenceError('job payload substitution')
             key="doobtube-job:"+job["job_id"]
             digest=self.request_hash(payload)
             self.db.execute("INSERT INTO job_effects(job_id,effect_key,request_hash,state) VALUES(?,?,?,'PREPARED') ON CONFLICT(job_id) DO NOTHING",(job["job_id"],key,digest))
@@ -161,6 +170,21 @@ class Store:
             self.db.execute("UPDATE job_effects SET state='CONFIRMED',receipt_json=? WHERE job_id=?",(encoded,job_id))
             self.db.execute("UPDATE jobs SET state='DONE',last_error='',updated_at=? WHERE job_id=?",(now.isoformat(),job_id))
             # Dead letter is retained as historical incident evidence.
+
+    def consume_nonce(self,nonce,expires,now):
+        # No bearer or assertion body is persisted. A single shared ledger
+        # denies replay across processes and restarts within the valid window.
+        with self.tx():
+            self.lock_scope("doobtube:edge-nonces")
+            if self.db.postgres:
+                db_now=self.lease_now(datetime.now(timezone.utc))//1000000
+                if abs(db_now-now)>5 or expires<=db_now: return "EXPIRED"
+                now=min(now,db_now)
+            self.db.execute("DELETE FROM edge_nonces WHERE expires_at<=?",(now,))
+            if self.db.execute("SELECT 1 FROM edge_nonces WHERE nonce_hash=?",(nonce,)).fetchone():return "REPLAY"
+            if self.db.execute("SELECT count(*) AS n FROM edge_nonces").fetchone()["n"]>=8192:return "CAPACITY"
+            self.db.execute("INSERT INTO edge_nonces(nonce_hash,expires_at) VALUES(?,?)",(nonce,expires))
+            return "OK"
 
     @staticmethod
     def request_hash(payload: Any) -> str:

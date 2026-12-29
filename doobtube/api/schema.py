@@ -71,13 +71,17 @@ CREATE TABLE job_effects (
  receipt_json TEXT,
  CHECK((state='CONFIRMED' AND receipt_json IS NOT NULL) OR (state='PREPARED' AND receipt_json IS NULL))
 );
+CREATE TABLE edge_nonces (
+ nonce_hash TEXT PRIMARY KEY, expires_at BIGINT NOT NULL CHECK(expires_at>0)
+);
+CREATE INDEX edge_nonce_expiry_idx ON edge_nonces(expires_at);
 CREATE TABLE dead_letters (
  job_id TEXT PRIMARY KEY REFERENCES jobs(job_id) ON DELETE CASCADE,
  reason TEXT NOT NULL, failed_at TEXT NOT NULL
 );
 """
 }
-TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters")
+TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters","edge_nonces")
 COLUMNS={
 "meta":("k","v"),
 "idempotency":("k","actor","operation","request_hash","response_json","created_at"),
@@ -87,7 +91,8 @@ COLUMNS={
 "feed_items":("media_asset_id","block_height","block_hash","title","creator_ref","updated_at"),
 "media_sessions":("session_id","spec_json","state","desired_live","reconnect_attempts","last_error","updated_at"),
 "job_effects":("job_id","effect_key","request_hash","state","receipt_json"),
-"dead_letters":("job_id","reason","failed_at")
+"dead_letters":("job_id","reason","failed_at"),
+"edge_nonces":("nonce_hash","expires_at")
 }
 JOB_CHECK="""state IN ('PENDING','RETRY','RUNNING','DONE','FAILED','RECONCILE')
  AND attempts>=0 AND max_attempts BETWEEN 1 AND 10 AND attempts<=max_attempts

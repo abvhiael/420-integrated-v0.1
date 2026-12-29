@@ -28,7 +28,7 @@ class Worker:
         if type(limit) is not int or not 1<=limit<=100:raise ValueError("bounded job batch required")
         processed=0
         for _ in range(limit):
-            job=self.store.claim_job(self.worker_id,self.now(),self.lease_seconds)
+            job=self.store.claim_job(self.worker_id,self.now(),self.lease_seconds,kinds=self.handlers)
             if job is None:break
             processed+=1
             handler=self.handlers.get(job["kind"])
@@ -52,6 +52,7 @@ class Worker:
                     if handler is None:raise PersistenceError("handler unavailable")
                     with self.store.tx():
                         self.store.fence(job,self.now())
+                        if self.store.db.execute('SELECT 1 FROM job_effects WHERE job_id=?',(job['job_id'],)).fetchone():raise PersistenceError('external effect requires owner reconciliation')
                         handler(payload)
                         self.store.finish_job(job,self.now(),success=True)
                 self.count("jobs_completed_total")

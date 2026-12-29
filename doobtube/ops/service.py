@@ -248,6 +248,7 @@ class Service(ThreadingHTTPServer):
     def __init__(self,config,backend,edge,operator_key):
         if len(operator_key)!=32 or hmac.compare_digest(operator_key,edge.key):raise ValueError("independent operator secret required")
         self.config=config;self.backend=backend;self.edge=edge
+        self.edge.nonce_store=backend.store
         self.cfg=NonProductionConfig(config.host,config.port,config.chain_id,config.network,config.database_path,config.web_root,auth_edge=True)
         self.web_root=Path(config.web_root).resolve()
         self.operator_digest=hashlib.sha256(b"Bearer "+base64.urlsafe_b64encode(operator_key).rstrip(b"=")).digest()

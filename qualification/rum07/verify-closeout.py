@@ -53,3 +53,5 @@ def verify(base,head,event):
  print('RUM-07 exact qualified source, immutable receipt hashes and integration scope PASS')
 if __name__=='__main__':
  verify(os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT'])
+ if os.environ.get('GITHUB_OUTPUT'):
+  with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated=true\n')

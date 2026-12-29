@@ -35,6 +35,17 @@ for p in git('ls-tree','-r','--name-only',head,'.github/workflows').decode().spl
  if not fired:continue
  if p in ('.github/workflows/docs-qualify.yml','.github/workflows/docs-pages.yml'):
   report.append([p,fired,'documentation']);continue
+ if p in ('.github/workflows/resource-protocol-audit.yml','.github/workflows/resource-8a8-capacity-manifest.yml'):
+  old=read(ANCHOR,p).decode()
+  m=re.search(r'(  grow-r10-scope:\n    if: \$\{\{ )(.*)( \}\})',old)
+  assert m,p
+  expected=old.replace(m.group(0),m.group(1)+"(github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || ("+m.group(2)+")"+m.group(3),1)
+  assert read(head,p).decode()==expected,(p,'resource exact route differs')
+  shared='.github/workflows/hz-r02-resource-scope.yml'
+  old_scope=read(ANCHOR,shared).decode()
+  new_scope=old_scope.replace('            /qualification/rum01/','            /qualification/rum01/\n            /qualification/rum07/').replace('            implementation/rum-01-artwork) python3 qualification/rum01/verify-closeout.py ;;','            implementation/rum-01-artwork) python3 qualification/rum01/verify-closeout.py ;;\n            implementation/rum-07-backend) python3 qualification/rum07/verify-closeout.py ;;')
+  assert read(head,shared).decode()==new_scope
+  report.append([p,fired,'existing Resource exact-source receipt route']);continue
  jobs=d.get('jobs',{})
  gate=jobs.get('rum07-scope',{})
  predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:')))"

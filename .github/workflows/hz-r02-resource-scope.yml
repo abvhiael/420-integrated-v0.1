@@ -662,6 +662,7 @@ jobs:
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
             /qualification/tb01/
             /qualification/rum01/
+            /qualification/rum07/
             /qualification/tb06/
             /qualification/tb07/
             /qualification/tb08/
@@ -692,6 +693,7 @@ jobs:
               "$RUNNER_TEMP/abl-gfx-venv/bin/python" scripts/abl-gfx/verify-gfx01-closeout.py
               ;;
             implementation/rum-01-artwork) python3 qualification/rum01/verify-closeout.py ;;
+            implementation/rum-07-backend) python3 qualification/rum07/verify-closeout.py ;;
             implementation/tb-01-artwork) python3 qualification/tb01/verify-closeout.py ;;
             implementation/tb-06-local) python3 qualification/tb06/verify-closeout.py ;;
             implementation/tb-07-multiplayer) python3 qualification/tb07/verify-closeout.py ;;

@@ -1,0 +1,607 @@
+{
+  "version": "1.0.0",
+  "id": "bonggoggles-rummy",
+  "immutable": true,
+  "changePolicy": "Never alter v1 normative behavior; incompatible change creates new version; match/save pins version.",
+  "variants": {
+    "classic": {
+      "deck": "standard",
+      "cardCount": 52,
+      "maxJokersPerMeld": 0
+    },
+    "joker": {
+      "deck": "standard-plus-two",
+      "cardCount": 54,
+      "maxJokersPerMeld": 1
+    }
+  },
+  "cards": [
+    {
+      "id": "clubs-a",
+      "suit": "clubs",
+      "rank": "a",
+      "order": 1,
+      "points": 1,
+      "art": "card-clubs-a.png"
+    },
+    {
+      "id": "clubs-2",
+      "suit": "clubs",
+      "rank": "2",
+      "order": 2,
+      "points": 2,
+      "art": "card-clubs-2.png"
+    },
+    {
+      "id": "clubs-3",
+      "suit": "clubs",
+      "rank": "3",
+      "order": 3,
+      "points": 3,
+      "art": "card-clubs-3.png"
+    },
+    {
+      "id": "clubs-4",
+      "suit": "clubs",
+      "rank": "4",
+      "order": 4,
+      "points": 4,
+      "art": "card-clubs-4.png"
+    },
+    {
+      "id": "clubs-5",
+      "suit": "clubs",
+      "rank": "5",
+      "order": 5,
+      "points": 5,
+      "art": "card-clubs-5.png"
+    },
+    {
+      "id": "clubs-6",
+      "suit": "clubs",
+      "rank": "6",
+      "order": 6,
+      "points": 6,
+      "art": "card-clubs-6.png"
+    },
+    {
+      "id": "clubs-7",
+      "suit": "clubs",
+      "rank": "7",
+      "order": 7,
+      "points": 7,
+      "art": "card-clubs-7.png"
+    },
+    {
+      "id": "clubs-8",
+      "suit": "clubs",
+      "rank": "8",
+      "order": 8,
+      "points": 8,
+      "art": "card-clubs-8.png"
+    },
+    {
+      "id": "clubs-9",
+      "suit": "clubs",
+      "rank": "9",
+      "order": 9,
+      "points": 9,
+      "art": "card-clubs-9.png"
+    },
+    {
+      "id": "clubs-10",
+      "suit": "clubs",
+      "rank": "10",
+      "order": 10,
+      "points": 10,
+      "art": "card-clubs-10.png"
+    },
+    {
+      "id": "clubs-j",
+      "suit": "clubs",
+      "rank": "j",
+      "order": 11,
+      "points": 10,
+      "art": "card-clubs-j.png"
+    },
+    {
+      "id": "clubs-q",
+      "suit": "clubs",
+      "rank": "q",
+      "order": 12,
+      "points": 10,
+      "art": "card-clubs-q.png"
+    },
+    {
+      "id": "clubs-k",
+      "suit": "clubs",
+      "rank": "k",
+      "order": 13,
+      "points": 10,
+      "art": "card-clubs-k.png"
+    },
+    {
+      "id": "diamonds-a",
+      "suit": "diamonds",
+      "rank": "a",
+      "order": 1,
+      "points": 1,
+      "art": "card-diamonds-a.png"
+    },
+    {
+      "id": "diamonds-2",
+      "suit": "diamonds",
+      "rank": "2",
+      "order": 2,
+      "points": 2,
+      "art": "card-diamonds-2.png"
+    },
+    {
+      "id": "diamonds-3",
+      "suit": "diamonds",
+      "rank": "3",
+      "order": 3,
+      "points": 3,
+      "art": "card-diamonds-3.png"
+    },
+    {
+      "id": "diamonds-4",
+      "suit": "diamonds",
+      "rank": "4",
+      "order": 4,
+      "points": 4,
+      "art": "card-diamonds-4.png"
+    },
+    {
+      "id": "diamonds-5",
+      "suit": "diamonds",
+      "rank": "5",
+      "order": 5,
+      "points": 5,
+      "art": "card-diamonds-5.png"
+    },
+    {
+      "id": "diamonds-6",
+      "suit": "diamonds",
+      "rank": "6",
+      "order": 6,
+      "points": 6,
+      "art": "card-diamonds-6.png"
+    },
+    {
+      "id": "diamonds-7",
+      "suit": "diamonds",
+      "rank": "7",
+      "order": 7,
+      "points": 7,
+      "art": "card-diamonds-7.png"
+    },
+    {
+      "id": "diamonds-8",
+      "suit": "diamonds",
+      "rank": "8",
+      "order": 8,
+      "points": 8,
+      "art": "card-diamonds-8.png"
+    },
+    {
+      "id": "diamonds-9",
+      "suit": "diamonds",
+      "rank": "9",
+      "order": 9,
+      "points": 9,
+      "art": "card-diamonds-9.png"
+    },
+    {
+      "id": "diamonds-10",
+      "suit": "diamonds",
+      "rank": "10",
+      "order": 10,
+      "points": 10,
+      "art": "card-diamonds-10.png"
+    },
+    {
+      "id": "diamonds-j",
+      "suit": "diamonds",
+      "rank": "j",
+      "order": 11,
+      "points": 10,
+      "art": "card-diamonds-j.png"
+    },
+    {
+      "id": "diamonds-q",
+      "suit": "diamonds",
+      "rank": "q",
+      "order": 12,
+      "points": 10,
+      "art": "card-diamonds-q.png"
+    },
+    {
+      "id": "diamonds-k",
+      "suit": "diamonds",
+      "rank": "k",
+      "order": 13,
+      "points": 10,
+      "art": "card-diamonds-k.png"
+    },
+    {
+      "id": "hearts-a",
+      "suit": "hearts",
+      "rank": "a",
+      "order": 1,
+      "points": 1,
+      "art": "card-hearts-a.png"
+    },
+    {
+      "id": "hearts-2",
+      "suit": "hearts",
+      "rank": "2",
+      "order": 2,
+      "points": 2,
+      "art": "card-hearts-2.png"
+    },
+    {
+      "id": "hearts-3",
+      "suit": "hearts",
+      "rank": "3",
+      "order": 3,
+      "points": 3,
+      "art": "card-hearts-3.png"
+    },
+    {
+      "id": "hearts-4",
+      "suit": "hearts",
+      "rank": "4",
+      "order": 4,
+      "points": 4,
+      "art": "card-hearts-4.png"
+    },
+    {
+      "id": "hearts-5",
+      "suit": "hearts",
+      "rank": "5",
+      "order": 5,
+      "points": 5,
+      "art": "card-hearts-5.png"
+    },
+    {
+      "id": "hearts-6",
+      "suit": "hearts",
+      "rank": "6",
+      "order": 6,
+      "points": 6,
+      "art": "card-hearts-6.png"
+    },
+    {
+      "id": "hearts-7",
+      "suit": "hearts",
+      "rank": "7",
+      "order": 7,
+      "points": 7,
+      "art": "card-hearts-7.png"
+    },
+    {
+      "id": "hearts-8",
+      "suit": "hearts",
+      "rank": "8",
+      "order": 8,
+      "points": 8,
+      "art": "card-hearts-8.png"
+    },
+    {
+      "id": "hearts-9",
+      "suit": "hearts",
+      "rank": "9",
+      "order": 9,
+      "points": 9,
+      "art": "card-hearts-9.png"
+    },
+    {
+      "id": "hearts-10",
+      "suit": "hearts",
+      "rank": "10",
+      "order": 10,
+      "points": 10,
+      "art": "card-hearts-10.png"
+    },
+    {
+      "id": "hearts-j",
+      "suit": "hearts",
+      "rank": "j",
+      "order": 11,
+      "points": 10,
+      "art": "card-hearts-j.png"
+    },
+    {
+      "id": "hearts-q",
+      "suit": "hearts",
+      "rank": "q",
+      "order": 12,
+      "points": 10,
+      "art": "card-hearts-q.png"
+    },
+    {
+      "id": "hearts-k",
+      "suit": "hearts",
+      "rank": "k",
+      "order": 13,
+      "points": 10,
+      "art": "card-hearts-k.png"
+    },
+    {
+      "id": "spades-a",
+      "suit": "spades",
+      "rank": "a",
+      "order": 1,
+      "points": 1,
+      "art": "card-spades-a.png"
+    },
+    {
+      "id": "spades-2",
+      "suit": "spades",
+      "rank": "2",
+      "order": 2,
+      "points": 2,
+      "art": "card-spades-2.png"
+    },
+    {
+      "id": "spades-3",
+      "suit": "spades",
+      "rank": "3",
+      "order": 3,
+      "points": 3,
+      "art": "card-spades-3.png"
+    },
+    {
+      "id": "spades-4",
+      "suit": "spades",
+      "rank": "4",
+      "order": 4,
+      "points": 4,
+      "art": "card-spades-4.png"
+    },
+    {
+      "id": "spades-5",
+      "suit": "spades",
+      "rank": "5",
+      "order": 5,
+      "points": 5,
+      "art": "card-spades-5.png"
+    },
+    {
+      "id": "spades-6",
+      "suit": "spades",
+      "rank": "6",
+      "order": 6,
+      "points": 6,
+      "art": "card-spades-6.png"
+    },
+    {
+      "id": "spades-7",
+      "suit": "spades",
+      "rank": "7",
+      "order": 7,
+      "points": 7,
+      "art": "card-spades-7.png"
+    },
+    {
+      "id": "spades-8",
+      "suit": "spades",
+      "rank": "8",
+      "order": 8,
+      "points": 8,
+      "art": "card-spades-8.png"
+    },
+    {
+      "id": "spades-9",
+      "suit": "spades",
+      "rank": "9",
+      "order": 9,
+      "points": 9,
+      "art": "card-spades-9.png"
+    },
+    {
+      "id": "spades-10",
+      "suit": "spades",
+      "rank": "10",
+      "order": 10,
+      "points": 10,
+      "art": "card-spades-10.png"
+    },
+    {
+      "id": "spades-j",
+      "suit": "spades",
+      "rank": "j",
+      "order": 11,
+      "points": 10,
+      "art": "card-spades-j.png"
+    },
+    {
+      "id": "spades-q",
+      "suit": "spades",
+      "rank": "q",
+      "order": 12,
+      "points": 10,
+      "art": "card-spades-q.png"
+    },
+    {
+      "id": "spades-k",
+      "suit": "spades",
+      "rank": "k",
+      "order": 13,
+      "points": 10,
+      "art": "card-spades-k.png"
+    }
+  ],
+  "jokers": [
+    {
+      "id": "joker-red",
+      "points": 25,
+      "art": "joker-red.png"
+    },
+    {
+      "id": "joker-black",
+      "points": 25,
+      "art": "joker-black.png"
+    }
+  ],
+  "rankOrder": [
+    "a",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "j",
+    "q",
+    "k"
+  ],
+  "suitOrder": [
+    "clubs",
+    "diamonds",
+    "hearts",
+    "spades"
+  ],
+  "players": [
+    2,
+    3,
+    4
+  ],
+  "handSize": {
+    "2": 10,
+    "3": 7,
+    "4": 7
+  },
+  "dealer": {
+    "first": "authority-selected uniform seat; injected in fixtures",
+    "next": "(dealer+1)%players",
+    "firstTurn": "(dealer+1)%players",
+    "deal": "clockwise one card at a time beginning left of dealer; deck index 0 is top; after dealing turn next card face-up; remainder stock"
+  },
+  "match": {
+    "default": {
+      "kind": "hands",
+      "limit": 5
+    },
+    "handLimits": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "pointTargets": [
+      100,
+      250,
+      500
+    ],
+    "pointsHandCap": 100,
+    "ranking": "highest cumulative score; equal scores share place and tied leaders are co-winners; no extra hand",
+    "stop": "after settlement if fixed hand count met, target met by any player, or 100 hands in points mode",
+    "handNumberLimit": 100
+  },
+  "meld": {
+    "set": {
+      "min": 3,
+      "max": 4,
+      "uniqueSuits": true,
+      "sameRank": true
+    },
+    "run": {
+      "min": 3,
+      "max": 13,
+      "sameSuit": true,
+      "consecutive": true,
+      "ace": "low-only",
+      "wrap": false
+    },
+    "joker": {
+      "naturalMinimum": 2,
+      "max": 1,
+      "assignment": "explicit unused standard card identity; natural card cannot duplicate assigned identity within meld; represented identity may exist elsewhere as a physical card",
+      "replacement": "not allowed in v1; assignment immutable; joker cannot be removed, shifted, or substituted; layoff may extend but not change represented identity"
+    },
+    "layoff": {
+      "target": "any existing meld including another seat's",
+      "ownership": "creator stays unchanged",
+      "multipleCards": "atomic; complete resulting meld must be legal",
+      "rearrangement": false
+    }
+  },
+  "turn": {
+    "phases": [
+      "draw",
+      "play"
+    ],
+    "drawSources": [
+      "stock",
+      "discard"
+    ],
+    "discardTake": "top only; drawn discard cannot be discarded immediately on same turn",
+    "play": "zero or more meld/layoff commands, then discard exactly one card; empty hand after meld or layoff settles immediately without discard",
+    "goingRummy": "no prior meld or layoff by winning seat during this hand, and all cards go out in this turn (discard optional)",
+    "rummyMultiplier": 2,
+    "drawLimit": 1,
+    "turnLimit": 200
+  },
+  "stock": {
+    "maxRecycles": 1,
+    "keepDiscardTop": true,
+    "shuffle": "authority-only uniformly shuffled retained discard tail; explicit permutation injected by fixtures",
+    "when": "At the beginning of draw phase, block if stock is empty and either recycle is exhausted or discard is empty. Otherwise DRAW_STOCK on empty stock recycles only if at least two discard cards exist; if exactly one exists reject DRAW_STOCK, but allow DRAW_DISCARD.",
+    "blocked": "no points awarded; hand counts toward match limit; reveal all hands",
+    "maxTurns": 200
+  },
+  "scoring": {
+    "normal": "winner receives sum of all opponent hand values; opponents receive zero",
+    "rummy": "twice normal",
+    "blocked": "all zero",
+    "forfeit": "no hand or match award; preserve already settled totals; status abandoned; no win/loss statistics; record abandoned history",
+    "integer": true
+  },
+  "online": {
+    "turnTimeoutMs": 90000,
+    "disconnectGraceMs": 120000,
+    "reconnect": "same authenticated account and seat only; full seat projection plus revision; no timer reset",
+    "clock": "Authority computes elapsed time from monotonic clock while running, persists UTC integer deadlines for recovery; upon recovery evaluate all deadlines against authority time. Deadline is expired at equality; reset only at new turn.",
+    "timeout": "end match abandoned, no auto-discard or takeover; system command",
+    "abandon": "explicit leave during active match, or disconnect grace expiry, ends match abandoned; no replacement seats",
+    "disconnect": "does not pause turn deadline; earliest due event wins; simultaneous due events prioritize turn timeout then ascending seat grace expiry",
+    "local": "untimed; pause/resume via validated save; no account or wallet; hotseat privacy handoff; cosmetics local"
+  },
+  "customization": {
+    "avatars": {
+      "count": 25,
+      "selection": "required before game start; default avatar-01 may be explicitly confirmed",
+      "idPattern": "avatar-01 through avatar-25",
+      "ai": "lowest unused avatar in ascending ID; duplicate human selection allowed; cycle if none"
+    },
+    "backs": [
+      "card-back.png",
+      "reference/cards/card-back-option-01.png",
+      "reference/cards/card-back-option-02.png",
+      "reference/cards/card-back-option-03.png",
+      "reference/cards/card-back-option-04.png",
+      "reference/cards/card-back-option-05.png"
+    ],
+    "tables": [
+      "green",
+      "red",
+      "brown",
+      "orange"
+    ],
+    "defaults": {
+      "back": 0,
+      "table": "green"
+    },
+    "scope": "per viewer back/table; persistent local preferences; authenticated avatar visible to room; cosmetic updates never change gameplay revision or scoring"
+  },
+  "release": {
+    "catalogue": "planned",
+    "walletRequired": false,
+    "rightsHold": "RUM-01 retained; no public game activation"
+  }
+}

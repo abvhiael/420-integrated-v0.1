@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.03 Racket Raccoon: seven new poses in each of six stages; 504 additional standard poses overall, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
+        "GFX-05.03 art-only qualification passed; final PR integration and closure pending. GFX-05.04 Marigold Marten and 462 other-character standard poses, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1416,7 +1416,33 @@
         {
           "id": "GFX-05.03",
           "title": "Racket Raccoon — 42 additional standard poses",
-          "status": "planned-ready"
+          "status": "qualified-pending-merge",
+          "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-03/final-qualification.json",
+            "qualification/abl-gfx05-03/archive-and-reconciliation.json",
+            "qualification/abl-gfx05-03/final-anchor-calibration.json",
+            "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
+          ],
+          "nativeArtworkQualified": true,
+          "openIssues": [
+            "Final merge and independent integration readback."
+          ],
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 28,
+          "pullRequest": 1900
+        },
+        {
+          "id": "GFX-05.04",
+          "title": "Marigold Marten — 42 additional standard poses",
+          "status": "planned-blocked",
+          "predecessor": "GFX-05.03"
         }
       ]
     },

@@ -1,0 +1,242 @@
+name: HZ R17 scoped security qualification
+on:
+  push:
+    branches: [qualification/hz-r17-security]
+    paths: ['.github/workflows/hz-r17-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hz
+            services/420ai-provider
+            wallet/web
+            ai/web
+            contracts/config
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Qualify changed security boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm run build --prefix hz/service 2>&1 | tee evidence/build.txt
+          node --test hz/service/test/r17-security.test.mjs hz/playback/test/server.test.mjs hz/service/test/host.test.mjs hz/service/test/authorization.test.mjs hz/service/test/registry.test.mjs hz/service/test/canonical-readers.test.mjs hz/service/test/creative-reader.test.mjs hz/service/test/compute-execution.test.mjs hz/generate/test/generation-job.test.js hz/generate/test/security-gate.test.js 2>&1 | tee evidence/security.txt
+      - name: Durable recovery and concurrent security invariants
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='migration and exact|actual workspace and generation|uncertain external effects|durable recovery|authenticated backup|R07 award lifecycle|R09 PostgreSQL interrupted|R10 PostgreSQL actual provider bytes|actual PostgreSQL host startup' hz/service/test/postgres-runtime.test.mjs 2>&1 | tee evidence/recovery.txt
+      - name: Seal evidence
+        if: always()
+        run: cd evidence && sha256sum *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-security-${{ github.sha }}
+          path: evidence/
+  supply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hz
+            creative-indexer
+            contracts/config
+            services/420ai-provider
+            wallet/web
+            ai/web
+            go.mod
+            go.sum
+            internal
+            indexer
+            420-indexer
+            consensus
+            execution
+            sdk
+            events
+            genesis
+            bridge
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Locked dependency installs and reproducible build
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          node --version > evidence/toolchain.txt
+          npm --version >> evidence/toolchain.txt
+          go version >> evidence/toolchain.txt
+          for d in hz/service creative-indexer; do
+            n=$(basename "$d")
+            npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+            npm ls --prefix "$d" --all --json > "evidence/$n-dependencies.json"
+            node -e 'const l=require("./"+process.argv[1]+"/package-lock.json");for(const [k,v] of Object.entries(l.packages)){if(k&&(!v.integrity?.startsWith("sha512-")||!v.resolved?.startsWith("https://registry.npmjs.org/")))throw Error(k)}' "$d"
+            (cd "$d" && find node_modules -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$n-first.txt"
+            npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+            (cd "$d" && find node_modules -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$n-second.txt"
+            cmp "evidence/$n-first.txt" "evidence/$n-second.txt"
+          done
+          npm run build --prefix creative-indexer
+          (cd creative-indexer && find dist -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/indexer-first.txt
+          rm -rf creative-indexer/dist
+          npm run build --prefix creative-indexer
+          (cd creative-indexer && find dist -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/indexer-second.txt
+          cmp evidence/indexer-first.txt evidence/indexer-second.txt
+          node --test creative-indexer/dist/test/r15-reconcile.test.js 2>&1 | tee evidence/indexer-test.txt
+      - name: NPM vulnerability and provenance scans
+        if: always()
+        run: |
+          set -uo pipefail
+          failed=0
+          for d in hz/service creative-indexer; do
+            n=$(basename "$d")
+            npm audit --prefix "$d" --audit-level=high --json > "evidence/$n-audit.json" 2>&1 || failed=1
+            npm audit signatures --prefix "$d" --json > "evidence/$n-signatures.json" 2>&1 || failed=1
+          done
+          exit "$failed"
+      - name: Go projection dependency integrity and scan
+        if: always()
+        run: |
+          set -euo pipefail
+          go mod verify | tee evidence/go-integrity.txt
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$(go env GOPATH)/bin/govulncheck" ./internal/hzprojection/... ./creative-indexer/cmd/hzprojection 2>&1 | tee evidence/go-vulnerabilities.txt
+          go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/projection-a" ./creative-indexer/cmd/hzprojection
+          go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/projection-b" ./creative-indexer/cmd/hzprojection
+          cmp "$RUNNER_TEMP/projection-a" "$RUNNER_TEMP/projection-b"
+          sha256sum "$RUNNER_TEMP/projection-a" "$RUNNER_TEMP/projection-b" > evidence/go-binaries.txt
+      - name: Seal evidence
+        if: always()
+        run: cd evidence && sha256sum *.txt *.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-supply-${{ github.sha }}
+          path: evidence/
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hz
+            services/420ai-provider
+            wallet/web
+            ai/web
+            contracts/src
+            contracts/test/helpers
+            contracts/config
+            contracts/foundry.toml
+            go.mod
+            go.sum
+            internal
+            indexer
+            420-indexer
+            consensus
+            execution
+            sdk
+            events
+            genesis
+            bridge
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Compile impacted native dependencies and browser tooling
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0 playwright@1.55.0
+          (cd hz/service && npx playwright install --with-deps chromium firefox webkit)
+          go build -o "$RUNNER_TEMP/hz-r15-indexer" ./internal/hzprojection/testbridge
+          cd contracts
+          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/ContributorRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/creative/media/PlaybackAccounting420.sol $(find src/creative -name LicenseRegistry420.sol -o -name RoyaltyVault420.sol -o -name RoyaltyScheduleRegistry420.sol -o -name RoyaltyRouter420.sol) src/accounts/SmartAccount420.sol src/system/CapabilityRegistry420.sol src/apps/{ProtocolRegistry,Identity420}.sol src/treasury/{TreasuryAuthorization420,TreasuryPolicyRegistry420,TreasuryBudgetRegistry420,TreasuryDisbursementRegistry420,TreasuryRouter420,TreasuryReleaseExecutor420}.sol src/vault/{VaultAuthorization420,VaultPolicyRegistry420,VaultRegistry420,VaultAccounting420,VaultRouter420,AssetVault420}.sol src/grants/{GrantAuthorization420,GrantProgramRegistry420,GrantApplicationRegistry420,GrantAwardRegistry420,GrantMilestoneRegistry420,GrantRouter420}.sol src/pay/{InvoiceRegistry420,MerchantRegistry420,PaymentRegistry420,PaymentRouter420,SettlementRouter420,CanonicalPayQuote420}.sol src/hz/AwardPrizeInvoiceGuard420.sol test/helpers/GenesisMocks420.sol 2>&1 | tee ../evidence/compile.txt
+      - name: Native publication, playback, voting and settlement security
+        run: |
+          set -euo pipefail
+          export HZ_R15_INDEXER_BINARY="$RUNNER_TEMP/hz-r15-indexer"
+          failed=0
+          run_case() {
+            local name="$1"; shift
+            anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >"evidence/$name-anvil.txt" 2>&1 &
+            local pid=$!
+            for i in $(seq 1 60); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+            node --test "$@" 2>&1 | tee "evidence/$name.txt" || failed=1
+            kill "$pid" || true
+            wait "$pid" || true
+          }
+          run_case publication --test-name-pattern='R11 native Creative' hz/service/test/postgres-runtime.test.mjs
+          run_case browser hz/service/test/r16-native-browser.test.mjs
+          run_case awards hz/service/test/r14-native-awards.test.mjs
+          exit "$failed"
+      - name: Seal evidence
+        if: always()
+        run: cd evidence && sha256sum *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-native-${{ github.sha }}
+          path: evidence/

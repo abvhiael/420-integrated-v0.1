@@ -13,7 +13,7 @@ export function publicAddress420(addr){
  }
  if(v===6){
   const [first,second]=addr.toLowerCase().split(":").map(x=>parseInt(x,16));
-  return first>=0x2000&&first<=0x3fff&&first!==0x2002&&!(first===0x2001&&(second<0x200||second===0xdb8))&&first!==0x3fff;
+  return first>=0x2000&&first<=0x3fff&&first!==0x2002&&!(first===0x2001&&((second||0)<0x200||second===0xdb8))&&first!==0x3fff;
  }
  return false;
 }

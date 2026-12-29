@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
-import {randomBytes,randomUUID,createCipheriv} from "node:crypto";
+import {randomBytes,randomUUID,createCipheriv,createHash} from "node:crypto";
 import {createPostgresDomainRuntime420,migrateRuntime420,runtimeNamespace,postgresOptions,backupRuntime420,restoreRuntime420} from "../src/postgres-runtime.mjs";
 import {composeProductionDomains420,authorizationDigest,authorizationMaterial,bindProductionDomains} from "../src/domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
@@ -254,7 +254,10 @@ test("R07 authenticated backup restores committed domain state and uncertain eff
  try{
   const bad=Buffer.from(backup);bad[bad.length-1]^=1;
   await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup:bad}),/INTEGRITY_MISMATCH/);
-  const restored=await restoreRuntime420({pool:target,config:f.config,key:f.key,backup});assert.equal(restored.effects,1);assert.ok(restored.receipts>=3);
+  const expectedSha256=createHash("sha256").update(backup).digest("hex");
+  await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup,expectedSha256:"f".repeat(64),minimumRevision:"0"}),/RESTORE_CHECKPOINT_MISMATCH/);
+  await assert.rejects(restoreRuntime420({pool:target,config:f.config,key:f.key,backup,expectedSha256,minimumRevision:"999999999999999999"}),/RESTORE_CHECKPOINT_MISMATCH/);
+  const restored=await restoreRuntime420({pool:target,config:f.config,key:f.key,backup,expectedSha256,minimumRevision:"0"});assert.equal(restored.effects,1);assert.ok(restored.receipts>=3);
   const r2=f.make({pool:target});assert.equal(await r2.checkReady(f.config),true);
   assert.deepEqual((await f.route(r2,projectInput)).data,project);
   await assert.rejects(r2.withTransaction(ctx,()=>{throw Error("dispatched")},{surfaces:f.s}),/RECONCILIATION_REQUIRED/);

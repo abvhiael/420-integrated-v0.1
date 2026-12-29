@@ -1,10 +1,12 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 // 420Indexer independently corroborates finalized Creative RPC reads.
 const fail=()=>{throw Object.assign(Error("INDEXER_PROJECTION_MISMATCH"),{status:503,code:"DEPENDENCY_UNAVAILABLE"})};
 const hash=x=>typeof x==="string"&&/^0x[0-9a-f]{64}$/.test(x);
 const height=x=>Number.isSafeInteger(x)&&x>=0;
-export function createIndexerProjectionReader420({origin,chainId,genesisHash,fetcher=fetch,allowLoopback=false}){
+export function createIndexerProjectionReader420({origin,chainId,genesisHash,fetcher=null,allowLoopback=false}){
  let u;try{u=new URL(origin)}catch{fail()}
  if((u.protocol!=="https:"&&!(allowLoopback&&u.protocol==="http:"&&u.hostname==="127.0.0.1"))||u.origin!==origin||u.username||u.password||!height(chainId)||chainId===0||!hash(genesisHash))fail();
+ fetcher??=allowLoopback&&u.protocol==="http:"?fetch:safeFetch420;
  async function get(path){
   const r=await fetcher(origin+path,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(5000)});
   if(!r.ok||!r.headers.get("content-type")?.includes("application/json"))fail();

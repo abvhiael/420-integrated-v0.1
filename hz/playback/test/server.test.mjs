@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {createPlaybackServer420} from "../src/server.mjs";
-const audio=Buffer.from("RIFF-local-audio-fixture");
+const audio=Buffer.alloc(44+16000);audio.write("RIFF");audio.writeUInt32LE(audio.length-8,4);audio.write("WAVEfmt ",8);audio.writeUInt32LE(16,16);audio.writeUInt16LE(1,20);audio.writeUInt16LE(1,22);audio.writeUInt32LE(8000,24);audio.writeUInt32LE(16000,28);audio.writeUInt16LE(2,32);audio.writeUInt16LE(16,34);audio.write("data",36);audio.writeUInt32LE(16000,40);
 const sha256=createHash("sha256").update(audio).digest("hex");
 test("media delivery, entitlement, integrity, replay and withdrawal",async t=>{
  let now=0,entitled=true,corrupt=false,state="ACTIVE",closed=0,terminated=0;
- const server=createPlaybackServer420({clock:()=>now,authenticate:async token=>["alice","bob"].includes(token)?{listenerCommitment:createHash("sha256").update(token).digest("hex")}:null,resolvePublished:async()=>({entitled,sourceRef:"fixture",sha256,durationMs:30000,revision:1,state}),loadSource:async()=>corrupt?Buffer.from("bad"):audio,openAttestation:async()=>{},closeAttestation:async()=>{closed++;},terminateAttestation:async()=>{terminated++;}});
+ const server=createPlaybackServer420({clock:()=>now,authenticate:async token=>["alice","bob"].includes(token)?{listenerCommitment:createHash("sha256").update(token).digest("hex")}:null,resolvePublished:async()=>({entitled,sourceRef:"fixture",sha256,durationMs:1000,revision:1,state}),loadSource:async()=>corrupt?Buffer.from("bad"):audio,openAttestation:async()=>{},closeAttestation:async()=>{closed++;},terminateAttestation:async()=>{terminated++;}});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));t.after(()=>server.close());
  const base="http://127.0.0.1:"+server.address().port;
  const req=(path,method="GET",token="alice",headers={})=>fetch(base+path,{method,headers:{Authorization:"Bearer "+token,...headers}});
@@ -19,7 +19,7 @@ test("media delivery, entitlement, integrity, replay and withdrawal",async t=>{
  assert.equal((await req("/session/"+id+"/finish","POST")).status,409);
  r=await req(media);assert.equal(r.status,206);assert.deepEqual(Buffer.from(await r.arrayBuffer()),audio);
  assert.equal((await req(media)).status,416);
- now=30000;assert.equal((await req("/session/"+id+"/finish","POST")).status,204);assert.equal(closed,1);
+ now=1000;assert.equal((await req("/session/"+id+"/finish","POST")).status,204);assert.equal(closed,1);
  assert.equal((await req("/session/"+id+"/finish","POST")).status,404);
  r=await req("/playback/1/1","POST");({media}=await r.json());entitled=false;
  assert.equal((await req(media)).status,403);assert.equal(terminated,1);assert.equal((await req(media)).status,404);
@@ -28,7 +28,7 @@ test("media delivery, entitlement, integrity, replay and withdrawal",async t=>{
 
 test("abandoned sessions expire and admission includes pending allocations",async t=>{
  let now=0,terminated=0;
- const server=createPlaybackServer420({clock:()=>now,authenticate:async token=>({listenerCommitment:createHash("sha256").update(token).digest("hex")}),resolvePublished:async()=>({entitled:true,sourceRef:"fixture",sha256,durationMs:30000,revision:1,state:"ACTIVE"}),loadSource:async()=>audio,openAttestation:async()=>{},closeAttestation:async()=>{},terminateAttestation:async()=>{terminated++;}});
+ const server=createPlaybackServer420({clock:()=>now,authenticate:async token=>({listenerCommitment:createHash("sha256").update(token).digest("hex")}),resolvePublished:async()=>({entitled:true,sourceRef:"fixture",sha256,durationMs:1000,revision:1,state:"ACTIVE"}),loadSource:async()=>audio,openAttestation:async()=>{},closeAttestation:async()=>{},terminateAttestation:async()=>{terminated++;}});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));t.after(()=>server.close());
  const base="http://127.0.0.1:"+server.address().port;
  const start=token=>fetch(base+"/playback/1/1",{method:"POST",headers:{Authorization:"Bearer "+token}});

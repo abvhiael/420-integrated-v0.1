@@ -1,4 +1,5 @@
 import pg from "pg";
+import {createAdmission420} from "./admission.mjs";
 import {recordCrossServiceFacts420,buildCrossServiceSnapshot420,stageCrossServiceSnapshot420,signCrossServiceView420} from "./cross-service-runtime.mjs";
 import {canonicalChartView420} from "../../generate/src/charts.js";
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from "node:crypto";
@@ -207,7 +208,7 @@ export async function migrateRuntime420({pool,config,key}){
  const ns=runtimeNamespace(config),crypt=codec(key,ns),sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),normalized=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
  await transaction(pool,async c=>{
   await c.query("SELECT pg_advisory_xact_lock(420,6007)");
-  await c.query(sql);await c.query(normalized);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await schemaVersion(c);
+  await c.query(sql);await c.query(normalized);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await c.query(await readFile(new URL("../sql/004-admission.sql",import.meta.url),"utf8"));await schemaVersion(c);
   await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload) VALUES($1,0,$2) ON CONFLICT DO NOTHING",[ns,crypt.seal(emptyState(),"state","0")]);
   const row=(await c.query("SELECT revision,payload FROM hz_runtime_state WHERE namespace=$1 FOR UPDATE",[ns])).rows[0];
   const legacy=crypt.open(row.payload,"state",String(row.revision));
@@ -644,11 +645,13 @@ export async function backupRuntime420({pool,config,key}){
   if(bytes.length>backupLimit)fail(503,"CAPACITY_EXCEEDED");return Buffer.concat([backupMagic,backupMac(key,bytes),bytes]);
  });
 }
-export async function restoreRuntime420({pool,config,key,backup}){
+export async function restoreRuntime420({pool,config,key,backup,expectedSha256,minimumRevision}){
  const ns=runtimeNamespace(config),crypt=codec(key,ns);
  if(!Buffer.isBuffer(backup)||backup.length<=40||backup.length>backupLimit+40||!backup.subarray(0,8).equals(backupMagic)||!timingSafeEqual(backup.subarray(8,40),backupMac(key,backup.subarray(40))))fail(503,"INTEGRITY_MISMATCH");
+ if(expectedSha256!==undefined&&(!hex64(expectedSha256)||sha256(backup)!==expectedSha256))fail(409,"RESTORE_CHECKPOINT_MISMATCH");
  let b;try{b=deserialize(backup.subarray(40))}catch{fail(503,"INTEGRITY_MISMATCH")}
  if(b?.layout!==2||b.namespace!==ns||!b.header||!Array.isArray(b.records)||!Array.isArray(b.receipts)||!Array.isArray(b.effects))fail(503,"INTEGRITY_MISMATCH");
+ if(minimumRevision!==undefined&&(!/^(0|[1-9][0-9]{0,18})$/.test(minimumRevision)||BigInt(b.header.revision)<BigInt(minimumRevision)))fail(409,"RESTORE_CHECKPOINT_MISMATCH");
  unpackRows(b.records,crypt,key,ns,crypt.open(b.header.payload,"state",String(b.header.revision)));
  const receipts=new Map();
  for(const r of b.receipts){
@@ -660,7 +663,7 @@ export async function restoreRuntime420({pool,config,key,backup}){
  for(const e of b.effects){const r=receipts.get(e.request_key);if(r?.state!=="IN_DOUBT")fail(503,"INTEGRITY_MISMATCH");const ctx=crypt.open(e.context,"effect",r.request_key+":"+r.material_digest);if(ctx.key!==r.request_key||ctx.materialDigest!==r.material_digest)fail(503,"INTEGRITY_MISMATCH")}
  const sql=await readFile(new URL("../sql/001-runtime.sql",import.meta.url),"utf8"),v2=await readFile(new URL("../sql/002-normalized-runtime.sql",import.meta.url),"utf8");
  return transaction(pool,async c=>{
-  await c.query("SELECT pg_advisory_xact_lock(420,6007)");await c.query(sql);await c.query(v2);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await schemaVersion(c);
+  await c.query("SELECT pg_advisory_xact_lock(420,6007)");await c.query(sql);await c.query(v2);await c.query(await readFile(new URL("../sql/003-cross-service.sql",import.meta.url),"utf8"));await c.query(await readFile(new URL("../sql/004-admission.sql",import.meta.url),"utf8"));await schemaVersion(c);
   const inserted=await c.query("INSERT INTO hz_runtime_state(namespace,revision,payload,updated_at) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",[ns,b.header.revision,b.header.payload,b.header.updated_at]);
   if(inserted.rowCount!==1)fail(409,"RESTORE_TARGET_EXISTS");
   await applyRecords(c,ns,b.records,[]);
@@ -677,5 +680,7 @@ export function bindPostgresRuntime420(config,bindings,env){
  fn(deps,"observeExternalEffect");fn(deps,"verifyExternalEffect");
  const options=postgresOptions(env),pool=createRuntimePool(options),close=fn(bindings,"close");
  let runtime;try{runtime=createPostgresDomainRuntime420({pool,config,key:options.key,dependencies:deps})}catch(e){void pool.end();throw e}
- return Object.freeze({...bindings,domainRuntime:runtime,...(deps.crossServiceProjection?{crossServiceRead:(role,header)=>runtime.readCrossService(role,header)}:{}),...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>deps.crossServiceProjection?runtime.reconcileCrossService(context):runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
+ const admission=createAdmission420({pool,namespace:runtimeNamespace(config),key:options.key});
+ const priorCheck=fn(bindings,"checkDependencies");
+ return Object.freeze({...bindings,admission,checkDependencies:async c=>await admission.ready()&&await priorCheck(c)===true,domainRuntime:runtime,...(deps.crossServiceProjection?{crossServiceRead:(role,header)=>runtime.readCrossService(role,header)}:{}),...(deps.canonicalChartSource?{playback:Object.freeze({...bindings.playback,recordQualifiedDelivery:record=>runtime.recordQualifiedDelivery(record)})}:{}),workers:Object.freeze({...bindings.workers,projectionReconcile:async context=>deps.crossServiceProjection?runtime.reconcileCrossService(context):runtime.withCommunityProjection(context.surfaces,policy=>fn(bindings.workers,"projectionReconcile")({...context,communityProjection:policy, surfaces:Object.freeze({...context.surfaces,createCrossService:()=>context.surfaces.createCrossService({communityProjection:policy.allow})})})),generationReconcile:async ({surfaces})=>{await runtime.recoverEffects();await runtime.recoverPublications();await runtime.pollGeneration({surfaces})},retentionSweep:async ({surfaces})=>{await runtime.recoverWorkspace({surfaces});await runtime.sweepPrivate({surfaces})}}),close:async()=>{try{await close()}finally{await pool.end()}}});
 }

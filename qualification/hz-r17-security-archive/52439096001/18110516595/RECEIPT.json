@@ -1,0 +1,18 @@
+{
+  "run": 52439096001,
+  "artifact": 18110516595,
+  "source": "200799868d1dc90b7956450f026c44b39fed133a",
+  "sha256": "ebc3eb774d7dd049c5116f0238ff59d750f52b04f0a038d20a815b5c8c87859a",
+  "name": "r17-native-200799868d1dc90b7956450f026c44b39fed133a",
+  "verified": [
+    "awards-anvil.txt",
+    "awards.txt",
+    "browser-anvil.txt",
+    "browser.txt",
+    "compile.txt",
+    "publication-anvil.txt",
+    "publication.txt",
+    "source-sha.txt"
+  ],
+  "extraEntries": 499
+}

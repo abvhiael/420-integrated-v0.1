@@ -1,0 +1,14 @@
+{
+  "run": 52440061958,
+  "artifact": 18110048622,
+  "source": "f1503adc5fca1758606a02cd0d6c96a97d6f002c",
+  "sha256": "9d87ed5eb0fa055cfb095be033189bf9839dbd9ce24789bbc0c277e6f782e06f",
+  "name": "r17-awards-f1503adc5fca1758606a02cd0d6c96a97d6f002c",
+  "verified": [
+    "awards-anvil.txt",
+    "awards.txt",
+    "compile.txt",
+    "source-sha.txt"
+  ],
+  "extraEntries": 499
+}

@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readConfig,dependencyIds} from "../src/config.mjs";
 import {createHost420,routeTable} from "../src/host.mjs";
+import pg from "pg";
+import {randomBytes,randomUUID} from "node:crypto";
+import {createAdmission420} from "../src/admission.mjs";
+import {migrateRuntime420,runtimeNamespace} from "../src/postgres-runtime.mjs";
 const hex=n=>"0x"+"a".repeat(n);
 const env={HZ_ENV:"production",PORT:"8080",HZ_CHAIN_ID:"420",HZ_NETWORK_ID:"local-qualification",HZ_REGISTRY_ADDRESS:hex(40),HZ_SERVICE_ID:hex(64),HZ_INTERFACE_COMMITMENT:hex(64),HZ_BINDINGS_MODULE:"/opt/qualified/bindings.mjs",HZ_BINDINGS_SHA256:"a".repeat(64),HZ_DEPENDENCIES_JSON:JSON.stringify(Object.fromEntries(Object.entries(dependencyIds).map(([k,id])=>[k,{id,ref:k,version:1,commitment:hex(64)}])))};
 const cfg=()=>({...readConfig(env),host:"127.0.0.1",port:0});
@@ -43,4 +47,43 @@ test("actual HTTP listener, exact routes, actor binding, network rejection, heal
   f.state.active=true;assert.equal((await fetch(root+"/readyz")).status,200);
  }finally{await host.stop()}
  assert.equal(f.state.closed,1);
+});
+
+test("R17 distributed HTTP admission, actor quota, malicious metadata, untrusted forwarding and database outage",async()=>{
+ const url=process.env.HZ_TEST_DATABASE_URL;if(!url)throw Error("actual PostgreSQL required");
+ const config={...cfg(),webOrigin:"https://hz.example.test",serviceId:"hz:"+randomUUID()},key=randomBytes(32),ns=runtimeNamespace(config),a=new pg.Pool({connectionString:url,max:4}),b=new pg.Pool({connectionString:url,max:4});
+ let hosts=[];
+ try{
+  await migrateRuntime420({pool:a,config,key});const limits={global:200,peer:120,actor:4};
+  const admissions=[a,b].map(pool=>createAdmission420({pool,namespace:ns,key,limits}));
+  assert.equal(await admissions[0].ready(),true);
+  for(const admission of admissions){const f=fixture(config);f.bindings.admission=admission;const host=await createHost420(config,f.bindings);await host.start();hosts.push(host)}
+  const root=i=>"http://127.0.0.1:"+hosts[i].server.address().port;
+  const envelope={schemaVersion:1,requestId:"req",domain:"workspace",operation:"list",resourceRef:"alice",actorRef:"alice",payload:{}};
+  const req=(i,p=envelope,headers={})=>fetch(root(i)+"/v1/workspace/list",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer good",...headers},body:typeof p==="string"?p:JSON.stringify(p)});
+  assert.equal((await req(0,envelope,{origin:"https://unapproved.test"})).status,403);
+  assert.equal((await req(0,JSON.stringify(envelope).replace('"payload":{}','"payload":{"__proto__":{"polluted":true}}'))).status,400);
+  let deep={};for(let i=0;i<40;i++)deep={x:deep};assert.equal((await req(1,{...envelope,payload:deep})).status,400);
+  const responses=await Promise.all(Array.from({length:16},(_,i)=>req(i%2,envelope,{"x-forwarded-for":"203.0.113."+i})));
+  assert.equal(responses.filter(x=>x.status===200).length,4);
+  assert.equal(responses.filter(x=>x.status===429).length,12);
+  const rows=(await a.query("SELECT scope,subject,hits FROM hz_runtime_admission WHERE namespace=$1",[ns])).rows;
+  assert.equal(rows.filter(x=>x.scope==="peer").length,1);assert.equal(rows.find(x=>x.scope==="actor").hits,4);
+  assert.ok(rows.every(x=>/^[a-f0-9]{64}$/.test(x.subject)&&!x.subject.includes("alice")));
+  await b.end();assert.equal(await admissions[1].ready(),false);
+  assert.equal((await req(1)).status,503);
+  assert.equal((await fetch(root(1)+"/healthz")).status,200);
+ }finally{await Promise.all(hosts.map(x=>x.stop()));await a.end();if(!b.ending)await b.end()}
+});
+test("R17 shared global cap and current-window counter recovery across pools",async()=>{
+ const config={...cfg(),serviceId:"hz:"+randomUUID()},key=randomBytes(32),ns=runtimeNamespace(config),a=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:4}),b=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:4});
+ try{
+  await migrateRuntime420({pool:a,config,key});
+  const instances=[a,b].map(pool=>createAdmission420({pool,namespace:ns,key,limits:{global:8,peer:8,actor:4}}));
+  const got=await Promise.all(Array.from({length:32},(_,i)=>instances[i%2].peer("peer:"+i)));
+  assert.equal(got.filter(Boolean).length,8);
+  const restarted=createAdmission420({pool:b,namespace:ns,key,limits:{global:8,peer:8,actor:4}});assert.equal(await restarted.peer("another"),false);
+  await a.query("INSERT INTO hz_runtime_admission(namespace,bucket,scope,subject,hits) VALUES($1,0,'peer',$2,1)",[ns,"f".repeat(64)]);
+  assert.equal(await restarted.peer("another"),false);assert.equal((await a.query("SELECT count(*)::int AS n FROM hz_runtime_admission WHERE namespace=$1 AND bucket=0",[ns])).rows[0].n,0);
+ }finally{await Promise.all([a.end(),b.end()])}
 });

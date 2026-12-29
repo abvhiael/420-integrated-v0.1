@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 import {createHash} from "node:crypto";
 import {createRegistry420,registryOptions,keccak256} from "./registry.mjs";
 import {digest420} from "../../generate/src/schema.js";
@@ -19,7 +20,7 @@ async function bytes(res,max){
  return Buffer.concat(chunks,length);
 }
 async function json(res,max=262144){const b=await bytes(res,max);try{return JSON.parse(b.toString("utf8"))}catch{fail()}}
-export function createResourceReader420(origin,{fetcher=fetch}={}){
+export function createResourceReader420(origin,{fetcher=safeFetch420}={}){
  const root=httpsOrigin(origin);
  return Object.freeze({async retrieve({object:o,access:a},limit=33554432){
   if(!o||!a||!["public","private"].includes(a.mode)||!token(o.object_id)||!token(o.manifest_id)||!token(o.commitment_id)||!Number.isInteger(o.shard_index)||o.shard_index<0||o.shard_index>0xffffffff||!hash64(o.shard_root)||!Number.isSafeInteger(o.size_bytes)||o.size_bytes<=0||o.size_bytes>limit||limit>33554432)fail("INVALID_ARGUMENT");
@@ -34,7 +35,7 @@ export function createResourceReader420(origin,{fetcher=fetch}={}){
   return payload;
  }});
 }
-export function createComputeReader420(origin,chainId,{fetcher=fetch}={}){
+export function createComputeReader420(origin,chainId,{fetcher=safeFetch420}={}){
  const root=httpsOrigin(origin);
  const observed=async(kind,id,field)=>{
   if(!hex(id,64))fail("INVALID_ARGUMENT");
@@ -59,7 +60,7 @@ export function createCanonicalReaders420(config,env,options={}){
 }
 // Explicit verified Registry options, analogous to createCreativeReader420.
 // The production entry point always obtains these from registryOptions.
-export function createCanonicalReadAdapters420(config,options,origins,{fetcher=fetch,clock=Date.now}={}){
+export function createCanonicalReadAdapters420(config,options,origins,{fetcher=safeFetch420,clock=Date.now}={}){
  const registry=createRegistry420(config,options,{fetcher});
  const storage=createResourceReader420(origins.storage,{fetcher});
  const compute=createComputeReader420(origins.compute,config.chainId,{fetcher});

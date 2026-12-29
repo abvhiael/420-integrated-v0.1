@@ -1,4 +1,4 @@
-name: TB-11 outstanding live local qualification and archival
+name: TB-11 mobile-only live qualification and local acceptance
 on:
   push:
     branches: [implementation/tb-11-local-release]
@@ -24,61 +24,72 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recover previously qualified local release artifact and permanent manifest
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
-          mkdir -p "$TB_LOCAL_EVIDENCE"
-          git rev-parse HEAD > "$TB_LOCAL_EVIDENCE/SOURCE"
-          prior=../../qualification/tb11/local-production/run-52404136759
-          (cd "$prior"; sha256sum -c SHA256SUMS >/dev/null)
-          cp "$prior/PACKAGE.sha256" "$prior/PACKAGE-DELTA.json" "$prior/SOURCE-INTEGRATION.json" "$prior/PREDEPLOY.json" "$TB_LOCAL_EVIDENCE/"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18095950970/zip" > "$RUNNER_TEMP/tb-local-qualified.zip"
-          echo "ac9f17ded1fe51a39788d6880061d97334de1e2a1b932d5eac48434a0dc567e5  $RUNNER_TEMP/tb-local-qualified.zip" | sha256sum -c -
-          stage=$(mktemp -d "$RUNNER_TEMP/tb-local-live.XXXXXXXX")
-          unzip -q "$RUNNER_TEMP/tb-local-qualified.zip" -d "$stage" < /dev/null
-          test -f "$stage/runtime-config.json"
-          rm -rf -- dist
-          mv -- "$stage" dist
-          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$TB_LOCAL_EVIDENCE/RECOVERED.sha256"
-          cmp "$TB_LOCAL_EVIDENCE/RECOVERED.sha256" "$TB_LOCAL_EVIDENCE/PACKAGE.sha256"
-          echo 'TB11 retained local candidate verified; no rebuild, no repeat candidate tests, no deployment' | tee "$TB_LOCAL_EVIDENCE/retained.log"
-      - name: Reconcile deployed immutable and canonical identities only
+      - name: Verify permanent prior evidence and pin live mobile runtime identity
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node scripts/tb11-local-release.mjs live
-      - name: Install only live browser qualification dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$TB_LOCAL_EVIDENCE"
+          git rev-parse HEAD > "$TB_LOCAL_EVIDENCE/SOURCE"
+          prior=../../qualification/tb11/local-production/run-52406703822
+          (cd "$prior"; sha256sum -c SHA256SUMS >/dev/null)
+          python3 - "$prior" <<'PY'
+          import pathlib,json,sys,os
+          p=pathlib.Path(sys.argv[1])
+          live=json.loads((p/'PAGES-AFTER.json').read_text())
+          assert live['status']=='PASS' and live['localProduction'] and not live['productionMultiplayer']
+          assert json.loads((p/'LIVE-CATALOGUE.json').read_text())['status']=='PASS'
+          reports={d:json.loads((p/d/'BROWSER.json').read_text()) for d in ('desktop','tablet')}
+          assert all(v['status']=='PASS' for v in reports.values())
+          assert sum(v['checks'] for v in reports.values())==202
+          pathlib.Path(os.environ['TB_LOCAL_EVIDENCE'],'RETAINED.json').write_text(json.dumps({'archive':'213016c45923b70a42017d6ed29809547a44cf9c','run':52406703822,'desktop':reports['desktop'],'tablet':reports['tablet'],'deployment':live,'priorTestsRepeated':False},indent=2)+'\n')
+          PY
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const {token,account}=cloudflareCredentials(),out=process.env.TB_LOCAL_EVIDENCE;
+          const prior=JSON.parse(await readFile(out+'/RETAINED.json'));
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();assert(r.ok&&j.success);
+          const d=j.result.canonical_deployment;assert.equal(j.result.production_branch,'main');assert.equal(d.latest_stage.status,'success');const source=d.deployment_trigger.metadata.commit_hash;assert.match(source,/^[a-f0-9]{40}$/);
+          const git=(...args)=>execFileSync('git',args,{cwd:'../..',encoding:'utf8'}).trim();
+          git('fetch','--no-tags','origin','refs/heads/main:refs/remotes/origin/main');git('merge-base','--is-ancestor',source,'refs/remotes/origin/main');
+          git('merge-base','--is-ancestor',prior.deployment.source,source);
+          assert.equal(git('diff','--name-only',prior.deployment.source,source,'--','bong-goggles/web','packages/tarabish',':(exclude)bong-goggles/web/assets/games/a-buds-life/**'),'','Runtime changed; prior desktop/tablet evidence must remain source-compatible');
+          const manifest=new Map((await readFile('../../qualification/tb11/local-production/run-52406703822/PACKAGE.sha256','utf8')).trim().split('\n').map(l=>{const [h,p]=l.split('  ./');return [p,h]}));
+          const paths=['core/tarabish-release.js','core/classics.js','core/classics-ui.js','core/games-ui.js','runtime-config.json','assets/games/tarabish/asset-manifest.json',...Array.from(manifest.keys()).filter(p=>p.startsWith('games/tarabish/')&&!p.endsWith('.html'))];
+          const witnesses=[];
+          for(const path of paths){const r=await fetch('https://bonggoggles.420integrated.org/'+path,{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,path);const h=createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex');assert.equal(h,manifest.get(path),path);witnesses.push({path,sha256:h});}
+          await writeFile(out+'/MOBILE-PIN.json',JSON.stringify({status:'PASS',deployment:d.id,source,priorDeployment:prior.deployment.deployment,witnesses},null,2)+'\n');
+          console.log('TB11 RETAINED DESKTOP/TABLET 202 checks verified; mobile runtime pinned');
+          JS
+      - name: Install only mobile browser qualification dependencies
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
           npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify canonical catalogue launch and online lock
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
-          node --input-type=module <<'JS' | tee "$TB_LOCAL_EVIDENCE/live-catalogue.log"
-          import assert from 'node:assert/strict';import {chromium} from 'playwright';import {writeFile} from 'node:fs/promises';
-          const b=await chromium.launch(),origin='https://bonggoggles.420integrated.org';
-          try{const p=await b.newPage({viewport:{width:1440,height:960}});await p.goto(origin+'/games',{waitUntil:'domcontentloaded'});const l=p.getByRole('link',{name:'Play local Tarabish (no account or wallet)',exact:true});await l.waitFor({timeout:60000});assert.equal(await l.getAttribute('href'),'/games/tarabish/play/');assert.equal(await p.locator('a[href="/games/tarabish/online/"]').count(),0);await l.click();await p.waitForURL('**/games/tarabish/play/');await p.locator('#avatar option').first().waitFor({state:'attached'});assert(await p.locator('#start').isEnabled());await p.goto(origin+'/games/tarabish/online/');assert((await p.locator('body').innerText()).includes('Authenticated online multiplayer is deferred'));assert.equal(await p.locator('form').count(),0);await writeFile(process.env.TB_LOCAL_EVIDENCE+'/LIVE-CATALOGUE.json',JSON.stringify({status:'PASS',walletFree:true,onlineLocked:true,catalogueLaunch:true},null,2)+'\n');console.log('TB11 LIVE CATALOGUE AND ONLINE DENIAL PASS');}finally{await b.close()}
-          JS
-      - name: Complete live desktop tablet and mobile matches only
+      - name: Qualify outstanding live mobile match and semantic hint
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
           export TB06_PLAYWRIGHT="$PWD/node_modules/playwright/index.mjs"
-          for device in desktop tablet mobile; do
-            mkdir -p "$TB_LOCAL_EVIDENCE/$device"
-            node ../../packages/tarabish/testdata/verify-tb11-local-production.mjs "$TB_LOCAL_EVIDENCE/$device" "$device" > "$TB_LOCAL_EVIDENCE/$device/browser.log" 2>&1 &
-            echo "$!" >> "$RUNNER_TEMP/tb-local-pids"
-          done
-          failed=0
-          while IFS= read -r pid; do wait "$pid" || failed=1; done < "$RUNNER_TEMP/tb-local-pids"
-          for device in desktop tablet mobile; do cat "$TB_LOCAL_EVIDENCE/$device/browser.log"; done
-          test "$failed" = 0
+          mkdir -p "$TB_LOCAL_EVIDENCE/mobile"
+          node ../../packages/tarabish/testdata/verify-tb11-local-production.mjs "$TB_LOCAL_EVIDENCE/mobile" mobile 2>&1 | tee "$TB_LOCAL_EVIDENCE/mobile/browser.log"
+      - name: Confirm mobile qualification remains bound to the same live deployment
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const {token,account}=cloudflareCredentials(),out=process.env.TB_LOCAL_EVIDENCE,pin=JSON.parse(await readFile(out+'/MOBILE-PIN.json'));
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();assert(r.ok&&j.success);const d=j.result.canonical_deployment;assert.equal(d.id,pin.deployment);assert.equal(d.deployment_trigger.metadata.commit_hash,pin.source);
+          const mobile=JSON.parse(await readFile(out+'/mobile/BROWSER.json'));assert.equal(mobile.status,'PASS');assert(mobile.hint.legal&&mobile.hint.nonMutating);
+          await writeFile(out+'/LOCAL-ACCEPTANCE.json',JSON.stringify({status:'LOCAL_PRODUCTION_QUALIFIED',productionMultiplayer:false,neonDeferred:true,desktopChecks:96,tabletChecks:106,mobileChecks:mobile.checks,totalChecks:202+mobile.checks,qualifiedDeployment:pin.deployment,qualifiedSource:pin.source,priorRun:52406703822,run:Number(process.env.GITHUB_RUN_ID),hint:mobile.hint,gameplayUrl:'https://bonggoggles.420integrated.org/games/tarabish/play/',tb11:'LOCAL_ACCEPTED_MULTIPLAYER_DEFERRED',bc18:'OPEN_MULTIPLAYER_DEFERRED'},null,2)+'\n');
+          JS
       - name: Seal available live evidence and production disposition
         if: always() && !cancelled()
         env:
@@ -91,7 +102,7 @@ jobs:
           python3 - <<'PY'
           import json,os,pathlib
           root=pathlib.Path(os.environ['TB_LOCAL_EVIDENCE'])
-          record={'status':os.environ['RESULT'],'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'localProductionVerified':(root/'PAGES-AFTER.json').exists(),'productionMultiplayer':False,'neonDeferred':True}
+          record={'status':os.environ['RESULT'],'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'localProductionVerified':(root/'LOCAL-ACCEPTANCE.json').exists(),'productionMultiplayer':False,'neonDeferred':True}
           (root/'RECEIPT.json').write_text(json.dumps(record,indent=2)+'\n')
           PY
           (cd "$TB_LOCAL_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
@@ -129,9 +140,11 @@ jobs:
           assert r['productionMultiplayer'] is False and r['neonDeferred'] is True
           if r['status']=='success':
               assert r['localProductionVerified']
-              assert json.loads((p/'LIVE-CATALOGUE.json').read_text())['status']=='PASS'
-              for device in ('desktop','tablet','mobile'):
-                  assert json.loads((p/device/'BROWSER.json').read_text())['status']=='PASS'
+              a=json.loads((p/'LOCAL-ACCEPTANCE.json').read_text())
+              assert a['status']=='LOCAL_PRODUCTION_QUALIFIED' and not a['productionMultiplayer']
+              prior=json.loads((p/'RETAINED.json').read_text())
+              assert prior['desktop']['checks']==96 and prior['tablet']['checks']==106
+              assert json.loads((p/'mobile/BROWSER.json').read_text())['status']=='PASS'
           print('TB11 LOCAL EVIDENCE VERIFIED',r)
           PY
           branch="implementation/tb-11-local-release"

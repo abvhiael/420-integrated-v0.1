@@ -88,7 +88,7 @@
       "gitBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e"
     }
   ],
-  "remaining": "Replace seven Flowering and seven Ripening sprites with approved age-specific artwork; assemble two masters; complete anatomical scale and interaction anchors across 42 expressions; consolidated review, final registry/acceptance and integration.",
+  "remaining": "Complete two exact-cell masters, consolidated 48-pose review, visual calibration and anchor reconciliation; final PR integration.",
   "partialNativeIntegrity": {
     "workflowRun": 52457974452,
     "conclusion": "success",
@@ -127,5 +127,25 @@
       }
     ],
     "report": "qualification/abl-gfx05-04/native-integrity-partial.json"
+  },
+  "userArtDisposition": {
+    "status": "approved-existing-flowering-and-ripening-wardrobe-variations",
+    "scope": "User explicitly requested existing artwork remain unchanged; only two absent disappointed poses added, matching accepted respective wardrobes.",
+    "newAssets": [
+      {
+        "stage": "flowering",
+        "gitBlob": "725ac4f4abd456ae0693816e862525ac17450cea",
+        "bytes": 282135,
+        "pose": "disappointed",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-flowering-disappointed.png"
+      },
+      {
+        "stage": "ripening",
+        "gitBlob": "a11e9ec352c10a90ee44cd225b5df434e8b23cba",
+        "bytes": 310975,
+        "pose": "disappointed",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-ripening-disappointed.png"
+      }
+    ]
   }
 }

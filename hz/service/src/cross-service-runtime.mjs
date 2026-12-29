@@ -24,7 +24,7 @@ function privateFacts(state,now){
  for(const j of state.jobs.values()){
   const p=state.workspace.projects.get(j.projectId);
   if(j.privateRevoked||!p||p.ownerRef!==j.actor||p.status==="DELETED"||p.status==="ARCHIVED"&&p.archiveExpiresAt<=now)continue;
-  if(["SUCCEEDED","FAILED","CANCELLED"].includes(j.state))add(j.state==="SUCCEEDED"?"GENERATION_COMPLETED":"GENERATION_FAILED",j.jobId,j.actor,j.updatedAt,j.state,j.projectId);
+  if(["SUCCEEDED","FAILED","CANCELLED"].includes(j.state))add(j.state==="SUCCEEDED"?"GENERATION_COMPLETED":j.state==="CANCELLED"?"GENERATION_CANCELLED":"GENERATION_FAILED",j.jobId,j.actor,j.updatedAt,j.state,j.projectId);
  }
  for(const p of state.workspace.projects.values()){
   if(p.status==="DELETED"||p.status==="ARCHIVED"&&p.archiveExpiresAt<=now)continue;
@@ -97,12 +97,19 @@ export function stageCrossServiceSnapshot420(state,snapshot,runtimeRevision){
  if(previous?.commitment===commitment){const refreshed={...previous,builtAt:snapshot.builtAt,runtimeRevision};s.snapshots.set("current",refreshed);return refreshed}
  const sequence=(BigInt(previous?.sequence??"0")+1n).toString(),next={...clone(snapshot),sequence,commitment,runtimeRevision};
  s.snapshots.set("current",next);
- for(const role of roles)s.deliveries.set(role,{sequence,commitment,status:"PENDING"});
+ next.roleVersions={};
+ for(const role of roles){
+  const roleCommitment=digest420([role,snapshot.chainId,snapshot.networkId,snapshot.serviceId,snapshot.checkpoint,snapshot.views[role]]);
+  const old=previous?.roleVersions?.[role];
+  const v={sequence:old?.commitment===roleCommitment?old.sequence:(BigInt(old?.sequence??"0")+1n).toString(),commitment:roleCommitment};
+  next.roleVersions[role]=v;
+  if(old?.commitment!==roleCommitment)s.deliveries.set(role,{...v,status:"PENDING"});
+ }
  return next;
 }
 export function signCrossServiceView420(snapshot,role,privateKey,now=Date.now()){
  requireThat(roles.includes(role)&&snapshot&&safeTime(now));
- const body={schemaVersion:1,role,chainId:snapshot.chainId,networkId:snapshot.networkId,serviceId:snapshot.serviceId,checkpoint:snapshot.checkpoint,sequence:snapshot.sequence,snapshotCommitment:snapshot.commitment,canonicalAuthority:false,issuedAt:now,expiresAt:now+60000,data:snapshot.views[role]};
+ const body={schemaVersion:1,role,chainId:snapshot.chainId,networkId:snapshot.networkId,serviceId:snapshot.serviceId,checkpoint:snapshot.checkpoint,sequence:snapshot.roleVersions[role].sequence,snapshotCommitment:snapshot.roleVersions[role].commitment,canonicalAuthority:false,issuedAt:now,expiresAt:now+60000,data:snapshot.views[role]};
  const payload=Buffer.from(canonicalJson420(body));
  requireThat(payload.length<=8*1024*1024);
  return {payload:payload.toString("base64url"),signature:sign(null,payload,privateKey).toString("base64url")};
@@ -124,7 +131,7 @@ export function readCrossServiceConfig420(config,env){
   const res=await fetch(target.origin+"/internal/420hz/projection",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+target.credential},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(10000)});
   if(!res.ok)fail();const raw=await res.text();requireThat(raw.length<=4096);
   const ack=JSON.parse(raw);
-  requireThat(ack.role===role&&ack.sequence===snapshot.sequence&&ack.snapshotCommitment===snapshot.commitment&&ack.accepted===true);
+  requireThat(ack.role===role&&ack.sequence===snapshot.roleVersions[role].sequence&&ack.snapshotCommitment===snapshot.roleVersions[role].commitment&&ack.accepted===true);
   return ack;
  }
  // Revalidate the exact previously qualified native receipt checkpoint using

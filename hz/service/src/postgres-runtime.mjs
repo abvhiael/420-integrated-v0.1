@@ -485,7 +485,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies,awa
   async readCrossService(role,header){
    const dep=dependencies.crossServiceProjection;if(!dep?.authorized(role,header))fail(403,"FORBIDDEN");
    const read=()=>transaction(pool,async c=>{const row=await lockedState(c),s=row.state.crossService.snapshots.get("current");if(!s||s.runtimeRevision!==String(row.revision)||Date.now()-s.builtAt>120000)fail(503,"STALE_STATE");return clone(s)});
-   const s=await read();await dep.indexer.verifyCheckpoint(s.checkpoint);const current=await read();if(current.commitment!==s.commitment)fail(503,"STALE_STATE");
+   const s=await read();await dep.indexer.checkpoint(s.checkpoint);const current=await read();if(current.commitment!==s.commitment)fail(503,"STALE_STATE");
    return signCrossServiceView420(current,role,dep.privateKey);
   },
   async withCommunityProjection(surfaces,work){return transaction(pool,async c=>{const row=await lockedState(c),community=hydrate(surfaces.createCommunity(),row.state.community,fields.community);let active=true;try{return await work(Object.freeze({read:viewer=>{if(!active)fail(503,"STALE_STATE");return community.projection(viewer)},allow:req=>active&&community.projectionAllowed(req)}))}finally{active=false}})},

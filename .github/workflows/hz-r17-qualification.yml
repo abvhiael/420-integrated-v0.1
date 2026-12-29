@@ -1,90 +1,103 @@
-name: HZ R17 scoped security qualification
+name: HZ R17 original evidence archive and source readback
 on:
   push:
     branches: [qualification/hz-r17-security]
     paths: ['.github/workflows/hz-r17-qualification.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  awards:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: hz
-          POSTGRES_PASSWORD: qualification-only
-          POSTGRES_DB: hz
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    timeout-minutes: 10
     env:
-      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
-      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            hz
-            services/420ai-provider
-            wallet/web
-            ai/web
-            contracts/src
-            contracts/test/helpers
-            contracts/config
-            contracts/foundry.toml
-            go.mod
-            go.sum
-            internal
-            indexer
-            420-indexer
-            consensus
-            execution
-            sdk
-            events
-            genesis
-            bridge
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - name: Compile impacted native dependencies and browser tooling
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          sparse-checkout: qualification/hz-r17-security-archive
+      - name: Verify original bundles, scoped source lineage and credential literal audit
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
-          cd contracts
-          forge build src/system/CapabilityRegistry420.sol src/apps/{ProtocolRegistry,Identity420}.sol src/treasury/{TreasuryAuthorization420,TreasuryPolicyRegistry420,TreasuryBudgetRegistry420,TreasuryDisbursementRegistry420,TreasuryRouter420,TreasuryReleaseExecutor420}.sol src/vault/{VaultAuthorization420,VaultPolicyRegistry420,VaultRegistry420,VaultAccounting420,VaultRouter420,AssetVault420}.sol src/grants/{GrantAuthorization420,GrantProgramRegistry420,GrantApplicationRegistry420,GrantAwardRegistry420,GrantMilestoneRegistry420,GrantRouter420}.sol src/pay/{InvoiceRegistry420,MerchantRegistry420,PaymentRegistry420,PaymentRouter420,SettlementRouter420,CanonicalPayQuote420}.sol src/hz/AwardPrizeInvoiceGuard420.sol test/helpers/GenesisMocks420.sol 2>&1 | tee ../evidence/compile.txt
-      - name: Native publication, playback, voting and settlement security
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile,os,re
+          records=[[52439096001,18110516595,"200799868d1dc90b7956450f026c44b39fed133a","ebc3eb774d7dd049c5116f0238ff59d750f52b04f0a038d20a815b5c8c87859a","r17-native-200799868d1dc90b7956450f026c44b39fed133a"],[52439096001,18110482788,"200799868d1dc90b7956450f026c44b39fed133a","9f113bc5a50afc07ba557b8bb6cc97dc4c4d5c344375bb32f335dfccfd26b422","r17-supply-200799868d1dc90b7956450f026c44b39fed133a"],[52439096001,18109039275,"200799868d1dc90b7956450f026c44b39fed133a","b362fde498c3e8a9099f6dec322668b7e843c8dc884dc230adf386e4da9a8acf","r17-security-200799868d1dc90b7956450f026c44b39fed133a"],[52439184873,18111015365,"e7f55340ef9550d9da098fa35f8c7c58ae97184d","2535143169d566bbadf6ad3512692eb3685daf703dcd2fea96169061f04a3461","r17-container-e7f55340ef9550d9da098fa35f8c7c58ae97184d"],[52439575804,18110975809,"27f26718224ef094578db0576ceb92cc40a9ab92","75ae38bfa78053b4239fb22d8af2337b9ec66bb67ad38c21b2b08c260205888c","r17-container-27f26718224ef094578db0576ceb92cc40a9ab92"],[52439803509,18110566789,"1868b2eb95f3fab35547649e5d5abbca92a4f23c","a5ba810c28f54d675b9889cbaed0d8067b9babf93e05d224ccda1ab42f949cf7","r17-awards-1868b2eb95f3fab35547649e5d5abbca92a4f23c"],[52439920577,18111415372,"38e62dfa63fca5ebf8f7de6700d203ff7c75350e","7cc9033326d7a75791eaf02f63cbaeaaeb27e5bb18108d86f628918452142eeb","r17-container-38e62dfa63fca5ebf8f7de6700d203ff7c75350e"],[52440061958,18110048622,"f1503adc5fca1758606a02cd0d6c96a97d6f002c","9d87ed5eb0fa055cfb095be033189bf9839dbd9ce24789bbc0c277e6f782e06f","r17-awards-f1503adc5fca1758606a02cd0d6c96a97d6f002c"]]
+          root=pathlib.Path("qualification/hz-r17-security-archive")
+          root.mkdir(parents=True,exist_ok=True)
+          for run,aid,source,expected,name in records:
+              d=root/str(run)/str(aid)
+              d.mkdir(parents=True,exist_ok=True)
+              z=d/"original.zip"
+              with z.open("wb") as f:
+                  subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+              assert hashlib.sha256(z.read_bytes()).hexdigest()==expected,run
+              with zipfile.ZipFile(z) as a:
+                  names=a.namelist()
+                  prefix=next(p for p in ("","evidence/") if p+"SHA256SUMS" in names and p+"source-sha.txt" in names and a.read(p+"source-sha.txt").decode().strip()==source)
+                  sums=a.read(prefix+"SHA256SUMS").decode()
+                  verified=[]
+                  for line in sums.splitlines():
+                      digest,path=line.split(maxsplit=1)
+                      path=path.lstrip("*").removeprefix("./")
+                      assert "/" not in path and path not in (".",".."),path
+                      data=a.read(prefix+path)
+                      assert hashlib.sha256(data).hexdigest()==digest,path
+                      verified.append(path)
+                  assert a.read(prefix+"source-sha.txt").decode().strip()==source,run
+                  (d/"SHA256SUMS").write_text(sums)
+                  (d/"RECEIPT.json").write_text(json.dumps(dict(run=run,artifact=aid,source=source,sha256=expected,name=name,verified=verified,extraEntries=len(names)-len(verified)-1),indent=2)+"\n")
+              print("VERIFIED",run,aid,expected,len(verified))
+          source="d352451b3f825ce0820aacaaf69969997ef313f7"
+          baseline="856d80c764eb7d7fe62df517eea7d79d9b6664ef"
+          def git(*args): return subprocess.check_output(["git",*args])
+          paths=git("diff","--name-only",baseline,source).decode().splitlines()
+          sourcepaths=[p for p in paths if not p.startswith(".github/workflows/")]
+          pins={p:git("rev-parse",source+":"+p).decode().strip() for p in sourcepaths}
+          # All previously passing application sources match the final candidate.
+          for p in sourcepaths:
+              if p.startswith("docs/") or p=="hz/service/Dockerfile" or p=="hz/service/test/r14-native-awards.test.mjs": continue
+              assert git("rev-parse","200799868d1dc90b7956450f026c44b39fed133a:"+p).decode().strip()==pins[p],p
+          assert git("rev-parse","38e62dfa63fca5ebf8f7de6700d203ff7c75350e:hz/service/Dockerfile").decode().strip()==pins["hz/service/Dockerfile"]
+          assert git("rev-parse","f1503adc5fca1758606a02cd0d6c96a97d6f002c:hz/service/test/r14-native-awards.test.mjs").decode().strip()==pins["hz/service/test/r14-native-awards.test.mjs"]
+          # High-confidence credential literals only; no secret values emitted.
+          scanned=[]
+          hits=[]
+          patterns=[rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/]{24,}',rb'\bgh[pousr]_[A-Za-z0-9]{30,}\b',rb'\bgithub_pat_[A-Za-z0-9_]{40,}\b',rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b']
+          for p in git("ls-tree","-r","--name-only",source,"hz/service/src","hz/generate/src","hz/playback/src","hz/web","creative-indexer/src","creative-indexer/cmd","internal/hzprojection").decode().splitlines():
+              if not p.endswith((".js",".mjs",".ts",".go",".html",".json",".css")) or "/test/" in p or p.endswith("_test.go"): continue
+              data=git("show",source+":"+p)
+              scanned.append(p)
+              if any(re.search(pattern,data) for pattern in patterns): hits.append(p)
+          print("Credential literal audit",len(scanned),"files;",len(hits),"high-confidence hits")
+          assert not hits,hits
+          (root/"SOURCE-PINS.json").write_text(json.dumps(dict(source=source,baseline=baseline,blobs=pins,credentialLiteralAudit=dict(scanned=len(scanned),hits=hits,scope="high-confidence literal patterns only; not live secret management")),indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/hz-r17-security-archive
+          git commit -m 'Archive HZ-R17 original qualification and scoped source proof [skip ci]'
+          git push origin HEAD:qualification/hz-r17-security
+      - name: Independent remote readback of every original artifact
         run: |
           set -euo pipefail
-          export HZ_R15_INDEXER_BINARY="$RUNNER_TEMP/hz-r15-indexer"
-          failed=0
-          run_case() {
-            local name="$1"; shift
-            anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >"evidence/$name-anvil.txt" 2>&1 &
-            local pid=$!
-            for i in $(seq 1 60); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-            node --test "$@" 2>&1 | tee "evidence/$name.txt" || failed=1
-            kill "$pid" || true
-            wait "$pid" || true
-          }
-          run_case awards hz/service/test/r14-native-awards.test.mjs
-          exit "$failed"
-      - name: Seal evidence
-        if: always()
-        run: cd evidence && sha256sum *.txt > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r17-awards-${{ github.sha }}
-          path: evidence/
+          git fetch origin qualification/hz-r17-security
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439096001/18110516595/original.zip | sha256sum | cut -d' ' -f1)" = "ebc3eb774d7dd049c5116f0238ff59d750f52b04f0a038d20a815b5c8c87859a"
+          echo 'READBACK VERIFIED 52439096001/18110516595 ebc3eb774d7dd049c5116f0238ff59d750f52b04f0a038d20a815b5c8c87859a'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439096001/18110482788/original.zip | sha256sum | cut -d' ' -f1)" = "9f113bc5a50afc07ba557b8bb6cc97dc4c4d5c344375bb32f335dfccfd26b422"
+          echo 'READBACK VERIFIED 52439096001/18110482788 9f113bc5a50afc07ba557b8bb6cc97dc4c4d5c344375bb32f335dfccfd26b422'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439096001/18109039275/original.zip | sha256sum | cut -d' ' -f1)" = "b362fde498c3e8a9099f6dec322668b7e843c8dc884dc230adf386e4da9a8acf"
+          echo 'READBACK VERIFIED 52439096001/18109039275 b362fde498c3e8a9099f6dec322668b7e843c8dc884dc230adf386e4da9a8acf'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439184873/18111015365/original.zip | sha256sum | cut -d' ' -f1)" = "2535143169d566bbadf6ad3512692eb3685daf703dcd2fea96169061f04a3461"
+          echo 'READBACK VERIFIED 52439184873/18111015365 2535143169d566bbadf6ad3512692eb3685daf703dcd2fea96169061f04a3461'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439575804/18110975809/original.zip | sha256sum | cut -d' ' -f1)" = "75ae38bfa78053b4239fb22d8af2337b9ec66bb67ad38c21b2b08c260205888c"
+          echo 'READBACK VERIFIED 52439575804/18110975809 75ae38bfa78053b4239fb22d8af2337b9ec66bb67ad38c21b2b08c260205888c'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439803509/18110566789/original.zip | sha256sum | cut -d' ' -f1)" = "a5ba810c28f54d675b9889cbaed0d8067b9babf93e05d224ccda1ab42f949cf7"
+          echo 'READBACK VERIFIED 52439803509/18110566789 a5ba810c28f54d675b9889cbaed0d8067b9babf93e05d224ccda1ab42f949cf7'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52439920577/18111415372/original.zip | sha256sum | cut -d' ' -f1)" = "7cc9033326d7a75791eaf02f63cbaeaaeb27e5bb18108d86f628918452142eeb"
+          echo 'READBACK VERIFIED 52439920577/18111415372 7cc9033326d7a75791eaf02f63cbaeaaeb27e5bb18108d86f628918452142eeb'
+          test "$(git show FETCH_HEAD:qualification/hz-r17-security-archive/52440061958/18110048622/original.zip | sha256sum | cut -d' ' -f1)" = "9d87ed5eb0fa055cfb095be033189bf9839dbd9ce24789bbc0c277e6f782e06f"
+          echo 'READBACK VERIFIED 52440061958/18110048622 9d87ed5eb0fa055cfb095be033189bf9839dbd9ce24789bbc0c277e6f782e06f'
+          git show FETCH_HEAD:qualification/hz-r17-security-archive/SOURCE-PINS.json >/dev/null

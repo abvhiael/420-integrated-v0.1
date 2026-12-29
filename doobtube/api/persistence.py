@@ -62,6 +62,9 @@ class Store:
             for v in range(version+1,SCHEMA_VERSION+1):
                 for sql in statements(v,db.postgres):db.execute(sql)
                 if v==3:
+                    for row in db.execute('SELECT job_id,next_attempt_at,created_at,updated_at FROM jobs'):
+                        times=[datetime.fromisoformat(row[k]).astimezone(timezone.utc).isoformat(timespec='microseconds').replace('+00:00','Z') for k in ('next_attempt_at','created_at','updated_at')]
+                        db.execute('UPDATE jobs SET next_attempt_at=?,created_at=?,updated_at=? WHERE job_id=?',(*times,row['job_id']))
                     # Existing exhausted failures become durable dead-letter entries.
                     db.execute("INSERT INTO dead_letters(job_id,reason,failed_at) SELECT job_id,last_error,updated_at FROM jobs WHERE state='FAILED'")
                     if db.postgres:db.execute("ALTER TABLE jobs ADD CONSTRAINT jobs_valid CHECK ("+JOB_CHECK+")")
@@ -76,14 +79,14 @@ class Store:
 
     def lease_now(self,now):
         if self.db.postgres:
-            return int(self.db.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint AS n").fetchone()["n"])
+            return int(self.db.execute("SELECT floor(EXTRACT(EPOCH FROM clock_timestamp()))::bigint AS n").fetchone()["n"])
         return int(now.timestamp())
 
     def claim_job(self,worker,now,lease_seconds=30):
         if not worker or len(worker)>128 or not 1<=lease_seconds<=300:raise ValueError("invalid lease")
         with self.tx():
             epoch=self.lease_now(now)
-            stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat().replace("+00:00","Z")
+            stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             # Expired final attempts cannot silently replay an ambiguous external effect.
             expired=self.db.execute("SELECT job_id FROM jobs WHERE state='RUNNING' AND lease_until<=? AND attempts>=max_attempts"+(" FOR UPDATE SKIP LOCKED" if self.db.postgres else ""),(epoch,)).fetchall()
             for row in expired:self._terminal(row["job_id"],stamp,"LEASE_EXHAUSTED")
@@ -114,11 +117,11 @@ class Store:
     def finish_job(self,job,now,*,success,error="HANDLER_FAILED",base=2):
         with self.tx():
             row=self.fence(job,now)
-            epoch=self.lease_now(now);stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat().replace("+00:00","Z")
+            epoch=self.lease_now(now);stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             if not success and row["attempts"]>=row["max_attempts"]:
                 self._terminal(job["job_id"],stamp,error);return
             state="DONE" if success else "RETRY"
-            due=datetime.fromtimestamp(epoch+(0 if success else min(base*2**(row["attempts"]-1),300)),timezone.utc).isoformat().replace("+00:00","Z")
+            due=datetime.fromtimestamp(epoch+(0 if success else min(base*2**(row["attempts"]-1),300)),timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
             self.db.execute("UPDATE jobs SET state=?,next_attempt_at=?,last_error=?,updated_at=?,lease_owner=NULL,lease_token=NULL,lease_until=NULL WHERE job_id=?",(state,due,"" if success else error,stamp,job["job_id"]))
 
     def prepare_effect(self,job,now,payload):
@@ -145,6 +148,7 @@ class Store:
             row=self.db.execute("SELECT * FROM jobs WHERE job_id=?"+(" FOR UPDATE" if self.db.postgres else ""),(job_id,)).fetchone()
             effect=self.db.execute("SELECT * FROM job_effects WHERE job_id=?",(job_id,)).fetchone()
             if not row or row["state"]!="RECONCILE" or not effect or effect["effect_key"]!=effect_key or effect["state"]!="PREPARED":raise PersistenceError("not a reconcilable effect")
+            if not isinstance(receipt,dict) or receipt.get('effect_key')!=effect_key or receipt.get('confirmed') is not True:raise PersistenceError('unverified receipt')
             encoded=json.dumps(receipt,sort_keys=True,allow_nan=False)
             if len(encoded)>131072:raise ValueError("receipt too large")
             self.db.execute("UPDATE job_effects SET state='CONFIRMED',receipt_json=? WHERE job_id=?",(encoded,job_id))
@@ -185,6 +189,9 @@ class Store:
         return json.loads(row["payload_json"]) if row else None
 
     def enqueue_job(self, job: dict[str, Any]) -> None:
+        job=dict(job)
+        for k in ('next_attempt_at','created_at','updated_at'):
+            job[k]=datetime.fromisoformat(job[k]).astimezone(timezone.utc).isoformat(timespec='microseconds').replace('+00:00','Z')
         self.db.execute(
             "INSERT INTO jobs(job_id,kind,payload_json,state,attempts,max_attempts,next_attempt_at,last_error,created_at,updated_at) "
             "VALUES(?,?,?,?,?,?,?,?,?,?)",

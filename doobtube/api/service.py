@@ -14,7 +14,9 @@ from doobtube.api.errors import (
     APIError, CONFLICT, DEPENDENCY_MISMATCH, FORBIDDEN, IDEMPOTENCY_CONFLICT,
     INVALID_REQUEST, NOT_FOUND, UNAUTHORIZED, UNAVAILABLE,
 )
-from doobtube.api.persistence import Store
+from doobtube.api.persistence import Store, PersistenceError
+from doobtube.api.database import DBError
+from doobtube.api.jobs import Worker
 from doobtube.security import AbuseGuard, SecurityDenied, redact_sensitive_text
 from doobtube.api.types import (
     API_VERSION, MAX_IDEMPOTENCY_KEY, MAX_PAGE_LIMIT, AuthContext, ProjectionEvent,
@@ -120,6 +122,8 @@ class Backend:
             raise APIError(NOT_FOUND, "route not found", 404)
         except APIError as err:
             return self._error(err)
+        except (PersistenceError, DBError):
+            return self._error(APIError(UNAVAILABLE, "database operation unavailable", 503))
         except SecurityDenied as err:
             return self._error(APIError('RATE_LIMITED', str(err), 429))
         except (ValueError, TypeError, json.JSONDecodeError):
@@ -184,7 +188,8 @@ class Backend:
             self.metrics.inc("idempotency_replays_total")
             return json.loads(prior.response_json)
         with self.store.tx():
-            # re-read inside write transaction
+            self.store.lock_scope(json.dumps([actor,operation,key],separators=(",",":")))
+            # re-read inside write transaction after acquiring the database-wide key lock
             prior = self.store.get_idempotency(key, actor, operation)
             if prior:
                 if prior.request_hash != request_hash:
@@ -307,6 +312,7 @@ class Backend:
             raise APIError(INVALID_REQUEST, "finalized height cannot exceed event height", 400)
 
         with self.store.tx():
+            self.store.lock_scope('doobtube:projection')
             existing = self.store.block_at(event.block_height)
             if existing:
                 if existing["block_hash"] == event.block_hash:
@@ -336,44 +342,18 @@ class Backend:
         ordered = list(events)
         if any(ordered[i].block_height >= ordered[i+1].block_height for i in range(len(ordered)-1)):
             raise APIError(INVALID_REQUEST, "rebuild events must be strictly ordered", 400)
-        with self.store.tx():
-            self.store.clear_projection()
         count = 0
-        for event in ordered:
-            self.apply_projection(event)
-            count += 1
+        with self.store.tx():
+            self.store.lock_scope('doobtube:projection')
+            self.store.clear_projection()
+            for event in ordered:
+                self.apply_projection(event)
+                count += 1
         self.metrics.inc("projection_rebuilds_total")
         return count
 
-    def run_due_jobs(self, handlers: Mapping[str, Callable[[Mapping[str, Any]], None]]) -> int:
-        now = self.now()
-        rows = self.store.due_jobs(rfc3339(now))
-        processed = 0
-        for row in rows:
-            processed += 1
-            attempts = int(row["attempts"]) + 1
-            handler = handlers.get(row["kind"])
-            try:
-                if handler is None:
-                    raise RuntimeError("no handler registered")
-                handler(json.loads(row["payload_json"]))
-            except Exception as exc:
-                if attempts >= int(row["max_attempts"]):
-                    state = "FAILED"
-                    next_at = now
-                else:
-                    state = "RETRY"
-                    delay = min(self.config.retry_base_seconds * (2 ** (attempts - 1)), 300)
-                    next_at = now + timedelta(seconds=delay)
-                self.store.save_job_state(
-                    row["job_id"], state, attempts, rfc3339(next_at), redact_sensitive_text(exc), rfc3339(now)
-                )
-                self.store.db.commit()
-                self.metrics.inc("jobs_failed_total")
-            else:
-                self.store.save_job_state(
-                    row["job_id"], "DONE", attempts, rfc3339(now), "", rfc3339(now)
-                )
-                self.store.db.commit()
-                self.metrics.inc("jobs_completed_total")
-        return processed
+    def run_due_jobs(self, handlers, *, worker_id=None, limit=20, lease_seconds=30):
+        """Execute registered handlers through the durable worker. No ambient owner authority."""
+        worker=Worker(self.store,handlers,now=self.now,worker_id=worker_id or uuid.uuid4().hex,
+                      lease_seconds=lease_seconds,retry_base=self.config.retry_base_seconds,metrics=self.metrics)
+        return worker.run(limit)

@@ -1,6 +1,9 @@
 {
-  "candidate": "6fc6384664d1dfe8dfbf62711a2c3d4ca5530f94",
-  "attempt": 2,
-  "scope": "RUM-07 corrected authority parity and pending PostgreSQL integration; reuse registration and activation evidence",
-  "prior_run": 52632214113
+  "candidate": "2761bc9e7b5471352e446f0eb74aad95a8f3d090",
+  "attempt": 3,
+  "scope": "PostgreSQL only; independently verify and preserve completed parity and registration receipts",
+  "prior_runs": [
+    52632214113,
+    52633461681
+  ]
 }

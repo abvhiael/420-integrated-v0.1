@@ -58,4 +58,13 @@ test('protected-discard continuation is rejected atomically by both engines',()=
  q.step(0,'MELD',{kind:'set',cards:h0.slice(7).map(N)},{error:'ILLEGAL_ACTION'});q.step(0,'DISCARD',{cardId:'spades-9'});q.step(1,'LEAVE');q.finish();
 });
 
-test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,31);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});
+
+test('protected-discard multi-card layoff is rejected by direct authority',()=>{
+ const q=scenario(settings('protected-discard-layoff','classic',2));
+ const h0=['clubs-a','clubs-2','clubs-3','clubs-4','clubs-5','clubs-6','clubs-7','hearts-9','diamonds-9','spades-9'],h1=['spades-k','hearts-a','hearts-2','hearts-3','hearts-4','hearts-5','hearts-6','hearts-7','hearts-8','hearts-10'];
+ q.start(arrange('classic',[h0,h1],'clubs-k',['spades-q','spades-j']));
+ q.step(0,'DRAW_STOCK');q.step(0,'MELD',{kind:'run',cards:h0.slice(0,4).map(N)});q.step(0,'MELD',{kind:'set',cards:h0.slice(7).map(N)});q.step(0,'DISCARD',{cardId:'spades-q'});q.step(1,'DRAW_STOCK');q.step(1,'DISCARD',{cardId:'spades-k'});q.step(0,'DRAW_DISCARD');
+ assert(!q.a.seatState(0).legalActions.some(x=>x.type==='LAY_OFF'&&x.cards.length===3));q.step(0,'LAY_OFF',{meldId:'m1',cards:h0.slice(4,7).map(N)},{error:'ILLEGAL_ACTION'});q.step(0,'DISCARD',{cardId:'clubs-7'});q.step(1,'LEAVE');q.finish();
+});
+
+test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,32);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});

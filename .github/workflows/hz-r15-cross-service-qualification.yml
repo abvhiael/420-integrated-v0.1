@@ -1,63 +1,69 @@
-name: HZ-R15 focused final projection qualification
+name: HZ-R15 original evidence archive and independent readback
 on:
   push:
     branches: [qualification/hz-r15-cross-service]
     paths: ['.github/workflows/hz-r15-cross-service-qualification.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  projection:
+  archive:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: hz
-          POSTGRES_PASSWORD: qualification-only
-          POSTGRES_DB: hz
-        ports: ['5432:5432']
-        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            internal/hzprojection
-            go.mod
-            go.sum
-            hz/service
-            hz/generate
-            hz/config
-            contracts/config
-            wallet/web/core
-            wallet/web/package.json
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - run: |
-          set -euo pipefail
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          node --test --test-name-pattern='community, chart, award' hz/service/test/r15-cross-service.test.mjs 2>&1 | tee evidence/identity.txt
-          grep -F '# pass 1' evidence/identity.txt
-          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/sql-inbox.txt
-      - if: always()
+          sparse-checkout: qualification/hz-r15-cross-service-archive
+      - name: Verify and archive original bundles
         run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          (cd evidence && sha256sum *.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hz-r15-final-${{ github.sha }}
-          path: evidence/
-          if-no-files-found: error
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile,os
+          records=[[52426227655,18103324777,"d8fa44f52a7126b3ad2aba6f3a7ece1357cc1f27","f6d98df421cdb683e56432adc1c3d145d8d184a79d458d304855780e482a64f5"],[52426642699,18105206636,"3766efb0103b2264ba61a4045276647506cc9394","ab5f9affcf443ba5acbd2f6c7bf466de5a55bd3b9acf3fe7b841bc2804f8b3aa"],[52427377550,18105048563,"bf6eccf69e633f9a20c45ce11c3f98f438f59504","4af10dcc17c70b9753f0acb7b34b9581d1725118f78bb918025156d708f0a2d2"],[52428222583,18105781545,"784c6da80f9b64c38fd1db601579f6a05e1059c4","7835aa1ba9d2aa589a2a944a19bc7abc131b5d298d9d49f132760c7aadff5d19"]]
+          root=pathlib.Path("qualification/hz-r15-cross-service-archive")
+          root.mkdir(parents=True,exist_ok=True)
+          for run,aid,source,expected in records:
+              d=root/str(run)
+              d.mkdir(exist_ok=True)
+              z=d/"original.zip"
+              with z.open("wb") as f:
+                  subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+              assert hashlib.sha256(z.read_bytes()).hexdigest()==expected,run
+              with zipfile.ZipFile(z) as a:
+                  names=a.namelist()
+                  prefix=next(n.removesuffix("SHA256SUMS") for n in names if n.endswith("SHA256SUMS"))
+                  sums=a.read(prefix+"SHA256SUMS").decode()
+                  verified=[]
+                  for line in sums.splitlines():
+                      digest,path=line.split(maxsplit=1)
+                      path=path.lstrip("*")
+                      assert "/" not in path and path not in (".",".."),path
+                      data=a.read(prefix+path)
+                      assert hashlib.sha256(data).hexdigest()==digest,path
+                      verified.append(path)
+                  assert a.read(prefix+"source-sha.txt").decode().strip()==source,run
+                  (d/"SHA256SUMS").write_text(sums)
+                  (d/"RECEIPT.json").write_text(json.dumps(dict(run=run,artifact=aid,source=source,sha256=expected,verified=verified),indent=2)+"\n")
+              print("VERIFIED",run,aid,expected,len(verified))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'qualification/hz-r15-cross-service-archive'
+          git commit -m 'Archive HZ-R15 original qualification bundles [skip ci]'
+          git push origin HEAD:qualification/hz-r15-cross-service
+      - name: Independently verify committed archives from remote
+        run: |
+          set -euo pipefail
+          git fetch origin qualification/hz-r15-cross-service
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show FETCH_HEAD:qualification/hz-r15-cross-service-archive/52426227655/original.zip | sha256sum | cut -d' ' -f1)" = "f6d98df421cdb683e56432adc1c3d145d8d184a79d458d304855780e482a64f5"
+          echo 'READBACK VERIFIED 52426227655 f6d98df421cdb683e56432adc1c3d145d8d184a79d458d304855780e482a64f5'
+          test "$(git show FETCH_HEAD:qualification/hz-r15-cross-service-archive/52426642699/original.zip | sha256sum | cut -d' ' -f1)" = "ab5f9affcf443ba5acbd2f6c7bf466de5a55bd3b9acf3fe7b841bc2804f8b3aa"
+          echo 'READBACK VERIFIED 52426642699 ab5f9affcf443ba5acbd2f6c7bf466de5a55bd3b9acf3fe7b841bc2804f8b3aa'
+          test "$(git show FETCH_HEAD:qualification/hz-r15-cross-service-archive/52427377550/original.zip | sha256sum | cut -d' ' -f1)" = "4af10dcc17c70b9753f0acb7b34b9581d1725118f78bb918025156d708f0a2d2"
+          echo 'READBACK VERIFIED 52427377550 4af10dcc17c70b9753f0acb7b34b9581d1725118f78bb918025156d708f0a2d2'
+          test "$(git show FETCH_HEAD:qualification/hz-r15-cross-service-archive/52428222583/original.zip | sha256sum | cut -d' ' -f1)" = "7835aa1ba9d2aa589a2a944a19bc7abc131b5d298d9d49f132760c7aadff5d19"
+          echo 'READBACK VERIFIED 52428222583 7835aa1ba9d2aa589a2a944a19bc7abc131b5d298d9d49f132760c7aadff5d19'

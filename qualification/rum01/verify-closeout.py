@@ -1,0 +1,51 @@
+"""RUM-01: fail-closed, exact-source and verified-evidence scope; no general test bypass."""
+import hashlib,json,os,subprocess,io,zipfile
+ROOT='qualification/rum01/'
+ANCHOR='856d80c764eb7d7fe62df517eea7d79d9b6664ef'
+def git(*a):return subprocess.check_output(['git',*a])
+def read(ref,p):return git('show',ref+':'+p)
+def blob(ref,p):return git('rev-parse',ref+':'+p).decode().strip()
+def changes(a,b):return {os.fsdecode(x) for x in git('diff','--no-renames','--name-only','-z',a,b).split(b'\0') if x}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def verify(base,head,event):
+ assert git('rev-parse','HEAD').decode().strip()==head
+ assert event in ('pull_request','push')
+ actual_base=git('merge-base',base,head).decode().strip() if event=='pull_request' else base
+ m=json.loads(read(head,ROOT+'FINAL.json'))
+ assert m['anchor']==ANCHOR
+ q=m['qualifiedSource']
+ git('merge-base','--is-ancestor',q,head)
+ assert blob(q,'bong-goggles/web')==blob(head,'bong-goggles/web'), 'qualified frontend changed'
+ assert blob(ANCHOR,'bong-goggles/web')==blob(actual_base,'bong-goggles/web'), 'integration frontend changed'
+ drift=changes(ANCHOR,base)
+ assert all(p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/')) for p in drift),('unexpected main drift',sorted(drift))
+ expected=set(m['paths'])
+ assert expected==changes(actual_base,head),('unexpected integration paths',sorted(changes(actual_base,head)^expected))
+ assert set(m['blobs'])==expected-{ROOT+'FINAL.json'}
+ assert all(blob(head,p)==v for p,v in m['blobs'].items())
+ assert all(p.startswith(('bong-goggles/web/','.github/workflows/','qualification/rum01/')) or p in ('docs/games/classics/RUM-01-ARTWORK.md','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md') for p in expected)
+ folder=m['archivePath'].rstrip('/')+'/'
+ sums=read(head,folder+'CI-SHA256SUMS')
+ assert sha(sums)==m['archiveManifestSHA256']
+ for line in sums.decode().splitlines():
+  digest,name=line.split(maxsplit=1)
+  assert '/' not in name and sha(read(head,folder+name))==digest,(name,'archive identity')
+ receipt=json.loads(read(head,folder+'run.json'))
+ job=json.loads(read(head,folder+'job.json'))
+ assert receipt['head_sha']==q and receipt['status']=='completed' and receipt['conclusion']=='success'
+ assert job['conclusion']=='success'
+ assert receipt['id']==m['runId'] and job['id']==m['jobId']
+ raw=read(head,folder+'original.zip')
+ with zipfile.ZipFile(io.BytesIO(raw)) as z:
+  manifest=z.read('SHA256SUMS')
+  for line in manifest.decode().splitlines():
+   digest,name=line.split(maxsplit=1)
+   assert sha(z.read(name.removeprefix('./')))==digest,name
+  assert z.read('SOURCE').decode().strip()==q
+  assert b'BG-19.13 static build gates passed' in z.read('publication.log')
+  assert b'RUM-01 publication verified' in z.read('publication.log')
+  assert b'# fail 0' in z.read('artwork-tests.log') and b'# fail 0' in z.read('catalogue-tests.log')
+ print('RUM-01 exact source, pinned scheduler, successful qualification and retained receipt hashes PASS')
+if __name__=='__main__':
+ verify(os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT'])
+ with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated=true\n')

@@ -22,6 +22,7 @@ jobs:
           sparse-checkout: |
             qualification/tb01
             qualification/tb06
+            qualification/rum01
           sparse-checkout-cone-mode: false
       - name: Independently verify exact source and permanent qualification evidence
         id: scope
@@ -32,7 +33,9 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          if [[ "$HEAD_REF" == implementation/tb-06-local || "$MESSAGE" == TB-06:* ]]; then
+          if [[ "$HEAD_REF" == implementation/rum-01-artwork || "$MESSAGE" == RUM-01:* ]]; then
+            python3 qualification/rum01/verify-closeout.py
+          elif [[ "$HEAD_REF" == implementation/tb-06-local || "$MESSAGE" == TB-06:* ]]; then
             python3 qualification/tb06/verify-closeout.py
           else
             python3 qualification/tb01/verify-closeout.py

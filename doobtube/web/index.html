@@ -50,7 +50,7 @@
 
   <section class="view panel" data-view="data" aria-labelledby="data-title"><h2 id="data-title">Data export / deletion</h2><p class="danger-note">The currently qualified Media API exposes no delete/export endpoint. DoobTube will not fabricate irreversible deletion, raw Storage access, or export authority.</p><div class="actions"><button id="export-data" type="button" disabled>Export unavailable</button><button id="delete-media" type="button" disabled>Delete unavailable</button></div><p>Immutable protocol commitments or audit history may remain even when a future owning-service deletion is supported.</p></section>
 
-  <section class="view panel" data-view="status" aria-labelledby="status-title"><h2 id="status-title">Wallet / network / service status</h2><div id="status-grid" class="grid"></div><p class="muted">DoobTube never accepts private keys, seed phrases or mnemonics.</p></section>
+  <section class="view panel" data-view="status" aria-labelledby="status-title"><h2 id="status-title">Wallet / network / service status</h2><div id="status-grid" class="grid"></div><form id="identity-profile-form" class="form" hidden><label class="wide">Optional Identity420 profile ID<input id="identity-profile-id" maxlength="66" required placeholder="0x…"></label><button type="submit">Verify profile for display</button><p id="identity-profile-state" class="muted" role="status" aria-live="polite"></p></form><p class="muted">DoobTube never accepts private keys, seed phrases or mnemonics.</p></section>
 </main>
 <footer class="shell site-footer"><img class="footer-logo" src="./doobtube-logo.webp" alt="DoobTube"><p class="muted">DoobTube is a replaceable client over canonical 420Integrated services.</p></footer>
 <script type="module" src="./app.js"></script>

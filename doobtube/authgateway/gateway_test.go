@@ -143,7 +143,7 @@ func TestDoobTubeActualPythonAndMedia(t *testing.T){
  pubfile:=filepath.Join(td,"public.pem");if e=os.WriteFile(pubfile,pub,0600);e!=nil{t.Fatal(e)}
  now:=time.Now().Unix()
  row:=func(name,id string,endpoint any)map[string]any{return map[string]any{"name":name,"service_id":id,"revision":1,"active":true,"deprecated":false,"api_version":"v1","endpoint":endpoint}}
- payload,_:=json.Marshal(map[string]any{"schema":"doobtube-registry-discovery-v1","chain_id":420,"network":"testnet","issued_at":now,"expires_at":now+240,"services":[]any{row("420Registry","420/service/registry/v1",nil),row("420Media","420/service/media/v1",media.URL)}})
+ payload,_:=json.Marshal(map[string]any{"schema":"doobtube-registry-discovery-v1","chain_id":420,"network":"testnet","issued_at":now,"expires_at":now+240,"services":[]any{row("420Registry","420/service/protocol-registry/v1",nil),row("420Media","420/service/media/v1",media.URL)}})
  digest:=sha256.Sum256(append([]byte("420/DOOBTUBE/REGISTRY-DISCOVERY/V1\x00"),payload...));sig,e:=rsa.SignPKCS1v15(rand.Reader,rsaKey,crypto.SHA256,digest[:]);if e!=nil{t.Fatal(e)}
  manifest:=filepath.Join(td,"manifest.json");writeJSON(t,manifest,map[string]string{"payload":base64.StdEncoding.EncodeToString(payload),"signature":base64.StdEncoding.EncodeToString(sig)})
  ph:=sha256.Sum256(pub)
@@ -212,4 +212,20 @@ func TestDoobTubeConfidentialSSO(t *testing.T){
  login(t,b,key(t,0x42));token:=sessionToken(t,g,b)
  want(t,b.call("POST","/420id-api/auth/logout",nil,Origin,nil),200)
  if _,e=g.Verify(context.Background(),token);e==nil||active||exchangeCount!=1{t.Fatal("logout or PKCE replay boundary")}
+}
+
+type identityFixture struct{foreign bool}
+func(f identityFixture) Verify(_ context.Context,chain int64,wallet,profile,label string)(account.OnChainIdentityDisplay,error){
+ if f.foreign{wallet="0x"+strings.Repeat("b",40)}
+ return account.OnChainIdentityDisplay{IdentityProfileID:profile,WalletAddress:wallet,ChainID:chain,IdentityActive:true,FinalizedBlockHash:"0x"+strings.Repeat("a",64),VerifiedAt:time.Now()},nil
+}
+func TestDoobTubeOptionalIdentityPresentation(t *testing.T){
+ backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"ok":true})}));defer backend.Close()
+ g,_:=fixture(t,backend.URL);b:=newBrowser(g);k:=key(t,0x42);id:="0x"+strings.Repeat("a",64);path:="/doobtube-auth/profile?profile_id="+id
+ want(t,b.call("GET",path,nil,"",nil),503)
+ g.identityReader=identityFixture{};want(t,b.call("GET",path,nil,"",nil),401)
+ login(t,b,k);token:=sessionToken(t,g,b)
+ w:=b.call("GET",path,nil,"",nil);want(t,w,200);if !strings.Contains(w.Body.String(),"\"displayOnly\":true"){t.Fatal("profile authority drift")}
+ g.identityReader=identityFixture{foreign:true};want(t,b.call("GET",path,nil,"",nil),503)
+ if _,e:=g.Verify(context.Background(),token);e!=nil{t.Fatal("optional Identity blocked wallet session",e)}
 }

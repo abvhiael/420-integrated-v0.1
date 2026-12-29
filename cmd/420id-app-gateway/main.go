@@ -90,6 +90,9 @@ func main(){
   if string(edgeKey)==string(secret("APP420_SESSION_KEY"))||string(edgeKey)==string(secret("APP420_CLIENT_SECRET")){log.Fatal("edge key must be independent")}
   config:=doobtube.Config{Account:g,ChainID:chain,Network:network,BackendURL:required("DOOBTUBE_BACKEND_URL"),AssertionKey:edgeKey,TrustedTLSProxy:true}
   if contract!=nil{config.ContractVerifier=contract}
+  if os.Getenv("DOOBTUBE_IDENTITY_DISPLAY")=="enabled"{
+   reader,e:=account.NewIdentityNamesRPC(required("DOOBTUBE_WALLET_RPC"),chain,required("DOOBTUBE_IDENTITY_ADDRESS"),required("DOOBTUBE_IDENTITY_CODE_HASH"),required("DOOBTUBE_NAMES_ADDRESS"),required("DOOBTUBE_NAMES_CODE_HASH"),nil);if e!=nil{log.Fatal("invalid Identity presentation binding")};config.IdentityReader=reader
+  }
   edge,e:=doobtube.New(config);if e!=nil{log.Fatal("DoobTube edge rejected")}
   handler=edge;addr="127.0.0.1:"+port
   introspectionKey:=secret("DOOBTUBE_INTROSPECTION_KEY")

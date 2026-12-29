@@ -55,5 +55,12 @@ export class SessionClient{
    this.value=s;this.onChange(s);return s;
   }catch(e){if(ticket===this.epoch)this.invalidate();throw e;}finally{this.proving=false;}
  }
+ async profile(id){
+  const ticket=this.epoch,session=this.value;
+  if(!session?.walletVerified||!/^0x[0-9a-f]{64}$/.test(id))throw Error('Verified wallet and selected profile required');
+  const value=await this.req('profile?profile_id='+encodeURIComponent(id));
+  if(ticket!==this.epoch||value.displayOnly!==true||value.profileId!==id||value.wallet!==session.wallet||value.chainId!==this.expected.chainId||!/^0x[0-9a-f]{64}$/.test(value.finalizedBlockHash))throw Error('Untrusted or stale Identity presentation');
+  return value;
+ }
  async logout(){this.invalidate();try{const v=await this.req('logout',{});if(v.signedOut!==true)throw Error('Logout not confirmed');}finally{this.invalidate();}}
 }

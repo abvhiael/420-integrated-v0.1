@@ -63,6 +63,7 @@ type Config struct {
  BackendURL string
  AssertionKey []byte
  ContractVerifier contractVerifier
+ IdentityReader account.IdentityNamesReader
  TrustedTLSProxy bool
 }
 type Gateway struct {
@@ -73,6 +74,7 @@ type Gateway struct {
  proxy *httputil.ReverseProxy
  trustedProxy bool
  verifyProof proofVerifier
+ identityReader account.IdentityNamesReader
  now func()time.Time
  mu sync.Mutex
  flows map[[32]byte]flow
@@ -99,7 +101,7 @@ func newGateway(c Config,source accountSource)(*Gateway,error){
  proxy.Transport=&http.Transport{Proxy:nil,ResponseHeaderTimeout:15*time.Second,MaxIdleConns:16,MaxConnsPerHost:16,DisableCompression:true}
  proxy.ModifyResponse=func(r *http.Response)error{r.Header.Del("Set-Cookie");r.Header.Del("Access-Control-Allow-Origin");r.Header.Set("Cache-Control","no-store");return nil}
  proxy.ErrorHandler=func(w http.ResponseWriter,r *http.Request,e error){reply(w,503,map[string]any{"error":"backend unavailable"})}
- return &Gateway{account:source,chain:c.ChainID,network:c.Network,key:append([]byte(nil),c.AssertionKey...),proxy:proxy,trustedProxy:c.TrustedTLSProxy,now:time.Now,flows:map[[32]byte]flow{},sessions:map[[32]byte]session{},media:map[[32]byte][32]byte{}},nil
+ return &Gateway{account:source,chain:c.ChainID,network:c.Network,key:append([]byte(nil),c.AssertionKey...),proxy:proxy,trustedProxy:c.TrustedTLSProxy,identityReader:c.IdentityReader,now:time.Now,flows:map[[32]byte]flow{},sessions:map[[32]byte]session{},media:map[[32]byte][32]byte{}},nil
 }
 func digest(s string)[32]byte{return sha256.Sum256([]byte(s))}
 func random() (string,error){b:=make([]byte,32);_,e:=rand.Read(b);return base64.RawURLEncoding.EncodeToString(b),e}
@@ -237,6 +239,7 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if !privateRead(r)||r.Method!="GET"&&!sameOrigin(r){fail(w,403);return}
  subject,central,e:=g.identity(r);if e!=nil{fail(w,503);return}
  if auth{
+  if r.Method=="GET"&&r.URL.Path=="/doobtube-auth/profile"{g.profile(w,r,subject,central);return}
   if r.URL.RawQuery!=""{fail(w,400);return}
   switch{case r.Method=="POST"&&r.URL.Path=="/doobtube-auth/challenge":g.begin(w,r,subject,central)
   case r.Method=="POST"&&r.URL.Path=="/doobtube-auth/verify":g.complete(w,r,subject,central)
@@ -245,4 +248,19 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
   default:fail(w,404)};return
  }
  s,ok:=g.browserSession(r,subject,central);g.forward(w,r,subject,s,ok)
+}
+
+// Optional presentation only. The selected profile is verified by the
+// existing code-hash-pinned canonical Identity reader, never by 420ID login.
+func (g *Gateway) profile(w http.ResponseWriter,r *http.Request,subject,central string){
+ if g.identityReader==nil{fail(w,503);return}
+ s,ok:=g.browserSession(r,subject,central);if !ok{fail(w,401);return}
+ values,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil||len(values)!=1||len(values["profile_id"])!=1{fail(w,400);return}
+ id:=values.Get("profile_id");hash:=regexp.MustCompile("^0x[0-9a-f]{64}$")
+ if !hash.MatchString(id)||id=="0x"+strings.Repeat("0",64){fail(w,400);return}
+ result,e:=g.identityReader.Verify(r.Context(),g.chain,s.wallet,id,"")
+ if e!=nil||result.IdentityProfileID!=id||result.WalletAddress!=s.wallet||result.ChainID!=g.chain||!result.IdentityActive||!hash.MatchString(result.FinalizedBlockHash)||result.FinalizedBlockHash=="0x"+strings.Repeat("0",64)||result.VerifiedAt.IsZero(){fail(w,503);return}
+ sub,cc,e:=g.identity(r);if e!=nil||sub!=subject||cc!=central{fail(w,401);return}
+ current,ok:=g.browserSession(r,sub,cc);if !ok||current.id!=s.id{fail(w,401);return}
+ reply(w,200,map[string]any{"profileId":id,"wallet":s.wallet,"chainId":g.chain,"finalizedBlockHash":result.FinalizedBlockHash,"displayOnly":true})
 }

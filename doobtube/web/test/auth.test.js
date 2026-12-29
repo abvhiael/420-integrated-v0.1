@@ -21,3 +21,13 @@ test('late account response cannot restore invalidated session',async()=>{
  let release;const client=new SessionClient({expected:network,origin:AUTH_ORIGIN,fetchImpl:()=>new Promise(r=>release=r)});
  const pending=client.refresh();client.invalidate();release(response(session));await assert.rejects(pending,/Session changed/);assert.equal(client.value,null);
 });
+
+test('optional profile is display-only and cannot substitute another wallet',async()=>{
+ const id='0x'+'a'.repeat(64),result={profileId:id,wallet:account,chainId:420,displayOnly:true,finalizedBlockHash:'0x'+'b'.repeat(64)};
+ let current=result;
+ const client=new SessionClient({expected:network,origin:AUTH_ORIGIN,fetchImpl:async()=>response(current)});
+ client.value=validateSession(session,network);
+ assert.equal((await client.profile(id)).displayOnly,true);
+ current={...result,wallet:'0x'+'b'.repeat(40)};await assert.rejects(()=>client.profile(id),/Untrusted/);
+ current={...result,displayOnly:false};await assert.rejects(()=>client.profile(id),/Untrusted/);
+});

@@ -19,6 +19,7 @@ function clearSensitive(){
   for(const selector of ['#upload-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
   status('#live-state','Wallet authority cleared.');status('#upload-state','Wallet authority cleared.');
   status('#moderation-state','Wallet authority cleared.');
+  if($('#identity-profile-id'))$('#identity-profile-id').value='';text('#identity-profile-state','Optional profile cleared.');show('#identity-profile-form',false);
   if($('#pref-autoplay'))$('#pref-autoplay').checked=false;
   if($('#pref-reduced'))$('#pref-reduced').checked=false;
 }
@@ -26,7 +27,7 @@ function acceptSession(value){
   const old=state.session;
   if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
   if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet))clearSensitive();
-  state.session=value;
+  state.session=value;show('#identity-profile-form',value?.walletVerified===true);
   renderRuntime();
 }
 function requireWallet(scope){
@@ -237,6 +238,7 @@ async function appeal(event){
 
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
+$('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault();try{requireWallet();const v=await state.auth.profile($('#identity-profile-id').value.trim().toLowerCase());text('#identity-profile-state','Verified active profile '+v.profileId+' (display only).');}catch{ text('#identity-profile-state','Identity presentation unavailable; wallet-only viewing remains available.');}});
 $('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSensitive();void state.auth?.logout().then(()=>state.auth.refresh()).catch(()=>{});renderRuntime();});
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
 $('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);

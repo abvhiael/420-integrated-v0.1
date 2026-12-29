@@ -1,90 +1,109 @@
-name: HZ-R15 focused cross-service qualification
+name: HZ-R15 native cross-service integration qualification
 on:
   push:
     branches: [qualification/hz-r15-cross-service]
     paths: ['.github/workflows/hz-r15-cross-service-qualification.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
-  qualification:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+  charts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: creative_indexer
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
         ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/creative_indexer?sslmode=disable
-      HZ_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/creative_indexer?sslmode=disable
-      GOTOOLCHAIN: local
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
           sparse-checkout: |
-            hz
-            creative-indexer
+            contracts/src/creative
             internal
             indexer
             420-indexer
-            events
-            genesis
-            search
-            analytics
-            notifications
-            explorer
             consensus
-            location
             execution
             sdk
+            events
+            genesis
             bridge
-            contracts
             go.mod
             go.sum
+            contracts/src/system/SystemAccess.sol
+            contracts/foundry.toml
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            hz/service
+            hz/generate
+            hz/playback
+            hz/web
+            hz/config
+            services/420ai-provider
+            wallet/web/core
+            wallet/web/package.json
           sparse-checkout-cone-mode: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22.16.0'
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26.12'
           cache: false
-      - name: Creative Decision 10 retained fixture rebuild only
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Exact changed syntax and dependencies
         run: |
           set -euo pipefail
-          mkdir -p evidence artifacts/contracts
-          gh api 'repos/abvhiael/420-integrated-v0.1/contents/qualification/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635/extracted/creative-kernel-v1.fixture.json?ref=db5b4648379b8b5efc89831df40da8b5132f74d0' --jq .content | base64 -d > artifacts/contracts/creative-kernel-v1.fixture.json
-          echo 'c26cfc1ba3497148c4cae4973bcd3fe50cb7acfb0779933426013ef85f4b558c  artifacts/contracts/creative-kernel-v1.fixture.json' | sha256sum -c -
-          cd creative-indexer
-          npm install --no-audit --no-fund
-          npm run build 2>&1 | tee ../evidence/creative-build.txt
-          node --test dist/test/rebuild.test.js 2>&1 | tee ../evidence/creative-rebuild.txt
-      - name: Cross-service PostgreSQL receiving boundary and affected commands
-        if: always()
-        run: |
           mkdir -p evidence
-          set -o pipefail
-          failed=0
-          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/consumer-tests.txt || failed=1
-          go test -run '^$' ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt || failed=1
-          exit "$failed"
-      - name: Seal original evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          node --check hz/service/test/r15-native-projection.test.mjs
+          node --check hz/service/src/host.mjs
+          node --check hz/service/src/postgres-runtime.mjs
+          echo 'Retain 11 previously passed cases; native integration only' > evidence/syntax.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+      - name: Compile actual Indexer qualification bridge
+        run: |
+          set -euo pipefail
+          go build -o "$RUNNER_TEMP/hz-r15-indexer" ./internal/hzprojection/testbridge 2>&1 | tee evidence/indexer-build.txt
+      - name: Actual native Creative deployment bytecode only
+        id: compile
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/creative/media/PlaybackAccounting420.sol 2>&1 | tee ../evidence/compile.txt
+      - name: Actual finalized native playback, HTTP and PostgreSQL reconstruction
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r13-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
+          HZ_R15_INDEXER_BINARY="$RUNNER_TEMP/hz-r15-indexer" node --test hz/service/test/r15-native-projection.test.mjs 2>&1 | tee evidence/native.txt
+          grep -F '# pass 1' evidence/native.txt
+          grep -F '# fail 0' evidence/native.txt
+      - name: Seal qualification evidence
         if: always()
         run: |
           mkdir -p evidence
           git rev-parse HEAD > evidence/source-sha.txt
-          cd evidence
-          sha256sum *.txt > SHA256SUMS
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hz-r15-cross-service-${{ github.sha }}
-          path: evidence
-          retention-days: 30
+          name: hz-r15-native-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

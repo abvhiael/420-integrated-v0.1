@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {validateRuntimeConfig,readiness,IDS} from '../core/config.js';
+import {validateRuntimeConfig,readiness,IDS,validateMediaAuthority} from '../core/config.js';
 import {connectWallet,validNetwork} from '../core/wallet.js';
 import {parseRoute,href} from '../core/routes.js';
 import {DoobTubeService,MediaService,safeMediaURL} from '../core/service.js';
@@ -74,4 +74,14 @@ test('wallet chain validation rejects malformed, zero, unsafe and rounded chain 
  assert.equal(validNetwork({account,chainId:'0x1a4'},'420'),false);
  assert.equal(validNetwork({account:'0x'+'0'.repeat(40),chainId:'0x1a4'},420),false);
  assert.equal(validNetwork({account,chainId:'0x1a4'},420),true);
+});
+
+test('Media authority handshake rejects foreign chain, network and incompatible API',()=>{
+ const network={chainId:420,network:'testnet'};
+ const compat={service_id:IDS.media,api_version:'v1',compatibility_major:1,minimum_client_major:1,chain_id:420,network:'testnet'};
+ const caps={service_id:IDS.media,api_version:'v1',compatibility_major:1,canonical:false};
+ assert.equal(validateMediaAuthority(compat,caps,network),true);
+ for(const changed of [{chain_id:421},{chain_id:'420'},{network:'mainnet'},{minimum_client_major:2},{api_version:'v2'},{compatibility_major:2},{service_id:IDS.search}])assert.throws(()=>validateMediaAuthority({...compat,...changed},caps,network),/Media/);
+ for(const changed of [{service_id:IDS.search},{api_version:'v2'},{compatibility_major:2}])assert.throws(()=>validateMediaAuthority(compat,{...caps,...changed},network),/Media/);
+ assert.throws(()=>validateMediaAuthority(compat,caps,{chainId:null,network:'testnet'}),/unresolved/);
 });

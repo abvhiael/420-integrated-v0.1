@@ -39,3 +39,12 @@ export function readiness(config){
 }
 export function feature(config,key){return config?.features?.[key]===true;}
 export {IDS};
+
+// Admission is discovery compatibility, not user signing or protocol authority.
+export function validateMediaAuthority(compat,caps,expected){
+  if(!Number.isSafeInteger(expected?.chainId)||expected.chainId<=0||typeof expected.network!=='string'||!expected.network.trim())throw Error('Media network unresolved');
+  if(compat?.service_id!==IDS.media||compat.api_version!=='v1'||compat.compatibility_major!==1||compat.minimum_client_major!==1)throw Error('Media compatibility mismatch');
+  if(compat.chain_id!==expected.chainId||compat.network!==expected.network)throw Error('Media chain/network mismatch');
+  if(caps?.service_id!==IDS.media||caps.api_version!=='v1'||caps.compatibility_major!==1)throw Error('Media capability service/version mismatch');
+  return true;
+}

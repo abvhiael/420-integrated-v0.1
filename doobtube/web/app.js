@@ -1,4 +1,4 @@
-import {validateRuntimeConfig,readiness,feature,IDS} from './core/config.js';
+import {validateRuntimeConfig,readiness,feature,IDS,validateMediaAuthority} from './core/config.js';
 import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
@@ -59,11 +59,10 @@ async function boot(){
     state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl});
     state.media=new MediaService({baseUrl:state.config.services.media.baseUrl});
     [state.compat,state.caps]=await Promise.all([state.media.compatibility(),state.media.capabilities()]);
-    if(state.compat.service_id!==IDS.media||state.compat.api_version!=='v1'||state.compat.compatibility_major!==1)throw Error('Media compatibility mismatch');
-    if(state.caps.service_id!==IDS.media)throw Error('Media capability service mismatch');
+    validateMediaAuthority(state.compat,state.caps,state.config.network);
     status('#global-status','Runtime resolved. Public viewing is available without Wallet connection.','success');
     await loadFeed();
-  }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;}
+  }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;state.compat=null;state.caps=null;}
   finally{renderRuntime();route();}
 }
 async function connect(){

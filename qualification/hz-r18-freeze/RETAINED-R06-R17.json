@@ -1,0 +1,1287 @@
+{
+  "schema": "hz-r18-retained-v1",
+  "registerBlob": "32692cbdc2de9b45e40ad17ad8482e26df0004c3",
+  "records": [
+    {
+      "id": "HZ-R06",
+      "source": "ccca228b2059f6cc0123cff3c56f5c6d017946aa",
+      "archiveCommit": "fa82eaf0a3948b85bddc39c2ca4cf78f8200b8dc",
+      "root": "qualification/a3df3f879793cf5e030684698c34f6bcd7995d60/closeout/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/a3df3f879793cf5e030684698c34f6bcd7995d60/closeout/RECEIPT.json",
+          "sha": "53f78b7176cbe1aac071d1c6c38f63d281f80ef2",
+          "size": 2520
+        }
+      ]
+    },
+    {
+      "id": "HZ-R07",
+      "source": "bb21e260c875838a15ae61d42b1518256b55f8cb",
+      "archiveCommit": "5b2995b42fed19129ba46c90f98a658a58565299",
+      "root": "qualification/71372cdba9eaf9a3c17d21eed0081aa920578172/closeout/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/71372cdba9eaf9a3c17d21eed0081aa920578172/closeout/RECEIPT.json",
+          "sha": "3c241aa9200258b1c29fb7ab71cdd0add7fd41dd",
+          "size": 2489
+        }
+      ]
+    },
+    {
+      "id": "HZ-R08",
+      "source": "3bd5ea7c710363bc4e1b37d12f29fe11fba059db",
+      "archiveCommit": "2c4f9311ffc013b25f43cd602a5fb530d4bb0225",
+      "root": "qualification/21df7adebadb9d872a4903ba5d7ec0145c3bcd21/closeout/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/21df7adebadb9d872a4903ba5d7ec0145c3bcd21/closeout/RECEIPT.json",
+          "sha": "47c18f71204f46a6a9e230f9fe3c8146b78b3cd0",
+          "size": 2064
+        }
+      ]
+    },
+    {
+      "id": "HZ-R06",
+      "source": "ccca228b2059f6cc0123cff3c56f5c6d017946aa",
+      "archiveCommit": "7c2c2d9df155c6e0926bc5d929bc8e317a69c1dd",
+      "root": "qualification/785f522aa94ff294953933d15759b7cfe1e1b8a3/consolidated/",
+      "files": [
+        {
+          "path": "qualification/785f522aa94ff294953933d15759b7cfe1e1b8a3/consolidated/SHA256SUMS",
+          "sha": "2ea0f019e327f2a29293bd009defb8efe17b78aa",
+          "size": 79
+        },
+        {
+          "path": "qualification/785f522aa94ff294953933d15759b7cfe1e1b8a3/consolidated/original.zip",
+          "sha": "3ca305f4a0aaee6d493173ee9f66ed4fdaf1fbdd",
+          "size": 5467
+        },
+        {
+          "path": "qualification/785f522aa94ff294953933d15759b7cfe1e1b8a3/consolidated/summary.json",
+          "sha": "b3541b13dfe52bd2b4a3ec70e93e4c1c15512097",
+          "size": 585
+        }
+      ]
+    },
+    {
+      "id": "HZ-R06",
+      "source": "ccca228b2059f6cc0123cff3c56f5c6d017946aa",
+      "archiveCommit": "52880086d27412d2097de400ac00f4675ab91ff5",
+      "root": "qualification/ccca228b2059f6cc0123cff3c56f5c6d017946aa/playback-attestation/",
+      "files": [
+        {
+          "path": "qualification/ccca228b2059f6cc0123cff3c56f5c6d017946aa/playback-attestation/SHA256SUMS",
+          "sha": "243d3caf22fdace2f9d719b9d63f9b2c139f2070",
+          "size": 79
+        },
+        {
+          "path": "qualification/ccca228b2059f6cc0123cff3c56f5c6d017946aa/playback-attestation/original.zip",
+          "sha": "0f215482a045b48f6866bdda020e43cac6a1e318",
+          "size": 3915
+        },
+        {
+          "path": "qualification/ccca228b2059f6cc0123cff3c56f5c6d017946aa/playback-attestation/summary.json",
+          "sha": "8532609cffe1f5a110abb2089f50a9f0bf2807b3",
+          "size": 595
+        }
+      ]
+    },
+    {
+      "id": "HZ-R07",
+      "source": "bb21e260c875838a15ae61d42b1518256b55f8cb",
+      "archiveCommit": "631e7301c826efc4efb1cc7b7143afe1f132be90",
+      "root": "qualification/bb21e260c875838a15ae61d42b1518256b55f8cb/",
+      "files": [
+        {
+          "path": "qualification/bb21e260c875838a15ae61d42b1518256b55f8cb/SHA256SUMS",
+          "sha": "1b446a3be2801086c653f2a422601eecebd8e051",
+          "size": 79
+        },
+        {
+          "path": "qualification/bb21e260c875838a15ae61d42b1518256b55f8cb/original.zip",
+          "sha": "cc42c8a12cc42e87a882d42c5ce10c85f5852a10",
+          "size": 4197
+        },
+        {
+          "path": "qualification/bb21e260c875838a15ae61d42b1518256b55f8cb/summary.json",
+          "sha": "4b478278fbc6e066a5a4ff4edaaba311192ed399",
+          "size": 272
+        }
+      ]
+    },
+    {
+      "id": "HZ-R07",
+      "source": "bb21e260c875838a15ae61d42b1518256b55f8cb",
+      "archiveCommit": "631e7301c826efc4efb1cc7b7143afe1f132be90",
+      "root": "qualification/d95be0d56b02a62ae05bc735bdc1def26b03bdf8/",
+      "files": [
+        {
+          "path": "qualification/d95be0d56b02a62ae05bc735bdc1def26b03bdf8/SHA256SUMS",
+          "sha": "f5b59e4c086aef8aa2d9ca1ac1042d442cbf39f5",
+          "size": 79
+        },
+        {
+          "path": "qualification/d95be0d56b02a62ae05bc735bdc1def26b03bdf8/original.zip",
+          "sha": "b436ad45febeeb43c4994d9413accaff13724fa9",
+          "size": 5852
+        },
+        {
+          "path": "qualification/d95be0d56b02a62ae05bc735bdc1def26b03bdf8/summary.json",
+          "sha": "73d38d5b4f7d4a809973e8cb05042c878c6bc014",
+          "size": 273
+        }
+      ]
+    },
+    {
+      "id": "HZ-R08",
+      "source": "3bd5ea7c710363bc4e1b37d12f29fe11fba059db",
+      "archiveCommit": "506cdd86ab80059720733f8062f8a1b06b20e081",
+      "root": "qualification/3bd5ea7c710363bc4e1b37d12f29fe11fba059db/",
+      "files": [
+        {
+          "path": "qualification/3bd5ea7c710363bc4e1b37d12f29fe11fba059db/SHA256SUMS",
+          "sha": "afb1e715910d0f891ec8bc7a1fe4be9c50eeed8a",
+          "size": 79
+        },
+        {
+          "path": "qualification/3bd5ea7c710363bc4e1b37d12f29fe11fba059db/original.zip",
+          "sha": "78b63fff12de688ef95380dc3baf533cb0fb68a4",
+          "size": 5353
+        },
+        {
+          "path": "qualification/3bd5ea7c710363bc4e1b37d12f29fe11fba059db/summary.json",
+          "sha": "6c35765d767aeecc7aa8861682345643cadee5e3",
+          "size": 346
+        }
+      ]
+    },
+    {
+      "id": "HZ-R09",
+      "source": "1ea72f8492c155374000b20ce1ef909aebe3d722",
+      "archiveCommit": "61e9c13a141e2e17a25c55d5589411cd6d766435",
+      "root": "qualification/c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6/closeout/",
+      "files": [
+        {
+          "path": "qualification/c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6/closeout/RECEIPT.json",
+          "sha": "5ed750fa4a8c100857a2b9208bd10effd3d8e67f",
+          "size": 2115
+        }
+      ]
+    },
+    {
+      "id": "HZ-R09",
+      "source": "1ea72f8492c155374000b20ce1ef909aebe3d722",
+      "archiveCommit": "4a87a6a03b10f4e1e3aac330e18c78351011acda",
+      "receipt": "qualification/hz-r09-native-archive/1ea72f8492c155374000b20ce1ef909aebe3d722/summary.json",
+      "files": [
+        {
+          "path": "qualification/hz-r09-native-archive/1ea72f8492c155374000b20ce1ef909aebe3d722/SHA256SUMS",
+          "sha": "74e1ca37ade21a8e9977687fdd392a1e45b2ee90",
+          "size": 79
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/1ea72f8492c155374000b20ce1ef909aebe3d722/original.zip",
+          "sha": "e82749d445d9c853304161170c983031be48ad29",
+          "size": 56450
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/1ea72f8492c155374000b20ce1ef909aebe3d722/summary.json",
+          "sha": "3f557d35dbc74d5ae750aa075ddf4ccfe52cc617",
+          "size": 303
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/INTEGRATION.json",
+          "sha": "8a71582caaa6979dcfb41e73b783401446a5506a",
+          "size": 3958
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/MERGE-RECEIPT.json",
+          "sha": "e45d0241cce112c02c6bd92e7f34f9706d5b1500",
+          "size": 1107
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/b537b43913b8695e75a50047f2b6e201538342b4/SHA256SUMS",
+          "sha": "b86107ea45303a5e5c81ff7a170ec44ffaac23d8",
+          "size": 79
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/b537b43913b8695e75a50047f2b6e201538342b4/original.zip",
+          "sha": "2c84f1e855f86d5e574fb4433da310a8954c4197",
+          "size": 54947
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/b537b43913b8695e75a50047f2b6e201538342b4/summary.json",
+          "sha": "2cbdc6973a3ae33bb955c0aa2a91840af29712b2",
+          "size": 304
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/d766bdf19c1b45e85938a730b332129bd03ca03b/SHA256SUMS",
+          "sha": "ae66c8ab02a0f848bc556659f6508b7dc13650bd",
+          "size": 79
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/d766bdf19c1b45e85938a730b332129bd03ca03b/original.zip",
+          "sha": "4c5986513fe3de1da274ca7936e187bdad2deca5",
+          "size": 47464
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/d766bdf19c1b45e85938a730b332129bd03ca03b/summary.json",
+          "sha": "d76ed83dc3ee9b2217959ef2797f88f9efee679f",
+          "size": 308
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/SHA256SUMS",
+          "sha": "e4ccd77eab3816ae0a2c76d2b9ae32087888f44c",
+          "size": 79
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/original.zip",
+          "sha": "f21ea5b7d919c396c81d6046d46cce471e52c08e",
+          "size": 36345
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/fae826f987a3162ece88b25c3b7ddab7ed97d355/summary.json",
+          "sha": "abe05ddd3e3cc79c4f9752684605ef1cfd8bcb20",
+          "size": 308
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942948645-job.log",
+          "sha": "a1a4e8074aa905fea3e5dc43f7f98adcc2afbfa1",
+          "size": 20830
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942948881-job.log",
+          "sha": "8794c6f8b4648ede0dc366cf74f1d94abafdfc14",
+          "size": 20823
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942949204-job.log",
+          "sha": "8410930ebd829394038ead2ab4de2c81bf175994",
+          "size": 20830
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942949374-job.log",
+          "sha": "852fb7e41d8c9a2e9fa71c8a0908f47631982987",
+          "size": 20823
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942949612-job.log",
+          "sha": "d312915ce5ddc0555d87a870aca4981451c09257",
+          "size": 11790
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942949955-job.log",
+          "sha": "a0bfeefec9cd1549a7de0268ea9be83ac4a3adfa",
+          "size": 20823
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942950842-job.log",
+          "sha": "ceb28c53a1a8cf3d9fed82e8af86353d274c8524",
+          "size": 329980
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942951173-job.log",
+          "sha": "9f054a2b6dc4a63e03540ac1b73f47bd6c02d806",
+          "size": 326715
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942968826-job.log",
+          "sha": "83282c7051cc2506896f6c3eed8d1b7861a76ca8",
+          "size": 331049
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942981706-job.log",
+          "sha": "2ce6144dafb1fbd9c5e224bfc73f9fc6e4d3a26f",
+          "size": 20822
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/161942991261-job.log",
+          "sha": "daa92bab157a624a49ed6ff83c4768e5ac35760f",
+          "size": 609575
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/RECEIPT.json",
+          "sha": "f6d1a619e2665d227375c968fb74b0ae05d8530f",
+          "size": 2156
+        },
+        {
+          "path": "qualification/hz-r09-native-archive/pr-1885/RUNS.json",
+          "sha": "f925bc4e94bcf0cf0a63160a165f5115a84115ee",
+          "size": 205918
+        }
+      ]
+    },
+    {
+      "id": "HZ-R10",
+      "source": "ac9d4f45bdea08081ab4f0441c427873d8cbc414",
+      "archiveCommit": "1c11cf1e2ed9eb69ee0fa454a7c08f389309d469",
+      "receipt": "qualification/hz-r10-workspace-archive/pr-1888/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/SHA256SUMS",
+          "sha": "910088f740a9031dd34d6220a1b9d3c43a521dad",
+          "size": 315
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/original.zip",
+          "sha": "9f39d10a1e9a2dcec5cf3cb226e127576711f9fe",
+          "size": 1978
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/1de24e73e70ccca78cc15c9db59e2ac76c2783cd/summary.json",
+          "sha": "b20d6d362dc71586d5d9698015ee5b656e87a115",
+          "size": 427
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/SHA256SUMS",
+          "sha": "a5365e6d71776ab82202adeb6062631531993b1b",
+          "size": 160
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/original.zip",
+          "sha": "4b136944fe03fba39e16770eb18f78bf59ca6e62",
+          "size": 740
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/771216976f94b4f15603da0c1d9c6742fdcf718b/summary.json",
+          "sha": "cddf7f52e1e3582ccb2dafb94558ab3069f1c0ac",
+          "size": 422
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/INTEGRATION.json",
+          "sha": "20e7a2a4e7ea5a215641bce7672e50ada146452b",
+          "size": 5307
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/SHA256SUMS",
+          "sha": "2750b4f43a573c57497748d7cb067e3c90228aa6",
+          "size": 314
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/original.zip",
+          "sha": "f5e76917f6e52bfb024c05fba794c1b55de50192",
+          "size": 1472
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/ac9d4f45bdea08081ab4f0441c427873d8cbc414/summary.json",
+          "sha": "16d8ed22b177dc1646713ac7bffa6352e9d3dfbb",
+          "size": 501
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/SHA256SUMS",
+          "sha": "f504f4c05ad6a3df5e24611696e1b0f4c28d1fd6",
+          "size": 466
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/original.zip",
+          "sha": "ddfa5bc5da9cb7e676cb2dda877e10d942c7c516",
+          "size": 4191
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/cb41351b71f92375847b53dc0810a7044f17032f/summary.json",
+          "sha": "4b418297008c2db0712597b2b23638911ee6539a",
+          "size": 456
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/RECEIPT.json",
+          "sha": "5b7e757099bda1f31ee8137c7175d95cb1534a99",
+          "size": 1364
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/job-162026663739.txt",
+          "sha": "a68d4f2a0c52fdc4c6f683a4c25350db849de1bd",
+          "size": 12470
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/job-162026663985.txt",
+          "sha": "ed1981220e11dcffb225c7c5576b4dc1df8feccc",
+          "size": 12463
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/job-162026664001.txt",
+          "sha": "785d1672424730a9410337bdd793252cf19b1f13",
+          "size": 12536
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/job-162026664058.txt",
+          "sha": "30ae35ebc4b1b2bb4ceafbbee7aee21517fc89f1",
+          "size": 12470
+        },
+        {
+          "path": "qualification/hz-r10-workspace-archive/pr-1888/job-162026664143.txt",
+          "sha": "0ae42faa7ad6054e26628966a37c2ca588456921",
+          "size": 64608
+        }
+      ]
+    },
+    {
+      "id": "HZ-R11",
+      "source": "58c0df8bc5071e2eabe2b1b9d008bdd962068512",
+      "archiveCommit": "c4885ada555cb9c86356029df234c1548b6fea92",
+      "receipt": "qualification/hz-r11-publication-archive/pr-1890/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/SHA256SUMS",
+          "sha": "abc09ef3e961dd76d95667c0b8742c32f75964aa",
+          "size": 312
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/original.zip",
+          "sha": "76fade8f777411a32af51cbbde84836a081fb328",
+          "size": 6459
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/4285fdf0de021c34caa268e3d8d37ff3c2172d5c/summary.json",
+          "sha": "2554f04fb07b8d3f5586ec5cbc988dd53725593a",
+          "size": 441
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/SHA256SUMS",
+          "sha": "fa5b9883a2728def4d2a6bb8856daf419e10dd13",
+          "size": 316
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/original.zip",
+          "sha": "9377571dbc9ad52e14a1946ddb570bac02a2296b",
+          "size": 6042
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/58c0df8bc5071e2eabe2b1b9d008bdd962068512/summary.json",
+          "sha": "8cd08b73d7b0779474983a87fa331ca0e3296fa9",
+          "size": 465
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/SHA256SUMS",
+          "sha": "bfd237d5fbb03b37ff3a08b838ea41fe6921be78",
+          "size": 392
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/original.zip",
+          "sha": "25825c9034e9a33b92514e3c8a6c29e74e2bca64",
+          "size": 6629
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/7c4798b65bb470b4088f660a86225f2f9d558082/summary.json",
+          "sha": "eacc7424ef33c63b457c81eb4cd5901a41b23487",
+          "size": 433
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/INTEGRATION.json",
+          "sha": "cc2c55e3f2795ba4c17c05db4a33fb903c276a70",
+          "size": 4641
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/pr-1890/RECEIPT.json",
+          "sha": "edcf1617925c8d3ccb140bcdb7a5847cd3456dd1",
+          "size": 2512
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/pr-1890/job-162061612577.txt",
+          "sha": "0a1d0e9820bc9153d7049ecb57d62b307de68b65",
+          "size": 12348
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/pr-1890/job-162061612709.txt",
+          "sha": "6f8e67f83fc494efddba77478cac626ce742da10",
+          "size": 12349
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/pr-1890/job-162061613477.txt",
+          "sha": "b7e2719b6034042ad1a1279543eb7d246ea41384",
+          "size": 335335
+        },
+        {
+          "path": "qualification/hz-r11-publication-archive/pr-1890/job-162061614793.txt",
+          "sha": "63cd40e903ab74c17edc59fda2c4e8ea4e53d91e",
+          "size": 335336
+        }
+      ]
+    },
+    {
+      "id": "HZ-R12",
+      "source": "143ffabeae21a8040d37a6f55c644710f921aef9",
+      "archiveCommit": "44b643585e8cc3e683eae8b9a9d950e968b277ba",
+      "receipt": "qualification/hz-r12-community-archive/pr-1891/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r12-community-archive/143ffabeae21a8040d37a6f55c644710f921aef9/SHA256SUMS",
+          "sha": "e2c7e7f151932ae61fb246c2972798d8b55e3ff9",
+          "size": 236
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/143ffabeae21a8040d37a6f55c644710f921aef9/original.zip",
+          "sha": "9b5b7b4be3a3f1df1a441397724c42cff02fb9f0",
+          "size": 1016
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/143ffabeae21a8040d37a6f55c644710f921aef9/summary.json",
+          "sha": "3a50684d1aea3cae4be629026a27f68acd306b80",
+          "size": 417
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/INTEGRATION.json",
+          "sha": "9fa1ffffe0fd93d96f44c298dd39fc9172c85be3",
+          "size": 3902
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/SHA256SUMS",
+          "sha": "735b0abf87cbd4ea92d89bf0b527ab5a345e0355",
+          "size": 467
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/original.zip",
+          "sha": "4325e7e9940ea4f14eacc6b8e6b16f46132e3391",
+          "size": 2923
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/b9b9976adc0e5eae02e2d3d9ed450629a571ce18/summary.json",
+          "sha": "b9d6225adcdcdcb59b08ee2b85e98ba142498873",
+          "size": 519
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c/SHA256SUMS",
+          "sha": "f571d9b9bf7b0b3650f17fc70cc215f9ec341bda",
+          "size": 236
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c/original.zip",
+          "sha": "d00432d7810b364f88f3d987621dd07d32cb3c27",
+          "size": 1145
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/c0fb5ea7e299c818cbfcd8baf7c74d21c78e595c/summary.json",
+          "sha": "c43c4170a55332c6a9189e6f1014d2ec58fa88bc",
+          "size": 432
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/RECEIPT.json",
+          "sha": "47ff3972b81613331fcb4b5d9203f2caf5d4736b",
+          "size": 3167
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080661831.txt",
+          "sha": "5025429e732198c3a4f2100c71c7aed67c6f8286",
+          "size": 13506
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662133.txt",
+          "sha": "6f44f5dea2f38a584b55993d835f1b2b5e9b641b",
+          "size": 13506
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662269.txt",
+          "sha": "52a014e9e9da655658714422e77e17127fd9737e",
+          "size": 13506
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662432.txt",
+          "sha": "7a42596297554b1cf54a2e6d466475bb62ed46d6",
+          "size": 13506
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662617.txt",
+          "sha": "2be0e45ab806be4ffcecba50ca1f2dbcabf9524d",
+          "size": 13505
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662701.txt",
+          "sha": "64fc32eac6348751295a03f0acaad342f6972ecd",
+          "size": 13508
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080662809.txt",
+          "sha": "59375df078df626394038c7e035f3ecbdec6472b",
+          "size": 13506
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080665224.txt",
+          "sha": "e73c2dbab3209d5b68cda2bc29b05c0ed55eb076",
+          "size": 336997
+        },
+        {
+          "path": "qualification/hz-r12-community-archive/pr-1891/job-162080665518.txt",
+          "sha": "921deb1c522e69c22b9f5d9f899812e39292b8b5",
+          "size": 336998
+        }
+      ]
+    },
+    {
+      "id": "HZ-R13",
+      "source": "a48c8e2393a24e68769ad7b87df9aa56d94383f6",
+      "archiveCommit": "77dd34e43d3eac5bbc197f986b8e14e82b887d26",
+      "receipt": "qualification/hz-r13-charts-archive/pr-1893/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r13-charts-archive/INTEGRATION.json",
+          "sha": "1ff27ad5c2519d21acee616f72d1318f8bece257",
+          "size": 3806
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/SHA256SUMS",
+          "sha": "960a4cdbf650954d1f5322c1f9f2e23c3b0f1215",
+          "size": 313
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/original.zip",
+          "sha": "202dd55942fc39be4dcda6b913e72116cc37470d",
+          "size": 5147
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/a48c8e2393a24e68769ad7b87df9aa56d94383f6/summary.json",
+          "sha": "75146081bbb9b0125fff4f1de233c4a5cc03736e",
+          "size": 449
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/SHA256SUMS",
+          "sha": "7d25147e3fc03074031bfc2688f650af3068dc53",
+          "size": 552
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/original.zip",
+          "sha": "04d43d1096e4f84f93692e260386cd382c023f76",
+          "size": 3203
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/f5a20baeac77e41e49c3c329948719843daabe7c/summary.json",
+          "sha": "5eb78f6a79722015716c65802557b8dc899377a2",
+          "size": 504
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/RECEIPT.json",
+          "sha": "1193e53a8e425dbdb86129e18e04aa288dd103c0",
+          "size": 3270
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108754753.txt",
+          "sha": "6fb756f65c054257bff44ee87c266d33eefa544d",
+          "size": 13356
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108754873.txt",
+          "sha": "57f11fa85290c1aba0024232d5a2751eb5f05a7b",
+          "size": 13356
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108755072.txt",
+          "sha": "3ccb1c70ce506fd710aef061d85f4e823e61e577",
+          "size": 13356
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108755074.txt",
+          "sha": "9c6148eb035ff88d3722ac7372d77dd099927675",
+          "size": 13358
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108755585.txt",
+          "sha": "efa8a66d24921fe789c7945c9981047fc920c6f3",
+          "size": 13356
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108756009.txt",
+          "sha": "e200846bbb98a80a14e046161cc628ec89aab4be",
+          "size": 13356
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108757581.txt",
+          "sha": "9102008216c457aacd4e6d85ed7401e6d9957e5f",
+          "size": 337565
+        },
+        {
+          "path": "qualification/hz-r13-charts-archive/pr-1893/job-162108758110.txt",
+          "sha": "8366d89c84fef25e53c266ac42e8534019e013f8",
+          "size": 337565
+        }
+      ]
+    },
+    {
+      "id": "HZ-R14",
+      "source": "f811e4b5110f0d83b2f3901f63a9afe5046b9cf9",
+      "archiveCommit": "4be158bd27c724b9b6f8a1ac2967185368a71171",
+      "receipt": "qualification/hz-r14-native-archive/pr-1897/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/SHA256SUMS",
+          "sha": "1d2937e605bf068b7c8a299cf824ab0d1872cd6d",
+          "size": 235
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/original.zip",
+          "sha": "77f6128b637ebdef726c262c9016c429f5cb134b",
+          "size": 1065
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/summary.json",
+          "sha": "4377cdc614a4f2779a7fe20e6a2ecc17efc3cd87",
+          "size": 205
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/SHA256SUMS",
+          "sha": "bd391f810a5634352a71cb9e283cfb4a10649b05",
+          "size": 469
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/original.zip",
+          "sha": "1a747bc656ba343c1e5310ac2f721db88481c295",
+          "size": 3384
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/summary.json",
+          "sha": "5bad7a20fe0668ce8f2c0651bbd4f6b84360f8b8",
+          "size": 206
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/INTEGRATION.json",
+          "sha": "c28107f8332befa7a29b4789f08a6e5f453bf160",
+          "size": 2954
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json",
+          "sha": "54c4b54949f5bcaa2e32847ddac0caabb5495ee5",
+          "size": 1938
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712213.txt",
+          "sha": "a098b0e7162c6ef6746bc02e77dbb19248db39c7",
+          "size": 11867
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712258.txt",
+          "sha": "53397fec931d5bcf6d8cc01b4358f010aa35d97d",
+          "size": 11867
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712310.txt",
+          "sha": "7a9d296da5738b60640ecb639fbab1e8accd8c78",
+          "size": 11867
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712377.txt",
+          "sha": "3bb8cef8b5d97ab97057330f19cd22a43be4877d",
+          "size": 11867
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712497.txt",
+          "sha": "ecc795e27806bdb60bc45ba3c6e28dd0db6c9f21",
+          "size": 11869
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712559.txt",
+          "sha": "f0ba45c9c9db902ce47f58385c7399f4f2139bce",
+          "size": 11866
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141712717.txt",
+          "sha": "9cd2383e73acb2939a98a756115fe9ea1a2a5c79",
+          "size": 11869
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141714815.txt",
+          "sha": "3cac4534276c5ec6646fb9a73634682c90c8d7db",
+          "size": 336516
+        },
+        {
+          "path": "qualification/hz-r14-awards-archive/pr-1896/job-162141721898.txt",
+          "sha": "e41f677501e198b38d53580b9cd88b04e5a6e4fb",
+          "size": 336523
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/SHA256SUMS",
+          "sha": "ba5cab9cbcf80aab63ed1480b380a961c52b8ebd",
+          "size": 313
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/compile.txt",
+          "sha": "86f0a16a50051f9cb6a7203d9309430758a030c4",
+          "size": 71049
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/native.txt",
+          "sha": "637ba0a6ecde50eb2c409d9cbe33267adea20607",
+          "size": 640
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/original.zip",
+          "sha": "ad1380fd03e2811c799dc91da33c25db220bdccf",
+          "size": 7717
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/source-sha.txt",
+          "sha": "21e2c8e1c34ca9d582cfbf08d4671bbb83f77d4f",
+          "size": 41
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/summary.json",
+          "sha": "6084476c567ad878a0d74f2ac570cde39ad21bf4",
+          "size": 218
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/syntax.txt",
+          "sha": "24c2003fc095e287582e55af95c7735dfc344cd2",
+          "size": 108
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/SHA256SUMS",
+          "sha": "eb2de425eb877988e1c738acc7f065540b244dd9",
+          "size": 313
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/compile.txt",
+          "sha": "acb597707ab99863dbb74760d64eb4dac01e229b",
+          "size": 71049
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/native.txt",
+          "sha": "33037e6de8d8e102ef632693b01e0761a215554f",
+          "size": 3336
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/original.zip",
+          "sha": "5b04f097f4307374fae5a45d10c4f19efede3258",
+          "size": 8528
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/source-sha.txt",
+          "sha": "552e8d68d81773dbc5a734fbb4272e7c9d07dd2d",
+          "size": 41
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/summary.json",
+          "sha": "a5a7e4c76a5c072d498e08c72844e652cb8ae86c",
+          "size": 218
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/syntax.txt",
+          "sha": "c8b264c57af6c506d646795217b95df4bef99b4c",
+          "size": 74
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/INTEGRATION.json",
+          "sha": "a599096a4ed25232298f8dc267ead8651d5f05e4",
+          "size": 4128
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/SHA256SUMS",
+          "sha": "1df195461922fa7811c374cc9300aa26081d13fe",
+          "size": 313
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/compile.txt",
+          "sha": "ec05599166115a85190a532f76366aac10b168e2",
+          "size": 71049
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/native.txt",
+          "sha": "43576fb2b112fafad4e0cbcd5cf6f9622059a1b7",
+          "size": 758
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/original.zip",
+          "sha": "76014908c37491347f68057b8b347e6c2fab7591",
+          "size": 7784
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/source-sha.txt",
+          "sha": "ca11cb0c0d75625b3f3cca51708e0a43f6b7bee7",
+          "size": 41
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/summary.json",
+          "sha": "07d87a03182f1a7c6b3800860978449e6dc4c540",
+          "size": 218
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/syntax.txt",
+          "sha": "65612305d80fbea8045f959f99a4a9e848231f2c",
+          "size": 130
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160630794.log",
+          "sha": "369e555db803df158fbe27d2b1d746370609c374",
+          "size": 12989
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160631288.log",
+          "sha": "666b488d505a2ff5ede178bf4759df9f9a08417b",
+          "size": 12981
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160631599.log",
+          "sha": "a75510802acc0c575c340a9990bb9bd85c467516",
+          "size": 12989
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160632105.log",
+          "sha": "cdd1f53e0ec531935c2cbd268270e9db1c9a84ec",
+          "size": 12982
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160633370.log",
+          "sha": "edff73d9153f194bdb05f3b0535a0a1e9f235171",
+          "size": 337912
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160633476.log",
+          "sha": "74150a78de7cd59a5191cc59016f773954d185db",
+          "size": 12982
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160633885.log",
+          "sha": "50ab0403b6d1a7c2430876a4107d4d01aa176c27",
+          "size": 12982
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160634202.log",
+          "sha": "af19fa871c75158b93b7b869e36d7bbab00fbc75",
+          "size": 337912
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/162160643980.log",
+          "sha": "8c70e80e1a90340fa99aae76afba7d9a9723fcdc",
+          "size": 12982
+        },
+        {
+          "path": "qualification/hz-r14-native-archive/pr-1897/RECEIPT.json",
+          "sha": "dc47e6052b0d905d40b6821c66a0013dd26e6394",
+          "size": 3278
+        }
+      ]
+    },
+    {
+      "id": "HZ-R15",
+      "source": "784c6da80f9b64c38fd1db601579f6a05e1059c4",
+      "archiveCommit": "bbee1f1276159807d65e6462ec4c9d4c8feffca4",
+      "receipt": "qualification/hz-r15-cross-service-archive/pr-1898/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426227655/RECEIPT.json",
+          "sha": "094681e7bf5755e061196b3761c0ca2163003b2d",
+          "size": 372
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426227655/SHA256SUMS",
+          "sha": "e36d4c09531b5d753e892d17930869789fecf693",
+          "size": 577
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426227655/original.zip",
+          "sha": "9999ac0193a79ddd84564b101f9cf3e3db99dd96",
+          "size": 10521691
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426642699/RECEIPT.json",
+          "sha": "3f7fa4eb1f2c428da8ab288b2b4543c0b050195b",
+          "size": 336
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426642699/SHA256SUMS",
+          "sha": "41f7bc25d51fa600bbfe8653873bee91d30b3bf5",
+          "size": 423
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52426642699/original.zip",
+          "sha": "b13e550efeb001119e97a1e6df53d1fab1b664d0",
+          "size": 10520296
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52427377550/RECEIPT.json",
+          "sha": "792159a39415b18472189021175677e11d2a6e16",
+          "size": 310
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52427377550/SHA256SUMS",
+          "sha": "e02f800941ce26f615e9b6d52a1eb1d7edf4c08a",
+          "size": 397
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52427377550/original.zip",
+          "sha": "4bb7f1773ddcf0e56012caa3e9617bda1bac2881",
+          "size": 10524002
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52428222583/RECEIPT.json",
+          "sha": "a357c414cc1e9ded4cf5dff9433c1f033e000268",
+          "size": 271
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52428222583/SHA256SUMS",
+          "sha": "8305c314763298e5d404c821ee7bbfd762b7e8d3",
+          "size": 240
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/52428222583/original.zip",
+          "sha": "92864b6722d9ba3820bb6ebf8bfa551fcdbdfd21",
+          "size": 1041
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/INTEGRATION.json",
+          "sha": "ae9d760daf1bb98dc02e600d168afef2d5e56c2b",
+          "size": 6991
+        },
+        {
+          "path": "qualification/hz-r15-cross-service-archive/pr-1898/RECEIPT.json",
+          "sha": "441ee8d8891da0d166d6c441886951203a583223",
+          "size": 3322
+        }
+      ]
+    },
+    {
+      "id": "HZ-R16",
+      "source": "d760b692cdf2f29219d99c3315fd828833021f56",
+      "archiveCommit": "9558c15ccb1836198c6dc7953e5e62e488f28522",
+      "receipt": "qualification/hz-r16-website-archive/pr-1899/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r16-website-archive/52433392115/RECEIPT.json",
+          "sha": "383341d0b178b0b2393cff66b87ca13ca5519cc2",
+          "size": 326
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52433392115/SHA256SUMS",
+          "sha": "28c809ad3ea1563da920766d25cb540f27478d2a",
+          "size": 472
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52433392115/original.zip",
+          "sha": "59e3915a8e54c19a125362c5f9e3f44372fd66b4",
+          "size": 10525836
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434169949/RECEIPT.json",
+          "sha": "47d0529f19c62c302444559928fd1c150152710f",
+          "size": 335
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434169949/SHA256SUMS",
+          "sha": "8116ac2231f4153b12f3d6c4efb515867b8e98fe",
+          "size": 481
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434169949/original.zip",
+          "sha": "3ef7b8edc2e22eefe2e361f0d8b9f4bec7971816",
+          "size": 10525753
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434531228/RECEIPT.json",
+          "sha": "dc5d9c10d8692141f43aa95733f5e998caa84579",
+          "size": 291
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434531228/SHA256SUMS",
+          "sha": "60dcade34e71b648ee55784bec672f974ec69617",
+          "size": 319
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434531228/original.zip",
+          "sha": "f2897a4a178bd9b259f4453967c8f7f71ed8c7e8",
+          "size": 10520219
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434818244/RECEIPT.json",
+          "sha": "892b4012d9879b952a2d3fc7172ef5a40aba3f02",
+          "size": 298
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434818244/SHA256SUMS",
+          "sha": "107ad186708a69ac905ee3b9001737b689a734a9",
+          "size": 326
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/52434818244/original.zip",
+          "sha": "97d03bbb9b9f5ed7aee2520a8e4bdefadb0c5af0",
+          "size": 6200
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/INTEGRATION.json",
+          "sha": "a3b9d261b0488faf7ffe74885b618a5ece3369ac",
+          "size": 6330
+        },
+        {
+          "path": "qualification/hz-r16-website-archive/pr-1899/RECEIPT.json",
+          "sha": "f8eaf5088327fa1cb564081aaef1a790964f0b64",
+          "size": 3207
+        }
+      ]
+    },
+    {
+      "id": "HZ-R17",
+      "source": "d352451b3f825ce0820aacaaf69969997ef313f7",
+      "archiveCommit": "f3b076791614576514e5c1c649ccd4ba0c69aebc",
+      "receipt": "qualification/hz-r17-security-archive/pr-1901/RECEIPT.json",
+      "files": [
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18109039275/RECEIPT.json",
+          "sha": "e298fe68875c135de90537b16b657e37111c5dff",
+          "size": 375
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18109039275/SHA256SUMS",
+          "sha": "7b8e39841fcad2829ae831d9475098b833264c1a",
+          "size": 315
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18109039275/original.zip",
+          "sha": "f96da3dd2099c7a795d959c341f94c577b1de193",
+          "size": 4937
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110482788/RECEIPT.json",
+          "sha": "cfe8b6d5ea1fd0163e84c084fbd93e79c4aea492",
+          "size": 818
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110482788/SHA256SUMS",
+          "sha": "57c8fd353a58129d3ab249a5c3f6c05c85f21084",
+          "size": 1584
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110482788/original.zip",
+          "sha": "7424e366b241effa7b6672e841b31bac189b1d93",
+          "size": 10572354
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110516595/RECEIPT.json",
+          "sha": "3ee421c2e66c809fbf0e3d07f97c4b557ed3dcb7",
+          "size": 475
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110516595/SHA256SUMS",
+          "sha": "997a08d8cc2e23234cee6f72dea9b33b9befe8cc",
+          "size": 651
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439096001/18110516595/original.zip",
+          "sha": "f546d2912f893bb84a6d89012dd88bf1881e1f7c",
+          "size": 10533658
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439184873/18111015365/RECEIPT.json",
+          "sha": "1833c9c7acaca6de4f0edae1368b1fc17751284f",
+          "size": 491
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439184873/18111015365/SHA256SUMS",
+          "sha": "d8659624fe5f52264906a01a001cf2c606707c60",
+          "size": 682
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439184873/18111015365/original.zip",
+          "sha": "93338a3122bd8149fc2f36d6866af8e06381717c",
+          "size": 50850
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439575804/18110975809/RECEIPT.json",
+          "sha": "5a1e9efdc56b37126f9aaf4f2bb7cc43bc1d3793",
+          "size": 366
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439575804/18110975809/SHA256SUMS",
+          "sha": "63d495089f1a2f6a77a2fd5a0260feeccf563938",
+          "size": 252
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439575804/18110975809/original.zip",
+          "sha": "cdcdaca46ccbaa3ccb56b52d9d619bbaca318c9d",
+          "size": 793
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439803509/18110566789/RECEIPT.json",
+          "sha": "5a474b08ef65e671f9915e66fa12c0197f21339e",
+          "size": 379
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439803509/18110566789/SHA256SUMS",
+          "sha": "649c1a75b844ae68b89d4da2cc2d9a76bd3c5ad1",
+          "size": 319
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439803509/18110566789/original.zip",
+          "sha": "a5b936f920b5466b3a0a9e3036a06adc45563fce",
+          "size": 10526457
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439920577/18111415372/RECEIPT.json",
+          "sha": "4f1aa1aed783ebf6ea0839c6d40e636b9523df07",
+          "size": 546
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439920577/18111415372/SHA256SUMS",
+          "sha": "6817031d5045afc4a5377118b463457aa7f6e16b",
+          "size": 859
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52439920577/18111415372/original.zip",
+          "sha": "557318e66e30ca6a684d8bce8f00f51d65c4a790",
+          "size": 24461
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52440061958/18110048622/RECEIPT.json",
+          "sha": "7df4202941df58658d1c23a4fdb573afaad17a2c",
+          "size": 379
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52440061958/18110048622/SHA256SUMS",
+          "sha": "f965ee9b6c92f212a3562291862e1fc19bff37af",
+          "size": 319
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/52440061958/18110048622/original.zip",
+          "sha": "2e1f016684f3a02d6f0bb2983ac96230b349a021",
+          "size": 10526508
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/INTEGRATION.json",
+          "sha": "17bc8e215904ad53f10cea31fe7a3c632d74cdf3",
+          "size": 13057
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/SOURCE-PINS.json",
+          "sha": "2b22eaa9ee3e23f1d18b8f6c686fe3ef9fcbb50c",
+          "size": 2823
+        },
+        {
+          "path": "qualification/hz-r17-security-archive/pr-1901/RECEIPT.json",
+          "sha": "955f5dfa3848f88eaf63dd913ac5865af720c2b0",
+          "size": 7574
+        }
+      ]
+    },
+    {
+      "id": "HZ-R09",
+      "source": "51553fafee9da86730768e703db4cc21f6e47d6b",
+      "archiveCommit": "500eda36e876a6c59e7968d02c8079880726fbc0",
+      "files": [
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/SHA256SUMS",
+          "sha": "3c46796b9ebb7a62196a1d0a1fbd6c86709e410d",
+          "size": 79
+        },
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/original.zip",
+          "sha": "8b1de63800c63e65f466c31182d836f86206ffe3",
+          "size": 4783
+        },
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/summary.json",
+          "sha": "90ec674cdbebaba9a7346baccc3e7383abde0506",
+          "size": 345
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/SHA256SUMS",
+          "sha": "cca0b331b8a892109b93fd11e259e0d57e213aa3",
+          "size": 79
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/original.zip",
+          "sha": "e75eb54a1f33850c07639234ec37d72804cb53bc",
+          "size": 5423
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/summary.json",
+          "sha": "cad75fd06a4fa756162c97b3a071376cb780e3b1",
+          "size": 345
+        }
+      ]
+    }
+  ]
+}

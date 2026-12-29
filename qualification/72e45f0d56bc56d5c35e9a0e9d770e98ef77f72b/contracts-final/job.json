@@ -1,0 +1,124 @@
+{
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161360855182",
+  "completed_at": "2026-12-27T22:35:16Z",
+  "conclusion": "success",
+  "created_at": "2026-12-27T22:33:18Z",
+  "head_branch": "qualification/hz-r03-rights",
+  "head_sha": "67aa652a8fbd6c6df1b84833e3f84a085c582a8a",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52181820427/job/161360855182",
+  "id": 161360855182,
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "name": "rights-contracts",
+  "node_id": "CR_kwDOUDQ1jc8AAAAlkdtAjg",
+  "run_attempt": 1,
+  "run_id": 52181820427,
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52181820427",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions",
+  "runner_id": 1000220611,
+  "runner_name": "GitHub Actions 1000220611",
+  "started_at": "2026-12-27T22:33:20Z",
+  "status": "completed",
+  "steps": [
+    {
+      "completed_at": "2026-12-27T22:33:21Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-27T22:33:20Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:33:25Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-27T22:33:22Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:33:28Z",
+      "conclusion": "success",
+      "name": "Run foundry-rs/foundry-toolchain@v1",
+      "number": 3,
+      "started_at": "2026-12-27T22:33:25Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:33:28Z",
+      "conclusion": "success",
+      "name": "Assemble exact Creative import closure",
+      "number": 4,
+      "started_at": "2026-12-27T22:33:28Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:34:23Z",
+      "conclusion": "success",
+      "name": "Creative rights, distribution, consent and affected deployment tests",
+      "number": 5,
+      "started_at": "2026-12-27T22:33:28Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:13Z",
+      "conclusion": "success",
+      "name": "Legacy Decision 10 fixture integration",
+      "number": 6,
+      "started_at": "2026-12-27T22:34:23Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:13Z",
+      "conclusion": "success",
+      "name": "Retained rights and provenance policy verifiers",
+      "number": 7,
+      "started_at": "2026-12-27T22:35:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:13Z",
+      "conclusion": "success",
+      "name": "Seal contract evidence",
+      "number": 8,
+      "started_at": "2026-12-27T22:35:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:14Z",
+      "conclusion": "success",
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "number": 9,
+      "started_at": "2026-12-27T22:35:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:14Z",
+      "conclusion": "success",
+      "name": "Post Run foundry-rs/foundry-toolchain@v1",
+      "number": 17,
+      "started_at": "2026-12-27T22:35:14Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:15Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 18,
+      "started_at": "2026-12-27T22:35:14Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:35:15Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 19,
+      "started_at": "2026-12-27T22:35:15Z",
+      "status": "completed"
+    }
+  ],
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161360855182",
+  "workflow_name": "HZ-R03 final authority boundary qualification"
+}

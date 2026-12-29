@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18004813292/zip",
+  "created_at": "2026-12-27T22:33:13Z",
+  "digest": "sha256:bbccc91cbc899e8b0729c147a76b8b4063b3ea814cadf88e65d3223946309292",
+  "expired": false,
+  "expires_at": "2027-01-03T22:30:48Z",
+  "id": 18004813292,
+  "name": "hz-r03-contract-rights-corrected",
+  "node_id": "MDg6QXJ0aWZhY3QxODAwNDgxMzI5Mg==",
+  "size_in_bytes": 9644,
+  "updated_at": "2026-12-27T22:33:13Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18004813292",
+  "workflow_run": {
+    "head_branch": "qualification/hz-r03-rights",
+    "head_repository_id": 1345598861,
+    "head_sha": "c8d097490feebc1b54ef3f091696673dec7d350b",
+    "id": 52181521520,
+    "repository_id": 1345598861
+  }
+}

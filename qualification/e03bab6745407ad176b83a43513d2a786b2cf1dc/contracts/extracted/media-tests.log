@@ -1,0 +1,239 @@
+Compiling 35 files with Solc 0.8.24
+Solc 0.8.24 finished in 36.61s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:31:9:
+   |
+31 |         CreatorProfile420 storage profile = _requireProfile(id);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+   |
+63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:41:9:
+   |
+41 |         CreatorProfile420 storage profile = _requireProfile(id);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+   |
+63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:48:9:
+   |
+48 |         CreatorProfile420 storage profile = _requireProfile(CreatorId.unwrap(creatorId));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+   |
+63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:59:9:
+   |
+59 |         CreatorProfile420 storage profile = _profiles[CreatorId.unwrap(creatorId)];
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+   |
+63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:68:65:
+   |
+68 |     function _requireProfile(uint256 id) internal view returns (CreatorProfile420 storage profile) {
+   |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:5:
+   |
+63 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/music/WorkRegistry420.sol:84:9:
+   |
+84 |         Work420 storage work = _requireWork(id);
+   |         ^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/music/WorkRegistry420.sol:111:5:
+    |
+111 |     function work(WorkId workId) external view returns (Work420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/music/WorkRegistry420.sol:96:9:
+   |
+96 |         Work420 storage work = _requireWork(WorkId.unwrap(workId));
+   |         ^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/music/WorkRegistry420.sol:111:5:
+    |
+111 |     function work(WorkId workId) external view returns (Work420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/rights/ContributorRegistry420.sol:77:9:
+   |
+77 |         Credit storage credit = _credits[creditId];
+   |         ^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/rights/ContributorRegistry420.sol:96:5:
+   |
+96 |     function credit(bytes32 creditId) external view returns (Credit memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/creative/rights/LicenseRegistry420.sol:113:9:
+    |
+113 |         LicenseOffer storage offer = _offers[offerId];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/rights/LicenseRegistry420.sol:195:5:
+    |
+195 |     function offer(uint256 offerId) external view returns (LicenseOffer memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/economics/RoyaltyScheduleRegistry420.sol:17:9:
+   |
+17 |         RoyaltySchedule420 calldata schedule
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/economics/RoyaltyScheduleRegistry420.sol:30:5:
+   |
+30 |     function schedule(
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/economics/RoyaltyVault420.sol:39:9:
+   |
+39 |         PoolState storage pool = _pools[assetKey];
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/economics/RoyaltyVault420.sol:94:5:
+   |
+94 |     function pool(bytes32 assetKey) external view returns (PoolState memory) { return _pools[assetKey]; }
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/media/MediaManifestRegistry420.sol:79:9:
+   |
+79 |         uint64 revision = _current[rawRecordingId].revision + 1;
+   |         ^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/media/MediaManifestRegistry420.sol:113:5:
+    |
+113 |     function revision(RecordingId recordingId, uint64 revision_) external view returns (MediaManifest420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/creative/media/StorageSourceRegistry420.sol:107:9:
+    |
+107 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+    |
+172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/creative/media/StorageSourceRegistry420.sol:117:9:
+    |
+117 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+    |
+172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/creative/media/StorageSourceRegistry420.sol:134:9:
+    |
+134 |         StorageSource420 storage source = _requireSource(recordingId, sourceId);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/media/StorageSourceRegistry420.sol:172:5:
+    |
+172 |     function source(RecordingId recordingId, uint64 sourceId) external view returns (StorageSource420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/PlaybackResolver420.t.sol:172:5:
+    |
+172 |     function testZeroRecordingIdFailsClosed() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 7 tests for test/CatalogMetadataRegistry420.t.sol:CatalogMetadataRegistry420Test
+[PASS] testCreatorCanPublishVersionedPresentationMetadata() (gas: 71974)
+[PASS] testCreatorCanPublishVersionedReleasePresentation() (gas: 123215)
+[PASS] testCreatorPresentationRequiresCanonicalManifest() (gas: 14409)
+[PASS] testReleasePresentationRequiresCanonicalManifest() (gas: 19649)
+[PASS] testUnauthorizedAccountCannotMutateCreatorPresentation() (gas: 14326)
+[PASS] testUnauthorizedAccountCannotMutateReleasePresentation() (gas: 19671)
+[PASS] testUnknownReleaseCannotReceiveOrReturnMetadata() (gas: 20643)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 669.11µs (311.83µs CPU time)
+
+Ran 1 test for test/CreativeRegistryDeployment420.t.sol:CreativeRegistryTimelock420Test
+[PASS] testRealTimelockDelayAndAuthority() (gas: 1800787)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 337.02µs (225.88µs CPU time)
+
+Ran 9 tests for test/CatalogRegistry420.t.sol:CatalogRegistry420Test
+[PASS] testCreatorBuildsAndPublishesOrderedRelease() (gas: 272950)
+[PASS] testDistributionAuthorizationRecheckedAtPublicationAndRead() (gas: 255960)
+[PASS] testDraftTrackCanBeRemovedWithoutReorderingRemainingTracks() (gas: 225686)
+[PASS] testDuplicateTrackIsRejected() (gas: 198438)
+[PASS] testOnlyActiveRecordingsCanEnterCatalog() (gas: 126084)
+[PASS] testPublishRevalidatesRecordingStatus() (gas: 205805)
+[PASS] testPublishedReleaseCanBeWithdrawnButNotRepublished() (gas: 214110)
+[PASS] testPublishedReleaseIsCatalogImmutable() (gas: 210056)
+[PASS] testUnauthorizedAccountCannotMutateCatalog() (gas: 114867)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 1.30ms (981.78µs CPU time)
+
+Ran 6 tests for test/PlaybackResolver420.t.sol:PlaybackResolver420Test
+[PASS] testAllowsDegradedFallbackSource() (gas: 194557)
+[PASS] testLegacyResolutionAndWithdrawnReleaseRejected() (gas: 13653)
+[PASS] testRejectsSourceWhoseContentDoesNotMatchCanonicalMaster() (gas: 193088)
+[PASS] testRejectsUnavailableSourceEvenIfRegistryReturnsIt() (gas: 193171)
+[PASS] testResolvesCanonicalRecordingToBestPlayableSource() (gas: 194853)
+[PASS] testZeroRecordingIdFailsClosed() (gas: 6103)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 425.80µs (274.91µs CPU time)
+
+Ran 7 tests for test/StorageSourceRegistry420.t.sol:StorageSourceRegistry420Test
+[PASS] testCreatorAddsReplicaAndResolverPrefersLowestPriority() (gas: 341589)
+[PASS] testInactiveRecordingFailsClosed() (gas: 17718)
+[PASS] testMigrationRetiresOldSourceWithoutChangingRecordingIdentity() (gas: 340059)
+[PASS] testRejectWrongContentAndPreferHealthyReplica() (gas: 366769)
+[PASS] testRetiredSourceCannotBeReactivated() (gas: 338809)
+[PASS] testUnauthorizedAccountCannotManageSources() (gas: 22728)
+[PASS] testUnavailablePrimaryFallsBackToReplica() (gas: 346947)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.02ms (788.41µs CPU time)
+
+Ran 5 tests for test/MediaManifestRegistry420.t.sol:MediaManifestRegistry420Test
+[PASS] testAuthorizedCreatorPublishesVersionedManifest() (gas: 445915)
+[PASS] testEmptyRequiredFieldsFailClosed() (gas: 22699)
+[PASS] testInactiveRecordingCannotPublish() (gas: 17828)
+[PASS] testUnauthorizedAccountCannotPublish() (gas: 22648)
+[PASS] testWrongMasterRejected() (gas: 25470)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 499.33µs (272.92µs CPU time)
+
+Ran 7 tests for test/PlaybackAccounting420.t.sol:PlaybackAccounting420Test
+[PASS] testAuthorizedSubmitterBatchesAndAggregatesPlayback() (gas: 411900)
+[PASS] testBatchAndSourceEventReplayRejected() (gas: 429285)
+[PASS] testFraudulentDurationAndConcurrentSessionRejected() (gas: 245374)
+[PASS] testGovernanceControlsSubmittersAndAttestors() (gas: 257356)
+[PASS] testUnauthorizedAndLegacyAggregateRejected() (gas: 22039)
+[PASS] testWithdrawalAfterCompletionBlocksBatch() (gas: 250524)
+[PASS] testWithdrawnReleaseTerminatesQualification() (gas: 242049)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 2.43ms (1.16ms CPU time)
+
+Ran 7 test suites in 7.25ms (6.68ms CPU time): 42 tests passed, 0 failed, 0 skipped (42 total tests)

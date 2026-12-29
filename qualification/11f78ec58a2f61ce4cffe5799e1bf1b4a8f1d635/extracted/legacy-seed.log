@@ -1,0 +1,132 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 44.69s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:31:9:
+   |
+31 |         CreatorProfile420 storage profile = _requireProfile(id);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:58:5:
+   |
+58 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:41:9:
+   |
+41 |         CreatorProfile420 storage profile = _requireProfile(id);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:58:5:
+   |
+58 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:48:9:
+   |
+48 |         CreatorProfile420 storage profile = _requireProfile(CreatorId.unwrap(creatorId));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:58:5:
+   |
+58 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:54:9:
+   |
+54 |         CreatorProfile420 storage profile = _profiles[CreatorId.unwrap(creatorId)];
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:58:5:
+   |
+58 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/core/CreatorProfileRegistry420.sol:63:65:
+   |
+63 |     function _requireProfile(uint256 id) internal view returns (CreatorProfile420 storage profile) {
+   |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/core/CreatorProfileRegistry420.sol:58:5:
+   |
+58 |     function profile(CreatorId creatorId) external view returns (CreatorProfile420 memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/music/WorkRegistry420.sol:79:9:
+   |
+79 |         Work420 storage work = _requireWork(id);
+   |         ^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/music/WorkRegistry420.sol:105:5:
+    |
+105 |     function work(WorkId workId) external view returns (Work420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/music/WorkRegistry420.sol:91:9:
+   |
+91 |         Work420 storage work = _requireWork(WorkId.unwrap(workId));
+   |         ^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/music/WorkRegistry420.sol:105:5:
+    |
+105 |     function work(WorkId workId) external view returns (Work420 memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/rights/ContributorRegistry420.sol:75:9:
+   |
+75 |         Credit storage credit = _credits[creditId];
+   |         ^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/rights/ContributorRegistry420.sol:84:5:
+   |
+84 |     function credit(bytes32 creditId) external view returns (Credit memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/creative/rights/LicenseRegistry420.sol:101:9:
+    |
+101 |         LicenseOffer storage offer = _offers[offerId];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/creative/rights/LicenseRegistry420.sol:155:5:
+    |
+155 |     function offer(uint256 offerId) external view returns (LicenseOffer memory) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/economics/RoyaltyScheduleRegistry420.sol:17:9:
+   |
+17 |         RoyaltySchedule420 calldata schedule
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/economics/RoyaltyScheduleRegistry420.sol:30:5:
+   |
+30 |     function schedule(
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+  --> src/creative/economics/RoyaltyVault420.sol:39:9:
+   |
+39 |         PoolState storage pool = _pools[assetKey];
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> src/creative/economics/RoyaltyVault420.sol:94:5:
+   |
+94 |     function pool(bytes32 assetKey) external view returns (PoolState memory) { return _pools[assetKey]; }
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Script ran successfully.
+Gas used: 13944891
+
+== Return ==
+kernel: struct Decision10DeploySeed420.Kernel Kernel({ protocol: 0xD03375355D796A24fa6DA0A085108F855189462a, profiles: 0xB3ED8cA8d8359571E2160b53805D3061A9bE2dE9, works: 0x56a4e04a62b024d0d4937aE9365c21C7b7939Ce1, recordings: 0x0acB4ad662DB897133D05e70643e52DdE70F6Fcd, contributors: 0x5F2b7AF345f35d987EF7919CBa4140A04c04bc70, rights: 0x9b9a18A5a3502B51C2fe8FF7E8051d7494Acf7DF, authorization: 0x781F3b64763609E95E6A52BCD0A0fa21210d4986, licenses: 0xae21A07Aa5B89C6478187AA395a14EA7d41fb92a, schedules: 0x47Fe8BcB95ad37DaaF8f9410370f92074616b77A, vault: 0x1FDBe1cE8F1A9085954dF8a0f02862b5B52379bc, router: 0xD15A09c2124010534162022FAeFa6B57edEB3E7F })
+accounts: struct Decision10DeploySeed420.Accounts Accounts({ deployer: 0x07A2C071AA7B0C9FB1945De63b515BAC018D3212, alice: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, bob: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, carol: 0x0F89F1868aF3b14a5eca86ed9a5404A742a11454, producer: 0x6E9972213BF459853FA33E28Ab7219e9157C8d02, remixer: 0xBa5359FaC9736E687C39D9613de3E8fa6C7af1ce })
+creators: struct Decision10DeploySeed420.Creators Creators({ alice: 1, bob: 2, carol: 3, producer: 4, remixer: 5 })
+fixture: struct Decision10DeploySeed420.Fixture Fixture({ workId: 1, originalId: 1, remixId: 2, remixLicenseId: 1, remixOfferId: 1, rightsTransferId: 1, aliceWorkCreditId: 0x941d111a683a095b42956a6bed43853c4c295feba1b741fb424dd0a0626020b6, bobWorkCreditId: 0x99d6c48f3580e8123f05d92ac8f04d4cd13e6cc076e59e285c7f860cb9593ccd, aliceRecordingCreditId: 0x2e20d8d843a743f9b3be5419d963af6bd2b2cdd7172656ef6dc3072612aca734, producerRecordingCreditId: 0xabe9e480e8b6910970229344fb499f473713488deb7c4217cb8f271b3f72db7c, originalInitialSettlementId: 0x5050e3b8d41d40c15044cdb73a7bbbe9f29ff66d5e833732ad8ae42c471f75b1, remixLicenseSettlementId: 0x5fb8becf42adde8c27b631bce9042fb63faf7b4aaf6e5f00d89034a5388096e4, remixSettlementId: 0x90ac96578e0bf14bdd6c1fcd476a3860f690b9c1e7399963d9cf8cf54f0f72da, originalPostTransferSettlementId: 0x99b82e69ad704a13d6f335ec2ae1fceea857b6666009d18b1f35255e65879a8e })

@@ -1,0 +1,7 @@
+{
+  "baseline": "a071c4a301e40c8a0506c4b7e7d4d675aa18c842",
+  "verifiedBlobs": 236,
+  "verifiedEdges": 161,
+  "logicalInterfaces": 12,
+  "scope": "static correspondence; runtime/ABI compatibility not established"
+}

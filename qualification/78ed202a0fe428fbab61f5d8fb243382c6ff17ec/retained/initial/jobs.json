@@ -1,0 +1,153 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161398011458",
+      "completed_at": "2026-12-28T00:15:35Z",
+      "conclusion": "failure",
+      "created_at": "2026-12-28T00:13:54Z",
+      "head_branch": "qualification/hz-r05-economics",
+      "head_sha": "325b62843a78eda04e938d5c27935d1699ee3a8e",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52193347467/job/161398011458",
+      "id": 161398011458,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "contracts",
+      "node_id": "CR_kwDOUDQ1jc8AAAAllBI2Qg",
+      "run_attempt": 1,
+      "run_id": 52193347467,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52193347467",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220788,
+      "runner_name": "GitHub Actions 1000220788",
+      "started_at": "2026-12-28T00:13:56Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-28T00:13:58Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-28T00:13:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:14:12Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "started_at": "2026-12-28T00:13:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:14:20Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 3,
+          "started_at": "2026-12-28T00:14:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:14:22Z",
+          "conclusion": "success",
+          "name": "Run foundry-rs/foundry-toolchain@v1",
+          "number": 4,
+          "started_at": "2026-12-28T00:14:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:14:23Z",
+          "conclusion": "success",
+          "name": "Assemble exact economic contract import closure",
+          "number": 5,
+          "started_at": "2026-12-28T00:14:22Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:14:23Z",
+          "conclusion": "failure",
+          "name": "Qualify affected royalty and settlement contracts",
+          "number": 6,
+          "started_at": "2026-12-28T00:14:23Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:32Z",
+          "conclusion": "success",
+          "name": "Generate exact Decision 10 fixture",
+          "number": 7,
+          "started_at": "2026-12-28T00:14:23Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:32Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-node@v4",
+          "number": 8,
+          "started_at": "2026-12-28T00:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:32Z",
+          "conclusion": "skipped",
+          "name": "Actual PostgreSQL Creative projection qualification",
+          "number": 9,
+          "started_at": "2026-12-28T00:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:32Z",
+          "conclusion": "success",
+          "name": "Seal exact contract evidence",
+          "number": 10,
+          "started_at": "2026-12-28T00:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:33Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 11,
+          "started_at": "2026-12-28T00:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:33Z",
+          "conclusion": "skipped",
+          "name": "Post Run foundry-rs/foundry-toolchain@v1",
+          "number": 20,
+          "started_at": "2026-12-28T00:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:33Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 21,
+          "started_at": "2026-12-28T00:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:33Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 22,
+          "started_at": "2026-12-28T00:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T00:15:33Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-28T00:15:33Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161398011458",
+      "workflow_name": "HZ-R04 isolated royalty and settlement qualification"
+    }
+  ],
+  "total_count": 1
+}

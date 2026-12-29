@@ -1,0 +1,100 @@
+{
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161358984687",
+  "completed_at": "2026-12-27T22:28:35Z",
+  "conclusion": "success",
+  "created_at": "2026-12-27T22:28:19Z",
+  "head_branch": "qualification/hz-r03-rights",
+  "head_sha": "1eff3c667859a834b0f7ecc30f53847e68faffb9",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52181239375/job/161358984687",
+  "id": 161358984687,
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "name": "generation-consent",
+  "node_id": "CR_kwDOUDQ1jc8AAAAlkb617w",
+  "run_attempt": 1,
+  "run_id": 52181239375,
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52181239375",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions",
+  "runner_id": 1000220609,
+  "runner_name": "GitHub Actions 1000220609",
+  "started_at": "2026-12-27T22:28:21Z",
+  "status": "completed",
+  "steps": [
+    {
+      "completed_at": "2026-12-27T22:28:23Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-27T22:28:22Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:27Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-27T22:28:23Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:31Z",
+      "conclusion": "success",
+      "name": "Run actions/setup-node@v4",
+      "number": 3,
+      "started_at": "2026-12-27T22:28:27Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:32Z",
+      "conclusion": "success",
+      "name": "Exact generation rights and affected interfaces",
+      "number": 4,
+      "started_at": "2026-12-27T22:28:31Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:32Z",
+      "conclusion": "success",
+      "name": "Seal generation evidence",
+      "number": 5,
+      "started_at": "2026-12-27T22:28:32Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:34Z",
+      "conclusion": "success",
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "number": 6,
+      "started_at": "2026-12-27T22:28:32Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:34Z",
+      "conclusion": "success",
+      "name": "Post Run actions/setup-node@v4",
+      "number": 11,
+      "started_at": "2026-12-27T22:28:34Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:34Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 12,
+      "started_at": "2026-12-27T22:28:34Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:28:34Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 13,
+      "started_at": "2026-12-27T22:28:34Z",
+      "status": "completed"
+    }
+  ],
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161358984687",
+  "workflow_name": "HZ-R03 isolated Creative rights and generation consent qualification"
+}

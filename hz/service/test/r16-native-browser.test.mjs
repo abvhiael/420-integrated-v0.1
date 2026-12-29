@@ -150,7 +150,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   // Browser plays the actual received WAV. No native completion is recorded by
   // loading a blob, and server wall time and exact range delivery remain gates.
   await page.locator("#recordingPlayer").evaluate(a=>a.play());await page.waitForFunction(()=>document.querySelector("#playerStatus").textContent.includes("completion accepted"),{},{timeout:15000});
-  await page.locator("#accountDisconnect").click();assert.equal(await page.locator("#recordingPlayer").isHidden(),true);
+  await page.locator("#accountDisconnect").click();assert.equal(await page.locator("#recordingPlayer").isHidden(),true);console.log("R16 desktop native catalogue, rights, license, owner royalty and authorized playback assertions passed");
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   // Governance setup uses the real lifecycle and signed isolated authority; the
   // user nomination and vote below go through actual HTTP Wallet authorization.
@@ -172,9 +172,9 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   awardNow=voteStart;await change("ballot","ballot","OPEN");await change("season","season","VOTING_OPEN");
   await page.locator("#awardOpen").click();await page.waitForFunction(()=>document.querySelector("#awardChoice").value==="1");assert.equal(await page.locator("#awardChoice option").count(),2);
   page.on("dialog",d=>d.accept());await page.locator("#awardVote").click();await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("Vote receipt accepted"));
-  await page.locator("#awardVote").click();await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("VOTE_REPLAY"));
+  const duplicate=page.waitForResponse(r=>r.url().endsWith("/v1/awards/vote"));await page.locator("#awardVote").click();const rejected=await duplicate;assert.equal(rejected.status(),409);assert.equal((await rejected.json()).error,"VOTE_REPLAY");await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("VOTE_REPLAY"));
   awardNow=voteEnd+1;await change("ballot","ballot","CLOSED");await change("season","season","VOTING_CLOSED");await manage("finalize","ballot",{resultId:"result"});await change("season","season","FINALIZED");await change("season","season","ARCHIVED");
-  await page.locator("#awardArchive").click();await page.waitForFunction(()=>document.querySelector("#awardHistory").textContent.includes("Result result"));
+  await page.locator("#awardArchive").click();await page.waitForFunction(()=>document.querySelector("#awardHistory").textContent.includes("Result result"));console.log("R16 browser nomination, vote, duplicate denial and immutable award archive assertions passed");
   await page.locator("#accountDisconnect").click();
   assert.deepEqual(errors,[]);await context.close();await browser.close();browser=null;
   await finalize();assert.equal((await fetch(indexerOrigin+"/test/catchup",{method:"POST"})).status,204);await r1.reconcileCrossService({surfaces});

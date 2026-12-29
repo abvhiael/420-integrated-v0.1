@@ -16,7 +16,7 @@ const roleFor=(method,claim)=>{
 };
 export const awardMethods420=Object.freeze(["authorize","source","support","abuse","eligibility","funding","reserve","observePayment","submitPayment"]);
 export const awardRoles420=Object.freeze(["governance","creative","community","abuse","jury","identity","treasury","grants","pay"]);
-export function createAwardAuthority420(config,transport,publicKeys,{clock=Date.now}={}){
+export function createAwardAuthority420(config,transport,publicKeys,{clock=Date.now,nativeReader=null}={}){
  if(!publicKeys||Object.keys(publicKeys).length!==awardRoles420.length||!transport)reject();
  const keys=new Map();
  for(const role of awardRoles420){let key;try{key=createPublicKey(publicKeys[role])}catch{reject()}if(key.asymmetricKeyType!=="ed25519")reject();keys.set(role,key)}
@@ -26,6 +26,8 @@ export function createAwardAuthority420(config,transport,publicKeys,{clock=Date.
   const signed=await transport[method](Object.freeze(request)),p=signed?.payload;
   if(!p||p.schemaVersion!==1||p.method!==method||p.role!==role||p.chainId!==config.chainId||p.networkId!==config.networkId||p.serviceId!==config.serviceId||p.claimCommitment!==digest420(claim)||p.finality!=="FINALIZED"||!/^0x[0-9a-f]{64}$/.test(p.sourceCheckpoint??"")||/^0x0+$/.test(p.sourceCheckpoint)||!Number.isSafeInteger(p.issuedAt)||p.issuedAt<claim.at||p.issuedAt>clock()+1000||!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=clock()||p.expiresAt>claim.at+120000||!p.decision||typeof p.decision!=="object"||Array.isArray(p.decision)||typeof signed.signature!=="string"||! /^[A-Za-z0-9_-]{86}$/.test(signed.signature))reject();
   const signature=Buffer.from(signed.signature,"base64url");if(signature.length!==64||signature.toString("base64url")!==signed.signature||!verify(null,Buffer.from(canonicalJson420(p)),keys.get(role),signature))reject();
-  return Object.freeze({...structuredClone(p.decision),claimCommitment:p.claimCommitment,sourceCheckpoint:p.sourceCheckpoint,expiresAt:p.expiresAt,finality:p.finality,verified:true});
+  const decision=structuredClone(p.decision);
+  if(nativeReader)await nativeReader.verify(method,claim,decision,p.sourceCheckpoint);
+  return Object.freeze({...decision,claimCommitment:p.claimCommitment,sourceCheckpoint:p.sourceCheckpoint,expiresAt:p.expiresAt,finality:p.finality,verified:true});
  }]))); 
 }

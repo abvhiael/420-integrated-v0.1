@@ -156,10 +156,10 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
    let reservation=prizes.reserve.get(id);const schedule=prizes.schedules.get(r.scheduleId),result=d.get(d.results,r.resultId);
    if(!schedule||schedule.commitment!==r.scheduleCommitment||result.resultCommitment!==r.resultCommitment||r.transfers.some(t=>!ref(t.beneficiaryRef)))fail("COMMITMENT_DRIFT",503);
    if(!reservation){
-    const claim={reservationKey:digest420([schedule.commitment,result.resultCommitment]),sourceKind:r.sourceKind,sourceRef:r.sourceRef,currency:r.currency,amountMinor:r.totalMinor,scheduleCommitment:schedule.commitment,resultCommitment:result.resultCommitment,transfersCommitment:digest420(r.transfers)};
+    const claim={reservationKey:digest420([schedule.commitment,result.resultCommitment]),sourceKind:r.sourceKind,sourceRef:r.sourceRef,currency:r.currency,amountMinor:r.totalMinor,scheduleCommitment:schedule.commitment,resultCommitment:result.resultCommitment,transfersCommitment:digest420(r.transfers),transfers:clone(r.transfers)};
     const verified=await decision("reserve",claim);
     if(verified.reserved!==true||verified.atomicIdempotency!==true||!ref(verified.reservationRef))fail("FUNDING_NOT_RESERVED",503);
-    reservation={...claim,reservationRef:verified.reservationRef};prizes.reserve.set(id,reservation);
+    reservation={...claim,reservationRef:verified.reservationRef,...(verified.nativeBindings?{nativeBindings:clone(verified.nativeBindings)}:{})};prizes.reserve.set(id,reservation);
     // Persist the canonical reservation before initiating any Pay effect.
     r.status="RESERVED";return prizes.publicAccounting(id);
    }
@@ -168,7 +168,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
    for(const t of r.transfers){
     if(done.get(t.transferKey)?.status==="SETTLED")continue;
     if(t.amountMinor===0){done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:0,status:"SETTLED"});continue}
-    const claim={transferKey:t.transferKey,recipient:t.recipient,beneficiaryRef:t.beneficiaryRef,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceKind:r.sourceKind,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment};
+    const claim={transferKey:t.transferKey,recipient:t.recipient,beneficiaryRef:t.beneficiaryRef,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceKind:r.sourceKind,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment,scheduleCommitment:r.scheduleCommitment,...(reservation.nativeBindings?{nativeBinding:clone(reservation.nativeBindings.find(x=>x.transferKey===t.transferKey))}:{})};
     let receipt=await decision("observePayment",claim);
     if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     if(receipt.status==="ABSENT"){
@@ -181,7 +181,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
      receipt=await decision("observePayment",claim);
      if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     }
-    if(receipt.status==="CONFIRMED"&&ref(receipt.paymentRef)&&receipt.transferCommitment===digest420(claim))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"SETTLED",confirmationRef:receipt.paymentRef});
+    if(receipt.status==="CONFIRMED"&&ref(receipt.paymentRef)&&receipt.transferCommitment===digest420(claim))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"SETTLED",confirmationRef:receipt.paymentRef,...(reservation.nativeBindings?{nativeReceipt:{transactionHash:receipt.transactionHash,sourceCheckpoint:receipt.sourceCheckpoint}}:{})});
     else if(["PENDING","ABSENT","FAILED"].includes(receipt.status))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:receipt.status});
     else fail("PAYMENT_UNVERIFIED",503);
    }

@@ -645,11 +645,13 @@ export async function backupRuntime420({pool,config,key}){
   if(bytes.length>backupLimit)fail(503,"CAPACITY_EXCEEDED");return Buffer.concat([backupMagic,backupMac(key,bytes),bytes]);
  });
 }
-export async function restoreRuntime420({pool,config,key,backup}){
+export async function restoreRuntime420({pool,config,key,backup,expectedSha256,minimumRevision}){
  const ns=runtimeNamespace(config),crypt=codec(key,ns);
  if(!Buffer.isBuffer(backup)||backup.length<=40||backup.length>backupLimit+40||!backup.subarray(0,8).equals(backupMagic)||!timingSafeEqual(backup.subarray(8,40),backupMac(key,backup.subarray(40))))fail(503,"INTEGRITY_MISMATCH");
+ if(expectedSha256!==undefined&&(!hex64(expectedSha256)||sha256(backup)!==expectedSha256))fail(409,"RESTORE_CHECKPOINT_MISMATCH");
  let b;try{b=deserialize(backup.subarray(40))}catch{fail(503,"INTEGRITY_MISMATCH")}
  if(b?.layout!==2||b.namespace!==ns||!b.header||!Array.isArray(b.records)||!Array.isArray(b.receipts)||!Array.isArray(b.effects))fail(503,"INTEGRITY_MISMATCH");
+ if(minimumRevision!==undefined&&(!/^(0|[1-9][0-9]{0,18})$/.test(minimumRevision)||BigInt(b.header.revision)<BigInt(minimumRevision)))fail(409,"RESTORE_CHECKPOINT_MISMATCH");
  unpackRows(b.records,crypt,key,ns,crypt.open(b.header.payload,"state",String(b.header.revision)));
  const receipts=new Map();
  for(const r of b.receipts){

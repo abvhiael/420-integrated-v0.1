@@ -124,7 +124,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||!token(result.source)||!token(result.sourceVersion))throw failure(503,"DEPENDENCY_MISMATCH");
    const status={OK:200,ACCEPTED:202,PENDING:202,PARTIAL:200,REJECTED:403,FAILED:503}[result.status];
    return json(res,status,{...result,schemaVersion:1,requestId});
-  }catch(e){if(!res.headersSent)json(res,e.status??503,{schemaVersion:1,requestId,status:"FAILED",error:e.code??"DEPENDENCY_UNAVAILABLE",source:"420hz-host",sourceVersion:"1"});else res.destroy()}finally{if(held)inflight--;}
+  }catch(e){if(!res.headersSent)json(res,e.status??503,{schemaVersion:1,requestId,status:"FAILED",error:typeof e.code==="string"&&/^[A-Z][A-Z0-9_]{0,63}$/.test(e.code)&&e.status&&e.status<500?e.code:e.code==="CAPACITY_EXCEEDED"?"CAPACITY_EXCEEDED":"DEPENDENCY_UNAVAILABLE",source:"420hz-host",sourceVersion:"1"});else res.destroy()}finally{if(held)inflight--;}
  });
  server.maxConnections=128;server.setTimeout(30000,socket=>socket.destroy());
  server.requestTimeout=15000;server.headersTimeout=10000;server.keepAliveTimeout=5000;server.maxRequestsPerSocket=100;

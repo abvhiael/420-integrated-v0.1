@@ -7,7 +7,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F01 | critical | Loopback HTTP launcher disables authority-bearing writes | DT-R05 | OPEN |
 | DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 | OPEN |
 | DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | OPEN |
-| DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | OPEN |
+| DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | Native workflow readiness corrected and qualified; integration pending. Schema version 1 remains the public API schema, not SQLite migration version. |
 | DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | OPEN |
 | DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | OPEN |
 | DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | OPEN |
@@ -21,3 +21,9 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
 | DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |
 | DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | CLOSED — baseline and architecture reconciliation integrated; release remains disabled |
+| DT-F18 | critical | Registry dependency-key substitution and malformed snapshot types | DT-R02 | Corrected; 24 adapter/integration tests passed; integration pending |
+| DT-F19 | high | Wallet unsafe chain comparison and Media browser compatibility not bound to expected chain/network | DT-R02 | Corrected; Wallet and browser handshake regressions passed; integration pending |
+| DT-F20 | high | Live Media extension publication and owner graph/runtime code identities unresolved | DT-R03 / DT-R19 / DOOBTUBE-12 | Repository ABI graph reconciled; live deployment verification remains a release gate |
+| DT-F21 | critical | Secure Media idempotency replay lookup not scoped to verified actor | DT-R03 | Corrected and qualified cross-actor denial and same-principal refresh; integration pending |
+| DT-F22 | high | Media search query and subscription deletion did not match native owner routes; Search checkpoint chain not enforced | DT-R03 | Corrected and qualified through actual Go handler and native checkpoint tests; integration pending |
+| DT-F23 | critical | Canonical Media secure server deployment, external Registry issuer and owner transport endpoints not materialized | DT-R04 / DT-R05 / DT-R19 / DOOBTUBE-12 | Native client and consumer verification implemented; live owner materialization remains blocked by documented release prerequisites |

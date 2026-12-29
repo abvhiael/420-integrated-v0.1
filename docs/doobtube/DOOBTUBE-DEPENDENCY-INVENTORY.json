@@ -8,77 +8,88 @@
       "service_id": "420/service/protocol-registry/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Registry identity/version/freshness",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "PINNED_SIGNED_CONSUMER_OBSERVATION_VERIFIED"
     },
     {
       "name": "420Wallet",
       "service_id": "420/service/wallet/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "External signing/session",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "SIGNED_DISCOVERY_ONLY_AUTH_GATE_PENDING"
     },
     {
       "name": "420SmartAccounts",
       "service_id": "420/service/smart-accounts/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Scoped account execution",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "SIGNED_DISCOVERY_ONLY_AUTH_GATE_PENDING"
     },
     {
       "name": "420Media",
       "service_id": "420/service/media/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Canonical media/stream authority",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "NATIVE_HTTP_BEARER_AND_PUBLIC_READS_QUALIFIED"
     },
     {
       "name": "420Identity",
       "service_id": "420/service/identity/v1",
       "mode": "DIRECT_OPTIONAL",
       "authority": "Profile enrichment",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "SIGNED_DISCOVERY_ONLY_AUTH_GATE_PENDING"
     },
     {
       "name": "420Rights",
       "service_id": "420/service/rights/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Publication/provenance",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "OWNER_MEDIA_EVIDENCE_PATH_NO_STANDALONE_HTTP_CONTRACT_QUALIFIED"
     },
     {
       "name": "420Storage",
       "service_id": "420/service/resource-protocol/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Storage readiness",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "OWNER_MEDIA_EVIDENCE_PATH_NO_STANDALONE_HTTP_CONTRACT_QUALIFIED"
     },
     {
       "name": "420Search",
       "service_id": "420/service/search/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Derived public discovery",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "NATIVE_HTTP_CHECKPOINT_QUALIFIED"
     },
     {
       "name": "420Notifications",
       "service_id": "420/service/notifications/v1",
       "mode": "DIRECT_REQUIRED",
       "authority": "Subscription consent",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "MEDIA_NATIVE_SUBSCRIPTION_ROUTES"
     },
     {
       "name": "420Pay",
       "service_id": "420/service/pay/v1",
       "mode": "TRANSITIVE_MEDIA",
       "authority": "Media-owned settlement",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "MEDIA_TRANSITIVE_NO_DIRECT_CALL"
     },
     {
       "name": "420Compute",
       "service_id": "420/service/compute-market/v1",
       "mode": "TRANSITIVE_MEDIA",
       "authority": "Media-owned processing",
-      "native_live_binding": "UNQUALIFIED"
+      "native_live_binding": "UNQUALIFIED",
+      "repository_transport": "MEDIA_TRANSITIVE_NO_DIRECT_CALL"
     }
   ],
   "additional": [
@@ -100,5 +111,14 @@
     "420Verify",
     "420Explorer"
   ],
-  "contract_disposition": "No DoobTube-owned contract. Upstream ABI/address/event inventory belongs to DT-R02."
+  "contract_disposition": "No DoobTube-owned contract. Upstream ABI/address/event inventory belongs to DT-R02.",
+  "dt_r03": {
+    "qualified_source": "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77",
+    "transport": "doobtube/integrations/transport.py",
+    "discovery": "doobtube/integrations/discovery.py",
+    "native_clients": "doobtube/integrations/native.py",
+    "native_runtime": "doobtube/ops/server.py",
+    "live": false,
+    "acceptance": "docs/doobtube/DT-R03-ACCEPTANCE.json"
+  }
 }

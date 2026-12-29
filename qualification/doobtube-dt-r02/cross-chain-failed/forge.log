@@ -1,0 +1,18 @@
+Compiling 32 files with Solc 0.8.24
+Solc 0.8.24 finished in 7.34s
+Compiler run successful!
+
+Ran 1 test for test/authority-cross-chain.t.sol:DoobTubeCrossChainAuthorityTest
+[FAIL: ValidationFailed()] testDoobTubeCrossChainSignedOperationDenied() (gas: 201802)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.11ms (469.00µs CPU time)
+
+Ran 1 test suite in 4.40ms (1.11ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/authority-cross-chain.t.sol:DoobTubeCrossChainAuthorityTest
+[FAIL: ValidationFailed()] testDoobTubeCrossChainSignedOperationDenied() (gas: 201802)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

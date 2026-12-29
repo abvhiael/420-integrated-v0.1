@@ -1,0 +1,113 @@
+{
+  "schema": "doobtube-contract-authority-v1",
+  "baseline": "03197a1105e82b4d4d55ca80684caf6a366986b7",
+  "scope": "Source-level dependency candidates, not proof of live deployment or all runtime wiring",
+  "direct_app_contracts": [],
+  "media_service": "420/service/media/v1",
+  "registry_service_revision": "sequential uint32; separate from semantic version and API major",
+  "media_service_class": "extension requiring approved Registry ID; not Genesis canonical ServiceIds420",
+  "groups": {
+    "registry": [
+      "apps/ProtocolRegistry.sol",
+      "libraries/ServiceIds420.sol"
+    ],
+    "wallet": [
+      "accounts/SmartAccount420.sol",
+      "accounts/SmartAccountFactory420.sol",
+      "accounts/EntryPoint420.sol",
+      "system/CapabilityRegistry420.sol",
+      "apps/Identity420.sol"
+    ],
+    "media": [
+      "media/MediaCapabilityRegistry420.sol",
+      "media/MediaOperatorRegistry420.sol",
+      "media/MediaSLA420.sol",
+      "media/MediaStreamRegistry420.sol",
+      "media/MediaSettlement420.sol",
+      "media/MediaJobMarket420.sol",
+      "media/MediaPayComputeAdapter420.sol"
+    ],
+    "rights": [
+      "rights/RightsAuthorization420.sol",
+      "rights/RightsPolicyRegistry420.sol",
+      "rights/RightsAssetRegistry420.sol",
+      "rights/RightsClaimRegistry420.sol",
+      "rights/RightsLicenseRegistry420.sol",
+      "rights/RightsRouter420.sol"
+    ],
+    "storage": [
+      "resource/ResourceRouter420.sol",
+      "resource/StorageAgreementRegistry420.sol",
+      "resource/StorageObjectManifestRegistry420.sol",
+      "resource/StorageCommitmentRegistry420.sol",
+      "resource/StorageSettlementRegistry420.sol",
+      "resource/StorageProofRegistry420.sol",
+      "resource/StorageCapacityRegistry420.sol"
+    ],
+    "pay": [
+      "pay/PaymentRegistry420.sol",
+      "pay/PaymentRouter420.sol",
+      "pay/InvoiceRegistry420.sol",
+      "pay/SettlementRouter420.sol"
+    ],
+    "compute": [
+      "compute/ComputeRouter420.sol",
+      "compute/ComputeJobRegistry420.sol",
+      "compute/ComputeEscrowFunding420.sol",
+      "compute/ComputeMatch420.sol",
+      "compute/ComputeProviderRegistry420.sol",
+      "compute/ComputeVerifiedEntitlement420.sol",
+      "compute/ComputeAcceptedPriceMatch420.sol"
+    ],
+    "policy_only": [
+      "revenue/ApplicationRevenueRegistry420.sol",
+      "revenue/DevelopmentCompensationVault420.sol"
+    ]
+  },
+  "descriptors": [
+    "contracts/config/420registry-genesis.json",
+    "contracts/config/420wallet-genesis.json",
+    "contracts/config/genesis-canonical-addresses.json",
+    "contracts/config/genesis-address-namespace.json",
+    "contracts/config/system-addresses.json",
+    "contracts/config/420rights-genesis.json",
+    "contracts/config/rights/rights-audit-4-release-materialization.json",
+    "contracts/config/420resource-genesis.json",
+    "contracts/config/resource/resource-audit-8-deployment-package.json",
+    "contracts/config/pay/pay-audit-6-deployment-package.json",
+    "contracts/config/application-revenue-policy-v1.json",
+    "config/genesis-consumer-services.json",
+    "config/genesis-application-decision-2.json",
+    "docs/420-MEDIA-PHASE-1-DEPLOYMENT-GRAPH.md"
+  ],
+  "economic_scope": "No DoobTube revenue path authorized or implemented; 10% maximum applies only to eligible net retained protocol revenue, not gross receipts or provider/user obligations. Media/Pay/Compute retain own obligations.",
+  "live_addresses": "unverified; no DoobTube reservation",
+  "qualification": {
+    "original_source": "0252249ddd1848cd1991fbc1aa45319909552e4a",
+    "supplement_source": "08666697fe44f64e6ea3d7f2ac12556027bb3479",
+    "final_authority_source": "abd5a5addaea39140296ae26c79f102fd643395d",
+    "source_files": 175,
+    "abi_records": 243,
+    "functions": 2260,
+    "event_records": 374,
+    "primary_roots": 40,
+    "additional_descriptor_roots": 40,
+    "interface_pairs": 15,
+    "matched_functions": 44,
+    "compiled_abi": "qualification/doobtube-dt-r02/abi/compiled-abi.json",
+    "descriptor_abi": "qualification/doobtube-dt-r02/descriptor-abi/descriptor-abi.json",
+    "archive_receipt": "qualification/doobtube-dt-r02/RECEIPT.json",
+    "archive_commit": "d5613ea4a0efd4e66babcac437b9665da488adad"
+  },
+  "additional_descriptor_sources": [
+    "contracts/config/compute-market/cmp-1.2.9-testnet-deployment-evidence.json",
+    "contracts/config/compute-market/cmp-1.3.15-worker-release-candidate.json",
+    "contracts/config/compute-market/cmp-1.4.11-verifier-release-candidate.json",
+    "contracts/config/compute-market/cmp-1.5.12-release-candidate.json",
+    "wallet/deployment-inventory.json",
+    "contracts/config/accounts/genesis-account-decision-1.json",
+    "contracts/config/genesis-dapp-contract-map.json",
+    "docs/420-MEDIA-PAY-COMPUTE.md"
+  ],
+  "dynamic_graph_disposition": "All inventoried repository roots and deployment descriptor candidates are classified; live resolved addresses, bytecode, active extension publication, canonical graph and grants are not evidenced. A compiled candidate is not a deployed dependency."
+}

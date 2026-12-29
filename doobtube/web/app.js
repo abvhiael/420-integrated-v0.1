@@ -1,4 +1,4 @@
-import {validateRuntimeConfig,readiness,feature,IDS} from './core/config.js';
+import {validateRuntimeConfig,readiness,feature,IDS,validateMediaAuthority} from './core/config.js';
 import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
@@ -11,6 +11,7 @@ function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
 function requireWallet(){
+  if(state.config?.execution?.status?.startsWith("NONPRODUCTION"))throw Error("Authenticated mutation gateway unavailable.");
   const chain=state.config?.network?.chainId;
   if(!state.wallet)throw Error('Connect Wallet before this action.');
   if(!validNetwork(state.wallet,chain))throw Error('WRONG_NETWORK');
@@ -59,11 +60,10 @@ async function boot(){
     state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl});
     state.media=new MediaService({baseUrl:state.config.services.media.baseUrl});
     [state.compat,state.caps]=await Promise.all([state.media.compatibility(),state.media.capabilities()]);
-    if(state.compat.service_id!==IDS.media||state.compat.api_version!=='v1'||state.compat.compatibility_major!==1)throw Error('Media compatibility mismatch');
-    if(state.caps.service_id!==IDS.media)throw Error('Media capability service mismatch');
+    validateMediaAuthority(state.compat,state.caps,state.config.network);
     status('#global-status','Runtime resolved. Public viewing is available without Wallet connection.','success');
     await loadFeed();
-  }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;}
+  }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;state.compat=null;state.caps=null;}
   finally{renderRuntime();route();}
 }
 async function connect(){
@@ -86,12 +86,17 @@ async function loadFeed({append=false}={}){
   }catch(e){show('#feed-error',true);text('#feed-error',e.message||String(e));if(!append){state.feed=[];renderItems('#feed-grid',[]);}}
   finally{show('#feed-loading',false);}
 }
-async function search(event){
-  event.preventDefault();setChildren('#search-results',[]);status('#search-state','Searching qualified public projection…','pending');
-  if(!state.media)return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
+let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[];
+async function search(event,append=false){
+  event?.preventDefault();
+  if(!append){nativeSearchQuery=$('#search-query').value;nativeSearchCursor='';nativeSearchItems=[];setChildren('#search-results',[]);}
+  show('#search-more',false);status('#search-state','Searching qualified public projection…','pending');
+  if(!state.media||!feature(state.config,'search'))return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
   try{
-    const p=await state.media.search($('#search-query').value,{limit:24});const items=p.items||p.results||[];
-    renderItems('#search-results',items);status('#search-state',items.length?items.length+' public result(s).':'No public results.','success');
+    const p=await state.media.search(nativeSearchQuery,{limit:24,cursor:nativeSearchCursor});const items=p.items||p.results||[];
+    nativeSearchItems=append?[...nativeSearchItems,...items]:items;nativeSearchCursor=p.next_cursor||'';
+    renderItems('#search-results',nativeSearchItems);show('#search-more',!!nativeSearchCursor);
+    status('#search-state',nativeSearchItems.length+' public result(s)'+(nativeSearchCursor?' so far; more projection pages available.':'.'),'success');
   }catch(e){status('#search-state','Search service failure: '+(e.message||String(e)),'error');}
 }
 async function loadAsset(id){
@@ -132,7 +137,7 @@ async function subscribeCreator(){
   }catch(e){status('#subscriptions-state',e.message||String(e),'error');}
 }
 async function loadLibrary({append=false}={}){
-  if(!state.media){show('#library-empty',true);return;}
+  if(!state.media||!feature(state.config,'library')){show('#library-empty',true);return;}
   if(!state.wallet){show('#library-error',true);text('#library-error','Connect Wallet to view creator-authorized library state.');return;}
   show('#library-loading',true);show('#library-error',false);
   try{const p=await state.media.assets({cursor:append?state.assetCursor:'',limit:24});const items=p.items||[];state.assets=append?[...state.assets,...items]:items;state.assetCursor=p.next_cursor||'';renderItems('#library-grid',state.assets);show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);}
@@ -199,7 +204,7 @@ async function appeal(event){
 
 window.addEventListener('hashchange',route);
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
-$('#search-form').addEventListener('submit',search);$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
+$('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));
 $('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);
 $('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',refreshLive);$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));

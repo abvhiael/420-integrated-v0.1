@@ -146,7 +146,10 @@ class RegistrySnapshot:
             raise AdapterDenied("unknown dependency")
         if not self.service_id or len(self.service_id) > 160:
             raise AdapterDenied("bounded service id required")
-        if self.version < 1 or self.chain_id <= 0 or self.observed_at_epoch < 0:
+        if (type(self.version) is not int or not 1 <= self.version <= 0xffffffff
+                or type(self.chain_id) is not int or self.chain_id <= 0
+                or type(self.observed_at_epoch) is not int or self.observed_at_epoch < 0
+                or type(self.active) is not bool or type(self.deprecated) is not bool):
             raise AdapterDenied("invalid Registry snapshot")
         if not self.implementation_ref or len(self.implementation_ref) > 192:
             raise AdapterDenied("bounded implementation reference required")
@@ -233,7 +236,18 @@ def admit_registry_snapshot(
     expected_chain_id: int,
     now_epoch: int,
     max_age_seconds: int = 300,
+    expected_dependency: str | None = None,
+    expected_revision: int | None = None,
 ) -> RegistrySnapshot:
+    # Registry publication revisions are not semantic ABI/API major versions.
+    if (type(expected_chain_id) is not int or expected_chain_id <= 0
+            or type(now_epoch) is not int or now_epoch < 0
+            or type(max_age_seconds) is not int or max_age_seconds < 0):
+        raise AdapterDenied("invalid Registry admission context")
+    if expected_dependency is not None and snapshot.dependency != expected_dependency:
+        raise AdapterDenied("Registry dependency substitution")
+    if expected_revision is not None and (type(expected_revision) is not int or snapshot.version != expected_revision):
+        raise AdapterDenied("Registry publication revision mismatch")
     binding = binding_for(snapshot.dependency)
     if binding.service_id is None or snapshot.service_id != binding.service_id:
         raise AdapterDenied("Registry service identity mismatch")

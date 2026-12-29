@@ -28,3 +28,7 @@ Supplement: run 52460183906 passed on `86e27930eb640c857bc9b9291b59cfdd55d48533`
 - All 28 candidate file paths, dispositions and Git blob identities verified in the merge delta. Six intervening main commits are unrelated artwork changes and preserved.
 - User authorized merge and closure. Direct non-force update accepted by GitHub; main readback verified. No PR, no protection changes, no new runtime qualification. Historical raw artifact recovery remains unavailable and is not fabricated.
 - DT-R01 CLOSED for static baseline and inventory scope. No testnet or release authorization. DT-R02 is next.
+
+## DT-R02 and DT-R03 repository qualification
+
+DT-R02 acceptance is retained in `DT-R02-ACCEPTANCE.json`; DT-R03 acceptance is retained in `DT-R03-ACCEPTANCE.json`. Both are qualified and archived on the dependent implementation branch, not yet merged. DT-R03: 33 distinct Python, 9 JavaScript and 6 Go test cases passed across exact source candidates, 48 distinct tests total. Signed-discovery verification and actual authenticated Media handler transport are qualified locally; live issuer, service identity and production authorization are not claimed. See `qualification/doobtube-dt-r03/RECEIPT.json` and the original ZIPs. No new deployment or broad qualification was authorized.

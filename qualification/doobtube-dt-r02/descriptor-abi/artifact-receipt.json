@@ -1,0 +1,20 @@
+{
+  "id": 18120598633,
+  "node_id": "MDg6QXJ0aWZhY3QxODEyMDU5ODYzMw==",
+  "name": "dt-r02-descriptor-abi",
+  "size_in_bytes": 63122,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18120598633",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18120598633/zip",
+  "expired": false,
+  "digest": "sha256:1c5b734445359c1fea4bb80da16c7be51c80ad9f62421ff780aba96e88a91767",
+  "created_at": "2026-12-29T06:26:19Z",
+  "updated_at": "2026-12-29T06:26:19Z",
+  "expires_at": "2027-01-05T06:25:56Z",
+  "workflow_run": {
+    "id": 52464282470,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "dt-r02-authority-only",
+    "head_sha": "cfdd8fdd5ab40e4e27daaa50250d58e690b800e6"
+  }
+}

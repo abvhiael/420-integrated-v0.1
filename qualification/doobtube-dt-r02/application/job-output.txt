@@ -1,0 +1,495 @@
+﻿2026-12-29T06:22:11.0200060Z Current runner version: '2.338.2'
+2026-12-29T06:22:11.0219503Z ##[group]Runner Image Provisioner
+2026-12-29T06:22:11.0220225Z Hosted Compute Agent
+2026-12-29T06:22:11.0220666Z Version: 20261111.635
+2026-12-29T06:22:11.0221151Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T06:22:11.0221976Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T06:22:11.0222494Z Worker ID: {085684ef-b436-4bfd-a2be-c9a74f5748ec}
+2026-12-29T06:22:11.0223009Z Region: us-west-2
+2026-12-29T06:22:11.0223410Z Cloud: AWS
+2026-12-29T06:22:11.0223781Z ##[endgroup]
+2026-12-29T06:22:11.0224898Z ##[group]Operating System
+2026-12-29T06:22:11.0225353Z Ubuntu
+2026-12-29T06:22:11.0225706Z 24.04.5
+2026-12-29T06:22:11.0226096Z LTS
+2026-12-29T06:22:11.0226462Z ##[endgroup]
+2026-12-29T06:22:11.0227083Z ##[group]Runner Image
+2026-12-29T06:22:11.0227510Z Image: ubuntu-24.04
+2026-12-29T06:22:11.0227904Z Version: 20261129.29.1
+2026-12-29T06:22:11.0228911Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T06:22:11.0230030Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T06:22:11.0230710Z ##[endgroup]
+2026-12-29T06:22:11.0231479Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T06:22:11.0233511Z Contents: read
+2026-12-29T06:22:11.0233909Z Metadata: read
+2026-12-29T06:22:11.0234348Z ##[endgroup]
+2026-12-29T06:22:11.0235927Z Secret source: Actions
+2026-12-29T06:22:11.0236604Z Cache mode: write
+2026-12-29T06:22:11.0237091Z Prepare workflow directory
+2026-12-29T06:22:11.0471190Z Prepare all required actions
+2026-12-29T06:22:11.0524917Z Getting action download info
+2026-12-29T06:22:11.5295986Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T06:22:12.4050051Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-29T06:22:12.5651076Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-29T06:22:12.7252420Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-29T06:22:13.1121073Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T06:22:13.3766526Z Complete job name: application
+2026-12-29T06:22:13.4376306Z ##[group]Run actions/checkout@v4
+2026-12-29T06:22:13.4376912Z with:
+2026-12-29T06:22:13.4377198Z   ref: 0252249ddd1848cd1991fbc1aa45319909552e4a
+2026-12-29T06:22:13.4377549Z   persist-credentials: false
+2026-12-29T06:22:13.4377859Z   sparse-checkout-cone-mode: false
+2026-12-29T06:22:13.4378325Z   sparse-checkout: /doobtube/
+/go.mod
+/go.sum
+*.go
+
+2026-12-29T06:22:13.4378731Z   repository: abvhiael/420-integrated-v0.1
+2026-12-29T06:22:13.4380676Z   token: ***
+2026-12-29T06:22:13.4380937Z   ssh-strict: true
+2026-12-29T06:22:13.4381216Z   ssh-user: git
+2026-12-29T06:22:13.4381467Z   clean: true
+2026-12-29T06:22:13.4381978Z   fetch-depth: 1
+2026-12-29T06:22:13.4382261Z   fetch-tags: false
+2026-12-29T06:22:13.4382575Z   show-progress: true
+2026-12-29T06:22:13.4382851Z   lfs: false
+2026-12-29T06:22:13.4383105Z   submodules: false
+2026-12-29T06:22:13.4383406Z   set-safe-directory: true
+2026-12-29T06:22:13.4383719Z   allow-unsafe-pr-checkout: false
+2026-12-29T06:22:13.4384311Z ##[endgroup]
+2026-12-29T06:22:15.2288182Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-29T06:22:15.2290008Z ##[group]Getting Git version info
+2026-12-29T06:22:15.2290691Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-29T06:22:15.2291784Z [command]/usr/bin/git version
+2026-12-29T06:22:15.3748175Z git version 2.56.1
+2026-12-29T06:22:15.3763325Z ##[endgroup]
+2026-12-29T06:22:15.3773975Z Temporarily overriding HOME='/home/runner/work/_temp/43d8b723-40a8-4e42-8bdb-d149b15b3ee8' before making global git config changes
+2026-12-29T06:22:15.3778511Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T06:22:15.3779414Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-29T06:22:15.3827061Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-29T06:22:15.3829919Z ##[group]Initializing the repository
+2026-12-29T06:22:15.3833527Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-29T06:22:15.4290496Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T06:22:15.4291025Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T06:22:15.4292059Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T06:22:15.4292494Z hint: call:
+2026-12-29T06:22:15.4292691Z hint:
+2026-12-29T06:22:15.4293057Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T06:22:15.4293344Z hint:
+2026-12-29T06:22:15.4293650Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T06:22:15.4294129Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T06:22:15.4294467Z hint:
+2026-12-29T06:22:15.4294696Z hint: 	git branch -m <name>
+2026-12-29T06:22:15.4294930Z hint:
+2026-12-29T06:22:15.4295300Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T06:22:15.4303067Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-29T06:22:15.4312065Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-29T06:22:15.4363932Z ##[endgroup]
+2026-12-29T06:22:15.4364462Z ##[group]Disabling automatic garbage collection
+2026-12-29T06:22:15.4372398Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T06:22:15.4390343Z ##[endgroup]
+2026-12-29T06:22:15.4390747Z ##[group]Setting up auth
+2026-12-29T06:22:15.4395843Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T06:22:15.4426992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T06:22:15.6911352Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T06:22:15.6931729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T06:22:15.7088258Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T06:22:15.7117398Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T06:22:15.7272461Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T06:22:15.7303084Z ##[endgroup]
+2026-12-29T06:22:15.7303806Z ##[group]Fetching the repository
+2026-12-29T06:22:15.7317517Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 0252249ddd1848cd1991fbc1aa45319909552e4a
+2026-12-29T06:22:16.3823183Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-29T06:22:16.3823729Z  * branch            0252249ddd1848cd1991fbc1aa45319909552e4a -> FETCH_HEAD
+2026-12-29T06:22:16.3826558Z ##[endgroup]
+2026-12-29T06:22:16.3827118Z ##[group]Determining the checkout info
+2026-12-29T06:22:16.3828372Z ##[endgroup]
+2026-12-29T06:22:16.3828873Z ##[group]Setting up sparse checkout
+2026-12-29T06:22:16.3833528Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-29T06:22:16.3864392Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-29T06:22:16.3882876Z .git/info/sparse-checkout
+2026-12-29T06:22:16.3887621Z ##[endgroup]
+2026-12-29T06:22:16.3888176Z ##[group]Checking out the ref
+2026-12-29T06:22:16.3897531Z [command]/usr/bin/git checkout --progress --force 0252249ddd1848cd1991fbc1aa45319909552e4a
+2026-12-29T06:22:18.0751470Z Updating files:   0% (1/2412)
+2026-12-29T06:22:18.0758044Z Updating files:   1% (25/2412)
+2026-12-29T06:22:18.0766547Z Updating files:   2% (49/2412)
+2026-12-29T06:22:18.0773966Z Updating files:   3% (73/2412)
+2026-12-29T06:22:18.0781384Z Updating files:   4% (97/2412)
+2026-12-29T06:22:18.0788462Z Updating files:   5% (121/2412)
+2026-12-29T06:22:18.0795648Z Updating files:   6% (145/2412)
+2026-12-29T06:22:18.0801113Z Updating files:   7% (169/2412)
+2026-12-29T06:22:18.0807928Z Updating files:   8% (193/2412)
+2026-12-29T06:22:18.0812978Z Updating files:   9% (218/2412)
+2026-12-29T06:22:18.0818652Z Updating files:  10% (242/2412)
+2026-12-29T06:22:18.0829419Z Updating files:  11% (266/2412)
+2026-12-29T06:22:18.0838196Z Updating files:  12% (290/2412)
+2026-12-29T06:22:18.0844850Z Updating files:  13% (314/2412)
+2026-12-29T06:22:18.0852335Z Updating files:  14% (338/2412)
+2026-12-29T06:22:18.0858995Z Updating files:  15% (362/2412)
+2026-12-29T06:22:18.0866784Z Updating files:  16% (386/2412)
+2026-12-29T06:22:18.0874739Z Updating files:  17% (411/2412)
+2026-12-29T06:22:18.0882289Z Updating files:  18% (435/2412)
+2026-12-29T06:22:18.0888196Z Updating files:  19% (459/2412)
+2026-12-29T06:22:18.0895685Z Updating files:  20% (483/2412)
+2026-12-29T06:22:18.0903245Z Updating files:  21% (507/2412)
+2026-12-29T06:22:18.0910480Z Updating files:  22% (531/2412)
+2026-12-29T06:22:18.0918565Z Updating files:  23% (555/2412)
+2026-12-29T06:22:18.0926404Z Updating files:  24% (579/2412)
+2026-12-29T06:22:18.0934757Z Updating files:  25% (603/2412)
+2026-12-29T06:22:18.0941429Z Updating files:  26% (628/2412)
+2026-12-29T06:22:18.0946218Z Updating files:  27% (652/2412)
+2026-12-29T06:22:18.0953930Z Updating files:  28% (676/2412)
+2026-12-29T06:22:18.0960587Z Updating files:  29% (700/2412)
+2026-12-29T06:22:18.0967819Z Updating files:  30% (724/2412)
+2026-12-29T06:22:18.0974410Z Updating files:  31% (748/2412)
+2026-12-29T06:22:18.0980319Z Updating files:  32% (772/2412)
+2026-12-29T06:22:18.0987887Z Updating files:  33% (796/2412)
+2026-12-29T06:22:18.0996359Z Updating files:  34% (821/2412)
+2026-12-29T06:22:18.1005033Z Updating files:  35% (845/2412)
+2026-12-29T06:22:18.1012049Z Updating files:  36% (869/2412)
+2026-12-29T06:22:18.1018624Z Updating files:  37% (893/2412)
+2026-12-29T06:22:18.1025135Z Updating files:  38% (917/2412)
+2026-12-29T06:22:18.1030451Z Updating files:  39% (941/2412)
+2026-12-29T06:22:18.1035905Z Updating files:  40% (965/2412)
+2026-12-29T06:22:18.1043479Z Updating files:  41% (989/2412)
+2026-12-29T06:22:18.1051139Z Updating files:  42% (1014/2412)
+2026-12-29T06:22:18.1058360Z Updating files:  43% (1038/2412)
+2026-12-29T06:22:18.1069522Z Updating files:  44% (1062/2412)
+2026-12-29T06:22:18.1079243Z Updating files:  45% (1086/2412)
+2026-12-29T06:22:18.1087235Z Updating files:  46% (1110/2412)
+2026-12-29T06:22:18.1094202Z Updating files:  47% (1134/2412)
+2026-12-29T06:22:18.1100551Z Updating files:  48% (1158/2412)
+2026-12-29T06:22:18.1107875Z Updating files:  49% (1182/2412)
+2026-12-29T06:22:18.1115578Z Updating files:  50% (1206/2412)
+2026-12-29T06:22:18.1122779Z Updating files:  51% (1231/2412)
+2026-12-29T06:22:18.1129642Z Updating files:  52% (1255/2412)
+2026-12-29T06:22:18.1138520Z Updating files:  53% (1279/2412)
+2026-12-29T06:22:18.1147463Z Updating files:  54% (1303/2412)
+2026-12-29T06:22:18.1154954Z Updating files:  55% (1327/2412)
+2026-12-29T06:22:18.1161447Z Updating files:  56% (1351/2412)
+2026-12-29T06:22:18.1166994Z Updating files:  57% (1375/2412)
+2026-12-29T06:22:18.1175348Z Updating files:  58% (1399/2412)
+2026-12-29T06:22:18.1181793Z Updating files:  59% (1424/2412)
+2026-12-29T06:22:18.1189113Z Updating files:  60% (1448/2412)
+2026-12-29T06:22:18.1195350Z Updating files:  61% (1472/2412)
+2026-12-29T06:22:18.1203598Z Updating files:  62% (1496/2412)
+2026-12-29T06:22:18.1210232Z Updating files:  63% (1520/2412)
+2026-12-29T06:22:18.1220424Z Updating files:  64% (1544/2412)
+2026-12-29T06:22:18.1228431Z Updating files:  65% (1568/2412)
+2026-12-29T06:22:18.1243777Z Updating files:  66% (1592/2412)
+2026-12-29T06:22:18.1253254Z Updating files:  67% (1617/2412)
+2026-12-29T06:22:18.1262497Z Updating files:  68% (1641/2412)
+2026-12-29T06:22:18.1271266Z Updating files:  69% (1665/2412)
+2026-12-29T06:22:18.1278574Z Updating files:  70% (1689/2412)
+2026-12-29T06:22:18.1286942Z Updating files:  71% (1713/2412)
+2026-12-29T06:22:18.1295264Z Updating files:  72% (1737/2412)
+2026-12-29T06:22:18.1305610Z Updating files:  73% (1761/2412)
+2026-12-29T06:22:18.1315435Z Updating files:  74% (1785/2412)
+2026-12-29T06:22:18.1325495Z Updating files:  75% (1809/2412)
+2026-12-29T06:22:18.1336241Z Updating files:  76% (1834/2412)
+2026-12-29T06:22:18.1346440Z Updating files:  77% (1858/2412)
+2026-12-29T06:22:18.1353544Z Updating files:  78% (1882/2412)
+2026-12-29T06:22:18.1359295Z Updating files:  79% (1906/2412)
+2026-12-29T06:22:18.1369834Z Updating files:  80% (1930/2412)
+2026-12-29T06:22:18.1377524Z Updating files:  81% (1954/2412)
+2026-12-29T06:22:18.1387950Z Updating files:  82% (1978/2412)
+2026-12-29T06:22:18.1398042Z Updating files:  83% (2002/2412)
+2026-12-29T06:22:18.1403887Z Updating files:  84% (2027/2412)
+2026-12-29T06:22:18.1409982Z Updating files:  85% (2051/2412)
+2026-12-29T06:22:18.1421207Z Updating files:  86% (2075/2412)
+2026-12-29T06:22:18.1427858Z Updating files:  87% (2099/2412)
+2026-12-29T06:22:18.1434364Z Updating files:  88% (2123/2412)
+2026-12-29T06:22:18.1448708Z Updating files:  89% (2147/2412)
+2026-12-29T06:22:18.1457751Z Updating files:  90% (2171/2412)
+2026-12-29T06:22:18.1467596Z Updating files:  91% (2195/2412)
+2026-12-29T06:22:18.1478513Z Updating files:  92% (2220/2412)
+2026-12-29T06:22:18.1488705Z Updating files:  93% (2244/2412)
+2026-12-29T06:22:18.1497946Z Updating files:  94% (2268/2412)
+2026-12-29T06:22:18.1506017Z Updating files:  95% (2292/2412)
+2026-12-29T06:22:18.1514216Z Updating files:  96% (2316/2412)
+2026-12-29T06:22:18.1523028Z Updating files:  97% (2340/2412)
+2026-12-29T06:22:18.1531814Z Updating files:  98% (2364/2412)
+2026-12-29T06:22:18.1539138Z Updating files:  99% (2388/2412)
+2026-12-29T06:22:18.1539737Z Updating files: 100% (2412/2412)
+2026-12-29T06:22:18.1540091Z Updating files: 100% (2412/2412), done.
+2026-12-29T06:22:18.1734077Z Note: switching to '0252249ddd1848cd1991fbc1aa45319909552e4a'.
+2026-12-29T06:22:18.1734763Z 
+2026-12-29T06:22:18.1735007Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T06:22:18.1735588Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T06:22:18.1736100Z state without impacting any branches by switching back to a branch.
+2026-12-29T06:22:18.1736330Z 
+2026-12-29T06:22:18.1736508Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T06:22:18.1736966Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T06:22:18.1737171Z 
+2026-12-29T06:22:18.1737324Z   git switch -c <new-branch-name>
+2026-12-29T06:22:18.1737491Z 
+2026-12-29T06:22:18.1737643Z Or undo this operation with:
+2026-12-29T06:22:18.1737786Z 
+2026-12-29T06:22:18.1737901Z   git switch -
+2026-12-29T06:22:18.1738049Z 
+2026-12-29T06:22:18.1738361Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T06:22:18.1738654Z 
+2026-12-29T06:22:18.1738957Z HEAD is now at 0252249 DT-R02 add executable compiled ABI and scoped contract authority qualification [skip ci]
+2026-12-29T06:22:18.1746781Z ##[endgroup]
+2026-12-29T06:22:18.1787567Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T06:22:18.1808609Z 0252249ddd1848cd1991fbc1aa45319909552e4a
+2026-12-29T06:22:18.1826719Z ##[group]Removing auth
+2026-12-29T06:22:18.1830292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T06:22:18.1852907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T06:22:18.2043631Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T06:22:18.2070873Z http.https://github.com/.extraheader
+2026-12-29T06:22:18.2077224Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T06:22:18.2104085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T06:22:18.2284737Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T06:22:18.2308050Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T06:22:18.2487270Z ##[endgroup]
+2026-12-29T06:22:18.2686552Z ##[group]Run actions/setup-python@v5
+2026-12-29T06:22:18.2686856Z with:
+2026-12-29T06:22:18.2687091Z   python-version: 3.12
+2026-12-29T06:22:18.2687335Z   check-latest: false
+2026-12-29T06:22:18.2689078Z   token: ***
+2026-12-29T06:22:18.2689322Z   update-environment: true
+2026-12-29T06:22:18.2689671Z   allow-prereleases: false
+2026-12-29T06:22:18.2689934Z   freethreaded: false
+2026-12-29T06:22:18.2690159Z ##[endgroup]
+2026-12-29T06:22:18.3738108Z ##[group]Installed versions
+2026-12-29T06:22:18.5262296Z (node:2209) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:18.5263118Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:18.5263683Z Successfully set up CPython (3.12.16)
+2026-12-29T06:22:18.5275698Z ##[endgroup]
+2026-12-29T06:22:18.5437918Z ##[group]Run actions/setup-node@v4
+2026-12-29T06:22:18.5438197Z with:
+2026-12-29T06:22:18.5438418Z   node-version: 22
+2026-12-29T06:22:18.5438661Z   always-auth: false
+2026-12-29T06:22:18.5438888Z   check-latest: false
+2026-12-29T06:22:18.5440761Z   token: ***
+2026-12-29T06:22:18.5440973Z env:
+2026-12-29T06:22:18.5441227Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:18.5441850Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-29T06:22:18.5442220Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:18.5442622Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:18.5442962Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:18.5443302Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-29T06:22:18.5443603Z ##[endgroup]
+2026-12-29T06:22:18.7257775Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-29T06:22:18.7262566Z (node:2217) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:18.7263321Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:18.7264303Z ##[group]Environment details
+2026-12-29T06:22:21.2573860Z node: v22.23.5
+2026-12-29T06:22:21.2574302Z npm: 10.9.9
+2026-12-29T06:22:21.2574692Z yarn: 1.22.22
+2026-12-29T06:22:21.2575472Z ##[endgroup]
+2026-12-29T06:22:21.2687733Z ##[group]Run actions/setup-go@v5
+2026-12-29T06:22:21.2688007Z with:
+2026-12-29T06:22:21.2688243Z   go-version-file: go.mod
+2026-12-29T06:22:21.2688490Z   cache: false
+2026-12-29T06:22:21.2688715Z   check-latest: false
+2026-12-29T06:22:21.2690662Z   token: ***
+2026-12-29T06:22:21.2690886Z env:
+2026-12-29T06:22:21.2691140Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:21.2692166Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-29T06:22:21.2692543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:21.2692880Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:21.2693250Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:21.2693607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-29T06:22:21.2693943Z ##[endgroup]
+2026-12-29T06:22:21.3716491Z Setup go version spec 1.23
+2026-12-29T06:22:21.4601095Z Attempting to download 1.23...
+2026-12-29T06:22:21.4768411Z (node:2251) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:21.4769110Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:22.1081720Z matching 1.23...
+2026-12-29T06:22:22.1099924Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-29T06:22:22.6953914Z Extracting Go...
+2026-12-29T06:22:22.7058444Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/065d5f05-10b9-492c-9a35-b74285eb9c73 -f /home/runner/work/_temp/97291b19-ecd7-4ad6-973e-e77f8befc42b
+2026-12-29T06:22:24.0527452Z Successfully extracted go to /home/runner/work/_temp/065d5f05-10b9-492c-9a35-b74285eb9c73
+2026-12-29T06:22:24.0527986Z Adding to the cache ...
+2026-12-29T06:22:26.3343602Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-29T06:22:26.3344280Z Added go to the path
+2026-12-29T06:22:26.3346720Z Successfully set up Go version 1.23
+2026-12-29T06:22:26.3587151Z go version go1.23.12 linux/amd64
+2026-12-29T06:22:26.3587359Z 
+2026-12-29T06:22:26.3587697Z ##[group]go env
+2026-12-29T06:22:26.9699524Z GO111MODULE=''
+2026-12-29T06:22:26.9700054Z GOARCH='amd64'
+2026-12-29T06:22:26.9700341Z GOBIN=''
+2026-12-29T06:22:26.9700693Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-29T06:22:26.9701145Z GOENV='/home/runner/.config/go/env'
+2026-12-29T06:22:26.9701754Z GOEXE=''
+2026-12-29T06:22:26.9702129Z GOEXPERIMENT=''
+2026-12-29T06:22:26.9702428Z GOFLAGS=''
+2026-12-29T06:22:26.9702700Z GOHOSTARCH='amd64'
+2026-12-29T06:22:26.9702987Z GOHOSTOS='linux'
+2026-12-29T06:22:26.9703305Z GOINSECURE=''
+2026-12-29T06:22:26.9703624Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-29T06:22:26.9703967Z GONOPROXY=''
+2026-12-29T06:22:26.9704218Z GONOSUMDB=''
+2026-12-29T06:22:26.9704518Z GOOS='linux'
+2026-12-29T06:22:26.9704863Z GOPATH='/home/runner/go'
+2026-12-29T06:22:26.9705200Z GOPRIVATE=''
+2026-12-29T06:22:26.9705612Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-29T06:22:26.9706080Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-29T06:22:26.9706564Z GOSUMDB='sum.golang.org'
+2026-12-29T06:22:26.9706869Z GOTMPDIR=''
+2026-12-29T06:22:26.9707180Z GOTOOLCHAIN='auto'
+2026-12-29T06:22:26.9707616Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-29T06:22:26.9708024Z GOVCS=''
+2026-12-29T06:22:26.9708309Z GOVERSION='go1.23.12'
+2026-12-29T06:22:26.9708609Z GODEBUG=''
+2026-12-29T06:22:26.9708875Z GOTELEMETRY='local'
+2026-12-29T06:22:26.9709316Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-29T06:22:26.9709676Z GCCGO='gccgo'
+2026-12-29T06:22:26.9709951Z GOAMD64='v1'
+2026-12-29T06:22:26.9710221Z AR='ar'
+2026-12-29T06:22:26.9710453Z CC='gcc'
+2026-12-29T06:22:26.9710718Z CXX='g++'
+2026-12-29T06:22:26.9711003Z CGO_ENABLED='1'
+2026-12-29T06:22:26.9711666Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-29T06:22:26.9712427Z GOWORK=''
+2026-12-29T06:22:26.9712710Z CGO_CFLAGS='-O2 -g'
+2026-12-29T06:22:26.9713009Z CGO_CPPFLAGS=''
+2026-12-29T06:22:26.9713315Z CGO_CXXFLAGS='-O2 -g'
+2026-12-29T06:22:26.9713666Z CGO_FFLAGS='-O2 -g'
+2026-12-29T06:22:26.9713972Z CGO_LDFLAGS='-O2 -g'
+2026-12-29T06:22:26.9714285Z PKG_CONFIG='pkg-config'
+2026-12-29T06:22:26.9715202Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2580420516=/tmp/go-build -gno-record-gcc-switches'
+2026-12-29T06:22:26.9715809Z 
+2026-12-29T06:22:26.9716251Z ##[endgroup]
+2026-12-29T06:22:26.9852440Z ##[group]Run set -euo pipefail
+2026-12-29T06:22:26.9852961Z [36;1mset -euo pipefail[0m
+2026-12-29T06:22:26.9853345Z [36;1mtest "$(git rev-parse HEAD)" = "0252249ddd1848cd1991fbc1aa45319909552e4a"[0m
+2026-12-29T06:22:26.9853738Z [36;1mmkdir -p "$RUNNER_TEMP/dt-r02-app"[0m
+2026-12-29T06:22:26.9854297Z [36;1mpython -m unittest -v doobtube.tests.test_doobtube_adapters doobtube.tests.test_doobtube_level2_integration 2>&1 | tee "$RUNNER_TEMP/dt-r02-app/python.log"[0m
+2026-12-29T06:22:26.9855202Z [36;1mnode --test --test-name-pattern='wallet' doobtube/web/test/web.test.js | tee "$RUNNER_TEMP/dt-r02-app/wallet.log"[0m
+2026-12-29T06:22:27.3694735Z shell: /usr/bin/bash -e {0}
+2026-12-29T06:22:27.3695065Z env:
+2026-12-29T06:22:27.3695604Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:27.3696046Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-29T06:22:27.3696573Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:27.3696923Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:27.3697300Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:27.3697667Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-29T06:22:27.3697956Z ##[endgroup]
+2026-12-29T06:22:28.5747559Z test_capabilities_are_allowlisted (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_capabilities_are_allowlisted) ... ok
+2026-12-29T06:22:28.5749094Z test_dependency_modes_are_exact (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_dependency_modes_are_exact) ... ok
+2026-12-29T06:22:28.5751086Z test_media_compatibility_is_fail_closed (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_media_compatibility_is_fail_closed) ... ok
+2026-12-29T06:22:28.5752808Z test_no_doobtube_contract_or_service_identity (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_no_doobtube_contract_or_service_identity) ... ok
+2026-12-29T06:22:28.5754768Z test_notifications_cannot_become_entitlement_or_wallet_authority (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_notifications_cannot_become_entitlement_or_wallet_authority) ... ok
+2026-12-29T06:22:28.5756476Z test_pay_and_compute_are_transitive_only (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_pay_and_compute_are_transitive_only) ... ok
+2026-12-29T06:22:28.5765069Z test_registry_dependency_revision_and_malformed_context (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_registry_dependency_revision_and_malformed_context) ... ok
+2026-12-29T06:22:28.5768509Z test_registry_snapshot_rejects_wrong_id_chain_stale_inactive_and_deprecated (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_registry_snapshot_rejects_wrong_id_chain_stale_inactive_and_deprecated) ... ok
+2026-12-29T06:22:28.5770099Z test_search_projection_cannot_widen_visibility_or_authority (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_search_projection_cannot_widen_visibility_or_authority) ... ok
+2026-12-29T06:22:28.5771471Z test_service_ids_are_repository_v1_preimages (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_service_ids_are_repository_v1_preimages) ... ok
+2026-12-29T06:22:28.5772872Z test_shadow_authority_fails_closed (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_shadow_authority_fails_closed) ... ok
+2026-12-29T06:22:28.5774213Z test_storage_ready_requires_complete_live_canonical_state (doobtube.tests.test_doobtube_adapters.DoobTubeAdapterTests.test_storage_ready_requires_complete_live_canonical_state) ... ok
+2026-12-29T06:22:28.5775641Z test_full_adopted_stack_qualifies_together (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_full_adopted_stack_qualifies_together) ... ok
+2026-12-29T06:22:28.5777038Z test_media_compatibility_mismatch_fails_closed (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_media_compatibility_mismatch_fails_closed) ... ok
+2026-12-29T06:22:28.5779423Z test_notifications_cannot_become_entitlement_marketing_or_wallet_authority (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_notifications_cannot_become_entitlement_marketing_or_wallet_authority) ... ok
+2026-12-29T06:22:28.5781326Z test_optional_identity_can_degrade_to_wallet_only (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_optional_identity_can_degrade_to_wallet_only) ... ok
+2026-12-29T06:22:28.5783809Z test_pay_compute_remain_media_transitive_and_unadopted_services_remain_non_authoritative (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_pay_compute_remain_media_transitive_and_unadopted_services_remain_non_authoritative) ... ok
+2026-12-29T06:22:28.5786078Z test_registry_cross_dependency_substitution_fails_closed (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_registry_cross_dependency_substitution_fails_closed) ... ok
+2026-12-29T06:22:28.5788998Z test_registry_stale_wrong_chain_inactive_and_service_substitution_fail_closed (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_registry_stale_wrong_chain_inactive_and_service_substitution_fail_closed) ... ok
+2026-12-29T06:22:28.5792437Z test_rights_revocation_or_provenance_identity_mismatch_blocks_public_flow (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_rights_revocation_or_provenance_identity_mismatch_blocks_public_flow) ... ok
+2026-12-29T06:22:28.5794840Z test_search_cannot_widen_visibility_claim_authority_or_substitute_service (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_search_cannot_widen_visibility_claim_authority_or_substitute_service) ... ok
+2026-12-29T06:22:28.5796760Z test_shadow_authority_transfer_fails_closed (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_shadow_authority_transfer_fails_closed) ... ok
+2026-12-29T06:22:28.5798577Z test_storage_unready_blocks_integrated_public_flow (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_storage_unready_blocks_integrated_public_flow) ... ok
+2026-12-29T06:22:28.5800545Z test_wallet_identity_actor_substitution_fails_closed (doobtube.tests.test_doobtube_level2_integration.DoobTubeLevel2IntegrationTests.test_wallet_identity_actor_substitution_fails_closed) ... ok
+2026-12-29T06:22:28.5801734Z 
+2026-12-29T06:22:28.5802133Z ----------------------------------------------------------------------
+2026-12-29T06:22:28.5802878Z Ran 24 tests in 0.002s
+2026-12-29T06:22:28.5803198Z 
+2026-12-29T06:22:28.5803346Z OK
+2026-12-29T06:22:28.6221106Z TAP version 13
+2026-12-29T06:22:28.6552042Z # Subtest: wallet connection blocks wrong network without blocking anonymous routes
+2026-12-29T06:22:28.6558016Z ok 1 - wallet connection blocks wrong network without blocking anonymous routes
+2026-12-29T06:22:28.6572910Z   ---
+2026-12-29T06:22:28.6573350Z   duration_ms: 1.213779
+2026-12-29T06:22:28.6573701Z   type: 'test'
+2026-12-29T06:22:28.6574053Z   ...
+2026-12-29T06:22:28.6574647Z # Subtest: wallet chain validation rejects malformed, zero, unsafe and rounded chain identifiers
+2026-12-29T06:22:28.6575409Z ok 2 - wallet chain validation rejects malformed, zero, unsafe and rounded chain identifiers
+2026-12-29T06:22:28.6575926Z   ---
+2026-12-29T06:22:28.6576213Z   duration_ms: 0.308572
+2026-12-29T06:22:28.6576560Z   type: 'test'
+2026-12-29T06:22:28.6576837Z   ...
+2026-12-29T06:22:28.6632079Z 1..2
+2026-12-29T06:22:28.6632438Z # tests 2
+2026-12-29T06:22:28.6642347Z # suites 0
+2026-12-29T06:22:28.6642661Z # pass 2
+2026-12-29T06:22:28.6642942Z # fail 0
+2026-12-29T06:22:28.6643145Z # cancelled 0
+2026-12-29T06:22:28.6643402Z # skipped 0
+2026-12-29T06:22:28.6643610Z # todo 0
+2026-12-29T06:22:28.6643861Z # duration_ms 51.341593
+2026-12-29T06:22:28.6707932Z ##[group]Run set -euo pipefail
+2026-12-29T06:22:28.6708305Z [36;1mset -euo pipefail[0m
+2026-12-29T06:22:28.6708998Z [36;1mgo test ./media/api -run '^(TestSigningIntentMatchesExactWalletChainNetworkAndPayload|TestIdempotentWriteReplaysAndRejectsFingerprintReuse)$' -count=1 -v | tee "$RUNNER_TEMP/dt-r02-app/media-api.log"[0m
+2026-12-29T06:22:28.6740077Z shell: /usr/bin/bash -e {0}
+2026-12-29T06:22:28.6740413Z env:
+2026-12-29T06:22:28.6740736Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:28.6741272Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-29T06:22:28.6741828Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:28.6742182Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:28.6742537Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:28.6742911Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-29T06:22:28.6743312Z ##[endgroup]
+2026-12-29T06:22:37.7929641Z === RUN   TestIdempotentWriteReplaysAndRejectsFingerprintReuse
+2026-12-29T06:22:37.7946729Z --- PASS: TestIdempotentWriteReplaysAndRejectsFingerprintReuse (0.00s)
+2026-12-29T06:22:37.7947420Z === RUN   TestSigningIntentMatchesExactWalletChainNetworkAndPayload
+2026-12-29T06:22:37.7951894Z --- PASS: TestSigningIntentMatchesExactWalletChainNetworkAndPayload (0.00s)
+2026-12-29T06:22:37.7952461Z PASS
+2026-12-29T06:22:37.7956379Z ok  	github.com/420integrated/420-integrated/media/api	0.005s
+2026-12-29T06:22:37.8263239Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T06:22:37.8263576Z with:
+2026-12-29T06:22:37.8263812Z   name: dt-r02-application
+2026-12-29T06:22:37.8264109Z   path: /home/runner/work/_temp/dt-r02-app/
+2026-12-29T06:22:37.8264415Z   if-no-files-found: error
+2026-12-29T06:22:37.8264679Z   retention-days: 7
+2026-12-29T06:22:37.8264930Z   compression-level: 6
+2026-12-29T06:22:37.8265199Z   overwrite: false
+2026-12-29T06:22:37.8265430Z   include-hidden-files: false
+2026-12-29T06:22:37.8265678Z env:
+2026-12-29T06:22:37.8265961Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:37.8266355Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-29T06:22:37.8266735Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:37.8267074Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:37.8267451Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-29T06:22:37.8267893Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-29T06:22:37.8268232Z ##[endgroup]
+2026-12-29T06:22:37.9564872Z (node:4633) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:37.9565580Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:37.9622716Z With the provided path, there will be 3 files uploaded
+2026-12-29T06:22:37.9625895Z Artifact name is valid!
+2026-12-29T06:22:37.9626333Z Root directory input is valid!
+2026-12-29T06:22:38.4731079Z Beginning upload of artifact content to blob storage
+2026-12-29T06:22:38.4931833Z (node:4633) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T06:22:38.8233402Z Uploaded bytes 1542
+2026-12-29T06:22:38.9165955Z Finished uploading artifact content to blob storage!
+2026-12-29T06:22:38.9167245Z SHA256 digest of uploaded artifact zip is 22ace24b3a1a89927af5b3eac62195f06de5a32f14cd3d47a7f8863739d4707b
+2026-12-29T06:22:38.9167848Z Finalizing artifact upload
+2026-12-29T06:22:39.2950905Z Artifact dt-r02-application.zip successfully finalized. Artifact ID 18121090760
+2026-12-29T06:22:39.2952180Z Artifact dt-r02-application has been successfully uploaded! Final size is 1542 bytes. Artifact ID is 18121090760
+2026-12-29T06:22:39.2956315Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52463751812/artifacts/18121090760
+2026-12-29T06:22:39.3091027Z Post job cleanup.
+2026-12-29T06:22:39.4026686Z (node:4646) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:39.4027445Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:39.4113306Z Post job cleanup.
+2026-12-29T06:22:39.5207744Z (node:4654) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:39.5208945Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:39.5381198Z Post job cleanup.
+2026-12-29T06:22:39.6418522Z (node:4662) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T06:22:39.6419824Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T06:22:39.6526297Z Post job cleanup.
+2026-12-29T06:22:39.7251013Z [command]/usr/bin/git version
+2026-12-29T06:22:39.7283274Z git version 2.56.1
+2026-12-29T06:22:39.7309565Z Temporarily overriding HOME='/home/runner/work/_temp/dbb3b776-29b2-480c-8c8b-61a4aa01709d' before making global git config changes
+2026-12-29T06:22:39.7310731Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T06:22:39.7314529Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-29T06:22:39.7345446Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T06:22:39.7370871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T06:22:39.7595505Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T06:22:39.7611318Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T06:22:39.7816602Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T06:22:39.7843201Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T06:22:39.8157674Z Cleaning up orphan processes
+2026-12-29T06:22:39.8429596Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

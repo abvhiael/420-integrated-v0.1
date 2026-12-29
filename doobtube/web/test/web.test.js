@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {validateRuntimeConfig,readiness,IDS} from '../core/config.js';
+import {validateRuntimeConfig,readiness,IDS,validateMediaAuthority} from '../core/config.js';
 import {connectWallet,validNetwork} from '../core/wallet.js';
 import {parseRoute,href} from '../core/routes.js';
 import {DoobTubeService,MediaService,safeMediaURL} from '../core/service.js';
@@ -64,4 +64,24 @@ test('upload transport and mutation idempotency remain safe',async()=>{
 
 test('retry state is memory-only and resets on authority invalidation',()=>{
  resetAuthorityState();const key=idempotencyKey('upload');rememberRetry('upload',key,{asset:'a'});assert.equal(retryState('upload').key,key);resetAuthorityState();assert.equal(retryState('upload'),null);
+});
+
+test('wallet chain validation rejects malformed, zero, unsafe and rounded chain identifiers',async()=>{
+ const account='0x1111111111111111111111111111111111111111';
+ const eth={async request({method}){return method==='eth_requestAccounts'?[account]:'0x20000000000001';}};
+ await assert.rejects(()=>connectWallet(eth,9007199254740992),/WRONG_NETWORK/);
+ for(const chainId of ['bad','0x0','0x','-0x1',undefined,'0x20000000000001'])assert.equal(validNetwork({account,chainId},420),false);
+ assert.equal(validNetwork({account,chainId:'0x1a4'},'420'),false);
+ assert.equal(validNetwork({account:'0x'+'0'.repeat(40),chainId:'0x1a4'},420),false);
+ assert.equal(validNetwork({account,chainId:'0x1a4'},420),true);
+});
+
+test('Media authority handshake rejects foreign chain, network and incompatible API',()=>{
+ const network={chainId:420,network:'testnet'};
+ const compat={service_id:IDS.media,api_version:'v1',compatibility_major:1,minimum_client_major:1,chain_id:420,network:'testnet'};
+ const caps={service_id:IDS.media,api_version:'v1',compatibility_major:1,canonical:false};
+ assert.equal(validateMediaAuthority(compat,caps,network),true);
+ for(const changed of [{chain_id:421},{chain_id:'420'},{network:'mainnet'},{minimum_client_major:2},{api_version:'v2'},{compatibility_major:2},{service_id:IDS.search}])assert.throws(()=>validateMediaAuthority({...compat,...changed},caps,network),/Media/);
+ for(const changed of [{service_id:IDS.search},{api_version:'v2'},{compatibility_major:2}])assert.throws(()=>validateMediaAuthority(compat,{...caps,...changed},network),/Media/);
+ assert.throws(()=>validateMediaAuthority(compat,caps,{chainId:null,network:'testnet'}),/unresolved/);
 });

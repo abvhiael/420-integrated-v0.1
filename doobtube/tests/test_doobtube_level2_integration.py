@@ -62,6 +62,12 @@ class DoobTubeLevel2IntegrationTests(unittest.TestCase):
             reg=dict(self.registry);reg["420Media"]=bad
             with self.assertRaises(IntegrationDenied): self.svc.qualify(self.value(registry=reg))
 
+    def test_registry_cross_dependency_substitution_fails_closed(self):
+        reg = dict(self.registry)
+        reg["420Media"] = reg["420Rights"]
+        with self.assertRaises(IntegrationDenied):
+            self.svc.qualify(self.value(registry=reg))
+
     def test_wallet_identity_actor_substitution_fails_closed(self):
         with self.assertRaises(IntegrationDenied):
             self.svc.qualify(self.value(identity=IdentitySnapshot(True,"0x2222222222222222222222222222222222222222","p","c")))

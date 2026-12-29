@@ -62,13 +62,15 @@ class Backend:
         *,
         store: Store | None = None,
         dependency_probe: Callable[[], Mapping[str, bool]] | None = None,
+        native_runtime=None,
         now: Callable[[], datetime] = utc_now,
         abuse_guard: AbuseGuard | None = None,
     ):
         config.validate()
         self.config = config
         self.store = store or Store(config.database_path)
-        self.dependency_probe = dependency_probe or (lambda: {"420Media": True, "420Registry": True})
+        self.native_runtime = native_runtime
+        self.dependency_probe = dependency_probe or (lambda: {})
         self.now = now
         self.metrics = Metrics()
         self.abuse = abuse_guard or AbuseGuard(now=now)
@@ -126,16 +128,20 @@ class Backend:
         })
 
     def readiness(self) -> Response:
-        deps = dict(self.dependency_probe())
+        detail = self.native_runtime.status() if self.native_runtime else None
+        deps = detail["dependencies"] if detail is not None else dict(self.dependency_probe())
         required = {"420Media", "420Registry"}
-        ready = all(deps.get(name, False) for name in required)
+        ready = detail["public_ready"] if detail is not None else all(deps.get(name) is True for name in required)
         data = {
             "status": "ready" if ready else "not_ready",
             "chain_id": self.config.chain_id,
             "network": self.config.network,
             "dependencies": deps,
             "schema_version": 1,
+            "dependency_mode": "native" if detail is not None else "explicit_probe_or_unconfigured",
         }
+        if detail is not None:
+            data.update({k:v for k,v in detail.items() if k != "dependencies"})
         return self._ok(200 if ready else 503, data)
 
     def _auth(self, request: Request, *, capability: str | None = None) -> AuthContext:
@@ -215,9 +221,24 @@ class Backend:
         if limit < 1 or limit > MAX_PAGE_LIMIT:
             raise APIError(INVALID_REQUEST, f"limit must be 1..{MAX_PAGE_LIMIT}", 400)
         try:
-            offset = decode_cursor(request.query.get("cursor", ""))
+            offset = 0 if self.native_runtime else decode_cursor(request.query.get("cursor", ""))
         except Exception:
             raise APIError(INVALID_REQUEST, "invalid cursor", 400)
+        if self.native_runtime:
+            from doobtube.integrations.transport import NativeError
+            try:
+                page=self.native_runtime.media().assets(request.query.get("cursor",""),limit)
+                items=[]
+                for asset in page["items"]:
+                    if asset.get("status")!="READY" or asset.get("visibility")!="PUBLIC": continue
+                    if not isinstance(asset.get("id"),str) or not asset["id"]: continue
+                    provenance=asset.get("provenance") or {}
+                    items.append({"media_asset_id":asset["id"],"title":asset.get("title") or asset["id"],
+                                  "creator_ref":asset.get("owner_ref",""),"block_height":provenance.get("block_number",0),
+                                  "updated_at":asset.get("updated_at","")})
+                return self._ok(200,{"items":items,"next_cursor":page.get("next_cursor","")})
+            except NativeError as exc:
+                raise APIError(UNAVAILABLE,"canonical Media feed unavailable",exc.status) from None
         rows = self.store.feed_page(offset, limit + 1)
         more = len(rows) > limit
         rows = rows[:limit]

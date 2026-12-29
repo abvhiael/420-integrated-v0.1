@@ -335,10 +335,28 @@ func (s *Server) writeIdempotent(
 		return
 	}
 	fingerprint := requestFingerprint(r.Method, r.URL.Path, r.URL.RawQuery, body)
+	// Namespace replay receipts by the verified stable principal, not the
+	// caller-provided key alone and not a rotating bearer/session identifier.
+	// Otherwise a second authenticated actor can hit a cached response before
+	// the route's actor-match checks run.
+	storeKey := key
+	if s.Security != nil {
+		claims, ok := AuthenticatedActor(r.Context())
+		if !ok {
+			s.fail(w, http.StatusUnauthorized, CodeUnauthorized, "verified session required")
+			return
+		}
+		scope, _ := json.Marshal([]any{
+			"420/MEDIA/API/IDEMPOTENCY/V1", strings.ToLower(strings.TrimSpace(claims.Actor)),
+			strings.ToLower(strings.TrimSpace(claims.Wallet)), claims.ChainID, claims.Network, key,
+		})
+		sum := sha256.Sum256(scope)
+		storeKey = hex.EncodeToString(sum[:])
+	}
 	if s.Idem == nil {
 		s.Idem = NewMemoryIdempotency()
 	}
-	if prior, ok, err := s.Idem.Get(key, fingerprint); err != nil {
+	if prior, ok, err := s.Idem.Get(storeKey, fingerprint); err != nil {
 		s.fail(w, http.StatusConflict, CodeIdempotencyConflict, err.Error())
 		return
 	} else if ok {
@@ -359,7 +377,7 @@ func (s *Server) writeIdempotent(
 		s.fail(w, http.StatusInternalServerError, CodeInternal, "response encoding failed")
 		return
 	}
-	s.Idem.Put(key, replay{Fingerprint: fingerprint, Status: successStatus, Body: payload})
+	s.Idem.Put(storeKey, replay{Fingerprint: fingerprint, Status: successStatus, Body: payload})
 	s.writeRaw(w, successStatus, payload)
 }
 

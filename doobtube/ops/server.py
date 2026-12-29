@@ -10,31 +10,38 @@ import argparse
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from doobtube.api import Backend, Request, RuntimeConfig
 from doobtube.ops.config import NonProductionConfig
+from doobtube.integrations.discovery import Discovery
+from doobtube.integrations.native import NativeRuntime
+from doobtube.integrations.transport import NativeError
 
-def runtime_config(cfg: NonProductionConfig) -> dict:
+def runtime_config(cfg: NonProductionConfig, native=None) -> dict:
     origin=f"http://{cfg.host}:{cfg.port}"
+    # Browser receives only the same-origin public relay, never native endpoints or secrets.
+    status=native.status() if native else None
+    media_url=origin+"/native/media" if status and status["public_ready"] else None
     return {
         "schema":"doobtube-web-runtime-v1",
         "site":{"name":"DoobTube","productionOrigin":None},
         "network":{"chainId":cfg.chain_id,"network":cfg.network},
         "services":{
             "doobtube":{"baseUrl":origin},
-            "media":{"serviceId":"420/service/media/v1","baseUrl":None},
+            "media":{"serviceId":"420/service/media/v1","baseUrl":media_url},
             "search":{"serviceId":"420/service/search/v1","baseUrl":None},
             "notifications":{"serviceId":"420/service/notifications/v1","baseUrl":None},
         },
         "features":{
-            "feed":True,"search":True,"playback":True,"library":True,
-            "upload":True,"livestreaming":True,"subscriptions":True,
-            "moderation":True,"preferences":True,"delete":False,"export":False,
+            "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
+            "upload":False,"livestreaming":False,"subscriptions":False,
+            "moderation":False,"preferences":False,"delete":False,"export":False,
         },
         "execution":{
-            "status":"NONPRODUCTION_LOOPBACK_DEPENDENCIES_UNRESOLVED",
+            "status":"NONPRODUCTION_NATIVE_PUBLIC_READS" if media_url else "NONPRODUCTION_LOOPBACK_DEPENDENCIES_UNRESOLVED",
             "requireWalletChainMatch":True,
             "requireHTTPS":False,
         },
@@ -62,6 +69,46 @@ class Handler(BaseHTTPRequestHandler):
         self._json(response.status,dict(response.body))
         return True
 
+    def _native(self,parsed):
+        native=self.server.backend.native_runtime
+        if not native: return self._json(503,{"version":"v1","error":{"code":"DEPENDENCY_UNRESOLVED","message":"native service unavailable"}})
+        path=parsed.path.removeprefix("/native/media")
+        try:
+            query=parse_qs(parsed.query,keep_blank_values=True)
+            if any(len(v)!=1 for v in query.values()): raise NativeError("INVALID_QUERY",400)
+            q={k:v[0] for k,v in query.items()}
+            if path in ("/v1/compatibility","/v1/capabilities") and not q:
+                client=native.media()
+                data=client.compatibility() if path.endswith("compatibility") else client.capabilities()
+            elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
+                data=native.media().assets(q.get("cursor",""),int(q.get("limit","24")))
+                data={"items":[x for x in data["items"] if x.get("status")=="READY" and x.get("visibility")=="PUBLIC"],"next_cursor":data.get("next_cursor","")}
+            elif path.startswith("/v1/assets/") and not q:
+                from urllib.parse import unquote
+                data=native.media().asset(unquote(path.removeprefix("/v1/assets/")))
+                if data.get("status")!="READY" or data.get("visibility")!="PUBLIC": raise NativeError("NOT_FOUND",404)
+            elif path=="/v1/search" and set(q)<= {"q","cursor","limit"}:
+                client=native.media()
+                data=client.search(q.get("q",""),q.get("cursor",""),int(q.get("limit","24")))
+                # Search is a projection; verify each result's current public Media state.
+                items=[]
+                deadline=time.monotonic()+8
+                for item in data["items"][:24]:
+                    if time.monotonic()>=deadline: raise NativeError("SEARCH_VERIFICATION_DEADLINE")
+                    try:
+                        from urllib.parse import urlsplit, unquote
+                        canonical=urlsplit(item.get("canonical_url",""))
+                        asset_id=unquote(canonical.path.removeprefix("/media/")) if not canonical.netloc and not canonical.scheme and canonical.path.startswith("/media/") and not canonical.query and not canonical.fragment else item.get("id","")
+                        asset=client.asset(asset_id)
+                        if asset.get("status")=="READY" and asset.get("visibility")=="PUBLIC": items.append({**item,"id":asset_id})
+                    except NativeError as exc:
+                        if exc.status not in (400,404): raise
+                data={"items":items,"next_cursor":data.get("next_cursor","")}
+            else: raise NativeError("NOT_FOUND",404)
+            return self._json(200,{"version":"v1","data":data})
+        except (ValueError,TypeError): return self._json(400,{"version":"v1","error":{"code":"INVALID_QUERY","message":"invalid request"}})
+        except NativeError as exc: return self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":"native service request unavailable"}})
+
     def _file(self,path: Path,content_type: str) -> None:
         if not path.exists() or not path.is_file():
             self.send_error(404)
@@ -78,7 +125,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed=urlparse(self.path)
         if parsed.path=="/runtime-config.json":
-            return self._json(200,runtime_config(self.server.cfg))
+            return self._json(200,runtime_config(self.server.cfg,self.server.backend.native_runtime))
+        if parsed.path.startswith("/native/media/"):
+            return self._native(parsed)
         if self._backend():
             return
         rel=parsed.path.lstrip("/") or "index.html"
@@ -119,9 +168,17 @@ def create_server(cfg:NonProductionConfig) -> Server:
         raise FileNotFoundError("web build missing; run npm --prefix doobtube/web run build")
     db=Path(cfg.database_path)
     db.parent.mkdir(parents=True,exist_ok=True)
+    native=None
+    if cfg.native_discovery:
+        d=cfg.native_discovery
+        if set(d)-{"manifest","publicKey","publicKeySha256","pins","revisionFloors","allowLoopback"}:
+            raise ValueError("unknown native discovery config field")
+        native=NativeRuntime(Discovery(d["manifest"],d["publicKey"],d["publicKeySha256"],
+            cfg.chain_id,cfg.network,d["pins"],revisions=d.get("revisionFloors"),
+            allow_loopback=d.get("allowLoopback") is True))
     backend=Backend(
         RuntimeConfig(cfg.chain_id,cfg.network,str(db),secret_provider_ref="nonproduction://none"),
-        dependency_probe=lambda:{"420Media":cfg.media_available,"420Registry":cfg.registry_available},
+        native_runtime=native,
     )
     return Server(cfg,backend)
 

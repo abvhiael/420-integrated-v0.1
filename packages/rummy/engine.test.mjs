@@ -67,4 +67,12 @@ test('protected-discard multi-card layoff is rejected by direct authority',()=>{
  assert(!q.a.seatState(0).legalActions.some(x=>x.type==='LAY_OFF'&&x.cards.length===3));q.step(0,'LAY_OFF',{meldId:'m1',cards:h0.slice(4,7).map(N)},{error:'ILLEGAL_ACTION'});q.step(0,'DISCARD',{cardId:'clubs-7'});q.step(1,'LEAVE');q.finish();
 });
 
-test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,32);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});
+
+test('consumed protected discard does not prohibit an ordinary final discard',()=>{
+ const q=scenario(settings('protected-discard-consumed','classic',2));
+ const h0=['clubs-a','clubs-2','clubs-3','diamonds-4','hearts-4','spades-4','hearts-7','hearts-8','hearts-9','spades-k'],h1=['diamonds-a','diamonds-2','diamonds-3','diamonds-5','diamonds-6','diamonds-7','diamonds-8','diamonds-9','diamonds-10','diamonds-j'];
+ q.start(arrange('classic',[h0,h1],'clubs-4'));
+ q.step(0,'DRAW_DISCARD');q.step(0,'MELD',{kind:'run',cards:[...h0.slice(0,3),'clubs-4'].map(N)});q.step(0,'MELD',{kind:'run',cards:h0.slice(6,9).map(N)});q.step(0,'MELD',{kind:'set',cards:h0.slice(3,6).map(N)});q.step(0,'DISCARD',{cardId:'spades-k'});assert.equal(q.finish().status,'complete');
+});
+
+test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,33);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});

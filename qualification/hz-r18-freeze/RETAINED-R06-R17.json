@@ -1245,6 +1245,43 @@
           "size": 7574
         }
       ]
+    },
+    {
+      "id": "HZ-R09",
+      "source": "51553fafee9da86730768e703db4cc21f6e47d6b",
+      "archiveCommit": "500eda36e876a6c59e7968d02c8079880726fbc0",
+      "files": [
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/SHA256SUMS",
+          "sha": "3c46796b9ebb7a62196a1d0a1fbd6c86709e410d",
+          "size": 79
+        },
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/original.zip",
+          "sha": "8b1de63800c63e65f466c31182d836f86206ffe3",
+          "size": 4783
+        },
+        {
+          "path": "qualification/51553fafee9da86730768e703db4cc21f6e47d6b/summary.json",
+          "sha": "90ec674cdbebaba9a7346baccc3e7383abde0506",
+          "size": 345
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/SHA256SUMS",
+          "sha": "cca0b331b8a892109b93fd11e259e0d57e213aa3",
+          "size": 79
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/original.zip",
+          "sha": "e75eb54a1f33850c07639234ec37d72804cb53bc",
+          "size": 5423
+        },
+        {
+          "path": "qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14/summary.json",
+          "sha": "cad75fd06a4fa756162c97b3a071376cb780e3b1",
+          "size": 345
+        }
+      ]
     }
   ]
 }

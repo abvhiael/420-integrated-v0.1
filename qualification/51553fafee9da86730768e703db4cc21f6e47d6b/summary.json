@@ -1,0 +1,12 @@
+{
+  "source": "51553fafee9da86730768e703db4cc21f6e47d6b",
+  "run": 52254370242,
+  "job": 161592860334,
+  "artifact": 18033201951,
+  "sha256": "6948ee1faba75d22bc7384fd29949c2288a979a239f7bb28a94d34ce270a837f",
+  "passed": 2,
+  "failed": 0,
+  "internalChecksums": 6,
+  "sourceBlobs": 89,
+  "gitBlob": "8b1de63800c63e65f466c31182d836f86206ffe3"
+}

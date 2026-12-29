@@ -11,6 +11,7 @@ import ssl
 import threading
 import time
 from urllib.parse import urlsplit
+from .budget import current, remaining as request_remaining, RequestCancelled
 
 MAX_BODY = 2 << 20
 MAX_REQUEST = 128 << 10
@@ -111,17 +112,28 @@ class Transport:
             if not isinstance(key,str) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}",key):
                 raise NativeError("INVALID_IDEMPOTENCY_KEY",400)
             headers["Idempotency-Key"]=key
-        end=time.monotonic()+self.deadline
-        if not self.slots.acquire(timeout=self.deadline):
-            raise NativeError("CONNECTION_LIMIT")
+        try:
+            end=time.monotonic()+request_remaining(self.deadline)
+            while not self.slots.acquire(timeout=min(.1,max(0,end-time.monotonic()))):
+                request_remaining(self.deadline)
+                if time.monotonic()>=end: raise NativeError("CONNECTION_LIMIT")
+        except RequestCancelled:
+            raise NativeError("REQUEST_CANCELLED",504) from None
         try:
             self._admit()
             for attempt in range(self.attempts if method=="GET" else 1):
                 try:
+                    request_remaining(self.deadline)
                     value=self._once(method,path,headers,body,end)
                     self._record(False)
                     return value
+                except RequestCancelled:
+                    self._record(False)
+                    raise NativeError("REQUEST_CANCELLED",504) from None
                 except NativeError as exc:
+                    if exc.code=="REQUEST_CANCELLED":
+                        self._record(False)
+                        raise
                     transient=exc.code in ("UPSTREAM_TIMEOUT","UPSTREAM_UNAVAILABLE")
                     if not transient:
                         self._record(exc.status>=500)
@@ -153,6 +165,9 @@ class Transport:
             return sock
         conn._create_connection=connect
         timer=None
+        monitor=None
+        done=threading.Event()
+        budget=current.get()
         try:
             conn.connect()
             sock=conn.sock
@@ -165,6 +180,15 @@ class Transport:
             timer=threading.Timer(remaining,abort)
             timer.daemon=True
             timer.start()
+            if budget:
+                def watch():
+                    while not done.wait(.05):
+                        try: budget.remaining()
+                        except RequestCancelled:
+                            abort()
+                            return
+                monitor=threading.Thread(target=watch,daemon=True)
+                monitor.start()
             conn.request(method,path,body,headers)
             response=conn.getresponse()
             if 300<=response.status<400:
@@ -179,12 +203,20 @@ class Transport:
                 raise NativeError("UPSTREAM_CONTENT_TYPE",502)
             raw=response.read(MAX_BODY+1)
             if len(raw)>MAX_BODY: raise NativeError("UPSTREAM_BODY_LIMIT",502)
+            request_remaining(self.deadline)
             if time.monotonic()>=end: raise NativeError("UPSTREAM_TIMEOUT")
             return strict_json(raw)
+        except RequestCancelled:
+            raise NativeError("REQUEST_CANCELLED",504) from None
         except (TimeoutError,socket.timeout):
             raise NativeError("UPSTREAM_TIMEOUT") from None
         except (OSError,http.client.HTTPException):
+            if budget:
+                try: budget.remaining()
+                except RequestCancelled: raise NativeError("REQUEST_CANCELLED",504) from None
             raise NativeError("UPSTREAM_TIMEOUT" if time.monotonic()>=end else "UPSTREAM_UNAVAILABLE") from None
         finally:
+            done.set()
             if timer: timer.cancel()
             conn.close()
+            if monitor: monitor.join(.1)

@@ -51,10 +51,11 @@ class AuthContext:
     capabilities: frozenset[str] = field(default_factory=frozenset)
 
     account_subject: str | None = None
+    operator_ref: str | None = None
 
     @property
     def anonymous(self) -> bool:
-        return not bool(self.wallet or self.account_subject)
+        return not bool(self.wallet or self.account_subject or self.operator_ref)
 
     @property
     def preference_actor(self) -> str:

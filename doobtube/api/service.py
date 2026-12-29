@@ -6,6 +6,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import re
 import uuid
+import threading
+from doobtube.integrations.budget import checkpoint
 from typing import Any, Callable, Iterable, Mapping
 
 from doobtube.api.errors import (
@@ -47,12 +49,15 @@ class RuntimeConfig:
 class Metrics:
     def __init__(self):
         self._counters: dict[str, int] = {}
+        self._lock = threading.Lock()
 
     def inc(self, name: str) -> None:
-        self._counters[name] = self._counters.get(name, 0) + 1
+        with self._lock:
+            self._counters[name] = self._counters.get(name, 0) + 1
 
     def snapshot(self) -> dict[str, int]:
-        return dict(sorted(self._counters.items()))
+        with self._lock:
+            return dict(sorted(self._counters.items()))
 
 
 class Backend:
@@ -150,7 +155,7 @@ class Backend:
             raise APIError(UNAUTHORIZED, "authenticated account or wallet required", 401)
         if auth.chain_id != self.config.chain_id or auth.network != self.config.network:
             raise APIError(DEPENDENCY_MISMATCH, "wallet chain/network mismatch", 409)
-        if capability and capability != "doobtube.preferences" and not auth.wallet:
+        if capability and capability != "doobtube.preferences" and not auth.wallet and not (auth.operator_ref and capability.startswith("doobtube.operator.")):
             raise APIError(FORBIDDEN, "wallet authority required", 403)
         if capability and capability not in auth.capabilities:
             raise APIError(FORBIDDEN, "required capability unavailable", 403)
@@ -185,7 +190,9 @@ class Backend:
                 if prior.request_hash != request_hash:
                     raise APIError(IDEMPOTENCY_CONFLICT, "idempotency key reused with different payload", 409)
                 return json.loads(prior.response_json)
+            checkpoint()
             response = dict(effect())
+            checkpoint()
             self.store.put_idempotency(
                 key, actor, operation, request_hash, response, rfc3339(self.now())
             )
@@ -196,6 +203,8 @@ class Backend:
         allowed = {"autoplay", "reduced_motion", "muted_creators"}
         if any(k not in allowed for k in request.body):
             raise APIError(INVALID_REQUEST, "unknown preference field", 400)
+        if any(k in request.body and type(request.body[k]) is not bool for k in ("autoplay", "reduced_motion")):
+            raise APIError(INVALID_REQUEST, "invalid boolean preference", 400)
         if "muted_creators" in request.body:
             value = request.body["muted_creators"]
             if not isinstance(value, list) or len(value) > 500 or any(not isinstance(x, str) or len(x) > 160 for x in value):
@@ -262,14 +271,17 @@ class Backend:
     def request_rebuild(self, request: Request) -> Response:
         auth = self._auth(request, capability="doobtube.operator.rebuild")
 
+        actor=auth.operator_ref or auth.wallet or ""
+        if request.body:
+            raise APIError(INVALID_REQUEST, "rebuild accepts an empty object", 400)
         def effect():
-            self.abuse.require(auth.wallet or "", "control.rebuild")
-            job_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"doobtube:rebuild:{auth.wallet}:{self._idempotency_key(request)}"))
+            self.abuse.require(actor, "control.rebuild")
+            job_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"doobtube:rebuild:{actor}:{self._idempotency_key(request)}"))
             now = rfc3339(self.now())
             self.store.enqueue_job({
                 "job_id": job_id,
                 "kind": "projection_rebuild",
-                "payload": {"requested_by": auth.wallet},
+                "payload": {"requested_by": actor},
                 "state": "PENDING",
                 "attempts": 0,
                 "max_attempts": self.config.max_job_attempts,
@@ -280,12 +292,12 @@ class Backend:
             })
             return {"job_id": job_id, "state": "PENDING"}
 
-        data = self._idempotent(request, actor=auth.wallet or "", operation="control.rebuild", effect=effect)
+        data = self._idempotent(request, actor=actor, operation="control.rebuild", effect=effect)
         return self._ok(202, data)
 
     def metrics_endpoint(self, request: Request) -> Response:
         auth = self._auth(request, capability="doobtube.operator.metrics")
-        self.abuse.require(auth.wallet or "", "operator.metrics")
+        self.abuse.require(auth.operator_ref or auth.wallet or "", "operator.metrics")
         return self._ok(200, {"counters": self.metrics.snapshot()})
 
     def apply_projection(self, event: ProjectionEvent) -> None:

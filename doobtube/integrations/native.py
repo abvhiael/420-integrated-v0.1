@@ -179,8 +179,9 @@ class SearchClient:
         return data
 
 class NativeRuntime:
-    def __init__(self,discovery):
+    def __init__(self,discovery,*,gateway_configured=False):
         self.discovery=discovery
+        self.gateway_configured=gateway_configured
         self.transports={}
         self.lock=threading.Lock()
 
@@ -241,10 +242,10 @@ class NativeRuntime:
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
             "upload":False,"livestream":False,"subscriptions":False,
-            "moderation":False,"preferences":False,
+            "moderation":False,"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,
                 "media_features":{k:v for k,v in features.items() if isinstance(k,str) and type(v) is bool},
                 "degraded":not all(workflows.values()),
-                "mutation_gateway":"UNAVAILABLE_DT_R04",
+                "mutation_gateway":"CONFIGURED_NOT_LIVE_QUALIFIED" if self.gateway_configured else "UNAVAILABLE",
                 "public_ready":workflows["public_read"]}

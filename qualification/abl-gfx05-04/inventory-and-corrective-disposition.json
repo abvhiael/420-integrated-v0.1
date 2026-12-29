@@ -88,5 +88,44 @@
       "gitBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e"
     }
   ],
-  "remaining": "Complete Flowering and Ripening corrective sheets, master assembly, native artwork calibration/anchors, evidence, registry, acceptance and merge."
+  "remaining": "Replace seven Flowering and seven Ripening sprites with approved age-specific artwork; assemble two masters; complete anatomical scale and interaction anchors across 42 expressions; consolidated review, final registry/acceptance and integration.",
+  "partialNativeIntegrity": {
+    "workflowRun": 52457974452,
+    "conclusion": "success",
+    "sourceCommit": "b00208b41cfcef0408b6e181dcfcd1ac829da18b",
+    "verifiedRecords": 32,
+    "expressive": 28,
+    "neutral": 4,
+    "masters": [
+      {
+        "stage": "germination",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-germination-poses.png",
+        "gitBlob": "45a82bb745711d34d09148aab451f826f3e31307",
+        "sha256": "cf478b58b0eb4f62e69d5d9221974f4f26bf6a074029f47ef94903c850933e43",
+        "bytes": 2004865
+      },
+      {
+        "stage": "taking-root",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-taking-root-poses.png",
+        "gitBlob": "2423ff1f694e12ebab86e343c0e3918ba9bca1d7",
+        "sha256": "ea7d24f13ed58bbaa2db4db97c8ac8c284fe4135fed291fb81964fdce017bc37",
+        "bytes": 2286304
+      },
+      {
+        "stage": "vegetative-growth",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-vegetative-growth-poses.png",
+        "gitBlob": "1b3f85025288a9b54f9878369f9a81f6d928b765",
+        "sha256": "87ecfbf1440b227c5e3875242f681e7c3252b2b3867d9f4aada061260cc9609c",
+        "bytes": 2199080
+      },
+      {
+        "stage": "harvest",
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/abl-contact-gfx-05-marigold-marten-harvest-poses.png",
+        "gitBlob": "bfa892a1c827e3adecb196161cb1e3d90ab178ab",
+        "sha256": "7f3a53d321681991bb3b0d9309265c87aea874cfadd595b9b1eb6f49b4c1fb45",
+        "bytes": 2593957
+      }
+    ],
+    "report": "qualification/abl-gfx05-04/native-integrity-partial.json"
+  }
 }

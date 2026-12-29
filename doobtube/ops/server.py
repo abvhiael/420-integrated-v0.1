@@ -131,16 +131,18 @@ class Handler(BaseHTTPRequestHandler):
             length=int(lengths[0]) if lengths else 0
             if not 0<=length<=128<<10:raise NativeError("INVALID_BODY",400)
             body=self.rfile.read(length) if length else b""
+            if len(body)!=length:raise NativeError("INCOMPLETE_BODY",400)
             headers=self.headers.get_all("X-DoobTube-Assertion",[])
             keys=self.headers.get_all("Idempotency-Key",[])
             if len(headers)!=1 or len(keys)>1:raise NativeError("AUTH_REQUIRED",401)
             key=keys[0] if keys else ""
             a=self.server.edge.verify(headers[0],self.command,self.path,body,key)
-            payload=strict_json(body) if body else {}
+            try:payload=strict_json(body) if body else {}
+            except NativeError:raise NativeError("INVALID_JSON",400) from None
             if not isinstance(payload,dict):raise NativeError("INVALID_BODY",400)
             if prefs:
                 if parsed.query:raise NativeError("INVALID_QUERY",400)
-                with self.server.preference_lock:
+                with (self.server.serial() if hasattr(self.server,"serial") else self.server.preference_lock):
                     res=self.server.backend.handle(Request(self.command,path,{},{"Idempotency-Key":key},payload,self.server.edge.context(a)))
                 self._json(res.status,dict(res.body));return True
             if not a["wallet"] or not a["token"]:raise NativeError("WALLET_AUTH_REQUIRED",401)

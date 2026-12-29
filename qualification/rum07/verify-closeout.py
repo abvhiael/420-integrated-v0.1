@@ -26,12 +26,35 @@ def verify(base,head,event):
  assert expected==changes(actual,head),(sorted(changes(actual,head)^expected),'integration paths')
  assert set(m['blobs'])==expected-{ROOT+'FINAL.json'}
  assert all(blob(head,p)==v for p,v in m['blobs'].items())
- drift=changes(ANCHOR,base)
+ compat='e737e6756d587fb235e92bff660c59809fef0c21'
+ compatbase='e9611ef8b35fbed6b2ede3740805096dd387ac6d'
+ assert m['compatibilitySource']==compat and m['compatibilityBase']==compatbase
+ git('merge-base','--is-ancestor',compatbase,base)
+ drift=changes(compatbase,base)
  assert not drift.intersection(expected),'overlapping main drift'
- assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and any('/'+d+'/' in p for d in ('poses','candidate-masters','evidence')) and (p.endswith(('.png','.json')) or p.endswith('/a')) for p in drift),('unqualified main drift',sorted(drift))
- for p in ('packages','services','cmd','internal','execution','sdk','indexer','media','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
-  assert blob(q,p)==blob(head,p),('qualified source changed',p)
-  if p!='deployments/bong-goggles-rummy':assert blob(ANCHOR,p)==blob(base,p),('base dependency changed',p)
+ # Independently qualified dependencies are pinned at their actual Go package
+ # directories, not unrelated applications elsewhere in the same top-level tree.
+ prefix='github.com/420integrated/420-integrated/'
+ def deps(folder):
+  return {line.split()[0].removeprefix(prefix) for line in read(head,folder+'GO-DEPENDENCIES').decode().splitlines() if line.startswith(prefix) and not line.split()[0].endswith('.test')}
+ original=deps(ROOT+'receipts/')
+ compatible=deps(ROOT+'compatibility/')
+ assert original==compatible,('Go dependency graph changed',sorted(original^compatible))
+ for p in sorted(compatible|{'cmd/bong-goggles-social','docs/games/classics/rummy/v1','go.mod','go.sum','deployments/bong-goggles-rummy'}):
+  assert blob(compat,p)==blob(head,p),('qualified integration dependency changed',p)
+  if p!='deployments/bong-goggles-rummy':assert blob(compatbase,p)==blob(base,p),('base dependency changed',p)
+ for p in ('packages/rummy','services/bong-goggles-account-social','cmd/bong-goggles-social','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
+  assert blob(q,p)==blob(compat,p)==blob(head,p),('qualified Rummy authority changed',p)
+ for p in drift:
+  assert not p.startswith('.github/workflows/'),('scheduler drift requires preflight',p)
+ folder=ROOT+'compatibility/'
+ sums(head,folder)
+ assert blob(head,folder+'SHA256SUMS')==m['compatibilityManifest']
+ assert read(head,folder+'SOURCE').decode().strip()==compat
+ assert b'RUM07 AUTHENTICATED TRANSACTIONS AND SETTLEMENT PASS' in read(head,folder+'postgres.log')
+ assert b'RUM07 COLD SERVICE PROCESS PASS' in read(head,folder+'postgres.log')
+ rec=json.loads(read(head,ROOT+'compatibility-run.json'))
+ assert rec['id']==52639484794 and rec['head_sha']==compat and rec['conclusion']=='success'
  for p in ('packages/rummy','services/bong-goggles-account-social','cmd/bong-goggles-social','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
   assert blob('01d20de15b91f0c64713254c261104fea7068c41',p)==blob(q,p)
  for folder in ('original-52632214113/','corrected-52633461681/','receipts/'):

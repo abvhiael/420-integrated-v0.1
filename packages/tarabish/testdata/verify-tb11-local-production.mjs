@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {SESSION_KEY} from '../tabletop/local-session.mjs';
+import {SESSION_KEY,createLocalHost} from '../tabletop/local-session.mjs';
+import {chooseAction,newMemory} from '../ai.mjs';
 const {chromium}=await import(pathToFileURL(process.env.TB06_PLAYWRIGHT).href);
 const origin='https://bonggoggles.420integrated.org',dest=resolve(process.argv[2]),device=process.argv[3];
 const viewport=({desktop:{width:1440,height:960},tablet:{width:768,height:1024},mobile:{width:390,height:844}})[device];assert(viewport);
@@ -40,7 +41,26 @@ try{
  ok((await button("seat-2").innerText()).includes("Partner"),"AI partner North");
  ok((await button("seat-0").locator("img.avatar").getAttribute("src")).includes("fox-mulderp"),"selected avatar");
  await reloadPaused();eq((await save()).preferences.name,"Tavern Guest");eq((await save()).preferences.difficulty,"easy");eq((await save()).current.config.mode,"practice");
- await waitHuman();await click("hint");eq(await title(),"Practice hint");ok((await button("modal-body").innerText()).length>20,"contextual hint");await modalClick("Close");
+ await waitHuman();
+ const beforeHint=await save();
+ const view=createLocalHost({storage:{getItem:()=>JSON.stringify(beforeHint)}}).read().view;
+ eq(view.activeSeat,0,"hint is offered only on the human turn");
+ ok(["bidding","playing"].includes(view.phase),"hint applies to an actionable phase");
+ const suggestion=chooseAction(view,0,view.phase==="bidding"?"medium":"easy",newMemory()).action;
+ const suits={C:"Clubs",D:"Diamonds",H:"Hearts",S:"Spades"},ranks={A:"Ace",K:"King",Q:"Queen",J:"Jack"};
+ const cardLabel=c=>(ranks[c.slice(1)]??c.slice(1))+" of "+suits[c[0]];
+ await click("hint");eq(await title(),"Practice hint");
+ const hintText=(await button("modal-body").innerText()).trim().replace(/\s+/g," ");
+ if(view.phase==="bidding"){
+   if(suggestion.type==="pass"){ok(view.legal.pass,"recommended pass is legal");ok(hintText.startsWith("Consider passing."),"valid short pass recommendation");}
+   else{ok(view.legal.call.includes(suggestion.payload.suit),"recommended trump call is legal");ok(hintText.startsWith("Consider calling "+suits[suggestion.payload.suit]+"."),"contextual trump recommendation");}
+   if(!view.legal.pass)ok(hintText.includes("You must call trump."),"compulsory call explained");
+ }else{
+   const card=suggestion.payload.card;ok(view.legal.cards.includes(card),"recommended card is legal");
+   ok(hintText.includes("Legal cards: "+view.legal.cards.map(cardLabel).join(", ")+".")&&hintText.includes("Consider "+cardLabel(card)+"."),"contextual legal card recommendation");
+ }
+ eq((await save()).current.commands,beforeHint.current.commands,"hint does not submit a gameplay command");
+ report.hint={phase:view.phase,action:suggestion.type,text:hintText,legal:true,nonMutating:true};await modalClick("Close");
  await screenshot("practice-resumed");report.scenarios.push("direct guest launch, South/North seats, settings, practice, reload without autoplay, explicit resume");
  await click("restart");eq(await title(),"Restart match?");const prior=(await save()).current.matchId;await modalClick("Restart");ok((await save()).current.matchId!==prior,"restart creates fresh match");eq((await save()).current.commands.length,0);
  await pause();await click("resume");ok(await button("game").isVisible(),"manual resume after leave");await pause();

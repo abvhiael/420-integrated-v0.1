@@ -1,4 +1,4 @@
-# RUM-06 — Local gameplay and persistence (QUALIFIED; closure effective on merge)
+# RUM-06 — Local gameplay and persistence (CLOSED)
 
 RUM-05 is closed. [AI acceptance](RUM-05-AI.md), [closure receipt](../../../qualification/rum05/CLOSURE.json), [tabletop acceptance](RUM-04-TABLETOP.md), [engine acceptance](RUM-03-ENGINES.md), [frozen v1 rules](rummy/v1/README.md). Preserve wallet-free local play, human hotseat and all three computer levels, avatar/card-back/table choices and animation pacing. No public release in this milestone.
 
@@ -23,3 +23,7 @@ Qualification passed: local model and actual browser recovery, history, practice
 ## Final qualification
 
 [Run #52572030181](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52572030181) passed on exact source `2162d07cc125373ccae29745b560594affdbf88f`. Eleven focused model/controller tests passed, including versioned replay, corrupted/obsolete save handling, quota and concurrent-tab protection, durable reset, fresh recycle entropy, score/history deduplication and private practice hints. Actual Chromium local recovery, AI worker and human tabletop reports all passed (14 screenshots, zero page errors); actual tab close/reopen, 2–4 seats, pause/reload/resume, print controls, history, rematch and no external requests verified. The internal bundle contains 12 code files and 203 unchanged runtime artworks. Both release-lock denials passed. Twenty-seven archive checksums and independent repository readback passed. All 22 source and 11 dependency pins matched. [Exact-source manifest](../../../qualification/rum06/FINAL.json). Temporary workflow archived inactive. Local browser storage limits and device-owner access apply; RUM-05-F01 remains required before direct multiplayer authority integration. No public activation or backend deployment.
+
+## Formal closure
+
+PR #1909 merged into main at `d15445834a5d200c5be328f876cc5d40c9a33d82`; all 41 integration paths independently matched without missing, unexpected or mismatched blobs. GitHub reported clean mergeability and accepted the ordinary merge. No separate PR documentation qualification was observed. [Closure receipt](../../../qualification/rum06/CLOSURE.json). RUM-07 is active; RUM-05-F01 is its direct authority entry requirement.

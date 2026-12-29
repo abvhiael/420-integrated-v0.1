@@ -1,0 +1,50 @@
+name: HZ R17 container candidate security scan
+on:
+  push:
+    branches: [qualification/hz-r17-security]
+    paths: ['.github/workflows/hz-r17-container.yml']
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hz
+            contracts/config
+          sparse-checkout-cone-mode: false
+      - name: Resolve current maintained Node 22 base and verify runtime payload
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          docker pull node:22-alpine
+          base=$(docker image inspect node:22-alpine --format '{{index .RepoDigests 0}}')
+          printf '%s\n' "$base" | tee evidence/base-digest.txt
+          docker run --rm "$base" node --version | tee evidence/node-version.txt
+          sed "s|^FROM .*|FROM $base|" hz/service/Dockerfile > "$RUNNER_TEMP/Dockerfile.hz"
+          docker build -f "$RUNNER_TEMP/Dockerfile.hz" -t hz-r17-candidate .
+          docker run --rm --entrypoint sh hz-r17-candidate -c 'find /app -type f | sort | xargs sha256sum' > evidence/runtime-first.txt
+          docker build --no-cache -f "$RUNNER_TEMP/Dockerfile.hz" -t hz-r17-rebuild .
+          docker run --rm --entrypoint sh hz-r17-rebuild -c 'find /app -type f | sort | xargs sha256sum' > evidence/runtime-second.txt
+          cmp evidence/runtime-first.txt evidence/runtime-second.txt
+          docker image inspect hz-r17-candidate --format '{{.Id}} {{.Config.User}}' | tee evidence/image.txt
+          test "$(docker image inspect hz-r17-candidate --format '{{.Config.User}}')" = node
+      - name: Scan actual built release candidate
+        run: |
+          set -euo pipefail
+          docker pull aquasec/trivy:0.67.2
+          scanner=$(docker image inspect aquasec/trivy:0.67.2 --format '{{index .RepoDigests 0}}')
+          echo "$scanner" | tee evidence/scanner.txt
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/evidence:/evidence" "$scanner" image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output /evidence/container-vulnerabilities.json hz-r17-candidate
+      - name: Seal evidence
+        if: always()
+        run: cd evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-container-${{ github.sha }}
+          path: evidence/

@@ -10,6 +10,10 @@ import argparse
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import base64
+import os
+import re
+import threading
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -18,10 +22,11 @@ from doobtube.api import Backend, Request, RuntimeConfig
 from doobtube.ops.config import NonProductionConfig
 from doobtube.integrations.discovery import Discovery
 from doobtube.integrations.native import NativeRuntime
-from doobtube.integrations.transport import NativeError
+from doobtube.integrations.transport import NativeError, strict_json
+from doobtube.security.edge import EdgeAuthority
 
-def runtime_config(cfg: NonProductionConfig, native=None) -> dict:
-    origin=f"http://{cfg.host}:{cfg.port}"
+def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> dict:
+    origin="https://doobtube.420integrated.org" if auth_edge else f"http://{cfg.host}:{cfg.port}"
     # Browser receives only the same-origin public relay, never native endpoints or secrets.
     status=native.status() if native else None
     media_url=origin+"/native/media" if status and status["public_ready"] else None
@@ -38,10 +43,11 @@ def runtime_config(cfg: NonProductionConfig, native=None) -> dict:
         "features":{
             "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
             "upload":False,"livestreaming":False,"subscriptions":False,
-            "moderation":False,"preferences":False,"delete":False,"export":False,
+            "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
             "status":"NONPRODUCTION_NATIVE_PUBLIC_READS" if media_url else "NONPRODUCTION_LOOPBACK_DEPENDENCIES_UNRESOLVED",
+            "accountGateway":bool(auth_edge),
             "requireWalletChainMatch":True,
             "requireHTTPS":False,
         },
@@ -109,6 +115,68 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,TypeError): return self._json(400,{"version":"v1","error":{"code":"INVALID_QUERY","message":"invalid request"}})
         except NativeError as exc: return self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":"native service request unavailable"}})
 
+    def _protected(self):
+        parsed=urlparse(self.path)
+        path=parsed.path
+        prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
+        media=path.startswith("/native/media/v1/") and (self.command!="GET" or re.fullmatch(r"/native/media/v1/livestreams/[A-Za-z0-9._:-]{1,160}",path))
+        if not prefs and not media:return False
+        if not self.server.edge:
+            if self.command=="GET":
+                self._json(401,{"version":"v1","error":{"code":"AUTH_REQUIRED","message":"authenticated gateway unavailable"}});return True
+            return False
+        try:
+            lengths=self.headers.get_all("Content-Length",[])
+            if self.headers.get("Transfer-Encoding") or len(lengths)>1:raise NativeError("INVALID_BODY",400)
+            length=int(lengths[0]) if lengths else 0
+            if not 0<=length<=128<<10:raise NativeError("INVALID_BODY",400)
+            body=self.rfile.read(length) if length else b""
+            if len(body)!=length:raise NativeError("INCOMPLETE_BODY",400)
+            headers=self.headers.get_all("X-DoobTube-Assertion",[])
+            keys=self.headers.get_all("Idempotency-Key",[])
+            if len(headers)!=1 or len(keys)>1:raise NativeError("AUTH_REQUIRED",401)
+            key=keys[0] if keys else ""
+            a=self.server.edge.verify(headers[0],self.command,self.path,body,key)
+            try:payload=strict_json(body) if body else {}
+            except NativeError:raise NativeError("INVALID_JSON",400) from None
+            if not isinstance(payload,dict):raise NativeError("INVALID_BODY",400)
+            if prefs:
+                if parsed.query:raise NativeError("INVALID_QUERY",400)
+                with (self.server.serial() if hasattr(self.server,"serial") else self.server.preference_lock):
+                    res=self.server.backend.handle(Request(self.command,path,{},{"Idempotency-Key":key},payload,self.server.edge.context(a)))
+                self._json(res.status,dict(res.body));return True
+            if not a["wallet"] or not a["token"]:raise NativeError("WALLET_AUTH_REQUIRED",401)
+            native=self.server.backend.native_runtime
+            if not native:raise NativeError("DEPENDENCY_UNRESOLVED")
+            client=native.media();token=a["token"];wallet=a["wallet"]
+            p=path.removeprefix("/native/media/v1/")
+            query=parse_qs(parsed.query,keep_blank_values=True)
+            if any(len(v)!=1 for v in query.values()):raise NativeError("INVALID_QUERY",400)
+            q={k:v[0] for k,v in query.items()}
+            def bind(field):
+                if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
+                payload[field]=wallet
+            if self.command=="POST" and not q:
+                if p=="uploads/prepare":bind("owner_ref");data=client.prepare_upload(payload,token,key)
+                elif p=="livestreams":bind("controller");data=client.livestream_create(payload,token,key)
+                elif p=="notifications/subscriptions":bind("user_ref");data=client.subscribe(payload,token,key)
+                elif p=="signing/intents":bind("wallet");data=client.signing_intent(payload,token,key)
+                elif p=="moderation/reports":bind("reporter_ref");data=client.report(payload,token,key)
+                elif re.fullmatch(r"livestreams/[A-Za-z0-9._:-]{1,160}/(start|stop)",p):
+                    bind("controller");_,sid,action=p.split("/");data=client.livestream_action(sid,action,payload,token,key)
+                elif re.fullmatch(r"moderation/decisions/[A-Za-z0-9._:-]{1,160}/appeals",p):
+                    bind("appellant_ref");data=client.appeal(p.split("/")[2],payload,token,key)
+                else:raise NativeError("NOT_FOUND",404)
+            elif self.command=="DELETE" and re.fullmatch(r"notifications/subscriptions/[A-Za-z0-9._:-]{1,160}",p) and q=={"user_ref":wallet}:
+                data=client.unsubscribe(p.split("/")[2],wallet,token,key)
+            elif self.command=="GET" and re.fullmatch(r"livestreams/[A-Za-z0-9._:-]{1,160}",p) and q=={"controller":wallet}:
+                data=client.livestream(p.split("/")[1],wallet,token)
+            else:raise NativeError("NOT_FOUND",404)
+            self._json(200,{"version":"v1","data":data})
+        except (ValueError,TypeError):self._json(400,{"version":"v1","error":{"code":"INVALID_REQUEST","message":"invalid authenticated request"}})
+        except NativeError as exc:self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":"authenticated request denied"}})
+        return True
+
     def _file(self,path: Path,content_type: str) -> None:
         if not path.exists() or not path.is_file():
             self.send_error(404)
@@ -123,9 +191,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if self._protected():return
         parsed=urlparse(self.path)
         if parsed.path=="/runtime-config.json":
-            return self._json(200,runtime_config(self.server.cfg,self.server.backend.native_runtime))
+            return self._json(200,runtime_config(self.server.cfg,self.server.backend.native_runtime,self.server.edge is not None))
         if parsed.path.startswith("/native/media/"):
             return self._native(parsed)
         if self._backend():
@@ -145,6 +214,7 @@ class Handler(BaseHTTPRequestHandler):
         self._file(target,ctype)
 
     def do_POST(self):
+        if self._protected():return
         self._json(501,{"version":"v1","error":{"code":"NONPRODUCTION_AUTH_NOT_CONFIGURED","message":"authority-bearing writes require a qualified deployment authentication gateway"}})
 
     do_PUT=do_POST
@@ -155,7 +225,9 @@ class Handler(BaseHTTPRequestHandler):
         super().log_message(format,*args)
 
 class Server(ThreadingHTTPServer):
-    def __init__(self,cfg:NonProductionConfig,backend:Backend):
+    def __init__(self,cfg:NonProductionConfig,backend:Backend,edge=None):
+        self.edge=edge
+        self.preference_lock=threading.Lock()
         self.cfg=cfg
         self.backend=backend
         self.web_root=Path(cfg.web_root).resolve()
@@ -180,7 +252,12 @@ def create_server(cfg:NonProductionConfig) -> Server:
         RuntimeConfig(cfg.chain_id,cfg.network,str(db),secret_provider_ref="nonproduction://none"),
         native_runtime=native,
     )
-    return Server(cfg,backend)
+    edge=None
+    if cfg.auth_edge:
+        raw=os.environ.get("DOOBTUBE_EDGE_KEY","")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{43}",raw):backend.close();raise ValueError("edge key required")
+        edge=EdgeAuthority(base64.urlsafe_b64decode(raw+"="),cfg.chain_id,cfg.network)
+    return Server(cfg,backend,edge)
 
 def main(argv=None) -> int:
     parser=argparse.ArgumentParser(description="Run loopback-only DoobTube non-production deployment")
@@ -189,7 +266,7 @@ def main(argv=None) -> int:
     cfg=NonProductionConfig.load(args.config)
     server=create_server(cfg)
     print(f"DoobTube non-production deployment: http://{cfg.host}:{cfg.port}")
-    print("Authority-bearing writes are disabled until a qualified auth/session gateway is integrated.")
+    print("Protected requests require the opt-in verified DoobTube edge; direct browser writes denied.")
     try:
         server.serve_forever()
     finally:

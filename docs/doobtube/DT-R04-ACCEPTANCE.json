@@ -1,0 +1,164 @@
+{
+  "schema": "doobtube-dt-r04-acceptance-v1",
+  "milestone": "DT-R04",
+  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "baseline": "06d009ed54363f357c007200f9819ace4d52afbb",
+  "qualified_final": "c499e10503749e998026f75387edc52aa51942bd",
+  "source_candidates": [
+    "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e",
+    "c499e10503749e998026f75387edc52aa51942bd"
+  ],
+  "tests": {
+    "python_distinct": 23,
+    "browser_unit_distinct": 13,
+    "go_distinct": 13,
+    "total_distinct": 49,
+    "failed_current": 0,
+    "command_compile": "PASS; no test files"
+  },
+  "criteria": [
+    {
+      "id": "reusable_420id_gateway",
+      "status": "PASS_ACTUAL_CONFIDENTIAL_APP_GATEWAY_PG_SSO; CENTRAL_PROVIDER_TRANSPORT_FIXTURE"
+    },
+    {
+      "id": "app_account_binding",
+      "status": "PASS_APP_SUBJECT_ISOLATION_ACCOUNT_ONLY_PREFERENCES"
+    },
+    {
+      "id": "passkey_sso",
+      "status": "PASS_ACTUAL_CENTRAL_PASSKEY_REGISTRATION_LOGIN_SSO_EXCHANGE_INTROSPECTION"
+    },
+    {
+      "id": "session_lifecycle",
+      "status": "PASS_ONE_USE_CHALLENGE_EXPIRY_REVOCATION_LOGOUT; SINGLE_INSTANCE_WALLET_STORE"
+    },
+    {
+      "id": "wallet_smart_account",
+      "status": "PASS_EIP191_AND_FINALIZED_EIP1271_RPC_FIXTURE; NO_EXECUTION_AUTHORITY"
+    },
+    {
+      "id": "economic_authority",
+      "status": "PASS_NO_SPEND_CONTRACT_EXECUTION_OR_PAID_AUTHORITY"
+    },
+    {
+      "id": "anonymous",
+      "status": "PASS_PUBLIC_VIEWING_WITHOUT_ACCOUNT"
+    },
+    {
+      "id": "optional_identity",
+      "status": "PASS_OPTIONAL_DISPLAY_ONLY_CONTROLLER_BINDING; PINNED_READER; LIVE_PROFILE_NOT_VERIFIED"
+    },
+    {
+      "id": "csrf_origin_isolation",
+      "status": "PASS_EXACT_ORIGIN_SESSION_ACTOR_REQUEST_ASSERTION_AND_REPLAY_DENIAL"
+    },
+    {
+      "id": "browser_invalidation",
+      "status": "PASS_ACCOUNT_NETWORK_CHANGE_STALE_EPOCH_SESSION_CLEARANCE"
+    },
+    {
+      "id": "native_boundaries",
+      "status": "PASS_ACTUAL_GO_EDGE_PYTHON_HTTP_AND_MEDIA_GO_SECURITY_HANDLER; TLS_INTROSPECTION"
+    }
+  ],
+  "ci": {
+    "runs": [
+      52573146654,
+      52573676872,
+      52574432317
+    ],
+    "manual_dispatches": 0,
+    "unrelated_workflows_observed": false,
+    "corrected_attempts": [
+      {
+        "run": 52573146654,
+        "reason": "signed fixture Registry service identifier",
+        "retained": "23 Python, 12 browser, 3 Go passes"
+      },
+      {
+        "run": 52573676872,
+        "reason": "provider test compilation sparse checkout missing unrelated package embedded asset",
+        "retained": "2 gateway, 1 browser passes"
+      },
+      {
+        "run": 52574432317,
+        "reason": "outstanding provider/Media checks only",
+        "result": "3 provider and 5 Media tests passed; command compiled"
+      }
+    ]
+  },
+  "live": {
+    "ready": false,
+    "reason": "No deployed issuer or canonical service endpoints, production ingress, live contract proofs, private TLS operator provisioning or production session activation verified. Smart account passkey UserOperations remain Wallet/EntryPoint authority. DT-R05 deployable backend remains open.",
+    "reference": "docs/doobtube/DT-R04-AUTHORITY.md"
+  },
+  "archive": {
+    "path": "qualification/doobtube-dt-r04",
+    "artifacts": [
+      {
+        "name": "application",
+        "artifact_id": 18165463328,
+        "run": 52573146654,
+        "job": 162670225049,
+        "source_sha": "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e",
+        "sha256": "30624d52b5bc066d3caaf09fb8acfcb5d4aaabd022e549e652526ab9c64d9119",
+        "git_blob": "b85fefe016a958d5c02f5011cf2745e64cd73ce1",
+        "disposition": "PASS"
+      },
+      {
+        "name": "gateway",
+        "artifact_id": 18165014405,
+        "run": 52573146654,
+        "job": 162670225461,
+        "source_sha": "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e",
+        "sha256": "579c3b3c673f4f2cf1427ad33c5d3d3116344607c41c1b9d844ce066f6707ee7",
+        "git_blob": "4e890472a1485e746259ca7c55b5847a2bf43d70",
+        "disposition": "MIXED: three tests passed; end-to-end Registry fixture failed; later steps skipped"
+      },
+      {
+        "name": "corrective-application",
+        "artifact_id": 18166803439,
+        "run": 52573676872,
+        "job": 162672077321,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "d5a799b82de6d5e024db8a92c849a6a61b61b3580885daa5f616e26b400373cd",
+        "git_blob": "7a405c3bee577cbc7dca5e7778e1b17201afda12",
+        "disposition": "PASS: new optional-profile test"
+      },
+      {
+        "name": "corrective-gateway",
+        "artifact_id": 18168025298,
+        "run": 52573676872,
+        "job": 162672081025,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "562dc03a36cfc8057fac0c825e48ca94ab55bc2d6237514c7823891833df2d9a",
+        "git_blob": "c27a9bcb4439c9dcf54307db64b011394a4ca934",
+        "disposition": "MIXED: two targeted gateway tests passed; provider setup failed due to missing embedded assets; command/Media skipped"
+      },
+      {
+        "name": "provider",
+        "artifact_id": 18167946039,
+        "run": 52574432317,
+        "job": 162674721945,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "5cc1f20757af0c0da9f02133a32e0c8b0e4b373da3825da358cd0fb81311e5bc",
+        "git_blob": "2ac489b53a940683ebbf134848a21a7b198467ba",
+        "disposition": "PASS"
+      },
+      {
+        "name": "media",
+        "artifact_id": 18167281747,
+        "run": 52574432317,
+        "job": 162674721265,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "dde054a5f01ca7e06c799c84c57b61d3f68303484700af4ef5ea50b936386148",
+        "git_blob": "a4426a0ea93b04b6ba951dbfcc0333710f1cbead",
+        "disposition": "PASS"
+      }
+    ],
+    "independent_download_digest_and_blob_verified": true
+  },
+  "integration_pending": true,
+  "next": "DT-R05 after formal integration"
+}

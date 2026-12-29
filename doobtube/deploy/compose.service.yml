@@ -1,0 +1,29 @@
+# No public backend port. Start existing Go edge in this service's network
+# namespace (or colocate both processes on the host); terminate TLS at edge ingress.
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: doobtube/deploy/Dockerfile
+      args:
+        SOURCE_SHA: ${SOURCE_SHA:?exact source revision required}
+        NODE_IMAGE: ${NODE_IMAGE:?digest-pinned Node build image required}
+        PYTHON_IMAGE: ${PYTHON_IMAGE:?digest-pinned Python runtime image required}
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    volumes:
+      - "${DOOBTUBE_CONFIG_DIR:?operator config directory required}:/run/doobtube:ro"
+      - "${DOOBTUBE_DATA_DIR:?owned persistent data directory required}:/var/lib/doobtube"
+    environment:
+      DOOBTUBE_EDGE_KEY: ${DOOBTUBE_EDGE_KEY:?edge key required}
+      DOOBTUBE_OPERATOR_KEY: ${DOOBTUBE_OPERATOR_KEY:?independent operator key required}
+    stop_grace_period: 35s
+    pids_limit: 160
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8420/v1/health', timeout=2).close()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

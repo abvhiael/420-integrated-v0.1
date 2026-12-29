@@ -50,9 +50,16 @@ class AuthContext:
     network: str
     capabilities: frozenset[str] = field(default_factory=frozenset)
 
+    account_subject: str | None = None
+    operator_ref: str | None = None
+
     @property
     def anonymous(self) -> bool:
-        return not bool(self.wallet)
+        return not bool(self.wallet or self.account_subject or self.operator_ref)
+
+    @property
+    def preference_actor(self) -> str:
+        return "420id:"+self.account_subject if self.account_subject else (self.wallet or "").lower()
 
 
 @dataclass(frozen=True)

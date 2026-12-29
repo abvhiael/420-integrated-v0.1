@@ -1,0 +1,19 @@
+{
+  "id": 18191724650,
+  "name": "dt-r05-gateway",
+  "size_in_bytes": 349,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18191724650",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18191724650/zip",
+  "expired": false,
+  "created_at": "2026-12-29T23:30:11Z",
+  "expires_at": "2027-01-05T23:29:36Z",
+  "updated_at": "2026-12-29T23:30:11Z",
+  "digest": "sha256:84c4320acf684249f1b29ca7bbcd18e23813581604b2350ab0691ff315b1aa5f",
+  "workflow_run": {
+    "id": 52637102681,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "dt-r05-service-only",
+    "head_sha": "ad5b2ab3ae55cd2e5b19fe72dbd98f773b0ce44a"
+  }
+}

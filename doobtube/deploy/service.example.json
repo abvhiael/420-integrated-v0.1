@@ -1,0 +1,26 @@
+{
+  "schema": "doobtube-service-v1",
+  "bind": {
+    "host": "127.0.0.1",
+    "port": 8420
+  },
+  "runtime": {
+    "chainId": 420,
+    "network": "testnet",
+    "databasePath": "/var/lib/doobtube/state.sqlite",
+    "webRoot": "/app/doobtube/web/dist"
+  },
+  "nativeDiscovery": {
+    "manifest": "/run/doobtube/registry.json",
+    "publicKey": "/run/doobtube/registry-public.pem",
+    "publicKeySha256": "REQUIRED_OPERATOR_PIN",
+    "pins": {},
+    "revisionFloors": {}
+  },
+  "operatorRef": "operator:doobtube",
+  "limits": {
+    "connections": 24,
+    "requestSeconds": 12,
+    "drainSeconds": 15
+  }
+}

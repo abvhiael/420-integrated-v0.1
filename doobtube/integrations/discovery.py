@@ -16,6 +16,7 @@ import time
 from dataclasses import dataclass
 from .ecosystem import SERVICE_IDS, BINDINGS, DependencyMode
 from .transport import NativeError, Endpoint, strict_json
+from .budget import remaining, RequestCancelled
 
 DOMAIN=b"420/DOOBTUBE/REGISTRY-DISCOVERY/V1\0"
 MAX_MANIFEST=256<<10
@@ -57,7 +58,13 @@ class Discovery:
         self.last_digest=None
 
     def load(self):
-        with self.lock:
+        try:
+            timeout=remaining(3)
+        except RequestCancelled:
+            raise NativeError("REQUEST_CANCELLED",504) from None
+        if not self.lock.acquire(timeout=timeout):
+            raise NativeError("DISCOVERY_BUSY")
+        try:
             try:
                 wrapper=strict_json(bounded_file(self.manifest,MAX_MANIFEST))
                 if set(wrapper)!={"payload","signature"}: raise ValueError()
@@ -71,13 +78,17 @@ class Discovery:
                 with tempfile.TemporaryDirectory() as td:
                     paths=[Path(td)/n for n in ("public.pem","signature","message")]
                     for p,b in zip(paths,(key,signature,DOMAIN+payload)): p.write_bytes(b)
-                    verified=subprocess.run(["openssl","dgst","-sha256","-verify",str(paths[0]),"-signature",str(paths[1]),str(paths[2])],capture_output=True,timeout=3,check=False)
+                    verified=subprocess.run(["openssl","dgst","-sha256","-verify",str(paths[0]),"-signature",str(paths[1]),str(paths[2])],capture_output=True,timeout=remaining(3),check=False)
                     if verified.returncode: raise NativeError("DISCOVERY_SIGNATURE_INVALID")
+                remaining(3)
                 value=strict_json(payload)
                 return self._admit(value,hashlib.sha256(payload).hexdigest())
+            except RequestCancelled: raise NativeError("REQUEST_CANCELLED",504) from None
             except NativeError: raise
             except (OSError,ValueError,TypeError,KeyError,AttributeError,subprocess.TimeoutExpired):
                 raise NativeError("DISCOVERY_UNAVAILABLE") from None
+        finally:
+            self.lock.release()
 
     def _admit(self, v, digest):
         if not isinstance(v,dict) or set(v)!={"schema","chain_id","network","issued_at","expires_at","services"} or v["schema"]!=SCHEMA:

@@ -1,0 +1,24 @@
+name: ABL GFX-05.04 isolated master assembly
+on:
+  push:
+    branches:
+      - abl-gfx05-04-master-assembly-isolated
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Pillow
+        run: python -m pip install Pillow==11.3.0
+      - name: Qualify native inputs and assemble exact master cells
+        run: python assemble.py
+      - name: Retain master PNGs and report
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/reference/' qualification/abl-gfx05-04/native-integrity-partial.json
+          git commit -m 'Archive four exact-cell Marigold master sheets [skip ci]'
+          git push origin HEAD:abl-gfx05-04-master-assembly-isolated

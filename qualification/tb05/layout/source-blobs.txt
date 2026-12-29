@@ -1,6 +1,0 @@
-100644 blob f5887bcabcd2571089438309e37d8bc3da2ba0e0	packages/tarabish/tabletop/entry.mjs
-100644 blob f868b356774424536224722df51307dd741b6ccc	packages/tarabish/tabletop/index.html
-100644 blob 15eee1f56fc911135658bb690cb0c0f617e3e271	packages/tarabish/tabletop/stage.mjs
-100644 blob 3894f1fe07d0694d0eccbdf363d6af0123fcd30b	packages/tarabish/tabletop/table.css
-100644 blob 275f33bb495c5221cab7a373b2befd8399b0d889	packages/tarabish/tabletop/table.mjs
-100644 blob 2664c2d9d56c1984327a160c4783a28ed9d54f4e	packages/tarabish/testdata/verify-tb05-layout.mjs

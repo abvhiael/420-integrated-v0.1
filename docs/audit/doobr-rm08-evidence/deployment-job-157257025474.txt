@@ -1,9 +1,0 @@
-2026-12-22T01:05:09.8363502Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
-2026-12-22T01:05:09.8364813Z [36;1mgo test ./genesis/svc3/travelapp -run '^(TestRM08ActualDeploymentAndSignedUnknownInvalidation|TestPublicDeploymentConfigFailClosed|TestPublicDeploymentReadinessWithoutUpstream)$' -count=1 -v[0m
-2026-12-22T01:05:09.8365781Z [36;1mgo build -o "$RUNNER_TEMP/420travel" ./cmd/420travel[0m
-2026-12-22T01:05:09.8366236Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
-2026-12-22T01:05:23.8602306Z --- PASS: TestPublicDeploymentConfigFailClosed (0.00s)
-2026-12-22T01:05:23.8606996Z --- PASS: TestPublicDeploymentReadinessWithoutUpstream (0.00s)
-2026-12-22T01:05:23.8670833Z --- PASS: TestRM08ActualDeploymentAndSignedUnknownInvalidation (0.01s)
-2026-12-22T01:05:23.8671610Z PASS
-2026-12-22T01:05:23.8676469Z ok  	github.com/420integrated/420-integrated/genesis/svc3/travelapp	0.011s

@@ -1,0 +1,231 @@
+{
+  "milestone": "GFX-05.04",
+  "source": "9b3d269b3e05e8a90f2d708e54707a03c3e2df70",
+  "assets": [
+    {
+      "stage": "germination",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-neutral.png",
+      "gitBlob": "417135b581f302b064fb54e645885cd98f25664d",
+      "bytes": 208750
+    },
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-celebrating.png",
+      "gitBlob": "9c9f6944c4f09878b2716f6f6574c8768a825b25",
+      "bytes": 265506
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-disappointed.png",
+      "gitBlob": "8c883e33ed71102419cd15be04bb4624e8daae42",
+      "bytes": 215649
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-working.png",
+      "gitBlob": "de5797bf247898ec4a023fd3bcf5eeb8e3affefe",
+      "bytes": 258355
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-relaxing.png",
+      "gitBlob": "9dbd87473c4bd5a8b5c0d941e745655c88c06c90",
+      "bytes": 259477
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-surprised.png",
+      "gitBlob": "eb9d561fc244f867086fbaf75ee91c47ea5190c4",
+      "bytes": 283603
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-contemplating.png",
+      "gitBlob": "ecce816e0de0b1b54cc10811ad8b96917297ced7",
+      "bytes": 237231
+    },
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-germination-affectionate.png",
+      "gitBlob": "bc60e5c2443a79ef45701baa8b5d841dbee09fc1",
+      "bytes": 266659
+    },
+    {
+      "stage": "taking-root",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-neutral.png",
+      "gitBlob": "db8003c00b65a41128184c08aafe62668cfa95f5",
+      "bytes": 213307
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-celebrating.png",
+      "gitBlob": "24c87363b4b5ce08bc6fe1b9a34c9b8a1334372f",
+      "bytes": 327641
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-disappointed.png",
+      "gitBlob": "bdce6d6f2cfc5d92e94b178e61aba0ac3a2a13b4",
+      "bytes": 253935
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-working.png",
+      "gitBlob": "f3e2619adb5bc12d463206a3f781cdd76cb8c443",
+      "bytes": 301883
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-relaxing.png",
+      "gitBlob": "1c3e85db84d616ed7ed419ada49b895b05599f90",
+      "bytes": 278241
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-surprised.png",
+      "gitBlob": "f352ed02aeb9b39db87a4f8b6209f55ed1149822",
+      "bytes": 308208
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-contemplating.png",
+      "gitBlob": "977affe63fe315a6a59fbb30b8b11a350479a70b",
+      "bytes": 272263
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-affectionate.png",
+      "gitBlob": "ba283abdd8fb4dd9f4f07347c7117fc80e49013e",
+      "bytes": 325886
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-neutral.png",
+      "gitBlob": "41780a15524914c4ba438cefdfd991575505ba8b",
+      "bytes": 229868
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-celebrating.png",
+      "gitBlob": "e4f04c34580569e743a459e93b2bddce95ee716f",
+      "bytes": 297284
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-disappointed.png",
+      "gitBlob": "ae77bb4fef9b78db4f18e7ab8d46c98403f64fe0",
+      "bytes": 228327
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-working.png",
+      "gitBlob": "24a4b5b84d7fd60dacdaa4750045dfcfd148b3ea",
+      "bytes": 290424
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-relaxing.png",
+      "gitBlob": "5279e554944121629edecbe58687ede080b2f5b8",
+      "bytes": 283274
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-surprised.png",
+      "gitBlob": "afc99431b8df6104137cff43199082532b4cf5da",
+      "bytes": 295839
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-contemplating.png",
+      "gitBlob": "4703a0b06f37735773342f14dc0dfe3510012ef9",
+      "bytes": 261374
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-affectionate.png",
+      "gitBlob": "524dc1270b33e68e7f2564f939b40d2cf7433433",
+      "bytes": 302725
+    },
+    {
+      "stage": "harvest",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-neutral.png",
+      "gitBlob": "1ba96e15cdf9d2e5a7cc0748c79a2665367d71bc",
+      "bytes": 263957
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-celebrating.png",
+      "gitBlob": "9d6b170b7067c8c1b7fae33ddb7a0d490df2559b",
+      "bytes": 374114
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-disappointed.png",
+      "gitBlob": "d7d796a108af0b9875e2d78064aaa0d90b9be448",
+      "bytes": 290571
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-working.png",
+      "gitBlob": "56d384590d0d1f8eee4074afb58b3ad9dc35e4a2",
+      "bytes": 346562
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-relaxing.png",
+      "gitBlob": "74cbf1c44ab4477b147ae989e3cdc8cffee1278a",
+      "bytes": 311187
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-surprised.png",
+      "gitBlob": "cb09cd57861e0ef76d8d6c1d115f8874cf6fce0e",
+      "bytes": 351289
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-contemplating.png",
+      "gitBlob": "798e336503dbe2703a70b3643994aed5815a7bc6",
+      "bytes": 306950
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-harvest-affectionate.png",
+      "gitBlob": "3660af68098891c573bb38647b4513c433a39bd0",
+      "bytes": 338128
+    }
+  ],
+  "scope": "Four complete stages only; Flowering and Ripening remain unqualified."
+}

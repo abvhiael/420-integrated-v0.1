@@ -1,7 +1,0 @@
-docs/audit/420hz-r01/README.md
-docs/audit/420hz-r01/acceptance-register.json
-docs/audit/420hz-r01/dependency-graph.json
-docs/audit/420hz-r01/findings.json
-docs/audit/420hz-r01/interface-matrix.json
-docs/audit/420hz-r01/inventory.json
-docs/audit/420hz-r01/scan_literal_closure.py

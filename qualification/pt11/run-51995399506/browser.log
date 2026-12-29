@@ -1,9 +1,0 @@
-=== RUN   TestPT11ChromiumMultiClient
-PT11 eight seats joined and ready; revision 17
-PT11 eight-client trade committed; revision 19
-PT11 reconnect verified; revision 19
-PT11 browser auction reached; revision 21
-{"status":"PASS","results":[{"scenario":"eight-human public room","clients":8,"viewports":[{"width":1440,"height":900},{"width":768,"height":1024},{"width":390,"height":844},{"width":320,"height":640}],"trade":true,"accessibleTradeControls":8,"cashOnlyPayload":true,"releaseCardSelectionOptIn":true,"auction":true,"reconnect":true,"serverDice":true,"commandsBeforeAuction":1,"revision":23},{"scenario":"private mixed room","humanClients":2,"computerSeats":1,"invitation":true,"outsiderExcluded":true,"revision":7}],"browserErrors":0,"externalRequests":0,"auth":"fixture broker sessions through actual TLS HTTP handler","backendTestsRepeated":0,"tls":"fixture SPKI pin plus Node certificate trust; no global bypass"}
---- PASS: TestPT11ChromiumMultiClient (17.96s)
-PASS
-ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	17.974s

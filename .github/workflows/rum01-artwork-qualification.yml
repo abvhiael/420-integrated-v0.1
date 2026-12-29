@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci --no-audit --no-fund
-          node -e "const v=require('sharp/package.json').version;if(v!=='0.35.6')throw Error(v);console.log(v)" | tee ../../qualification-output/SHARP
+          node -e "const v=JSON.parse(require('node:fs').readFileSync('node_modules/sharp/package.json','utf8')).version;if(v!=='0.35.6')throw Error(v);console.log(v)" | tee ../../qualification-output/SHARP
       - name: Focused Rummy artwork and affected catalogue regression
         working-directory: bong-goggles/web
         run: |

@@ -1,0 +1,79 @@
+name: DT-R02 permanent original evidence archive
+on:
+  push:
+    branches: [dt-r02-authority-only]
+    paths: [dt-r02-archive.request]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: implementation/doobtube-dt-r02-authority
+          sparse-checkout: |
+            docs/doobtube
+            qualification/doobtube-dt-r02
+      - name: Retain original artifacts with independent digest verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "abd5a5addaea39140296ae26c79f102fd643395d"
+          mkdir -p qualification/doobtube-dt-r02
+          cd qualification/doobtube-dt-r02
+          python3 - <<'PY'
+          import os,json,hashlib,pathlib,subprocess,zipfile,io
+          repo=os.environ['REPO']
+          expected=json.loads('''[["abi",18120561687,"aa4c596f7f6eaf71a0874191bbddadee497c2420e679e9f7a850876a25fcfbf9",52463751812,162298627935,"PASS"],["application",18121090760,"22ace24b3a1a89927af5b3eac62195f06de5a32f14cd3d47a7f8863739d4707b",52463751812,162298628323,"PASS"],["contracts",18119868132,"095a24697928aea6e598e23e5462cbca082d1f23d0cb3dc2e4b5b21fc4ab3f34",52463751812,162298628491,"PASS"],["descriptor-abi",18120598633,"1c5b734445359c1fea4bb80da16c7be51c80ad9f62421ff780aba96e88a91767",52464282470,162300368690,"PASS"],["cross-chain-unmatched",18120149397,"3b6483580813dbf601fcffde8abc51c51070d3ff5156c274292d2e1427283b04",52464282470,162300369190,"NO_TEST_EXECUTED"],["cross-chain-failed",18120746852,"9c8e5dabc5bcfe873c242edf6e577004a3333a189e4c69506f7ed74181729070",52464441509,162300902120,"SUPERSEDED_FIXTURE_FAILURE"],["cross-chain-final",18121062255,"dc6610daa5185c4688444886d847387f4b7bec22b4f77d5595f93303327a15b8",52464700567,162301770556,"PASS"],["browser-handshake",18120118459,"f1d1949847e15d4e31f3b3a9e52af23dca85f4ba85529872ac4a02ab31a6386a",52464700567,162301769989,"PASS"]]''')
+          rows=[]
+          for name,aid,digest,run,job,status in expected:
+              folder=pathlib.Path(name);folder.mkdir()
+              raw=subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{aid}/zip'])
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+              (folder/'original.zip').write_bytes(raw)
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None
+                  for member in z.namelist():
+                      assert pathlib.PurePosixPath(member).name==member,member
+                      (folder/member).write_bytes(z.read(member))
+              meta=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{aid}']))
+              assert meta['digest']=='sha256:'+digest
+              assert meta['workflow_run']['id']==run
+              (folder/'artifact-receipt.json').write_text(json.dumps(meta,indent=2)+'\n')
+              j=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/jobs/{job}']))
+              assert j['run_id']==run
+              assert j['conclusion']==('failure' if status=='SUPERSEDED_FIXTURE_FAILURE' else 'success')
+              (folder/'job-receipt.json').write_text(json.dumps(j,indent=2)+'\n')
+              log=subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/jobs/{job}/logs'])
+              (folder/'job-output.txt').write_bytes(log)
+              rows.append(dict(name=name,artifact_id=aid,run=run,job=job,digest=digest,disposition=status))
+          assert 'Ran 24 tests' in pathlib.Path('application/python.log').read_text()
+          assert '# pass 2' in pathlib.Path('application/wallet.log').read_text()
+          assert '25 tests passed, 0 failed' in pathlib.Path('contracts/forge.log').read_text()
+          assert '1 tests passed, 0 failed' in pathlib.Path('cross-chain-final/forge.log').read_text()
+          assert '# pass 1' in pathlib.Path('browser-handshake/browser.log').read_text()
+          abi=json.loads(pathlib.Path('abi/compiled-abi.json').read_text())
+          supplement=json.loads(pathlib.Path('descriptor-abi/descriptor-abi.json').read_text())
+          assert abi['source_sha']=='0252249ddd1848cd1991fbc1aa45319909552e4a'
+          assert supplement['source_sha']=='08666697fe44f64e6ea3d7f2ac12556027bb3479'
+          assert len(abi['inputs'])==121 and len(supplement['additionalInputs'])==54
+          assert len(abi['contracts'])==164 and len(supplement['additionalContracts'])==79
+          assert len(supplement['interfaceMatches'])==15
+          result=dict(schema='doobtube-dt-r02-archive-v1',candidate='abd5a5addaea39140296ae26c79f102fd643395d',artifacts=rows,tests_passed=55,tests_failed_current=0,source_files=175,abi_records=243,interface_pairs=15,interface_functions=44,live_deployment_verified=False)
+          pathlib.Path('RECEIPT.json').write_text(json.dumps(result,indent=2)+'\n')
+          files=sorted(p for p in pathlib.Path('.').rglob('*') if p.is_file())
+          pathlib.Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in files))
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Commit evidence only; no runtime requalification
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/doobtube-dt-r02
+          git commit -m 'DT-R02 archive eight original qualification and diagnostic artifacts [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobtube-dt-r02-authority

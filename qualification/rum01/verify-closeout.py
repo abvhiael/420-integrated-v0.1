@@ -15,7 +15,9 @@ def verify(base,head,event):
  assert m['anchor']==ANCHOR
  q=m['qualifiedSource']
  git('merge-base','--is-ancestor',q,head)
- assert blob(q,'bong-goggles/web')==blob(head,'bong-goggles/web'), 'qualified frontend changed'
+ for source in ('bong-goggles/web','packages/tarabish','services/bong-goggles-account-social'):
+  assert blob(q,source)==blob(head,source),('qualified build source changed',source)
+  assert blob(ANCHOR,source)==blob(base,source),('base build dependency changed',source)
  assert blob(ANCHOR,'bong-goggles/web')==blob(actual_base,'bong-goggles/web'), 'integration frontend changed'
  drift=changes(ANCHOR,base)
  assert all(p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/')) for p in drift),('unexpected main drift',sorted(drift))
@@ -45,6 +47,17 @@ def verify(base,head,event):
   assert b'BG-19.13 static build gates passed' in z.read('publication.log')
   assert b'RUM-01 publication verified' in z.read('publication.log')
   assert b'# fail 0' in z.read('artwork-tests.log') and b'# fail 0' in z.read('catalogue-tests.log')
+  assert b'RUM-01 published output verifier rejects mutation' in z.read('artwork-tests.log')
+ prior=ROOT+'run-52439744616/'
+ log=read(head,prior+'job.log')
+ for item in (b'ok 1 - RUM-01 artwork choices and fail-closed resolver',b'ok 2 - RUM-01 planned catalogue uses approved logo with no play link',b'ok 3 - RUM-01 pinned source, publication, and rights gate'):
+  assert item in log,item
+ assert b'runner has received a shutdown signal' in log
+ previous='d651f446b59d08ba846ff53a95be9bd67c4c51aa'
+ publisher='bong-goggles/web/scripts/rummy-art-publish.mjs'
+ old=read(previous,publisher)
+ assert old.replace(b"assert.deepEqual(await readFile(target),data,n+' published bytes')",b"assert.ok((await readFile(target)).equals(data),n+' published bytes')")==read(q,publisher)
+ assert changes(previous,q)&{p for p in changes(previous,q) if p.startswith('bong-goggles/web/')}=={publisher}
  print('RUM-01 exact source, pinned scheduler, successful qualification and retained receipt hashes PASS')
 if __name__=='__main__':
  verify(os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT'])

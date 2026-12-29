@@ -500,7 +500,8 @@
     ],
     "pointsHandCap": 100,
     "ranking": "highest cumulative score; equal scores share place and tied leaders are co-winners; no extra hand",
-    "stop": "after settlement if fixed hand count met, target met by any player, or 100 hands in points mode"
+    "stop": "after settlement if fixed hand count met, target met by any player, or 100 hands in points mode",
+    "handNumberLimit": 100
   },
   "meld": {
     "set": {
@@ -550,7 +551,7 @@
     "maxRecycles": 1,
     "keepDiscardTop": true,
     "shuffle": "authority-only uniformly shuffled retained discard tail; explicit permutation injected by fixtures",
-    "when": "on DRAW_STOCK with empty stock; if recycle impossible reject DRAW_STOCK when discard exists; if stock and discard both unavailable, or recycle exhausted and stock empty at start of draw phase, settle blocked before accepting next draw",
+    "when": "At the beginning of draw phase, block if stock is empty and either recycle is exhausted or discard is empty. Otherwise DRAW_STOCK on empty stock recycles only if at least two discard cards exist; if exactly one exists reject DRAW_STOCK, but allow DRAW_DISCARD.",
     "blocked": "no points awarded; hand counts toward match limit; reveal all hands",
     "maxTurns": 200
   },
@@ -565,7 +566,7 @@
     "turnTimeoutMs": 90000,
     "disconnectGraceMs": 120000,
     "reconnect": "same authenticated account and seat only; full seat projection plus revision; no timer reset",
-    "clock": "authority monotonic elapsed milliseconds persisted as absolute UTC deadline at service boundary; exact deadline expired; reset only when new turn begins",
+    "clock": "Authority computes elapsed time from monotonic clock while running, persists UTC integer deadlines for recovery; upon recovery evaluate all deadlines against authority time. Deadline is expired at equality; reset only at new turn.",
     "timeout": "end match abandoned, no auto-discard or takeover; system command",
     "abandon": "explicit leave during active match, or disconnect grace expiry, ends match abandoned; no replacement seats",
     "disconnect": "does not pause turn deadline; earliest due event wins; simultaneous due events prioritize turn timeout then ascending seat grace expiry",

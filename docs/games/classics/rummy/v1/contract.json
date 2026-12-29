@@ -2,12 +2,13 @@
   "version": "1.0.0",
   "integerEncoding": "JSON safe integers; no floats; seat indexes zero-based; timestamps integer UTC milliseconds; no implicit defaults except declared",
   "canonicalOrdering": {
-    "hand": "sort by profile card list index; jokers red then black",
+    "hand": "authoritative normalized hand sorted by profile card index; fixture deal results compared in that order; no sorting changes gameplay revision",
     "melds": "creation order; set natural/represented suit order; run ascending represented rank",
     "stock": "index 0 top",
     "discard": "last index top",
     "seatArrays": "ascending seat",
-    "json": "compare parsed values; object key order irrelevant"
+    "json": "compare parsed values; object key order irrelevant",
+    "fixture": "all fixture expected arrays are ordered as specified; input meld proposals may be unordered but normalized output uses canonical ordering."
   },
   "state": {
     "fields": {
@@ -33,12 +34,15 @@
       "recycles": "0..1",
       "turnsCompleted": "0..200",
       "scores": "nonnegative integers per seat",
-      "settlement": "null|{reason,winner:null|seat,awards:[int],rummy:boolean,handValues:[int]}",
+      "settlement": "null|{reason:out|blocked,winner:null|seat,awards:[int],rummy:boolean,handValues:[int]}",
       "deadlineMs": "null|int",
       "disconnectedUntil": "array null|int",
       "commandLedger": "private persisted actor+commandId -> payload fingerprint and original receipt",
       "settlementHistory": "ordered immutable public completed hand summaries",
-      "avatars": "public selected IDs per seat"
+      "avatars": "public selected IDs per seat",
+      "abandonment": "null|{reason:leave|turn_timeout|disconnect_expired,seat:seat,atMs:null|integer}; no hand settlement or award",
+      "matchWinners": "ascending seat array, empty until complete; abandoned always empty",
+      "connected": "boolean per seat; true for local and bot seats; authority-derived for online seats"
     },
     "invariants": [
       "All physical deck IDs appear exactly once in hands, stock, discard, melds in active and settled hands; no joker in classic.",
@@ -48,7 +52,9 @@
       "Revision increases exactly once per accepted authoritative command; automatic settlement/recycle is part of same command.",
       "All state changes atomic; failed command leaves state, ledger, scores and clocks unchanged.",
       "Cosmetic preferences not part of rules state; avatar room metadata uses independent profile revision.",
-      "After hand settlement all hands and stock order retained privately; reveal hands only, never stock order; next hand resets hand-scoped state."
+      "After hand settlement all hands and stock order retained privately; reveal hands only, never stock order; next hand resets hand-scoped state.",
+      "Waiting handNumber=0, empty card zones, zero totals, no settlement or abandonment; all seats configured before START. In abandoned state preserve already-settled history and current zones; do not award or reveal an unfinished hand.",
+      "A complete or hand_complete state exposes settled hands, not stock order; abandonment never adds a settlement or public hand reveal."
     ]
   },
   "envelope": {
@@ -60,7 +66,7 @@
       "type": "command enum",
       "payload": "exact object per command; unknown fields rejected"
     },
-    "authority": "seat derived from authenticated session or local private seat controller, never trust client seat input; system commands only from authority",
+    "authority": "seat derived from authenticated session or local private seat controller, never trust client seat input; system commands only from authority System commands carry trusted authority inputs separately from the client envelope; clients cannot submit START, NEXT_HAND, EXPIRE, DISCONNECT, RECONNECT or injected deck permutations.",
     "idempotency": "after authentication check ledger before revision; same actor+commandId+canonical payload (including expectedRevision) returns stored receipt without mutation; altered payload -> COMMAND_ID_REUSED; stale fresh command -> STALE_REVISION; retain ledger for entire match and retention lifetime",
     "errorPrecedence": [
       "UNAUTHORIZED",
@@ -73,7 +79,8 @@
       "ILLEGAL_ACTION"
     ],
     "deadline": "authority processes due system events before player commands; expired deadline at equality; player command rejected MATCH_NOT_ACTIVE if abandonment occurs",
-    "receipt": "{commandId,revision,status,events}; private draw ID returned only to drawing seat; replay returns same actor receipt; no concealed info in errors"
+    "receipt": "{commandId,revision,status,events}; private draw ID returned only to drawing seat; replay returns same actor receipt; no concealed info in errors",
+    "metadata": "SET_AVATAR uses separate metadata revision and idempotency, not expectedRevision of gameplay; SET_PREFERENCES is local storage only, never a server command."
   },
   "commands": {
     "START": {
@@ -85,7 +92,7 @@
         "deck": "authority supplied complete permutation",
         "dealer": "seat"
       },
-      "effect": "deal; first turn draw; start timer if online"
+      "effect": "deal; first turn draw; start timer if online Require all seats configured and avatars explicitly confirmed/assigned; initialize zero scores and empty history."
     },
     "DRAW_STOCK": {
       "actor": "turn",
@@ -112,7 +119,7 @@
         "kind": "set|run",
         "cards": "array {id,as:null|standardCardId}"
       },
-      "effect": "validate unique owned cards and new meld; remove cards; set playedBefore; settle if empty"
+      "effect": "validate unique owned cards and new meld; remove cards; set playedBefore; settle if empty Preserve order per canonicalOrdering; reject empty/duplicate/foreign card input before mutation."
     },
     "LAY_OFF": {
       "actor": "turn",
@@ -123,7 +130,7 @@
         "meldId": "existing id",
         "cards": "array {id,as:null|standardCardId}"
       },
-      "effect": "validate ownership and entire extended meld preserving all existing cards/assignments; remove cards; set playedBefore; settle if empty"
+      "effect": "validate ownership and entire extended meld preserving all existing cards/assignments; remove cards; set playedBefore; settle if empty New cards only; empty extension forbidden; cannot replace a joker."
     },
     "DISCARD": {
       "actor": "turn",
@@ -165,7 +172,7 @@
         "seat": "authenticated same seat",
         "nowMs": "integer"
       },
-      "effect": "online only; clear disconnect deadline; no timer reset"
+      "effect": "online only; clear disconnect deadline; no timer reset If any deadline has already expired, EXPIRE takes precedence; never revive abandoned match."
     },
     "EXPIRE": {
       "actor": "authority",
@@ -175,7 +182,7 @@
       "payload": {
         "nowMs": "integer"
       },
-      "effect": "if any deadline due abandon; if none reject; no awards"
+      "effect": "Process earliest due deadline; at equal timestamps turn timeout first, then ascending seat disconnect grace. Abandon, preserve totals and history, no award or hidden hand reveal; if none due reject."
     },
     "LEAVE": {
       "actor": "seated",
@@ -185,7 +192,7 @@
         "waiting"
       ],
       "payload": {},
-      "effect": "abandon without extra points; waiting room may be discarded by service"
+      "effect": "Abandon waiting, active or hand_complete match; no new points, no winner statistics, preserve settled totals/history; if never started, service may delete waiting room."
     },
     "SET_AVATAR": {
       "actor": "seated",
@@ -239,9 +246,11 @@
         "avatars",
         "turnsCompleted",
         "recycles",
-        "revealedHands"
+        "revealedHands",
+        "matchWinners",
+        "abandonment"
       ],
-      "reveal": "revealedHands only for hand_complete or complete (not abandoned mid-hand); settlement null until settled; discard top only, full discard pile private; no next stock, RNG, ledger, account identifiers, raw disconnect deadlines or opponent hands"
+      "reveal": "revealedHands is null except in hand_complete or complete, when it contains all settled hands; abandoned never exposes unfinished hands. Settlement is the last settled hand or null; no concealed card identity outside melds, discard top and settled reveal."
     },
     "seat": {
       "inherits": "public",
@@ -251,7 +260,7 @@
         "drawnDiscard",
         "legalActions"
       ],
-      "legalActions": "only viewer's legal actions/card IDs; inactive seat empty; do not reveal prospective stock card or hidden eligibility of opponent; action hints not authority"
+      "legalActions": "only viewer's legal actions/card IDs; inactive seat empty; do not reveal prospective stock card or hidden eligibility of opponent; action hints not authority drawnDiscard is null for viewers other than the active drawing seat."
     },
     "private": {
       "allow": "complete state; authority only; never serialize to clients, logs, public history or AI opponent input"

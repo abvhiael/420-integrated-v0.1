@@ -2151,6 +2151,261 @@
         "empty": false
       },
       "expected": false
+    },
+    {
+      "id": "expiry-earlier-grace-even-if-turn-overdue",
+      "op": "expiry",
+      "input": {
+        "now": 100000,
+        "deadline": 90000,
+        "grace": [
+          80000,
+          95000
+        ]
+      },
+      "expected": "DISCONNECT_0"
+    },
+    {
+      "id": "expiry-earliest-not-lowest-seat",
+      "op": "expiry",
+      "input": {
+        "now": 100000,
+        "deadline": 110000,
+        "grace": [
+          95000,
+          80000
+        ]
+      },
+      "expected": "DISCONNECT_1"
+    },
+    {
+      "id": "expiry-no-clock-local",
+      "op": "expiry",
+      "input": {
+        "now": 100000,
+        "deadline": null,
+        "grace": [
+          null,
+          null
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "draw-no-cards-blocked",
+      "op": "draw",
+      "input": {
+        "stock": [],
+        "discard": [],
+        "recycles": 0,
+        "source": "stock"
+      },
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "draw-empty-discard-rejected",
+      "op": "draw",
+      "input": {
+        "stock": [
+          "clubs-a"
+        ],
+        "discard": [],
+        "recycles": 0,
+        "source": "discard"
+      },
+      "expected": "ILLEGAL_ACTION"
+    },
+    {
+      "id": "draw-single-discard-legal",
+      "op": "draw",
+      "input": {
+        "stock": [],
+        "discard": [
+          "clubs-a"
+        ],
+        "recycles": 0,
+        "source": "discard"
+      },
+      "expected": {
+        "card": "clubs-a",
+        "stock": [],
+        "discard": [],
+        "recycles": 0
+      }
+    },
+    {
+      "id": "unknown-command",
+      "op": "guard",
+      "input": {
+        "authorized": true,
+        "revision": 2,
+        "expected": 2,
+        "actor": 0,
+        "turn": 0,
+        "phase": "draw",
+        "type": "BOGUS"
+      },
+      "expected": "INVALID_COMMAND"
+    },
+    {
+      "id": "invalid-payload",
+      "op": "guard",
+      "input": {
+        "authorized": true,
+        "revision": 2,
+        "expected": 2,
+        "actor": 0,
+        "turn": 0,
+        "phase": "draw",
+        "type": "DRAW_STOCK",
+        "invalid": true
+      },
+      "expected": "INVALID_COMMAND"
+    },
+    {
+      "id": "terminal-match",
+      "op": "guard",
+      "input": {
+        "authorized": true,
+        "revision": 2,
+        "expected": 2,
+        "actor": 0,
+        "turn": 0,
+        "phase": "draw",
+        "status": "complete",
+        "type": "DRAW_STOCK"
+      },
+      "expected": "MATCH_NOT_ACTIVE"
+    },
+    {
+      "id": "deal-rotated-first-seat",
+      "op": "deal",
+      "input": {
+        "variant": "classic",
+        "players": 3,
+        "dealer": 0,
+        "deck": [
+          "clubs-a",
+          "clubs-2",
+          "clubs-3",
+          "clubs-4",
+          "clubs-5",
+          "clubs-6",
+          "clubs-7",
+          "clubs-8",
+          "clubs-9",
+          "clubs-10",
+          "clubs-j",
+          "clubs-q",
+          "clubs-k",
+          "diamonds-a",
+          "diamonds-2",
+          "diamonds-3",
+          "diamonds-4",
+          "diamonds-5",
+          "diamonds-6",
+          "diamonds-7",
+          "diamonds-8",
+          "diamonds-9",
+          "diamonds-10",
+          "diamonds-j",
+          "diamonds-q",
+          "diamonds-k",
+          "hearts-a",
+          "hearts-2",
+          "hearts-3",
+          "hearts-4",
+          "hearts-5",
+          "hearts-6",
+          "hearts-7",
+          "hearts-8",
+          "hearts-9",
+          "hearts-10",
+          "hearts-j",
+          "hearts-q",
+          "hearts-k",
+          "spades-a",
+          "spades-2",
+          "spades-3",
+          "spades-4",
+          "spades-5",
+          "spades-6",
+          "spades-7",
+          "spades-8",
+          "spades-9",
+          "spades-10",
+          "spades-j",
+          "spades-q",
+          "spades-k"
+        ]
+      },
+      "expected": {
+        "hands": [
+          [
+            "clubs-3",
+            "clubs-6",
+            "clubs-9",
+            "clubs-q",
+            "diamonds-2",
+            "diamonds-5",
+            "diamonds-8"
+          ],
+          [
+            "clubs-a",
+            "clubs-4",
+            "clubs-7",
+            "clubs-10",
+            "clubs-k",
+            "diamonds-3",
+            "diamonds-6"
+          ],
+          [
+            "clubs-2",
+            "clubs-5",
+            "clubs-8",
+            "clubs-j",
+            "diamonds-a",
+            "diamonds-4",
+            "diamonds-7"
+          ]
+        ],
+        "discard": [
+          "diamonds-9"
+        ],
+        "stock": [
+          "diamonds-10",
+          "diamonds-j",
+          "diamonds-q",
+          "diamonds-k",
+          "hearts-a",
+          "hearts-2",
+          "hearts-3",
+          "hearts-4",
+          "hearts-5",
+          "hearts-6",
+          "hearts-7",
+          "hearts-8",
+          "hearts-9",
+          "hearts-10",
+          "hearts-j",
+          "hearts-q",
+          "hearts-k",
+          "spades-a",
+          "spades-2",
+          "spades-3",
+          "spades-4",
+          "spades-5",
+          "spades-6",
+          "spades-7",
+          "spades-8",
+          "spades-9",
+          "spades-10",
+          "spades-j",
+          "spades-q",
+          "spades-k"
+        ],
+        "turn": 1
+      }
     }
   ]
 }

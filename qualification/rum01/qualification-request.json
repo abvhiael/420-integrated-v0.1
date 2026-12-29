@@ -1,7 +1,11 @@
 {
-  "candidate": "ec915bee8dacfe4885300529dce24667d766666f",
-  "scope": "RUM-01 artwork, affected catalogue and actual frontend static publication",
-  "attempt": 2,
-  "previousRun": 52439422157,
-  "correction": "read installed Sharp package metadata from filesystem; no application changes"
+  "candidate": "bcd176c9b29cc3eea9e19bcfceac64127c310942",
+  "scope": "Outstanding readback mutation test, affected catalogue regression, complete frontend build and static publication",
+  "attempt": 3,
+  "retainedRun": 52439744616,
+  "retainedSubtests": [
+    1,
+    2,
+    3
+  ]
 }

@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "programme": "ABL-GFX",
+  "submilestone": "GFX-05.01",
+  "status": "production-standard",
+  "authority": {
+    "sourceCommit": "622241dc2aedf86ea50bcd69226e25963e614066",
+    "roster": "character-roster.json",
+    "ageingInventory": "artwork-inventory.json",
+    "technicalBaseline": "asset-specifications.json",
+    "naming": "asset-naming-conventions.md",
+    "scope": "Art direction and asset data only; no gameplay, runtime approval or event registry changes."
+  },
+  "counts": {
+    "characters": 12,
+    "stages": 6,
+    "standardPoses": 8,
+    "retainedNeutrals": 72,
+    "newStandardPoses": 504,
+    "totalStandardPoses": 576,
+    "plannedPrimaryMasterSheets": 72,
+    "portraitsRetained": 72
+  },
+  "poses": [
+    {
+      "id": "neutral",
+      "label": "Neutral standing",
+      "application": "Everyday events",
+      "anatomy": "Balanced weight over planted feet, natural knee and elbow flexion, shoulders relaxed, tail/quills clear; preserve the existing age-specific silhouette.",
+      "expression": "Character's characteristic resting gaze and mouth; not a blank or identical expression.",
+      "primaryContact": "ground",
+      "constraints": "No new neutral asset; reference exact GFX-04 sprite. Both feet may be asymmetrical."
+    },
+    {
+      "id": "celebrating",
+      "label": "Celebrating",
+      "application": "Successes and accomplishments",
+      "anatomy": "Open chest, lifted forearms or one raised fist, weight slightly forward, feet grounded. Raised hand and tail remain fully in canvas.",
+      "expression": "Visible joy, pride or relieved smile, lively eyes; age and personality govern intensity.",
+      "primaryContact": "ground",
+      "constraints": "No airborne jump or trophy in the standard pose; use separately approved airborne variant or detachable reward."
+    },
+    {
+      "id": "disappointed",
+      "label": "Disappointed",
+      "application": "Failures and misfortune",
+      "anatomy": "Shoulders lowered, head inclined, elbows slack or hand on hip; stable stance, slight weight shift.",
+      "expression": "Downturned mouth or restrained grimace, softened gaze, furrowed brow; readable without caricaturing distress.",
+      "primaryContact": "ground",
+      "constraints": "No tears or injury by default; no broken object or forced poverty/illness cues."
+    },
+    {
+      "id": "working",
+      "label": "Working",
+      "application": "Careers and businesses",
+      "anatomy": "Stable purposeful standing stance, forearms forward at comfortable waist/chest height, one hand shaped to receive a generic handle and other available for support; wrists anatomically natural.",
+      "expression": "Focused gaze toward imaginary task; determined or skeptical expression consistent with identity.",
+      "primaryContact": "ground",
+      "constraints": "Empty hands and open attachment space; no fixed profession or tool. Seated work is a registered specialization."
+    },
+    {
+      "id": "relaxing",
+      "label": "Relaxing",
+      "application": "Retirement and leisure",
+      "anatomy": "Seated or gently reclined torso with bent hips and knees, buttocks forming identifiable seat contact, at least one foot or leg naturally supported; arms loose, no invisible floating support.",
+      "expression": "Relaxed eyelids, contented smile or characteristic calm; retain alert personality where appropriate.",
+      "primaryContact": "seat",
+      "constraints": "No chair or background baked in; chair/bench/seat must be supplied by compatible scene; seat and foot contacts recorded independently."
+    },
+    {
+      "id": "surprised",
+      "label": "Surprised",
+      "application": "Unexpected events",
+      "anatomy": "Brief backward lean, hands lifted with open palms, shoulders elevated, feet stable and knees flexible.",
+      "expression": "Widened eyes and raised brow, mouth slightly open or characteristic startled grimace; distinct from celebration.",
+      "primaryContact": "ground",
+      "constraints": "No explosive motion, projectile or object by default; avoid exaggerated anatomical deformation."
+    },
+    {
+      "id": "contemplating",
+      "label": "Contemplating",
+      "application": "Major decisions",
+      "anatomy": "One hand at chin or near muzzle, other supports elbow or rests across torso, weight shifted over one leg; keep facial landmarks visible.",
+      "expression": "Focused eyes, slight brow contraction or skeptical half-smile; reflective rather than defeated.",
+      "primaryContact": "ground",
+      "constraints": "Do not hide signature muzzle, glasses or facial markings; maintain plausible joints."
+    },
+    {
+      "id": "affectionate",
+      "label": "Affectionate",
+      "application": "Relationships and family",
+      "anatomy": "Open welcoming arms, relaxed shoulders, gentle forward inclination, stable feet; hands positioned for optional separate companion placement.",
+      "expression": "Warm eyes and soft smile suited to character; affectionate without mandatory romance or gender role.",
+      "primaryContact": "ground",
+      "constraints": "No embedded second character; no forced embrace or contact; paired scene uses explicit hand/companion anchors."
+    }
+  ],
+  "stages": [
+    {
+      "id": "germination",
+      "label": "Germination",
+      "age": "18–25",
+      "continuity": "Young adult proportions from matching reference, resilient stance, youthful coat and face; expressive but adult, never juvenile.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Energetic but controlled lift; spring in knees",
+        "disappointed": "Brief visible slump; recoverable stance",
+        "working": "Active task posture, youthful focus",
+        "relaxing": "Loose, comfortable seated posture",
+        "surprised": "Quick open-palmed recoil",
+        "contemplating": "Curious forward inclination",
+        "affectionate": "Easy open embrace"
+      }
+    },
+    {
+      "id": "taking-root",
+      "label": "Taking Root",
+      "age": "25–35",
+      "continuity": "Preserve established adult identity; confidence and settled wardrobe, balanced movement.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Assured success gesture",
+        "disappointed": "Controlled frustration or concern",
+        "working": "Steady hands and purposeful focus",
+        "relaxing": "Settled, comfortable leisure",
+        "surprised": "Alert, balanced reaction",
+        "contemplating": "Deliberate decision posture",
+        "affectionate": "Confident warm welcome"
+      }
+    },
+    {
+      "id": "vegetative-growth",
+      "label": "Vegetative Growth",
+      "age": "35–45",
+      "continuity": "Mature adult, nuanced fur and face variation matching neutral reference; established posture without forced ageing.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Grounded enthusiastic pride",
+        "disappointed": "Reflective setback, subtle tension",
+        "working": "Efficient, practiced body language",
+        "relaxing": "Comfortable seated posture",
+        "surprised": "Expressive reaction with stable feet",
+        "contemplating": "Experienced thoughtful pause",
+        "affectionate": "Warm, grounded openness"
+      }
+    },
+    {
+      "id": "flowering",
+      "label": "Flowering",
+      "age": "45–55",
+      "continuity": "Use actual GFX-04 greying and clothing details; movement remains capable, not uniformly reduced.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Proud sustained gesture",
+        "disappointed": "Restrained visible disappointment",
+        "working": "Practiced controlled reach",
+        "relaxing": "Natural comfortable joint angles",
+        "surprised": "Alert reaction, no forced stiffness",
+        "contemplating": "Measured reflective gesture",
+        "affectionate": "Generous welcoming stance"
+      }
+    },
+    {
+      "id": "ripening",
+      "label": "Ripening",
+      "age": "55–65",
+      "continuity": "Retain ageing fur, facial texture and individual posture; optional moderate reach only where consistent with model.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Joy or relief, character-specific amplitude",
+        "disappointed": "Measured sadness or frustration",
+        "working": "Purposeful work, comfortable reach",
+        "relaxing": "Ease and natural support",
+        "surprised": "Clear surprise without mandatory frailty",
+        "contemplating": "Thoughtful pause, stable stance",
+        "affectionate": "Open arms within comfortable range"
+      }
+    },
+    {
+      "id": "harvest",
+      "label": "Harvest",
+      "age": "65+",
+      "continuity": "Match silvering/age features of GFX-04; age does not imply disability, inactivity or retirement status. No mandatory cane, tremor or stoop.",
+      "poseModifiers": {
+        "neutral": "Retain exact GFX-04 neutral; no regeneration.",
+        "celebrating": "Genuine joy, may be expansive or subtle",
+        "disappointed": "Dignified disappointment, preserve agency",
+        "working": "Capable purposeful activity at individual mobility",
+        "relaxing": "Supported comfortable rest, not compulsory retirement",
+        "surprised": "Recognizable surprise, no caricature",
+        "contemplating": "Considered gesture, natural hand position",
+        "affectionate": "Warm welcome, retain personality and agency"
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "racket-raccoon",
+      "species": "Raccoon",
+      "relativeHeight": 88,
+      "identityLock": "Black facial mask, ringed tail, green cap, red flannel and denim; counterculture entrepreneur.",
+      "poseDirections": {
+        "neutral": "Easy hands-in-pockets swagger",
+        "celebrating": "One raised fist and knowing grin; ringed tail arcs naturally",
+        "disappointed": "Cap brim dips, shoulders sag, rueful grin fades",
+        "working": "Confident forward reach, sleeves and flannel consistent",
+        "relaxing": "Lean back with sly satisfied grin",
+        "surprised": "Brows rise beneath cap, palms open",
+        "contemplating": "Finger at masked muzzle, calculating grin",
+        "affectionate": "Open arms and playful welcoming grin"
+      }
+    },
+    {
+      "id": "marigold-marten",
+      "species": "Marten",
+      "relativeHeight": 85,
+      "identityLock": "Brown coat, cream muzzle and throat, marigold flower, bohemian patterned clothing.",
+      "poseDirections": {
+        "neutral": "Poised relaxed stance with flower visible",
+        "celebrating": "Elegant raised hands, theatrical delighted smile",
+        "disappointed": "Folded shoulders and expressive downcast gaze",
+        "working": "Graceful purposeful reach, cream throat visible",
+        "relaxing": "Soft relaxed shoulders, poised seated silhouette",
+        "surprised": "Wide eyes and expressive palms, flower secure",
+        "contemplating": "Fingertip near chin, poised inquisitive gaze",
+        "affectionate": "Warm open arms and graceful inclination"
+      }
+    },
+    {
+      "id": "catastrophe-jack",
+      "species": "Orange tabby cat",
+      "relativeHeight": 84,
+      "identityLock": "Orange feline stripes, purple goggles, black leather and rebellious musician aesthetic; overrides fox-like group illustration.",
+      "poseDirections": {
+        "neutral": "Defiant casual stance, orange stripes and purple goggles",
+        "celebrating": "Punk fist-pump, exuberant grin",
+        "disappointed": "Leather shoulders drop, irritated feline frown",
+        "working": "Focused bent elbows, musician-like dexterity without instrument",
+        "relaxing": "Loose seated punk slouch, tail not crushed",
+        "surprised": "Feline ears alert, raised paws, incredulous mouth",
+        "contemplating": "Arms crossed with paw at chin, skeptical squint",
+        "affectionate": "Awkward but genuine open-armed punk warmth"
+      }
+    },
+    {
+      "id": "prickly-pete",
+      "species": "Porcupine",
+      "relativeHeight": 80,
+      "identityLock": "Explicit user correction: punk-rock porcupine, purple-tipped quills, studded leather, chains and heavy boots; retain across ages and careers.",
+      "poseDirections": {
+        "neutral": "Abrasive punk stance with purple-tipped quills",
+        "celebrating": "Rebellious raised fist and toothy grin",
+        "disappointed": "Heavy boots planted, quills intact, frustrated scowl",
+        "working": "Intent forearm reach, chains and quills kept clear",
+        "relaxing": "Seated with back clearance for quills, dry grin",
+        "surprised": "Startled eyes and hands, quills remain anatomically attached",
+        "contemplating": "Studded sleeve supports thoughtful chin gesture",
+        "affectionate": "Unexpectedly warm grin, open arms without quill contact"
+      }
+    },
+    {
+      "id": "skunky-brewster",
+      "species": "Skunk",
+      "relativeHeight": 78,
+      "identityLock": "Black-and-white stripes, plume tail, purple hoodie, street-punk swagger; preserve reference cap and accessories where applicable.",
+      "poseDirections": {
+        "neutral": "Mischievous swagger, black-white plume tail visible",
+        "celebrating": "Playful two-handed victory gesture",
+        "disappointed": "Rueful grimace, tail lowered but visible",
+        "working": "Playful concentration, hands ready for generic task",
+        "relaxing": "Loose seated hoodie posture, plume tail free",
+        "surprised": "Comic wide eyes and palms, tail remains plausible",
+        "contemplating": "Scheming half-smile and chin gesture",
+        "affectionate": "Cheeky welcoming grin, loose open arms"
+      }
+    },
+    {
+      "id": "possum-malone",
+      "species": "Virginia opossum",
+      "relativeHeight": 77,
+      "identityLock": "Backstage roadie, black fedora, amber glasses, burgundy vest, backstage pass and hairless pink tail.",
+      "poseDirections": {
+        "neutral": "Roadie swagger, fedora, amber glasses and pink tail",
+        "celebrating": "Understated rock-and-roll fist pump",
+        "disappointed": "Fedora tilt and weary disappointed mouth",
+        "working": "Practical capable reach, pass and vest preserved",
+        "relaxing": "Roadie seated rest with tail clear of seat",
+        "surprised": "Amber glasses catch startled gaze, palms lift",
+        "contemplating": "Streetwise chin gesture, skeptical half-smile",
+        "affectionate": "Backstage-style warm welcome, open hands"
+      }
+    },
+    {
+      "id": "fox-mulderp",
+      "species": "Red fox",
+      "relativeHeight": 92,
+      "identityLock": "Tan trench coat, crooked tie, bent ear, cream tail tip and skeptical investigator expression.",
+      "poseDirections": {
+        "neutral": "Skeptical investigator stance, bent ear and coat",
+        "celebrating": "Rare relieved smile, restrained raised fist",
+        "disappointed": "Suspicious frown, head lowered, tie crooked",
+        "working": "Intent investigative gaze and adaptable reach",
+        "relaxing": "Seated trench-coat folds, skeptical but restful",
+        "surprised": "Ears alert, widened eyes, cautious raised palms",
+        "contemplating": "Signature skeptical muzzle/chin gesture and crossed arm",
+        "affectionate": "Reserved genuine smile and open arms"
+      }
+    },
+    {
+      "id": "prairie-dawn",
+      "species": "Prairie dog",
+      "relativeHeight": 68,
+      "identityLock": "User-confirmed prairie dog, rounded rodent anatomy, flowers, braids, tinted glasses and bohemian style; never rabbit.",
+      "poseDirections": {
+        "neutral": "Peaceful warm stance, prairie-dog anatomy",
+        "celebrating": "Gentle jubilant open hands and bright smile",
+        "disappointed": "Soft empathetic sadness, braids preserved",
+        "working": "Calm purposeful reach, flowers and glasses intact",
+        "relaxing": "Comfortable bohemian seated posture",
+        "surprised": "Wide-eyed gentle surprise, no rabbit anatomy",
+        "contemplating": "Reflective soft gaze and hand near muzzle",
+        "affectionate": "Warm broad welcome with relaxed palms"
+      }
+    },
+    {
+      "id": "molasses-mortimer",
+      "species": "Mouse",
+      "relativeHeight": 53,
+      "identityLock": "Sleepy mouse, large round ears, pink tail, olive beanie and burgundy hoodie; laid-back slacker, never sloth.",
+      "poseDirections": {
+        "neutral": "Sleepy mouse stance, round ears and pink tail",
+        "celebrating": "Unusually enthusiastic thumbs-up or small raised fist",
+        "disappointed": "Half-lidded resigned frown, slumped hoodie",
+        "working": "Slow-looking but purposeful reach, eyes focused",
+        "relaxing": "Deeply relaxed seated slouch, mouse tail free",
+        "surprised": "Suddenly widened eyes beneath olive beanie",
+        "contemplating": "Sleepy thoughtful chin gesture",
+        "affectionate": "Mellow warm smile and loosely open arms"
+      }
+    },
+    {
+      "id": "buddy-badger",
+      "species": "North American badger",
+      "relativeHeight": 100,
+      "identityLock": "Broad muscular body, black-and-white facial markings, denim vest, tools and big grin; relative scale reference.",
+      "poseDirections": {
+        "neutral": "Broad muscular grounded stance, big grin",
+        "celebrating": "Expansive raised fists, boots grounded",
+        "disappointed": "Broad shoulders fall, sincere disappointed frown",
+        "working": "Strong practiced reach without permanent tool",
+        "relaxing": "Broad seated body, vest folds, comfortable supported weight",
+        "surprised": "Large open palms, eyebrows raised",
+        "contemplating": "Broad hand at chin, thoughtful grin fades",
+        "affectionate": "Big open-armed welcome, warm grin"
+      }
+    },
+    {
+      "id": "ophelia-opossum",
+      "species": "Virginia opossum",
+      "relativeHeight": 75,
+      "identityLock": "Purple headscarf and eyeshadow, pale muzzle, gold earrings, hairless pink tail, gothic-bohemian artist.",
+      "poseDirections": {
+        "neutral": "Confident sarcastic stance, purple headscarf and pale muzzle",
+        "celebrating": "Dry victorious smirk with theatrical raised hand",
+        "disappointed": "Sarcastic grimace softens into genuine disappointment",
+        "working": "Concentrated artist-like reach without fixed occupation",
+        "relaxing": "Gothic-bohemian seated ease, cardigan folds and tail clear",
+        "surprised": "Raised eyebrows, incredulous open palms",
+        "contemplating": "Piercing skeptical gaze, finger near pointed muzzle",
+        "affectionate": "Affectionate knowing smile, open arms and peace pendant"
+      }
+    },
+    {
+      "id": "benny-beaver",
+      "species": "North American beaver",
+      "relativeHeight": 96,
+      "identityLock": "Explicit user correction: dishevelled, anxious municipal engineer with thick rectangular glasses, messy chestnut fur, charcoal hoodie, olive cargo pants and flattened beaver tail. Revised sheet only.",
+      "poseDirections": {
+        "neutral": "Dishevelled anxious engineer stance, glasses and flat tail",
+        "celebrating": "Relieved disbelief, nervous raised fist and visible incisors",
+        "disappointed": "Exhausted shoulders and worried grimace",
+        "working": "Anxious concentration, hands ready for tools but no tool attached",
+        "relaxing": "Supported seated exhaustion, broad tail clear",
+        "surprised": "Wide eyes behind rectangular glasses, worried open hands",
+        "contemplating": "One hand near muzzle, other supporting elbow, furrowed brow",
+        "affectionate": "Awkward but sincere welcoming arms, tired warm smile"
+      }
+    }
+  ],
+  "framing": {
+    "view": "front-three-quarter",
+    "orientation": "Match the corresponding approved neutral facing; no automatic mirroring of asymmetric markings or lettering.",
+    "camera": "Orthographic-like illustrated eye-level full-body view; consistent perspective, no wide-angle foreshortening or extreme camera tilt.",
+    "canvas": {
+      "target": [
+        1536,
+        2048
+      ],
+      "aspectRatio": "3:4",
+      "nativeExceptions": "Record actual dimensions and asset-specific approval if below target; never upscale to claim production-master detail. Additional single-pose generation or smaller contact sheet if framing/detail fails."
+    },
+    "safeMargin": {
+      "rule": "ceil(16*min(width,height)/1024) pixels on every edge per D07, unless approved documented exception",
+      "subject": "Include complete ears, hats, hands, boots, tails, quills and clothing; no intentional full-body crop."
+    },
+    "visualStyle": "Canonical gritty hand-inked vintage Little Critters comic artwork, restrained flat colour and form-following crosshatching; transparent outside silhouette; same wardrobe and age features as neutral."
+  },
+  "scale": {
+    "reference": "Buddy Badger=100; approved GFX-03 relative heights and GFX-04 neutral scale per BuddyRenderedHeight",
+    "neutralFormula": "neutralScale=BuddyRenderedHeight*relativeHeight/(100*neutralAlphaHeight)",
+    "poseFormula": "poseScale=neutralScale*neutralLandmarkLength/poseLandmarkLength",
+    "landmarks": "Crown-to-chin anatomical head segment excluding ears, hats, quills; use matching projected anatomical landmarks. Cross-check torso shoulder-to-hip and limb segment ratios using same facing. Record endpoint coordinates and lengths; choose alternative comparable landmark only with reason; reject unreliable foreshortening or regenerate. A seated or raised-arm silhouette is not an anatomical height proxy.",
+    "tolerance": "Review proportional differences above 10% across independent comparable landmarks; do not automatically stretch; approve exception with visual evidence or correct art.",
+    "transform": "scenePoint = sceneContact + uniformScale*(localPoint-localPrimaryContact); rotation only explicitly approved; apply identical transform to all attachment points.",
+    "preserve": "Do not modify existing neutral PNGs or their accepted ground proxy metadata."
+  },
+  "anchors": {
+    "coordinateSpace": "local pixel-edge top-left, x right y down, half-open alpha bounds; normalized optional, x=nx*width y=ny*height",
+    "primaryContactByPose": {
+      "neutral": "ground",
+      "celebrating": "ground",
+      "disappointed": "ground",
+      "working": "ground",
+      "relaxing": "seat",
+      "surprised": "ground",
+      "contemplating": "ground",
+      "affectionate": "ground"
+    },
+    "namedPoints": [
+      {
+        "id": "ground-left",
+        "type": "ground",
+        "requiredWhen": "left sole contacts ground"
+      },
+      {
+        "id": "ground-right",
+        "type": "ground",
+        "requiredWhen": "right sole contacts ground"
+      },
+      {
+        "id": "ground",
+        "type": "ground",
+        "requiredWhen": "standing primary; measured center of actual supporting sole contacts, not tail or shadow"
+      },
+      {
+        "id": "seat",
+        "type": "seat",
+        "requiredWhen": "relaxing primary; anatomical underside at support surface"
+      },
+      {
+        "id": "hand-left",
+        "type": "hand",
+        "requiredWhen": "working or affectionate, or when another pose has a compatible attachment"
+      },
+      {
+        "id": "hand-right",
+        "type": "hand",
+        "requiredWhen": "working or affectionate, or when another pose has a compatible attachment"
+      },
+      {
+        "id": "object-grip",
+        "type": "object",
+        "requiredWhen": "registered prop-compatible grip; paired hand ID and grip direction"
+      },
+      {
+        "id": "depth-sort",
+        "type": "depth-sort",
+        "requiredWhen": "all poses; default primary contact, explicit exception if needed"
+      }
+    ],
+    "handPolicy": "Left/right from character's own anatomy; record x/y, units, compatible prop IDs or interface tags, grip direction and occlusion/front-back hand layering. Empty unqualified prop lists are not an approval.",
+    "seatPolicy": "Seat contact and optional foot supports distinct; do not align seat to standing ground baseline. Scene seat height and footprint must match. No baked chair.",
+    "specialContacts": "Airborne, driving, sleeping and other special poses need event-linked support/pivot/contact metadata; not standard matrix replacements."
+  },
+  "props": {
+    "default": "Separate environment, held items, chair, companion, dynamic caption and cast shadow. Retain identity clothing/accessories as in approved neutral; separate only if needed for scene and register variants.",
+    "path": "environment/props/{prop-id}/abl-prop-{prop-id}-{view}[--{variant}].png",
+    "attachment": "Register actual prop pivot/grip points and compatible character/pose/view; uniform scale and angle, contact check; for two-handed prop constrain both grips or use approved matched variant. Split front/rear prop pieces or use registered hand occlusion mask; no baked placeholder objects.",
+    "specialization": "Require actual approved event/scene ID, rationale that standard pose + prop cannot convey it, explicit requested character/stage coverage and separate registered pose ID. Count separately from 576. No mandatory career/gender/species restriction."
+  },
+  "sheet": {
+    "layout": "4 columns × 2 rows, chronological character/stage fixed; top row celebrating, disappointed, working, relaxing; bottom row surprised, contemplating, affectionate, neutral reference",
+    "order": [
+      "celebrating",
+      "disappointed",
+      "working",
+      "relaxing",
+      "surprised",
+      "contemplating",
+      "affectionate",
+      "neutral-reference"
+    ],
+    "neutralReference": "Insert/link exact matching approved neutral for visual comparison, never generate or extract an eighth neutral. Keep source generation and assembled comparison master provenance distinct. If neutral inserted at reduced scale record transform.",
+    "nativeCellTarget": [
+      1536,
+      2048
+    ],
+    "idealCanvasWithoutGutters": [
+      6144,
+      4096
+    ],
+    "fallback": "If source resolution, overlap, tail clearance or identity is inadequate, split into smaller sheets or individual pose artwork; record panel IDs and source paths. Do not upscale or crowd to hit sheet count.",
+    "labels": "Character, stage, pose labels and panel guides outside extraction zones; no captions baked into individual artwork.",
+    "pathPattern": "characters/{character}/reference/abl-contact-gfx-05-{character}-{stage}-poses.png",
+    "supplementaryPattern": "characters/{character}/reference/abl-contact-gfx-05-{character}-{stage}-poses--{registered-variant}.png",
+    "classification": "source-only",
+    "extraction": [
+      "Retain source master bytes and source image provenance; identify panel crop rectangles and row-major positions.",
+      "Crop each pose without touching neighbours or labels; use existing alpha or carefully segment exact illustration. Do not erase pale fur, whiskers, quill tips, tail or fingers.",
+      "Remove background, accidental detached fragments, edge halos and baked shadow; preserve intended semi-transparent fine detail.",
+      "Export native-resolution 8-bit straight RGBA sRGB PNG; add transparent padding as needed without enlargement; align actual contact for pose category, not uniform visible height.",
+      "Record original crop, output padding/transform, width, height, alpha bounds, all anchors, scale landmarks, hashes and visual review. Verify over light/dark/checkerboard, zoomed edges and representative event/card size.",
+      "Package seven pose files under poses/ and reference master under reference/; verify ZIP members, no duplicates or unsafe paths, source integrity. Do not upload neutral reference as another pose."
+    ]
+  },
+  "naming": {
+    "posePattern": "characters/{character}/poses/abl-character-{character}-{stage}-{pose}[--{registered-variant}].png",
+    "masterPattern": "characters/{character}/reference/abl-contact-gfx-05-{character}-{stage}-poses.png",
+    "baseAndPortraitPolicy": "Preserve GFX-03 base/ and GFX-04 portraits/ and reference/ paths, no new stage directories.",
+    "variantPolicy": "Default omitted; only registered view/outfit/interaction variants. No final/new/date suffix, no duplicate logical count. Specialized pose IDs separate. Review layouts remain review/gfx-05/; individual character master exception explicitly registered."
+  },
+  "composition": {
+    "layerOrder": [
+      "static background",
+      "rear furniture and rear props",
+      "cast shadows",
+      "depth-sorted player/supporting character and rear/held props",
+      "front held prop/hand occlusion pieces",
+      "foreground environmental overlays",
+      "dynamic caption and accessible text"
+    ],
+    "required": [
+      "eventId",
+      "sceneId",
+      "backgroundAssetId",
+      "recordedCharacterId",
+      "recordedStageId",
+      "recordedPoseId",
+      "contactAnchorId",
+      "sceneContact",
+      "uniformScale",
+      "view",
+      "depthOrder",
+      "propBindings",
+      "occlusionMasks",
+      "captionRegion"
+    ],
+    "rules": [
+      "Use actual recorded event/outcome/age, not infer story from illustration.",
+      "Background and fixed supporting characters never bake in selectable player; compose a second character only with separate identity, age and placement.",
+      "Select approved compatible asset by registry, never guess filenames or silently fall back to neutral.",
+      "Standing contact matches ground; relaxing contact matches actual furniture; transform grip and occlusion with same scale. Match perspective, lighting, depth and hand occupancy.",
+      "Reserve readable safe caption region and preserve face visibility; dynamic text independent of artwork. Verify same event with different characters and stages; no runtime activation in GFX-05."
+    ]
+  },
+  "manifest": {
+    "required": [
+      "assetId",
+      "category",
+      "path",
+      "milestone",
+      "revision",
+      "classification",
+      "approvalState",
+      "provenance",
+      "width",
+      "height",
+      "format",
+      "colourSpace",
+      "alphaRequirement",
+      "byteLength",
+      "sha256",
+      "gitBlob",
+      "characterId",
+      "stageId",
+      "poseId",
+      "view",
+      "variant",
+      "visibleBounds",
+      "anchorType",
+      "anchorCoordinates",
+      "anchorUnits",
+      "scaleReference",
+      "sourceSheetRef",
+      "sourceCrop",
+      "extractionTransform",
+      "landmarks",
+      "attachmentPoints",
+      "technicalQualification",
+      "visualQualification",
+      "runtimeEligibility"
+    ],
+    "conditional": [
+      "approvedExceptionRef for native baseline or margin exception",
+      "seat/foot supports for seated pose",
+      "prop compatibility and grip direction for working/affectionate or registered grip",
+      "event/scene reference for specialized pose"
+    ],
+    "legacyMapping": "GFX-04 stage/pose/alphaBounds/anchor.pixel/renderScalePerBuddyHeight retained as immutable historical aliases; new GFX-05 records must supply canonical D07 conditional fields. No new image entry until actual PNG exists; planned path is not an asset.",
+    "approval": "runtime-candidate only; final visual approval requires actual PNG and independent readback; source-only sheets not runtime."
+  },
+  "acceptance": {
+    "technical": [
+      "Decode full PNG, verify 8-bit RGBA and explicit nonconflicting sRGB; nonzero, zero and opaque alpha required; valid CRC/encoding, no opaque rectangle or baked checkerboard.",
+      "Unique canonical IDs and file paths; exact Git blob, SHA-256, byte length, dimensions and approved source provenance.",
+      "Bounds and anchors valid in actual canvas; support contact on visible anatomy, no clipping, scaled safe margins or approved exceptions; positive uniform scale and landmark cross-check.",
+      "Preserve 72 neutral file identities; exactly 504 new standard sprites and 576 logical entries at GFX-05 closure; variants and specializations excluded from core counts."
+    ],
+    "artistic": [
+      "Recognizable character anatomy, species, signature features, personality and wardrobe; matching stage appearance, no age-stage swaps; correct count and placement of limbs/tail/quills.",
+      "Distinct readable emotion, anatomically feasible body language, no fixed career, no compulsory frailty or infantilization, no unwanted props or background.",
+      "Compare against same-age neutral and neighbouring stage; review light/dark backgrounds, native zoom and actual representative scene size; verify grounding/seating, grip, layering and silhouette.",
+      "Record actual review findings and remedy defects; no gate pass inferred from design or planned artwork."
+    ],
+    "productionGate": "GFX-05.02 establishes exact source reconciliation and pose templates before GFX-05.03 art. GFX-05 remains open until production, review, archive, integration and closure. No gameplay or deployment."
+  }
+}

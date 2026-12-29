@@ -144,3 +144,8 @@ The [character roster](character-roster.json) defines the twelve stable identiti
 ## Native ageing candidate normalization (GFX-04)
 
 Buddy Badger = 100. Given a measured alpha height `h` and registry relative height `r`, render uniformly at scale `BuddyRenderedHeight * r / (100 * h)`. Transform the recorded ground-contact proxy by the same scale to align with the scene anchor; never stretch or overwrite native masters. All 72 transforms and pixel-edge anchor proxies are inventoried. Neutral standing ground-contact proxies accepted after GFX-04 full-cast visual review; non-neutral interaction anchors remain GFX-05 and runtime scene checks remain GFX-36/39. Native-resolution candidate sizes accepted rather than upscaled, with asset-specific exceptions recorded in the artwork inventory. D07 production baselines and runtime publication restrictions remain unchanged.
+
+
+## GFX-05.01 normative expression and pose standard
+
+The [character expression and pose standard](character-pose-standard.md) and [machine-readable production contract](character-pose-standard.json) govern all GFX-05 pose illustrations. Use exact GFX-04 neutral identities; derive new pose scale from matching anatomical landmarks rather than total posed silhouette height. Standing and seat contacts, empty hand grips, modular props, source sheet extraction and event composition follow that standard. D07 dimensions and runtime approval boundary are unchanged.

@@ -1,4 +1,4 @@
-import {LEVELS,observation,legalChoice} from '../ai.mjs';
+import {LEVELS,observation,legalChoice,viableActions} from '../ai.mjs';
 import {Authority,VERSION} from '../engine.mjs';
 import {RUMMY_AVATARS,RUMMY_BACKS,RUMMY_TABLES,rummyAvatarPath,rummyBackPath,rummyTablePath,rummyCardPath,rummyArt} from './art.js';
 export const TABLES=Object.freeze(['green','red','brown','orange']);
@@ -34,7 +34,7 @@ export class LocalTable {
  reveal(seat){const p=this.public();if(p.status!=='active'||seat!==p.turn||this.#players[seat].level!=='human')throw Error('Only the active player may reveal their hand');this.#viewer=seat;return this.view()}
  view(){return this.#viewer===null?null:this.#authority.seatState(this.#viewer)}
  computerObservation(){const p=this.public();if(p.status!=='active'||this.#players[p.turn].level==='human')return null;return observation(this.#authority.seatState(p.turn),this.#history)}
- computerCommand(action,revision){const p=this.public(),o=this.computerObservation();if(!o||p.revision!==revision||!legalChoice(o.legalActions,action))throw Error('Stale or illegal computer move');return this.#apply(p.turn,action)}
+ computerCommand(action,revision){const p=this.public(),o=this.computerObservation();if(!o||p.revision!==revision||!legalChoice(viableActions(o),action))throw Error('Stale or illegal computer move');return this.#apply(p.turn,action)}
  command(action){const p=this.public();if(this.#viewer===null||p.turn!==this.#viewer)throw Error('Reveal the active hand first');return this.#apply(this.#viewer,action)}
  #apply(actor,action){const p=this.public();const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(actor,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});const next=this.public();if(next.recycles>p.recycles)this.#history.push({kind:'recycle',seat:actor,cards:[]});if(type==='DRAW_DISCARD')this.#history.push({kind:'take',seat:actor,cards:[p.discardTop]});if(type==='DISCARD')this.#history.push({kind:'discard',seat:actor,cards:[payload.cardId]});if(type==='MELD'||type==='LAY_OFF')this.#history.push({kind:'meld',seat:actor,cards:payload.cards.map(c=>c.id)});if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
  next(){if(this.public().status!=='hand_complete')throw Error('Hand not complete');this.#authority.nextHand(this.#id());this.#resetHistory();this.handoff()}

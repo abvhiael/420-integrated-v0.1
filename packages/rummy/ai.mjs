@@ -11,7 +11,10 @@ const rank=id=>ranks.indexOf(id.split('-')[1]);
 const suit=id=>id.split('-')[0];
 const isRelated=(a,b)=>!joker(a)&&!joker(b)&&(rank(a)===rank(b)&&suit(a)!==suit(b)||suit(a)===suit(b)&&Math.abs(rank(a)-rank(b))<=2&&a!==b);
 const stable=x=>JSON.stringify(x===null||typeof x!=='object'?x:Array.isArray(x)?x.map(v=>JSON.parse(stable(v))):Object.fromEntries(Object.keys(x).sort().map(k=>[k,JSON.parse(stable(x[k]))])));
-export const legalChoice=(actions,action)=>actions.find(a=>stable(a)===stable(action))??null;
+export const legalChoice=(actions,action)=>action==null?null:actions.find(a=>stable(a)===stable(action))??null;
+// A protected discard cannot be discarded this turn. Do not strand the
+// computer with that single card after an otherwise legal meld or layoff.
+export function viableActions(o){return o.legalActions.filter(a=>{if(!o.drawnDiscard||!a.cards)return true;const remaining=removed(o.hand,a);return !(remaining.length===1&&remaining[0]===o.drawnDiscard)})}
 const rng=seed=>{let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}};
 const maxBy=(items,score)=>{let best=null,value=-Infinity;for(const a of items){const n=score(a);if(n>value){best=a;value=n}}return best};
 const removed=(h,a)=>{const ids=new Set(a.cards?.map(c=>c.id)??[a.cardId]);return h.filter(x=>!ids.has(x))};
@@ -23,7 +26,7 @@ for(const s of suits)for(let a=0;a<13;a++)for(let b=a+3;b<=13;b++)patterns.push(
 // no stock, other hands, ledger, seed, private events or authority references.
 export function observation(view,history=[]){
  if(!view||view.status!=='active'||view.turn!==view.seat||!['draw','play'].includes(view.phase)||!Array.isArray(view.hand)||!Array.isArray(view.legalActions))throw Error('AI_REQUIRES_ACTIVE_SEAT');
- return {variant:view.variant,seat:view.seat,turn:view.turn,status:'active',phase:view.phase,revision:view.revision,hand:[...view.hand],handCounts:[...view.handCounts],stockCount:view.stockCount,discardTop:view.discardTop,discardCount:view.discardCount,recycles:view.recycles,turnsCompleted:view.turnsCompleted,melds:view.melds.map(m=>({id:m.id,owner:m.owner,kind:m.kind,cards:m.cards.map(c=>({id:c.id,as:c.as}))})),legalActions:view.legalActions.map(a=>a.type==='DISCARD'?{type:a.type,cardId:a.cardId}:a.type==='MELD'?{type:a.type,kind:a.kind,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:a.type==='LAY_OFF'?{type:a.type,meldId:a.meldId,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:{type:a.type}),history:history.slice(-640).filter(e=>['reveal','discard','take','meld','recycle'].includes(e.kind)).map(e=>({kind:e.kind,seat:e.seat,cards:[...(e.cards??[])]}))}
+ return {variant:view.variant,seat:view.seat,turn:view.turn,status:'active',phase:view.phase,revision:view.revision,drawnDiscard:view.drawnDiscard??null,hand:[...view.hand],handCounts:[...view.handCounts],stockCount:view.stockCount,discardTop:view.discardTop,discardCount:view.discardCount,recycles:view.recycles,turnsCompleted:view.turnsCompleted,melds:view.melds.map(m=>({id:m.id,owner:m.owner,kind:m.kind,cards:m.cards.map(c=>({id:c.id,as:c.as}))})),legalActions:view.legalActions.map(a=>a.type==='DISCARD'?{type:a.type,cardId:a.cardId}:a.type==='MELD'?{type:a.type,kind:a.kind,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:a.type==='LAY_OFF'?{type:a.type,meldId:a.meldId,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:{type:a.type}),history:history.slice(-640).filter(e=>['reveal','discard','take','meld','recycle'].includes(e.kind)).map(e=>({kind:e.kind,seat:e.seat,cards:[...(e.cards??[])]}))}
 }
 function knowledge(o,level){
  const dead=new Set(o.melds.flatMap(m=>m.cards.map(c=>c.id))),pile=new Set(o.discardTop?[o.discardTop]:[]),wanted=new Map(),discarded=new Map();
@@ -58,10 +61,10 @@ function sample(pool,n,random){const a=[...pool];for(let i=0;i<Math.min(n,a.leng
 // Fixed work limits, independent of CPU speed. No sampling of the actual deck.
 function bestAfterDraw(h,id,k,advanced,forbid){const a=[...h,id];let best=Infinity;for(const x of a){if(x===forbid)continue;const v=potential(a.filter(y=>y!==x),k,advanced);if(v<best)best=v}return best}
 function lookahead(h,k,draws){if(!draws.length||h.length===0)return potential(h,k,true);let sum=0;for(const id of draws)sum+=bestAfterDraw(h,id,k,true,null);return sum/draws.length}
-export function fallback(o){const a=o.legalActions;if(!a.length)return null;if(o.phase==='draw')return a.find(x=>x.type==='DRAW_STOCK')??a[0];const wins=a.filter(x=>x.cards?.length===o.hand.length);if(wins.length)return wins[0];const melds=a.filter(x=>x.cards?.length);if(melds.length)return maxBy(melds,x=>x.cards.length*100+x.cards.reduce((s,c)=>s+points(c.id),0));return maxBy(a,x=>points(x.cardId))}
+export function fallback(o){const a=viableActions(o);if(!a.length)return null;if(o.phase==='draw')return a.find(x=>x.type==='DRAW_STOCK')??a[0];const wins=a.filter(x=>x.cards?.length===o.hand.length);if(wins.length)return wins[0];const melds=a.filter(x=>x.cards?.length);if(melds.length)return maxBy(melds,x=>x.cards.length*100+x.cards.reduce((s,c)=>s+points(c.id),0));return maxBy(a,x=>points(x.cardId))}
 export function decide(o,level='medium',seed=0){
  if(!LEVELS.includes(level))throw Error('INVALID_DIFFICULTY');
- const a=o.legalActions;if(!a.length)return null;const random=rng(seed),k=knowledge(o,level),advanced=level!=='easy';
+ const a=viableActions(o);if(!a.length)return null;const random=rng(seed),k=knowledge(o,level),advanced=level!=='easy';
  if(o.phase==='draw'){
  const stock=a.find(x=>x.type==='DRAW_STOCK'),discard=a.find(x=>x.type==='DRAW_DISCARD');if(!stock||!discard)return stock??discard;
  const top=o.discardTop;if(!top)return stock;

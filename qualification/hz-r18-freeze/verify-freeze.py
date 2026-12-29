@@ -72,6 +72,30 @@ def verify():
         matches=[x for x in names if x.removeprefix("./")==name or x.endswith("/"+name)]
         need(len(matches)==1,"ambiguous/missing ZIP member "+name)
         return matches[0]
+    historical_checks=[]
+    fetched=set()
+    def verify_member(z,member,prefix,h,p):
+        names=[x for x in z.namelist() if not x.endswith("/")]
+        matches=[x for x in names if x.removeprefix("./")==prefix+member or x.removeprefix("./")==member or x.endswith("/"+member)]
+        if matches:
+            need(any(sha(z.read(x))==h for x in matches),"ZIP member checksum mismatch "+p+" "+member)
+            return
+        # Older artifacts also contain source-tree manifests. Verify such entries against an exact retained source, not by assuming they are ZIP payloads.
+        refs=[]
+        for x in names:
+            if x.rsplit("/",1)[-1] in ("source-sha.txt","source.txt","head-sha.txt","qualified-source.txt"):
+                refs.extend(re.findall(r"\b[0-9a-f]{40}\b",z.read(x).decode("utf-8",errors="replace")))
+        refs.extend(re.findall(r"\b[0-9a-f]{40}\b",p))
+        refs.extend(a["source"] for a in records if any(f["path"]==p for f in a["files"]))
+        for ref in dict.fromkeys(refs):
+            if ref not in fetched:
+                subprocess.run(["git","fetch","--no-tags","--depth=1","origin",ref],cwd=ROOT,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                fetched.add(ref)
+            out=subprocess.run(["git","show",ref+":"+member],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+            if out.returncode==0 and sha(out.stdout)==h:
+                historical_checks.append({"archive":p,"path":member,"source":ref,"sha256":h})
+                return
+        raise RuntimeError("unresolved historical source checksum "+p+" "+member)
     checks=0
     outer_verified=set()
     for p in sorted(pins):
@@ -99,7 +123,7 @@ def verify():
                 if name.endswith("SHA256SUMS") and not name.endswith("/"):
                     prefix=name.rsplit("/",1)[0]+"/" if "/" in name else ""
                     for h,member in sums(z.read(name)):
-                        need(sha(z.read(zip_lookup(z,member,prefix)))==h,"internal ZIP checksum "+p+" "+member)
+                        verify_member(z,member,prefix,h,p)
                         internal+=1
             checks+=internal
         claimed=[]
@@ -142,7 +166,7 @@ def verify():
         packages[p]={"lockSha256":sha((ROOT/p/"package-lock.json").read_bytes()),"packages":len(lock["packages"])-1,"versions":{k:v["version"] for k,v in lock["packages"].items() if k}}
     runtime_config=(ROOT/"hz/web/runtime-config.js").read_text()
     need("liveEnabled: false" in runtime_config and "chainId: null" in runtime_config and "serviceOrigin: null" in runtime_config,"web live config drift")
-    write("freeze-integrity.json",{"source":source,"milestones":[{"id":m["id"],"qualifiedSource":m["qualificationSha"],"status":m["status"]} for m in register["milestones"][:17]],"sourceBlobs":len(inputs["sourceFiles"]),"sourceChangesSinceR17":inputs["changed"],"archiveBlobs":len(pins),"archiveSha256":digests,"archives":archives,"checksumChecks":checks,"recordedOuterChecks":len(outer_verified),"migrations":sql,"runtimeEnvironment":sorted(observed),"packageLocks":packages,"liveActivation":False})
+    write("freeze-integrity.json",{"source":source,"milestones":[{"id":m["id"],"qualifiedSource":m["qualificationSha"],"status":m["status"]} for m in register["milestones"][:17]],"sourceBlobs":len(inputs["sourceFiles"]),"sourceChangesSinceR17":inputs["changed"],"archiveBlobs":len(pins),"archiveSha256":digests,"archives":archives,"checksumChecks":checks,"historicalSourceChecks":historical_checks,"recordedOuterChecks":len(outer_verified),"migrations":sql,"runtimeEnvironment":sorted(observed),"packageLocks":packages,"liveActivation":False})
     print("VERIFIED",17,"milestones",len(inputs["sourceFiles"]),"source blobs",len(pins),"archive blobs",len(archives),"ZIPs",checks,"checksum entries")
 def contracts():
     plan=j(ROOT/"contracts/config/creative-deployment-v1.json")

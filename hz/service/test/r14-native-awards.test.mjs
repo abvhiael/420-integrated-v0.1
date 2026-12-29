@@ -60,7 +60,7 @@ async function nativeFixture(){
  const fingerprint=r=>createHash("sha256").update(keys[r].publicKey.export({format:"der",type:"spki"})).digest("hex");
  config={production:true,chainId:31337,networkId:"isolated-awards",serviceId:D("420hz isolated"),registry:await A(registry)};
  options={rpc:{url:"http://127.0.0.1:8545",genesisHash:(await rpc("eth_getBlockByNumber",["0x0",false])).hash,registryCodeHash:await hashCode(registry)},services,issuers:{identity:{issuerId:ids.issuer,controller:gov,metadataHash:ids.identityMeta,minimumTrust:2,publicKeySha256:fingerprint("identity")},jury:{issuerId:ids.jury,controller:gov,metadataHash:ids.juryMeta,minimumTrust:3,publicKeySha256:fingerprint("jury")}},executor:{ref:await A(executor),codeHash:await hashCode(executor)},payGuard:{ref:await A(guard),codeHash:await hashCode(guard)},memberKey:randomBytes(32),unitScale:"1"};
- await finalize();reader=createAwardNativeReader420(config,options,{clock:now});
+ await finalize();reader=createAwardNativeReader420(config,options,{clock:now,fetcher:(url,init)=>{assert.equal(new URL(url).origin,"http://127.0.0.1:8545");return fetch(url,init)}});
 }
 before(nativeFixture,{timeout:180000});
 after(async()=>{if(provider)await provider.destroy()});

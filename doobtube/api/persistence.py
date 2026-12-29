@@ -210,17 +210,12 @@ class Store:
         )
 
     def due_jobs(self, now: str, limit: int = 20) -> list[sqlite3.Row]:
+        # Read-only inventory; not a claim or an execution authorization.
         return list(self.db.execute(
             "SELECT * FROM jobs WHERE state IN ('PENDING','RETRY') AND next_attempt_at<=? "
             "ORDER BY next_attempt_at,job_id LIMIT ?",
-            (now, limit),
+            (datetime.fromisoformat(now).astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z"), limit),
         ))
-
-    def save_job_state(self, job_id: str, state: str, attempts: int, next_attempt_at: str, last_error: str, updated_at: str) -> None:
-        self.db.execute(
-            "UPDATE jobs SET state=?,attempts=?,next_attempt_at=?,last_error=?,updated_at=? WHERE job_id=?",
-            (state, attempts, next_attempt_at, last_error, updated_at, job_id),
-        )
 
     def block_at(self, height: int):
         return self.db.execute("SELECT * FROM projection_blocks WHERE height=?", (height,)).fetchone()

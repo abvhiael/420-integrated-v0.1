@@ -67,8 +67,13 @@ class Database:
     def execute(self,sql,params=()):
         if self.postgres:sql=sql.replace("?","%s")
         active=getattr(self.local,"conn",None)
-        if active is not None:return Result(active.execute(sql,params))
-        with self.connection() as c:return Result(c.execute(sql,params))
+        try:
+            if active is not None:return Result(active.execute(sql,params))
+            with self.connection() as c:return Result(c.execute(sql,params))
+        except Exception as exc:
+            if self.postgres and isinstance(exc,(self.driver.OperationalError,self.driver.InterfaceError)):raise DBError('database connection unavailable') from None
+            if not self.postgres and isinstance(exc,sqlite3.OperationalError):raise DBError('database operation unavailable') from None
+            raise
 
     @contextmanager
     def tx(self,*,snapshot=False):

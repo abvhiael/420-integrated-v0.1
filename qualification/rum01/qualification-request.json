@@ -1,5 +1,7 @@
 {
-  "candidate": "138df58bf2d564fc906f1570f6891ff7bdfc05ef",
+  "candidate": "ec915bee8dacfe4885300529dce24667d766666f",
   "scope": "RUM-01 artwork, affected catalogue and actual frontend static publication",
-  "attempt": 1
+  "attempt": 2,
+  "previousRun": 52439422157,
+  "correction": "read installed Sharp package metadata from filesystem; no application changes"
 }

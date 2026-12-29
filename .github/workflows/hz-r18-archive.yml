@@ -1,0 +1,34 @@
+name: HZ-R18 permanent evidence archive and remote readback
+on:
+  push:
+    branches: [qualification/hz-r18-freeze]
+    paths: ['.github/workflows/hz-r18-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qualification/hz-r18-freeze
+            qualification/hz-r18-final-archive
+      - name: Verify original artifact bytes and retain exact packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 qualification/hz-r18-freeze/archive-final.py archive
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/hz-r18-final-archive
+          git commit -m 'HZ-R18 permanently retain original qualification and package artifacts [skip ci]'
+          git push origin HEAD:qualification/hz-r18-freeze
+      - name: Independently verify remote archive bytes
+        run: |
+          set -euo pipefail
+          git fetch origin qualification/hz-r18-freeze:refs/remotes/origin/qualification/hz-r18-freeze
+          python3 qualification/hz-r18-freeze/archive-final.py readback

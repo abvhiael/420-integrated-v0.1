@@ -1,0 +1,14 @@
+{
+  "run": 52433392115,
+  "artifact": 18107598969,
+  "source": "f9557a5c508e523be717c98192a01e0af81d926d",
+  "sha256": "c6cd39ebc6a9f08bb05228b70fac795d5692b9668acaae7116fdf293e9219d21",
+  "verified": [
+    "compile.txt",
+    "indexer-build.txt",
+    "native.txt",
+    "source-sha.txt",
+    "static.txt",
+    "unit.txt"
+  ]
+}

@@ -25,13 +25,13 @@ jobs:
           printf '%s\n' 'node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400' > evidence/base-digest.txt
           docker run --rm 'node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400' node --version | tee evidence/node-version.txt
           docker build -f hz/service/Dockerfile -t hz-r17-candidate .
-          docker run --rm --entrypoint sh hz-r17-candidate -c 'find /app -type f | sort | xargs sha256sum' > evidence/runtime-first.txt
+          docker run --rm --entrypoint node hz-r17-candidate --input-type=module -e "import fs from 'node:fs';import crypto from 'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):x.isFile()?[p+'/'+x.name]:[]);for(const p of [...walk('/app'),...walk('/lib'),...walk('/usr'),...walk('/etc')].filter(p=>!['/etc/hosts','/etc/hostname','/etc/resolv.conf'].includes(p)).sort())console.log(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p)" > evidence/runtime-first.txt
           docker build --no-cache -f hz/service/Dockerfile -t hz-r17-rebuild .
-          docker run --rm --entrypoint sh hz-r17-rebuild -c 'find /app -type f | sort | xargs sha256sum' > evidence/runtime-second.txt
+          docker run --rm --entrypoint node hz-r17-rebuild --input-type=module -e "import fs from 'node:fs';import crypto from 'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):x.isFile()?[p+'/'+x.name]:[]);for(const p of [...walk('/app'),...walk('/lib'),...walk('/usr'),...walk('/etc')].filter(p=>!['/etc/hosts','/etc/hostname','/etc/resolv.conf'].includes(p)).sort())console.log(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p)" > evidence/runtime-second.txt
           cmp evidence/runtime-first.txt evidence/runtime-second.txt
           docker image inspect hz-r17-candidate --format '{{.Id}} {{.Config.User}}' | tee evidence/image.txt
-          test "$(docker image inspect hz-r17-candidate --format '{{.Config.User}}')" = node
-          docker run --rm --entrypoint sh hz-r17-candidate -c 'test "$(id -u)" != 0 && test ! -w src/host.mjs && ! command -v npm && ! command -v yarn && apk info -v busybox busybox-binsh ssl_client' | tee evidence/runtime-hardening.txt
+          test "$(docker image inspect hz-r17-candidate --format '{{.Config.User}}')" = 1000:1000
+          docker run --rm --entrypoint node hz-r17-candidate -e 'const fs=require("node:fs");if(process.getuid()!==1000||["/bin/sh","/usr/local/bin/npm","/usr/local/bin/yarn"].some(x=>fs.existsSync(x)))process.exit(1);try{fs.accessSync("src/host.mjs",fs.constants.W_OK);process.exit(1)}catch{};console.log(fs.readFileSync("/etc/runtime-package-owners.txt","utf8"));console.log(fs.readFileSync("/lib/apk/db/installed","utf8"))' | tee evidence/runtime-hardening.txt
           docker run --rm --entrypoint node hz-r17-candidate --input-type=module -e 'await import("./src/host.mjs");await import("./src/postgres-runtime.mjs")'
           if docker run --rm hz-r17-candidate > evidence/missing-config.txt 2>&1; then exit 1; fi
       - name: Scan actual built release candidate

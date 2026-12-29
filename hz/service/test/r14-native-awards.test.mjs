@@ -106,12 +106,14 @@ async function reserveNative(c,t){
   const inv=purpose;
   await send(guard.approvePrize(inv,"0x"+c.resultCommitment,"0x"+c.scheduleCommitment,ids.merchant,merchantRef,payerRef,t.beneficiaryRef,amount));
   await assert.rejects(guard.connect(beneficiary).reservePrize(inv));
-  await send(guard.connect(payer).reservePrize(inv));
+  await send(guard.connect(payer).reservePrize(inv));await assert.rejects(guard.connect(payer).reservePrize(inv));
   await send(invoices.connect(merchant).createInvoice(inv,{merchantId:ids.merchant,merchant:merchantRef,metadataHash:zero,currency:"0x343230",amount,expiresAt:ts+10000n,refundUntil:ts+20000n,mode:0,acceptance:1,partialPayments:false,quoteMaxSlippageBps:0,acceptedAssetsHash:ids.assetPolicy,settlementPlanHash:zero,tipPolicyHash:zero,active:true}));
   return {transferKey:t.transferKey,invoiceId:inv};
  }
- const id=await disb.canonicalId(ids.budget,t.beneficiaryRef,amount,ts-1n,ts+10000n,ids.civic,purpose);
- await send(disb.schedule(id,ids.budget,t.beneficiaryRef,amount,ts-1n,ts+10000n,ids.civic,purpose));
+ const b=await budgets.budget(ids.budget),id=await disb.canonicalId(ids.budget,t.beneficiaryRef,amount,b.validFrom,b.validUntil,ids.civic,purpose);
+ let existing=null;try{existing=await disb.disbursement(id)}catch{}
+ if(existing?.exists){assert.equal(c.sourceKind,"TREASURY");assert.equal(existing.purposeHash,purpose);return {transferKey:t.transferKey,disbursementId:id}}
+ await send(disb.schedule(id,ids.budget,t.beneficiaryRef,amount,b.validFrom,b.validUntil,ids.civic,purpose));
  await send(caps.createGrant(H("treasury:"+t.transferKey),await A(executor),H("420/TREASURY/COMPONENT/V1"),H("420/TREASURY/ACTION/EXECUTE_DISBURSEMENT/V1"),await treasuryAuth.scopeForDisbursement(id),amount,0,0,0,0));
  if(c.sourceKind==="TREASURY")await send(caps.createGrant(H("vault shared exact beneficiary route"),await A(executor),H("420/COMPONENT/VAULT/V1"),H("420/VAULT/ACTION/WITHDRAW/V1"),await vaultAuth.scopeForRoute(ids.vault,none,t.beneficiaryRef,H("420/VAULT/ACTION/WITHDRAW/V1")),101,0,0,0,0));
  if(c.sourceKind==="TREASURY")return {transferKey:t.transferKey,disbursementId:id};
@@ -124,11 +126,11 @@ async function reserveNative(c,t){
 async function submitNative(c){
  const b=c.nativeBinding,amount=BigInt(c.amountMinor);
  if(c.sourceKind==="PAY"){
-  const block=await rpc("eth_getBlockByNumber",["latest",false]),at=BigInt(block.timestamp),q=await quotes.quoteNative(b.invoiceId,payerRef,1,at);
-  await assert.rejects(payRouter.connect(beneficiary).payNativeInvoice(b.invoiceId,1,at,q.quoteId,{value:amount}));
-  const receipt=await send(payRouter.connect(payer).payNativeInvoice(b.invoiceId,1,at,q.quoteId,{value:amount}));
+  const block=await rpc("eth_getBlockByNumber",["latest",false]),at=BigInt(block.timestamp),nonce=BigInt("0x"+c.transferKey),q=await quotes.quoteNative(b.invoiceId,payerRef,nonce,at);
+  await assert.rejects(payRouter.connect(beneficiary).payNativeInvoice(b.invoiceId,nonce,at,q.quoteId,{value:amount}));
+  const receipt=await send(payRouter.connect(payer).payNativeInvoice(b.invoiceId,nonce,at,q.quoteId,{value:amount}));
   const paymentId=await payments.checkoutPaymentForInvoice(b.invoiceId);assert.notEqual(paymentId,zero);
-  await assert.rejects(payRouter.connect(payer).payNativeInvoice(b.invoiceId,1,at,q.quoteId,{value:amount}));
+  await assert.rejects(payRouter.connect(payer).payNativeInvoice(b.invoiceId,nonce,at,q.quoteId,{value:amount}));
   return {paymentRef:paymentId,transactionHash:receipt.hash};
  }
  const [,commitment]=await executor.preview(b.disbursementId);await assert.rejects(executor.connect(beneficiary).execute(b.disbursementId,commitment));
@@ -138,7 +140,7 @@ async function submitNative(c){
  return {paymentRef:b.disbursementId,transactionHash:receipt.hash};
 }
 test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substitution and PostgreSQL replay recovery",{timeout:180000},async()=>{
- const plans=new Map(),confirmed=new Map(),counts=new Map();let loseOnce=true,forgeReceipt=false,lastClaim;
+ const plans=new Map(),confirmed=new Map(),counts=new Map();let loseOnce=true,lostReservation=true,forgeReceipt=false,lastClaim;
  const clean=c=>Object.fromEntries(Object.entries(c).filter(([k])=>!["audience","at","requestCommitment"].includes(k)));
  const authority=signedTransport(async(method,c)=>{
   if(method==="authorize")return {allowed:c.actor===gov||["nominate","vote"].includes(c.action),curatorAuthorized:false};
@@ -146,7 +148,7 @@ test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substi
   if(method==="abuse")return {allowed:true};
   if(method==="funding")return c.action==="SETTLE"?{allowed:true}:{funding:{authorized:true,kind:c.sourceKind,currency:c.currency,availableMinor:1000}};
   if(method==="reserve"){
-   let b=plans.get(c.reservationKey);if(!b){b=[];for(const t of c.transfers.filter(x=>x.amountMinor>0))b.push(await reserveNative(c,t));plans.set(c.reservationKey,b);await finalize()}
+   let b=plans.get(c.reservationKey);if(!b){b=[];for(const t of c.transfers.filter(x=>x.amountMinor>0))b.push(await reserveNative(c,t));await finalize();if(c.sourceKind==="TREASURY"&&lostReservation){lostReservation=false;throw Error("lost native reservation response")}plans.set(c.reservationKey,b)}
    return {reserved:true,atomicIdempotency:true,reservationRef:"reservation-"+c.reservationKey,nativeBindings:b};
   }
   if(method==="observePayment"){
@@ -162,8 +164,8 @@ test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substi
  // A request's signed expiry is based on native chain time. The application
  // lifecycle clock is a separate deterministic server clock for season windows.
  let appNow=now(),appConfig={...config},key=randomBytes(32),pool=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:5}),pool2=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:5});
- // Local Anvil advances finality by 128 blocks; synchronize the lifecycle clock
- // with native time for each call while retaining exact inclusive windows.
+ // Local Anvil advances finality by 128 blocks. The deterministic lifecycle
+ // clock and independently observed chain clock are kept separate.
  const s=surfaces(),deps=dependencies(authority);
  try{
   await migrateRuntime420({pool,config:appConfig,key});
@@ -190,7 +192,10 @@ test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substi
   appNow=start+3001;for(const [cat] of cases)await change("ballot","ballot-"+cat,"CLOSED");await change("season","season","VOTING_CLOSED");for(const [cat] of cases)await manage("finalize","ballot-"+cat,{resultId:"result-"+cat});await change("season","season","FINALIZED");
   for(const [cat] of cases)await manage("plan","plan-"+cat,{scheduleId:"schedule-"+cat,resultId:"result-"+cat});
   await assert.rejects(settle("plan-treasury",r2,payerRef),/FORBIDDEN/);
-  for(const [cat] of cases)assert.equal((await settle("plan-"+cat)).status,"RESERVED");
+  await assert.rejects(settle("plan-treasury"),/lost native reservation response/);
+  assert.equal((await budgets.budget(ids.budget)).committed,101n);
+  assert.equal((await settle("plan-treasury",runtime(pool2))).status,"RESERVED");assert.equal((await budgets.budget(ids.budget)).committed,101n);
+  for(const [cat] of cases.slice(1))assert.equal((await settle("plan-"+cat)).status,"RESERVED");
   assert.equal(counts.size,0);
   const before=BigInt(await rpc("eth_getBalance",[beneficiaryRef,"latest"]));
   await send(caps.revokeGrant(H("vault shared exact beneficiary route")));await finalize();
@@ -206,8 +211,16 @@ test("R14 native Treasury, Grants and Pay funded prize lifecycle, receipt substi
   // measured interval; all prize execution transactions use other signers.
   assert.equal(BigInt(await rpc("eth_getBalance",[beneficiaryRef,"latest"]))-before,231n);
   assert.equal((await programs.program(ids.program)).awarded,77n);
+  // A merchant owning two IDs must not substitute the other payout identity.
+  const decoy=H("other merchant identity"),inv=H("guard substitution"),ts=BigInt((await rpc("eth_getBlockByNumber",["latest",false])).timestamp);
+  await send(merchants.connect(merchant).register(decoy,zero,zero,payerRef));
+  await send(guard.approvePrize(inv,H("guard test result"),H("guard test schedule"),ids.merchant,merchantRef,payerRef,beneficiaryRef,9));
+  await send(guard.connect(payer).reservePrize(inv));
+  await send(invoices.connect(merchant).createInvoice(inv,{merchantId:decoy,merchant:merchantRef,metadataHash:zero,currency:"0x343230",amount:9,expiresAt:ts+10000n,refundUntil:ts+20000n,mode:0,acceptance:1,partialPayments:false,quoteMaxSlippageBps:0,acceptedAssetsHash:ids.assetPolicy,settlementPlanHash:zero,tipPolicyHash:zero,active:true}));
+  await assert.rejects(quotes.quoteNative(inv,payerRef,BigInt(inv),BigInt((await rpc("eth_getBlockByNumber",["latest",false])).timestamp)));
+  assert.equal(await payments.checkoutPaymentForInvoice(inv),zero);await send(guard.connect(payer).cancelPrize(inv));assert.equal(await invoices.closed(inv),true);
   const accounting=await call(runtime(pool2),null,"read","plan-pay",{kind:"prize"});assert.equal(accounting.status,"SETTLED");assert.ok(!JSON.stringify(accounting).includes(payerRef));
   await assert.rejects(authority.observePayment({...material({...lastClaim,amountMinor:lastClaim.amountMinor+1}),at:appNow}),/AWARD_NATIVE_EVIDENCE_UNVERIFIED/);
-  console.log("R14 actual native Treasury Vault release, Grants milestone payment and guarded Pay checkout; PostgreSQL restart, lost-response recovery, unauthorized execution, receipt substitution, single payout and conservation verified");
+  console.log("R14 actual native Treasury Vault release, Grants milestone payment and guarded Pay checkout; PostgreSQL restart, lost-response recovery, unauthorized execution, receipt substitution, single payout and conservation verified; lost reservation recovery, stable native IDs, deterministic Pay nonce and merchant substitution rejection verified");
  }finally{await pool2.end();await pool.end()}
 });

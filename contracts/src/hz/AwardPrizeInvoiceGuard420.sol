@@ -68,6 +68,13 @@ contract AwardPrizeInvoiceGuard420 is IInvoiceCheckoutGuard420 {
         Prize storage p = prizes[invoiceId];
         if (!p.reserved || p.cancelled) revert InvalidPrize();
         _validateMerchant(p);
+        // Creation invokes the guard before the invoice is stored. Once it
+        // exists, check the actual invoice, not only the approved merchant ID.
+        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(invoiceId);
+        if (i.merchant != address(0) && (i.merchantId != p.merchantId || i.merchant != p.merchant
+            || i.amount != p.amount || i.currency != bytes3("420")
+            || i.mode != InvoiceRegistry420.Mode.SINGLE_USE || i.acceptance == InvoiceRegistry420.Acceptance.FAST
+            || i.partialPayments || i.settlementPlanHash != bytes32(0) || i.tipPolicyHash != bytes32(0))) revert InvalidPrize();
     }
     function _validateMerchant(Prize storage p) private view {
         (address controller,,,, bool active,) = merchants.merchants(p.merchantId);

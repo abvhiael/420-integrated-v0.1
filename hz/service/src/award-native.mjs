@@ -14,7 +14,7 @@ const n=w=>BigInt("0x"+w);
 const decode=(s,count)=>{requireThat(typeof s==="string"&&new RegExp("^0x[0-9a-f]{"+count*64+"}$").test(s));return s.slice(2).match(/.{64}/g)};
 const keyHash=pem=>createHash("sha256").update(createPublicKey(pem).export({format:"der",type:"spki"})).digest("hex");
 const serviceIds={identity:"420/service/identity/v1",treasury:"420/service/treasury/v1",grants:"420/service/grants/v1",pay:"420/service/pay/v1"};
-const payIds=Object.fromEntries(["INVOICE_REGISTRY","PAYMENT_REGISTRY","SETTLEMENT_ROUTER","MERCHANT_REGISTRY"].map(k=>[k,hash("420/APP/420PAY/"+k)]));
+const payIds=Object.fromEntries(["INVOICE_REGISTRY","PAYMENT_REGISTRY","SETTLEMENT_ROUTER","MERCHANT_REGISTRY","PAYMENT_ROUTER","NATIVE_QUOTE_SOURCE"].map(k=>[k,hash("420/APP/420PAY/"+k)]));
 const topic=(s)=>hash(s);
 const asId=key=>{requireThat(typeof key==="string"&&/^[0-9a-f]{64}$/.test(key));return "0x"+key};
 export function readAwardNativeConfig420(config,env,keys){
@@ -49,7 +49,7 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
   requireThat(Number.isSafeInteger(latestMs)&&Number.isSafeInteger(claimMs)&&latestMs<=now+30000&&now-latestMs<=120000&&now-claimMs<=600000&&claimMs<=latestMs);
   const block={blockHash:checkpoint,requireCanonical:true},current={blockHash:latest.hash,requireCanonical:true};
   await Promise.all([code(config.registry,block,options.rpc.registryCodeHash),code(config.registry,current,options.rpc.registryCodeHash)]);
-  return {block,current,final,latest};
+  return {block,current,final,latest,claimed};
  }
  async function service(role,block){
   const s=options.services[role],key=id(hash(serviceIds[role]));
@@ -74,9 +74,10 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
   return {programs,awards,milestones};
  }
  async function pay(block){
-  await service("pay",block);
-  const [invoices,payments,settlement,merchants]=await Promise.all(["INVOICE_REGISTRY","PAYMENT_REGISTRY","SETTLEMENT_ROUTER","MERCHANT_REGISTRY"].map(k=>component(k,block)));
-  return {invoices,payments,settlement,merchants};
+  const serviceRef=await service("pay",block);
+  const [invoices,payments,settlement,merchants,router,quotes]=await Promise.all(["INVOICE_REGISTRY","PAYMENT_REGISTRY","SETTLEMENT_ROUTER","MERCHANT_REGISTRY","PAYMENT_ROUTER","NATIVE_QUOTE_SOURCE"].map(k=>component(k,block)));
+  requireThat(serviceRef===router);
+  return {invoices,payments,settlement,merchants,router,quotes};
  }
  function units(c){requireThat(c.currency==="420"&&Number.isSafeInteger(c.amountMinor)&&c.amountMinor>0);const u=BigInt(c.amountMinor)*BigInt(options.unitScale);requireThat(u<2n**128n);return u}
  async function budget(t,b,block){const v=await call(t.budgets,"budget(bytes32)",id(b),block,12);requireThat(v[2]===zero&&v[11]===word(1)&&n(v[5])<=n(v[4])&&n(v[4])<=n(v[3]));return v}
@@ -113,13 +114,16 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
    const t=await treasury(block),d=await call(t.disbursements,"disbursement(bytes32)",id(b.disbursementId),block,11);
    requireThat(d[1]===addr(c.beneficiaryRef)&&d[2]===zero&&n(d[3])===amount&&d[7]===purpose&&d[10]===word(1)&&[word(1),word(2)].includes(d[9]));
    requireThat((await call(t.disbursements,"canonicalId(bytes32,address,uint128,uint64,uint64,bytes32,bytes32)",d[0]+d[1]+d[3]+d[4]+d[5]+d[6]+d[7],block,1))[0]===id(b.disbursementId));
-   const bu=await budget(t,"0x"+d[0],block);requireThat(bu[8]===d[6]&&n(bu[4])>=amount);
+   const bu=await budget(t,"0x"+d[0],block);requireThat(bu[8]===d[6]&&n(bu[4])>=amount&&d[4]===bu[6]&&d[5]===bu[7]);
+   // Native IDs are uniquely determined by the immutable budget window and
+   // exact transfer key. A retry cannot introduce a new scheduling window.
    if(c.sourceKind==="TREASURY")requireThat(d[0]===id(c.sourceRef)&&Object.keys(b).length===2);
    else{
     requireThat(Object.keys(b).length===3);
     const g=await grants(block);requireThat(await getAddress(g.milestones,"treasury()",block)===t.disbursements);
     const m=await call(g.milestones,"milestone(bytes32)",id(b.milestoneId),block,7),a=await call(g.awards,"award(bytes32)",m[0],block,7),p=await program(g,c.sourceRef,block);
     requireThat(a[0]===id(c.sourceRef)&&a[2]===d[1]&&a[6]===word(1)&&n(a[3])>=amount&&m[1]===d[3]&&m[2]===purpose&&m[4]===id(b.disbursementId)&&m[6]===word(1)&&[word(3),word(4)].includes(m[5])&&p[1]===d[0]&&p[2]===d[6]);
+    requireThat((await call(g.milestones,"treasuryDisbursementMilestone(bytes32)",id(b.disbursementId),block,1))[0]===id(b.milestoneId));
     if(d[9]===word(2))requireThat(m[5]===word(4));
    }
    return {kind:c.sourceKind,settled:d[9]===word(2),t,d,amount,reference:b.disbursementId};
@@ -137,10 +141,10 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
   if(payment===zero){
    const payout=await call(p.merchants,"currentPayout(bytes32)",invoice[0],block,3);
    requireThat(invoice[14]===word(1)&&paid===zero&&closed===zero&&payout[0]===addr(c.beneficiaryRef)&&payout[2]===zero);
-   return {kind:"PAY",settled:false,p,amount,reference:null};
+   return {kind:"PAY",settled:false,p,amount,reference:null,merchant:address(invoice[1])};
   }
   const v=await call(p.payments,"getPayment(bytes32)",payment,block,13);
-  requireThat(v[0]===id(b.invoiceId)&&v[1]===addr(c.sourceRef)&&v[2]===invoice[1]&&v[3]===zero&&n(v[4])===amount&&v[5]===zero&&n(v[6])===amount&&v[9]!==zero&&v[10]===zero&&v[11]===zero&&v[12]===word(5)&&n(paid)===amount&&closed===word(1));
+  requireThat(v[0]===id(b.invoiceId)&&v[1]===addr(c.sourceRef)&&v[2]===invoice[1]&&v[3]===zero&&n(v[4])===amount&&v[5]===zero&&n(v[6])===amount&&v[8]===id(asId(c.transferKey))&&v[9]!==zero&&v[10]===zero&&v[11]===zero&&v[12]===word(5)&&n(paid)===amount&&closed===word(1));
   requireThat((await call(p.settlement,"consumedSplit(bytes32)",payment,block,1))[0]===word(1));
   return {kind:"PAY",settled:true,p,amount,reference:"0x"+payment};
  }
@@ -184,7 +188,18 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
    else{requireThat(["ABSENT","PENDING","FAILED"].includes(d.status));if(d.status==="ABSENT")requireThat(!x.settled&&!latest.settled)}
   }else if(method==="funding"){
    requireThat(!x.settled&&!latest.settled);
-   if(x.kind==="PAY")requireThat(q(await rpc("eth_getBalance",[c.sourceRef,s.current]))>=x.amount);
+   if(x.kind==="PAY"){
+    for(const [state,block,tip] of [[x,s.block,s.claimed],[latest,s.current,s.latest]]){
+     requireThat(q(await rpc("eth_getBalance",[c.sourceRef,block]))>=state.amount);
+     const nonce=id(asId(c.transferKey)),at=word(q(tip.timestamp));
+     const quote=await call(state.p.quotes,"quoteNative(bytes32,address,uint256,uint64)",id(b.invoiceId)+addr(c.sourceRef)+nonce+at,block,5);
+     requireThat(quote[0]!==zero&&quote[1]===addr(state.merchant)&&quote[2]===addr(c.beneficiaryRef)&&n(quote[3])===state.amount);
+     const result=await rpc("eth_call",[{from:c.sourceRef,to:state.p.router,value:"0x"+state.amount.toString(16),data:hash("payNativeInvoice(bytes32,uint256,uint64,bytes32)").slice(0,10)+id(b.invoiceId)+nonce+at+quote[0]},block]);
+     requireThat(hex(result,64));
+     const expected=await call(state.p.payments,"derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256)",id(b.invoiceId)+addr(c.sourceRef)+addr(state.merchant)+zero+word(state.amount)+zero+word(state.amount)+quote[0]+nonce,block,1);
+     requireThat(result==="0x"+expected[0]);
+    }
+   }
    else{
     for(const [state,block] of [[x,s.block],[latest,s.current]]){
      requireThat((await call(state.t.router,"isExecutable(bytes32)",id(b.disbursementId),block,1))[0]===word(1));

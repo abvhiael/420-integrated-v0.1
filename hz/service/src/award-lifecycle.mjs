@@ -181,7 +181,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
      receipt=await decision("observePayment",claim);
      if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     }
-    if(receipt.status==="CONFIRMED"&&ref(receipt.paymentRef)&&receipt.transferCommitment===digest420(claim))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"SETTLED",confirmationRef:receipt.paymentRef});
+    if(receipt.status==="CONFIRMED"&&ref(receipt.paymentRef)&&receipt.transferCommitment===digest420(claim))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:"SETTLED",confirmationRef:receipt.paymentRef,...(reservation.nativeBindings?{nativeReceipt:{transactionHash:receipt.transactionHash,sourceCheckpoint:receipt.sourceCheckpoint}}:{})});
     else if(["PENDING","ABSENT","FAILED"].includes(receipt.status))done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:t.amountMinor,status:receipt.status});
     else fail("PAYMENT_UNVERIFIED",503);
    }

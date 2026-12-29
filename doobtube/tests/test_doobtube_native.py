@@ -16,6 +16,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length",str(len(raw)));self.end_headers()
         try:self.wfile.write(raw)
         except OSError:pass
+    def snapshot(self):
+        return {"chainId":self.server.chain,"indexedHeight":42,"indexedBlockHash":"0x"+"a"*64,"finalityMode":"finalized","safeHeight":42,"finalizedHeight":40}
     def do_GET(self):
         self.server.calls.append((self.command,self.path,self.headers.get("Authorization")))
         p=self.path.split("?")[0]
@@ -28,13 +30,13 @@ class Handler(BaseHTTPRequestHandler):
             if self.server.search:self.reply(200,{"api":"420-search-http-v1","endpoints":["search","readiness"]},False)
             else:self.reply(200,{"service_id":SERVICE_IDS["420Media"],"api_version":"v1","compatibility_major":1,"features":{"media.uploads":True},"resources":["assets","search"]})
             return
-        if p=="/v1/readiness":self.reply(200,{"ok":True,"state":"ready"},False);return
+        if p=="/v1/readiness":self.reply(200,{"ok":True,"state":"ready",**self.snapshot()},False);return
         if p=="/v1/assets":
             self.reply(200,{"items":[{"id":"asset-1","status":"READY","visibility":"PUBLIC","owner_ref":"a"},{"id":"secret","status":"READY","visibility":"PRIVATE"}],"next_cursor":"native-cursor"});return
         if p.startswith("/v1/assets/"):
             asset=p.rsplit("/",1)[1];self.reply(200,{"id":asset,"status":"READY","visibility":"PRIVATE" if asset=="secret" else "PUBLIC"});return
         if p=="/v1/search":
-            self.reply(200,{"results":[],"snapshot":{}} if self.server.search else {"items":[{"id":"search-result","canonical_url":"/media/asset-1"},{"id":"secret"}]},not self.server.search);return
+            self.reply(200,{"results":[],"snapshot":self.snapshot()} if self.server.search else {"items":[{"id":"search-result","title":"Video","canonical_url":"/media/asset-1"},{"id":"secret","title":"Video"}],"next_cursor":"native-search-cursor"},not self.server.search);return
         self.reply(404,{})
     def do_POST(self):
         self.server.calls.append((self.command,self.path,self.headers.get("Authorization")))
@@ -91,6 +93,19 @@ class NativeTests(unittest.TestCase):
         self.data["services"][2]["deprecated"]=True;self.clock+=1;self.data["issued_at"]=self.clock;self.sign()
         state=native.status()
         self.assertTrue(state["public_ready"]);self.assertFalse(state["workflows"]["ecosystem_search"])
+    def test_search_checkpoint_chain_and_native_cursor_schema(self):
+        native=self.runtime()
+        self.search.chain=421
+        self.assertFalse(native.status()["workflows"]["ecosystem_search"])
+        self.assertTrue(native.status()["public_ready"])
+        self.search.chain=420
+        self.assertTrue(native.status()["workflows"]["ecosystem_search"])
+        self.assertEqual(native.media().search("video")["next_cursor"],"native-search-cursor")
+        self.assertNotIn("q=",self.media.calls[-1][1])
+        self.assertEqual(native.media().search("absent")["items"],[])
+        self.assertEqual(native.media().search("video","native-search-cursor")["next_cursor"],"native-search-cursor")
+        self.assertIn("cursor=native-search-cursor",self.media.calls[-1][1])
+        with self.assertRaises(NativeError):native.media().assets("x"*513)
     def test_bad_signature_and_stale(self):
         d=self.discovery();self.assertIn("420Media",d.load())
         wrapper=json.loads(self.manifest.read_text());wrapper["signature"]=base64.b64encode(b"x"*256).decode();self.manifest.write_text(json.dumps(wrapper))

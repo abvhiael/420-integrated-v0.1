@@ -86,12 +86,17 @@ async function loadFeed({append=false}={}){
   }catch(e){show('#feed-error',true);text('#feed-error',e.message||String(e));if(!append){state.feed=[];renderItems('#feed-grid',[]);}}
   finally{show('#feed-loading',false);}
 }
-async function search(event){
-  event.preventDefault();setChildren('#search-results',[]);status('#search-state','Searching qualified public projection…','pending');
+let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[];
+async function search(event,append=false){
+  event?.preventDefault();
+  if(!append){nativeSearchQuery=$('#search-query').value;nativeSearchCursor='';nativeSearchItems=[];setChildren('#search-results',[]);}
+  show('#search-more',false);status('#search-state','Searching qualified public projection…','pending');
   if(!state.media||!feature(state.config,'search'))return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
   try{
-    const p=await state.media.search($('#search-query').value,{limit:24});const items=p.items||p.results||[];
-    renderItems('#search-results',items);status('#search-state',items.length?items.length+' public result(s).':'No public results.','success');
+    const p=await state.media.search(nativeSearchQuery,{limit:24,cursor:nativeSearchCursor});const items=p.items||p.results||[];
+    nativeSearchItems=append?[...nativeSearchItems,...items]:items;nativeSearchCursor=p.next_cursor||'';
+    renderItems('#search-results',nativeSearchItems);show('#search-more',!!nativeSearchCursor);
+    status('#search-state',nativeSearchItems.length+' public result(s)'+(nativeSearchCursor?' so far; more projection pages available.':'.'),'success');
   }catch(e){status('#search-state','Search service failure: '+(e.message||String(e)),'error');}
 }
 async function loadAsset(id){
@@ -199,7 +204,7 @@ async function appeal(event){
 
 window.addEventListener('hashchange',route);
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
-$('#search-form').addEventListener('submit',search);$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
+$('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));
 $('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);
 $('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',refreshLive);$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));

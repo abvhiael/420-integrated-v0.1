@@ -22,8 +22,8 @@ def segment(value):
         raise NativeError("INVALID_RESOURCE_ID",400)
     return quote(value,safe="")
 
-def page_query(cursor="",limit=24):
-    if type(limit) is not int or not 1<=limit<=100 or not isinstance(cursor,str) or len(cursor)>4096:
+def page_query(cursor="",limit=24,*,max_cursor=4096):
+    if type(limit) is not int or not 1<=limit<=100 or not isinstance(cursor,str) or len(cursor.encode())>max_cursor:
         raise NativeError("INVALID_PAGE",400)
     return urlencode({"limit":limit,**({"cursor":cursor} if cursor else {})})
 
@@ -42,9 +42,8 @@ class MediaClient:
     def _call(self,method,path,*,payload=None,session=None,key=None):
         if self.guard: self.guard()
         if method!="GET" and not session: raise NativeError("MEDIA_SESSION_REQUIRED",401)
-        if method=="POST" and not key: raise NativeError("IDEMPOTENCY_REQUIRED",400)
+        if method in ("POST","DELETE") and not key: raise NativeError("IDEMPOTENCY_REQUIRED",400)
         value=self.transport.request(method,path,payload=payload,token=session,key=key)
-        if value is None and method=="DELETE": return None
         envelope=obj(value)
         if envelope.get("version")!="v1" or "data" not in envelope: raise NativeError("MEDIA_API_VERSION",502)
         return obj(envelope["data"])
@@ -67,7 +66,7 @@ class MediaClient:
         return c
 
     def assets(self,cursor="",limit=24):
-        return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit)))
+        return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
     def asset(self,asset_id):
         item=self._call("GET","/v1/assets/"+segment(asset_id))
@@ -76,7 +75,15 @@ class MediaClient:
 
     def search(self,query,cursor="",limit=24):
         if not isinstance(query,str) or not query.strip() or len(query.encode())>512: raise NativeError("INVALID_QUERY",400)
-        return media_page(self._call("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
+        # Media exposes an owner projection page, not a text query.
+        data=media_page(self._call("GET","/v1/search?"+page_query(cursor,limit,max_cursor=512)))
+        terms=query.casefold().split()
+        def matches(item):
+            parts=[item.get(k,"") for k in ("id","title","subtitle","snippet")]
+            tags=item.get("tags",[])
+            if isinstance(tags,list): parts+=tags
+            return all(term in " ".join(x for x in parts if isinstance(x,str)).casefold() for term in terms)
+        return {"items":[x for x in data["items"] if matches(x)],"next_cursor":data.get("next_cursor","")}
 
     def prepare_upload(self,payload,session,key):
         data=self._call("POST","/v1/uploads/prepare",payload=payload,session=session,key=key)
@@ -93,7 +100,10 @@ class MediaClient:
 
     def livestream_action(self,session_id,action,payload,session,key):
         if action not in ("start","stop"): raise NativeError("INVALID_ACTION",400)
-        return self._call("POST","/v1/livestreams/"+segment(session_id)+"/"+action,payload=payload,session=session,key=key)
+        data=self._call("POST","/v1/livestreams/"+segment(session_id)+"/"+action,payload=payload,session=session,key=key)
+        if data.get("id")!=session_id or data.get("controller")!=payload.get("controller"):
+            raise NativeError("LIVESTREAM_RESPONSE_SUBSTITUTION",502)
+        return data
 
     def subscribe(self,payload,session,key):
         data=self._call("POST","/v1/notifications/subscriptions",payload=payload,session=session,key=key)
@@ -101,8 +111,12 @@ class MediaClient:
             raise NativeError("SUBSCRIPTION_RESPONSE_SUBSTITUTION",502)
         return data
 
-    def unsubscribe(self,subscription_id,session):
-        return self._call("DELETE","/v1/notifications/subscriptions/"+segment(subscription_id),session=session)
+    def unsubscribe(self,subscription_id,user_ref,session,key):
+        segment(user_ref)
+        data=self._call("DELETE","/v1/notifications/subscriptions/"+segment(subscription_id)+"?"+urlencode({"user_ref":user_ref}),session=session,key=key)
+        if data.get("id")!=subscription_id or data.get("deleted") is not True:
+            raise NativeError("UNSUBSCRIBE_RESPONSE_MISMATCH",502)
+        return data
 
     def signing_intent(self,payload,session,key):
         if payload.get("chain_id")!=self.chain_id or payload.get("network")!=self.network:
@@ -124,7 +138,20 @@ class MediaClient:
         return self._call("POST","/v1/moderation/decisions/"+segment(decision_id)+"/appeals",payload=payload,session=session,key=key)
 
 class SearchClient:
-    def __init__(self,transport,guard=None): self.transport,self.guard=transport,guard
+    def __init__(self,transport,chain_id,guard=None): self.transport,self.chain_id,self.guard=transport,chain_id,guard
+
+    def _snapshot(self,s):
+        s=obj(s)
+        chain,head,safe,finalized,confirmations=(s.get("chainId"),s.get("indexedHeight"),s.get("safeHeight",0),s.get("finalizedHeight",0),s.get("confirmations",0))
+        if any(type(x) is not int for x in (chain,head,safe,finalized,confirmations)) or chain!=self.chain_id or head<=0 or not 0<=finalized<=safe<=head:
+            raise NativeError("SEARCH_CHECKPOINT_MISMATCH",502)
+        block=s.get("indexedBlockHash","")
+        if not isinstance(block,str) or not re.fullmatch(r"0x[0-9a-fA-F]{64}",block) or int(block,16)==0:
+            raise NativeError("SEARCH_CHECKPOINT_MISMATCH",502)
+        mode=s.get("finalityMode")
+        if not ((mode=="head" and safe==finalized==confirmations==0) or (mode=="confirmations" and safe>0 and finalized==0 and confirmations>0) or (mode=="finalized" and finalized>0 and confirmations==0)):
+            raise NativeError("SEARCH_CHECKPOINT_MISMATCH",502)
+        return s
 
     def readiness(self):
         if self.guard: self.guard()
@@ -133,6 +160,7 @@ class SearchClient:
             raise NativeError("SEARCH_API_MISMATCH",502)
         s=obj(self.transport.request("GET","/v1/readiness"))
         if s.get("ok") is not True: raise NativeError("SEARCH_UNREADY")
+        self._snapshot(s)
         return s
 
     def search(self,query,cursor="",limit=24):
@@ -141,6 +169,7 @@ class SearchClient:
         data=obj(self.transport.request("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
         if not isinstance(data.get("results"),list) or not isinstance(data.get("snapshot"),dict):
             raise NativeError("SEARCH_SCHEMA",502)
+        self._snapshot(data["snapshot"])
         return data
 
 class NativeRuntime:
@@ -163,7 +192,7 @@ class NativeRuntime:
             if latest is None or latest.revision!=service.revision or latest.endpoint!=service.endpoint:
                 raise NativeError("DEPENDENCY_ADMISSION_CHANGED")
         if name=="420Media": return MediaClient(transport,self.discovery.chain_id,self.discovery.network,guard=guard)
-        if name=="420Search": return SearchClient(transport,guard=guard)
+        if name=="420Search": return SearchClient(transport,self.discovery.chain_id,guard=guard)
         raise NativeError("NO_NATIVE_HTTP_CONTRACT")
 
     def media(self):

@@ -7,7 +7,7 @@ request=json.loads((root/'archive-request.json').read_text())
 q=request['qualifiedSource']; runid=request['runId']; jobid=request['jobId']
 def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
 def sha(b):return hashlib.sha256(b).hexdigest()
-def get(endpoint):return subprocess.check_output(['gh','api','repos/'+repo+'/actions/'+endpoint])
+def get(endpoint):return subprocess.check_output(['gh','api','--allow-escape-sequences','repos/'+repo+'/actions/'+endpoint])
 def blob(ref,p):return git('rev-parse',ref+':'+p)
 def changed(a,b):return set(git('diff','--no-renames','--name-only',a,b).splitlines())
 assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']

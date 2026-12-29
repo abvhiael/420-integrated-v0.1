@@ -33,8 +33,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'RUM-01: archive exact CI qualification and seal closeout scope [skip ci]'
           git fetch --no-tags origin main
-          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/rum01-scope" python3 qualification/rum01/verify-closeout.py
           git push origin HEAD:refs/heads/implementation/rum-01-artwork
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/rum01-scope" python3 qualification/rum01/verify-closeout.py
       - name: Independently verify repository readback
         run: |
           set -euo pipefail

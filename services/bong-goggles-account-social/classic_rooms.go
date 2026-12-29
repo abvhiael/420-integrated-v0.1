@@ -60,7 +60,7 @@ var classicSeatLimits=map[string][2]int{
  "checkers":{2,2},"backgammon":{2,2},"dominoes":{2,4},"crazy-eights":{2,4},
  "euchre":{4,4},"rollin-stoned":{2,4},"go-fish":{2,4},"hearts":{4,4},
  "go":{2,2},"mahjong":{4,4},"spades":{4,4},"500":{4,4},
- "canasta":{2,4},"tarabish":{4,4},"45s":{2,4},"120s":{4,4},
+ "rummy":{2,4},"canasta":{2,4},"tarabish":{4,4},"45s":{2,4},"120s":{4,4},
  "deux-cents":{4,4},"hola":{2,4},"rook":{4,4},"nines":{3,4},"kaiser":{4,4},
 }
 var classicPartners=map[string]bool{
@@ -186,7 +186,7 @@ func (c *ClassicRooms) CreateWithFormat(ctx context.Context,viewer,game,visibili
 // Every account caller has a freshly checked 420ID server cookie in ServeHTTP.
 func (c *ClassicRooms) visible(ctx context.Context,viewer string,room ClassicRoom)(bool,error){
  if viewer==room.Host{return true,nil}
- if (room.GameID=="canasta"||room.GameID==TarabishGameID)&&room.Visibility=="private"{
+ if (room.GameID=="rummy"||room.GameID=="canasta"||room.GameID==TarabishGameID)&&room.Visibility=="private"{
   var allowed bool
   e:=c.Store.DB.QueryRowContext(ctx,`SELECT (EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2 AND controller='human') OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_invites WHERE room_id=$1 AND target=$2 AND status='pending' AND expires_at>clock_timestamp())) AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s JOIN bg_account_social.blocks b ON (b.blocker=$2 AND b.blocked=s.subject) OR (b.blocked=$2 AND b.blocker=s.subject) WHERE s.room_id=$1 AND s.subject IS NOT NULL)`,room.ID,viewer).Scan(&allowed);return allowed,e
  }

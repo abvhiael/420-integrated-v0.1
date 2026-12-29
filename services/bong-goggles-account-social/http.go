@@ -26,6 +26,7 @@ type Handler struct{
  Mahjong *MahjongMatches
  Spades *SpadesMatches
  Canasta *CanastaMatches
+ Rummy *RummyMatches
  Potopoly *PotopolyService
  EcosystemSharesEnabled bool
  ClassicCommunicationsEnabled bool
@@ -257,6 +258,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  rateKey:=r.URL.Path
  if strings.HasPrefix(rateKey,"/v1/mahjong-matches/"){rateKey="mahjong-command"}
  if rateKey=="/v1/potopoly-rooms"||strings.HasPrefix(rateKey,"/v1/potopoly-rooms/"){rateKey="potopoly-command";readKey:="potopoly-read";if strings.HasSuffix(r.URL.Path,"/chat")||strings.HasPrefix(r.URL.Path,"/v1/potopoly-rooms/social/"){rateKey="potopoly-social";readKey="potopoly-social-read"};if r.Method=="GET"&&!h.rate(ctx,readKey,viewer,180){deny(w,429);return}}
+ if rateKey=="/v1/rummy-matches"||strings.HasPrefix(rateKey,"/v1/rummy-matches/"){rateKey="rummy-command";if r.Method=="GET"&&!h.rate(ctx,"rummy-read",viewer,180){deny(w,429);return}}
  if rateKey=="/v1/canasta-matches"||strings.HasPrefix(rateKey,"/v1/canasta-matches/"){rateKey="canasta-command";if r.Method=="GET"&&!h.rate(ctx,"canasta-read",viewer,180){deny(w,429);return}}
  if rateKey=="/v1/spades-matches"||strings.HasPrefix(rateKey,"/v1/spades-matches/"){
   rateKey="spades-command"
@@ -283,6 +285,7 @@ func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,
  path:=r.URL.Path
  if path=="/v1/ecosystem-shares"{h.achievementShareCommand(ctx,w,r,viewer);return}
  if path=="/v1/potopoly-rooms"||strings.HasPrefix(path,"/v1/potopoly-rooms/"){h.potopolyHTTP(ctx,w,r,viewer);return}
+ if path=="/v1/rummy-matches"||strings.HasPrefix(path,"/v1/rummy-matches/"){h.rummyHTTP(ctx,w,r,viewer);return}
  if path=="/v1/canasta-matches"||strings.HasPrefix(path,"/v1/canasta-matches/"){h.canastaHTTP(ctx,w,r,viewer);return}
  if path=="/v1/spades-matches"||strings.HasPrefix(path,"/v1/spades-matches/"){h.spadesHTTP(ctx,w,r,viewer);return}
  if path=="/v1/mahjong-matches"||strings.HasPrefix(path,"/v1/mahjong-matches/"){h.mahjongHTTP(ctx,w,r,viewer);return}

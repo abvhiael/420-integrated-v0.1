@@ -1,0 +1,100 @@
+name: RUM-07 merged dependency compatibility
+on:
+  push:
+    branches: ['implementation/rum-07-compatibility']
+    paths: ['qualification/rum07/compatibility-request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ca05
+          POSTGRES_PASSWORD: ca05_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U ca05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://ca05:ca05_ci@localhost:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages
+            services
+            cmd
+            internal
+            protocols
+            execution
+            sdk
+            indexer
+            deployments/bong-goggles-rummy
+            docs/games/classics/rummy/v1
+            qualification/rum07
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Verify unchanged Rummy source and materialize affected dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p rum07-compat
+          git fetch --no-tags --depth=1 origin c6a3cfde847a673af12ddb956b4a0ef5f90c0518
+          git diff --exit-code c6a3cfde847a673af12ddb956b4a0ef5f90c0518 HEAD -- packages/rummy services/bong-goggles-account-social cmd/bong-goggles-social deployments/bong-goggles-rummy docs/games/classics/rummy/v1 go.mod go.sum
+          python3 - <<'PY'
+          import pathlib,subprocess
+          paths=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],text=True).splitlines()
+          dirs=sorted({str(pathlib.PurePosixPath(p).parent) for p in paths if p.endswith('.go') and not pathlib.Path(p).is_file() and '/' in p})
+          if dirs:subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join(dirs)+'\n',text=True,check=True)
+          PY
+          git rev-parse HEAD > rum07-compat/SOURCE
+          go list -deps -test -tags account420_integration ./services/bong-goggles-account-social > rum07-compat/GO-DEPENDENCIES
+      - name: Requalify only dependency-affected authenticated transaction suite
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestRUM07AuthenticatedTransactions$' | tee rum07-compat/postgres.log
+          grep -q 'RUM07 AUTHENTICATED TRANSACTIONS AND SETTLEMENT PASS' rum07-compat/postgres.log
+          grep -q 'RUM07 COLD SERVICE PROCESS PASS' rum07-compat/postgres.log
+      - name: Seal compatibility evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum07-compat
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum07-dependency-compatibility
+          path: rum07-compat/
+      - name: Permanently archive and verify passing compatibility evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/rum07/compatibility
+          cp rum07-compat/* qualification/rum07/compatibility/
+          (cd qualification/rum07/compatibility && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum07/compatibility/
+          git commit -m 'RUM-07: retain merged-dependency compatibility evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-07-compatibility
+          git fetch --depth=1 origin refs/heads/implementation/rum-07-compatibility
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum07/compatibility && sha256sum -c SHA256SUMS)

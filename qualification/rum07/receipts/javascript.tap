@@ -1,0 +1,96 @@
+TAP version 13
+# Subtest: observation strictly excludes private and unknown input, noninterference
+ok 1 - observation strictly excludes private and unknown input, noninterference
+  ---
+  duration_ms: 68.887194
+  type: 'test'
+  ...
+# Subtest: legal and deterministic policy, distinct strategies over the same corpus
+ok 2 - legal and deterministic policy, distinct strategies over the same corpus
+  ---
+  duration_ms: 519.788851
+  type: 'test'
+  ...
+# Subtest: fallback and hard policy prioritize immediate legal win; joker assignments stay authoritative
+ok 3 - fallback and hard policy prioritize immediate legal win; joker assignments stay authoritative
+  ---
+  duration_ms: 0.280216
+  type: 'test'
+  ...
+# RUM05_ENDURANCE {"matches":12,"commands":625,"blocked":0,"wins":{"easy":2,"medium":4,"hard":6},"maxDecisionMs":16.666314000000057,"actions":{"easy":174,"medium":191,"hard":260}}
+# Subtest: worker protocol validates response, timeout and deterministic fallback; cancellation terminates
+ok 4 - worker protocol validates response, timeout and deterministic fallback; cancellation terminates
+  ---
+  duration_ms: 50.697172
+  type: 'test'
+  ...
+# Subtest: endurance: all difficulty levels, both variants, all seat counts, bounded legal play
+ok 5 - endurance: all difficulty levels, both variants, all seat counts, bounded legal play
+  ---
+  duration_ms: 1635.897078
+  type: 'test'
+  ...
+# Subtest: protected discard: authority and AI reject a stranded last card
+ok 6 - protected discard: authority and AI reject a stranded last card
+  ---
+  duration_ms: 3.377758
+  type: 'test'
+  ...
+# {"scenarios":33,"commands":3790,"recycled":17,"finished":26}
+# Subtest: 81 frozen contract vectors execute actual JavaScript rules functions
+ok 7 - 81 frozen contract vectors execute actual JavaScript rules functions
+  ---
+  duration_ms: 3.026027
+  type: 'test'
+  ...
+# Subtest: secure production shuffle and host start replay
+ok 8 - secure production shuffle and host start replay
+  ---
+  duration_ms: 6.974863
+  type: 'test'
+  ...
+# Subtest: deterministic full-state traces: rummy, wild cards, multi-card layoff, denial, replay and timers
+ok 9 - deterministic full-state traces: rummy, wild cards, multi-card layoff, denial, replay and timers
+  ---
+  duration_ms: 50.753147
+  type: 'test'
+  ...
+# Subtest: randomized property matches, all configurations, exact legal actions and conservation
+ok 10 - randomized property matches, all configurations, exact legal actions and conservation
+  ---
+  duration_ms: 10903.076038
+  type: 'test'
+  ...
+# Subtest: protected-discard continuation is rejected atomically by both engines
+ok 11 - protected-discard continuation is rejected atomically by both engines
+  ---
+  duration_ms: 8.110939
+  type: 'test'
+  ...
+# Subtest: protected-discard multi-card layoff is rejected by direct authority
+ok 12 - protected-discard multi-card layoff is rejected by direct authority
+  ---
+  duration_ms: 9.72068
+  type: 'test'
+  ...
+# Subtest: consumed protected discard does not prohibit an ordinary final discard
+ok 13 - consumed protected discard does not prohibit an ordinary final discard
+  ---
+  duration_ms: 4.291698
+  type: 'test'
+  ...
+# Subtest: emit exact shared command traces for independent Go authority
+ok 14 - emit exact shared command traces for independent Go authority
+  ---
+  duration_ms: 7.348101
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11127.44875

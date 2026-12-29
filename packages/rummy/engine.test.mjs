@@ -48,4 +48,31 @@ test('randomized property matches, all configurations, exact legal actions and c
  // Exhaust stock, exercise one recycle, then block without using melds.
  const q=scenario(settings('forced-recycle','classic',2));q.start(E.deckFor('classic'));let steps=0;while(q.a.privateState().status==='active'){assert(++steps<500);const s=q.a.privateState();if(s.phase==='draw')q.step(s.turn,'DRAW_STOCK');else q.step(s.turn,'DISCARD',{cardId:s.hands[s.turn][0]})}const s=q.finish();assert.equal(s.recycles,1);assert.equal(s.settlement.reason,'blocked');assert.deepEqual(s.scores,[0,0]);
 });
-test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,30);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});
+
+test('protected-discard continuation is rejected atomically by both engines',()=>{
+ const q=scenario(settings('protected-discard-authority','classic',2));
+ const h0=['clubs-a','clubs-2','clubs-3','clubs-4','clubs-5','clubs-6','clubs-7','hearts-9','diamonds-9','spades-9'],h1=['spades-k','hearts-a','hearts-2','hearts-3','hearts-4','hearts-5','hearts-6','hearts-7','hearts-8','hearts-10'];
+ q.start(arrange('classic',[h0,h1],'clubs-k',['spades-q','spades-j']));
+ q.step(0,'DRAW_STOCK');q.step(0,'MELD',{kind:'run',cards:h0.slice(0,7).map(N)});q.step(0,'DISCARD',{cardId:'spades-q'});q.step(1,'DRAW_STOCK');q.step(1,'DISCARD',{cardId:'spades-k'});q.step(0,'DRAW_DISCARD');
+ assert(!q.a.seatState(0).legalActions.some(x=>x.type==='MELD'&&x.cards.length===3));
+ q.step(0,'MELD',{kind:'set',cards:h0.slice(7).map(N)},{error:'ILLEGAL_ACTION'});q.step(0,'DISCARD',{cardId:'spades-9'});q.step(1,'LEAVE');q.finish();
+});
+
+
+test('protected-discard multi-card layoff is rejected by direct authority',()=>{
+ const q=scenario(settings('protected-discard-layoff','classic',2));
+ const h0=['clubs-a','clubs-2','clubs-3','clubs-4','clubs-5','clubs-6','clubs-7','hearts-9','diamonds-9','spades-9'],h1=['spades-k','hearts-a','hearts-2','hearts-3','hearts-4','hearts-5','hearts-6','hearts-7','hearts-8','hearts-10'];
+ q.start(arrange('classic',[h0,h1],'clubs-k',['spades-q','spades-j']));
+ q.step(0,'DRAW_STOCK');q.step(0,'MELD',{kind:'run',cards:h0.slice(0,4).map(N)});q.step(0,'MELD',{kind:'set',cards:h0.slice(7).map(N)});q.step(0,'DISCARD',{cardId:'spades-q'});q.step(1,'DRAW_STOCK');q.step(1,'DISCARD',{cardId:'spades-k'});q.step(0,'DRAW_DISCARD');
+ assert(!q.a.seatState(0).legalActions.some(x=>x.type==='LAY_OFF'&&x.cards.length===3));q.step(0,'LAY_OFF',{meldId:'m1',cards:h0.slice(4,7).map(N)},{error:'ILLEGAL_ACTION'});q.step(0,'DISCARD',{cardId:'clubs-7'});q.step(1,'LEAVE');q.finish();
+});
+
+
+test('consumed protected discard does not prohibit an ordinary final discard',()=>{
+ const q=scenario(settings('protected-discard-consumed','classic',2));
+ const h0=['clubs-a','clubs-2','clubs-3','diamonds-4','hearts-4','spades-4','hearts-7','hearts-8','hearts-9','spades-k'],h1=['diamonds-a','diamonds-2','diamonds-3','diamonds-5','diamonds-6','diamonds-7','diamonds-8','diamonds-9','diamonds-10','diamonds-j'];
+ q.start(arrange('classic',[h0,h1],'clubs-4'));
+ q.step(0,'DRAW_DISCARD');q.step(0,'MELD',{kind:'run',cards:[...h0.slice(0,3),'clubs-4'].map(N)});q.step(0,'MELD',{kind:'run',cards:h0.slice(6,9).map(N)});q.step(0,'MELD',{kind:'set',cards:h0.slice(3,6).map(N)});q.step(0,'DISCARD',{cardId:'spades-k'});assert.equal(q.finish().status,'complete');
+});
+
+test('emit exact shared command traces for independent Go authority',()=>{assert.equal(traces.length,33);const output=process.env.RUMMY_PARITY_OUTPUT;if(output)writeFileSync(output,JSON.stringify({version:E.VERSION,traces})+'\n');console.log(JSON.stringify({scenarios:traces.length,commands:traces.reduce((a,t)=>a+t.steps.length,0),recycled:traces.filter(x=>x.recycles>0).length,finished:traces.filter(x=>x.finalStatus==='complete').length}))});

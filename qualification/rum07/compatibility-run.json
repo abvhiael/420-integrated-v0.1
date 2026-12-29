@@ -1,0 +1,125 @@
+{
+  "id": 52639484794,
+  "head_sha": "e737e6756d587fb235e92bff660c59809fef0c21",
+  "conclusion": "success",
+  "status": "completed",
+  "job": {
+    "id": 162897428819,
+    "name": "engines",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 52639484794,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Initialize containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Verify unchanged Rummy source and materialize affected dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Requalify only dependency-affected authenticated transaction suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Seal compatibility evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Permanently archive and verify passing compatibility evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Stop containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "artifact": {
+    "id": 18192764869,
+    "name": "rum07-dependency-compatibility",
+    "size_in_bytes": 2638,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18192764869",
+    "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18192764869/zip",
+    "expired": false,
+    "created_at": "2026-12-29T23:46:33Z",
+    "expires_at": "2027-01-05T23:45:16Z",
+    "updated_at": "2026-12-29T23:46:33Z",
+    "digest": "sha256:599f923f3b39b976fb0ab70b1268cfdad84a108af5c276df68bc83f12f0e7d2d",
+    "workflow_run": {
+      "id": 52639484794,
+      "repository_id": 1345598861,
+      "head_repository_id": 1345598861,
+      "head_branch": "implementation/rum-07-compatibility",
+      "head_sha": "e737e6756d587fb235e92bff660c59809fef0c21"
+    }
+  }
+}

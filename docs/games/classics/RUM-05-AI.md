@@ -1,4 +1,4 @@
-# RUM-05 — Artificial intelligence opponents (QUALIFIED; closure effective on merge)
+# RUM-05 — Artificial intelligence opponents (CLOSED)
 
 RUM-04 is closed. Consume the qualified JavaScript engine and retro tabletop without creating a second rules engine. [Engine acceptance](RUM-03-ENGINES.md), [tabletop acceptance](RUM-04-TABLETOP.md), [frozen rules](rummy/v1/README.md). Preserve local human/hotseat behavior and artwork/customization. No production activation.
 
@@ -23,3 +23,7 @@ Original run #52563516885 passed four strategy/worker tests, exact-source verifi
 ## Final qualification
 
 [Corrective run #52564456365](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52564456365) passed on exact source `987c71ec0214165a02a458cd03302f2ebe7251a9`. Six AI tests and five controller/regression tests passed; 12 endurance matches, 625 legal commands, no blocked hands; Easy/Medium/Hard won 2/4/6 games respectively (small, non-statistical corpus); maximum measured decision 20.28 ms. Actual Chromium module worker decisions, pacing, cancellation, hidden hand, return to human and reset passed at all three viewport sizes; affected human tabletop regressions passed. Eight screenshots, zero browser errors. Both original and corrected receipts independently read back with seven and twenty verified checksums respectively; 203 unchanged runtime art identities and eight dependency pins verified. [Exact-source manifest](../../../qualification/rum05/FINAL.json). The temporary workflow is archived inactive. Underlying frozen engine dead-end edge case remains a direct-integration finding, mitigated in this tabletop for both AI and human moves; address before RUM-07 authority integration. No production release or active-match persistence.
+
+## Formal closure
+
+PR #1908 merged into main at `e59c572ad61e02bad35fc2a060c53d6ac86c0c96`; all 43 integration paths independently matched, without missing or unexpected files or blob mismatches. GitHub reported clean mergeability and accepted the ordinary merge. No separate PR documentation qualification was observed. [Closure receipt](../../../qualification/rum05/CLOSURE.json). RUM-06 is active. RUM-05-F01 remains recorded for future direct authority integration.

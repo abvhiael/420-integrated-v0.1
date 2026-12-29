@@ -38,7 +38,7 @@ jobs:
           def content(path,ref): return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])
           if base!=anchor:
               assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-","bong-goggles/web/assets/games/a-buds-life/","bong-goggles/web/assets/games/rummy/")) for f in compare(anchor,base))
-          changes=compare(base,head)
+          changes=compare(anchor,head)
           assert set(f["filename"] for f in changes)==allowed
           for p,sha in pinned.items():
               assert api("contents/"+p+"?ref="+head)["sha"]==sha,p

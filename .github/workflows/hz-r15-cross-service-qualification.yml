@@ -1,0 +1,88 @@
+name: HZ-R15 focused cross-service qualification
+on:
+  push:
+    branches: [qualification/hz-r15-cross-service]
+    paths: ['.github/workflows/hz-r15-cross-service-qualification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: creative_indexer
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/creative_indexer?sslmode=disable
+      HZ_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/creative_indexer?sslmode=disable
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hz
+            creative-indexer
+            internal
+            indexer
+            search
+            analytics
+            notifications
+            explorer
+            consensus
+            location
+            execution
+            sdk
+            bridge
+            contracts
+            go.mod
+            go.sum
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: HZ source projections
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          cd hz/service
+          npm ci --no-audit --no-fund
+          npm run build 2>&1 | tee ../../evidence/hz-build.txt
+          node --test test/r15-cross-service.test.mjs 2>&1 | tee ../../evidence/hz-r15.txt
+      - name: Creative journal and catalogue qualification
+        if: always()
+        run: |
+          mkdir -p evidence
+          cd creative-indexer
+          npm install --no-audit --no-fund
+          npm run build 2>&1 | tee ../evidence/creative-build.txt
+          node --test --test-concurrency=1 dist/test/r15-reconcile.test.js dist/test/catalog-projection.test.js dist/test/discovery-store.test.js dist/test/streaming-settlement-projection.test.js 2>&1 | tee ../evidence/creative-tests.txt
+      - name: Cross-service PostgreSQL receiving boundary and affected commands
+        if: always()
+        run: |
+          mkdir -p evidence
+          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/consumer-tests.txt
+          go test -run '^$' ./creative-indexer/cmd/hzprojection ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./notifications/cmd/notifications420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt
+      - name: Seal original evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          cd evidence
+          sha256sum *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r15-cross-service-${{ github.sha }}
+          path: evidence
+          retention-days: 30

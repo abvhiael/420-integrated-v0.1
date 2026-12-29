@@ -16,7 +16,7 @@ export async function buildInternal(out,{env=process.env}={}){
  const source=[];for(const [name,a] of Object.entries(manifest.assets)){if(a.role!=='runtime')continue;const data=await readFile(resolve(web,manifest.root,name));source.push({name,sha256:hash(data)})}
  await mkdir(out,{recursive:true});
  const art=await publishVerifiedRummyRuntime(web,out,source);assert.equal(art.length,203);
- const files=[['engine.mjs',resolve(here,'../engine.mjs')],...['ai.mjs','ai-worker.mjs','ai-runtime.mjs'].map(n=>[n,resolve(here,'../'+n)]),['profile.json',resolve(here,'../profile.json')],['tabletop/art.js',resolve(web,'core/rummy-art.js')],...['index.html','entry.mjs','model.mjs','tabletop.mjs','tabletop.css'].map(n=>['tabletop/'+n,resolve(here,n)])];
+ const files=[['engine.mjs',resolve(here,'../engine.mjs')],...['ai.mjs','ai-worker.mjs','ai-runtime.mjs'].map(n=>[n,resolve(here,'../'+n)]),['profile.json',resolve(here,'../profile.json')],['tabletop/art.js',resolve(web,'core/rummy-art.js')],...['index.html','entry.mjs','model.mjs','local.mjs','tabletop.mjs','tabletop.css'].map(n=>['tabletop/'+n,resolve(here,n)])];
  const records=[];for(const [name,path] of files){const dest=resolve(out,name);await mkdir(dirname(dest),{recursive:true});await cp(path,dest);const src=await readFile(path),dst=await readFile(dest);assert.deepEqual(src,dst);records.push({name,sha256:hash(dst),bytes:dst.length})}
  const report={scope:'internal Rummy tabletop only; not public deployment',entry:'tabletop/index.html',artCount:art.length,artBytes:art.reduce((n,a)=>n+a.bytes,0),art,files:records};
  await writeFile(resolve(out,'internal-manifest.json'),JSON.stringify(report,null,2)+'\n');return report

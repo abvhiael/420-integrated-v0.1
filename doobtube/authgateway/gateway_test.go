@@ -1,0 +1,214 @@
+package authgateway
+
+import (
+ "bytes"
+ "context"
+ "crypto"
+ "crypto/rand"
+ "crypto/rsa"
+ "crypto/sha256"
+ "crypto/x509"
+ "database/sql"
+ "encoding/base64"
+ "encoding/hex"
+ "encoding/json"
+ "encoding/pem"
+ "fmt"
+ "io"
+ "net"
+ "net/http"
+ "net/http/httptest"
+ "net/url"
+ "os"
+ "os/exec"
+ "path/filepath"
+ "strings"
+ "sync"
+ "testing"
+ "time"
+
+ worker "github.com/420integrated/420-integrated/compute/worker"
+ mediaapi "github.com/420integrated/420-integrated/media/api"
+ mediasecurity "github.com/420integrated/420-integrated/media/security"
+ account "github.com/420integrated/420-integrated/services/420id"
+ appgateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
+ _ "github.com/lib/pq"
+)
+
+const subjectA="23456789-1234-4234-8234-123456789abc"
+const subjectB="33456789-1234-4234-8234-123456789abc"
+type accountFixture struct{mu sync.Mutex; subjects map[string]string}
+func(a *accountFixture) Current(_ context.Context,r *http.Request)(string,error){a.mu.Lock();defer a.mu.Unlock();v:=a.subjects[cookie(r,appgateway.CookieSession)];if v==""{return "",appgateway.ErrNotAuthenticated};return v,nil}
+func(a *accountFixture) ServeHTTP(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"signedOut":true})}
+func fixture(t *testing.T,backend string)(*Gateway,*accountFixture){
+ t.Helper()
+ f:=&accountFixture{subjects:map[string]string{strings.Repeat("A",43):subjectA,strings.Repeat("B",43):subjectB}}
+ g,e:=newGateway(Config{ChainID:420,Network:"testnet",BackendURL:backend,AssertionKey:bytes.Repeat([]byte{9},32),TrustedTLSProxy:true},f);if e!=nil{t.Fatal(e)}
+ g.verifyProof=func(_ context.Context,kind,wallet,message,sig string)(bool,error){return kind=="eoa"&&account.VerifyApplicationWalletProof(message,wallet,sig),nil}
+ return g,f
+}
+type browser struct{handler http.Handler;cookies map[string]*http.Cookie}
+func newBrowser(h http.Handler)*browser{return &browser{h,map[string]*http.Cookie{}}}
+func (b *browser) call(method,path string,body any,origin string,headers map[string]string)*httptest.ResponseRecorder{
+ var raw []byte;if body!=nil{raw,_=json.Marshal(body)}
+ r:=httptest.NewRequest(method,Origin+path,bytes.NewReader(raw))
+ if origin!=""{r.Header.Set("Origin",origin)}
+ if body!=nil{r.Header.Set("Content-Type","application/json")}
+ for k,v:=range headers{r.Header.Set(k,v)}
+ for _,c:=range b.cookies{r.AddCookie(c)}
+ w:=httptest.NewRecorder();b.handler.ServeHTTP(w,r)
+ for _,c:=range w.Result().Cookies(){if c.MaxAge<0{delete(b.cookies,c.Name)}else{b.cookies[c.Name]=c}}
+ return w
+}
+func want(t *testing.T,w *httptest.ResponseRecorder,status int){t.Helper();if w.Code!=status{t.Fatalf("status=%d want=%d: %s",w.Code,status,w.Body.String())}}
+func key(t *testing.T,b byte)*worker.Secp256k1ExecutionKey{t.Helper();k,e:=worker.NewSecp256k1ExecutionKey(bytes.Repeat([]byte{b},32));if e!=nil{t.Fatal(e)};return k}
+func sign(t *testing.T,k *worker.Secp256k1ExecutionKey,message string)string{t.Helper();sig,e:=k.SignDigest(account.ApplicationWalletProofDigest(message));if e!=nil{t.Fatal(e)};return "0x"+hex.EncodeToString(sig)}
+func challenge(t *testing.T,b *browser,k *worker.Secp256k1ExecutionKey)string{
+ t.Helper();w:=b.call("POST","/doobtube-auth/challenge",map[string]any{"Wallet":k.Address(),"Kind":"eoa","ChainID":420},Origin,nil);want(t,w,200)
+ var v struct{Message string};if json.Unmarshal(w.Body.Bytes(),&v)!=nil||!strings.Contains(v.Message,k.Address()){t.Fatal("wrong challenge")}
+ return v.Message
+}
+func login(t *testing.T,b *browser,k *worker.Secp256k1ExecutionKey){t.Helper();m:=challenge(t,b,k);w:=b.call("POST","/doobtube-auth/verify",map[string]string{"Signature":sign(t,k,m)},Origin,nil);want(t,w,200);if b.cookies[SessionCookie]==nil||!b.cookies[SessionCookie].Secure||!b.cookies[SessionCookie].HttpOnly||b.cookies[SessionCookie].SameSite!=http.SameSiteStrictMode{t.Fatal("unsafe cookie")};if !strings.Contains(w.Body.String(),k.Address())||strings.Contains(w.Body.String(),"mediaToken"){t.Fatal("invalid browser session")}}
+func sessionToken(t *testing.T,g *Gateway,b *browser)string{t.Helper();g.mu.Lock();defer g.mu.Unlock();s,ok:=g.sessions[digest(b.cookies[SessionCookie].Value)];if !ok{t.Fatal("session absent")};return s.mediaToken}
+func TestDoobTubeWalletProofAndIsolation(t *testing.T){
+ backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"ok":true})}));defer backend.Close()
+ g,f:=fixture(t,backend.URL);b:=newBrowser(g);k:=key(t,0x42);other:=key(t,0x43)
+ want(t,b.call("GET","/v1/feed",nil,"",nil),200)
+ want(t,b.call("POST","/native/media/v1/notifications/subscriptions",map[string]any{},Origin,nil),401)
+ want(t,b.call("POST","/doobtube-auth/challenge",map[string]any{"Wallet":k.Address(),"Kind":"eoa","ChainID":420},"https://other.example",nil),403)
+ want(t,b.call("POST","/doobtube-auth/challenge",map[string]any{"Wallet":k.Address(),"Kind":"eoa","ChainID":421},Origin,nil),400)
+ m:=challenge(t,b,k);flowCookie:=b.cookies[FlowCookie]
+ want(t,b.call("POST","/doobtube-auth/verify",map[string]string{"Signature":sign(t,other,m)},Origin,nil),403)
+ b.cookies[FlowCookie]=flowCookie
+ want(t,b.call("POST","/doobtube-auth/verify",map[string]string{"Signature":sign(t,k,m)},Origin,nil),401)
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("A",43)}
+ login(t,b,k);token:=sessionToken(t,g,b)
+ claims,e:=g.Verify(context.Background(),token);if e!=nil||claims.Actor!=k.Address()||claims.Capabilities["media.moderate"]||claims.Capabilities["pay.spend"]{t.Fatal("wrong capability scope",claims,e)}
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("B",43)}
+ w:=b.call("GET","/doobtube-auth/session",nil,"",nil);want(t,w,200);if !strings.Contains(w.Body.String(),subjectB)||!strings.Contains(w.Body.String(),"\"walletVerified\":false"){t.Fatal("account switch retained wallet")}
+ if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("cross-account token survived")}
+ login(t,b,k);token=sessionToken(t,g,b)
+ f.mu.Lock();delete(f.subjects,strings.Repeat("B",43));f.mu.Unlock()
+ if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("central revocation ignored")}
+ delete(b.cookies,appgateway.CookieSession);login(t,b,k);token=sessionToken(t,g,b)
+ g.now=func()time.Time{return time.Now().Add(16*time.Minute)}
+ if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("expiry ignored")}
+ g.now=time.Now;login(t,b,k);token=sessionToken(t,g,b)
+ want(t,b.call("POST","/doobtube-auth/logout",map[string]any{},Origin,nil),200)
+ if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("logout did not revoke token")}
+}
+func TestDoobTubeContractProofRechecked(t *testing.T){
+ backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"ok":true})}));defer backend.Close()
+ g,_:=fixture(t,backend.URL)
+ magic:=true;rpc:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  var req struct{Method string;Params []json.RawMessage}
+  _=json.NewDecoder(r.Body).Decode(&req);var out string
+  switch req.Method{case "eth_chainId":out="0x1a4";case "eth_getCode":out="0x6001600155";case "eth_call":if string(req.Params[1])!="\"finalized\""{t.Error("not finalized")};if magic{out="0x1626ba7e"+strings.Repeat("0",56)}else{out="0x"+strings.Repeat("0",64)};default:t.Error("unexpected RPC")}
+  reply(w,200,map[string]any{"jsonrpc":"2.0","id":1,"result":out})
+ }));defer rpc.Close()
+ v,e:=account.NewWallet1271RPC(rpc.URL,420,rpc.Client());if e!=nil{t.Fatal(e)}
+ g.verifyProof=func(ctx context.Context,kind,wallet,message,signature string)(bool,error){if kind!="contract"{return false,nil};return v.VerifyContractSignature(ctx,420,wallet,message,signature)}
+ b:=newBrowser(g);address:="0x"+strings.Repeat("a",40)
+ want(t,b.call("POST","/doobtube-auth/challenge",map[string]any{"Wallet":address,"Kind":"contract","ChainID":420},Origin,nil),200)
+ want(t,b.call("POST","/doobtube-auth/verify",map[string]string{"Signature":"0x"+strings.Repeat("1",130)},Origin,nil),200)
+ token:=sessionToken(t,g,b);if _,e=g.Verify(context.Background(),token);e!=nil{t.Fatal(e)}
+ magic=false
+ if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("invalidated smart-account proof accepted")}
+}
+type ownerBackend struct{mediaapi.Backend}
+func(ownerBackend) Compatibility(context.Context)(mediaapi.Compatibility,error){return mediaapi.Compatibility{ServiceID:mediaapi.ServiceID,APIVersion:mediaapi.Version,CompatibilityMajor:1,MinimumClientMajor:1,ChainID:420,Network:"testnet"},nil}
+func(ownerBackend) Capabilities(context.Context)(mediaapi.Capabilities,error){return mediaapi.Capabilities{ServiceID:mediaapi.ServiceID,APIVersion:mediaapi.Version,Compatibility:1,Features:map[string]bool{},Resources:[]string{"assets","search","notifications"}},nil}
+func(ownerBackend) ListAssets(context.Context,string,int)(mediaapi.Page[mediaapi.Asset],error){return mediaapi.Page[mediaapi.Asset]{Items:[]mediaapi.Asset{{ID:"public",Visibility:"PUBLIC",State:"READY"},{ID:"private",Visibility:"PRIVATE",State:"READY"}}},nil}
+func(ownerBackend) CreateSubscription(_ context.Context,q mediaapi.CreateSubscriptionRequest,_ string)(mediaapi.Subscription,error){return mediaapi.Subscription{ID:q.ID,UserRef:q.UserRef,Topic:q.Topic,Channel:q.Channel,PromotionalOptIn:q.PromotionalOptIn},nil}
+func(ownerBackend) GetLivestream(_ context.Context,id,controller string)(mediaapi.Livestream,error){return mediaapi.Livestream{ID:id,Controller:controller,Status:"active"},nil}
+type denyModerator struct{}
+func(denyModerator)CanModerate(context.Context,string)(bool,error){return false,nil}
+func writeJSON(t *testing.T,path string,v any){t.Helper();b,e:=json.Marshal(v);if e!=nil{t.Fatal(e)};if e=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}}
+func TestDoobTubeActualPythonAndMedia(t *testing.T){
+ root,e:=filepath.Abs("../..");if e!=nil{t.Fatal(e)}
+ td:=t.TempDir();listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)};port:=listener.Addr().(*net.TCPAddr).Port;listener.Close()
+ backend:=fmt.Sprintf("http://127.0.0.1:%d",port)
+ g,_:=fixture(t,backend);secret:=bytes.Repeat([]byte{8},32)
+ internal,e:=g.IntrospectionHandler(secret);if e!=nil{t.Fatal(e)};tls:=httptest.NewTLSServer(internal);defer tls.Close()
+ remote,e:=NewRemoteVerifier(tls.URL+"/v1/session/introspect",secret,tls.Client());if e!=nil{t.Fatal(e)}
+ limiter,e:=mediasecurity.NewRateLimiter(50,time.Minute);if e!=nil{t.Fatal(e)}
+ mod,e:=mediasecurity.NewModerationService(denyModerator{},limiter);if e!=nil{t.Fatal(e)}
+ owner,e:=mediaapi.NewSecureServer(ownerBackend{},mediaapi.SecurityConfig{Sessions:remote,Moderation:mod,ExpectedChainID:420,ExpectedNetwork:"testnet"});if e!=nil{t.Fatal(e)}
+ media:=httptest.NewServer(owner.Handler());defer media.Close()
+ // Externally signed test Registry observation using the real verifier.
+ rsaKey,e:=rsa.GenerateKey(rand.Reader,2048);if e!=nil{t.Fatal(e)}
+ der,e:=x509.MarshalPKIXPublicKey(&rsaKey.PublicKey);if e!=nil{t.Fatal(e)}
+ pub:=pem.EncodeToMemory(&pem.Block{Type:"PUBLIC KEY",Bytes:der})
+ pubfile:=filepath.Join(td,"public.pem");if e=os.WriteFile(pubfile,pub,0600);e!=nil{t.Fatal(e)}
+ now:=time.Now().Unix()
+ row:=func(name,id string,endpoint any)map[string]any{return map[string]any{"name":name,"service_id":id,"revision":1,"active":true,"deprecated":false,"api_version":"v1","endpoint":endpoint}}
+ payload,_:=json.Marshal(map[string]any{"schema":"doobtube-registry-discovery-v1","chain_id":420,"network":"testnet","issued_at":now,"expires_at":now+240,"services":[]any{row("420Registry","420/service/registry/v1",nil),row("420Media","420/service/media/v1",media.URL)}})
+ digest:=sha256.Sum256(append([]byte("420/DOOBTUBE/REGISTRY-DISCOVERY/V1\x00"),payload...));sig,e:=rsa.SignPKCS1v15(rand.Reader,rsaKey,crypto.SHA256,digest[:]);if e!=nil{t.Fatal(e)}
+ manifest:=filepath.Join(td,"manifest.json");writeJSON(t,manifest,map[string]string{"payload":base64.StdEncoding.EncodeToString(payload),"signature":base64.StdEncoding.EncodeToString(sig)})
+ ph:=sha256.Sum256(pub)
+ if e=os.WriteFile(filepath.Join(td,"index.html"),[]byte("DoobTube"),0600);e!=nil{t.Fatal(e)}
+ config:=filepath.Join(td,"config.json")
+ writeJSON(t,config,map[string]any{"schema":"doobtube-nonproduction-v1","production":false,"authEdge":true,"bind":map[string]any{"host":"127.0.0.1","port":port},"runtime":map[string]any{"chainId":420,"network":"testnet","databasePath":filepath.Join(td,"app.sqlite"),"webRoot":td},"nativeDiscovery":map[string]any{"manifest":manifest,"publicKey":pubfile,"publicKeySha256":hex.EncodeToString(ph[:]),"allowLoopback":true,"pins":map[string]any{"420Media":map[string]string{"origin":media.URL,"address":"127.0.0.1"}}}})
+ var log bytes.Buffer;cmd:=exec.Command("python3","-m","doobtube.ops.server","--config",config);cmd.Dir=root;cmd.Env=append(os.Environ(),"DOOBTUBE_EDGE_KEY="+base64.RawURLEncoding.EncodeToString(bytes.Repeat([]byte{9},32)));cmd.Stdout=&log;cmd.Stderr=&log
+ if e=cmd.Start();e!=nil{t.Fatal(e)}
+ defer func(){_ =cmd.Process.Kill();_ =cmd.Wait();if t.Failed(){t.Log(log.String())}}()
+ ready:=false;for i:=0;i<100;i++{res,e:=http.Get(backend+"/v1/health");if e==nil{res.Body.Close();ready=res.StatusCode==200;if ready{break}};time.Sleep(50*time.Millisecond)};if !ready{t.Fatal("Python listener not ready")}
+ b:=newBrowser(g);other:=newBrowser(g);k:=key(t,0x42);k2:=key(t,0x43)
+ public:=b.call("GET","/v1/feed",nil,"",nil);want(t,public,200);if !strings.Contains(public.Body.String(),"public")||strings.Contains(public.Body.String(),"private"){t.Fatal("anonymous feed isolation")}
+ want(t,b.call("GET","/v1/preferences",nil,"",nil),401)
+ want(t,b.call("GET","/v1/preferences",nil,"",map[string]string{"X-DoobTube-Assertion":"forged"}),401)
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("A",43)}
+ other.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("B",43)}
+ want(t,b.call("PUT","/v1/preferences",map[string]bool{"autoplay":true},Origin,map[string]string{"Idempotency-Key":"same"}),200)
+ want(t,other.call("PUT","/v1/preferences",map[string]bool{"autoplay":false},Origin,map[string]string{"Idempotency-Key":"same"}),200)
+ w:=b.call("GET","/v1/preferences",nil,"",nil);want(t,w,200);if !strings.Contains(w.Body.String(),"\"autoplay\":true"){t.Fatal("cross-account preference leak")}
+ w=other.call("GET","/v1/preferences",nil,"",nil);want(t,w,200);if !strings.Contains(w.Body.String(),"\"autoplay\":false"){t.Fatal("cross-account preference leak")}
+ payloadSub:=map[string]any{"id":"sub-1","user_ref":k.Address(),"topic":"creator:public","channel":"in_app","minimum_severity":0,"minimum_finality":"FINALIZED","promotional_opt_in":false}
+ path:="/native/media/v1/notifications/subscriptions"
+ want(t,b.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),401)
+ login(t,b,k);login(t,other,k2);token:=sessionToken(t,g,b)
+ want(t,b.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),200)
+ want(t,other.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),403)
+ want(t,b.call("POST",path,payloadSub,"https://other.example",map[string]string{"Idempotency-Key":"sub"}),403)
+ live:="/native/media/v1/livestreams/live-1?controller="+k.Address()
+ want(t,b.call("GET",live,nil,"",nil),200)
+ want(t,other.call("GET",live,nil,"",nil),404)
+ direct:=func(path,token string)int{r,_:=http.NewRequest("GET",media.URL+path,nil);if token!=""{r.Header.Set("Authorization","Bearer "+token)};res,e:=http.DefaultClient.Do(r);if e!=nil{t.Fatal(e)};defer res.Body.Close();return res.StatusCode}
+ if direct("/v1/livestreams/live-1?controller="+k.Address(),"")!=401||direct("/v1/livestreams/live-1?controller="+k2.Address(),token)!=403{t.Fatal("owner boundary bypass")}
+ want(t,b.call("POST","/doobtube-auth/logout",map[string]any{},Origin,nil),200)
+ if direct("/v1/livestreams/live-1?controller="+k.Address(),token)!=401{t.Fatal("owner token survived logout")}
+}
+type transport func(*http.Request)(*http.Response,error)
+func(f transport)RoundTrip(r *http.Request)(*http.Response,error){return f(r)}
+func TestDoobTubeConfidentialSSO(t *testing.T){
+ dsn:=os.Getenv("ACCOUNT420_TEST_DSN");if !strings.Contains(dsn,"account420_test"){t.Fatal("disposable PostgreSQL required")}
+ db,e:=sql.Open("postgres",dsn);if e!=nil{t.Fatal(e)};defer db.Close()
+ if e=appgateway.Migrate(context.Background(),db);e!=nil{t.Fatal(e)}
+ active:=true;centralToken:=base64.RawURLEncoding.EncodeToString(bytes.Repeat([]byte{55},32));exchangeCount:=0
+ client:=&http.Client{Transport:transport(func(r *http.Request)(*http.Response,error){
+  user,_,ok:=r.BasicAuth();if !ok||user!="doobtube"||r.URL.Host!="auth.420integrated.org"{t.Fatal("wrong confidential provider")}
+  var q map[string]string;_ =json.NewDecoder(r.Body).Decode(&q);var result any
+  now:=time.Now()
+  switch r.URL.Path{
+  case "/v1/sso/token":
+   exchangeCount++;if q["redirectUri"]!=Origin+"/420id-api/auth/callback"||len(q["codeVerifier"])!=43{t.Fatal("wrong PKCE exchange")}
+   result=map[string]any{"accessToken":centralToken,"tokenType":"Bearer","session":map[string]any{"subject":map[string]string{"app":"doobtube","sub":subjectA},"method":"sso","expiresAt":now.Add(time.Hour),"idleUntil":now.Add(time.Minute)}}
+  case "/v1/sso/introspect":if q["token"]!=centralToken{t.Fatal("wrong central token")};result=map[string]any{"active":active,"subject":map[string]string{"app":"doobtube","sub":subjectA},"method":"sso","expiresAt":now.Add(time.Hour),"idleUntil":now.Add(time.Minute)}
+  case "/v1/sso/revoke":active=false;result=map[string]bool{"revoked":true}
+  default:t.Fatal("unexpected provider route",r.URL.Path)
+  }
+  raw,_:=json.Marshal(result);return &http.Response{StatusCode:200,Header:http.Header{"Content-Type":[]string{"application/json"}},Body:io.NopCloser(bytes.NewReader(raw))},nil
+ })}
+ a,e:=appgateway.New(appgateway.Config{AppID:"doobtube",DB:db,ClientSecret:bytes.Repeat([]byte{1},32),SessionKey:bytes.Repeat([]byte{2},32),Client:client,TrustedTLSProxy:true});if e!=nil{t.Fatal(e)}
+ backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"ok":true})}));defer backend.Close()
+ g,e:=New(Config{Account:a,ChainID:420,Network:"testnet",BackendURL:backend.URL,AssertionKey:bytes.Repeat([]byte{9},32),TrustedTLSProxy:true});if e!=nil{t.Fatal(e)}
+ b:=newBrowser(g)
+ w:=b.call("GET","/420id-api/auth/start",nil,"",nil);want(t,w,303);u,e:=url.Parse(w.Header().Get("Location"));if e!=nil||u.Query().Get("app")!="doobtube"||u.Query().Get("code_challenge_method")!="S256"{t.Fatal("wrong SSO redirect")}
+ flow:=b.cookies[appgateway.CookieFlow];callback:="/420id-api/auth/callback?code="+base64.RawURLEncoding.EncodeToString(bytes.Repeat([]byte{3},32))+"&state="+u.Query().Get("state")
+ w=b.call("GET",callback,nil,"",nil);want(t,w,303)
+ w=b.call("GET","/doobtube-auth/session",nil,"",nil);want(t,w,200);if !strings.Contains(w.Body.String(),subjectA)||strings.Contains(w.Body.String(),centralToken){t.Fatal("account boundary")}
+ b.cookies[appgateway.CookieFlow]=flow;want(t,b.call("GET",callback,nil,"",nil),401)
+ login(t,b,key(t,0x42));token:=sessionToken(t,g,b)
+ want(t,b.call("POST","/420id-api/auth/logout",nil,Origin,nil),200)
+ if _,e=g.Verify(context.Background(),token);e==nil||active||exchangeCount!=1{t.Fatal("logout or PKCE replay boundary")}
+}

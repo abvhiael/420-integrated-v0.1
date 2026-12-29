@@ -21,7 +21,10 @@
     "ageingSourceCommit": "ddfbc2fd5625a14b105760a4e0480311c0e1a2a9",
     "ageingFinalQualification": "qualification/abl-gfx04/final/artwork-qualification.json",
     "ageingMergeCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
-    "ageingClosureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json"
+    "ageingClosureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json",
+    "gfx05RacketSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+    "gfx05RacketQualification": "qualification/abl-gfx05-03/final-qualification.json",
+    "gfx05RacketReconciliation": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -12031,6 +12034,3294 @@
         "repositoryGitBlobMatch": true
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 304678,
+      "sha256": "2de0bd0bd24b053b9421c37bf487a9c394d4a8c0743a6852dff393d322d8b5d3",
+      "gitBlob": "70c6509e7022537f0c7941672416b7f4371402a6",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "affectionate",
+      "alphaBounds": [
+        34,
+        129,
+        397,
+        552
+      ],
+      "transparentPixels": 165110,
+      "opaquePixels": 82596,
+      "intermediatePixels": 1126,
+      "renderScalePerBuddyHeight": 0.0024157018,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          216,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            137,
+            552
+          ],
+          [
+            294,
+            542
+          ]
+        ],
+        "hands": [
+          [
+            84,
+            267
+          ],
+          [
+            345,
+            246
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "70c6509e7022537f0c7941672416b7f4371402a6",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 287169,
+      "sha256": "aa0d8fa0ec0fc59edf3707f791693e9980360d4b21238f39e2891f670e2f811f",
+      "gitBlob": "367ba176df5c0dfc96552e87be6d7d29eddea311",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "celebrating",
+      "alphaBounds": [
+        50,
+        134,
+        381,
+        552
+      ],
+      "transparentPixels": 169894,
+      "opaquePixels": 77871,
+      "intermediatePixels": 1067,
+      "renderScalePerBuddyHeight": 0.0020740569,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          229,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            133,
+            552
+          ],
+          [
+            325,
+            547
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "367ba176df5c0dfc96552e87be6d7d29eddea311",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 236885,
+      "sha256": "e410cab430cea70e1d19d0a493af3000eb48a42fbd404ed06913687d61629ba0",
+      "gitBlob": "1e503e9c7507003e841d1ae2c7fcc01aa46a026c",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "contemplating",
+      "alphaBounds": [
+        87,
+        130,
+        345,
+        552
+      ],
+      "transparentPixels": 182495,
+      "opaquePixels": 65503,
+      "intermediatePixels": 834,
+      "renderScalePerBuddyHeight": 0.0021009969,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          242,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            189,
+            551
+          ],
+          [
+            296,
+            546
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "1e503e9c7507003e841d1ae2c7fcc01aa46a026c",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 256950,
+      "sha256": "fa2a954a028bd55b195130bdfe3d48e9441752fef1acd01dccde406e77bc33e3",
+      "gitBlob": "4ff607a107f3d78930492c80c540f2a8d117166e",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "disappointed",
+      "alphaBounds": [
+        61,
+        141,
+        370,
+        552
+      ],
+      "transparentPixels": 176891,
+      "opaquePixels": 71194,
+      "intermediatePixels": 747,
+      "renderScalePerBuddyHeight": 0.0019746088,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          228,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            178,
+            552
+          ],
+          [
+            279,
+            548
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "4ff607a107f3d78930492c80c540f2a8d117166e",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 295626,
+      "sha256": "f9a5b201a53a519a0da4b59300ac630d5a52e84bea06a8f8f9e0e593a5a91c84",
+      "gitBlob": "0343e7dacd88c6fd5e0c5a1632e4198e04cf2ad9",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "relaxing",
+      "alphaBounds": [
+        27,
+        195,
+        404,
+        552
+      ],
+      "transparentPixels": 161548,
+      "opaquePixels": 86531,
+      "intermediatePixels": 753,
+      "renderScalePerBuddyHeight": 0.0017548041,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          528
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            314,
+            552
+          ],
+          [
+            362,
+            539
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "0343e7dacd88c6fd5e0c5a1632e4198e04cf2ad9",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 296190,
+      "sha256": "e0118b2673ba318ad7d38a425b55cc22779d69abfc90b334af3ffad4f405f4c5",
+      "gitBlob": "8bbc7f632bf23a4df5c1e83e9e62bff70524b183",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "surprised",
+      "alphaBounds": [
+        56,
+        133,
+        376,
+        552
+      ],
+      "transparentPixels": 166888,
+      "opaquePixels": 80709,
+      "intermediatePixels": 1235,
+      "renderScalePerBuddyHeight": 0.0018723304,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          232,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            140,
+            552
+          ],
+          [
+            324,
+            543
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "8bbc7f632bf23a4df5c1e83e9e62bff70524b183",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 274020,
+      "sha256": "3b992547ae4037d91b8e9e44ea59bfed142cdc8822211d2c68b75894d194f6d6",
+      "gitBlob": "922edf3ef5ab4985202841ab2f2e4502c32c0264",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "pose": "working",
+      "alphaBounds": [
+        39,
+        138,
+        392,
+        552
+      ],
+      "transparentPixels": 176536,
+      "opaquePixels": 71280,
+      "intermediatePixels": 1016,
+      "renderScalePerBuddyHeight": 0.0019350273,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          194,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            109,
+            551
+          ],
+          [
+            279,
+            545
+          ]
+        ],
+        "hands": [
+          [
+            270,
+            338
+          ],
+          [
+            349,
+            311
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "922edf3ef5ab4985202841ab2f2e4502c32c0264",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 303602,
+      "sha256": "4b05710819fae02062dffee17b2ae6f8a4ab478a8768801440c11f5f88530c6f",
+      "gitBlob": "74387660c268e9c9e146c658d3f7c0a83c5b4ecc",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "alphaBounds": [
+        28,
+        128,
+        403,
+        552
+      ],
+      "transparentPixels": 162099,
+      "opaquePixels": 85515,
+      "intermediatePixels": 1218,
+      "renderScalePerBuddyHeight": 0.0018594029,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          220,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            138,
+            552
+          ],
+          [
+            301,
+            548
+          ]
+        ],
+        "hands": [
+          [
+            76,
+            251
+          ],
+          [
+            352,
+            240
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "74387660c268e9c9e146c658d3f7c0a83c5b4ecc",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 288805,
+      "sha256": "e2641af6e1e23bb1eeabf8f720cc21fe04ec0820c86750362650eab9c57bb0bd",
+      "gitBlob": "30c33d7062aa7621b251e50b039769a1985d0cd7",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "alphaBounds": [
+        45,
+        138,
+        387,
+        552
+      ],
+      "transparentPixels": 163937,
+      "opaquePixels": 83795,
+      "intermediatePixels": 1100,
+      "renderScalePerBuddyHeight": 0.0020530106,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          234,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            136,
+            551
+          ],
+          [
+            331,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "30c33d7062aa7621b251e50b039769a1985d0cd7",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 232196,
+      "sha256": "5bf50c8967e27cde3a2fa2f9b26211dd8a16185a18f76ec3695d2f9f8b98de8b",
+      "gitBlob": "624d8a5c61d669313c1a092c411d5b22b87c76fe",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "alphaBounds": [
+        86,
+        128,
+        345,
+        552
+      ],
+      "transparentPixels": 180002,
+      "opaquePixels": 68037,
+      "intermediatePixels": 793,
+      "renderScalePerBuddyHeight": 0.0019697427,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          240,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            182,
+            552
+          ],
+          [
+            297,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "624d8a5c61d669313c1a092c411d5b22b87c76fe",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 237984,
+      "sha256": "6231c6bda0b0d37bfbcd6f48f2cdaee14bff7c4d92cce04c536332f699b54e25",
+      "gitBlob": "d42aa0e46549e6303ab0f387fd9079637e9d3ac8",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "alphaBounds": [
+        72,
+        139,
+        360,
+        552
+      ],
+      "transparentPixels": 176750,
+      "opaquePixels": 71273,
+      "intermediatePixels": 809,
+      "renderScalePerBuddyHeight": 0.0020490143,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          240,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            191,
+            552
+          ],
+          [
+            289,
+            548
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "d42aa0e46549e6303ab0f387fd9079637e9d3ac8",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 290701,
+      "sha256": "95e7c09a9d4e94e99730ae3c9a6bbd0ede7eb0afaf439962bc2f594324fe0dca",
+      "gitBlob": "11b317b03e9a459ded80cd96983c7ba071716e9d",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "alphaBounds": [
+        29,
+        177,
+        402,
+        552
+      ],
+      "transparentPixels": 156805,
+      "opaquePixels": 91263,
+      "intermediatePixels": 764,
+      "renderScalePerBuddyHeight": 0.001699412,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          528
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            327,
+            552
+          ],
+          [
+            358,
+            546
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "11b317b03e9a459ded80cd96983c7ba071716e9d",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 302704,
+      "sha256": "0ec909986993b15b11d317945d720e3f8dd51f95ec9620075d4fbbd1ab2f213c",
+      "gitBlob": "fc8efa7651894a38a46ed1271ab9b2404b297b50",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "surprised",
+      "alphaBounds": [
+        45,
+        129,
+        386,
+        552
+      ],
+      "transparentPixels": 159235,
+      "opaquePixels": 88318,
+      "intermediatePixels": 1279,
+      "renderScalePerBuddyHeight": 0.0018923513,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          236,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            143,
+            551
+          ],
+          [
+            329,
+            548
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "fc8efa7651894a38a46ed1271ab9b2404b297b50",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 272369,
+      "sha256": "63c92a68a102b47cfd72811ab6a55faa760e91c83647d99a379bc7008527c8e7",
+      "gitBlob": "74ad48e616bb69f7a7bab045d3a7ff798f1b4b97",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "pose": "working",
+      "alphaBounds": [
+        35,
+        138,
+        397,
+        552
+      ],
+      "transparentPixels": 171797,
+      "opaquePixels": 76010,
+      "intermediatePixels": 1025,
+      "renderScalePerBuddyHeight": 0.0017818287,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          198,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            111,
+            552
+          ],
+          [
+            284,
+            549
+          ]
+        ],
+        "hands": [
+          [
+            256,
+            349
+          ],
+          [
+            352,
+            314
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "74ad48e616bb69f7a7bab045d3a7ff798f1b4b97",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 322755,
+      "sha256": "45555ca5e7da9126c9624109240cce0e0b82e4befb63e347dc98f7d056c2e082",
+      "gitBlob": "dff917771726eb0684b6fbe93aab578e0ca05989",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "alphaBounds": [
+        27,
+        131,
+        405,
+        552
+      ],
+      "transparentPixels": 159090,
+      "opaquePixels": 88522,
+      "intermediatePixels": 1220,
+      "renderScalePerBuddyHeight": 0.0021480182,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          222,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            140,
+            551
+          ],
+          [
+            305,
+            549
+          ]
+        ],
+        "hands": [
+          [
+            76,
+            247
+          ],
+          [
+            353,
+            245
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "dff917771726eb0684b6fbe93aab578e0ca05989",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 312949,
+      "sha256": "eed9d87e0c49d94d1f72aa7cb51f65e1a7a9bdbcd8e8cb0a102a3ef83c29cd7b",
+      "gitBlob": "8afc5a3ce15e0c96c94a9113acc011beddee3f9b",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "alphaBounds": [
+        42,
+        134,
+        389,
+        552
+      ],
+      "transparentPixels": 158443,
+      "opaquePixels": 89303,
+      "intermediatePixels": 1086,
+      "renderScalePerBuddyHeight": 0.0022596486,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          230,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            127,
+            552
+          ],
+          [
+            333,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "8afc5a3ce15e0c96c94a9113acc011beddee3f9b",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 252978,
+      "sha256": "41e6555cd7bd684da1db727ebb8079cb7b2615be0faef7b9a31a431c216a3f37",
+      "gitBlob": "756c12d57a5b7f22ed3d396ea313d5f7e0ca61d2",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "alphaBounds": [
+        82,
+        131,
+        349,
+        552
+      ],
+      "transparentPixels": 174358,
+      "opaquePixels": 73620,
+      "intermediatePixels": 854,
+      "renderScalePerBuddyHeight": 0.0019967116,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          242,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            182,
+            552
+          ],
+          [
+            301,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "756c12d57a5b7f22ed3d396ea313d5f7e0ca61d2",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 254157,
+      "sha256": "6185ef11d2d90770765e3cb64aa97cd5359ea2776c9e411a21ce0e87779c0e15",
+      "gitBlob": "3f2e3c4c228e6f827afc7ecffe0870465e5171d5",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "alphaBounds": [
+        74,
+        142,
+        358,
+        552
+      ],
+      "transparentPixels": 173304,
+      "opaquePixels": 74784,
+      "intermediatePixels": 744,
+      "renderScalePerBuddyHeight": 0.0021167528,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          243,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            199,
+            551
+          ],
+          [
+            287,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "3f2e3c4c228e6f827afc7ecffe0870465e5171d5",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 319911,
+      "sha256": "b23dcdfa04cda56cde5f7fa8e0ac6049f728c17242ee7b99eb6f38d19b1b95e2",
+      "gitBlob": "02cb508ab806c2cdcf0416a218c9c7ab5510a503",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "alphaBounds": [
+        30,
+        169,
+        402,
+        552
+      ],
+      "transparentPixels": 150093,
+      "opaquePixels": 97886,
+      "intermediatePixels": 853,
+      "renderScalePerBuddyHeight": 0.0017895691,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          531
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            329,
+            551
+          ],
+          [
+            348,
+            551
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "02cb508ab806c2cdcf0416a218c9c7ab5510a503",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 308101,
+      "sha256": "b3f789878e953e2d25d1f100f707726a0832d60f4514728c2464efff89bde6da",
+      "gitBlob": "e5d612660fa7753bacb1869f4f5236ad887b739e",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "alphaBounds": [
+        50,
+        132,
+        382,
+        552
+      ],
+      "transparentPixels": 159464,
+      "opaquePixels": 88185,
+      "intermediatePixels": 1183,
+      "renderScalePerBuddyHeight": 0.0020169833,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          230,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            134,
+            552
+          ],
+          [
+            326,
+            546
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "e5d612660fa7753bacb1869f4f5236ad887b739e",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 285674,
+      "sha256": "a709fa21f29ef4dc7ae0143ecbb7a3758457b78a7b8a91383e0957804958db87",
+      "gitBlob": "18d66a35aff292c2ddb09a8e7b61130c16891704",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "alphaBounds": [
+        35,
+        134,
+        397,
+        552
+      ],
+      "transparentPixels": 168072,
+      "opaquePixels": 79697,
+      "intermediatePixels": 1063,
+      "renderScalePerBuddyHeight": 0.0016917269,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          194,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            101,
+            551
+          ],
+          [
+            288,
+            548
+          ]
+        ],
+        "hands": [
+          [
+            257,
+            351
+          ],
+          [
+            353,
+            314
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "18d66a35aff292c2ddb09a8e7b61130c16891704",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 326075,
+      "sha256": "6c2017af74500db04f496602d2d5130ff4c7481c331971225fe7c3a1aea6cdfc",
+      "gitBlob": "a65f914881634ff7a44de4a9e14f1a9a2f568589",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "alphaBounds": [
+        28,
+        131,
+        403,
+        552
+      ],
+      "transparentPixels": 157617,
+      "opaquePixels": 90113,
+      "intermediatePixels": 1102,
+      "renderScalePerBuddyHeight": 0.0019155951,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          221,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            143,
+            552
+          ],
+          [
+            299,
+            550
+          ]
+        ],
+        "hands": [
+          [
+            76,
+            252
+          ],
+          [
+            353,
+            245
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "a65f914881634ff7a44de4a9e14f1a9a2f568589",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 320983,
+      "sha256": "3c3cee78f06637c38b90b305d9ac912e01c68945aa932208d9feb029f545e429",
+      "gitBlob": "ce9536b7257decee913236685b431d26517d39c8",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "alphaBounds": [
+        41,
+        137,
+        390,
+        552
+      ],
+      "transparentPixels": 155701,
+      "opaquePixels": 92098,
+      "intermediatePixels": 1033,
+      "renderScalePerBuddyHeight": 0.0018775293,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          231,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            126,
+            552
+          ],
+          [
+            336,
+            552
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "ce9536b7257decee913236685b431d26517d39c8",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 259279,
+      "sha256": "6c13900432b282dcfe6cb3895b7ff814cbae30989f7fc6db9c8778b2591b15df",
+      "gitBlob": "357f90c4700a7df437ebe5ff1f6a1a7fe185dd77",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "alphaBounds": [
+        82,
+        129,
+        349,
+        552
+      ],
+      "transparentPixels": 172799,
+      "opaquePixels": 75164,
+      "intermediatePixels": 869,
+      "renderScalePerBuddyHeight": 0.0017518347,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          242,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            184,
+            551
+          ],
+          [
+            299,
+            548
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "357f90c4700a7df437ebe5ff1f6a1a7fe185dd77",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 259289,
+      "sha256": "060e4019683c017d002d2e3aa63359e8c65f33cd256fce8d5764cf0901adaedc",
+      "gitBlob": "a790c44ca283d88d42c229fa27f09adceb33f092",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "alphaBounds": [
+        71,
+        143,
+        361,
+        552
+      ],
+      "transparentPixels": 171577,
+      "opaquePixels": 76574,
+      "intermediatePixels": 681,
+      "renderScalePerBuddyHeight": 0.0019300223,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          243,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            198,
+            552
+          ],
+          [
+            288,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "a790c44ca283d88d42c229fa27f09adceb33f092",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 329090,
+      "sha256": "89d9b9cd6929b23db17700d6a8835aa3ef8087398eeee321cd0257836ee7491f",
+      "gitBlob": "217b1c33b305e594e217cb00ec2bebab537a71d4",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "alphaBounds": [
+        28,
+        170,
+        404,
+        552
+      ],
+      "transparentPixels": 148399,
+      "opaquePixels": 99628,
+      "intermediatePixels": 805,
+      "renderScalePerBuddyHeight": 0.0016774475,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          536
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            320,
+            551
+          ],
+          [
+            368,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "217b1c33b305e594e217cb00ec2bebab537a71d4",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 318710,
+      "sha256": "91b8193932deb6bc3445b540fbe024bdd182f438e2d6953318b853b069938c6d",
+      "gitBlob": "8a633cd586cca5cb654db4d1d516892a43e2473d",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "surprised",
+      "alphaBounds": [
+        46,
+        131,
+        386,
+        552
+      ],
+      "transparentPixels": 156376,
+      "opaquePixels": 91295,
+      "intermediatePixels": 1161,
+      "renderScalePerBuddyHeight": 0.0022321945,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          232,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            139,
+            551
+          ],
+          [
+            326,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "8a633cd586cca5cb654db4d1d516892a43e2473d",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 296771,
+      "sha256": "393c2d55b6394b1227e4ef4aa6bf2106b07bb5910917eb560024f29b0374d029",
+      "gitBlob": "7ff9f35b94262857ad881c3c7950e06bfd92685a",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "pose": "working",
+      "alphaBounds": [
+        33,
+        135,
+        399,
+        552
+      ],
+      "transparentPixels": 165417,
+      "opaquePixels": 82440,
+      "intermediatePixels": 975,
+      "renderScalePerBuddyHeight": 0.0015522409,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          190,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            99,
+            552
+          ],
+          [
+            282,
+            549
+          ]
+        ],
+        "hands": [
+          [
+            258,
+            355
+          ],
+          [
+            353,
+            316
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "7ff9f35b94262857ad881c3c7950e06bfd92685a",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 333317,
+      "sha256": "6bb52b408ead6dd3cd4d9ddb12312adb46d7187f81535987fd319c3dcdd35ee8",
+      "gitBlob": "e26e925abedf59ef1ed402f158bc87feb876763b",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "affectionate",
+      "alphaBounds": [
+        27,
+        130,
+        405,
+        552
+      ],
+      "transparentPixels": 154709,
+      "opaquePixels": 92927,
+      "intermediatePixels": 1196,
+      "renderScalePerBuddyHeight": 0.0020296142,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          222,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            140,
+            551
+          ],
+          [
+            305,
+            550
+          ]
+        ],
+        "hands": [
+          [
+            76,
+            258
+          ],
+          [
+            355,
+            245
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "e26e925abedf59ef1ed402f158bc87feb876763b",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 328761,
+      "sha256": "c3aa84a3b77299e5153b1733dc68107919ba58925414f5bc1b0925ad84673ff8",
+      "gitBlob": "45870282f977ff296b43ba66b1d7b4a8d4083022",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "celebrating",
+      "alphaBounds": [
+        43,
+        136,
+        389,
+        552
+      ],
+      "transparentPixels": 152597,
+      "opaquePixels": 95258,
+      "intermediatePixels": 977,
+      "renderScalePerBuddyHeight": 0.0017344817,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          236,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            138,
+            552
+          ],
+          [
+            334,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "45870282f977ff296b43ba66b1d7b4a8d4083022",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 265167,
+      "sha256": "e4ea4657aa00cc497a4567da40ab724861602de9a7ae1395976c9733e9c07b28",
+      "gitBlob": "f4509b06ed2ff3bb1e245eddfb747d841d6d4d00",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "contemplating",
+      "alphaBounds": [
+        78,
+        129,
+        353,
+        552
+      ],
+      "transparentPixels": 171747,
+      "opaquePixels": 76204,
+      "intermediatePixels": 881,
+      "renderScalePerBuddyHeight": 0.0019137754,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          243,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            184,
+            551
+          ],
+          [
+            302,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "f4509b06ed2ff3bb1e245eddfb747d841d6d4d00",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 262221,
+      "sha256": "812e39fce2fc78d7e88bb582a32176719dbf46cacea98959f544b4bd4bb2f9d6",
+      "gitBlob": "9b73be96abfbfd11af36c2177152e8ea05eea08d",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "disappointed",
+      "alphaBounds": [
+        67,
+        142,
+        364,
+        552
+      ],
+      "transparentPixels": 171304,
+      "opaquePixels": 76822,
+      "intermediatePixels": 706,
+      "renderScalePerBuddyHeight": 0.0019233205,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          240,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            194,
+            552
+          ],
+          [
+            286,
+            548
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "9b73be96abfbfd11af36c2177152e8ea05eea08d",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 336653,
+      "sha256": "a485d8483ae7652d09fa441ed0f8047c459973f9712b62615e7395d972a8d9a9",
+      "gitBlob": "1339f719c0f921b80a944fdd74c7187ac7150a35",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "relaxing",
+      "alphaBounds": [
+        27,
+        163,
+        404,
+        552
+      ],
+      "transparentPixels": 145793,
+      "opaquePixels": 102245,
+      "intermediatePixels": 794,
+      "renderScalePerBuddyHeight": 0.0017484732,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          537
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            322,
+            552
+          ],
+          [
+            348,
+            552
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "1339f719c0f921b80a944fdd74c7187ac7150a35",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 326953,
+      "sha256": "8f6852981e05307a9740dd05daa695016c7b4c8a3078c506c3342eb13bd4f0de",
+      "gitBlob": "a43c75406ad2722e826da75b915743ad21216c24",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "surprised",
+      "alphaBounds": [
+        43,
+        129,
+        389,
+        552
+      ],
+      "transparentPixels": 154092,
+      "opaquePixels": 93531,
+      "intermediatePixels": 1209,
+      "renderScalePerBuddyHeight": 0.00216555,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          230,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            132,
+            551
+          ],
+          [
+            329,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "a43c75406ad2722e826da75b915743ad21216c24",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 311713,
+      "sha256": "64c6df4978a4b14d0d35ba95219071650ac332770eafafc4aaf0e01b10cdd13c",
+      "gitBlob": "397baa01c30d33c4c8b85bfb7c19ee9649dc6368",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "pose": "working",
+      "alphaBounds": [
+        30,
+        133,
+        401,
+        552
+      ],
+      "transparentPixels": 160328,
+      "opaquePixels": 87425,
+      "intermediatePixels": 1079,
+      "renderScalePerBuddyHeight": 0.0016999912,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          190,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            98,
+            552
+          ],
+          [
+            283,
+            550
+          ]
+        ],
+        "hands": [
+          [
+            257,
+            355
+          ],
+          [
+            356,
+            316
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "397baa01c30d33c4c8b85bfb7c19ee9649dc6368",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-affectionate.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 334214,
+      "sha256": "791e3840d9c5427c077e7fcaecc650d30ab2fa54c2c79b8fc6a3bbdad107422b",
+      "gitBlob": "9f8f17a99250ac98aace183a4e34198b1e4521a5",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "alphaBounds": [
+        28,
+        130,
+        403,
+        552
+      ],
+      "transparentPixels": 153662,
+      "opaquePixels": 93999,
+      "intermediatePixels": 1171,
+      "renderScalePerBuddyHeight": 0.0018859457,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          223,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            142,
+            551
+          ],
+          [
+            304,
+            551
+          ]
+        ],
+        "hands": [
+          [
+            78,
+            256
+          ],
+          [
+            356,
+            247
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "9f8f17a99250ac98aace183a4e34198b1e4521a5",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-celebrating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 334644,
+      "sha256": "4d33bc58ca0571d199fbaf38a2b008639f6b3c8cbcea0ea384366d1ef60c7e9d",
+      "gitBlob": "bbfe7d7b24cf819c830e0175b1e71f08d3abb294",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "alphaBounds": [
+        41,
+        135,
+        391,
+        552
+      ],
+      "transparentPixels": 150404,
+      "opaquePixels": 97478,
+      "intermediatePixels": 950,
+      "renderScalePerBuddyHeight": 0.0019376059,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          236,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            138,
+            552
+          ],
+          [
+            335,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "bbfe7d7b24cf819c830e0175b1e71f08d3abb294",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-contemplating.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 266852,
+      "sha256": "c7a8d2a59b5979620c86edaf45e25bbc10caba786413c1d94b00d321de2eb2b1",
+      "gitBlob": "9df0797b69a809785c25eb96305bc46b1cd3eddc",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "alphaBounds": [
+        77,
+        130,
+        355,
+        552
+      ],
+      "transparentPixels": 170833,
+      "opaquePixels": 77120,
+      "intermediatePixels": 879,
+      "renderScalePerBuddyHeight": 0.0020400782,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          244,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            187,
+            551
+          ],
+          [
+            301,
+            549
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "9df0797b69a809785c25eb96305bc46b1cd3eddc",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-disappointed.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 275517,
+      "sha256": "59308b404fc796e9fffe743ff356558a30a8e620d73680af3a5000b465f992c9",
+      "gitBlob": "0722672d687c8e7fe2a00f1a8be971bbb37604b7",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "alphaBounds": [
+        57,
+        143,
+        374,
+        552
+      ],
+      "transparentPixels": 168498,
+      "opaquePixels": 79573,
+      "intermediatePixels": 761,
+      "renderScalePerBuddyHeight": 0.0018129746,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          233,
+          551
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            187,
+            551
+          ],
+          [
+            279,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "0722672d687c8e7fe2a00f1a8be971bbb37604b7",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-relaxing.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 331542,
+      "sha256": "bf537c117b919478c4eaabd9085ae708a6462e700d9db19307dff31e3d4ed553",
+      "gitBlob": "dcdf69403aa3619273e62ce0b045ed666bbd628e",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "alphaBounds": [
+        28,
+        166,
+        403,
+        552
+      ],
+      "transparentPixels": 147323,
+      "opaquePixels": 100724,
+      "intermediatePixels": 785,
+      "renderScalePerBuddyHeight": 0.0019221608,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          172,
+          539
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            320,
+            551
+          ],
+          [
+            366,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "dcdf69403aa3619273e62ce0b045ed666bbd628e",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-surprised.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 330174,
+      "sha256": "8445d34934ef6ec84a4b342d1d12af3ff69a8334a6a956ba00d5c62b5ed89d21",
+      "gitBlob": "518fbd9a8b1050e9d42c1f9c9ded2e127a8b1ca9",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "surprised",
+      "alphaBounds": [
+        42,
+        133,
+        389,
+        552
+      ],
+      "transparentPixels": 152415,
+      "opaquePixels": 95261,
+      "intermediatePixels": 1156,
+      "renderScalePerBuddyHeight": 0.0022140761,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          232,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            140,
+            552
+          ],
+          [
+            324,
+            550
+          ]
+        ],
+        "hands": null,
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "518fbd9a8b1050e9d42c1f9c9ded2e127a8b1ca9",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-racket-raccoon-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-working.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "width": 432,
+      "height": 576,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 314940,
+      "sha256": "10ba8bbf3b98f83402e8aa3ae149fb971b921698184775049b16dffaa5d78c4d",
+      "gitBlob": "1bb986deada95e9e1ad2149b0e5f10a2e028d1f9",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "pose": "working",
+      "alphaBounds": [
+        30,
+        137,
+        402,
+        552
+      ],
+      "transparentPixels": 159827,
+      "opaquePixels": 87932,
+      "intermediatePixels": 1073,
+      "renderScalePerBuddyHeight": 0.001676444,
+      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          193,
+          552
+        ],
+        "units": "pixel-edge",
+        "boots": [
+          [
+            103,
+            552
+          ],
+          [
+            283,
+            550
+          ]
+        ],
+        "hands": [
+          [
+            255,
+            357
+          ],
+          [
+            357,
+            317
+          ]
+        ],
+        "status": "visual-proxy; anatomical verification pending"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate acceptance; no artificial upscale.",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "1bb986deada95e9e1ad2149b0e5f10a2e028d1f9",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-germination-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2794233,
+      "sha256": "5b6e3cd53fb02c15a438a95a6b9d6af4353603b30e499b69cbd066092e3a3fee",
+      "gitBlob": "43a53302a02d979056dcdf15ef0466a54fedbe82",
+      "characterId": "racket-raccoon",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "43a53302a02d979056dcdf15ef0466a54fedbe82",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-taking-root-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2704626,
+      "sha256": "edaf3018755b6f821692e9291dbb08644ff8475f451ce745fd9dd578cf7d14d3",
+      "gitBlob": "798ea10534a59c15a717628df98b1db051305a10",
+      "characterId": "racket-raccoon",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "798ea10534a59c15a717628df98b1db051305a10",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-vegetative-growth-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2800462,
+      "sha256": "4c1a35c471464ffc20ef2e4260a58aa6649db1212f99af5c0b1d425c279a1d67",
+      "gitBlob": "c4a60f44f7da211dfebb097dda19fd2bdb05c50c",
+      "characterId": "racket-raccoon",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "c4a60f44f7da211dfebb097dda19fd2bdb05c50c",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-flowering-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2853132,
+      "sha256": "d7175c74a1f0b4dd9f0311f092619ce1d1c06a1f099ad53eac272b314fad9014",
+      "gitBlob": "0cdbd2a897d3db3113dcc2862da55cae908cf3c0",
+      "characterId": "racket-raccoon",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "0cdbd2a897d3db3113dcc2862da55cae908cf3c0",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-ripening-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2873443,
+      "sha256": "f2128e84e6744f32b3fb4fd8707818933f1d01e3bd8c800c2f31392641ecc322",
+      "gitBlob": "9056e2dc1e39df76de22d477cf9840bc0c135d07",
+      "characterId": "racket-raccoon",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "9056e2dc1e39df76de22d477cf9840bc0c135d07",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-racket-raccoon-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/reference/abl-contact-gfx-05-racket-raccoon-harvest-poses.png",
+      "milestone": "GFX-05.03",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Assembled source-only pose review master; earlier visually equivalent neutral export, not canonical neutral binary.",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "not established by recovered report",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2935529,
+      "sha256": "f95090b8113dac85c2159af6d415e11f939c8d0073bacaadd6fea8f21a3c4b42",
+      "gitBlob": "dc3946f81091c0021814ac91a59e8f65e6e6010c",
+      "characterId": "racket-raccoon",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+        "sourceBlob": "dc3946f81091c0021814ac91a59e8f65e6e6010c",
+        "origin": "Existing GitHub artwork verified against recovered qualification report."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-03/final-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -12327,8 +15618,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 0,
-      "technicallyQualifiedCount": 0,
+      "registeredAssetCount": 114,
+      "technicallyQualifiedCount": 114,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -12337,7 +15628,7 @@
       "planRefs": [
         "character-age-pose-coverage"
       ],
-      "status": "not-yet-produced"
+      "status": "native-candidates-and-source-evidence-registered"
     },
     {
       "category": "character-portrait",
@@ -12724,8 +16015,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 0,
-      "technicallyQualifiedCount": 0,
+      "registeredAssetCount": 18,
+      "technicallyQualifiedCount": 18,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -12733,7 +16024,7 @@
       "planRefs": [
         "production-review-evidence"
       ],
-      "status": "not-yet-produced"
+      "status": "native-candidates-and-source-evidence-registered"
     },
     {
       "category": "evidence-preview",
@@ -13920,18 +17211,22 @@
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 224,
-    "technicallyQualified": 224,
-    "sourceOnly": 51,
+    "physicalAssets": 272,
+    "technicallyQualified": 272,
+    "sourceOnly": 57,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 274316154,
+    "totalArtworkBytes": 303676848,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
     "gfx04FullyDecoded": 168,
     "gfx04RuntimeApproved": 0,
-    "gfx04NativeAccepted": 168
+    "gfx04NativeAccepted": 168,
+    "gfx05RacketExpressiveNativeCandidates": 42,
+    "gfx05RacketSourceMasters": 6,
+    "gfx05RacketRetainedNeutrals": 6,
+    "gfx05RacketRuntimeApproved": 0
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

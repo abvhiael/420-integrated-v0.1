@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.03 Racket Raccoon: seven new poses in each of six stages; 504 additional standard poses overall, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
+        "GFX-05.03 Racket Raccoon: 42/42 new native artwork candidates and six source masters reconciled; calibration exception and anchor finalization, PR integration and formal closure outstanding. 462 other-character standard poses, expression studies, specialized poses/props and later composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1416,7 +1416,28 @@
         {
           "id": "GFX-05.03",
           "title": "Racket Raccoon — 42 additional standard poses",
-          "status": "planned-ready"
+          "status": "in-progress",
+          "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-03/final-qualification.json",
+            "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+          ],
+          "nativeArtworkQualified": true,
+          "openIssues": [
+            "Resolve or explicitly approve 28 above-threshold projected-landmark exceptions for the art-only scope; finalize anatomical anchor naming/validation.",
+            "Verify repository archival of the technical report and reconciled documentation.",
+            "Confirm exact-scope PR eligibility and integrate after outstanding acceptance gates are resolved."
+          ]
+        },
+        {
+          "id": "GFX-05.04",
+          "title": "Marigold Marten — 42 additional standard poses",
+          "status": "planned-blocked",
+          "predecessor": "GFX-05.03"
         }
       ]
     },

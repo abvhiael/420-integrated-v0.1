@@ -1475,6 +1475,46 @@
           "pullRequest": 1905,
           "mergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
           "closureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.05",
+          "title": "Catastrophe Jack — 42 additional standard poses",
+          "status": "qualified-pending-merge",
+          "predecessor": "GFX-05.04",
+          "predecessorClosureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json",
+          "qualifiedSourceCommit": "409f33986accdf8ee0258b5e363acf6925fe2ed2",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-harvest-poses.png",
+            "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-05/inventory-and-corrective-disposition.json",
+            "qualification/abl-gfx05-05/final-native-qualification.json",
+            "qualification/abl-gfx05-05/final-anchor-calibration.json",
+            "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
+            "qualification/abl-gfx05-05/independent-readback.json"
+          ],
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 42,
+          "openIssues": []
+        },
+        {
+          "id": "GFX-05.06",
+          "title": "Prickly Pete — 42 additional standard poses",
+          "status": "planned-blocked-by-predecessor",
+          "predecessor": "GFX-05.05",
+          "deliverableRefs": [],
+          "evidenceRefs": [],
+          "openIssues": []
         }
       ]
     },
@@ -5352,7 +5392,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–04 closed; GFX-05.05 qualified pending merge; GFX-05.06 blocked until predecessor closes. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -5372,7 +5412,7 @@
     "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 4,
+    "revision": 5,
     "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
     "history": [
       {
@@ -5409,6 +5449,16 @@
           "qualification/abl-gfx04/final/merge-and-closure.json",
           "qualification/abl-gfx04/final/artwork-qualification.json",
           "qualification/abl-gfx04/final/independent-readback.json"
+        ]
+      },
+      {
+        "revision": 5,
+        "sourceCommit": "409f33986accdf8ee0258b5e363acf6925fe2ed2",
+        "disposition": "GFX-05.05 native 48-pose matrix, 6 source-only masters, art-only calibration and independent archive readback qualified; integration pending.",
+        "evidenceRefs": [
+          "qualification/abl-gfx05-05/final-native-qualification.json",
+          "qualification/abl-gfx05-05/final-anchor-calibration.json",
+          "qualification/abl-gfx05-05/independent-readback.json"
         ]
       }
     ],

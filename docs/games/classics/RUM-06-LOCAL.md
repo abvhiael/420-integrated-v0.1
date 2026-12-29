@@ -11,3 +11,11 @@ RUM-05 is closed. [AI acceptance](RUM-05-AI.md), [closure receipt](../../../qual
 - Archive exact-source qualification evidence, merge and reconcile acceptance. RUM-05-F01 requires resolution at the direct engine authority boundary before RUM-07; RUM-01-F01 and artwork rights release hold remain unchanged.
 
 Closure requires actual saved match restoration, safe local lifecycle, scoped qualification and verified integration. Production activation remains RUM-11.
+
+## Implementation
+
+Local play includes explicit single-player and shared-device setup, configurable computer opponents, legal practice hints, autosave and manual save, private resume, corrupted/obsolete save recovery, history, human-seat wins/losses/ties and points, rematch and printable rules. Gameplay has no account, wallet, backend, blockchain or database dependency.
+
+Version 1 uses alternating browser-local journal slots, accidental-corruption checksum, frozen rules version, sequence and authoritative transcript replay. Reset writes a durable tombstone. Restore reconstructs public AI memory, preserves cosmetics and hand order, uses fresh secure entropy for subsequent recycling, and does not reveal private hands automatically. AI pause survives reload and stale workers are cancelled. History retains 250 completed matches, deduplicates match IDs and reconciles scores against rounds. Saves are private to the browser origin, not encrypted against the device owner. The 3.5-million-character per-save ceiling and browser quota are enforced; failed writes retain the last valid save and display a warning. Concurrent-tab changes are checked before writes; this is not an authenticated cross-tab locking mechanism. Public release and existing artwork restrictions remain unchanged.
+
+Qualification pending: local model and actual browser recovery, history, practice, rematch, printing, AI interruption and affected tabletop regressions. Unchanged engine and AI policy evidence is reused.

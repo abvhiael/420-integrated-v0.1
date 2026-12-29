@@ -2,7 +2,7 @@ name: DT-R03 focused replay and TLS qualification
 on:
   push:
     branches: [dt-r03-native-only]
-    paths: [dt-r03-security.request]
+    paths: [dt-r03-security-corrected.request]
 permissions:
   contents: read
 jobs:
@@ -69,18 +69,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dt-r03-media-http"
           cp scripts/doobtube/native_media_transport_test.go media/api/doobtube_native_transport_test.go
           gofmt -d media/api/server.go media/api/security_test.go > "$RUNNER_TEMP/dt-r03-media-http/gofmt.diff"
-          go test ./media/api -run '^(TestDoobTubeNativePythonSecureHTTP|TestSecureServerScopesIdempotencyReplayToVerifiedActor|TestIdempotentWriteReplaysAndRejectsFingerprintReuse|TestSecureServerRejectsMissingSessionAndActorSubstitution|TestSecureServerAllowsScopedUploadAndModerationAppealTrail|TestSecureServerRejectsUnsafeLivestreamAndInvalidUploadMetadata) | tee "$RUNNER_TEMP/dt-r03-media-http/go.log"
+          go test ./media/api -run '^(TestDoobTubeNativePythonSecureHTTP|TestSecureServerScopesIdempotencyReplayToVerifiedActor|TestIdempotentWriteReplaysAndRejectsFingerprintReuse|TestSecureServerRejectsMissingSessionAndActorSubstitution|TestSecureServerAllowsScopedUploadAndModerationAppealTrail|TestSecureServerRejectsUnsafeLivestreamAndInvalidUploadMetadata)$' -count=1 -v | tee "$RUNNER_TEMP/dt-r03-media-http/go.log"
           grep -F -- '--- PASS: TestDoobTubeNativePythonSecureHTTP' "$RUNNER_TEMP/dt-r03-media-http/go.log"
           grep -F -- '--- PASS: TestSecureServerScopesIdempotencyReplayToVerifiedActor' "$RUNNER_TEMP/dt-r03-media-http/go.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r03-security-media-http
-          path: ${{ runner.temp }}/dt-r03-media-http/
-          if-no-files-found: error
-          retention-days: 7
- -count=1 -v | tee "$RUNNER_TEMP/dt-r03-media-http/go.log"
-          grep -F -- '--- PASS: TestDoobTubeNativePythonSecureHTTP' "$RUNNER_TEMP/dt-r03-media-http/go.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

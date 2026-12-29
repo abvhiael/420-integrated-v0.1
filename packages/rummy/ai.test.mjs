@@ -20,7 +20,7 @@ test('protected discard: real engine demonstrates and AI avoids a stranded last 
  const h0=['clubs-a','clubs-2','clubs-3','clubs-4','clubs-5','clubs-6','clubs-7','hearts-9','diamonds-9','spades-9'],h1=['spades-k','hearts-a','hearts-2','hearts-3','hearts-4','hearts-5','hearts-6','hearts-7','hearts-8','hearts-10'],top='clubs-k',stock=['spades-q','spades-j'];
  const used=new Set([...h0,...h1,top,...stock]);const deck=[...h0.flatMap((id,i)=>[id,h1[i]]),top,...stock,...deckFor('classic').filter(id=>!used.has(id))];
  apply(null,'START',{deck,dealer:1});apply(0,'DRAW_STOCK');apply(0,'MELD',{kind:'run',cards:h0.slice(0,7).map(id=>({id,as:null}))});apply(0,'DISCARD',{cardId:'spades-q'});apply(1,'DRAW_STOCK');apply(1,'DISCARD',{cardId:'spades-k'});apply(0,'DRAW_DISCARD');
- const o=observation(a.seatState(0)),bad=o.legalActions.find(x=>x.type==='MELD'&&x.cards.length===3);assert(bad);assert.equal(o.drawnDiscard,'spades-k');assert.equal(o.hand.length,4);assert(!viableActions(o).includes(bad));
+ const o=observation(a.seatState(0)),bad={type:'MELD',kind:'set',cards:h0.slice(7).map(id=>({id,as:null}))};assert.equal(o.drawnDiscard,'spades-k');assert.equal(o.hand.length,4);assert(!legalChoice(o.legalActions,bad));
  for(const level of LEVELS)assert(legalChoice(viableActions(o),decide(o,level,2)));assert(legalChoice(viableActions(o),fallback(o)));
- const {type,...payload}=bad;apply(0,type,payload);assert.deepEqual(a.seatState(0).hand,['spades-k']);assert.deepEqual(a.seatState(0).legalActions,[]);
+ const {type,...payload}=bad;const before=a.privateState();assert.throws(()=>apply(0,type,payload),/ILLEGAL_ACTION/);assert.deepEqual(a.privateState(),before);
 });

@@ -1,3 +1,4 @@
 run=52458771126
 artifact=18116959877
 candidate=fcadc0d835dd749f70ff5acb2e5cb07125293c8d
+correction=allow-log-escape-sequences

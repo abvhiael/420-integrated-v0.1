@@ -5,6 +5,7 @@ on:
     paths: ['qualification/rum05/request.json']
 permissions:
   contents: write
+  actions: read
 jobs:
   tabletop:
     runs-on: ubuntu-24.04
@@ -48,6 +49,21 @@ jobs:
           pathlib.Path('rum05-output/DEPENDENCIES').write_text('\n'.join(git('rev-parse','HEAD:'+p)+'  '+p for p in pinned)+'\n')
           PY
           node --version | tee rum05-output/NODE
+      - uses: actions/download-artifact@v4
+        with:
+          name: rum05-tabletop
+          run-id: 52563516885
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: rum05-original
+      - name: Verify and retain original partial qualification
+        run: |
+          set -euo pipefail
+          (cd rum05-original && sha256sum -c SHA256SUMS)
+          test "$(cat rum05-original/SOURCE)" = 840feb0340ed54bf2b781cfa2b7e26b0140eac66
+          grep -q '# pass 4' rum05-original/ai.tap
+          grep -q '# fail 1' rum05-original/ai.tap
+          grep -q '"artCount":203' rum05-original/publication.log
+          cmp rum05-original/DEPENDENCIES rum05-output/DEPENDENCIES
       - name: Install pinned artwork publisher and browser tooling
         working-directory: bong-goggles/web
         run: |
@@ -61,11 +77,15 @@ jobs:
           set -euo pipefail
           export RUMMY_TABLETOP_OUTPUT="$RUNNER_TEMP/rummy-ai-tabletop"
           test ! -e "$RUMMY_TABLETOP_OUTPUT"
-          if CF_PAGES=1 node packages/rummy/tabletop/build-internal.mjs "$RUNNER_TEMP/rummy-public"; then exit 1; fi
-          test ! -e "$RUNNER_TEMP/rummy-public"
-          if node packages/rummy/tabletop/build-internal.mjs "$PWD/bong-goggles/web/dist"; then exit 1; fi
+          # Original release-lock tests passed and builder is unchanged. Build
+          # the corrected browser bundle; compare unaffected artwork identities.
           node packages/rummy/tabletop/build-internal.mjs "$RUMMY_TABLETOP_OUTPUT" | tee rum05-output/publication.log
           cp "$RUMMY_TABLETOP_OUTPUT/internal-manifest.json" rum05-output/
+          python3 - <<'PY'
+          import json
+          a=json.load(open('rum05-original/internal-manifest.json')); b=json.load(open('rum05-output/internal-manifest.json'))
+          assert a['art']==b['art'] and a['artCount']==b['artCount']==203
+          PY
           echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
       - name: AI legality, isolation, difficulty, endurance and worker lifecycle
         run: |
@@ -98,15 +118,18 @@ jobs:
           grep -q '# fail 0' rum05-output/ai.tap
           grep -q 'RUM-05 actual AI worker and tabletop browser qualification PASS' rum05-output/ai-browser.log
           grep -q 'actual Chromium tabletop qualification PASS' rum05-output/browser.log
-          mkdir -p qualification/rum05/receipts
+          mkdir -p qualification/rum05/receipts qualification/rum05/original-52563516885
           cp rum05-output/* qualification/rum05/receipts/
+          cp rum05-original/* qualification/rum05/original-52563516885/
+          (cd qualification/rum05/original-52563516885 && sha256sum -c SHA256SUMS)
           (cd qualification/rum05/receipts && sha256sum -c SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/rum05/receipts
+          git add -f qualification/rum05/receipts qualification/rum05/original-52563516885
           git commit -m 'RUM-05: retain AI and affected tabletop qualification evidence [skip ci]'
           git push origin HEAD:refs/heads/implementation/rum-05-ai
           git fetch --depth=1 origin refs/heads/implementation/rum-05-ai
           test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
           git checkout --detach FETCH_HEAD
           (cd qualification/rum05/receipts && sha256sum -c SHA256SUMS)
+          (cd qualification/rum05/original-52563516885 && sha256sum -c SHA256SUMS)

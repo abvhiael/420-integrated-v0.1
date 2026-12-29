@@ -9,6 +9,7 @@ import {ProjectWorkspace420,DeterministicPrivateStorage420} from "../../generate
 import {RegisterPublishCoordinator420,DeterministicCreativeKernel420,PUBLICATION_STAGES_420} from "../../generate/src/register-publish.js";
 import {AwardsDomain420} from "../../generate/src/awards.js";
 import {AwardPrizes420} from "../../generate/src/award-prizes.js";
+import {createAwardLifecycle420} from "./award-lifecycle.mjs";
 import {ComputeMarketGenerationProvider420} from "../../generate/src/compute-adapter.js";
 import {CanonicalComputeGenerationProvider420,financialClosed420} from "./compute-execution.mjs";
 
@@ -237,8 +238,8 @@ function makeDomains(state,ctx,surfaces,deps){
  // Hydrate prize schedules/plans/outcomes through the real prize domain;
  // settlement authority remains a separate external-effect boundary (HZ-R14).
  let prizes=null;
- if(deps.prizeAuthorities){
-  const a=deps.prizeAuthorities;
+ if(deps.prizeAuthorities||deps.awardAuthority){
+  const a=deps.prizeAuthorities??{authorize:(actor)=>actor==="admin",source:()=>null,compliance:()=>({eligible:false})};
   prizes=hydrate(new AwardPrizes420({domain:awardDomain,authorize:fn(a,"authorize"),source:fn(a,"source"),compliance:fn(a,"compliance"),pay:()=>fail(503,"EXTERNAL_SETTLEMENT_REQUIRES_QUALIFIED_AUTHORITY")}),state.prizes,fields.prizes);
  }
  const providers=new Map();
@@ -254,7 +255,8 @@ function makeDomains(state,ctx,surfaces,deps){
   provider.cachedDescriptor=null;providers.set(prefix,provider);return provider;
  }
  const prizeSurface=prizes?Object.freeze({schedule:prizes.schedule.bind(prizes),plan:prizes.plan.bind(prizes),publicAccounting:prizes.publicAccounting.bind(prizes)}):null;
- const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,
+ const awardLifecycle=deps.awardAuthority?createAwardLifecycle420({awards,prizes,authority:deps.awardAuthority,clock:Date.now,request:ctx}):null;
+ const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,awardLifecycle,
   resolveGenerationProvider,
   loadGenerationArtifact:async(job,item)=>{
    if(job.actor!==ctx.actorRef||job.projectId!==ctx.resourceRef||job.state!=="SUCCEEDED")fail(403,"FORBIDDEN");

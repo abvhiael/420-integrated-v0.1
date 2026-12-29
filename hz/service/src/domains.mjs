@@ -143,8 +143,11 @@ const registry=Object.freeze({
   }}
  }),
  awards:Object.freeze({
-  nominate:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).nominate(awardContext(actor,a),{id:"hznom:"+digest420([a,i.resourceRef,i.idempotencyKey]),categoryId:i.resourceRef,targetId:ref(p.targetId),at:Date.now()})}}},
-  vote:{mutation:true,run:(t,i,a,actor)=>{const p=fields(i.payload,["targetId","proof"],["targetId"]);return {data:ensure(t.awards,AwardVoting420,true).vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof,at:Date.now()})}}}
+  nominate:{mutation:true,run:async(t,i,a,actor)=>{const p=fields(i.payload,["targetId"],["targetId"]);if(t.awardLifecycle)return {data:await t.awardLifecycle.nominate(awardContext(actor,a),{id:"hznom:"+digest420([a,i.resourceRef,i.idempotencyKey]),categoryId:i.resourceRef,targetId:ref(p.targetId)})};return {data:ensure(t.awards,AwardVoting420,true).nominate(awardContext(actor,a),{id:"hznom:"+digest420([a,i.resourceRef,i.idempotencyKey]),categoryId:i.resourceRef,targetId:ref(p.targetId),at:Date.now()})}}},
+  vote:{mutation:true,run:async(t,i,a,actor)=>{const p=fields(i.payload,["targetId","proof"],["targetId"]);if(t.awardLifecycle)return {data:await t.awardLifecycle.vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof})};return {data:ensure(t.awards,AwardVoting420,true).vote(awardContext(actor,a),{id:"hzvote:"+digest420([a,i.resourceRef,i.idempotencyKey]),ballotId:i.resourceRef,targetId:ref(p.targetId),proof:p.proof,at:Date.now()})}}},
+  manage:{mutation:true,run:async(t,i,a,actor)=>{const p=fields(i.payload,["command","arguments"],["command","arguments"]);return {data:await requireFn(t.awardLifecycle,"manage")(awardContext(actor,a),{command:ref(p.command),resourceRef:i.resourceRef,args:p.arguments})}}},
+  read:{publicRead:true,run:async(t,i)=>{const p=fields(i.payload,["kind"],["kind"]);return {data:await requireFn(t.awardLifecycle,"read")(ref(p.kind),i.resourceRef)}}},
+  settlePrize:{mutation:true,run:async(t,i,a,actor)=>{fields(i.payload,[]);return {data:await requireFn(t.awardLifecycle,"settle")(awardContext(actor,a),i.resourceRef)}}}
  })
 });
 // Reject structurally invalid effect requests before a durable external claim.

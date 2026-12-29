@@ -25,7 +25,7 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from doobtube.api import Backend, Request, RuntimeConfig
-from doobtube.api.persistence import SCHEMA_VERSION
+from doobtube.api.persistence import SCHEMA_VERSION, Store
 from doobtube.api.types import AuthContext
 from doobtube.integrations.budget import Budget, current, checkpoint, remaining, RequestCancelled
 from doobtube.integrations.discovery import Discovery
@@ -58,6 +58,7 @@ class ServiceConfig:
     connections:int=24
     request_seconds:int=12
     drain_seconds:int=15
+    database_mode:str='isolated_sqlite'
 
     @classmethod
     def load(cls,path):
@@ -67,9 +68,9 @@ class ServiceConfig:
         if not exact(d,("schema","bind","runtime","nativeDiscovery","operatorRef","limits")) or d["schema"]!="doobtube-service-v1":
             raise ValueError("service configuration schema")
         b,rt,limits=d["bind"],d["runtime"],d["limits"]
-        if not exact(b,("host","port")) or not exact(rt,("chainId","network","databasePath","webRoot")) or not exact(limits,("connections","requestSeconds","drainSeconds")):
+        if not exact(b,("host","port")) or not exact(rt,("chainId","network","databasePath","webRoot","databaseMode")) or not exact(limits,("connections","requestSeconds","drainSeconds")):
             raise ValueError("service configuration fields")
-        c=cls(b["host"],b["port"],rt["chainId"],rt["network"],rt["databasePath"],rt["webRoot"],d["nativeDiscovery"],d["operatorRef"],limits["connections"],limits["requestSeconds"],limits["drainSeconds"])
+        c=cls(b["host"],b["port"],rt["chainId"],rt["network"],rt["databasePath"],rt["webRoot"],d["nativeDiscovery"],d["operatorRef"],limits["connections"],limits["requestSeconds"],limits["drainSeconds"],rt["databaseMode"])
         c.validate()
         return c
 
@@ -84,6 +85,8 @@ class ServiceConfig:
             raise ValueError("separate operator principal required")
         if any(type(v) is not int for v in (self.connections,self.request_seconds,self.drain_seconds)) or not 2<=self.connections<=64 or not 2<=self.request_seconds<=12 or not self.request_seconds<=self.drain_seconds<=30:
             raise ValueError("bounded connection and shutdown budgets required")
+        if self.database_mode not in ("isolated_sqlite","postgresql"):
+            raise ValueError("explicit isolated_sqlite or postgresql persistence required")
         d=self.discovery
         if not isinstance(d,dict) or not {"manifest","publicKey","publicKeySha256","pins","revisionFloors"}==set(d) or not isinstance(d["pins"],dict) or "420Media" not in d["pins"] or not isinstance(d["revisionFloors"],dict):
             raise ValueError("signed discovery and pinned Media required")
@@ -205,7 +208,7 @@ class ServiceHandler(DevelopmentHandler):
                         schema=self.server.schema()
                     out=self.server.backend.handle(req)
                     body=dict(out.body);info=dict(body["data"])
-                    info.update({"schema_version":1,"database_schema_version":schema,"required_database_schema_version":SCHEMA_VERSION,"database_ready":schema==SCHEMA_VERSION,"service_mode":"private_edge_backend","live_qualified":False})
+                    info.update({"persistence_mode":self.server.config.database_mode,"schema_version":1,"database_schema_version":schema,"required_database_schema_version":SCHEMA_VERSION,"database_ready":schema==SCHEMA_VERSION,"service_mode":"private_edge_backend","live_qualified":False})
                     ready=out.status==200 and schema==SCHEMA_VERSION and not self.server.draining.is_set()
                     info["status"]="ready" if ready else "not_ready"
                     return self._json(200 if ready else 503,{"version":"v1","data":info})
@@ -254,6 +257,11 @@ class Service(ThreadingHTTPServer):
         super().__init__((config.host,config.port),ServiceHandler)
     @contextlib.contextmanager
     def serial(self):
+        if self.backend.store.db.postgres:
+            # Transaction and key locks are enforced by the database, not this process.
+            checkpoint()
+            yield
+            return
         if not self.preference_lock.acquire(timeout=remaining(5)):raise NativeError("DATABASE_BUSY")
         try:
             checkpoint()
@@ -305,8 +313,15 @@ def create_service(cfg):
     discovery=Discovery(d["manifest"],d["publicKey"],d["publicKeySha256"],cfg.chain_id,cfg.network,d["pins"],revisions=d["revisionFloors"])
     edge_key=secret("DOOBTUBE_EDGE_KEY");operator_key=secret("DOOBTUBE_OPERATOR_KEY")
     if hmac.compare_digest(edge_key,operator_key):raise ValueError("independent secrets required")
-    Path(cfg.database_path).parent.mkdir(parents=True,exist_ok=True)
-    backend=Backend(RuntimeConfig(cfg.chain_id,cfg.network,cfg.database_path,secret_provider_ref="env://doobtube"),native_runtime=NativeRuntime(discovery,gateway_configured=True))
+    if cfg.database_mode=="postgresql":
+        dsn=os.environ.get("DOOBTUBE_DATABASE_DSN")
+        if not dsn:raise ValueError("runtime PostgreSQL credential required")
+        store=Store(cfg.database_path,dsn=dsn,pool_size=min(cfg.connections,16))
+    else:
+        if os.environ.get("DOOBTUBE_DATABASE_DSN"):raise ValueError("SQLite isolation must be explicit")
+        Path(cfg.database_path).parent.mkdir(parents=True,exist_ok=True)
+        store=Store(cfg.database_path)
+    backend=Backend(RuntimeConfig(cfg.chain_id,cfg.network,cfg.database_path,secret_provider_ref="env://doobtube"),store=store,native_runtime=NativeRuntime(discovery,gateway_configured=True))
     try:return Service(cfg,backend,EdgeAuthority(edge_key,cfg.chain_id,cfg.network),operator_key)
     except BaseException:backend.close();raise
 

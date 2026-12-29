@@ -8,7 +8,8 @@
     "chainId": 420,
     "network": "testnet",
     "databasePath": "/var/lib/doobtube/state.sqlite",
-    "webRoot": "/app/doobtube/web/dist"
+    "webRoot": "/app/doobtube/web/dist",
+    "databaseMode": "postgresql"
   },
   "nativeDiscovery": {
     "manifest": "/run/doobtube/registry.json",

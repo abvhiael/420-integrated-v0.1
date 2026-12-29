@@ -1,0 +1,181 @@
+{
+  "modules": 17,
+  "sourceFiles": [
+    {
+      "path": "contracts/script/CreativeDeployment420.s.sol",
+      "sha256": "02461c163d97996d2442652903dd2cea2619053772bb6898ca7483a9235c10a9"
+    },
+    {
+      "path": "contracts/script/Decision10DeploySeed420.s.sol",
+      "sha256": "d2b2b2da52e22d5d1b9efb74f29b37f395ebd6ffc1308d4b3cf678c13d9401c4"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "sha256": "22eef7a584eb2054adcbfbd625b50560a9f3ca31b50c30b43ecdee9aa993b7fb"
+    },
+    {
+      "path": "contracts/src/creative/catalog/CatalogMetadataRegistry420.sol",
+      "sha256": "1c908368f3708e0958af591be6c01d794a0aae108bc3f7e6f36580662f73bf58"
+    },
+    {
+      "path": "contracts/src/creative/catalog/CatalogRegistry420.sol",
+      "sha256": "7d9cde48e3d9063c2646a74db4db0f85e6d6144307bc2a507ee99f9d6264274a"
+    },
+    {
+      "path": "contracts/src/creative/core/CreativeProtocolRegistry420.sol",
+      "sha256": "16daa59e893e9cd04731216d416daa8aa0b2d8e43fc9d6ae45aa0f650573c024"
+    },
+    {
+      "path": "contracts/src/creative/core/CreatorProfileRegistry420.sol",
+      "sha256": "e030d96bf6c38653da2e88bb1698e5de1db8c823d6a9ce30e0fcc13fbbf0f85e"
+    },
+    {
+      "path": "contracts/src/creative/economics/RoyaltyRouter420.sol",
+      "sha256": "9da1407771b59e9c5a634228ffc18466f2c9cafb7ff57716a7a6f244e08699e2"
+    },
+    {
+      "path": "contracts/src/creative/economics/RoyaltyScheduleRegistry420.sol",
+      "sha256": "5e45764ee444fe126450705e490f0058ad9ab5567b13f038d931f2f295c6351e"
+    },
+    {
+      "path": "contracts/src/creative/economics/RoyaltyVault420.sol",
+      "sha256": "fcf6f3576c68b9d0760079a5f0e7f22536816e9ce69920d6c590c3925354fecd"
+    },
+    {
+      "path": "contracts/src/creative/media/MediaManifestRegistry420.sol",
+      "sha256": "645770c24fcc237d341af2a76db863a77a9bb0a5da6441f8f1720ce82dc84cd5"
+    },
+    {
+      "path": "contracts/src/creative/media/PlaybackAccounting420.sol",
+      "sha256": "5c8203caecb2415cd512ce1420cfd85a62486a31a48b766fef8e7a1f825ebbf0"
+    },
+    {
+      "path": "contracts/src/creative/media/PlaybackResolver420.sol",
+      "sha256": "ee88c80f318a610dadac6d2047ff454d6e9388a095dd5df11772c890dc9053af"
+    },
+    {
+      "path": "contracts/src/creative/media/StorageSourceRegistry420.sol",
+      "sha256": "17afc4e69acf362861ae8ff1971dd9fd6e8506bf9d7800a00b02dbf103037fdf"
+    },
+    {
+      "path": "contracts/src/creative/music/RecordingRegistry420.sol",
+      "sha256": "8a5e3fc40eba4b3558b54be188817e241ddf367093ae874c098e78bdc49865a7"
+    },
+    {
+      "path": "contracts/src/creative/music/WorkRegistry420.sol",
+      "sha256": "593eb9d4a1c5e032fd5c1464a0dfd7d66b361a43439e61adf787cfbdcda276c0"
+    },
+    {
+      "path": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+      "sha256": "77884dbefb1fc1e32800cdb9bdde4b41497bcd475aa5194025640495b24510fe"
+    },
+    {
+      "path": "contracts/src/creative/rights/ContributorRegistry420.sol",
+      "sha256": "a7c92bb9c972775e52802110f2f0d8faa2fb55d73bcec20bbe14080c3d3d448a"
+    },
+    {
+      "path": "contracts/src/creative/rights/LicenseRegistry420.sol",
+      "sha256": "27608ea95efef6194bb80afdba344b61801b954ec0221ccadca69909f995100b"
+    },
+    {
+      "path": "contracts/src/creative/rights/RightsRegistry420.sol",
+      "sha256": "d42075ab488a316a4808f8959e77fe1272dcc90e62cd82edb5a9b4ec9f723233"
+    },
+    {
+      "path": "contracts/src/creative/shared/CreativeErrors420.sol",
+      "sha256": "e1a951d8bf652b5488c9a2258c76bfe6f567226be0181fc2a801db40a4e73b88"
+    },
+    {
+      "path": "contracts/src/creative/shared/CreativeEvents420.sol",
+      "sha256": "ebe86225cf89b262bc44990af0f9e0025d4e7203dededc932c7d832b0d2ce203"
+    },
+    {
+      "path": "contracts/src/creative/shared/CreativeTypes420.sol",
+      "sha256": "532b1f50ae2c7eea7cb4bcba4106ba7a5f580bf3d70a174773ea34ad06644ce2"
+    },
+    {
+      "path": "contracts/src/governance/GovernanceTimelock.sol",
+      "sha256": "f95d816b23a5b4e1a30916cdd52b3fbc67ae5b2217485f8774d75a34b7cc7c85"
+    },
+    {
+      "path": "contracts/src/interfaces/I420System.sol",
+      "sha256": "02e1ef2bec417289bc13c53c3c7453b132442be6932162683099c301f624ed02"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+      "sha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/Types420.sol",
+      "sha256": "bee557da20b6ab622fc2e9cb779c27bb9efecfb9f7bc5d73f646446bab17f5ff"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "sha256": "7f53fb5effa3c3b4371cec1f3cd331e584c6564fd1cbf66a858950b4937890b0"
+    },
+    {
+      "path": "contracts/src/system/SystemAccess.sol",
+      "sha256": "22cbbfabb8ecef4cae12d5617968996a00ae223988f1a55f1265886f1aa56223"
+    },
+    {
+      "path": "contracts/test/CatalogMetadataRegistry420.t.sol",
+      "sha256": "526c910773915c6510e96b47e848578915d709a1bba162f8e108d335138dae3b"
+    },
+    {
+      "path": "contracts/test/CatalogRegistry420.t.sol",
+      "sha256": "1e5ad085ddcee2775fdf1cd8ff84edb305026f95b8bf42e0eddc6e16347f5600"
+    },
+    {
+      "path": "contracts/test/CreativeKernel420.t.sol",
+      "sha256": "aeff16d8cdfa030f6c0a92b6b08e03bfe0ba624d31cc95f9b6d0657de6f69546"
+    },
+    {
+      "path": "contracts/test/CreativeKernelAcceptance420.t.sol",
+      "sha256": "978ce81028ba072ce07bf74c0fa372482eba84aa26fabc7a8e42cb462456a413"
+    },
+    {
+      "path": "contracts/test/CreativeRegistryDeployment420.t.sol",
+      "sha256": "9ea22886fc64719cd63269877da54ca120aa840a79d50fc4865be5575a55a8d3"
+    },
+    {
+      "path": "contracts/test/MediaManifestRegistry420.t.sol",
+      "sha256": "554b4d038ea22f6030e93abe4a5544bd5bb1ab38c375b60fc9602e18e80976aa"
+    },
+    {
+      "path": "contracts/test/PlaybackAccounting420.t.sol",
+      "sha256": "eda681bada62e9fef2dec0b593feb6bf2772840d3248248b0bc2c2411204ebdf"
+    },
+    {
+      "path": "contracts/test/PlaybackResolver420.t.sol",
+      "sha256": "abe403c7865bfce85d816e8595d9d27e9dffee5b819c5d3daa4df748d77c531f"
+    },
+    {
+      "path": "contracts/test/StorageSourceRegistry420.t.sol",
+      "sha256": "08ee55a68d6776b01c69923e3931bba0548914139c62287f46deab63f83bb609"
+    }
+  ],
+  "testFiles": [
+    "CreativeKernel420",
+    "CreativeKernelAcceptance420",
+    "CatalogMetadataRegistry420",
+    "CatalogRegistry420",
+    "MediaManifestRegistry420",
+    "PlaybackAccounting420",
+    "PlaybackResolver420",
+    "StorageSourceRegistry420",
+    "CreativeRegistryDeployment420"
+  ],
+  "canonicalDeploymentDefinition": {
+    "deploymentDefinition": "contracts/config/deployment-manifest.json",
+    "addressNamespace": "contracts/config/genesis-canonical-addresses.json",
+    "serviceCatalog": "contracts/src/libraries/ServiceIds420.sol",
+    "protocolRegistry": "contracts/src/apps/ProtocolRegistry.sol",
+    "governance": "GovernanceTimelock",
+    "approvedCreativeServiceId": null,
+    "chainId": null,
+    "protocolRegistryAddress": null,
+    "governanceAddress": null,
+    "treasuryAddress": null
+  },
+  "localOnly": true
+}

@@ -1,0 +1,714 @@
+{
+  "contracts": {
+    "ahead_by": 1,
+    "base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-27T22:30:26Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-27T22:30:26Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "message": "HZ-R03: reset typed distribution license using explicit zero value",
+        "tree": {
+          "sha": "726e07b5e05e14946e2e50f85490ad0ad7779a4f",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/726e07b5e05e14946e2e50f85490ad0ad7779a4f"
+        },
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+        "verification": {
+          "payload": null,
+          "reason": "unsigned",
+          "signature": null,
+          "verified": false,
+          "verified_at": null
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+      "node_id": "C_kwDOUDQ1jdoAKGZlNjk5ZTU2YTE5YWI1MzRlMTIzY2I1MDU5NGQzZWM2YjhhZGI4MjU",
+      "parents": [
+        {
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+          "sha": "b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73"
+        }
+      ],
+      "sha": "fe699e56a19ab534e123cb50594d3ec6b8adb825",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825"
+    },
+    "behind_by": 0,
+    "commits": [
+      {
+        "author": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-27T22:32:28Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-27T22:32:28Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "message": "HZ-R03: preserve frozen derivative masks and independent training and verified persona authority",
+          "tree": {
+            "sha": "f2208d1068b23708914303d7abf18c6e58b842f2",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/f2208d1068b23708914303d7abf18c6e58b842f2"
+          },
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "node_id": "C_kwDOUDQ1jdoAKDcyZTQ1ZjBkNTZiYzU2ZDVjMzVlOWEwZTlkNzcwZTk4ZWY3N2Y3MmI",
+        "parents": [
+          {
+            "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+            "sha": "fe699e56a19ab534e123cb50594d3ec6b8adb825",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825"
+          }
+        ],
+        "sha": "72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+      }
+    ],
+    "diff_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/fe699e56a19ab534e123cb50594d3ec6b8adb825...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b.diff",
+    "files": [
+      {
+        "additions": 5,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol",
+        "changes": 7,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 2,
+        "filename": "contracts/src/creative/music/RecordingRegistry420.sol",
+        "patch": "@@ -115,8 +115,11 @@ contract RecordingRegistry420 is CreativeEvents420 {\n             if (!allowed) revert CreativeErrors420.MissingAuthorization();\n         }\n \n-        if (!_requiresAuthorization(recording_.recordingClass) && LicenseId.unwrap(sourceLicenseId) != 0) {\n-            revert CreativeErrors420.InvalidSource();\n+        if (!_requiresAuthorization(recording_.recordingClass)) {\n+            if (LicenseId.unwrap(sourceLicenseId) != 0) revert CreativeErrors420.InvalidSource();\n+            if (CreatorId.unwrap(works.registrantProfileOf(recording_.workId)) != CreatorId.unwrap(recording_.registrantProfileId) ||\n+                IRecordingRights420(rightsRegistry).currentShare(CreativeAssetKeys420.key(CreativeAssetType.WORK, WorkId.unwrap(recording_.workId)),\n+                    CreatorId.unwrap(recording_.registrantProfileId)) == 0) revert CreativeErrors420.MissingAuthorization();\n         }\n         activationLicense[id] = sourceLicenseId;\n         emit RecordingAuthorizationBound(id, LicenseId.unwrap(sourceLicenseId), recording_.authorizationManifestHash);",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol",
+        "sha": "940a96c2dfa9986d291a199cb313a5f9b5002049",
+        "status": "modified"
+      },
+      {
+        "additions": 39,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol",
+        "changes": 44,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 5,
+        "filename": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+        "patch": "@@ -48,9 +48,14 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n         uint64 effectiveAt;\n         uint64 expiresAt;\n         bool revoked;\n+        bytes32 subjectIdentityCommitment;\n     }\n     uint256 private _nextConsentId = 1;\n     mapping(uint256 => ScopedConsent) private _consents;\n+    mapping(uint256 => bytes32) public consentSubjectIdentity;\n+    mapping(bytes32 => uint256) public consentSubjectProfile;\n+    event ConsentSubjectBound(uint256 indexed subject, bytes32 indexed identityCommitment);\n+    event ConsentSubjectUnbound(uint256 indexed subject, bytes32 indexed identityCommitment);\n     event ScopedConsentGranted(uint256 indexed consentId, uint256 indexed subject, uint256 indexed grantee, ConsentPurpose purpose, bytes32 scopeCommitment);\n     event ScopedConsentRevoked(uint256 indexed consentId);\n     struct AuthorizationPolicy {\n@@ -171,7 +176,9 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n     }\n \n     // Training and transformation are independent authority namespaces.\n-    function permitsTraining(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {\n+    // Informational Creative declaration only; AIModelRegistry remains the independent\n+    // authority for training grants, model versions and actual training authorization.\n+    function hasCreativeTrainingDeclaration(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {\n         CreatorId controller = _controller(assetType, assetId);\n         if (requiredTrainingMask == 0 || !creatorProfiles.isActive(controller) || !_controllerHasRights(assetType, assetId, controller)) return false;\n         bytes32 key = CreativeAssetKeys420.key(assetType, assetId);\n@@ -181,17 +188,43 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n             (p.trainingPermissionMask & requiredTrainingMask) == requiredTrainingMask;\n     }\n \n+    /// @notice Bind a verified subject to a Creator profile under the existing governed authority.\n+    /// @dev The commitment refers to independently verified canonical identity/consent evidence;\n+    /// self-created Creator profile metadata alone cannot establish performer/persona identity.\n+    function bindConsentSubject(CreatorId subject, bytes32 identityCommitment) external {\n+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();\n+        uint256 id = CreatorId.unwrap(subject);\n+        if (!creatorProfiles.isActive(subject) || identityCommitment == bytes32(0)) revert CreativeErrors420.InvalidId();\n+        if (consentSubjectIdentity[id] != bytes32(0) || consentSubjectProfile[identityCommitment] != 0) revert CreativeErrors420.AlreadyExists();\n+        consentSubjectIdentity[id] = identityCommitment;\n+        consentSubjectProfile[identityCommitment] = id;\n+        emit ConsentSubjectBound(id, identityCommitment);\n+    }\n+\n+    function unbindConsentSubject(CreatorId subject) external {\n+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();\n+        uint256 id = CreatorId.unwrap(subject);\n+        bytes32 commitment = consentSubjectIdentity[id];\n+        if (commitment == bytes32(0)) revert CreativeErrors420.NotFound();\n+        // Keep the historical commitment reserved. A revoked identity binding cannot resurrect prior consent.\n+        delete consentSubjectIdentity[id];\n+        emit ConsentSubjectUnbound(id, commitment);\n+    }\n+\n     /// @notice A subject grants a single exact scope, to an exact creator, for one purpose.\n     /// @dev Scope commitments must include the canonical request/resource/provider identity;\n     /// public data is a commitment only, never audio, private identity data or credentials.\n     function grantScopedConsent(CreatorId subject, CreatorId grantee, ConsentPurpose purpose, bytes32 scopeCommitment,\n         bytes32 termsHash, uint64 effectiveAt, uint64 expiresAt) external returns (uint256 consentId) {\n         if (!creatorProfiles.isAuthorized(subject, msg.sender)) revert CreativeErrors420.Unauthorized();\n+        if (purpose == ConsentPurpose.AI_TRAINING) revert CreativeErrors420.InvalidPermissionMask();\n+        bytes32 identity = consentSubjectIdentity[CreatorId.unwrap(subject)];\n+        if (purpose == ConsentPurpose.VOICE_PERSONA && identity == bytes32(0)) revert CreativeErrors420.MissingAuthorization();\n         uint64 start = effectiveAt == 0 ? uint64(block.timestamp) : effectiveAt;\n         if (!creatorProfiles.isActive(grantee) || scopeCommitment == bytes32(0) || termsHash == bytes32(0) ||\n             expiresAt <= start || expiresAt <= block.timestamp) revert CreativeErrors420.InvalidId();\n         consentId = _nextConsentId++;\n-        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false);\n+        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false, identity);\n         emit ScopedConsentGranted(consentId, CreatorId.unwrap(subject), CreatorId.unwrap(grantee), purpose, scopeCommitment);\n     }\n \n@@ -210,7 +243,8 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n     function hasScopedConsent(uint256 consentId, CreatorId subject, CreatorId grantee, ConsentPurpose purpose,\n         bytes32 scopeCommitment) external view returns (bool) {\n         ScopedConsent storage c = _consents[consentId];\n-        return consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&\n+        return purpose != ConsentPurpose.AI_TRAINING && consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&\n+            (purpose != ConsentPurpose.VOICE_PERSONA || (c.subjectIdentityCommitment != bytes32(0) && c.subjectIdentityCommitment == consentSubjectIdentity[CreatorId.unwrap(subject)])) &&\n             CreatorId.unwrap(c.subject) == CreatorId.unwrap(subject) && CreatorId.unwrap(c.grantee) == CreatorId.unwrap(grantee) &&\n             c.purpose == purpose && c.scopeCommitment == scopeCommitment &&\n             block.timestamp >= c.effectiveAt && block.timestamp < c.expiresAt &&\n@@ -268,13 +302,13 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n         }\n         if (derivativeClass == RecordingClass.SAMPLE_DERIVATIVE) {\n             return (\n-                CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE,\n+                CreativePermissions420.COMMERCIALIZE,\n                 CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE\n             );\n         }\n         if (derivativeClass == RecordingClass.AI_DERIVATIVE) {\n             return (\n-                CreativePermissions420.AI_TRANSFORM | CreativePermissions420.COMMERCIALIZE,\n+                CreativePermissions420.COMMERCIALIZE,\n                 CreativePermissions420.AI_TRANSFORM | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE\n             );\n         }",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol",
+        "sha": "5d92befb85819f9ebcc2e5a6dfd4871acb8a76d0",
+        "status": "modified"
+      },
+      {
+        "additions": 19,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol",
+        "changes": 21,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 2,
+        "filename": "contracts/test/CreativeKernelAcceptance420.t.sol",
+        "patch": "@@ -334,11 +334,11 @@ contract CreativeKernelAcceptance420Test {\n         vm.prank(ALICE);\n         auth.setPolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original), PolicyPreset.CUSTOM,\n             CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE, CreativePermissions420.AI_TRANSFORM, 0, 0, keccak256(\"training-only\"));\n-        require(auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"training not available\");\n+        require(auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"training not available\");\n         require(!auth.canCreateDerivative(remixerId, workId, original, RecordingClass.AI_DERIVATIVE, LicenseId.wrap(0)), \"training reused as transformation\");\n         vm.prank(ALICE);\n         auth.revokePolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original));\n-        require(!auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"revoked training\");\n+        require(!auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"revoked training\");\n     }\n \n     function testDistributionRequiresOwnerOrSpecificLiveLicense() public {\n@@ -360,6 +360,18 @@ contract CreativeKernelAcceptance420Test {\n     function testScopedVoiceConsentCannotBeReusedForDifferentActorPurposeOrRequest() public {\n         bytes32 scope = keccak256(\"canonical-request-A\");\n         uint64 expiry = uint64(block.timestamp + 100);\n+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);\n+        vm.prank(ALICE);\n+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n+            scope, keccak256(\"consent-terms\"), 0, expiry);\n+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);\n+        vm.prank(ALICE);\n+        auth.bindConsentSubject(aliceId, keccak256(\"verified-performer\"));\n+        auth.bindConsentSubject(aliceId, keccak256(\"verified-performer\"));\n+        vm.expectRevert(CreativeErrors420.InvalidPermissionMask.selector);\n+        vm.prank(ALICE);\n+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING,\n+            scope, keccak256(\"training\"), 0, expiry);\n         vm.prank(ALICE);\n         uint256 id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n             scope, keccak256(\"consent-terms\"), 0, expiry);\n@@ -374,6 +386,11 @@ contract CreativeKernelAcceptance420Test {\n         auth.revokeScopedConsent(id);\n         require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), \"revoked consent\");\n         vm.prank(ALICE);\n+        uint256 second = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n+            scope, keccak256(\"consent-terms-2\"), 0, expiry);\n+        auth.unbindConsentSubject(aliceId);\n+        require(!auth.hasScopedConsent(second, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), \"identity revocation bypass\");\n+        vm.prank(ALICE);\n         id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO,\n             scope, keccak256(\"reference-terms\"), 0, expiry);\n         vm.warp(expiry);",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol",
+        "sha": "3e60959ffb0eb6a80af0af21e69391894cf0d031",
+        "status": "modified"
+      },
+      {
+        "additions": 4,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/docs%2Faudit%2F420hz-r03%2FREADME.md",
+        "changes": 4,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/docs%2Faudit%2F420hz-r03%2FREADME.md?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 0,
+        "filename": "docs/audit/420hz-r03/README.md",
+        "patch": "@@ -3,3 +3,7 @@\n Implementation based on c3ed70cfe979e98974b012dbd93199df3cb02801. Source qualification pending. Additive rights/authorization API changes preserve existing ABI signatures and the original Decision #10 fixture. Rights transitions, authorization validity, source lineage, distribution admission and publication-time revalidation are enforced at the actual contract boundary. Explicit existing license grants survive offer withdrawal; governed termination or surrender disables subsequent use. Reference audio must bind source, storage, actor, purpose and current canonical proof; training cannot be used as transformation authority. Production publication must use a canonical kernel and matching provenance, artifact and license commitments.\n \n No live network binding or full service integration is claimed. The downstream playback entitlement and ongoing release visibility integration must be checked against the HZ-R04 scope; canonical deployment and durable service adapters remain release-gated. New policy checks do not prove authorship of external content or allocate new governance powers outside existing controller and timelock roles.\n+\n+## Frozen authority reconciliation\n+\n+The five existing derivative permission masks remain exactly as defined in HZ-GCA-1.6; source lineage and active grants are independently revalidated. Creative training-mask lookup is explicitly an informational declaration, not an AIModelRegistry training authorization. Scoped consent rejects AI-training grants; model training remains under 420AI. Voice/persona use requires an independently verified identity commitment bound by existing governance before a subject can grant exact, time-bounded creator/purpose/request consent. No canonical production subject binding is asserted; unbound identity fails closed, and unbinding prevents reuse of historical grants. Consent commitments do not contain raw voice recordings or identity plaintext.",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/docs%2Faudit%2F420hz-r03%2FREADME.md",
+        "sha": "a98265895df8ce23de182738ac802a0c2fe5a406",
+        "status": "modified"
+      }
+    ],
+    "html_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/fe699e56a19ab534e123cb50594d3ec6b8adb825...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+    "merge_base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-27T22:30:26Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-27T22:30:26Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "message": "HZ-R03: reset typed distribution license using explicit zero value",
+        "tree": {
+          "sha": "726e07b5e05e14946e2e50f85490ad0ad7779a4f",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/726e07b5e05e14946e2e50f85490ad0ad7779a4f"
+        },
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+        "verification": {
+          "payload": null,
+          "reason": "unsigned",
+          "signature": null,
+          "verified": false,
+          "verified_at": null
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+      "node_id": "C_kwDOUDQ1jdoAKGZlNjk5ZTU2YTE5YWI1MzRlMTIzY2I1MDU5NGQzZWM2YjhhZGI4MjU",
+      "parents": [
+        {
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+          "sha": "b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73"
+        }
+      ],
+      "sha": "fe699e56a19ab534e123cb50594d3ec6b8adb825",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825"
+    },
+    "patch_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/fe699e56a19ab534e123cb50594d3ec6b8adb825...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b.patch",
+    "permalink_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/abvhiael:fe699e5...abvhiael:72e45f0",
+    "status": "ahead",
+    "total_commits": 1,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/compare/fe699e56a19ab534e123cb50594d3ec6b8adb825...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+  },
+  "generation": {
+    "ahead_by": 2,
+    "base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-27T22:27:24Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-27T22:27:24Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "message": "HZ-R03: canonical scoped consent grants and rights-controller entitlement checks",
+        "tree": {
+          "sha": "27c5560fc8a194922eb9fcfc5d6668884067b14f",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/27c5560fc8a194922eb9fcfc5d6668884067b14f"
+        },
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+        "verification": {
+          "payload": null,
+          "reason": "unsigned",
+          "signature": null,
+          "verified": false,
+          "verified_at": null
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+      "node_id": "C_kwDOUDQ1jdoAKGIyMjdmZjQwYjNhMzllMmRiYTZmM2E5MTk0OWY5NzlhNzA2Y2RiNzM",
+      "parents": [
+        {
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463",
+          "sha": "bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463"
+        }
+      ],
+      "sha": "b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73"
+    },
+    "behind_by": 0,
+    "commits": [
+      {
+        "author": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-27T22:30:26Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-27T22:30:26Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "message": "HZ-R03: reset typed distribution license using explicit zero value",
+          "tree": {
+            "sha": "726e07b5e05e14946e2e50f85490ad0ad7779a4f",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/726e07b5e05e14946e2e50f85490ad0ad7779a4f"
+          },
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+        "node_id": "C_kwDOUDQ1jdoAKGZlNjk5ZTU2YTE5YWI1MzRlMTIzY2I1MDU5NGQzZWM2YjhhZGI4MjU",
+        "parents": [
+          {
+            "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+            "sha": "b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73"
+          }
+        ],
+        "sha": "fe699e56a19ab534e123cb50594d3ec6b8adb825",
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825"
+      },
+      {
+        "author": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-27T22:32:28Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-27T22:32:28Z",
+            "email": "abvhiael@live.ca",
+            "name": "abvhiael crowley"
+          },
+          "message": "HZ-R03: preserve frozen derivative masks and independent training and verified persona authority",
+          "tree": {
+            "sha": "f2208d1068b23708914303d7abf18c6e58b842f2",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/f2208d1068b23708914303d7abf18c6e58b842f2"
+          },
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+          "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+          "followers_url": "https://api.github.com/users/abvhiael/followers",
+          "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/abvhiael",
+          "id": 15491889,
+          "login": "abvhiael",
+          "node_id": "MDQ6VXNlcjE1NDkxODg5",
+          "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+          "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+          "repos_url": "https://api.github.com/users/abvhiael/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/abvhiael",
+          "user_view_type": "public"
+        },
+        "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "node_id": "C_kwDOUDQ1jdoAKDcyZTQ1ZjBkNTZiYzU2ZDVjMzVlOWEwZTlkNzcwZTk4ZWY3N2Y3MmI",
+        "parents": [
+          {
+            "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/fe699e56a19ab534e123cb50594d3ec6b8adb825",
+            "sha": "fe699e56a19ab534e123cb50594d3ec6b8adb825",
+            "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/fe699e56a19ab534e123cb50594d3ec6b8adb825"
+          }
+        ],
+        "sha": "72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+      }
+    ],
+    "diff_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/b227ff40b3a39e2dba6f3a91949f979a706cdb73...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b.diff",
+    "files": [
+      {
+        "additions": 1,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fcatalog%2FCatalogRegistry420.sol",
+        "changes": 2,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Fsrc%2Fcreative%2Fcatalog%2FCatalogRegistry420.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 1,
+        "filename": "contracts/src/creative/catalog/CatalogRegistry420.sol",
+        "patch": "@@ -145,7 +145,7 @@ contract CatalogRegistry420 {\n             }\n         }\n         delete _trackPresent[releaseId][recordingRaw];\n-        delete distributionLicense[releaseId][recordingRaw];\n+        distributionLicense[releaseId][recordingRaw] = LicenseId.wrap(0);\n         release_.updatedAt = uint64(block.timestamp);\n         emit ReleaseTrackRemoved(releaseId, recordingRaw);\n     }",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fcatalog%2FCatalogRegistry420.sol",
+        "sha": "ee694f896b10246f1685d9651c2cb8f2cd39fb82",
+        "status": "modified"
+      },
+      {
+        "additions": 5,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol",
+        "changes": 7,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 2,
+        "filename": "contracts/src/creative/music/RecordingRegistry420.sol",
+        "patch": "@@ -115,8 +115,11 @@ contract RecordingRegistry420 is CreativeEvents420 {\n             if (!allowed) revert CreativeErrors420.MissingAuthorization();\n         }\n \n-        if (!_requiresAuthorization(recording_.recordingClass) && LicenseId.unwrap(sourceLicenseId) != 0) {\n-            revert CreativeErrors420.InvalidSource();\n+        if (!_requiresAuthorization(recording_.recordingClass)) {\n+            if (LicenseId.unwrap(sourceLicenseId) != 0) revert CreativeErrors420.InvalidSource();\n+            if (CreatorId.unwrap(works.registrantProfileOf(recording_.workId)) != CreatorId.unwrap(recording_.registrantProfileId) ||\n+                IRecordingRights420(rightsRegistry).currentShare(CreativeAssetKeys420.key(CreativeAssetType.WORK, WorkId.unwrap(recording_.workId)),\n+                    CreatorId.unwrap(recording_.registrantProfileId)) == 0) revert CreativeErrors420.MissingAuthorization();\n         }\n         activationLicense[id] = sourceLicenseId;\n         emit RecordingAuthorizationBound(id, LicenseId.unwrap(sourceLicenseId), recording_.authorizationManifestHash);",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Fmusic%2FRecordingRegistry420.sol",
+        "sha": "940a96c2dfa9986d291a199cb313a5f9b5002049",
+        "status": "modified"
+      },
+      {
+        "additions": 39,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol",
+        "changes": 44,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 5,
+        "filename": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+        "patch": "@@ -48,9 +48,14 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n         uint64 effectiveAt;\n         uint64 expiresAt;\n         bool revoked;\n+        bytes32 subjectIdentityCommitment;\n     }\n     uint256 private _nextConsentId = 1;\n     mapping(uint256 => ScopedConsent) private _consents;\n+    mapping(uint256 => bytes32) public consentSubjectIdentity;\n+    mapping(bytes32 => uint256) public consentSubjectProfile;\n+    event ConsentSubjectBound(uint256 indexed subject, bytes32 indexed identityCommitment);\n+    event ConsentSubjectUnbound(uint256 indexed subject, bytes32 indexed identityCommitment);\n     event ScopedConsentGranted(uint256 indexed consentId, uint256 indexed subject, uint256 indexed grantee, ConsentPurpose purpose, bytes32 scopeCommitment);\n     event ScopedConsentRevoked(uint256 indexed consentId);\n     struct AuthorizationPolicy {\n@@ -171,7 +176,9 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n     }\n \n     // Training and transformation are independent authority namespaces.\n-    function permitsTraining(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {\n+    // Informational Creative declaration only; AIModelRegistry remains the independent\n+    // authority for training grants, model versions and actual training authorization.\n+    function hasCreativeTrainingDeclaration(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {\n         CreatorId controller = _controller(assetType, assetId);\n         if (requiredTrainingMask == 0 || !creatorProfiles.isActive(controller) || !_controllerHasRights(assetType, assetId, controller)) return false;\n         bytes32 key = CreativeAssetKeys420.key(assetType, assetId);\n@@ -181,17 +188,43 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n             (p.trainingPermissionMask & requiredTrainingMask) == requiredTrainingMask;\n     }\n \n+    /// @notice Bind a verified subject to a Creator profile under the existing governed authority.\n+    /// @dev The commitment refers to independently verified canonical identity/consent evidence;\n+    /// self-created Creator profile metadata alone cannot establish performer/persona identity.\n+    function bindConsentSubject(CreatorId subject, bytes32 identityCommitment) external {\n+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();\n+        uint256 id = CreatorId.unwrap(subject);\n+        if (!creatorProfiles.isActive(subject) || identityCommitment == bytes32(0)) revert CreativeErrors420.InvalidId();\n+        if (consentSubjectIdentity[id] != bytes32(0) || consentSubjectProfile[identityCommitment] != 0) revert CreativeErrors420.AlreadyExists();\n+        consentSubjectIdentity[id] = identityCommitment;\n+        consentSubjectProfile[identityCommitment] = id;\n+        emit ConsentSubjectBound(id, identityCommitment);\n+    }\n+\n+    function unbindConsentSubject(CreatorId subject) external {\n+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();\n+        uint256 id = CreatorId.unwrap(subject);\n+        bytes32 commitment = consentSubjectIdentity[id];\n+        if (commitment == bytes32(0)) revert CreativeErrors420.NotFound();\n+        // Keep the historical commitment reserved. A revoked identity binding cannot resurrect prior consent.\n+        delete consentSubjectIdentity[id];\n+        emit ConsentSubjectUnbound(id, commitment);\n+    }\n+\n     /// @notice A subject grants a single exact scope, to an exact creator, for one purpose.\n     /// @dev Scope commitments must include the canonical request/resource/provider identity;\n     /// public data is a commitment only, never audio, private identity data or credentials.\n     function grantScopedConsent(CreatorId subject, CreatorId grantee, ConsentPurpose purpose, bytes32 scopeCommitment,\n         bytes32 termsHash, uint64 effectiveAt, uint64 expiresAt) external returns (uint256 consentId) {\n         if (!creatorProfiles.isAuthorized(subject, msg.sender)) revert CreativeErrors420.Unauthorized();\n+        if (purpose == ConsentPurpose.AI_TRAINING) revert CreativeErrors420.InvalidPermissionMask();\n+        bytes32 identity = consentSubjectIdentity[CreatorId.unwrap(subject)];\n+        if (purpose == ConsentPurpose.VOICE_PERSONA && identity == bytes32(0)) revert CreativeErrors420.MissingAuthorization();\n         uint64 start = effectiveAt == 0 ? uint64(block.timestamp) : effectiveAt;\n         if (!creatorProfiles.isActive(grantee) || scopeCommitment == bytes32(0) || termsHash == bytes32(0) ||\n             expiresAt <= start || expiresAt <= block.timestamp) revert CreativeErrors420.InvalidId();\n         consentId = _nextConsentId++;\n-        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false);\n+        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false, identity);\n         emit ScopedConsentGranted(consentId, CreatorId.unwrap(subject), CreatorId.unwrap(grantee), purpose, scopeCommitment);\n     }\n \n@@ -210,7 +243,8 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n     function hasScopedConsent(uint256 consentId, CreatorId subject, CreatorId grantee, ConsentPurpose purpose,\n         bytes32 scopeCommitment) external view returns (bool) {\n         ScopedConsent storage c = _consents[consentId];\n-        return consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&\n+        return purpose != ConsentPurpose.AI_TRAINING && consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&\n+            (purpose != ConsentPurpose.VOICE_PERSONA || (c.subjectIdentityCommitment != bytes32(0) && c.subjectIdentityCommitment == consentSubjectIdentity[CreatorId.unwrap(subject)])) &&\n             CreatorId.unwrap(c.subject) == CreatorId.unwrap(subject) && CreatorId.unwrap(c.grantee) == CreatorId.unwrap(grantee) &&\n             c.purpose == purpose && c.scopeCommitment == scopeCommitment &&\n             block.timestamp >= c.effectiveAt && block.timestamp < c.expiresAt &&\n@@ -268,13 +302,13 @@ contract AuthorizationRegistry420 is CreativeEvents420 {\n         }\n         if (derivativeClass == RecordingClass.SAMPLE_DERIVATIVE) {\n             return (\n-                CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE,\n+                CreativePermissions420.COMMERCIALIZE,\n                 CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE\n             );\n         }\n         if (derivativeClass == RecordingClass.AI_DERIVATIVE) {\n             return (\n-                CreativePermissions420.AI_TRANSFORM | CreativePermissions420.COMMERCIALIZE,\n+                CreativePermissions420.COMMERCIALIZE,\n                 CreativePermissions420.AI_TRANSFORM | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE\n             );\n         }",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Fsrc%2Fcreative%2Frights%2FAuthorizationRegistry420.sol",
+        "sha": "5d92befb85819f9ebcc2e5a6dfd4871acb8a76d0",
+        "status": "modified"
+      },
+      {
+        "additions": 19,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol",
+        "changes": 21,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 2,
+        "filename": "contracts/test/CreativeKernelAcceptance420.t.sol",
+        "patch": "@@ -334,11 +334,11 @@ contract CreativeKernelAcceptance420Test {\n         vm.prank(ALICE);\n         auth.setPolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original), PolicyPreset.CUSTOM,\n             CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE, CreativePermissions420.AI_TRANSFORM, 0, 0, keccak256(\"training-only\"));\n-        require(auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"training not available\");\n+        require(auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"training not available\");\n         require(!auth.canCreateDerivative(remixerId, workId, original, RecordingClass.AI_DERIVATIVE, LicenseId.wrap(0)), \"training reused as transformation\");\n         vm.prank(ALICE);\n         auth.revokePolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original));\n-        require(!auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"revoked training\");\n+        require(!auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), \"revoked training\");\n     }\n \n     function testDistributionRequiresOwnerOrSpecificLiveLicense() public {\n@@ -360,6 +360,18 @@ contract CreativeKernelAcceptance420Test {\n     function testScopedVoiceConsentCannotBeReusedForDifferentActorPurposeOrRequest() public {\n         bytes32 scope = keccak256(\"canonical-request-A\");\n         uint64 expiry = uint64(block.timestamp + 100);\n+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);\n+        vm.prank(ALICE);\n+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n+            scope, keccak256(\"consent-terms\"), 0, expiry);\n+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);\n+        vm.prank(ALICE);\n+        auth.bindConsentSubject(aliceId, keccak256(\"verified-performer\"));\n+        auth.bindConsentSubject(aliceId, keccak256(\"verified-performer\"));\n+        vm.expectRevert(CreativeErrors420.InvalidPermissionMask.selector);\n+        vm.prank(ALICE);\n+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING,\n+            scope, keccak256(\"training\"), 0, expiry);\n         vm.prank(ALICE);\n         uint256 id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n             scope, keccak256(\"consent-terms\"), 0, expiry);\n@@ -374,6 +386,11 @@ contract CreativeKernelAcceptance420Test {\n         auth.revokeScopedConsent(id);\n         require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), \"revoked consent\");\n         vm.prank(ALICE);\n+        uint256 second = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,\n+            scope, keccak256(\"consent-terms-2\"), 0, expiry);\n+        auth.unbindConsentSubject(aliceId);\n+        require(!auth.hasScopedConsent(second, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), \"identity revocation bypass\");\n+        vm.prank(ALICE);\n         id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO,\n             scope, keccak256(\"reference-terms\"), 0, expiry);\n         vm.warp(expiry);",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/contracts%2Ftest%2FCreativeKernelAcceptance420.t.sol",
+        "sha": "3e60959ffb0eb6a80af0af21e69391894cf0d031",
+        "status": "modified"
+      },
+      {
+        "additions": 4,
+        "blob_url": "https://github.com/abvhiael/420-integrated-v0.1/blob/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/docs%2Faudit%2F420hz-r03%2FREADME.md",
+        "changes": 4,
+        "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/docs%2Faudit%2F420hz-r03%2FREADME.md?ref=72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "deletions": 0,
+        "filename": "docs/audit/420hz-r03/README.md",
+        "patch": "@@ -3,3 +3,7 @@\n Implementation based on c3ed70cfe979e98974b012dbd93199df3cb02801. Source qualification pending. Additive rights/authorization API changes preserve existing ABI signatures and the original Decision #10 fixture. Rights transitions, authorization validity, source lineage, distribution admission and publication-time revalidation are enforced at the actual contract boundary. Explicit existing license grants survive offer withdrawal; governed termination or surrender disables subsequent use. Reference audio must bind source, storage, actor, purpose and current canonical proof; training cannot be used as transformation authority. Production publication must use a canonical kernel and matching provenance, artifact and license commitments.\n \n No live network binding or full service integration is claimed. The downstream playback entitlement and ongoing release visibility integration must be checked against the HZ-R04 scope; canonical deployment and durable service adapters remain release-gated. New policy checks do not prove authorship of external content or allocate new governance powers outside existing controller and timelock roles.\n+\n+## Frozen authority reconciliation\n+\n+The five existing derivative permission masks remain exactly as defined in HZ-GCA-1.6; source lineage and active grants are independently revalidated. Creative training-mask lookup is explicitly an informational declaration, not an AIModelRegistry training authorization. Scoped consent rejects AI-training grants; model training remains under 420AI. Voice/persona use requires an independently verified identity commitment bound by existing governance before a subject can grant exact, time-bounded creator/purpose/request consent. No canonical production subject binding is asserted; unbound identity fails closed, and unbinding prevents reuse of historical grants. Consent commitments do not contain raw voice recordings or identity plaintext.",
+        "raw_url": "https://github.com/abvhiael/420-integrated-v0.1/raw/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b/docs%2Faudit%2F420hz-r03%2FREADME.md",
+        "sha": "a98265895df8ce23de182738ac802a0c2fe5a406",
+        "status": "modified"
+      }
+    ],
+    "html_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/b227ff40b3a39e2dba6f3a91949f979a706cdb73...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+    "merge_base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-27T22:27:24Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-27T22:27:24Z",
+          "email": "abvhiael@live.ca",
+          "name": "abvhiael crowley"
+        },
+        "message": "HZ-R03: canonical scoped consent grants and rights-controller entitlement checks",
+        "tree": {
+          "sha": "27c5560fc8a194922eb9fcfc5d6668884067b14f",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees/27c5560fc8a194922eb9fcfc5d6668884067b14f"
+        },
+        "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+        "verification": {
+          "payload": null,
+          "reason": "unsigned",
+          "signature": null,
+          "verified": false,
+          "verified_at": null
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/abvhiael",
+        "id": 15491889,
+        "login": "abvhiael",
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/abvhiael",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+      "node_id": "C_kwDOUDQ1jdoAKGIyMjdmZjQwYjNhMzllMmRiYTZmM2E5MTk0OWY5NzlhNzA2Y2RiNzM",
+      "parents": [
+        {
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/commit/bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463",
+          "sha": "bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463",
+          "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/bfc3e3bb5c0c5e6d4fe4b49d30021549e3fc8463"
+        }
+      ],
+      "sha": "b227ff40b3a39e2dba6f3a91949f979a706cdb73",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits/b227ff40b3a39e2dba6f3a91949f979a706cdb73"
+    },
+    "patch_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/b227ff40b3a39e2dba6f3a91949f979a706cdb73...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b.patch",
+    "permalink_url": "https://github.com/abvhiael/420-integrated-v0.1/compare/abvhiael:b227ff4...abvhiael:72e45f0",
+    "status": "ahead",
+    "total_commits": 2,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/compare/b227ff40b3a39e2dba6f3a91949f979a706cdb73...72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+  }
+}

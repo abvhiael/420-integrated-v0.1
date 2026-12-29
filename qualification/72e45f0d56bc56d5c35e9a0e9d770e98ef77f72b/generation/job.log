@@ -1,0 +1,766 @@
+﻿2026-12-27T22:28:22.3193271Z Current runner version: '2.338.2'
+2026-12-27T22:28:22.3214165Z ##[group]Runner Image Provisioner
+2026-12-27T22:28:22.3214920Z Hosted Compute Agent
+2026-12-27T22:28:22.3215439Z Version: 20261111.635
+2026-12-27T22:28:22.3215978Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T22:28:22.3216662Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T22:28:22.3217263Z Worker ID: {e0cc248f-0771-4bbd-9718-cbc6cdf20b6d}
+2026-12-27T22:28:22.3217832Z Region: eastus2
+2026-12-27T22:28:22.3218368Z Cloud: Azure
+2026-12-27T22:28:22.3218838Z ##[endgroup]
+2026-12-27T22:28:22.3220082Z ##[group]Operating System
+2026-12-27T22:28:22.3220605Z Ubuntu
+2026-12-27T22:28:22.3221037Z 24.04.5
+2026-12-27T22:28:22.3221538Z LTS
+2026-12-27T22:28:22.3222254Z ##[endgroup]
+2026-12-27T22:28:22.3222784Z ##[group]Runner Image
+2026-12-27T22:28:22.3223304Z Image: ubuntu-24.04
+2026-12-27T22:28:22.3223785Z Version: 20261129.29.1
+2026-12-27T22:28:22.3224897Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T22:28:22.3226516Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T22:28:22.3227342Z ##[endgroup]
+2026-12-27T22:28:22.3228309Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T22:28:22.3230287Z Contents: read
+2026-12-27T22:28:22.3230948Z Metadata: read
+2026-12-27T22:28:22.3231545Z ##[endgroup]
+2026-12-27T22:28:22.3233863Z Secret source: Actions
+2026-12-27T22:28:22.3234705Z Cache mode: write
+2026-12-27T22:28:22.3235474Z Prepare workflow directory
+2026-12-27T22:28:22.3548506Z Prepare all required actions
+2026-12-27T22:28:22.3603826Z Getting action download info
+2026-12-27T22:28:22.6576153Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-27T22:28:22.9367290Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-27T22:28:23.1196245Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-27T22:28:23.3540976Z Complete job name: generation-consent
+2026-12-27T22:28:23.4224131Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-27T22:28:23.4224941Z with:
+2026-12-27T22:28:23.4225326Z   ref: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:23.4225800Z   fetch-depth: 1
+2026-12-27T22:28:23.4226166Z   persist-credentials: false
+2026-12-27T22:28:23.4226583Z   sparse-checkout: hz/generate
+
+2026-12-27T22:28:23.4227080Z   repository: abvhiael/420-integrated-v0.1
+2026-12-27T22:28:23.4230365Z   token: ***
+2026-12-27T22:28:23.4230719Z   ssh-strict: true
+2026-12-27T22:28:23.4231089Z   ssh-user: git
+2026-12-27T22:28:23.4231428Z   clean: true
+2026-12-27T22:28:23.4231916Z   sparse-checkout-cone-mode: true
+2026-12-27T22:28:23.4232337Z   fetch-tags: false
+2026-12-27T22:28:23.4232693Z   show-progress: true
+2026-12-27T22:28:23.4233048Z   lfs: false
+2026-12-27T22:28:23.4233377Z   submodules: false
+2026-12-27T22:28:23.4233757Z   set-safe-directory: true
+2026-12-27T22:28:23.4234155Z   allow-unsafe-pr-checkout: false
+2026-12-27T22:28:23.4234774Z env:
+2026-12-27T22:28:23.4235332Z   CANDIDATE: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:23.4236085Z ##[endgroup]
+2026-12-27T22:28:26.3961409Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-27T22:28:26.3962812Z ##[group]Getting Git version info
+2026-12-27T22:28:26.3963224Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-27T22:28:26.3963795Z [command]/usr/bin/git version
+2026-12-27T22:28:26.5307170Z git version 2.56.1
+2026-12-27T22:28:26.5327881Z ##[endgroup]
+2026-12-27T22:28:26.5334937Z Temporarily overriding HOME='/home/runner/work/_temp/66ec2c41-7f91-4f47-9142-005a934c067a' before making global git config changes
+2026-12-27T22:28:26.5335935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T22:28:26.5339713Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-27T22:28:26.5586234Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-27T22:28:26.5588610Z ##[group]Determining repository object format
+2026-12-27T22:28:26.5589945Z ##[endgroup]
+2026-12-27T22:28:26.5590353Z ##[group]Initializing the repository
+2026-12-27T22:28:26.5593942Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-27T22:28:26.6245640Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T22:28:26.6246341Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T22:28:26.6246787Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T22:28:26.6247168Z hint: call:
+2026-12-27T22:28:26.6247376Z hint:
+2026-12-27T22:28:26.6247691Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T22:28:26.6248007Z hint:
+2026-12-27T22:28:26.6248517Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T22:28:26.6249221Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T22:28:26.6249750Z hint:
+2026-12-27T22:28:26.6249959Z hint: 	git branch -m <name>
+2026-12-27T22:28:26.6250187Z hint:
+2026-12-27T22:28:26.6250494Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T22:28:26.6334023Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-27T22:28:26.6343051Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-27T22:28:26.6545623Z ##[endgroup]
+2026-12-27T22:28:26.6546128Z ##[group]Disabling automatic garbage collection
+2026-12-27T22:28:26.6548048Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T22:28:26.6584897Z ##[endgroup]
+2026-12-27T22:28:26.6585487Z ##[group]Setting up auth
+2026-12-27T22:28:26.6585882Z Removing SSH command configuration
+2026-12-27T22:28:26.6589599Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T22:28:26.6629014Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T22:28:26.8905117Z Removing HTTP extra header
+2026-12-27T22:28:26.8910160Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T22:28:26.8949325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T22:28:26.9161016Z Removing includeIf entries pointing to credentials config files
+2026-12-27T22:28:26.9169162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T22:28:26.9207426Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T22:28:26.9428593Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T22:28:26.9471001Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:26.9508516Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:26.9545754Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:26.9582452Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:26.9618712Z ##[endgroup]
+2026-12-27T22:28:26.9619102Z ##[group]Fetching the repository
+2026-12-27T22:28:26.9624312Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:27.3584096Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-27T22:28:27.3584965Z  * branch            b227ff40b3a39e2dba6f3a91949f979a706cdb73 -> FETCH_HEAD
+2026-12-27T22:28:27.3592080Z [command]/usr/bin/git rev-parse --verify --quiet b227ff40b3a39e2dba6f3a91949f979a706cdb73^{object}
+2026-12-27T22:28:27.3626296Z b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:27.3632323Z ##[endgroup]
+2026-12-27T22:28:27.3632837Z ##[group]Determining the checkout info
+2026-12-27T22:28:27.3633428Z ##[endgroup]
+2026-12-27T22:28:27.3634039Z ##[group]Setting up sparse checkout
+2026-12-27T22:28:27.3634446Z [command]/usr/bin/git sparse-checkout set hz/generate
+2026-12-27T22:28:27.3778153Z ##[endgroup]
+2026-12-27T22:28:27.3778526Z ##[group]Checking out the ref
+2026-12-27T22:28:27.3782401Z [command]/usr/bin/git checkout --progress --force b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:27.6921424Z Note: switching to 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'.
+2026-12-27T22:28:27.6922007Z 
+2026-12-27T22:28:27.6922308Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T22:28:27.6922733Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T22:28:27.6923848Z state without impacting any branches by switching back to a branch.
+2026-12-27T22:28:27.6924066Z 
+2026-12-27T22:28:27.6924319Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T22:28:27.6924682Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T22:28:27.6924959Z 
+2026-12-27T22:28:27.6925060Z   git switch -c <new-branch-name>
+2026-12-27T22:28:27.6925204Z 
+2026-12-27T22:28:27.6925695Z Or undo this operation with:
+2026-12-27T22:28:27.6925851Z 
+2026-12-27T22:28:27.6925924Z   git switch -
+2026-12-27T22:28:27.6926055Z 
+2026-12-27T22:28:27.6926227Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T22:28:27.6926481Z 
+2026-12-27T22:28:27.6926748Z HEAD is now at b227ff4 HZ-R03: canonical scoped consent grants and rights-controller entitlement checks
+2026-12-27T22:28:27.6974223Z ##[endgroup]
+2026-12-27T22:28:27.7024284Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T22:28:27.7056587Z b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:27.7064062Z ##[group]Removing auth
+2026-12-27T22:28:27.7064391Z Removing SSH command configuration
+2026-12-27T22:28:27.7067056Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T22:28:27.7103364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T22:28:27.7380072Z Removing HTTP extra header
+2026-12-27T22:28:27.7383497Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T22:28:27.7422467Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T22:28:27.7661973Z Removing includeIf entries pointing to credentials config files
+2026-12-27T22:28:27.7668085Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T22:28:27.7704049Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-27T22:28:27.7704942Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-27T22:28:27.7706054Z includeif.gitdir:/github/workspace/.git.path
+2026-12-27T22:28:27.7706452Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T22:28:27.7712057Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-27T22:28:27.7742576Z /home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:27.7751294Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-af37ed1c\-2e02\-45b7\-93d4\-0106a48d0e42\.config
+2026-12-27T22:28:27.7796661Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-27T22:28:27.7826373Z /home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:27.7838999Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-af37ed1c\-2e02\-45b7\-93d4\-0106a48d0e42\.config
+2026-12-27T22:28:27.7877187Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-27T22:28:27.7909026Z /github/runner_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:27.7916556Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-af37ed1c\-2e02\-45b7\-93d4\-0106a48d0e42\.config
+2026-12-27T22:28:27.7954120Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T22:28:27.7983939Z /github/runner_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config
+2026-12-27T22:28:27.7990240Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-af37ed1c\-2e02\-45b7\-93d4\-0106a48d0e42\.config
+2026-12-27T22:28:27.8029246Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T22:28:27.8263123Z Removing credentials config '/home/runner/work/_temp/git-credentials-af37ed1c-2e02-45b7-93d4-0106a48d0e42.config'
+2026-12-27T22:28:27.8271185Z ##[endgroup]
+2026-12-27T22:28:27.8551329Z ##[group]Run actions/setup-node@v4
+2026-12-27T22:28:27.8551589Z with:
+2026-12-27T22:28:27.8552051Z   node-version: 22
+2026-12-27T22:28:27.8552279Z   always-auth: false
+2026-12-27T22:28:27.8552456Z   check-latest: false
+2026-12-27T22:28:27.8554657Z   token: ***
+2026-12-27T22:28:27.8554829Z env:
+2026-12-27T22:28:27.8555023Z   CANDIDATE: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:27.8555272Z ##[endgroup]
+2026-12-27T22:28:28.0508933Z (node:2180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T22:28:28.0509737Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T22:28:28.0512275Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-27T22:28:28.0520985Z ##[group]Environment details
+2026-12-27T22:28:31.8316801Z node: v22.23.5
+2026-12-27T22:28:31.8317140Z npm: 10.9.9
+2026-12-27T22:28:31.8317365Z yarn: 1.22.22
+2026-12-27T22:28:31.8317911Z ##[endgroup]
+2026-12-27T22:28:31.8447965Z ##[group]Run set -euo pipefail
+2026-12-27T22:28:31.8448253Z [36;1mset -euo pipefail[0m
+2026-12-27T22:28:31.8448509Z [36;1mtest "$(git rev-parse HEAD)" = "$CANDIDATE"[0m
+2026-12-27T22:28:31.8448781Z [36;1mmkdir -p /tmp/hz-r03-generation[0m
+2026-12-27T22:28:31.8449069Z [36;1mprintf '%s\n' "$CANDIDATE" > /tmp/hz-r03-generation/SOURCE[0m
+2026-12-27T22:28:31.8449395Z [36;1mnode --version > /tmp/hz-r03-generation/NODE[0m
+2026-12-27T22:28:31.8449693Z [36;1mnpm run check 2>&1 | tee /tmp/hz-r03-generation/syntax.log[0m
+2026-12-27T22:28:31.8450716Z [36;1mnode --test test/generation-job.test.js test/compute-adapter.test.js test/provenance.test.js test/project-workspace.test.js test/register-publish.test.js test/milestone-integration.test.js test/production-security.test.js test/production-surfaces.test.js test/rights-consent.test.js 2>&1 | tee /tmp/hz-r03-generation/tests.log[0m
+2026-12-27T22:28:31.8574732Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T22:28:31.8575051Z env:
+2026-12-27T22:28:31.8575254Z   CANDIDATE: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:31.8575497Z ##[endgroup]
+2026-12-27T22:28:32.0911795Z 
+2026-12-27T22:28:32.0916693Z > @420integrated/hz-generation@0.1.0 check
+2026-12-27T22:28:32.0918856Z > node --check src/errors.js && node --check src/schema.js && node --check src/provider.js && node --check src/jobs.js && node --check src/compute-adapter.js && node --check src/provenance.js && node --check src/project-workspace.js && node --check src/register-publish.js && node --check src/community.js && node --check src/charts.js && node --check src/awards.js && node --check src/award-voting.js && node --check src/award-prizes.js && node --check src/cross-service.js && node --check src/security-gate.js && node --check src/production-security.js && node --check src/production-surfaces.js && node --check src/index.js
+2026-12-27T22:28:32.0920384Z 
+2026-12-27T22:28:32.5606603Z TAP version 13
+2026-12-27T22:28:32.6361192Z # Subtest: capacity-aware selection prefers lower price before reputation and SLA
+2026-12-27T22:28:32.6385882Z ok 1 - capacity-aware selection prefers lower price before reputation and SLA
+2026-12-27T22:28:32.6386563Z   ---
+2026-12-27T22:28:32.6387009Z   duration_ms: 2.040106
+2026-12-27T22:28:32.6387393Z   type: 'test'
+2026-12-27T22:28:32.6387723Z   ...
+2026-12-27T22:28:32.6388281Z # Subtest: capacity-aware selection rejects unavailable and over-budget workers
+2026-12-27T22:28:32.6389207Z ok 2 - capacity-aware selection rejects unavailable and over-budget workers
+2026-12-27T22:28:32.6389795Z   ---
+2026-12-27T22:28:32.6390081Z   duration_ms: 0.653075
+2026-12-27T22:28:32.6390458Z   type: 'test'
+2026-12-27T22:28:32.6390726Z   ...
+2026-12-27T22:28:32.6391262Z # Subtest: reputation and SLA are non-authoritative tie breakers only
+2026-12-27T22:28:32.6392171Z ok 3 - reputation and SLA are non-authoritative tie breakers only
+2026-12-27T22:28:32.6392651Z   ---
+2026-12-27T22:28:32.6392916Z   duration_ms: 0.374685
+2026-12-27T22:28:32.6393218Z   type: 'test'
+2026-12-27T22:28:32.6393472Z   ...
+2026-12-27T22:28:32.6394065Z # Subtest: development adapter uses the same GenerationJobManager lifecycle end to end
+2026-12-27T22:28:32.6422608Z ok 4 - development adapter uses the same GenerationJobManager lifecycle end to end
+2026-12-27T22:28:32.6437553Z   ---
+2026-12-27T22:28:32.6452422Z   duration_ms: 7.169589
+2026-12-27T22:28:32.6452907Z   type: 'test'
+2026-12-27T22:28:32.6453511Z   ...
+2026-12-27T22:28:32.6454328Z # Subtest: submission requires an unsigned authorization plan before canonical submission
+2026-12-27T22:28:32.6455415Z ok 5 - submission requires an unsigned authorization plan before canonical submission
+2026-12-27T22:28:32.6456091Z   ---
+2026-12-27T22:28:32.6456490Z   duration_ms: 1.641024
+2026-12-27T22:28:32.6456985Z   type: 'test'
+2026-12-27T22:28:32.6457381Z   ...
+2026-12-27T22:28:32.6457986Z # Subtest: missing authorization fails before Compute submission
+2026-12-27T22:28:32.6459124Z ok 6 - missing authorization fails before Compute submission
+2026-12-27T22:28:32.6459708Z   ---
+2026-12-27T22:28:32.6460096Z   duration_ms: 1.600033
+2026-12-27T22:28:32.6460516Z   type: 'test'
+2026-12-27T22:28:32.6460979Z   ...
+2026-12-27T22:28:32.6461552Z # Subtest: repeated submit remains one canonical Compute job
+2026-12-27T22:28:32.6462428Z ok 7 - repeated submit remains one canonical Compute job
+2026-12-27T22:28:32.6462974Z   ---
+2026-12-27T22:28:32.6463361Z   duration_ms: 1.477217
+2026-12-27T22:28:32.6463797Z   type: 'test'
+2026-12-27T22:28:32.6464230Z   ...
+2026-12-27T22:28:32.6464847Z # Subtest: canonical assignment or accepted-price drift fails closed
+2026-12-27T22:28:32.6465991Z ok 8 - canonical assignment or accepted-price drift fails closed
+2026-12-27T22:28:32.6466580Z   ---
+2026-12-27T22:28:32.6466978Z   duration_ms: 1.738541
+2026-12-27T22:28:32.6467398Z   type: 'test'
+2026-12-27T22:28:32.6467785Z   ...
+2026-12-27T22:28:32.6468416Z # Subtest: positive verification is required before application success
+2026-12-27T22:28:32.6469264Z ok 9 - positive verification is required before application success
+2026-12-27T22:28:32.6469858Z   ---
+2026-12-27T22:28:32.6470241Z   duration_ms: 2.316953
+2026-12-27T22:28:32.6470658Z   type: 'test'
+2026-12-27T22:28:32.6471040Z   ...
+2026-12-27T22:28:32.6471887Z # Subtest: cancellation is authorized and exposes refund reference without claiming payment
+2026-12-27T22:28:32.6472956Z ok 10 - cancellation is authorized and exposes refund reference without claiming payment
+2026-12-27T22:28:32.6473638Z   ---
+2026-12-27T22:28:32.6474023Z   duration_ms: 2.84559
+2026-12-27T22:28:32.6474437Z   type: 'test'
+2026-12-27T22:28:32.6474830Z   ...
+2026-12-27T22:28:32.6475511Z # Subtest: wrong chain or Compute graph fails before discovery or execution
+2026-12-27T22:28:32.6476384Z ok 11 - wrong chain or Compute graph fails before discovery or execution
+2026-12-27T22:28:32.6476995Z   ---
+2026-12-27T22:28:32.6477381Z   duration_ms: 0.416118
+2026-12-27T22:28:32.6477799Z   type: 'test'
+2026-12-27T22:28:32.6478229Z   ...
+2026-12-27T22:28:32.6479122Z # Subtest: development adapter preserves funding, verification, entitlement and settlement references separately
+2026-12-27T22:28:32.6480418Z ok 12 - development adapter preserves funding, verification, entitlement and settlement references separately
+2026-12-27T22:28:32.6481216Z   ---
+2026-12-27T22:28:32.6481598Z   duration_ms: 1.888337
+2026-12-27T22:28:32.6482151Z   type: 'test'
+2026-12-27T22:28:32.6482538Z   ...
+2026-12-27T22:28:32.6529992Z # Subtest: deterministic client request id is stable across key ordering
+2026-12-27T22:28:32.6531502Z ok 13 - deterministic client request id is stable across key ordering
+2026-12-27T22:28:32.6532449Z   ---
+2026-12-27T22:28:32.6532905Z   duration_ms: 2.078995
+2026-12-27T22:28:32.6533377Z   type: 'test'
+2026-12-27T22:28:32.6533801Z   ...
+2026-12-27T22:28:32.6534529Z # Subtest: client request id mismatch fails closed instead of accepting replay alias
+2026-12-27T22:28:32.6535522Z ok 14 - client request id mismatch fails closed instead of accepting replay alias
+2026-12-27T22:28:32.6536234Z   ---
+2026-12-27T22:28:32.6536657Z   duration_ms: 0.681387
+2026-12-27T22:28:32.6537118Z   type: 'test'
+2026-12-27T22:28:32.6537529Z   ...
+2026-12-27T22:28:32.6538340Z # Subtest: reference audio requires the explicit authorized storage path and authorization reference
+2026-12-27T22:28:32.6539532Z ok 15 - reference audio requires the explicit authorized storage path and authorization reference
+2026-12-27T22:28:32.6540291Z   ---
+2026-12-27T22:28:32.6540701Z   duration_ms: 0.273182
+2026-12-27T22:28:32.6541163Z   type: 'test'
+2026-12-27T22:28:32.6541578Z   ...
+2026-12-27T22:28:32.6542327Z # Subtest: instrumental mode rejects lyrics
+2026-12-27T22:28:32.6542951Z ok 16 - instrumental mode rejects lyrics
+2026-12-27T22:28:32.6543493Z   ---
+2026-12-27T22:28:32.6543912Z   duration_ms: 0.179781
+2026-12-27T22:28:32.6544363Z   type: 'test'
+2026-12-27T22:28:32.6544776Z   ...
+2026-12-27T22:28:32.6545510Z # Subtest: provider descriptor freezes capability, model version and capacity envelope
+2026-12-27T22:28:32.6546835Z ok 17 - provider descriptor freezes capability, model version and capacity envelope
+2026-12-27T22:28:32.6547646Z   ---
+2026-12-27T22:28:32.6548329Z   duration_ms: 1.236334
+2026-12-27T22:28:32.6549009Z   type: 'test'
+2026-12-27T22:28:32.6549514Z   ...
+2026-12-27T22:28:32.6550321Z # Subtest: provider descriptors cannot advertise unapproved reference-audio paths
+2026-12-27T22:28:32.6551556Z ok 18 - provider descriptors cannot advertise unapproved reference-audio paths
+2026-12-27T22:28:32.6552529Z   ---
+2026-12-27T22:28:32.6553008Z   duration_ms: 0.197889
+2026-12-27T22:28:32.6553816Z   type: 'test'
+2026-12-27T22:28:32.6554238Z   ...
+2026-12-27T22:28:32.6555054Z # Subtest: quoted lifecycle binds cost, capacity, provider identity and model version
+2026-12-27T22:28:32.6556073Z ok 19 - quoted lifecycle binds cost, capacity, provider identity and model version
+2026-12-27T22:28:32.6556778Z   ---
+2026-12-27T22:28:32.6557209Z   duration_ms: 2.332146
+2026-12-27T22:28:32.6557700Z   type: 'test'
+2026-12-27T22:28:32.6558164Z   ...
+2026-12-27T22:28:32.6559038Z # Subtest: full provider-neutral lifecycle reaches SUCCEEDED with mix stems lyrics timing and artwork
+2026-12-27T22:28:32.6560160Z ok 20 - full provider-neutral lifecycle reaches SUCCEEDED with mix stems lyrics timing and artwork
+2026-12-27T22:28:32.6560904Z   ---
+2026-12-27T22:28:32.6561296Z   duration_ms: 2.652248
+2026-12-27T22:28:32.6561873Z   type: 'test'
+2026-12-27T22:28:32.6562335Z   ...
+2026-12-27T22:28:32.6563103Z # Subtest: same logical create and submit are replay-safe and do not duplicate provider jobs
+2026-12-27T22:28:32.6564253Z ok 21 - same logical create and submit are replay-safe and do not duplicate provider jobs
+2026-12-27T22:28:32.6565002Z   ---
+2026-12-27T22:28:32.6565440Z   duration_ms: 1.292298
+2026-12-27T22:28:32.6565900Z   type: 'test'
+2026-12-27T22:28:32.6566305Z   ...
+2026-12-27T22:28:32.6567058Z # Subtest: transient submit failure stays quoted and can retry with the same logical binding
+2026-12-27T22:28:32.6568143Z ok 22 - transient submit failure stays quoted and can retry with the same logical binding
+2026-12-27T22:28:32.6568876Z   ---
+2026-12-27T22:28:32.6569292Z   duration_ms: 1.739142
+2026-12-27T22:28:32.6569741Z   type: 'test'
+2026-12-27T22:28:32.6570141Z   ...
+2026-12-27T22:28:32.6570877Z # Subtest: transient poll failure is retryable without resubmitting execution
+2026-12-27T22:28:32.6571953Z ok 23 - transient poll failure is retryable without resubmitting execution
+2026-12-27T22:28:32.6572784Z   ---
+2026-12-27T22:28:32.6573219Z   duration_ms: 1.719863
+2026-12-27T22:28:32.6573665Z   type: 'test'
+2026-12-27T22:28:32.6574089Z   ...
+2026-12-27T22:28:32.6574834Z # Subtest: cancellation works before and after provider submission
+2026-12-27T22:28:32.6575673Z ok 24 - cancellation works before and after provider submission
+2026-12-27T22:28:32.6576278Z   ---
+2026-12-27T22:28:32.6576697Z   duration_ms: 1.384287
+2026-12-27T22:28:32.6577144Z   type: 'test'
+2026-12-27T22:28:32.6577572Z   ...
+2026-12-27T22:28:32.6578368Z # Subtest: deadline timeout fails with provider-independent TIMEOUT without fabricating success
+2026-12-27T22:28:32.6579492Z ok 25 - deadline timeout fails with provider-independent TIMEOUT without fabricating success
+2026-12-27T22:28:32.6580203Z   ---
+2026-12-27T22:28:32.6580608Z   duration_ms: 1.144826
+2026-12-27T22:28:32.6581053Z   type: 'test'
+2026-12-27T22:28:32.6581449Z   ...
+2026-12-27T22:28:32.6582281Z # Subtest: provider capability revision drift after quote fails closed
+2026-12-27T22:28:32.6583158Z ok 26 - provider capability revision drift after quote fails closed
+2026-12-27T22:28:32.6583736Z   ---
+2026-12-27T22:28:32.6584027Z   duration_ms: 0.907859
+2026-12-27T22:28:32.6584328Z   type: 'test'
+2026-12-27T22:28:32.6584608Z   ...
+2026-12-27T22:28:32.6585101Z # Subtest: malformed output manifest fails the job rather than trusting provider success prose
+2026-12-27T22:28:32.6585806Z ok 27 - malformed output manifest fails the job rather than trusting provider success prose
+2026-12-27T22:28:32.6586257Z   ---
+2026-12-27T22:28:32.6586747Z   duration_ms: 1.333991
+2026-12-27T22:28:32.6587092Z   type: 'test'
+2026-12-27T22:28:32.6587481Z   ...
+2026-12-27T22:28:32.6587934Z # Subtest: output manifest integrity binds provider/model/job identity
+2026-12-27T22:28:32.6588466Z ok 28 - output manifest integrity binds provider/model/job identity
+2026-12-27T22:28:32.6588851Z   ---
+2026-12-27T22:28:32.6589130Z   duration_ms: 0.28571
+2026-12-27T22:28:32.6589431Z   type: 'test'
+2026-12-27T22:28:32.6589714Z   ...
+2026-12-27T22:28:32.6590228Z # Subtest: provider-independent error taxonomy is frozen and does not expose provider authority states
+2026-12-27T22:28:32.6591060Z ok 29 - provider-independent error taxonomy is frozen and does not expose provider authority states
+2026-12-27T22:28:32.6591526Z   ---
+2026-12-27T22:28:32.6592182Z   duration_ms: 0.196396
+2026-12-27T22:28:32.6592440Z   type: 'test'
+2026-12-27T22:28:32.6592677Z   ...
+2026-12-27T22:28:32.6593184Z # Subtest: canonical mode fails closed without a verifier or on forged provider result
+2026-12-27T22:28:32.6593971Z ok 30 - canonical mode fails closed without a verifier or on forged provider result
+2026-12-27T22:28:32.6594446Z   ---
+2026-12-27T22:28:32.6594673Z   duration_ms: 1.352259
+2026-12-27T22:28:32.6594938Z   type: 'test'
+2026-12-27T22:28:32.6595174Z   ...
+2026-12-27T22:28:32.6595658Z # Subtest: canonical mode accepts only positively verified provider manifests
+2026-12-27T22:28:32.6596358Z ok 31 - canonical mode accepts only positively verified provider manifests
+2026-12-27T22:28:32.6596811Z   ---
+2026-12-27T22:28:32.6596967Z   duration_ms: 0.695698
+2026-12-27T22:28:32.6597144Z   type: 'test'
+2026-12-27T22:28:32.6597296Z   ...
+2026-12-27T22:28:32.8004020Z # Subtest: M2: published source -> community -> charts; privacy, raw plays and replay cannot inflate rankings
+2026-12-27T22:28:32.8010871Z ok 32 - M2: published source -> community -> charts; privacy, raw plays and replay cannot inflate rankings
+2026-12-27T22:28:32.8032456Z   ---
+2026-12-27T22:28:32.8049533Z   duration_ms: 190.217088
+2026-12-27T22:28:32.8050077Z   type: 'test'
+2026-12-27T22:28:32.8050477Z   ...
+2026-12-27T22:28:32.8051436Z # Subtest: M3/M4: published recording -> nomination -> qualified ballot -> result/badge -> public projection with private fail-close
+2026-12-27T22:28:32.8053046Z ok 33 - M3/M4: published recording -> nomination -> qualified ballot -> result/badge -> public projection with private fail-close
+2026-12-27T22:28:32.8053845Z   ---
+2026-12-27T22:28:32.8054212Z   duration_ms: 6.504937
+2026-12-27T22:28:32.8054615Z   type: 'test'
+2026-12-27T22:28:32.8054978Z   ...
+2026-12-27T22:28:32.8121617Z # Subtest: production composition rejects absent source authorities and non-atomic stores
+2026-12-27T22:28:32.8123247Z ok 34 - production composition rejects absent source authorities and non-atomic stores
+2026-12-27T22:28:32.8123935Z   ---
+2026-12-27T22:28:32.8124314Z   duration_ms: 1.706693
+2026-12-27T22:28:32.8124743Z   type: 'test'
+2026-12-27T22:28:32.8125132Z   ...
+2026-12-27T22:28:32.8125733Z # Subtest: trusted wallet, rights, quota and replay must all pass
+2026-12-27T22:28:32.8126504Z ok 35 - trusted wallet, rights, quota and replay must all pass
+2026-12-27T22:28:32.8127051Z   ---
+2026-12-27T22:28:32.8127421Z   duration_ms: 0.408556
+2026-12-27T22:28:32.8127825Z   type: 'test'
+2026-12-27T22:28:32.8128193Z   ...
+2026-12-27T22:28:32.8128877Z # Subtest: private cross-service notification requires an authenticated recipient
+2026-12-27T22:28:32.8153993Z ok 36 - private cross-service notification requires an authenticated recipient
+2026-12-27T22:28:32.8155073Z   ---
+2026-12-27T22:28:32.8155484Z   duration_ms: 0.999517
+2026-12-27T22:28:32.8156025Z   type: 'test'
+2026-12-27T22:28:32.8156534Z   ...
+2026-12-27T22:28:32.8157180Z # Subtest: charts reject untrusted checkpoints and source-owned inflation
+2026-12-27T22:28:32.8158000Z ok 37 - charts reject untrusted checkpoints and source-owned inflation
+2026-12-27T22:28:32.8158586Z   ---
+2026-12-27T22:28:32.8158978Z   duration_ms: 0.452512
+2026-12-27T22:28:32.8159400Z   type: 'test'
+2026-12-27T22:28:32.8160029Z   ...
+2026-12-27T22:28:32.8160714Z # Subtest: production publish and voting refuse missing trusted authority adapters
+2026-12-27T22:28:32.8161852Z ok 38 - production publish and voting refuse missing trusted authority adapters
+2026-12-27T22:28:32.8162507Z   ---
+2026-12-27T22:28:32.8162894Z   duration_ms: 0.329326
+2026-12-27T22:28:32.8163328Z   type: 'test'
+2026-12-27T22:28:32.8163703Z   ...
+2026-12-27T22:28:32.8164383Z # Subtest: production Community requires independent canonical session verification
+2026-12-27T22:28:32.8165396Z ok 39 - production Community requires independent canonical session verification
+2026-12-27T22:28:32.8166303Z   ---
+2026-12-27T22:28:32.8166701Z   duration_ms: 0.950843
+2026-12-27T22:28:32.8167144Z   type: 'test'
+2026-12-27T22:28:32.8167531Z   ...
+2026-12-27T22:28:32.8168368Z # Subtest: production cross-service social projection suppresses blocked or unverified community activity
+2026-12-27T22:28:32.8169587Z ok 40 - production cross-service social projection suppresses blocked or unverified community activity
+2026-12-27T22:28:32.8170322Z   ---
+2026-12-27T22:28:32.8170711Z   duration_ms: 0.365561
+2026-12-27T22:28:32.8171138Z   type: 'test'
+2026-12-27T22:28:32.8171528Z   ...
+2026-12-27T22:28:32.8172346Z # Subtest: M4 production graph fails closed if any trust boundary is absent
+2026-12-27T22:28:32.8173669Z ok 41 - M4 production graph fails closed if any trust boundary is absent
+2026-12-27T22:28:32.8174542Z   ---
+2026-12-27T22:28:32.8175238Z   duration_ms: 2.044582
+2026-12-27T22:28:32.8175984Z   type: 'test'
+2026-12-27T22:28:32.8176383Z   ...
+2026-12-27T22:28:32.8177150Z # Subtest: M4 production graph enforces session, anti-fraud play and social suppression
+2026-12-27T22:28:32.8178159Z ok 42 - M4 production graph enforces session, anti-fraud play and social suppression
+2026-12-27T22:28:32.8184810Z   ---
+2026-12-27T22:28:32.8185250Z   duration_ms: 1.873334
+2026-12-27T22:28:32.8185692Z   type: 'test'
+2026-12-27T22:28:32.8186073Z   ...
+2026-12-27T22:28:32.8186627Z # Subtest: projects are private and never public-indexed
+2026-12-27T22:28:32.8187362Z ok 43 - projects are private and never public-indexed
+2026-12-27T22:28:32.8187917Z   ---
+2026-12-27T22:28:32.8188328Z   duration_ms: 2.038473
+2026-12-27T22:28:32.8188752Z   type: 'test'
+2026-12-27T22:28:32.8189130Z   ...
+2026-12-27T22:28:32.8189702Z # Subtest: project history is a parent-linked version tree
+2026-12-27T22:28:32.8190445Z ok 44 - project history is a parent-linked version tree
+2026-12-27T22:28:32.8190991Z   ---
+2026-12-27T22:28:32.8191367Z   duration_ms: 0.440684
+2026-12-27T22:28:32.8191977Z   type: 'test'
+2026-12-27T22:28:32.8192362Z   ...
+2026-12-27T22:28:32.8192999Z # Subtest: complete take stores artifact manifest and verifies integrity
+2026-12-27T22:28:32.8193854Z ok 45 - complete take stores artifact manifest and verifies integrity
+2026-12-27T22:28:32.8194460Z   ---
+2026-12-27T22:28:32.8194854Z   duration_ms: 1.075441
+2026-12-27T22:28:32.8195272Z   type: 'test'
+2026-12-27T22:28:32.8195669Z   ...
+2026-12-27T22:28:32.8196262Z # Subtest: favorite and selected take require complete outputs
+2026-12-27T22:28:32.8197016Z ok 46 - favorite and selected take require complete outputs
+2026-12-27T22:28:32.8197571Z   ---
+2026-12-27T22:28:32.8197952Z   duration_ms: 0.697422
+2026-12-27T22:28:32.8198371Z   type: 'test'
+2026-12-27T22:28:32.8198741Z   ...
+2026-12-27T22:28:32.8199388Z # Subtest: failed and incomplete output sets never become selectable artifacts
+2026-12-27T22:28:32.8200304Z ok 47 - failed and incomplete output sets never become selectable artifacts
+2026-12-27T22:28:32.8200896Z   ---
+2026-12-27T22:28:32.8201281Z   duration_ms: 0.973788
+2026-12-27T22:28:32.8201827Z   type: 'test'
+2026-12-27T22:28:32.8202201Z   ...
+2026-12-27T22:28:32.8202812Z # Subtest: quota exhaustion fails closed without deleting prior work
+2026-12-27T22:28:32.8203646Z ok 48 - quota exhaustion fails closed without deleting prior work
+2026-12-27T22:28:32.8204239Z   ---
+2026-12-27T22:28:32.8204614Z   duration_ms: 0.36486
+2026-12-27T22:28:32.8205217Z   type: 'test'
+2026-12-27T22:28:32.8205596Z   ...
+2026-12-27T22:28:32.8206045Z # Subtest: archive is private and bounded
+2026-12-27T22:28:32.8206633Z ok 49 - archive is private and bounded
+2026-12-27T22:28:32.8207083Z   ---
+2026-12-27T22:28:32.8207443Z   duration_ms: 1.036763
+2026-12-27T22:28:32.8207842Z   type: 'test'
+2026-12-27T22:28:32.8208213Z   ...
+2026-12-27T22:28:32.8208788Z # Subtest: archive expiry deletes and tombstones stored artifacts
+2026-12-27T22:28:32.8209535Z ok 50 - archive expiry deletes and tombstones stored artifacts
+2026-12-27T22:28:32.8210058Z   ---
+2026-12-27T22:28:32.8210784Z   duration_ms: 0.604041
+2026-12-27T22:28:32.8211187Z   type: 'test'
+2026-12-27T22:28:32.8211552Z   ...
+2026-12-27T22:28:32.8212251Z # Subtest: export is access-controlled and expires in 24 hours
+2026-12-27T22:28:32.8212966Z ok 51 - export is access-controlled and expires in 24 hours
+2026-12-27T22:28:32.8213502Z   ---
+2026-12-27T22:28:32.8213864Z   duration_ms: 0.870172
+2026-12-27T22:28:32.8214272Z   type: 'test'
+2026-12-27T22:28:32.8214661Z   ...
+2026-12-27T22:28:32.8215263Z # Subtest: delete revokes serving/indexing and blocks resurrection
+2026-12-27T22:28:32.8216054Z ok 52 - delete revokes serving/indexing and blocks resurrection
+2026-12-27T22:28:32.8216593Z   ---
+2026-12-27T22:28:32.8216979Z   duration_ms: 0.586083
+2026-12-27T22:28:32.8217393Z   type: 'test'
+2026-12-27T22:28:32.8217755Z   ...
+2026-12-27T22:28:32.8218245Z # Subtest: storage integrity tampering fails closed
+2026-12-27T22:28:32.8219311Z ok 53 - storage integrity tampering fails closed
+2026-12-27T22:28:32.8224579Z   ---
+2026-12-27T22:28:32.8225022Z   duration_ms: 0.4044
+2026-12-27T22:28:32.8225452Z   type: 'test'
+2026-12-27T22:28:32.8225828Z   ...
+2026-12-27T22:28:32.8226328Z # Subtest: failed take retention is seven days
+2026-12-27T22:28:32.8226920Z ok 54 - failed take retention is seven days
+2026-12-27T22:28:32.8227406Z   ---
+2026-12-27T22:28:32.8227788Z   duration_ms: 0.215645
+2026-12-27T22:28:32.8228220Z   type: 'test'
+2026-12-27T22:28:32.8228592Z   ...
+2026-12-27T22:28:32.8229149Z # Subtest: 365-day inactivity archives without changing privacy
+2026-12-27T22:28:32.8230516Z ok 55 - 365-day inactivity archives without changing privacy
+2026-12-27T22:28:32.8231085Z   ---
+2026-12-27T22:28:32.8231463Z   duration_ms: 0.142235
+2026-12-27T22:28:32.8232052Z   type: 'test'
+2026-12-27T22:28:32.8232434Z   ...
+2026-12-27T22:28:32.8233051Z # Subtest: storage idempotency tombstone prevents replay resurrection
+2026-12-27T22:28:32.8233911Z ok 56 - storage idempotency tombstone prevents replay resurrection
+2026-12-27T22:28:32.8234491Z   ---
+2026-12-27T22:28:32.8234884Z   duration_ms: 0.184489
+2026-12-27T22:28:32.8235290Z   type: 'test'
+2026-12-27T22:28:32.8235674Z   ...
+2026-12-27T22:28:32.8236328Z # Subtest: builds public provenance without private prompt or lyric plaintext
+2026-12-27T22:28:32.8237246Z ok 57 - builds public provenance without private prompt or lyric plaintext
+2026-12-27T22:28:32.8237893Z   ---
+2026-12-27T22:28:32.8238283Z   duration_ms: 1.919965
+2026-12-27T22:28:32.8238721Z   type: 'test'
+2026-12-27T22:28:32.8239097Z   ...
+2026-12-27T22:28:32.8291617Z # Subtest: private prompt and lyrics keys are rejected from public provenance
+2026-12-27T22:28:32.8309984Z ok 58 - private prompt and lyrics keys are rejected from public provenance
+2026-12-27T22:28:32.8321860Z   ---
+2026-12-27T22:28:32.8322306Z   duration_ms: 0.494715
+2026-12-27T22:28:32.8322754Z   type: 'test'
+2026-12-27T22:28:32.8323163Z   ...
+2026-12-27T22:28:32.8324047Z # Subtest: AI_DERIVATIVE requires source identity, canonical source authorization and transformation permission
+2026-12-27T22:28:32.8325743Z ok 59 - AI_DERIVATIVE requires source identity, canonical source authorization and transformation permission
+2026-12-27T22:28:32.8326529Z   ---
+2026-12-27T22:28:32.8326922Z   duration_ms: 0.878665
+2026-12-27T22:28:32.8327331Z   type: 'test'
+2026-12-27T22:28:32.8327704Z   ...
+2026-12-27T22:28:32.8328436Z # Subtest: training permission never substitutes for Creative transformation authorization
+2026-12-27T22:28:32.8329750Z ok 60 - training permission never substitutes for Creative transformation authorization
+2026-12-27T22:28:32.8330507Z   ---
+2026-12-27T22:28:32.8330917Z   duration_ms: 0.187263
+2026-12-27T22:28:32.8331351Z   type: 'test'
+2026-12-27T22:28:32.8331892Z   ...
+2026-12-27T22:28:32.8332588Z # Subtest: synthetic voice/persona claims require active scoped consent evidence
+2026-12-27T22:28:32.8333505Z ok 61 - synthetic voice/persona claims require active scoped consent evidence
+2026-12-27T22:28:32.8334120Z   ---
+2026-12-27T22:28:32.8334487Z   duration_ms: 0.404189
+2026-12-27T22:28:32.8335100Z   type: 'test'
+2026-12-27T22:28:32.8335467Z   ...
+2026-12-27T22:28:32.8335982Z # Subtest: expired voice consent fails closed
+2026-12-27T22:28:32.8336574Z ok 62 - expired voice consent fails closed
+2026-12-27T22:28:32.8337029Z   ---
+2026-12-27T22:28:32.8337396Z   duration_ms: 0.178469
+2026-12-27T22:28:32.8337797Z   type: 'test'
+2026-12-27T22:28:32.8338161Z   ...
+2026-12-27T22:28:32.8338940Z # Subtest: creator may publish explicit prompt/lyrics references without embedding private plaintext
+2026-12-27T22:28:32.8340067Z ok 63 - creator may publish explicit prompt/lyrics references without embedding private plaintext
+2026-12-27T22:28:32.8340780Z   ---
+2026-12-27T22:28:32.8341157Z   duration_ms: 0.879777
+2026-12-27T22:28:32.8341570Z   type: 'test'
+2026-12-27T22:28:32.8342106Z   ...
+2026-12-27T22:28:32.8342807Z # Subtest: publication finalizes exact immutable provenance version and Creative linkage
+2026-12-27T22:28:32.8343804Z ok 64 - publication finalizes exact immutable provenance version and Creative linkage
+2026-12-27T22:28:32.8344465Z   ---
+2026-12-27T22:28:32.8344845Z   duration_ms: 0.992446
+2026-12-27T22:28:32.8345256Z   type: 'test'
+2026-12-27T22:28:32.8345635Z   ...
+2026-12-27T22:28:32.8346308Z # Subtest: tampering with a published provenance snapshot fails commitment validation
+2026-12-27T22:28:32.8347273Z ok 65 - tampering with a published provenance snapshot fails commitment validation
+2026-12-27T22:28:32.8347923Z   ---
+2026-12-27T22:28:32.8348301Z   duration_ms: 0.853326
+2026-12-27T22:28:32.8348712Z   type: 'test'
+2026-12-27T22:28:32.8349076Z   ...
+2026-12-27T22:28:32.8349872Z # Subtest: SUCCEEDED generation job yields provenance bound to provider/model/request/result/artifacts
+2026-12-27T22:28:32.8350997Z ok 66 - SUCCEEDED generation job yields provenance bound to provider/model/request/result/artifacts
+2026-12-27T22:28:32.8351853Z   ---
+2026-12-27T22:28:32.8352252Z   duration_ms: 3.457162
+2026-12-27T22:28:32.8352672Z   type: 'test'
+2026-12-27T22:28:32.8353049Z   ...
+2026-12-27T22:28:32.8353620Z # Subtest: provenance cannot be created from unfinished generation
+2026-12-27T22:28:32.8354372Z ok 67 - provenance cannot be created from unfinished generation
+2026-12-27T22:28:32.8354933Z   ---
+2026-12-27T22:28:32.8355306Z   duration_ms: 0.31196
+2026-12-27T22:28:32.8355702Z   type: 'test'
+2026-12-27T22:28:32.8356079Z   ...
+2026-12-27T22:28:32.8760429Z # Subtest: complete Generate -> Work -> Recording -> Release flow publishes one release
+2026-12-27T22:28:32.8763324Z ok 68 - complete Generate -> Work -> Recording -> Release flow publishes one release
+2026-12-27T22:28:32.8763860Z   ---
+2026-12-27T22:28:32.8764122Z   duration_ms: 9.400533
+2026-12-27T22:28:32.8764419Z   type: 'test'
+2026-12-27T22:28:32.8764666Z   ...
+2026-12-27T22:28:32.8765230Z # Subtest: create-or-select Creator Profile reuses the authorized owner profile
+2026-12-27T22:28:32.8766010Z ok 69 - create-or-select Creator Profile reuses the authorized owner profile
+2026-12-27T22:28:32.8766483Z   ---
+2026-12-27T22:28:32.8766733Z   duration_ms: 1.893124
+2026-12-27T22:28:32.8767034Z   type: 'test'
+2026-12-27T22:28:32.8790848Z   ...
+2026-12-27T22:28:32.8791488Z # Subtest: rights splits require exactly 10000 bps and explicit holder acceptance
+2026-12-27T22:28:32.8793484Z ok 70 - rights splits require exactly 10000 bps and explicit holder acceptance
+2026-12-27T22:28:32.8793993Z   ---
+2026-12-27T22:28:32.8794267Z   duration_ms: 2.61331
+2026-12-27T22:28:32.8794793Z   type: 'test'
+2026-12-27T22:28:32.8795051Z   ...
+2026-12-27T22:28:32.8795645Z # Subtest: contributor credits are explicit and accepted before publication evidence closes
+2026-12-27T22:28:32.8796544Z ok 71 - contributor credits are explicit and accepted before publication evidence closes
+2026-12-27T22:28:32.8797054Z   ---
+2026-12-27T22:28:32.8797305Z   duration_ms: 2.26167
+2026-12-27T22:28:32.8797579Z   type: 'test'
+2026-12-27T22:28:32.8797816Z   ...
+2026-12-27T22:28:32.8798337Z # Subtest: AI disclosure is published without changing the generation declaration
+2026-12-27T22:28:32.8799118Z ok 72 - AI disclosure is published without changing the generation declaration
+2026-12-27T22:28:32.8799879Z   ---
+2026-12-27T22:28:32.8800131Z   duration_ms: 1.981618
+2026-12-27T22:28:32.8800464Z   type: 'test'
+2026-12-27T22:28:32.8800710Z   ...
+2026-12-27T22:28:32.8801237Z # Subtest: published generation provenance is immutable and bound to Creative IDs
+2026-12-27T22:28:32.8802272Z ok 73 - published generation provenance is immutable and bound to Creative IDs
+2026-12-27T22:28:32.8802782Z   ---
+2026-12-27T22:28:32.8803049Z   duration_ms: 2.54043
+2026-12-27T22:28:32.8803329Z   type: 'test'
+2026-12-27T22:28:32.8803574Z   ...
+2026-12-27T22:28:32.8804105Z # Subtest: derivative Recording fails closed without exact source authorization
+2026-12-27T22:28:32.8804870Z ok 74 - derivative Recording fails closed without exact source authorization
+2026-12-27T22:28:32.8805353Z   ---
+2026-12-27T22:28:32.8805612Z   duration_ms: 3.265984
+2026-12-27T22:28:32.8805894Z   type: 'test'
+2026-12-27T22:28:32.8806142Z   ...
+2026-12-27T22:28:32.8806818Z # Subtest: AI derivative requires Creative transformation permission even if another authorization exists
+2026-12-27T22:28:32.8807856Z ok 75 - AI derivative requires Creative transformation permission even if another authorization exists
+2026-12-27T22:28:32.8808453Z   ---
+2026-12-27T22:28:32.8808695Z   duration_ms: 2.815655
+2026-12-27T22:28:32.8808972Z   type: 'test'
+2026-12-27T22:28:32.8809220Z   ...
+2026-12-27T22:28:32.8809735Z # Subtest: generation success never implies registration or release success
+2026-12-27T22:28:32.8810462Z ok 76 - generation success never implies registration or release success
+2026-12-27T22:28:32.8810922Z   ---
+2026-12-27T22:28:32.8811165Z   duration_ms: 1.348282
+2026-12-27T22:28:32.8811448Z   type: 'test'
+2026-12-27T22:28:32.8811926Z   ...
+2026-12-27T22:28:32.8812511Z # Subtest: retry resumes failed publication attempt without duplicating Work or Recording
+2026-12-27T22:28:32.8813381Z ok 77 - retry resumes failed publication attempt without duplicating Work or Recording
+2026-12-27T22:28:32.8813919Z   ---
+2026-12-27T22:28:32.8814175Z   duration_ms: 1.834475
+2026-12-27T22:28:32.8814464Z   type: 'test'
+2026-12-27T22:28:32.8814724Z   ...
+2026-12-27T22:28:32.8815161Z # Subtest: replay of an already-published request is idempotent
+2026-12-27T22:28:32.8815782Z ok 78 - replay of an already-published request is idempotent
+2026-12-27T22:28:32.8816184Z   ---
+2026-12-27T22:28:32.8816437Z   duration_ms: 1.295663
+2026-12-27T22:28:32.8816711Z   type: 'test'
+2026-12-27T22:28:32.8816956Z   ...
+2026-12-27T22:28:32.8817461Z # Subtest: media/storage publication occurs only after Recording activation
+2026-12-27T22:28:32.8818187Z ok 79 - media/storage publication occurs only after Recording activation
+2026-12-27T22:28:32.8818650Z   ---
+2026-12-27T22:28:32.8818897Z   duration_ms: 0.274303
+2026-12-27T22:28:32.8819174Z   type: 'test'
+2026-12-27T22:28:32.8819426Z   ...
+2026-12-27T22:28:32.8819897Z # Subtest: Register & Publish rejects unsaved or incomplete selected takes
+2026-12-27T22:28:32.8820539Z ok 80 - Register & Publish rejects unsaved or incomplete selected takes
+2026-12-27T22:28:32.8820957Z   ---
+2026-12-27T22:28:32.8821179Z   duration_ms: 0.780537
+2026-12-27T22:28:32.8821420Z   type: 'test'
+2026-12-27T22:28:32.8821637Z   ...
+2026-12-27T22:28:32.8872176Z # Subtest: reference purpose and source must be bound
+2026-12-27T22:28:32.8872754Z ok 81 - reference purpose and source must be bound
+2026-12-27T22:28:32.8888076Z   ---
+2026-12-27T22:28:32.8888366Z   duration_ms: 1.104145
+2026-12-27T22:28:32.8888659Z   type: 'test'
+2026-12-27T22:28:32.8888928Z   ...
+2026-12-27T22:28:32.8889332Z # Subtest: production reference requires actor, proof and a live canonical grant
+2026-12-27T22:28:32.8889813Z ok 82 - production reference requires actor, proof and a live canonical grant
+2026-12-27T22:28:32.8890107Z   ---
+2026-12-27T22:28:32.8890269Z   duration_ms: 3.378073
+2026-12-27T22:28:32.8890457Z   type: 'test'
+2026-12-27T22:28:32.8890623Z   ...
+2026-12-27T22:28:32.8890912Z # Subtest: production cannot use deterministic kernel even with verifier
+2026-12-27T22:28:32.8891537Z ok 83 - production cannot use deterministic kernel even with verifier
+2026-12-27T22:28:32.8892036Z   ---
+2026-12-27T22:28:32.8892253Z   duration_ms: 0.181403
+2026-12-27T22:28:32.8892480Z   type: 'test'
+2026-12-27T22:28:32.8892639Z   ...
+2026-12-27T22:28:32.8892780Z 1..83
+2026-12-27T22:28:32.8892926Z # tests 83
+2026-12-27T22:28:32.8893075Z # suites 0
+2026-12-27T22:28:32.8893266Z # pass 83
+2026-12-27T22:28:32.8893432Z # fail 0
+2026-12-27T22:28:32.8893587Z # cancelled 0
+2026-12-27T22:28:32.8893767Z # skipped 0
+2026-12-27T22:28:32.8893916Z # todo 0
+2026-12-27T22:28:32.8894100Z # duration_ms 375.46826
+2026-12-27T22:28:32.9406054Z ##[group]Run mkdir -p /tmp/hz-r03-generation
+2026-12-27T22:28:32.9406386Z [36;1mmkdir -p /tmp/hz-r03-generation[0m
+2026-12-27T22:28:32.9406613Z [36;1mcd /tmp/hz-r03-generation[0m
+2026-12-27T22:28:32.9406954Z [36;1mfind . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-27T22:28:32.9407346Z [36;1mtest -s SHA256SUMS && sha256sum -c SHA256SUMS[0m
+2026-12-27T22:28:32.9446990Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T22:28:32.9447255Z env:
+2026-12-27T22:28:32.9447461Z   CANDIDATE: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:32.9447708Z ##[endgroup]
+2026-12-27T22:28:32.9570583Z ./NODE: OK
+2026-12-27T22:28:32.9570787Z ./SOURCE: OK
+2026-12-27T22:28:32.9570966Z ./syntax.log: OK
+2026-12-27T22:28:32.9571148Z ./tests.log: OK
+2026-12-27T22:28:33.0028730Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T22:28:33.0029064Z with:
+2026-12-27T22:28:33.0029243Z   name: hz-r03-generation-consent
+2026-12-27T22:28:33.0029461Z   path: /tmp/hz-r03-generation/
+2026-12-27T22:28:33.0029663Z   if-no-files-found: error
+2026-12-27T22:28:33.0029854Z   compression-level: 6
+2026-12-27T22:28:33.0030027Z   overwrite: false
+2026-12-27T22:28:33.0030204Z   include-hidden-files: false
+2026-12-27T22:28:33.0030394Z   archive: true
+2026-12-27T22:28:33.0030567Z env:
+2026-12-27T22:28:33.0030756Z   CANDIDATE: b227ff40b3a39e2dba6f3a91949f979a706cdb73
+2026-12-27T22:28:33.0030990Z ##[endgroup]
+2026-12-27T22:28:33.1464503Z With the provided path, there will be 5 files uploaded
+2026-12-27T22:28:33.1465492Z Artifact name is valid!
+2026-12-27T22:28:33.1465991Z Root directory input is valid!
+2026-12-27T22:28:33.4246579Z Uploading artifact: hz-r03-generation-consent.zip
+2026-12-27T22:28:33.4277487Z Beginning upload of artifact content to blob storage
+2026-12-27T22:28:33.6375052Z Uploaded bytes 4810
+2026-12-27T22:28:33.6503172Z Finished uploading artifact content to blob storage!
+2026-12-27T22:28:33.6504014Z SHA256 digest of uploaded artifact is ac3526422b32e6a4a1e650a9ad05cdb6724c9ea71266577b40a7c4702d71c2bf
+2026-12-27T22:28:33.6504661Z Finalizing artifact upload
+2026-12-27T22:28:34.0232561Z Artifact hz-r03-generation-consent successfully finalized. Artifact ID 18005365036
+2026-12-27T22:28:34.0233357Z Artifact hz-r03-generation-consent has been successfully uploaded! Final size is 4810 bytes. Artifact ID is 18005365036
+2026-12-27T22:28:34.0236100Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52181239375/artifacts/18005365036
+2026-12-27T22:28:34.0394579Z Post job cleanup.
+2026-12-27T22:28:34.1372786Z (node:2444) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T22:28:34.1373426Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T22:28:34.1565213Z Post job cleanup.
+2026-12-27T22:28:34.2356442Z [command]/usr/bin/git version
+2026-12-27T22:28:34.2393636Z git version 2.56.1
+2026-12-27T22:28:34.2422191Z Temporarily overriding HOME='/home/runner/work/_temp/11c5209a-0708-49c5-be92-6ee957acf488' before making global git config changes
+2026-12-27T22:28:34.2423454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T22:28:34.2426225Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-27T22:28:34.2459543Z Removing SSH command configuration
+2026-12-27T22:28:34.2464963Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T22:28:34.2498220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T22:28:34.2751903Z Removing HTTP extra header
+2026-12-27T22:28:34.2757941Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T22:28:34.2797713Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T22:28:34.3068804Z Removing includeIf entries pointing to credentials config files
+2026-12-27T22:28:34.3075964Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T22:28:34.3117338Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T22:28:34.3515079Z Cleaning up orphan processes
+2026-12-27T22:28:34.3890199Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

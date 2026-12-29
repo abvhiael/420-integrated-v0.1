@@ -26,10 +26,24 @@ if(cardNames.has(n)){assert.deepEqual([m.width,m.height],manifest.cardDimensions
 if(RUMMY_AVATARS.includes(n))assert.deepEqual([m.width,m.height],manifest.avatarDimensions,n+' avatar dimensions');
 const match=/^card-(clubs|diamonds|hearts|spades)-(2|3|4|5|6|7|8|9|10)\.png$/.exec(n);const pips=match?countRummyPips(raw,m.width,m.height,match[1]):null;if(match)assert.equal(pips,Number(match[2]),n+' pip count');
 return {name:n,bytes:data.length,sha256:hash('sha256',data),blob:pin.blob,width:m.width,height:m.height,transparent,maxAlpha,pips,role:pin.role};}
+function checksumDigest(records){return hash('sha256',Buffer.from(records.map(r=>r.sha256+'  '+r.name+'\n').join('')));}
+// This is the same publication path used by the complete build. The complete
+// entry point below additionally validates the full source inventory first.
+export async function publishVerifiedRummyRuntime(root,out,records,{publicBuild=false}={}){
+ const selected=records.filter(r=>runtime.has(r.name)).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+ assert.deepEqual(selected.map(r=>r.name),[...runtime].sort(),'complete verified runtime inventory');
+ assert.equal(checksumDigest(selected),manifest.runtimeSha256ListSha256,'runtime SHA-256 list identity');
+ const published=[];
+ for(const r of selected){const n=r.name;if(publicBuild&&n!=='rummy-logo.png')continue;
+  const b=await readFile(resolve(root,manifest.root,n));assert.equal(hash('sha256',b),r.sha256,n+' source changed during publication');assert.equal(blob(b),manifest.assets[n].blob,n+' source Git identity');
+  const data=backOptions.has(n)?await png(b).resize(300,420,{fit:'fill'}).png().toBuffer():b;
+  const meta=await png(data).metadata();if(backOptions.has(n)){assert.deepEqual([meta.width,meta.height],manifest.cardDimensions,n+' normalized back');assert.ok(meta.hasAlpha);const raw=await png(data).ensureAlpha().raw().toBuffer();for(const [x,y] of [[0,0],[299,0],[0,419],[299,419]])assert.equal(raw[(y*300+x)*4+3],0,n+' normalized back corner');}
+  const target=resolve(out,manifest.root,n);await mkdir(dirname(target),{recursive:true});await writeFile(target,data);assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});
+ }
+ assert.deepEqual((await walk(resolve(out,manifest.root))).sort(),publicBuild?['rummy-logo.png']:[...runtime].sort(),'Rummy publication allowlist');return published;
+}
 export async function publishRummyArt(root,out,{publicBuild=false}={}){const dir=resolve(root,manifest.root);assert.ok((await lstat(dir)).isDirectory());assert.deepEqual((await walk(dir)).sort(),[...names,...manifest.ignoredNonArtwork].sort(),'Rummy source inventory');
-for(const n of manifest.ignoredNonArtwork)assert.deepEqual(await readFile(resolve(dir,n)),Buffer.from('\n'),n+' marker');
-const source=[],published=[],seen=new Set();for(const n of names){const b=await readFile(resolve(dir,n));const record=await verifyRummyAsset(n,b);assert.ok(!seen.has(record.sha256),n+' duplicate');seen.add(record.sha256);source.push(record);if(!runtime.has(n)||(publicBuild&&n!=='rummy-logo.png'))continue;
-const data=backOptions.has(n)?await png(b).resize(300,420,{fit:'fill'}).png().toBuffer():b;
-const meta=await png(data).metadata();if(backOptions.has(n)){assert.deepEqual([meta.width,meta.height],manifest.cardDimensions,n+' normalized back');assert.ok(meta.hasAlpha);}
-const target=resolve(out,manifest.root,n);await mkdir(dirname(target),{recursive:true});await writeFile(target,data);assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});}
-assert.deepEqual((await walk(resolve(out,manifest.root))).sort(),publicBuild?['rummy-logo.png']:[...runtime].sort(),'Rummy publication allowlist');return {source,published,publicBuild};}
+ for(const n of manifest.ignoredNonArtwork)assert.deepEqual(await readFile(resolve(dir,n)),Buffer.from('\n'),n+' marker');
+ const source=[],seen=new Set();for(const n of names){const record=await verifyRummyAsset(n,await readFile(resolve(dir,n)));assert.ok(!seen.has(record.sha256),n+' duplicate');seen.add(record.sha256);source.push(record);}
+ assert.equal(checksumDigest(source),manifest.sourceSha256ListSha256,'full source SHA-256 list identity');
+ const published=await publishVerifiedRummyRuntime(root,out,source,{publicBuild});return {source,published,publicBuild};}

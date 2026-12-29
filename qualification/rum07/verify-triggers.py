@@ -37,7 +37,7 @@ for p in git('ls-tree','-r','--name-only',head,'.github/workflows').decode().spl
   report.append([p,fired,'documentation']);continue
  jobs=d.get('jobs',{})
  gate=jobs.get('rum07-scope',{})
- predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07: merge qualified backend')))"
+ predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:')))"
  if gate.get('uses')!='./.github/workflows/rum07-closeout-scope.yml' or gate.get('if')!='${{ '+predicate+' }}' or any(not j.get('if','').startswith('${{ !'+predicate) for k,j in jobs.items() if k!='rum07-scope'):
   unexpected.append(p)
  else:

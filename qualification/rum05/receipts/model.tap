@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: computer controller assigns unique avatars, protects hidden hands, and rejects stale worker results
+ok 1 - computer controller assigns unique avatars, protects hidden hands, and rejects stale worker results
+  ---
+  duration_ms: 11.355674
+  type: 'test'
+  ...
+# Subtest: 89 card and cosmetic assets resolve in internal bundle
+ok 2 - 89 card and cosmetic assets resolve in internal bundle
+  ---
+  duration_ms: 3.077987
+  type: 'test'
+  ...
+# Subtest: cosmetic persistence validates and isolates local seats
+ok 3 - cosmetic persistence validates and isolates local seats
+  ---
+  duration_ms: 0.45859
+  type: 'test'
+  ...
+# Subtest: presentation sort, reorder and exact action matching
+ok 4 - presentation sort, reorder and exact action matching
+  ---
+  duration_ms: 0.560833
+  type: 'test'
+  ...
+# Subtest: real engine private handoff and command path for 2–4 seats
+ok 5 - real engine private handoff and command path for 2–4 seats
+  ---
+  duration_ms: 14.771328
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.537523

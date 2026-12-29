@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 import {dependencyIds} from "./config.mjs";
 import {readFile} from "node:fs/promises";
 const predeploy=JSON.parse(await readFile(new URL("../../../contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",import.meta.url),"utf8"));
@@ -39,13 +40,13 @@ export function registryOptions(config,env){
  return Object.freeze({url:u.href,genesisHash,registryCodeHash,serviceRef,descriptorHash});
 }
 // Operator-qualified RPC is a trust boundary, not a trustless light client.
-export function createRegistry420(config,options,{fetcher=fetch}={}){
+export function createRegistry420(config,options,{fetcher=safeFetch420}={}){
  let seq=0,snapshotPending=null;
  async function rpc(method,params){
   const id=++seq;
   const res=await fetcher(options.url,{method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id,method,params}),signal:AbortSignal.timeout(3500)});
   if(!res.ok)fail();
-  const raw=await res.text();if(raw.length>4*1024*1024)fail();
+  const raw=await boundedText420(res,4*1024*1024);
   let obj;try{obj=JSON.parse(raw)}catch{fail()}
   if(obj?.jsonrpc!=="2.0"||obj.id!==id||obj.error||!Object.hasOwn(obj,"result"))fail();
   return obj.result;

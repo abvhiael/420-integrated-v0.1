@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 // Independent native observation; never holds a payer, issuer or governance key.
 import {createHash,createPublicKey,createHmac} from "node:crypto";
 import {keccak256,registryOptions} from "./registry.mjs";
@@ -31,11 +32,11 @@ export function readAwardNativeConfig420(config,env,keys){
  const memberKey=Buffer.from(env.HZ_STATE_KEY??"","hex");requireThat(memberKey.length===32&&memberKey.some(x=>x!==0));
  return Object.freeze({...structuredClone(b),rpc,memberKey});
 }
-export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=Date.now}={}){
+export function createAwardNativeReader420(config,options,{fetcher=safeFetch420,clock=Date.now}={}){
  let serial=0;
  async function rpc(method,params){
   const i=++serial,r=await fetcher(options.rpc.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:i,method,params}),redirect:"error",signal:AbortSignal.timeout(5000)});
-  requireThat(r.ok);const raw=await r.text();requireThat(raw.length<=4194304);
+  requireThat(r.ok);const raw=await boundedText420(r,4194304);
   const o=JSON.parse(raw);requireThat(o.jsonrpc==="2.0"&&o.id===i&&!o.error&&Object.hasOwn(o,"result"));return o.result;
  }
  const call=async(to,sig,args,block,count)=>decode(await rpc("eth_call",[{to,data:hash(sig).slice(0,10)+args},block]),count);

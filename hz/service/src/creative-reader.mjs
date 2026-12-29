@@ -1,3 +1,4 @@
+import {safeFetch420,boundedText420} from "./outbound.mjs";
 import {readFile} from "node:fs/promises";
 import {createPresentationReader420} from "./presentation-reader.mjs";
 import {createCreativePublicationReader420} from "./creative-publication-reader.mjs";
@@ -25,14 +26,14 @@ export function readCreativeConfig(config,env){
  if(new Set(Object.values(modules).map(m=>m.address)).size!==plan.modules.length)reject();
  return Object.freeze({rpc,serviceId:v.serviceId,descriptorHash:v.descriptorHash,interfaceCommitment:v.interfaceCommitment,manifestHash:v.manifestHash,version:v.releaseVersion,modules:Object.freeze(modules)});
 }
-export function createCreativeReader420(config,options,{fetcher=fetch}={}){
+export function createCreativeReader420(config,options,{fetcher=safeFetch420}={}){
  const creativeConfig={...config,serviceId:options.serviceId,commitment:options.interfaceCommitment};
  const registry=createRegistry420(creativeConfig,{...options.rpc,serviceRef:options.modules.protocol.address,descriptorHash:options.descriptorHash},{fetcher});
  const request={id:options.serviceId,commitment:options.interfaceCommitment,version:options.version,registry:config.registry,chainId:config.chainId,networkId:config.networkId};
  let serial=0,last=null,pending=null;
  async function rpc(method,params){
   const id=++serial,res=await fetcher(options.rpc.url,{method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id,method,params}),signal:AbortSignal.timeout(3500)});
-  if(!res.ok)reject();const raw=await res.text();if(raw.length>4194304)reject();
+  if(!res.ok)reject();const raw=await boundedText420(res,4194304);
   let r;try{r=JSON.parse(raw)}catch{reject()}
   if(r.jsonrpc!=="2.0"||r.id!==id||r.error||!Object.hasOwn(r,"result"))reject();return r.result;
  }

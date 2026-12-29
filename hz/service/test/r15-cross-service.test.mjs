@@ -23,3 +23,20 @@ test("R15 Indexer reader rejects wrong block, incomplete log and unsuccessful re
  const reader=createIndexerProjectionReader420({origin:"https://indexer.example",chainId:420,genesisHash:H("0"),fetcher});
  await reader.checkpoint({height:4,hash:l.blockHash});await reader.batch().log(l);await assert.rejects(reader.checkpoint({height:4,hash:H("9")}));bad=true;await assert.rejects(reader.batch().log(l));
 });
+
+test("R15 community, chart, award and verified prize retain exact canonical identities",()=>{
+ const recordingId="9007199254740995",checkpoint=H("1");
+ const result={id:"award-result",state:"FINALIZED",categoryId:"category",seasonId:"season",ballotId:"ballot",resultCommitment:"a".repeat(64),winnerTargetIds:[recordingId],finalizedAt:300};
+ const prize={id:"prize",resultId:result.id,resultCommitment:result.resultCommitment,status:"SETTLED",sourceKind:"TREASURY",currency:"CAD",totalMinor:100,settledMinor:100,beneficiaryRef:"private-beneficiary"};
+ const state={awardDomain:{results:new Map([[result.id,result]]),categories:new Map([["category",{targetType:"RECORDING"}]])},prizes:{records:new Map([[prize.id,prize]])},charts:{events:new Map([["canonical-chart-input:input",{checkpoint}],["canonical-chart-snapshot:chart",{snapshotId:"chart",inputCommitment:"input",family:"recording",window:"daily",windowEnd:500,resultCommitment:"b".repeat(64)}]])},crossService:{facts:new Map()}};
+ const batch={height:4,checkpoint,asOf:500,records:[],events:[{id:"play",checkpoint,public:true,signal:"QUALIFIED_PLAY",recordingId}],catalog:[{releaseId:"9007199254740993",recordingId,creatorId:"3",publisherId:"3",position:0,publishedAt:100,recordingMetadataHash:H("2"),releaseMetadataHash:H("3"),source:{transactionHash:H("4"),blockHash:H("5"),height:2,logIndex:"0",address:"0x"+"a".repeat(40)}}]};
+ const community={activity:[{type:"SHARE",sourceId:"share",sourceRevision:1,recordingId}]};
+ const build=confirmedPrizes=>buildCrossServiceSnapshot420({config,state,batch,community,confirmedPrizes}).views.public;
+ assert(!build(new Set()).explorer.some(x=>x.id==="prize"));
+ const view=build(new Set(["prize"]));
+ assert.equal(view.search.find(x=>x.id===result.id).winnerTargetIds[0],recordingId);
+ assert.equal(view.explorer.find(x=>x.id===prize.id).resultId,result.id);
+ assert.equal(view.explorer.find(x=>x.id==="chart").resultCommitment,"b".repeat(64));
+ assert.equal(view.activities[0].recordingId,recordingId);assert.equal(view.analytics.playback.qualifiedPlays,1);assert(!JSON.stringify(view).includes("private-beneficiary"));
+ batch.catalog=[];batch.events=[];assert(!build(new Set(["prize"])).explorer.some(x=>x.id===result.id||x.id===prize.id));assert.equal(result.winnerTargetIds[0],recordingId);
+});

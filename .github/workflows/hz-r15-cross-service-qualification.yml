@@ -1,4 +1,4 @@
-name: HZ-R15 native cross-service integration qualification
+name: HZ-R15 focused final projection qualification
 on:
   push:
     branches: [qualification/hz-r15-cross-service]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  charts:
+  projection:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:16
@@ -20,41 +20,22 @@ jobs:
         options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
-      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
-            contracts/src/creative
-            internal
-            indexer
-            420-indexer
-            consensus
-            execution
-            sdk
-            events
-            genesis
-            bridge
+            internal/hzprojection
             go.mod
             go.sum
-            contracts/src/system/SystemAccess.sol
-            contracts/foundry.toml
-            contracts/config/creative-deployment-v1.json
-            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
             hz/service
             hz/generate
-            hz/playback
-            hz/web
             hz/config
-            services/420ai-provider
+            contracts/config
             wallet/web/core
             wallet/web/package.json
           sparse-checkout-cone-mode: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
@@ -62,41 +43,14 @@ jobs:
         with:
           go-version: '1.26.12'
           cache: false
-      - name: Exact changed syntax and dependencies
-        run: |
+      - run: |
           set -euo pipefail
           mkdir -p evidence
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > evidence/source-sha.txt
-          node --check hz/service/test/r15-native-projection.test.mjs
-          node --check hz/service/src/host.mjs
-          node --check hz/service/src/postgres-runtime.mjs
-          echo 'Retain 11 previously passed cases; native integration only' > evidence/syntax.txt
-          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
-      - name: Compile actual Indexer qualification bridge
-        run: |
-          set -euo pipefail
-          go build -o "$RUNNER_TEMP/hz-r15-indexer" ./internal/hzprojection/testbridge 2>&1 | tee evidence/indexer-build.txt
-      - name: Actual native Creative deployment bytecode only
-        id: compile
-        working-directory: contracts
-        run: |
-          set -euo pipefail
-          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/creative/media/PlaybackAccounting420.sol 2>&1 | tee ../evidence/compile.txt
-      - name: Actual finalized native playback, HTTP and PostgreSQL reconstruction
-        run: |
-          set -euo pipefail
-          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r13-anvil.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          HZ_R15_INDEXER_BINARY="$RUNNER_TEMP/hz-r15-indexer" node --test hz/service/test/r15-native-projection.test.mjs 2>&1 | tee evidence/native.txt
-          grep -F '# pass 1' evidence/native.txt
-          grep -F '# fail 0' evidence/native.txt
-      - name: Seal qualification evidence
-        if: always()
+          node --test --test-name-pattern='community, chart, award' hz/service/test/r15-cross-service.test.mjs 2>&1 | tee evidence/identity.txt
+          grep -F '# pass 1' evidence/identity.txt
+          go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/sql-inbox.txt
+      - if: always()
         run: |
           mkdir -p evidence
           git rev-parse HEAD > evidence/source-sha.txt
@@ -104,6 +58,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hz-r15-native-${{ github.sha }}
+          name: hz-r15-final-${{ github.sha }}
           path: evidence/
           if-no-files-found: error

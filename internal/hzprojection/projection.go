@@ -133,11 +133,27 @@ func(s *Store) Current(ctx context.Context)(Envelope,error){var b []byte;er:=s.d
 func authorized(r *http.Request,secret string)bool{a:=sha256.Sum256([]byte(r.Header.Get("Authorization")));b:=sha256.Sum256([]byte("Bearer "+secret));return secretRE.MatchString(secret)&&r.Header.Get("Origin")==""&&r.Header.Get("Cookie")==""&&subtle.ConstantTimeCompare(a[:],b[:])==1}
 func write(w http.ResponseWriter,status int,v any){w.Header().Set("Content-Type","application/json");w.Header().Set("Cache-Control","no-store");w.WriteHeader(status);_ =json.NewEncoder(w).Encode(v)}
 func unavailable(w http.ResponseWriter){write(w,503,map[string]string{"error":"HZ_PROJECTION_UNAVAILABLE"})}
+// Read SQL rows in one snapshot and compare against the signed source envelope.
+// A missing, extra or modified projection must not be served.
+func(s *Store) verifyRows(ctx context.Context,p Snapshot)error{
+ tx,e:=s.db.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead,ReadOnly:true});if e!=nil{return e};defer tx.Rollback()
+ var seq int64;var commitment string
+ if e=tx.QueryRowContext(ctx,"SELECT sequence,commitment FROM hz_cross_service_head WHERE namespace=$1",s.namespace).Scan(&seq,&commitment);e!=nil{return e}
+ if strconv.FormatInt(seq,10)!=p.Sequence||commitment!=p.Commitment{return errUnavailable}
+ expected,e:=rows(p);if e!=nil{return e}
+ var count int
+ if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM hz_cross_service_rows WHERE namespace=$1",s.namespace).Scan(&count);e!=nil||count!=len(expected){return errUnavailable}
+ for _,item:=range expected{var ok bool
+  if e=tx.QueryRowContext(ctx,"SELECT data=$4::jsonb FROM hz_cross_service_rows WHERE namespace=$1 AND view=$2 AND object_id=$3",s.namespace,item.view,item.id,string(item.data)).Scan(&ok);e!=nil||!ok{return errUnavailable}
+ }
+ return tx.Commit()
+}
 func(s *Store) verifiedCurrent(ctx context.Context,v VerifyCheckpoint,sourceCurrent func(context.Context)(Envelope,error))(Envelope,Snapshot,error){
  e,er:=s.Current(ctx);if er!=nil{return Envelope{},Snapshot{},er}
  p,er:=s.cfg.Verify(e,time.Now());if er!=nil||v(ctx,p.Checkpoint)!=nil||sourceCurrent==nil{return Envelope{},Snapshot{},errUnavailable}
  fresh,er:=sourceCurrent(ctx);if er!=nil{return Envelope{},Snapshot{},er}
  f,er:=s.cfg.Verify(fresh,time.Now());if er!=nil||f.Sequence!=p.Sequence||f.Commitment!=p.Commitment||!bytes.Equal(f.Data,p.Data){return Envelope{},Snapshot{},errUnavailable}
+ if er=s.verifyRows(ctx,f);er!=nil{return Envelope{},Snapshot{},er}
  return fresh,f,nil
 }
 func(s *Store) Handler(v VerifyCheckpoint,sourceCurrent func(context.Context)(Envelope,error))http.Handler{

@@ -34,6 +34,9 @@ func TestDurableCrossService(t *testing.T){
  source:=func(context.Context)(Envelope,error){var e Envelope;err:=get(ctx,receiver.URL+"/internal/420hz/projection/public",cfg.ReadCredential,&e);return e,err}
  indexer:=httptest.NewServer(IndexerHandler(cfg,source,check));defer indexer.Close()
  for _,view:=range []string{"catalog","search","explorer","analytics"}{w:=httptest.NewRecorder();ConsumerHandler(indexer.URL,view,420).ServeHTTP(w,httptest.NewRequest("GET","/",nil));if w.Code!=200{t.Fatalf("%s: %d",view,w.Code)};if view!="analytics"&&!strings.Contains(w.Body.String(),"9007199254740993"){t.Fatal("identity lost")}}
+ // Corruption of a materialized SQL row is rejected even with a valid source signature.
+ if _,e=s.db.ExecContext(ctx,"UPDATE hz_cross_service_rows SET data='{}'::jsonb WHERE namespace=$1 AND view='catalog'",s.namespace);e!=nil{t.Fatal(e)}
+ w0:=httptest.NewRecorder();ConsumerHandler(indexer.URL,"catalog",420).ServeHTTP(w0,httptest.NewRequest("GET","/",nil));if w0.Code!=503{t.Fatal("corrupt SQL served")}
  current=mk("public","2",strings.Repeat("2",64),empty)
  w:=httptest.NewRecorder();ConsumerHandler(indexer.URL,"search",420).ServeHTTP(w,httptest.NewRequest("GET","/",nil));if w.Code!=503{t.Fatal("stale source served")}
  if _,e=s.Apply(ctx,current,check);e!=nil{t.Fatal(e)}
@@ -47,5 +50,8 @@ func TestDurableCrossService(t *testing.T){
  if _,e=ns.Apply(ctx,n,check);e!=nil{t.Fatal(e)}
  var raw []byte;if e=ns.db.QueryRowContext(ctx,"SELECT body FROM hz_cross_service_head WHERE namespace=$1",ns.namespace).Scan(&raw);e!=nil||strings.Contains(string(raw),"private-owner")||strings.Contains(string(raw),n.Payload){t.Fatal("private data not encrypted")}
  if e=ns.db.QueryRowContext(ctx,"SELECT count(*) FROM hz_cross_service_rows WHERE namespace=$1",ns.namespace).Scan(&count);e!=nil||count!=0{t.Fatal("private rows escaped")}
+ inbox:=ns.Handler(check,func(context.Context)(Envelope,error){return n,nil})
+ for _,a:=range []string{"private-owner","other-owner"}{q:=httptest.NewRequest("GET","/internal/420hz/projection/inbox?account="+a,nil);q.Header.Set("Authorization","Bearer "+cfg.ReadCredential);w:=httptest.NewRecorder();inbox.ServeHTTP(w,q);if w.Code!=200||strings.Contains(w.Body.String(),"job-1")!=(a=="private-owner"){t.Fatal("recipient mismatch",a,w.Code,w.Body.String())}}
+ unauth:=httptest.NewRecorder();inbox.ServeHTTP(unauth,httptest.NewRequest("GET","/internal/420hz/projection/inbox?account=private-owner",nil));if unauth.Code!=403{t.Fatal("unauthorized inbox")}
  q:=httptest.NewRequest("GET","/internal/420hz/projection/public",nil);q.Header.Set("Authorization","Bearer "+cfg.ReadCredential);w=httptest.NewRecorder();ns.Handler(check,nil).ServeHTTP(w,q);if w.Code!=http.StatusNotFound{t.Fatal("private view publicly exposed")}
 }

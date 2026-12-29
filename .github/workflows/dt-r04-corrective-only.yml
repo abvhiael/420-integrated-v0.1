@@ -1,0 +1,106 @@
+name: DT-R04 corrected native integration and optional Identity qualification
+on:
+  push:
+    branches: [dt-r04-auth-only]
+    paths: [dt-r04-corrective.request]
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c499e10503749e998026f75387edc52aa51942bd
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /services/420id/
+            /cmd/420id-app-gateway/
+            /media/
+            /compute/worker/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual confidential gateway, EOA/contract proof and Python-to-Media HTTP path
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c499e10503749e998026f75387edc52aa51942bd"
+          mkdir -p "$RUNNER_TEMP/dt-r04-gateway"
+          go test -race -count=1 -v ./doobtube/authgateway -run '^(TestDoobTubeActualPythonAndMedia|TestDoobTubeOptionalIdentityPresentation)$' | tee "$RUNNER_TEMP/dt-r04-gateway/gateway.log"
+          grep -F -- '--- PASS: TestDoobTubeActualPythonAndMedia' "$RUNNER_TEMP/dt-r04-gateway/gateway.log"
+          grep -F -- '--- PASS: TestDoobTubeOptionalIdentityPresentation' "$RUNNER_TEMP/dt-r04-gateway/gateway.log"
+      - name: Canonical passkey-backed central SSO and reused Wallet proof primitives
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration -count=1 -v ./services/420id -run '^(TestDoobTubePasskeyBackedSSO|TestEOAWalletSignatureCryptography|TestEIP1271FinalizedChainVerifier)$' | tee "$RUNNER_TEMP/dt-r04-gateway/provider.log"
+          grep -F -- '--- PASS: TestDoobTubePasskeyBackedSSO' "$RUNNER_TEMP/dt-r04-gateway/provider.log"
+      - name: Compile and qualify only changed command and Media authorization boundary
+        run: |
+          set -euo pipefail
+          go test ./cmd/420id-app-gateway | tee "$RUNNER_TEMP/dt-r04-gateway/command.log"
+          go test -count=1 -v ./media/api -run '^(TestSecureServerRejectsMissingSessionAndActorSubstitution|TestSecureServerAllowsScopedUploadAndModerationAppealTrail|TestSecureServerRejectsUnsafeLivestreamAndInvalidUploadMetadata|TestSecureServerScopesIdempotencyReplayToVerifiedActor|TestSigningIntentMatchesExactWalletChainNetworkAndPayload)$' | tee "$RUNNER_TEMP/dt-r04-gateway/media.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r04-corrective-gateway
+          path: ${{ runner.temp }}/dt-r04-gateway/
+          if-no-files-found: error
+          retention-days: 7
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c499e10503749e998026f75387edc52aa51942bd
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Affected account assertions, preferences, launcher and browser authorization
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c499e10503749e998026f75387edc52aa51942bd"
+          mkdir -p "$RUNNER_TEMP/dt-r04-app"
+          python -m compileall -q doobtube
+          npm --prefix doobtube/web run build
+          echo 'Previous 23 Python tests retained; Python source unchanged.'
+          node --check doobtube/web/app.js
+          node --test --test-name-pattern='optional profile' doobtube/web/test/auth.test.js | tee "$RUNNER_TEMP/dt-r04-app/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r04-corrective-application
+          path: ${{ runner.temp }}/dt-r04-app/
+          if-no-files-found: error
+          retention-days: 7

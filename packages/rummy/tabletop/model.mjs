@@ -1,3 +1,4 @@
+import {LEVELS,observation,legalChoice} from '../ai.mjs';
 import {Authority,VERSION} from '../engine.mjs';
 import {RUMMY_AVATARS,RUMMY_BACKS,RUMMY_TABLES,rummyAvatarPath,rummyBackPath,rummyTablePath,rummyCardPath,rummyArt} from './art.js';
 export const TABLES=Object.freeze(['green','red','brown','orange']);
@@ -18,20 +19,24 @@ export function sortCards(cards,mode){if(!['rank','suit'].includes(mode))throw E
 export function moveCard(order,id,target){if(!order.includes(id)||!order.includes(target))throw Error('Invalid hand reorder');const a=[...order],at=a.indexOf(target);a.splice(a.indexOf(id),1);a.splice(at,0,id);return a}
 export function reconcileOrder(order,hand){return [...order.filter(id=>hand.includes(id)),...hand.filter(id=>!order.includes(id))]}
 export function matchingActions(actions,type,selected,meldId){const set=new Set(selected);return actions.filter(a=>a.type===type&&(meldId===undefined||a.meldId===meldId)&&(type==='DISCARD'?set.size===1&&set.has(a.cardId):a.cards&&a.cards.length===set.size&&a.cards.every(c=>set.has(c.id))))}
-export function metadata(seats){return seats.map((s,seat)=>({seat,username:s.username,avatar:s.avatar}))}
-export function validatedMetadata(seats,n){if(!Array.isArray(seats)||seats.length!==n)throw Error('Invalid player count');return seats.map(s=>{const username=typeof s.username==='string'?s.username.trim():'';if(!username||Array.from(username).length>32||!validAvatar(s.avatar)||s.confirmed!==true)throw Error('Confirm every player name and avatar');return {username,avatar:s.avatar}})}
+export function metadata(seats){return seats.map((s,seat)=>({seat,username:s.username,avatar:s.avatar,level:s.level??'human'}))}
+export function validatedMetadata(seats,n){if(!Array.isArray(seats)||seats.length!==n)throw Error('Invalid player count');return seats.map(s=>{const username=typeof s.username==='string'?s.username.trim():'';if(!username||Array.from(username).length>32||!validAvatar(s.avatar)||s.confirmed!==true)throw Error('Confirm every player name and avatar');const level=s.level??'human';if(level!=='human'&&!LEVELS.includes(level))throw Error('Invalid computer level');return {username,avatar:s.avatar,level}})}
 // Only the local trusted controller owns an Authority. The UI consumes seat projections.
 export class LocalTable {
- #authority;#serial=0;#viewer=null;#players;
- constructor(config,seats,{authorityFactory=(settings)=>new Authority(settings),id=globalThis.crypto.randomUUID()}={}){this.#players=validatedMetadata(seats,config.playerCount);this.#authority=authorityFactory({matchId:id,variant:config.variant,mode:'local',playerCount:config.playerCount,config:config.match,avatars:this.#players.map(s=>s.avatar)});this.#authority.start(this.#id());}
+ #authority;#serial=0;#viewer=null;#players;#history=[];
+ constructor(config,seats,{authorityFactory=(settings)=>new Authority(settings),id=globalThis.crypto.randomUUID()}={}){const used=new Set(seats.filter(s=>(s.level??'human')==='human').map(s=>s.avatar));const assigned=seats.map((s,i)=>{if((s.level??'human')==='human')return s;const avatar=Array.from({length:25},(_,j)=>avatarId(j)).find(a=>!used.has(a));used.add(avatar);return {username:'Computer '+(i+1)+' ('+s.level+')',avatar,confirmed:true,level:s.level}});this.#players=validatedMetadata(assigned,config.playerCount);if(!this.#players.some(s=>s.level==='human'))throw Error('At least one human seat required');this.#authority=authorityFactory({matchId:id,variant:config.variant,mode:'local',playerCount:config.playerCount,config:config.match,avatars:this.#players.map(s=>s.avatar)});this.#authority.start(this.#id());this.#resetHistory();}
  #id(){return 'table-'+(++this.#serial)}
+#resetHistory(){const p=this.public();this.#history=p.discardTop?[{kind:'discard',seat:p.dealer,cards:[p.discardTop]}]:[]}
  get players(){return metadata(this.#players)}
  get viewer(){return this.#viewer}
  public(){return this.#authority.publicState()}
  handoff(){this.#viewer=null}
- reveal(seat){const p=this.public();if(p.status!=='active'||seat!==p.turn)throw Error('Only the active player may reveal their hand');this.#viewer=seat;return this.view()}
+ reveal(seat){const p=this.public();if(p.status!=='active'||seat!==p.turn||this.#players[seat].level!=='human')throw Error('Only the active player may reveal their hand');this.#viewer=seat;return this.view()}
  view(){return this.#viewer===null?null:this.#authority.seatState(this.#viewer)}
- command(action){const p=this.public();if(this.#viewer===null||p.turn!==this.#viewer)throw Error('Reveal the active hand first');const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(this.#viewer,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});const next=this.public();if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
- next(){if(this.public().status!=='hand_complete')throw Error('Hand not complete');this.#authority.nextHand(this.#id());this.handoff()}
+ computerObservation(){const p=this.public();if(p.status!=='active'||this.#players[p.turn].level==='human')return null;return observation(this.#authority.seatState(p.turn),this.#history)}
+ computerCommand(action,revision){const p=this.public(),o=this.computerObservation();if(!o||p.revision!==revision||!legalChoice(o.legalActions,action))throw Error('Stale or illegal computer move');return this.#apply(p.turn,action)}
+ command(action){const p=this.public();if(this.#viewer===null||p.turn!==this.#viewer)throw Error('Reveal the active hand first');return this.#apply(this.#viewer,action)}
+ #apply(actor,action){const p=this.public();const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(actor,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});const next=this.public();if(next.recycles>p.recycles)this.#history.push({kind:'recycle',seat:actor,cards:[]});if(type==='DRAW_DISCARD')this.#history.push({kind:'take',seat:actor,cards:[p.discardTop]});if(type==='DISCARD')this.#history.push({kind:'discard',seat:actor,cards:[payload.cardId]});if(type==='MELD'||type==='LAY_OFF')this.#history.push({kind:'meld',seat:actor,cards:payload.cards.map(c=>c.id)});if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
+ next(){if(this.public().status!=='hand_complete')throw Error('Hand not complete');this.#authority.nextHand(this.#id());this.#resetHistory();this.handoff()}
 }
 export const INVENTORY=Object.freeze({avatars:RUMMY_AVATARS.length,backs:RUMMY_BACKS.length,tables:RUMMY_TABLES.length});

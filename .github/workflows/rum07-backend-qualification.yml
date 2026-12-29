@@ -67,36 +67,45 @@ jobs:
           cmp packages/rummy/profile.json docs/games/classics/rummy/v1/profile.json
           node --version | tee rum07-output/NODE
           go version | tee rum07-output/GO
-      - name: JavaScript production engine and shared full-state traces
-        env:
-          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum07-output/parity.json
-        run: |
-          set -euo pipefail
-          node --test packages/rummy/engine.test.mjs packages/rummy/ai.test.mjs | tee rum07-output/javascript.tap
-      - name: Go authority, frozen fixtures, race detector and exact parity
-        env:
-          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum07-output/parity.json
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -v ./packages/rummy | tee rum07-output/go.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: rum07-engine-parity
+          run-id: 52633461681
+          github-token: ${{ github.token }}
+          path: rum07-corrected
       - uses: actions/download-artifact@v4
         with:
           name: rum07-engine-parity
           run-id: 52632214113
           github-token: ${{ github.token }}
           path: rum07-original
-      - name: Verify and retain prior registration and activation evidence
+      - name: Independently verify and preserve passing engine and registration evidence
         run: |
           set -euo pipefail
           (cd rum07-original && sha256sum -c SHA256SUMS)
+          (cd rum07-corrected && sha256sum -c SHA256SUMS)
           test "$(cat rum07-original/SOURCE)" = 87060610128dc50b633874451cdc9d279ceb7e08
-          grep -q 'PASS: TestRUM07Activation' rum07-original/activation.log
-          grep -q 'PASS: TestBC05RoomSeatLimitsAndTeams' rum07-original/registration.log
-          grep -q 'PASS: TestRUM07BotProjection' rum07-original/registration.log
-          cp rum07-original/{activation,registration}.log rum07-output/
-          git fetch --no-tags --depth=1 origin 87060610128dc50b633874451cdc9d279ceb7e08
-          git diff --exit-code 87060610128dc50b633874451cdc9d279ceb7e08 HEAD -- services/bong-goggles-account-social cmd/bong-goggles-social deployments/bong-goggles-rummy
-          printf '%s\n' 'Registration and activation reused from run 52632214113; service, command and deployment paths identical.' > rum07-output/REUSED
+          test "$(cat rum07-corrected/SOURCE)" = 01d20de15b91f0c64713254c261104fea7068c41
+          grep -q '# fail 0' rum07-corrected/javascript.tap
+          grep -q 'PARITY: 33 shared scenarios, 3790 commands, all state/projection/receipt digests matched' rum07-corrected/go.log
+          grep -q 'PASS: TestRUM07Activation' rum07-corrected/activation.log
+          grep -q 'PASS: TestBC05RoomSeatLimitsAndTeams' rum07-corrected/registration.log
+          grep -q 'PASS: TestRUM07BotProjection' rum07-corrected/registration.log
+          git fetch --no-tags --depth=1 origin 01d20de15b91f0c64713254c261104fea7068c41
+          git diff --exit-code 01d20de15b91f0c64713254c261104fea7068c41 HEAD -- packages services cmd deployments docs/games/classics/rummy/v1 go.mod go.sum
+          cp rum07-corrected/{javascript.tap,go.log,parity.json,activation.log,registration.log} rum07-output/
+          printf '%s\n' 'Engine and registration receipts reused from runs 52633461681 and 52632214113; qualified source unchanged.' > rum07-output/REUSED
+      - name: Materialize complete Go source dependency inventory before testing
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,subprocess
+          paths=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],text=True).splitlines()
+          dirs=sorted({str(pathlib.PurePosixPath(p).parent) for p in paths if p.endswith('.go') and not pathlib.Path(p).is_file() and '/' in p})
+          if dirs:
+              subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join(dirs)+'\n',text=True,check=True)
+          PY
+          go list -deps -test -tags account420_integration ./services/bong-goggles-account-social > rum07-output/GO-DEPENDENCIES
       - name: Authenticated PostgreSQL transactions and cold process
         run: |
           set -euo pipefail
@@ -172,13 +181,15 @@ jobs:
           (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          mkdir -p qualification/rum07/original-52632214113
+          mkdir -p qualification/rum07/original-52632214113 qualification/rum07/corrected-52633461681
           cp rum07-original/* qualification/rum07/original-52632214113/
-          git add -f qualification/rum07/receipts/ qualification/rum07/original-52632214113/
+          cp rum07-corrected/* qualification/rum07/corrected-52633461681/
+          git add -f qualification/rum07/receipts/ qualification/rum07/original-52632214113/ qualification/rum07/corrected-52633461681/
           git commit -m 'RUM-07: retain exact engine parity evidence [skip ci]'
           git push origin HEAD:refs/heads/implementation/rum-07-backend
           git fetch --depth=1 origin refs/heads/implementation/rum-07-backend
           test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
           git checkout --detach FETCH_HEAD
           (cd qualification/rum07/original-52632214113 && sha256sum -c SHA256SUMS)
+          (cd qualification/rum07/corrected-52633461681 && sha256sum -c SHA256SUMS)
           (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)

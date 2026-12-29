@@ -61,12 +61,12 @@ export function createWebPresentation420(runtime,reader){
   if(operation==="royalties")return reader.royalties(actor?.actorRef,resourceRef,payload);
   const current=await runtime.readPublicPresentation(),cp=current.checkpoint.hash;
   if(operation==="catalog"){
-   exact(payload,["query","creatorId","releaseId","disclosure","page","checkpoint"]);
-   if(resourceRef!=="catalog"||payload.checkpoint!==undefined&&payload.checkpoint!==cp)fail(409,"STALE_STATE");
+   exact(payload,["query","creatorId","releaseId","disclosure","page","checkpoint","commitment"]);
+   if(resourceRef!=="catalog"||payload.checkpoint!==undefined&&payload.checkpoint!==cp||payload.commitment!==undefined&&payload.commitment!==current.commitment||(payload.page??1)>1&&(!payload.checkpoint||!payload.commitment))fail(409,"STALE_STATE");
    const page=payload.page??1,q=payload.query??"",creator=payload.creatorId??"",release=payload.releaseId??"",disclosure=payload.disclosure??"";
    if(!Number.isSafeInteger(page)||page<1||page>10000||typeof q!=="string"||q.length>128||creator&&!id(creator)||release&&!id(release)||!["","HUMAN","AI_ASSISTED","AI_GENERATED","AI_DERIVATIVE"].includes(disclosure))fail(400,"INVALID_ARGUMENT");
    const rows=current.catalog.filter(t=>(!creator||t.creatorId===creator)&&(!release||t.releaseId===release)&&(!disclosure||t.disclosure===disclosure)&&(!q||[t.releaseId,t.recordingId,t.creatorId,t.publisherId,t.disclosure,t.recordingTitle,t.artistName,t.releaseTitle].some(v=>String(v??"").toLowerCase().includes(q.toLowerCase()))));
-   const size=20;return {sourceCheckpoint:cp,data:{items:rows.slice((page-1)*size,page*size),page,pageSize:size,total:rows.length,hasNext:page*size<rows.length}};
+   const size=20;return {sourceCheckpoint:cp,data:{commitment:current.commitment,items:rows.slice((page-1)*size,page*size),page,pageSize:size,total:rows.length,hasNext:page*size<rows.length}};
   }
   exact(payload,operation==="offer"?["releaseId","offerId","checkpoint"]:["releaseId","checkpoint"]);
   if(!id(resourceRef)||!id(payload.releaseId)||payload.checkpoint!==cp)fail(409,"STALE_STATE");

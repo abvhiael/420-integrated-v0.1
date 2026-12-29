@@ -57,10 +57,10 @@ export function mountPresentation420(doc=document,{config=globalThis.HZ420_CONFI
   if(catalogBusy)return;catalogBusy=true;const at=++catalogEpoch;detailEpoch++;track=null;q("recordingDetail").hidden=true;q("catalogRows").replaceChildren();say("catalogStatus","Checking finalized catalogue…");sync();
   try{
    if(replace){query={query:val("catalogQuery"),creatorId:val("catalogArtist"),releaseId:val("catalogRelease"),disclosure:val("catalogDisclosure")};page=null}
-   const p={...query,page:n,...(!replace&&page?{checkpoint:page.checkpoint}:{})};
+   const p={...query,page:n,...(!replace&&page?{checkpoint:page.checkpoint,commitment:page.commitment}:{})};
    const response=await publicCall("presentation","catalog","catalog",p),data=response.data;
    if(at!==catalogEpoch)return;
-   if(!data||data.page!==n||data.pageSize!==20||!safe(data.total)||typeof data.hasNext!=="boolean"||!Array.isArray(data.items)||data.items.length>20||data.items.some(t=>![t.releaseId,t.recordingId,t.creatorId,t.publisherId].every(id)||!hash(t.recordingMetadataHash)||!hash(t.releaseMetadataHash)))throw Error("Invalid catalogue evidence");
+   if(!data||data.page!==n||data.pageSize!==20||typeof data.commitment!=="string"||!safe(data.total)||typeof data.hasNext!=="boolean"||!Array.isArray(data.items)||data.items.length>20||data.items.some(t=>![t.releaseId,t.recordingId,t.creatorId,t.publisherId].every(id)||!hash(t.recordingMetadataHash)||!hash(t.releaseMetadataHash)))throw Error("Invalid catalogue evidence");
    page={...data,checkpoint:response.sourceCheckpoint};
    q("catalogRows").replaceChildren(...data.items.map(t=>{const a=node("article");a.append(node("h3",t.recordingTitle??"Recording "+t.recordingId),node("p",(t.artistName??"Artist "+t.creatorId)+" • "+(t.releaseTitle??"Release "+t.releaseId)),node("p",t.disclosure??"Disclosure metadata unavailable"),button("Open release / recording",()=>openTrack(t,response.sourceCheckpoint)),button("Browse artist "+t.creatorId,()=>{q("catalogArtist").value=t.creatorId;void fetchPage(1,true)}));return a}));
    say("catalogPage","Page "+n+" of "+Math.max(1,Math.ceil(data.total/20)));say("catalogStatus",data.total?data.total+" eligible tracks • finalized "+response.sourceCheckpoint:"No eligible recordings match.");

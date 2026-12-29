@@ -1347,35 +1347,44 @@
       ],
       "qualifiedSourceCommit": null,
       "archiveRefs": [
-        "qualification/abl-gfx05-01/standard-validation.json"
+        "qualification/abl-gfx05-01/standard-validation.json",
+        "qualification/abl-gfx05-01/merge-and-closure.json"
       ],
-      "independentVerificationRefs": [],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx05-01/merge-and-closure.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.01 integration and independent readback pending; GFX-05.02 and all 504 new standard illustrations remain outstanding."
+        "GFX-05.02 exact ageing reference reconciliation and pose template qualification; 504 new standard poses, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
         {
           "id": "GFX-05.01",
           "title": "Character expression and pose standard",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "deliverableRefs": [
             "docs/games/a-buds-life/character-pose-standard.json",
             "docs/games/a-buds-life/character-pose-standard.md"
           ],
           "evidenceRefs": [
-            "qualification/abl-gfx05-01/standard-validation.json"
-          ]
+            "qualification/abl-gfx05-01/standard-validation.json",
+            "qualification/abl-gfx05-01/merge-and-closure.json"
+          ],
+          "closedAt": "2026-12-28",
+          "qualifiedSourceCommit": "b65a86cb8551216d518e7b4fd519c574ada666cc",
+          "pullRequest": 1894,
+          "mergeCommit": "f05168b4ff3a38f9801dde4c4243a594744e5735",
+          "closureReceipt": "qualification/abl-gfx05-01/merge-and-closure.json"
         },
         {
           "id": "GFX-05.02",
           "title": "Canonical ageing artwork reconciliation and pose templates",
-          "status": "planned-blocked-by-predecessor"
+          "status": "planned-ready"
         }
       ]
     },
@@ -5211,6 +5220,16 @@
       "mergeCommit": "b53708b6f41f6c5bf811435e719028c6f0cc6367",
       "pullRequest": 1892,
       "closureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json"
+    },
+    "gfx0501": {
+      "status": "closed",
+      "standard": "docs/games/a-buds-life/character-pose-standard.json",
+      "guide": "docs/games/a-buds-life/character-pose-standard.md",
+      "validation": "qualification/abl-gfx05-01/standard-validation.json",
+      "qualifiedSourceCommit": "b65a86cb8551216d518e7b4fd519c574ada666cc",
+      "pullRequest": 1894,
+      "mergeCommit": "f05168b4ff3a38f9801dde4c4243a594744e5735",
+      "closureReceipt": "qualification/abl-gfx05-01/merge-and-closure.json"
     }
   },
   "baselineMetrics": {
@@ -5233,7 +5252,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01 design standard produced, integration pending; GFX-05 overall open. No runtime approval."
+    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01 closed; GFX-05.02 ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

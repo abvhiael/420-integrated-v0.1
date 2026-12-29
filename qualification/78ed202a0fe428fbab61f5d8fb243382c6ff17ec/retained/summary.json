@@ -1,7 +1,0 @@
-{
-  "acceptanceSuiteDiscoveryFailure": true,
-  "candidate": "78ed202a0fe428fbab61f5d8fb243382c6ff17ec",
-  "finalAcceptancePending": true,
-  "retainedPostgresPassed": 7,
-  "retainedSolidityPassed": 44
-}

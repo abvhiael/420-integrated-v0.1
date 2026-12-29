@@ -1,3 +1,0 @@
-# RESOURCE-AUDIT-8A.6 storage settlement
-
-Native $420 only. Governance registers the dedicated canonical escrow, verifies its runtime and policy identities independently, approves it once on the controller, grants only escrow-scoped create/cancel/release/claim permissions, and binds the agreement controller. Consumers fund exact contiguous windows with payable reserveWindows; no pre-existing free Vault balance is used. Proof payment and missed-window or abort refunds require actual claimed Vault obligations. Do not treat release or cancellation alone as economic discharge. Unfunded or partially funded settlements can be aborted by the consumer before start or by any authorized owner after start. No live deployment is authorized by this repository change.

@@ -1,9 +1,0 @@
-.github/workflows/bong-goggles-web.yml
-.github/workflows/pt-ux03-tabletop.yml
-bong-goggles/web/core/potopoly-board.js
-bong-goggles/web/core/potopoly-dice.js
-bong-goggles/web/core/potopoly-local-ui.js
-bong-goggles/web/core/potopoly-table.css
-bong-goggles/web/test/potopoly-ptux03-live.mjs
-bong-goggles/web/test/potopoly-ptux03.test.js
-docs/games/PT-UX03-TABLETOP.md

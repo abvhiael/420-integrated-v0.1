@@ -1,6 +1,0 @@
-import {canastaRulesHTML} from './canasta-rules.js';
-export function renderCanastaRelease(screen='intro'){
- const route='/games/canasta/play/',rules='/games/canasta/rules';
- const page=['intro','play','table','setup','history','results','rematch','rules'].includes(screen)?screen:'intro';
- return '<section class="games-game-page" data-game-screen="'+page+'"><nav><a href="/games" data-route="games">← All Games</a> · <a href="/games/canasta" data-route="classic-game">Canasta overview</a> · <a href="'+rules+'" data-route="classic-game">Rules</a> · <a href="/games/canasta/rules-print.html">Printable rules</a></nav><img class="gf-catalogue-logo" src="/assets/games/canasta/canasta-logo.png" alt="Canasta"><h1>Canasta</h1><p class="games-game-page__notice" role="status">Local play · no wallet. Authenticated online multiplayer is not released.</p><p>Classic Canasta for two, three or four players. Human or computer seats, avatars, automatic saving, scores and local history.</p><a href="'+route+'">Play local Canasta (no account or wallet)</a><p>Zero-wager game. No account, wallet or network service required for local play.</p>'+(page==='rules'?canastaRulesHTML():'<details><summary>Rules</summary>'+canastaRulesHTML()+'</details>')+'</section>';
-}

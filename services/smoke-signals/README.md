@@ -1,2 +1,0 @@
-# SmokeSignals backend boundary
-Reserved component directory for SS-03/04 implementation. No server or routes are active in SS-01. Separate PostgreSQL ownership, least-privilege credentials and app-scoped authorization; no direct access to BongGoggles private records. 420ID remains the authentication authority. A later versioned API must enforce ownership, visibility and idempotency. No local token minting, settlement or reward authority.

@@ -1,5 +1,0 @@
-=== RUN   TestPT13CombinedMigration
-    potopoly_canasta_migration_integration_test.go:21: PT13 COMBINED MIGRATIONS 028/029 PASS
---- PASS: TestPT13CombinedMigration (0.23s)
-PASS
-ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	0.247s

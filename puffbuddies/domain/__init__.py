@@ -1,1 +1,0 @@
-"""PuffBuddies canonical domain package."""

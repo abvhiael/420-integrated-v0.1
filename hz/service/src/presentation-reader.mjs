@@ -38,9 +38,10 @@ export function createPresentationReader420({modules,rpc,snapshot}){
    const s=await current(checkpoint),w=await view(s,"licenses","offer(uint256)",W(offerId),10);
    if(decimal(w[0])!==track.recordingId||w[9]!==W(1))fail(404,"NOT_FOUND");
    const block=await rpc("eth_getBlockByHash",[s.sourceCheckpoint,false]);if(block?.hash!==s.sourceCheckpoint)fail();
+   const [active,share]=await Promise.all([view(s,"profiles","isActive(uint256)",w[1],1),view(s,"rights","currentShare(bytes32,uint256)",asset(2,track.recordingId)+w[1],1)]);
    const ts=Number(BigInt(block.timestamp));if(!Number.isSafeInteger(ts))fail();
    await finish(s);
-   return {offerId,recordingId:track.recordingId,licensorId:decimal(w[1]),permissionMask:decimal(w[2]),priceAtomic:decimal(w[3]),effectiveFrom:num(w[4]),expiresAt:num(w[5]),maxIssuances:num(w[6]),issuedCount:num(w[7]),termsHash:"0x"+w[8],available:ts>=num(w[4])&&ts<num(w[5])&&(num(w[6])===0||num(w[7])<num(w[6]))};
+   return {offerId,recordingId:track.recordingId,licensorId:decimal(w[1]),permissionMask:decimal(w[2]),priceAtomic:decimal(w[3]),effectiveFrom:num(w[4]),expiresAt:num(w[5]),maxIssuances:num(w[6]),issuedCount:num(w[7]),termsHash:"0x"+w[8],available:active[0]===W(1)&&num(share[0])>0&&ts>=num(w[4])&&(num(w[5])===0||ts<num(w[5]))&&(num(w[6])===0||num(w[7])<num(w[6]))};
   },
   async royalties(actor,creatorId,p){
    exact(p,["assetType","assetId"]);if(!id(creatorId)||!id(p.assetId)||!["WORK","RECORDING"].includes(p.assetType)||!isAddress420(actor))fail(400,"INVALID_ARGUMENT");

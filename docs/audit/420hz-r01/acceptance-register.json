@@ -864,101 +864,206 @@
     {
       "id": "HZ-R14",
       "title": "Awards, nominations, voting and prize settlement",
-      "status": "OPEN",
-      "qualificationSha": "1d1856fe71d527d430ec1e30689362f804eeff1b",
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "f811e4b5110f0d83b2f3901f63a9afe5046b9cf9",
       "evidence": {
-        "status": "REPOSITORY_LOCAL_QUALIFICATION_MERGED",
-        "pr": 1896,
-        "head": "2bc63af5826b77e3525d41c6208bcc45844b4f85",
-        "mergeCommit": "c37df656ecf8b1cf05e957bd1ad7d21fbdae6db3",
-        "qualificationSha": "1d1856fe71d527d430ec1e30689362f804eeff1b",
-        "archiveCommit": "fd0b64e9c8ccb59b120488d8935d16a7efc1ccf8",
-        "archiveRun": 52415931352,
-        "uniquePassingTests": 21,
+        "status": "CLOSED_ON_MAIN_INTEGRATION",
+        "pr": 1897,
+        "head": "4707f49800b3d2fe037d616db2a1a369d20942be",
+        "mergeCommit": "17fa6ebb4464151d83f5f64a548a18a3354f49ec",
+        "qualificationSha": "f811e4b5110f0d83b2f3901f63a9afe5046b9cf9",
+        "retainedIdentitySha": "5da366141fa76e356cd1d7478baba220f7f3ace0",
+        "archiveCommit": "4be158bd27c724b9b6f8a1ac2967185368a71171",
+        "archiveRun": 52421270434,
+        "previousReceipt": "qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json",
+        "qualifiedDistinctTests": 23,
+        "previousPasses": 21,
+        "newPasses": 2,
         "failedCurrentTests": 0,
+        "pinnedBlobsVerifiedOnMerge": 28,
+        "originalArchives": 3,
+        "readbackVerified": true,
         "scopeChecks": [
           {
-            "run": 52416615061,
-            "job": 162141712717,
+            "run": 52422192923,
+            "job": 162160633885,
+            "skipped": 21,
             "conclusion": "success",
-            "skipped": 7
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160633885.log"
           },
           {
-            "run": 52416615057,
-            "job": 162141712559,
+            "run": 52422192849,
+            "job": 162160634202,
+            "skipped": 27,
             "conclusion": "success",
-            "skipped": 5
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160634202.log"
           },
           {
-            "run": 52416615011,
-            "job": 162141712377,
+            "run": 52422192838,
+            "job": 162160633370,
+            "skipped": 25,
             "conclusion": "success",
-            "skipped": 4
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160633370.log"
           },
           {
-            "run": 52416615032,
-            "job": 162141712497,
+            "run": 52422192509,
+            "job": 162160633476,
+            "skipped": 25,
             "conclusion": "success",
-            "skipped": 12
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160633476.log"
           },
           {
-            "run": 52416615049,
-            "job": 162141712258,
+            "run": 52422192142,
+            "job": 162160630794,
+            "skipped": 7,
             "conclusion": "success",
-            "skipped": 1
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160630794.log"
           },
           {
-            "run": 52416615153,
-            "job": 162141712213,
+            "run": 52422192539,
+            "job": 162160643980,
+            "skipped": 21,
             "conclusion": "success",
-            "skipped": 1
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160643980.log"
           },
           {
-            "run": 52416615017,
-            "job": 162141712310,
+            "run": 52422192406,
+            "job": 162160631599,
+            "skipped": 7,
             "conclusion": "success",
-            "skipped": 1
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160631599.log"
           },
           {
-            "run": 52416615501,
-            "job": 162141714815,
+            "run": 52422192156,
+            "job": 162160631288,
+            "skipped": 7,
             "conclusion": "success",
-            "skipped": 25
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160631288.log"
           },
           {
-            "run": 52416615783,
-            "job": 162141721898,
+            "run": 52422192148,
+            "job": 162160632105,
+            "skipped": 9,
             "conclusion": "success",
-            "skipped": 5
+            "log": "qualification/hz-r14-native-archive/pr-1897/162160632105.log"
           }
         ],
-        "skippedGitHubJobsInScopeRuns": 61,
-        "observedExternalChecks": {
-          "status": "pending at merge",
-          "apps": [
-            "reeferreview",
-            "420-integrated-status",
-            "shutterbud",
-            "420-integrated-explorer",
-            "doobtube"
-          ]
+        "skippedJobs": 149,
+        "temporaryWorkflowExcluded": true,
+        "ciExceptions": {
+          "unintendedDiceRun": 52420650061,
+          "diceFunctionalJob": 162155961647,
+          "diceConclusion": "success",
+          "diceTriggerCorrected": true,
+          "supersededIndexerRun": 52421698727,
+          "supersededExplorerRun": 52421958207,
+          "supersededFunctionalJobs": "cancelled by concurrency after exact-scope corrections",
+          "noNativeRetestsDuringIntegration": true
         },
-        "mergeVerified": true,
-        "nativeAuthorityDeploymentVerified": false,
-        "nativeFundedSettlementVerified": false,
-        "disposition": "Repository-local awards integration qualified and merged; no live authority enrollment, actual external canonical proof or payout asserted.",
-        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json",
-        "prReceiptArchiveCommit": "a540ae3139dbfbdaf8135d85549287e35608d60f",
-        "pinnedBlobsVerifiedOnMain": 18,
-        "scopeLogPathsVerifiedOnMain": 9
+        "liveActivation": false,
+        "limitations": "Repository-local isolated actual native contracts and PostgreSQL; approved signed Identity fixture conclusions, canonical issuer enrollment/revocation and jury Merkle membership. Live approved verifier enrollment, real external authority accounts and actual live funds/deployment remain HZ-TN-02/07/08. Pay reservation is noncustodial, not escrow. HZ-GCA-18/HZ-TN-01–12 remain open and HZ-GCA-19 deferred; no testnet readiness or production promotion.",
+        "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-native-archive/pr-1897/RECEIPT.json",
+        "prReceiptArchiveCommit": "87fbddddf60434ce20963f680b41a1204e371b38",
+        "priorRepositoryLocalQualification": {
+          "status": "REPOSITORY_LOCAL_QUALIFICATION_MERGED",
+          "pr": 1896,
+          "head": "2bc63af5826b77e3525d41c6208bcc45844b4f85",
+          "mergeCommit": "c37df656ecf8b1cf05e957bd1ad7d21fbdae6db3",
+          "qualificationSha": "1d1856fe71d527d430ec1e30689362f804eeff1b",
+          "archiveCommit": "fd0b64e9c8ccb59b120488d8935d16a7efc1ccf8",
+          "archiveRun": 52415931352,
+          "uniquePassingTests": 21,
+          "failedCurrentTests": 0,
+          "scopeChecks": [
+            {
+              "run": 52416615061,
+              "job": 162141712717,
+              "conclusion": "success",
+              "skipped": 7
+            },
+            {
+              "run": 52416615057,
+              "job": 162141712559,
+              "conclusion": "success",
+              "skipped": 5
+            },
+            {
+              "run": 52416615011,
+              "job": 162141712377,
+              "conclusion": "success",
+              "skipped": 4
+            },
+            {
+              "run": 52416615032,
+              "job": 162141712497,
+              "conclusion": "success",
+              "skipped": 12
+            },
+            {
+              "run": 52416615049,
+              "job": 162141712258,
+              "conclusion": "success",
+              "skipped": 1
+            },
+            {
+              "run": 52416615153,
+              "job": 162141712213,
+              "conclusion": "success",
+              "skipped": 1
+            },
+            {
+              "run": 52416615017,
+              "job": 162141712310,
+              "conclusion": "success",
+              "skipped": 1
+            },
+            {
+              "run": 52416615501,
+              "job": 162141714815,
+              "conclusion": "success",
+              "skipped": 25
+            },
+            {
+              "run": 52416615783,
+              "job": 162141721898,
+              "conclusion": "success",
+              "skipped": 5
+            }
+          ],
+          "skippedGitHubJobsInScopeRuns": 61,
+          "observedExternalChecks": {
+            "status": "pending at merge",
+            "apps": [
+              "reeferreview",
+              "420-integrated-status",
+              "shutterbud",
+              "420-integrated-explorer",
+              "doobtube"
+            ]
+          },
+          "mergeVerified": true,
+          "nativeAuthorityDeploymentVerified": false,
+          "nativeFundedSettlementVerified": false,
+          "disposition": "Repository-local awards integration qualified and merged; no live authority enrollment, actual external canonical proof or payout asserted.",
+          "receipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json",
+          "prReceiptArchiveCommit": "a540ae3139dbfbdaf8135d85549287e35608d60f",
+          "pinnedBlobsVerifiedOnMain": 18,
+          "scopeLogPathsVerifiedOnMain": 9
+        },
+        "scope": "Repository-local canonical Registry-resolved Identity/jury authority composition, current issuer revocation, frozen jury Merkle membership and ballot nullifiers; actual native Treasury Vault, Grants milestone and guarded Pay checkout settlement, deterministic reservation and Pay nonce, wrong merchant/replay denial, finalized receipt verification and PostgreSQL conservation/recovery; prior awards, nominations and voting persistence retained."
       },
       "disposition": {
-        "status": "ACTIVE_CANONICAL_AUTHORITY_INTEGRATION_UNVERIFIED",
+        "status": "CLOSED_REPOSITORY_LOCAL_QUALIFICATION",
         "baseline": "f7445852cf98f5b734c4ebe66b601d2350355505",
         "scope": "Original HZ-R14 awards, nominations, voting and prize settlement; preserve HZ-R01–R13 evidence and existing live gates.",
-        "implementation": "Persistent award lifecycle, signed role-specific authority adapter, deterministic results and runoff, privacy-safe archives, staged idempotent prize reservation and recovery; 21 repository-local tests passed, actual PostgreSQL and isolated signed authorities.",
-        "limitations": "Approved native Identity/jury/Treasury/Grants/Pay authority transport enrollment and actual canonical proof and funded settlement are not verified. HZ-TN-02/07/08 remain open; no live deployment, actual payment, or universal Sybil detection claimed.",
-        "ciScope": "Nine exact-source PR checks passed; 61 jobs skipped in the scoped runs; no broad functional suite executed."
+        "implementation": "Repository-local canonical Registry-resolved Identity/jury authority composition, current issuer revocation, frozen jury Merkle membership and ballot nullifiers; actual native Treasury Vault, Grants milestone and guarded Pay checkout settlement, deterministic reservation and Pay nonce, wrong merchant/replay denial, finalized receipt verification and PostgreSQL conservation/recovery; prior awards, nominations and voting persistence retained.",
+        "limitations": "Repository-local isolated actual native contracts and PostgreSQL; approved signed Identity fixture conclusions, canonical issuer enrollment/revocation and jury Merkle membership. Live approved verifier enrollment, real external authority accounts and actual live funds/deployment remain HZ-TN-02/07/08. Pay reservation is noncustodial, not escrow. HZ-GCA-18/HZ-TN-01–12 remain open and HZ-GCA-19 deferred; no testnet readiness or production promotion.",
+        "ciScope": "Nine final exact-source scope checks passed, 149 jobs skipped; earlier 21 tests retained and 2 new distinct scenarios passed. Unintended Dice run completed, transitive Indexer and Explorer functional jobs cancelled; all three scope routes corrected. No native retests during PR integration.",
+        "findings": [
+          "HZ-F13",
+          "HZ-F14",
+          "HZ-F15"
+        ]
       }
     },
     {
@@ -966,7 +1071,12 @@
       "title": "Indexer and cross-service integration",
       "status": "OPEN",
       "qualificationSha": null,
-      "evidence": null
+      "evidence": null,
+      "disposition": {
+        "status": "ACTIVE",
+        "baseline": "17fa6ebb4464151d83f5f64a548a18a3354f49ec",
+        "scope": "Indexer and cross-service integration; retain all HZ-R01–R14 evidence and existing live gates."
+      }
     },
     {
       "id": "HZ-R16",
@@ -1096,6 +1206,6 @@
     "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
     "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
     "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion.",
-    "nextActiveMilestone": "HZ-R14"
+    "nextActiveMilestone": "HZ-R15"
   }
 }

@@ -113,24 +113,30 @@
       "priority": "P0",
       "description": "Awards and voting persistence",
       "owner": "HZ-R14",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local canonical Registry-resolved Identity/jury authority composition, current issuer revocation, frozen jury Merkle membership and ballot nullifiers; actual native Treasury Vault, Grants milestone and guarded Pay checkout settlement, deterministic reservation and Pay nonce, wrong merchant/replay denial, finalized receipt verification and PostgreSQL conservation/recovery; prior awards, nominations and voting persistence retained. Repository-local isolated actual native contracts and PostgreSQL; approved signed Identity fixture conclusions, canonical issuer enrollment/revocation and jury Merkle membership. Live approved verifier enrollment, real external authority accounts and actual live funds/deployment remain HZ-TN-02/07/08. Pay reservation is noncustodial, not escrow. HZ-GCA-18/HZ-TN-01–12 remain open and HZ-GCA-19 deferred; no testnet readiness or production promotion.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-native-archive/pr-1897/RECEIPT.json"
     },
     {
       "id": "HZ-F14",
       "priority": "P1",
       "description": "Jury and threshold adapter composition",
       "owner": "HZ-R14",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local canonical Registry-resolved Identity/jury authority composition, current issuer revocation, frozen jury Merkle membership and ballot nullifiers; actual native Treasury Vault, Grants milestone and guarded Pay checkout settlement, deterministic reservation and Pay nonce, wrong merchant/replay denial, finalized receipt verification and PostgreSQL conservation/recovery; prior awards, nominations and voting persistence retained. Repository-local isolated actual native contracts and PostgreSQL; approved signed Identity fixture conclusions, canonical issuer enrollment/revocation and jury Merkle membership. Live approved verifier enrollment, real external authority accounts and actual live funds/deployment remain HZ-TN-02/07/08. Pay reservation is noncustodial, not escrow. HZ-GCA-18/HZ-TN-01–12 remain open and HZ-GCA-19 deferred; no testnet readiness or production promotion.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-native-archive/pr-1897/RECEIPT.json"
     },
     {
       "id": "HZ-F15",
       "priority": "P0",
       "description": "Prize settlement persistence",
       "owner": "HZ-R14",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local canonical Registry-resolved Identity/jury authority composition, current issuer revocation, frozen jury Merkle membership and ballot nullifiers; actual native Treasury Vault, Grants milestone and guarded Pay checkout settlement, deterministic reservation and Pay nonce, wrong merchant/replay denial, finalized receipt verification and PostgreSQL conservation/recovery; prior awards, nominations and voting persistence retained. Repository-local isolated actual native contracts and PostgreSQL; approved signed Identity fixture conclusions, canonical issuer enrollment/revocation and jury Merkle membership. Live approved verifier enrollment, real external authority accounts and actual live funds/deployment remain HZ-TN-02/07/08. Pay reservation is noncustodial, not escrow. HZ-GCA-18/HZ-TN-01–12 remain open and HZ-GCA-19 deferred; no testnet readiness or production promotion.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r14-native-archive/pr-1897/RECEIPT.json"
     },
     {
       "id": "HZ-F16",

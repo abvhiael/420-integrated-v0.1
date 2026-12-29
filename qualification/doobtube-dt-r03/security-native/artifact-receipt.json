@@ -1,0 +1,19 @@
+{
+  "id": 18162381254,
+  "name": "dt-r03-security-native",
+  "size_in_bytes": 679,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18162381254",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18162381254/zip",
+  "expired": false,
+  "created_at": "2026-12-29T16:13:08Z",
+  "expires_at": "2027-01-05T16:12:45Z",
+  "updated_at": "2026-12-29T16:13:08Z",
+  "digest": "sha256:921bb8edfbbb8397825caba6cdb743099b8e5e71aa9cbda2b3fbea1e89cd42b2",
+  "workflow_run": {
+    "id": 52560949334,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "dt-r03-native-only",
+    "head_sha": "4f9259f99945ea0ee0c3da5464332bd95279a18a"
+  }
+}

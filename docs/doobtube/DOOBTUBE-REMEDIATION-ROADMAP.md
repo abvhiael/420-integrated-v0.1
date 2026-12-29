@@ -6,7 +6,7 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 |---|---|---|
 | DT-R01 | Baseline, inventory and historical reconciliation | CLOSED — STATIC QUALIFIED, ARCHIVED AND MERGED; HISTORICAL RAW ARTIFACTS UNAVAILABLE |
 | DT-R02 | Contracts, ABIs and authority | QUALIFIED REPOSITORY SCOPE; ARCHIVED; INTEGRATION PENDING |
-| DT-R03 | Native dependency and transport | NOT STARTED |
+| DT-R03 | Native dependency and transport | QUALIFIED REPOSITORY TRANSPORT; ARCHIVED; INTEGRATION PENDING |
 | DT-R04 | 420ID, Wallet and authentication | NOT STARTED |
 | DT-R05 | Deployable backend | NOT STARTED |
 | DT-R06 | Persistence and durable jobs | NOT STARTED |
@@ -27,4 +27,4 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 
 DOOBTUBE-12 retains real public-testnet evidence. DOOBTUBE-13 remains Genesis/production acceptance. Do not promote local or simulated evidence to live readiness.
 
-DT-R01 integration: `70a9f7a8438f83602b0ecb571fbedc1733d789ed`. Closure recorded in the acceptance register. DT-R02 is next; not yet implemented.
+DT-R01 integration: `70a9f7a8438f83602b0ecb571fbedc1733d789ed`. Closure recorded in the acceptance register. DT-R02 and DT-R03 are implemented and repository-qualified on the dependent implementation branch; integration and formal closure pending. DT-R04 follows.

@@ -38,7 +38,7 @@ for p in git('ls-tree','-r','--name-only',head,'.github/workflows').decode().spl
  jobs=d.get('jobs',{})
  gate=jobs.get('rum07-scope',{})
  predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07: merge qualified backend')))"
- if gate.get('uses')!='./.github/workflows/rum07-closeout-scope.yml' or gate.get('if')!='\${{ '+predicate+' }}' or any(not j.get('if','').startswith('\${{ !'+predicate) for k,j in jobs.items() if k!='rum07-scope'):
+ if gate.get('uses')!='./.github/workflows/rum07-closeout-scope.yml' or gate.get('if')!='${{ '+predicate+' }}' or any(not j.get('if','').startswith('${{ !'+predicate) for k,j in jobs.items() if k!='rum07-scope'):
   unexpected.append(p)
  else:
   old=yaml.load(read(ANCHOR,p),Loader=yaml.BaseLoader)
@@ -46,6 +46,13 @@ for p in git('ls-tree','-r','--name-only',head,'.github/workflows').decode().spl
   for k,j in jobs.items():
    if k=='rum07-scope':continue
    original=old['jobs'][k]
+   prior=original.get('if')
+   if prior is not None:
+    prior=prior.strip()
+    if prior.startswith('${{') and prior.endswith('}}'):prior=prior[3:-2].strip()
+    expected='${{ !'+predicate+' && ('+prior+') }}'
+   else:expected='${{ !'+predicate+' }}'
+   assert j['if']==expected,(p,k,'condition changed outside RUM-07')
    assert {x:y for x,y in j.items() if x!='if'}=={x:y for x,y in original.items() if x!='if'},(p,k)
   report.append([p,fired,'exact RUM-07 receipt gate'])
 print(json.dumps(report,indent=2))

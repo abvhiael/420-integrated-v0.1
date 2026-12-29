@@ -224,7 +224,7 @@ function coordinatorStore(jobs){
   list:()=>[...jobs.values()].map(clone)
  });
 }
-function makeDomains(state,ctx,surfaces,deps){
+function makeDomains(state,ctx,surfaces,deps,awardClock=Date.now){
  const storage=deps.privateStorage;
  if(!storage||storage instanceof DeterministicPrivateStorage420||!["get","put","delete","has"].every(k=>typeof storage[k]==="function"))fail(503,"DEPENDENCY_UNAVAILABLE");
  if(!deps.canonicalPublication&&(!deps.creativeKernel||deps.creativeKernel instanceof DeterministicCreativeKernel420))fail(503,"DEPENDENCY_UNAVAILABLE");
@@ -255,7 +255,7 @@ function makeDomains(state,ctx,surfaces,deps){
   provider.cachedDescriptor=null;providers.set(prefix,provider);return provider;
  }
  const prizeSurface=prizes?Object.freeze({schedule:prizes.schedule.bind(prizes),plan:prizes.plan.bind(prizes),publicAccounting:prizes.publicAccounting.bind(prizes)}):null;
- const awardLifecycle=deps.awardAuthority?createAwardLifecycle420({awards,prizes,authority:deps.awardAuthority,clock:Date.now,request:ctx}):null;
+ const awardLifecycle=deps.awardAuthority?createAwardLifecycle420({awards,prizes,authority:deps.awardAuthority,clock:awardClock,request:ctx}):null;
  const tx=Object.freeze({workspace,generation,publication,community,charts,awards,prizes:prizeSurface,awardLifecycle,
   resolveGenerationProvider,
   loadGenerationArtifact:async(job,item)=>{
@@ -288,7 +288,7 @@ function makeDomains(state,ctx,surfaces,deps){
   return {schemaVersion:version,jobs:state.jobs,...Object.fromEntries(Object.entries(fields).map(([d,names])=>[d,d==="compute"?state.compute:d==="prizes"?(prizes?capture(prizes,names):state.prizes):capture(d==="awardDomain"?awardDomain:tx[d],names)]))};
  }};
 }
-export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
+export function createPostgresDomainRuntime420({pool,config,key,dependencies,awardClock=Date.now}){
  if(!pool||typeof pool.connect!=="function")fail(503,"DEPENDENCY_UNAVAILABLE");
  const ns=runtimeNamespace(config),crypt=codec(key,ns);
  const ready=fn(dependencies,"checkReady");
@@ -557,7 +557,7 @@ export function createPostgresDomainRuntime420({pool,config,key,dependencies}){
     const project=state.workspace.projects.get(ctx.resourceRef);
     if(dependencies.canonicalPublication&&ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&[...state.publication.attempts.values()].some(a=>a.projectId===ctx.resourceRef&&a.status==="RUNNING"))fail(409,"RECONCILIATION_REQUIRED");
     if(ctx.mutation&&ctx.domain==="workspace"&&ctx.operation!=="delete"&&project?.pendingStorage&&project.pendingStorage.key!==ctx.key)fail(409,"RECONCILIATION_REQUIRED");
-    const domain=makeDomains(state,ctx,surfaces,dependencies);
+    const domain=makeDomains(state,ctx,surfaces,dependencies,awardClock);
     const result=await work(domain.tx);
     if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||result.source!=="420hz:"+ctx.domain||result.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
     if(!ctx.mutation&&ctx.domain==="charts"&&ctx.operation==="snapshot"&&dependencies.canonicalChartSource){await save(c,row,domain.snapshot())}

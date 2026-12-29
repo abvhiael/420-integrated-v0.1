@@ -1,4 +1,5 @@
 import {readConfig,loadBindings} from "./config.mjs";
+import {createAwardAuthority420} from "./award-authority.mjs";
 import {bindProductionRegistry,registryOptions} from "./registry.mjs";
 import {bindProductionDomains} from "./domains.mjs";
 import {bindPostgresRuntime420} from "./postgres-runtime.mjs";
@@ -24,8 +25,8 @@ try{
  if(config.production){const m=qualified.authorities?.moderation,s=qualified.authorities?.communitySource;if(typeof m?.authorizeCommunityDecision!=="function"||typeof m?.authorizeCommunityReview!=="function"||typeof s?.account!=="function"||typeof s?.creator!=="function"||typeof s?.recording!=="function")throw Error("COMMUNITY_AUTHORITY_REQUIRED");}
  const communityBound=config.production?Object.freeze({...qualified,authorities:Object.freeze({...qualified.authorities,moderation:Object.freeze({...qualified.authorities.moderation,strictSources:true})})}):qualified;
  const chartBound=config.production?Object.freeze({...communityBound,domainDependencies:Object.freeze({...communityBound.domainDependencies,canonicalChartSource:creativeReader.chartSource({listenerKey:Buffer.from(process.env.HZ_STATE_KEY??"","hex"),attestorRef:supplied.playback.attestorRef,authority:supplied.chartAuthority,startBlock:Number(process.env.HZ_CHART_START_BLOCK??"0")})})}):communityBound;
- if(config.production){const a=supplied.awardAuthority;if(!a||["authorize","source","eligibility","support","abuse","funding","reserve","observePayment","submitPayment"].some(k=>typeof a[k]!=="function"))throw Error("AWARD_AUTHORITY_REQUIRED");}
- const awardBound=config.production?Object.freeze({...chartBound,domainDependencies:Object.freeze({...chartBound.domainDependencies,awardAuthority:supplied.awardAuthority})}):chartBound;
+ const awardAuthority=config.production?createAwardAuthority420(config,supplied.awardAuthority,JSON.parse(process.env.HZ_AWARD_AUTHORITY_KEYS_JSON??"null")):null;
+ const awardBound=config.production?Object.freeze({...chartBound,domainDependencies:Object.freeze({...chartBound.domainDependencies,awardAuthority})}):chartBound;
  const bindings=bindProductionDomains(config,bindProductionRegistry(config,bindPostgresRuntime420(config,bindCanonicalPublication420(config,bindResourcePrivateStorage420(config,awardBound,readers,Buffer.from(process.env.HZ_STATE_KEY??"","hex")),readers,creativeReader),process.env),process.env));
  host=await createHost420(config,bindings);
  await host.start();

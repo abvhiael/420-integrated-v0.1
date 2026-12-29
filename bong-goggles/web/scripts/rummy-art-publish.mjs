@@ -1,0 +1,35 @@
+import {readFile,writeFile,readdir,mkdir,lstat} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+import {RUMMY_SUITS,RUMMY_RANKS,RUMMY_AVATARS,RUMMY_BACKS,RUMMY_TABLES,RUMMY_JOKERS,RUMMY_RUNTIME_NAMES,rummyCardPath,RUMMY_ART_ROOT} from '../core/rummy-art.js';
+const manifest=JSON.parse(await readFile(new URL('../core/rummy-art.json',import.meta.url),'utf8'));
+const names=Object.keys(manifest.assets).sort();
+const hash=(algorithm,b)=>createHash(algorithm).update(b).digest('hex');
+const blob=b=>hash('sha1',Buffer.concat([Buffer.from('blob '+b.length+'\0'),b]));
+const png=(b)=>sharp(b,{failOn:'warning',limitInputPixels:4096*4096});
+const cardNames=new Set([...RUMMY_SUITS.flatMap(s=>RUMMY_RANKS.map(r=>rummyCardPath(s,r).slice(RUMMY_ART_ROOT.length))),...RUMMY_JOKERS,RUMMY_BACKS[0]]);
+const backOptions=new Set(RUMMY_BACKS.slice(1));
+const runtime=new Set(RUMMY_RUNTIME_NAMES);
+assert.equal(names.length,230);assert.equal(cardNames.size,55);assert.equal(RUMMY_AVATARS.length,25);assert.equal(RUMMY_BACKS.length,6);assert.equal(RUMMY_TABLES.length,4);
+assert.deepEqual(names.filter(n=>manifest.assets[n].role==='runtime'),[...runtime].sort());
+for(const n of [...cardNames,...RUMMY_AVATARS,...RUMMY_BACKS,...RUMMY_TABLES])assert.ok(runtime.has(n),n);
+async function walk(root,dir=''){const found=[];for(const e of await readdir(resolve(root,dir),{withFileTypes:true})){const n=dir?dir+'/'+e.name:e.name;if(e.isDirectory())found.push(...await walk(root,n));else{assert.ok(e.isFile(),'nonregular '+n);found.push(n);}}return found;}
+export function countRummyPips(raw,w,h,suit){const mask=new Uint8Array(w*h);for(let y=15;y<h-15;y++)for(let x=15;x<w-15;x++){const p=(y*w+x)*4,r=raw[p],g=raw[p+1],b=raw[p+2];if(raw[p+3]>200&&(suit==='clubs'||suit==='spades'?r<100&&g<100&&b<100:r>80&&g<80&&b<80&&r>g+35))mask[y*w+x]=1;}
+let count=0;for(let p=0;p<mask.length;p++){if(!mask[p])continue;const q=[p];mask[p]=0;let x0=w,x1=0,y0=h,y1=0;for(let i=0;i<q.length;i++){const a=q[i],x=a%w,y=Math.floor(a/w);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const k of [a-1,a+1,a-w,a+w])if(mask[k]){mask[k]=0;q.push(k);}}if(q.length>140&&(x0+x1+1)/2>80&&(y0+y1+1)/2>85)count++;}return count;}
+export async function verifyRummyAsset(n,data){const pin=manifest.assets[n];assert.ok(pin,n);assert.equal(data.length,pin.bytes,n+' size');assert.equal(blob(data),pin.blob,n+' Git blob');const image=png(data),m=await image.metadata();assert.equal(m.format,'png',n);assert.equal(m.pages??1,1,n);assert.ok(m.width>0&&m.height>0&&m.width<=4096&&m.height<=4096,n+' dimensions');
+const {data:raw,info}=await image.ensureAlpha().raw().toBuffer({resolveWithObject:true});assert.equal(info.channels,4);assert.equal(raw.length,m.width*m.height*4);let transparent=0,maxAlpha=0;for(let i=3;i<raw.length;i+=4){transparent+=Number(raw[i]===0);maxAlpha=Math.max(maxAlpha,raw[i]);}
+if(runtime.has(n)&&n!=='rummy-wallpaper.png')assert.ok(m.hasAlpha&&transparent>0&&transparent<m.width*m.height&&maxAlpha>=240,n+' transparency');
+if(n==='rummy-wallpaper.png')assert.ok(m.width>=1280&&m.height>=720&&m.width>m.height&&transparent===0,n+' landscape');
+if(cardNames.has(n)){assert.deepEqual([m.width,m.height],manifest.cardDimensions,n+' card dimensions');for(const [x,y] of [[0,0],[299,0],[0,419],[299,419]])assert.equal(raw[(y*m.width+x)*4+3],0,n+' card corners');}
+if(RUMMY_AVATARS.includes(n))assert.deepEqual([m.width,m.height],manifest.avatarDimensions,n+' avatar dimensions');
+const match=/^card-(clubs|diamonds|hearts|spades)-(2|3|4|5|6|7|8|9|10)\.png$/.exec(n);const pips=match?countRummyPips(raw,m.width,m.height,match[1]):null;if(match)assert.equal(pips,Number(match[2]),n+' pip count');
+return {name:n,bytes:data.length,sha256:hash('sha256',data),blob:pin.blob,width:m.width,height:m.height,transparent,maxAlpha,pips,role:pin.role};}
+export async function publishRummyArt(root,out,{publicBuild=false}={}){const dir=resolve(root,manifest.root);assert.ok((await lstat(dir)).isDirectory());assert.deepEqual((await walk(dir)).sort(),[...names,...manifest.ignoredNonArtwork].sort(),'Rummy source inventory');
+for(const n of manifest.ignoredNonArtwork)assert.deepEqual(await readFile(resolve(dir,n)),Buffer.from('\n'),n+' marker');
+const source=[],published=[],seen=new Set();for(const n of names){const b=await readFile(resolve(dir,n));const record=await verifyRummyAsset(n,b);assert.ok(!seen.has(record.sha256),n+' duplicate');seen.add(record.sha256);source.push(record);if(!runtime.has(n)||(publicBuild&&n!=='rummy-logo.png'))continue;
+const data=backOptions.has(n)?await png(b).resize(300,420,{fit:'fill'}).png().toBuffer():b;
+const meta=await png(data).metadata();if(backOptions.has(n)){assert.deepEqual([meta.width,meta.height],manifest.cardDimensions,n+' normalized back');assert.ok(meta.hasAlpha);}
+const target=resolve(out,manifest.root,n);await mkdir(dirname(target),{recursive:true});await writeFile(target,data);assert.deepEqual(await readFile(target),data,n+' published bytes');published.push({name:n,bytes:data.length,sha256:hash('sha256',data),width:meta.width,height:meta.height});}
+assert.deepEqual((await walk(resolve(out,manifest.root))).sort(),publicBuild?['rummy-logo.png']:[...runtime].sort(),'Rummy publication allowlist');return {source,published,publicBuild};}

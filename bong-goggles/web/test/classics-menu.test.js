@@ -164,6 +164,7 @@ test('Catalogue games use their own approved catalogue artwork without changing 
   "spades": "spades/spades-logo.png",
   "500": "500/500-logo.png",
   "canasta": "canasta/canasta-logo.png",
+  "rummy": "rummy/rummy-logo.png",
   "tarabish": "tarabish/tarabish-logo.png",
   "potopoly": "potopoly/potopoly-logo.png",
   "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"

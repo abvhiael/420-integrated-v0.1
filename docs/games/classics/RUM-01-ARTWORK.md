@@ -1,0 +1,7 @@
+# RUM-01 — Artwork inventory and publication (OPEN)
+
+Pinned source commit: 856d80c764eb7d7fe62df517eea7d79d9b6664ef; artwork tree: 79ba1cbdd4d2dfb938c746ee8dce863ca1a7d831. Repository inventory: 230 PNGs, 14 newline markers. The manifest records Git blob and byte pins for every source. Runtime publication excludes 10 legacy branding/background assets and 17 static reference compositions; five alternate card backs remain active. Public builds publish only the approved logo until documented artwork rights clearance. Planned catalogue status retained. No gameplay activation.
+
+Local archive audit: all 36 numerical card faces passed central pip counts, all 55 original cards matched 300×420 transparent-corner dimensions and all 25 avatars matched 256×256. The inspected avatars/buttons/decor/icons/panels/reference/table subtree identities matched the pinned Git tree. Legacy branding/background archives did not match the corresponding repository subtrees; exact checked-out PNG validation and full build remain required. Court assignments follow the approved roster; generated likeness accuracy is not legal clearance. No rights clearance evidence supplied. No live deployment or CI qualification claimed.
+
+Remaining: exact checkout verifier and frontend build; independent evidence archival/readback; rights disposition prior to public release; exact-source CI restrictions and merge review. Do not advance to RUM-02 or mark qualified yet.

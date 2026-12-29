@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {RUMMY_LOGO,RUMMY_AVATARS,RUMMY_BACKS,RUMMY_TABLES,rummyArt,rummyCardPath,rummyAvatarPath,rummyBackPath,rummyTablePath} from '../core/rummy-art.js';
+import {publishRummyArt} from '../scripts/rummy-art-publish.mjs';
+import {classicGameById} from '../core/classics.js';
+import {renderGameCatalogue} from '../core/games-ui.js';
+test('RUM-01 artwork choices and fail-closed resolver',()=>{assert.equal(RUMMY_AVATARS.length,25);assert.equal(RUMMY_BACKS.length,6);assert.equal(RUMMY_TABLES.length,4);assert.equal(rummyAvatarPath(25),'/assets/games/rummy/avatars/avatar-25.png');assert.equal(rummyBackPath(5),'/assets/games/rummy/reference/cards/card-back-option-05.png');assert.equal(rummyTablePath('orange'),'/assets/games/rummy/table/felt-orange.png');assert.equal(rummyCardPath('spades','k'),'/assets/games/rummy/card-spades-k.png');for(const n of ['../x','reference/dialogs/new-game-dialog.png','branding/logo-variant-badge.png'])assert.throws(()=>rummyArt(n));assert.throws(()=>rummyAvatarPath(0));assert.throws(()=>rummyBackPath(6));});
+test('RUM-01 planned catalogue uses approved logo with no play link',()=>{assert.equal(classicGameById('rummy').status,'planned');const tile=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g).find(t=>t.includes('href="/games/rummy"'));assert.ok(tile.includes(RUMMY_LOGO));assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/href="[^"]*\/play/);});
+test('RUM-01 pinned source, publication, and rights gate',async()=>{const root=resolve(import.meta.dirname,'..');const temp=await mkdtemp(join(tmpdir(),'rum01-'));try{const result=await publishRummyArt(root,join(temp,'local'));assert.equal(result.source.length,230);assert.equal(result.source.filter(x=>x.pips!==null).length,36);assert.equal(result.published.filter(x=>x.name.includes('card-back-option')).length,5);assert.ok(result.published.every(x=>!x.name.startsWith('reference/')||x.name.startsWith('reference/cards/')));const production=await publishRummyArt(root,join(temp,'public'),{publicBuild:true});assert.deepEqual(production.published.map(x=>x.name),['rummy-logo.png']);}finally{await rm(temp,{recursive:true,force:true});}});

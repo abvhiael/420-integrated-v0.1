@@ -26,7 +26,7 @@ export class LocalTable {
  #authority;#serial=0;#viewer=null;#players;#history=[];
  constructor(config,seats,{authorityFactory=(settings)=>new Authority(settings),id=globalThis.crypto.randomUUID()}={}){const used=new Set(seats.filter(s=>(s.level??'human')==='human').map(s=>s.avatar));const assigned=seats.map((s,i)=>{if((s.level??'human')==='human')return s;const avatar=Array.from({length:25},(_,j)=>avatarId(j)).find(a=>!used.has(a));used.add(avatar);return {username:'Computer '+(i+1)+' ('+s.level+')',avatar,confirmed:true,level:s.level}});this.#players=validatedMetadata(assigned,config.playerCount);if(!this.#players.some(s=>s.level==='human'))throw Error('At least one human seat required');this.#authority=authorityFactory({matchId:id,variant:config.variant,mode:'local',playerCount:config.playerCount,config:config.match,avatars:this.#players.map(s=>s.avatar)});this.#authority.start(this.#id());this.#resetHistory();}
  #id(){return 'table-'+(++this.#serial)}
-#resetHistory(){const p=this.public();this.#history=p.discardTop?[{kind:'discard',seat:p.dealer,cards:[p.discardTop]}]:[]}
+#resetHistory(){const p=this.public();this.#history=p.discardTop?[{kind:'reveal',seat:p.dealer,cards:[p.discardTop]}]:[]}
  get players(){return metadata(this.#players)}
  get viewer(){return this.#viewer}
  public(){return this.#authority.publicState()}

@@ -23,12 +23,12 @@ for(const s of suits)for(let a=0;a<13;a++)for(let b=a+3;b<=13;b++)patterns.push(
 // no stock, other hands, ledger, seed, private events or authority references.
 export function observation(view,history=[]){
  if(!view||view.status!=='active'||view.turn!==view.seat||!['draw','play'].includes(view.phase)||!Array.isArray(view.hand)||!Array.isArray(view.legalActions))throw Error('AI_REQUIRES_ACTIVE_SEAT');
- return {variant:view.variant,seat:view.seat,turn:view.turn,status:'active',phase:view.phase,revision:view.revision,hand:[...view.hand],handCounts:[...view.handCounts],stockCount:view.stockCount,discardTop:view.discardTop,discardCount:view.discardCount,recycles:view.recycles,turnsCompleted:view.turnsCompleted,melds:view.melds.map(m=>({id:m.id,owner:m.owner,kind:m.kind,cards:m.cards.map(c=>({id:c.id,as:c.as}))})),legalActions:view.legalActions.map(a=>a.type==='DISCARD'?{type:a.type,cardId:a.cardId}:a.type==='MELD'?{type:a.type,kind:a.kind,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:a.type==='LAY_OFF'?{type:a.type,meldId:a.meldId,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:{type:a.type}),history:history.slice(-640).filter(e=>['discard','take','meld','recycle'].includes(e.kind)).map(e=>({kind:e.kind,seat:e.seat,cards:[...(e.cards??[])]}))}
+ return {variant:view.variant,seat:view.seat,turn:view.turn,status:'active',phase:view.phase,revision:view.revision,hand:[...view.hand],handCounts:[...view.handCounts],stockCount:view.stockCount,discardTop:view.discardTop,discardCount:view.discardCount,recycles:view.recycles,turnsCompleted:view.turnsCompleted,melds:view.melds.map(m=>({id:m.id,owner:m.owner,kind:m.kind,cards:m.cards.map(c=>({id:c.id,as:c.as}))})),legalActions:view.legalActions.map(a=>a.type==='DISCARD'?{type:a.type,cardId:a.cardId}:a.type==='MELD'?{type:a.type,kind:a.kind,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:a.type==='LAY_OFF'?{type:a.type,meldId:a.meldId,cards:a.cards.map(c=>({id:c.id,as:c.as}))}:{type:a.type}),history:history.slice(-640).filter(e=>['reveal','discard','take','meld','recycle'].includes(e.kind)).map(e=>({kind:e.kind,seat:e.seat,cards:[...(e.cards??[])]}))}
 }
 function knowledge(o,level){
  const dead=new Set(o.melds.flatMap(m=>m.cards.map(c=>c.id))),pile=new Set(o.discardTop?[o.discardTop]:[]),wanted=new Map(),discarded=new Map();
  const history=level==='easy'?[]:level==='medium'?o.history.slice(-12):o.history;
- for(const e of history){if(e.kind==='recycle'){pile.clear();continue}if(e.kind==='discard'){pile.add(e.cards[0]);if(e.seat!==o.seat){if(!discarded.has(e.seat))discarded.set(e.seat,new Set());discarded.get(e.seat).add(e.cards[0]);wanted.get(e.seat)?.delete(e.cards[0])}}if(e.kind==='take'){pile.delete(e.cards[0]);if(e.seat!==o.seat){if(!wanted.has(e.seat))wanted.set(e.seat,new Set());wanted.get(e.seat).add(e.cards[0]);discarded.get(e.seat)?.delete(e.cards[0])}}if(e.kind==='meld')for(const id of e.cards){dead.add(id);wanted.get(e.seat)?.delete(id)}}
+ for(const e of history){if(e.kind==='recycle'){pile.clear();continue}if(e.kind==='reveal'){pile.add(e.cards[0]);continue}if(e.kind==='discard'){pile.add(e.cards[0]);if(e.seat!==o.seat){if(!discarded.has(e.seat))discarded.set(e.seat,new Set());discarded.get(e.seat).add(e.cards[0]);wanted.get(e.seat)?.delete(e.cards[0])}}if(e.kind==='take'){pile.delete(e.cards[0]);if(e.seat!==o.seat){if(!wanted.has(e.seat))wanted.set(e.seat,new Set());wanted.get(e.seat).add(e.cards[0]);discarded.get(e.seat)?.delete(e.cards[0])}}if(e.kind==='meld')for(const id of e.cards){dead.add(id);wanted.get(e.seat)?.delete(id)}}
  if(o.discardTop)pile.add(o.discardTop);
  const knownOpponent=new Set([...wanted.values()].flatMap(s=>[...s]));
  const unseen=deckFor(o.variant).filter(id=>!o.hand.includes(id)&&!dead.has(id)&&!pile.has(id)&&!knownOpponent.has(id));
@@ -74,7 +74,7 @@ export function decide(o,level='medium',seed=0){
  const winning=a.filter(x=>x.cards?.length===o.hand.length||x.type==='DISCARD'&&o.hand.length===1);if(winning.length)return winning[0];
  const melds=a.filter(x=>x.cards?.length),discards=a.filter(x=>x.type==='DISCARD');
  if(level==='easy'){if(melds.length&&random()<.88)return maxBy(melds,x=>x.cards.length*10+x.cards.reduce((s,c)=>s+points(c.id),0)/20);return maxBy(discards.length?discards:melds,x=>x.cardId?points(x.cardId)-o.hand.filter(y=>isRelated(x.cardId,y)).length*2+random()*3:x.cards.length)}
- const now=potential(o.hand,k,true),opponentNear=o.handCounts.some((n,s)=>s!==o.seat&&n<=3);
+ const alreadyPlayed=o.history.some(e=>e.kind==='meld'&&e.seat===o.seat);const now=potential(o.hand,k,true),opponentNear=o.handCounts.some((n,s)=>s!==o.seat&&n<=3);
  const score=a=>{
  const h=removed(o.hand,a);const improvement=now-potential(h,k,true);
  if(a.type==='DISCARD')return improvement-risk(a.cardId,o,k,level==='hard')*.75-(joker(a.cardId)?9:0);
@@ -83,7 +83,9 @@ export function decide(o,level='medium',seed=0){
  // Prefer holding a complete combination only when it is likely to enable
  // a larger combination or a near-term going-out; urgent hands shed risk.
  const retention=h.length>2&&!opponentNear&&o.stockCount>4?(level==='hard'?1.9:1.1):0;
- return improvement+deadwood*.25+a.cards.length*.9-flex-retention;
+ const rummyReserve=!alreadyPlayed&&!opponentNear&&h.length>=2&&h.length<=4&&potential(h,k,true)<7?(level==='hard'?7:3):0;
+ let assignment=0;if(usedJoker){for(const c of a.cards.filter(c=>c.as!==null)){if(h.includes(c.as))assignment-=4;const represented=a.cards.map(x=>x.as??x.id);if(a.kind==='run'){const rr=represented.map(rank).sort((x,y)=>x-y),s=suit(c.as),ends=[rr[0]-1,rr.at(-1)+1].filter(r=>r>=0&&r<13).map(r=>s+'-'+ranks[r]);for(const id of ends)assignment+=h.includes(id)?2:level==='hard'&&k.unseen.includes(id)?.35:0}else if(a.kind==='set'){for(const s of suits){const id=s+'-'+c.as.split('-')[1];if(!represented.includes(id)&&h.includes(id))assignment+=2}}}}
+ return improvement+deadwood*.25+a.cards.length*.9-flex-retention-rummyReserve+assignment;
  };
  if(level==='medium')return maxBy(a,score);
  // Hard: shortlist by heuristic, then evaluate bounded hypothetical unseen

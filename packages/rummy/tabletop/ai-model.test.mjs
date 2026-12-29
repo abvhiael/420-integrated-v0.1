@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const out=process.env.RUMMY_TABLETOP_OUTPUT;if(!out)throw Error('RUMMY_TABLETOP_OUTPUT required');
+const {LocalTable}=await import(pathToFileURL(resolve(out,'tabletop/model.mjs')));
+const {fallback}=await import(pathToFileURL(resolve(out,'ai.mjs')));
+test('computer controller assigns unique avatars, protects hidden hands, and rejects stale worker results',()=>{const seats=[{username:'Human',avatar:'avatar-01',confirmed:true,level:'human'},{level:'hard'},{level:'medium'},{level:'easy'}],t=new LocalTable({playerCount:4,variant:'joker',match:{kind:'hands',limit:1}},seats);assert.deepEqual(t.players.map(s=>s.avatar),['avatar-01','avatar-02','avatar-03','avatar-04']);assert.deepEqual(t.players.map(s=>s.level),['human','hard','medium','easy']);let p=t.public();if(p.turn===0){t.reveal(0);t.command({type:'DRAW_STOCK'});t.command({type:'DISCARD',cardId:t.view().hand[0]});p=t.public()}assert.notEqual(p.turn,0);assert.throws(()=>t.reveal(p.turn));assert.equal(t.view(),null);const o=t.computerObservation();assert.equal(o.seat,p.turn);assert(!Object.hasOwn(o,'stock'));assert(!Object.hasOwn(o,'hands'));const a=fallback(o);assert.throws(()=>t.computerCommand(a,o.revision-1));assert.equal(t.public().revision,o.revision);t.computerCommand(a,o.revision);assert.throws(()=>t.computerCommand(a,o.revision));assert.equal(t.view(),null);assert.throws(()=>new LocalTable({playerCount:2,variant:'classic',match:{kind:'hands',limit:1}},[{level:'hard'},{level:'easy'}]))});

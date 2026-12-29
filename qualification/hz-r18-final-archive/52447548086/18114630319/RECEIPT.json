@@ -1,0 +1,23 @@
+{
+  "run": 52447548086,
+  "id": 18114630319,
+  "job": 162245391775,
+  "sha": "7181901afa6d2d1cc532b8129158b4ff8c512e4d",
+  "result": "success",
+  "digest": "19ca03c8a3fb245d5d2a6a723a18dde2013dee412555dd82df74c7cb823521f0",
+  "originalBytes": 30686,
+  "chunks": [
+    {
+      "path": "original.zip",
+      "sha256": "19ca03c8a3fb245d5d2a6a723a18dde2013dee412555dd82df74c7cb823521f0",
+      "bytes": 30686
+    }
+  ],
+  "payloadFiles": {
+    "freeze-integrity.json": "79352bb81143cd8275c725934a7e2aa6fb228c3593c426e8cd99f5e9a4a35707",
+    "integrity.txt": "37beca3dedabb65d3bdf0479acd376291833b2fb4416fc1fd31533fcff86fcb0",
+    "source-sha.txt": "2ee02f4e5d8019d4616a6e3e5e05b0d01ec2eef4f75bba390be722f5e278d3d2"
+  },
+  "originalDigestVerified": true,
+  "payloadChecksumsVerified": true
+}

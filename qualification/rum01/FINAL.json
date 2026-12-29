@@ -160,7 +160,7 @@
     "bong-goggles/web/test/rummy-art.test.js": "afd4ebcac4a82974eae7b895e621931e1ed6a8aa",
     "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": "4e81f48acd67859b5bfda1a39a323e8d28ed0deb",
     "docs/BONG-GOGGLES-ROADMAP.md": "4eff2de4d715d3dc4f9a0704f2fd323954211d8d",
-    "docs/games/classics/RUM-01-ARTWORK.md": "37cd3e9da6b518743f594bd02026a8b5635611ae",
+    "docs/games/classics/RUM-01-ARTWORK.md": "b81af8986d45edb94c4ecc303701c17d2a8692e1",
     "qualification/rum01/FINAL-TRIGGER-INVENTORY.json": "0ecb6798dfd8bbe23cf4ee65658fb7ca0e2056a3",
     "qualification/rum01/LOCAL-AND-CONNECTOR.json": "fe9611c689ee827716d63f6632956dbe52ef8928",
     "qualification/rum01/PRE-EXISTING-FINDING.json": "990dae9d234e44b204b89eed6bfc2f9477681c32",
@@ -186,6 +186,6 @@
     "qualification/rum01/run-52440645666/publication.log": "94624413e2296c701e2f00c05fac9a29a8adcf65",
     "qualification/rum01/run-52440645666/run.json": "50d92a30ba87e1139743a578a2421de3c01d07f1",
     "qualification/rum01/trigger-inventory.json": "d0f08915ceb67ac651c8f7b3c959c4f8e0380cd7",
-    "qualification/rum01/verify-closeout.py": "0bc250e0e382c4d8c1c8a77d2255b9f3ac951dfe"
+    "qualification/rum01/verify-closeout.py": "dbc128f44d869e82386bbf33ae1c437e75447865"
   }
 }

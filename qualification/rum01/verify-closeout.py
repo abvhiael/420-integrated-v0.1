@@ -15,12 +15,24 @@ def verify(base,head,event):
  assert m['anchor']==ANCHOR
  q=m['qualifiedSource']
  git('merge-base','--is-ancestor',q,head)
- for source in ('bong-goggles/web','packages/tarabish','services/bong-goggles-account-social'):
+ # Concurrent additions of independent A Bud's Life pose PNGs do not change Rummy
+ # source or build inputs. No executable or Rummy asset drift is permitted.
+ def abl_art(p):
+  return p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and '/poses/' in p and p.endswith('.png')
+ def web_delta(a,b):
+  return {p for p in changes(a,b) if p.startswith('bong-goggles/web/')}
+ for source in ('packages/tarabish','services/bong-goggles-account-social'):
   assert blob(q,source)==blob(head,source),('qualified build source changed',source)
   assert blob(ANCHOR,source)==blob(base,source),('base build dependency changed',source)
- assert blob(ANCHOR,'bong-goggles/web')==blob(actual_base,'bong-goggles/web'), 'integration frontend changed'
+ assert all(abl_art(p) for p in web_delta(q,head)), 'qualified frontend changed'
+ assert all(abl_art(p) for p in web_delta(ANCHOR,base)), 'base frontend changed'
+ assert all(abl_art(p) for p in web_delta(ANCHOR,actual_base)), 'integration frontend changed'
  drift=changes(ANCHOR,base)
- assert all(p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/','docs/audit/','qualification/hz-r17-security-archive/','hz/','creative-indexer/')) for p in drift),('unexpected main drift',sorted(drift))
+ assert all(abl_art(p) or p.startswith(('docs/games/a-buds-life/','qualification/abl-gfx05-03/','docs/audit/','qualification/hz-r17-security-archive/','hz/','creative-indexer/')) for p in drift),('unexpected main drift',sorted(drift))
+ assert not drift.intersection(m['paths']), 'concurrent changes overlap qualified integration'
+ for p in drift:
+  if abl_art(p):
+   assert p not in web_delta(q,head) or blob(head,p)==blob(base,p), ('concurrent pose mismatch',p)
  expected=set(m['paths'])
  assert expected==changes(actual_base,head),('unexpected integration paths',sorted(changes(actual_base,head)^expected))
  assert set(m['blobs'])==expected-{ROOT+'FINAL.json'}

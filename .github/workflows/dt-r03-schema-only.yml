@@ -1,0 +1,79 @@
+name: DT-R03 exact schema corrective qualification
+on:
+  push:
+    branches: [dt-r03-native-only]
+    paths: [dt-r03-schema.request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2f0b0f69641cac83481af97b813e67531a65b28e
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify changed runtime, transport and public relay
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2f0b0f69641cac83481af97b813e67531a65b28e"
+          mkdir -p "$RUNNER_TEMP/dt-r03-native"
+          python -m compileall -q doobtube
+          npm --prefix doobtube/web run build
+          python -m unittest -v doobtube.tests.test_doobtube_native.NativeTests.test_signed_native_media_and_search doobtube.tests.test_doobtube_native.NativeTests.test_wrong_network_and_optional_failure doobtube.tests.test_doobtube_native.NativeTests.test_search_checkpoint_chain_and_native_cursor_schema doobtube.tests.test_doobtube_native.NativeTests.test_actual_launcher_public_feed_proxy_and_mutation_denial 2>&1 | tee "$RUNNER_TEMP/dt-r03-native/python.log"
+          node --check doobtube/web/app.js
+          grep -F 'id="search-more"' doobtube/web/dist/index.html >/dev/null
+          echo 'Search continuation UI included in built client; syntax verified' | tee "$RUNNER_TEMP/dt-r03-native/browser-unit.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r03-schema-native
+          path: ${{ runner.temp }}/dt-r03-native/
+          if-no-files-found: error
+          retention-days: 7
+  native-media-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2f0b0f69641cac83481af97b813e67531a65b28e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /scripts/doobtube/native_media_transport_test.go
+            /go.mod
+            /go.sum
+            *.go
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Execute only new Python-to-Go authenticated native Media integration
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2f0b0f69641cac83481af97b813e67531a65b28e"
+          mkdir -p "$RUNNER_TEMP/dt-r03-media-http"
+          cp scripts/doobtube/native_media_transport_test.go media/api/doobtube_native_transport_test.go
+          go test ./media/api -run '^TestDoobTubeNativePythonSecureHTTP$' -count=1 -v | tee "$RUNNER_TEMP/dt-r03-media-http/go.log"
+          grep -F -- '--- PASS: TestDoobTubeNativePythonSecureHTTP' "$RUNNER_TEMP/dt-r03-media-http/go.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r03-schema-media-http
+          path: ${{ runner.temp }}/dt-r03-media-http/
+          if-no-files-found: error
+          retention-days: 7

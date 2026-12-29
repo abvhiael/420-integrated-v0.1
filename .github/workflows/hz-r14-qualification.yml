@@ -1,0 +1,88 @@
+name: HZ-R14 focused awards lifecycle qualification
+on:
+  push:
+    branches: [qualification/hz-r14-awards]
+    paths: ['.github/workflows/hz-r14-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  awards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            hz/service
+            hz/generate
+            hz/playback
+            hz/config
+            hz/web
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            services/420ai-provider
+            wallet/web/core
+            wallet/web/package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact changed source syntax and dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          for f in hz/generate/src/{awards,award-voting,award-prizes}.js hz/service/src/{award-authority,award-lifecycle,authorization,domains,host,postgres-runtime,start}.mjs hz/service/test/r14-awards.test.mjs; do node --check "$f"; done
+          echo 'Affected syntax passed' > evidence/syntax.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+      - name: Affected legacy awards, voting and prizes
+        run: |
+          set -euo pipefail
+          node --test hz/generate/test/{awards,award-voting,award-prizes}.test.js | tee evidence/core.txt
+          grep -F '# fail 0' evidence/core.txt
+      - name: Exact changed route and owner authorization
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='every enabled route|identity policy|production binding|actual HTTP dispatch|actor is rechecked|every host route' hz/service/test/authorization.test.mjs hz/service/test/domains.test.mjs | tee evidence/routes.txt
+          grep -F '# fail 0' evidence/routes.txt
+      - name: Actual PostgreSQL awards and signed authority lifecycle
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node --test hz/service/test/r14-awards.test.mjs | tee evidence/awards.txt
+          grep -F '# pass 2' evidence/awards.txt
+          grep -F '# fail 0' evidence/awards.txt
+      - name: Retain affected existing PostgreSQL award persistence
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='R07 award lifecycle' hz/service/test/postgres-runtime.test.mjs | tee evidence/persistence.txt
+          grep -F '# pass 1' evidence/persistence.txt
+          grep -F '# fail 0' evidence/persistence.txt
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r14-awards-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

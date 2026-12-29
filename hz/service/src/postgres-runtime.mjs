@@ -234,7 +234,7 @@ function makeDomains(state,ctx,surfaces,deps,awardClock=Date.now){
  const community=hydrate(surfaces.createCommunity(),state.community,fields.community);
  const charts=hydrate(surfaces.createCharts(),state.charts,fields.charts);
  const awards=hydrate(surfaces.createAwards(),state.awards,fields.awards);
- const awardDomain=hydrate(new AwardsDomain420({authority:fn(awards.domain,"authority")}),state.awardDomain,fields.awardDomain);awards.domain=awardDomain;
+ const awardDomain=hydrate(new AwardsDomain420({authority:deps.awardAuthority?(actor=>actor==="admin"):fn(awards.domain,"authority")}),state.awardDomain,fields.awardDomain);awards.domain=awardDomain;
  // Hydrate prize schedules/plans/outcomes through the real prize domain;
  // settlement authority remains a separate external-effect boundary (HZ-R14).
  let prizes=null;

@@ -193,6 +193,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
    if(kind==="ballot"){const b=ballot(id);if(["DRAFT","VOID"].includes(b.state))fail("NOT_FOUND",404);return publicBallot(b)}
    if(kind==="result")return publicResult(d.get(d.results,id));
    if(kind==="prize"&&prizes)return prizes.publicAccounting(id);
+   if(kind==="catalog"){if(id!=="catalog")fail("NOT_FOUND",404);return {programs:[...d.programs.values()].filter(p=>p.state!=="DRAFT").map(clone).sort((a,b)=>a.id.localeCompare(b.id)),seasons:[...d.seasons.values()].filter(s=>!["DRAFT","CANCELLED"].includes(s.state)).map(clone).sort((a,b)=>a.id.localeCompare(b.id))}}
    if(kind==="archive"){if(id!=="catalog")fail("NOT_FOUND",404);return [...d.seasons.values()].filter(s=>["FINALIZED","ARCHIVED"].includes(s.state)).map(s=>({id:s.id,programId:s.programId,state:s.state,results:[...d.results.values()].filter(r=>r.seasonId===s.id).map(publicResult),badges:[...d.badges.values()].filter(b=>b.seasonId===s.id).map(clone)})).sort((a,b)=>a.id.localeCompare(b.id))}
    fail("NOT_FOUND",404);
   }

@@ -168,7 +168,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
    for(const t of r.transfers){
     if(done.get(t.transferKey)?.status==="SETTLED")continue;
     if(t.amountMinor===0){done.set(t.transferKey,{transferKey:t.transferKey,amountMinor:0,status:"SETTLED"});continue}
-    const claim={transferKey:t.transferKey,recipient:t.recipient,beneficiaryRef:t.beneficiaryRef,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceKind:r.sourceKind,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment,...(reservation.nativeBindings?{nativeBinding:clone(reservation.nativeBindings.find(x=>x.transferKey===t.transferKey))}:{})};
+    const claim={transferKey:t.transferKey,recipient:t.recipient,beneficiaryRef:t.beneficiaryRef,amountMinor:t.amountMinor,currency:r.currency,purpose:t.purpose,sourceKind:r.sourceKind,sourceRef:r.sourceRef,reservationRef:reservation.reservationRef,resultCommitment:r.resultCommitment,scheduleCommitment:r.scheduleCommitment,...(reservation.nativeBindings?{nativeBinding:clone(reservation.nativeBindings.find(x=>x.transferKey===t.transferKey))}:{})};
     let receipt=await decision("observePayment",claim);
     if(receipt.transferCommitment!==digest420(claim))fail("PAYMENT_UNVERIFIED",503);
     if(receipt.status==="ABSENT"){

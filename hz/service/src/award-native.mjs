@@ -20,7 +20,7 @@ const asId=key=>{requireThat(typeof key==="string"&&/^[0-9a-f]{64}$/.test(key));
 export function readAwardNativeConfig420(config,env,keys){
  const rpc=registryOptions(config,env);
  let b;try{b=JSON.parse(env.HZ_AWARD_NATIVE_BINDINGS_JSON??"null")}catch{fail()}
- requireThat(b&&typeof b==="object"&&keys&&typeof b.unitScale==="string"&&/^[1-9][0-9]{0,17}$/.test(b.unitScale));
+ requireThat(b&&typeof b==="object"&&keys&&typeof b.unitScale==="string"&&/^[1-9][0-9]{0,18}$/.test(b.unitScale)&&BigInt(b.unitScale)<=10n**18n);
  requireThat(b.services&&Object.keys(b.services).length===4);
  for(const role of Object.keys(serviceIds)){const s=b.services[role];requireThat(s&&hex(s.ref,40)&&hex(s.codeHash,64)&&hex(s.commitment,64)&&Number.isSafeInteger(s.version)&&s.version>0)}
  for(const role of ["identity","pay"]){const s=b.services[role],d=config.dependencies[role];requireThat(d&&s.ref===d.ref&&s.commitment===d.commitment&&s.version===d.version)}
@@ -84,12 +84,12 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
  async function capacity(c,block){
   const amount=units(c);
   if(c.sourceKind==="TREASURY"){const t=await treasury(block),b=await budget(t,c.sourceRef,block);requireThat((await call(t.budgets,"isEffective(bytes32)",id(c.sourceRef),block,1))[0]===word(1));return n(b[3])-n(b[4])>=amount}
-  if(c.sourceKind==="GRANTS"){const g=await grants(block),p=await program(g,c.sourceRef,block),t=await treasury(block),b=await budget(t,"0x"+p[1],block);requireThat(p[9]===word(1)&&b[8]===p[2]&&(await call(t.budgets,"isEffective(bytes32)",p[1],block,1))[0]===word(1));return n(p[3])-n(p[5])>=amount&&n(b[3])-n(b[4])>=amount}
-  if(c.sourceKind==="PAY"){await pay(block);return q(await rpc("eth_getBalance",[c.sourceRef,block]))>=amount&&hex(c.sourceRef,40)}
+  if(c.sourceKind==="GRANTS"){const g=await grants(block),p=await program(g,c.sourceRef,block),t=await treasury(block),b=await budget(t,"0x"+p[1],block);requireThat(p[9]===word(1)&&(await call(g.programs,"isOpen(bytes32)",id(c.sourceRef),block,1))[0]===word(1)&&b[8]===p[2]&&(await call(t.budgets,"isEffective(bytes32)",p[1],block,1))[0]===word(1));return n(p[3])-n(p[5])>=amount&&n(b[3])-n(b[4])>=amount}
+  if(c.sourceKind==="PAY"){await pay(block);requireThat(hex(c.sourceRef,40));return q(await rpc("eth_getBalance",[c.sourceRef,block]))>=amount}
   fail();
  }
  async function eligibility(c,d,s){
-  if(d.eligible!==true)return;
+  if(d.eligible!==true){delete d.memberCommitment;delete d.membershipPath;delete d.issuerId;return}
   const role=c.mode==="JURY_ONE_MEMBER_ONE_VOTE"?"jury":"identity",i=options.issuers[role];
   requireThat(d.issuerId===i.issuerId&&d.revoked===false&&d.ballotScoped===true);
   for(const block of [s.block,s.current]){
@@ -125,15 +125,18 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
    return {kind:c.sourceKind,settled:d[9]===word(2),t,d,amount,reference:b.disbursementId};
   }
   requireThat(c.sourceKind==="PAY"&&Object.keys(b).length===2&&b.invoiceId===asId(c.transferKey)&&hex(c.sourceRef,40));
-  const p=await pay(block),invoice=await call(p.invoices,"getInvoice(bytes32)",id(b.invoiceId),block,14),guard=await call(p.invoices,"guardedInvoices(bytes32)",id(b.invoiceId),block,6);
+  const p=await pay(block),invoice=await call(p.invoices,"getInvoice(bytes32)",id(b.invoiceId),block,15),guard=await call(p.invoices,"guardedInvoices(bytes32)",id(b.invoiceId),block,6);
   requireThat(guard[0]===addr(options.payGuard.ref)&&"0x"+guard[1]===options.payGuard.codeHash&&guard[2]===invoice[1]&&guard[3]===addr(c.sourceRef)&&guard[4]===zero&&n(guard[5])===amount);
   await code(options.payGuard.ref,block,options.payGuard.codeHash);
+  requireThat(address((await call(options.payGuard.ref,"invoices()","",block,1))[0])===p.invoices&&address((await call(options.payGuard.ref,"merchants()","",block,1))[0])===p.merchants);
   requireThat((await call(p.invoices,"approvedInvoiceGuards(address)",addr(options.payGuard.ref),block,1))[0]===id(options.payGuard.codeHash));
-  requireThat(invoice[3]==="343230"+"0".repeat(58)&&n(invoice[4])===amount&&invoice[7]===zero&&invoice[8]!==zero&&invoice[9]===zero&&invoice[12]===zero);
+  const terms=await call(options.payGuard.ref,"prizes(bytes32)",id(b.invoiceId),block,9);
+  requireThat(terms[0]===id(asId(c.resultCommitment))&&terms[1]===id(asId(c.scheduleCommitment))&&terms[2]===invoice[0]&&terms[3]===invoice[1]&&terms[4]===addr(c.sourceRef)&&terms[5]===addr(c.beneficiaryRef)&&n(terms[6])===amount&&terms[7]===word(1)&&terms[8]===zero);
+  requireThat(invoice[3]==="343230"+"0".repeat(58)&&n(invoice[4])===amount&&invoice[7]===zero&&invoice[8]!==zero&&invoice[9]===zero&&invoice[12]===zero&&invoice[13]===zero);
   const payment=(await call(p.payments,"checkoutPaymentForInvoice(bytes32)",id(b.invoiceId),block,1))[0],paid=(await call(p.invoices,"paidAmount(bytes32)",id(b.invoiceId),block,1))[0],closed=(await call(p.invoices,"closed(bytes32)",id(b.invoiceId),block,1))[0];
   if(payment===zero){
    const payout=await call(p.merchants,"currentPayout(bytes32)",invoice[0],block,3);
-   requireThat(invoice[13]===word(1)&&paid===zero&&closed===zero&&payout[0]===addr(c.beneficiaryRef)&&payout[2]===zero);
+   requireThat(invoice[14]===word(1)&&paid===zero&&closed===zero&&payout[0]===addr(c.beneficiaryRef)&&payout[2]===zero);
    return {kind:"PAY",settled:false,p,amount,reference:null};
   }
   const v=await call(p.payments,"getPayment(bytes32)",payment,block,13);
@@ -179,7 +182,19 @@ export function createAwardNativeReader420(config,options,{fetcher=fetch,clock=D
   if(method==="observePayment"){
    if(d.status==="CONFIRMED"){await confirmed(c,b,x,d,s);requireThat(latest.settled&&latest.reference===x.reference)}
    else{requireThat(["ABSENT","PENDING","FAILED"].includes(d.status));if(d.status==="ABSENT")requireThat(!x.settled&&!latest.settled)}
-  }else if(method==="funding")requireThat(!x.settled&&!latest.settled);
+  }else if(method==="funding"){
+   requireThat(!x.settled&&!latest.settled);
+   if(x.kind==="PAY")requireThat(q(await rpc("eth_getBalance",[c.sourceRef,s.current]))>=x.amount);
+   else{
+    for(const [state,block] of [[x,s.block],[latest,s.current]]){
+     requireThat((await call(state.t.router,"isExecutable(bytes32)",id(b.disbursementId),block,1))[0]===word(1));
+     await code(options.executor.ref,block,options.executor.codeHash);
+     requireThat(address((await call(options.executor.ref,"registry()","",block,1))[0])===config.registry);
+     const preview=await rpc("eth_call",[{to:options.executor.ref,data:hash("preview(bytes32)").slice(0,10)+id(b.disbursementId)},block]);
+     requireThat(typeof preview==="string"&&/^0x[0-9a-f]{192,}$/.test(preview));
+    }
+   }
+  }
   // Submission is not settlement evidence; the next observePayment must verify it.
  }});
 }

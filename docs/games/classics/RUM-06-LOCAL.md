@@ -1,4 +1,4 @@
-# RUM-06 — Local gameplay and persistence (ACTIVE)
+# RUM-06 — Local gameplay and persistence (QUALIFIED; closure effective on merge)
 
 RUM-05 is closed. [AI acceptance](RUM-05-AI.md), [closure receipt](../../../qualification/rum05/CLOSURE.json), [tabletop acceptance](RUM-04-TABLETOP.md), [engine acceptance](RUM-03-ENGINES.md), [frozen v1 rules](rummy/v1/README.md). Preserve wallet-free local play, human hotseat and all three computer levels, avatar/card-back/table choices and animation pacing. No public release in this milestone.
 
@@ -18,4 +18,8 @@ Local play includes explicit single-player and shared-device setup, configurable
 
 Version 1 uses alternating browser-local journal slots, accidental-corruption checksum, frozen rules version, sequence and authoritative transcript replay. Reset writes a durable tombstone. Restore reconstructs public AI memory, preserves cosmetics and hand order, uses fresh secure entropy for subsequent recycling, and does not reveal private hands automatically. AI pause survives reload and stale workers are cancelled. History retains 250 completed matches, deduplicates match IDs and reconciles scores against rounds. Saves are private to the browser origin, not encrypted against the device owner. The 3.5-million-character per-save ceiling and browser quota are enforced; failed writes retain the last valid save and display a warning. Concurrent-tab changes are checked before writes; this is not an authenticated cross-tab locking mechanism. Public release and existing artwork restrictions remain unchanged.
 
-Qualification pending: local model and actual browser recovery, history, practice, rematch, printing, AI interruption and affected tabletop regressions. Unchanged engine and AI policy evidence is reused.
+Qualification passed: local model and actual browser recovery, history, practice, rematch, printing, AI interruption and affected tabletop regressions. Unchanged engine and AI policy evidence is reused.
+
+## Final qualification
+
+[Run #52572030181](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52572030181) passed on exact source `2162d07cc125373ccae29745b560594affdbf88f`. Eleven focused model/controller tests passed, including versioned replay, corrupted/obsolete save handling, quota and concurrent-tab protection, durable reset, fresh recycle entropy, score/history deduplication and private practice hints. Actual Chromium local recovery, AI worker and human tabletop reports all passed (14 screenshots, zero page errors); actual tab close/reopen, 2–4 seats, pause/reload/resume, print controls, history, rematch and no external requests verified. The internal bundle contains 12 code files and 203 unchanged runtime artworks. Both release-lock denials passed. Twenty-seven archive checksums and independent repository readback passed. All 22 source and 11 dependency pins matched. [Exact-source manifest](../../../qualification/rum06/FINAL.json). Temporary workflow archived inactive. Local browser storage limits and device-owner access apply; RUM-05-F01 remains required before direct multiplayer authority integration. No public activation or backend deployment.

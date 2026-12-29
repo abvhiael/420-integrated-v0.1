@@ -73,21 +73,7 @@ jobs:
           set -o pipefail
           failed=0
           go test -count=1 -v ./internal/hzprojection 2>&1 | tee evidence/consumer-tests.txt || failed=1
-          go test -run '^
-      - name: Seal original evidence
-        if: always()
-        run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          cd evidence
-          sha256sum *.txt > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hz-r15-cross-service-${{ github.sha }}
-          path: evidence
-          retention-days: 30
- ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt || failed=1
+          go test -run '^$' ./indexer/cmd/indexer420 ./search/cmd/search420 ./analytics/cmd/analytics420 ./explorer/cmd/explorer420 2>&1 | tee evidence/consumer-build.txt || failed=1
           exit "$failed"
       - name: Seal original evidence
         if: always()

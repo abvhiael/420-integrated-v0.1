@@ -104,6 +104,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   // is its isolated operator authority and test signing Wallet.
   await r1.reconcileCrossService({surfaces});
   const webPresentation=createWebPresentation420(r1,createPresentationReader420({modules,rpc,snapshot}));
+  const csp=(await readFile(new URL("../../web/_headers",import.meta.url),"utf8")).split("\n").find(x=>x.trim().startsWith("Content-Security-Policy:")).trim().slice("Content-Security-Policy: ".length);
   let webOrigin;
   const cfg={...config,mode:"production",host:"127.0.0.1",port:0,dependencies:{},commitment:H("web interface")};
   // The host uses its actual route table and operation-bound authorization.
@@ -112,7 +113,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
    if(file==="runtime-config.js"){res.writeHead(200,{"Content-Type":"text/javascript"});return res.end("window.HZ420_CONFIG="+JSON.stringify({...config,qualification:true,serviceOrigin:apiOrigin})+";")}
    if(!/^[A-Za-z0-9._-]+$/.test(file)||!["index.html","styles.css","app.js","420hz-logo.svg","favicon.svg","private-studio.mjs","workspace-client.mjs","community-studio.mjs","charts-studio.mjs","presentation-studio.mjs"].includes(file)){res.writeHead(404);return res.end()}
    const content=await readFile(new URL("../../web/"+file,import.meta.url));
-   res.writeHead(200,{"Content-Type":file.endsWith(".html")?"text/html":file.endsWith(".css")?"text/css":file.endsWith(".svg")?"image/svg+xml":"text/javascript","Cache-Control":"no-store"});res.end(content);
+   res.writeHead(200,{"Content-Type":file.endsWith(".html")?"text/html":file.endsWith(".css")?"text/css":file.endsWith(".svg")?"image/svg+xml":"text/javascript","Cache-Control":"no-store","Content-Security-Policy":csp.replace("connect-src 'self' https:","connect-src 'self' https: "+apiOrigin)});res.end(content);
   }catch{res.writeHead(503);res.end()}});
   await new Promise(resolve=>web.listen(0,"127.0.0.1",resolve));webOrigin="http://127.0.0.1:"+web.address().port;
   const authorities={wallet:{verifySession:auth.verifySession,verifyCommunitySession:auth.verifyCommunitySession},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:()=>null,recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:yes},checkpoint:{verifyFinalized:yes},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}};
@@ -176,7 +177,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   await page.locator("#awardArchive").click();await page.waitForFunction(()=>document.querySelector("#awardHistory").textContent.includes("Result result"));
   await page.locator("#accountDisconnect").click();
   assert.deepEqual(errors,[]);await context.close();await browser.close();browser=null;
-  await finalize();await reader.batch();await r1.reconcileCrossService({surfaces});
+  await finalize();assert.equal((await fetch(indexerOrigin+"/test/catchup",{method:"POST"})).status,204);await r1.reconcileCrossService({surfaces});
   for(const [name,engine,width,height] of [["firefox",firefox,820,1180],["webkit",webkit,390,844]]){
    browser=await engine.launch({headless:true});const ctx=await browser.newContext({viewport:{width,height}});const pg=await ctx.newPage(),errs=[];pg.on("pageerror",e=>errs.push(e.message));
    await pg.goto(webOrigin);await pg.locator("#navToggle").click();assert.equal(await pg.locator("#primaryNav").isVisible(),true);await pg.keyboard.press("Escape");assert.equal(await pg.locator("#primaryNav").isVisible(),false);

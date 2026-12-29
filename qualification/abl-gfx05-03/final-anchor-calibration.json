@@ -1,0 +1,6363 @@
+{
+  "milestone": "GFX-05.03",
+  "character": "racket-raccoon",
+  "status": "accepted-native-art-only",
+  "sourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
+  "sourceReport": "qualification/abl-gfx05-03/final-qualification.json",
+  "reviewSheet": {
+    "path": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+    "gitBlob": "15dd1269390ad90ca9101d405b0dae4aedc836ea",
+    "sha256": "2c2955a8a0045bcdceb70d1f07a83ce2cdc81dce82824e03b654925ff0ab0ba1",
+    "bytes": 3864890,
+    "dimensions": [
+      2670,
+      2240
+    ]
+  },
+  "reviewMethod": "Re-inspected the exact consolidated 48-pose sheet at native resolution and the working/affectionate columns at native resolution; retained same-stage neutral facial method, checked per-pose projected deviations and contact coordinate bounds, recorded pose-specific exception reasons and near/far limb identification. The 10% threshold is a review trigger, not a demand for artificial stretch. Reviewer approves exceptions under the requested art-only closeout; no claim of exact real anatomy or separately user-approved per-pose values.",
+  "counts": {
+    "expressive": 42,
+    "withinThreshold": 14,
+    "acceptedProjectionExceptions": 28,
+    "ground": 36,
+    "seat": 6,
+    "handPoseRecords": 12,
+    "handPoints": 24,
+    "depthSort": 42,
+    "canonicalNeutralPreserved": 6,
+    "outOfCanvasPoints": 0
+  },
+  "neutralPolicy": [
+    {
+      "stage": "flowering",
+      "gitBlob": "a4a8871658fce18a0fe999e8cb83f77985d37e53",
+      "canonicalGroundContact": [
+        201,
+        552
+      ],
+      "canonicalScale": 0.0019088937,
+      "reportEstimate": [
+        260,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    },
+    {
+      "stage": "germination",
+      "gitBlob": "6805703526deb5a4bf16c84973dc299c7e9162d3",
+      "canonicalGroundContact": [
+        193,
+        552
+      ],
+      "canonicalScale": 0.0020952381,
+      "reportEstimate": [
+        246,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    },
+    {
+      "stage": "harvest",
+      "gitBlob": "4791558d82a799136dc2604067b66a0007ceb1e5",
+      "canonicalGroundContact": [
+        199,
+        552
+      ],
+      "canonicalScale": 0.0019172113,
+      "reportEstimate": [
+        258,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    },
+    {
+      "stage": "ripening",
+      "gitBlob": "8c79517ea853ddc515e2c5fa916927c0c82075b8",
+      "canonicalGroundContact": [
+        198.5,
+        552
+      ],
+      "canonicalScale": 0.0019006479,
+      "reportEstimate": [
+        259,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    },
+    {
+      "stage": "taking-root",
+      "gitBlob": "f396d45e4dd08b4ee3cb72fe180eadd021972251",
+      "canonicalGroundContact": [
+        199.5,
+        552
+      ],
+      "canonicalScale": 0.0021052632,
+      "reportEstimate": [
+        252,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    },
+    {
+      "stage": "vegetative-growth",
+      "gitBlob": "722334048782212b5ee2e39df8e6b023890e83c4",
+      "canonicalGroundContact": [
+        200.5,
+        552
+      ],
+      "canonicalScale": 0.0020952381,
+      "reportEstimate": [
+        256,
+        552
+      ],
+      "disposition": "Canonical GFX-04 neutral metadata unchanged; report alternate estimate not adopted."
+    }
+  ],
+  "records": [
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-germination-affectionate.png",
+      "gitBlob": "70c6509e7022537f0c7941672416b7f4371402a6",
+      "sha256": "2de0bd0bd24b053b9421c37bf487a9c394d4a8c0743a6852dff393d322d8b5d3",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0024157018,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.1529,
+        0.9224,
+        1.4807
+      ],
+      "maxSecondaryDeviation": 0.2843,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            200,
+            193
+          ],
+          [
+            240,
+            186
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            153,
+            267
+          ],
+          [
+            212,
+            377
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            153,
+            267
+          ],
+          [
+            119,
+            294
+          ]
+        ],
+        "ratios": [
+          1.1529,
+          0.9224,
+          1.4807
+        ],
+        "maxSecondaryDeviation": 0.2843,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              137,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              294,
+              542
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              84,
+              267
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              345,
+              246
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-germination-celebrating.png",
+      "gitBlob": "367ba176df5c0dfc96552e87be6d7d29eddea311",
+      "sha256": "aa0d8fa0ec0fc59edf3707f791693e9980360d4b21238f39e2891f670e2f811f",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020740569,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9899,
+        0.9264,
+        1.0123
+      ],
+      "maxSecondaryDeviation": 0.0641,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            207,
+            202
+          ],
+          [
+            253,
+            191
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            159,
+            278
+          ],
+          [
+            230,
+            380
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            159,
+            278
+          ],
+          [
+            131,
+            335
+          ]
+        ],
+        "ratios": [
+          0.9899,
+          0.9264,
+          1.0123
+        ],
+        "maxSecondaryDeviation": 0.0641,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              229,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              229,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              133,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              325,
+              547
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-germination-contemplating.png",
+      "gitBlob": "1e503e9c7507003e841d1ae2c7fcc01aa46a026c",
+      "sha256": "e410cab430cea70e1d19d0a493af3000eb48a42fbd404ed06913687d61629ba0",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0021009969,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0027,
+        0.9173,
+        1
+      ],
+      "maxSecondaryDeviation": 0.0852,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            233,
+            186
+          ],
+          [
+            279,
+            178
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            198,
+            262
+          ],
+          [
+            223,
+            385
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            198,
+            262
+          ],
+          [
+            215,
+            324
+          ]
+        ],
+        "ratios": [
+          1.0027,
+          0.9173,
+          1
+        ],
+        "maxSecondaryDeviation": 0.0852,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              189,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              296,
+              546
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-germination-disappointed.png",
+      "gitBlob": "4ff607a107f3d78930492c80c540f2a8d117166e",
+      "sha256": "fa2a954a028bd55b195130bdfe3d48e9441752fef1acd01dccde406e77bc33e3",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019746088,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9424,
+        0.8934,
+        0.6122
+      ],
+      "maxSecondaryDeviation": 0.3504,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            280,
+            239
+          ],
+          [
+            312,
+            277
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            250
+          ],
+          [
+            186,
+            378
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            171,
+            250
+          ],
+          [
+            196,
+            352
+          ]
+        ],
+        "ratios": [
+          0.9424,
+          0.8934,
+          0.6122
+        ],
+        "maxSecondaryDeviation": 0.3504,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              228,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              178,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-germination-relaxing.png",
+      "gitBlob": "0343e7dacd88c6fd5e0c5a1632e4198e04cf2ad9",
+      "sha256": "f9a5b201a53a519a0da4b59300ac630d5a52e84bea06a8f8f9e0e593a5a91c84",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017548041,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8375,
+        0.9078,
+        0.8637
+      ],
+      "maxSecondaryDeviation": 0.0839,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            176,
+            265
+          ],
+          [
+            231,
+            255
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            131,
+            349
+          ],
+          [
+            169,
+            470
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            131,
+            349
+          ],
+          [
+            123,
+            423
+          ]
+        ],
+        "ratios": [
+          0.8375,
+          0.9078,
+          0.8637
+        ],
+        "maxSecondaryDeviation": 0.0839,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              314,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              362,
+              539
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-germination-surprised.png",
+      "gitBlob": "8bbc7f632bf23a4df5c1e83e9e62bff70524b183",
+      "sha256": "e0118b2673ba318ad7d38a425b55cc22779d69abfc90b334af3ffad4f405f4c5",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018723304,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8936,
+        1.0292,
+        1.2774
+      ],
+      "maxSecondaryDeviation": 0.4294,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Backward lean, raised open hands and rotated shoulders change muzzle angle and upper-arm projections; stable spread-foot recoil and surprised expression remain visually coherent.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            195,
+            199
+          ],
+          [
+            246,
+            187
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            157,
+            289
+          ],
+          [
+            232,
+            372
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            157,
+            289
+          ],
+          [
+            119,
+            322
+          ]
+        ],
+        "ratios": [
+          0.8936,
+          1.0292,
+          1.2774
+        ],
+        "maxSecondaryDeviation": 0.4294,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              324,
+              543
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-germination-working.png",
+      "gitBlob": "922edf3ef5ab4985202841ab2f2e4502c32c0264",
+      "sha256": "3b992547ae4037d91b8e9e44ea59bfed142cdc8822211d2c68b75894d194f6d6",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019350273,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9235,
+        1.0239,
+        1.0237
+      ],
+      "maxSecondaryDeviation": 0.1086,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            201
+          ],
+          [
+            306,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            251,
+            221
+          ],
+          [
+            300,
+            234
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            260
+          ],
+          [
+            215,
+            370
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            275
+          ],
+          [
+            153,
+            386
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            260
+          ],
+          [
+            164,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            171,
+            275
+          ],
+          [
+            181,
+            337
+          ]
+        ],
+        "ratios": [
+          0.9235,
+          1.0239,
+          1.0237
+        ],
+        "maxSecondaryDeviation": 0.1086,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              109,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              545
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              270,
+              338
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              349,
+              311
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-taking-root-affectionate.png",
+      "gitBlob": "74387660c268e9c9e146c658d3f7c0a83c5b4ecc",
+      "sha256": "4b05710819fae02062dffee17b2ae6f8a4ab478a8768801440c11f5f88530c6f",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018594029,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8832,
+        0.8946,
+        1.5231
+      ],
+      "maxSecondaryDeviation": 0.7245,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            193,
+            191
+          ],
+          [
+            246,
+            192
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            154,
+            262
+          ],
+          [
+            221,
+            376
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            154,
+            262
+          ],
+          [
+            119,
+            285
+          ]
+        ],
+        "ratios": [
+          0.8832,
+          0.8946,
+          1.5231
+        ],
+        "maxSecondaryDeviation": 0.7245,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              220,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              220,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              251
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              352,
+              240
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-taking-root-celebrating.png",
+      "gitBlob": "30c33d7062aa7621b251e50b039769a1985d0cd7",
+      "sha256": "e2641af6e1e23bb1eeabf8f720cc21fe04ec0820c86750362650eab9c57bb0bd",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020530106,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9752,
+        0.9321,
+        0.9509
+      ],
+      "maxSecondaryDeviation": 0.0441,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            210,
+            195
+          ],
+          [
+            258,
+            194
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            168,
+            270
+          ],
+          [
+            233,
+            379
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            168,
+            270
+          ],
+          [
+            138,
+            330
+          ]
+        ],
+        "ratios": [
+          0.9752,
+          0.9321,
+          0.9509
+        ],
+        "maxSecondaryDeviation": 0.0441,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              234,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              136,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              331,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-taking-root-contemplating.png",
+      "gitBlob": "624d8a5c61d669313c1a092c411d5b22b87c76fe",
+      "sha256": "5bf50c8967e27cde3a2fa2f9b26211dd8a16185a18f76ec3695d2f9f8b98de8b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019697427,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9356,
+        0.96,
+        1.0186
+      ],
+      "maxSecondaryDeviation": 0.0886,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            211,
+            188
+          ],
+          [
+            261,
+            190
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            188,
+            263
+          ],
+          [
+            220,
+            382
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            188,
+            263
+          ],
+          [
+            209,
+            322
+          ]
+        ],
+        "ratios": [
+          0.9356,
+          0.96,
+          1.0186
+        ],
+        "maxSecondaryDeviation": 0.0886,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              182,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              297,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-taking-root-disappointed.png",
+      "gitBlob": "d42aa0e46549e6303ab0f387fd9079637e9d3ac8",
+      "sha256": "6231c6bda0b0d37bfbcd6f48f2cdaee14bff7c4d92cce04c536332f699b54e25",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020490143,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9733,
+        0.9124,
+        0.587
+      ],
+      "maxSecondaryDeviation": 0.3969,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            274,
+            233
+          ],
+          [
+            307,
+            268
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            244
+          ],
+          [
+            184,
+            373
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            171,
+            244
+          ],
+          [
+            190,
+            351
+          ]
+        ],
+        "ratios": [
+          0.9733,
+          0.9124,
+          0.587
+        ],
+        "maxSecondaryDeviation": 0.3969,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              191,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              289,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-taking-root-relaxing.png",
+      "gitBlob": "11b317b03e9a459ded80cd96983c7ba071716e9d",
+      "sha256": "95e7c09a9d4e94e99730ae3c9a6bbd0ede7eb0afaf439962bc2f594324fe0dca",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.001699412,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8072,
+        0.923,
+        0.9002
+      ],
+      "maxSecondaryDeviation": 0.1435,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            171,
+            253
+          ],
+          [
+            229,
+            253
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            134,
+            346
+          ],
+          [
+            170,
+            469
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            134,
+            346
+          ],
+          [
+            123,
+            416
+          ]
+        ],
+        "ratios": [
+          0.8072,
+          0.923,
+          0.9002
+        ],
+        "maxSecondaryDeviation": 0.1435,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              327,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              358,
+              546
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-taking-root-surprised.png",
+      "gitBlob": "fc8efa7651894a38a46ed1271ab9b2404b297b50",
+      "sha256": "0ec909986993b15b11d317945d720e3f8dd51f95ec9620075d4fbbd1ab2f213c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018923513,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8989,
+        0.9782,
+        0.8921
+      ],
+      "maxSecondaryDeviation": 0.0883,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            209,
+            192
+          ],
+          [
+            261,
+            195
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            274
+          ],
+          [
+            239,
+            374
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            171,
+            274
+          ],
+          [
+            123,
+            327
+          ]
+        ],
+        "ratios": [
+          0.8989,
+          0.9782,
+          0.8921
+        ],
+        "maxSecondaryDeviation": 0.0883,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              143,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              329,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-taking-root-working.png",
+      "gitBlob": "74ad48e616bb69f7a7bab045d3a7ff798f1b4b97",
+      "sha256": "63c92a68a102b47cfd72811ab6a55faa760e91c83647d99a379bc7008527c8e7",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017818287,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8464,
+        1.0066,
+        0.938
+      ],
+      "maxSecondaryDeviation": 0.1894,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            220
+          ],
+          [
+            283,
+            232
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            181,
+            259
+          ],
+          [
+            216,
+            372
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            274
+          ],
+          [
+            153,
+            391
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            181,
+            259
+          ],
+          [
+            166,
+            321
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            164,
+            274
+          ],
+          [
+            187,
+            338
+          ]
+        ],
+        "ratios": [
+          0.8464,
+          1.0066,
+          0.938
+        ],
+        "maxSecondaryDeviation": 0.1894,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              198,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              111,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              284,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              256,
+              349
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              352,
+              314
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-affectionate.png",
+      "gitBlob": "dff917771726eb0684b6fbe93aab578e0ca05989",
+      "sha256": "45555ca5e7da9126c9624109240cce0e0b82e4befb63e347dc98f7d056c2e082",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0021480182,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0252,
+        0.884,
+        1.3817
+      ],
+      "maxSecondaryDeviation": 0.3478,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            198,
+            191
+          ],
+          [
+            244,
+            190
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            161,
+            263
+          ],
+          [
+            226,
+            382
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            161,
+            263
+          ],
+          [
+            123,
+            285
+          ]
+        ],
+        "ratios": [
+          1.0252,
+          0.884,
+          1.3817
+        ],
+        "maxSecondaryDeviation": 0.3478,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              305,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              247
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+      "gitBlob": "8afc5a3ce15e0c96c94a9113acc011beddee3f9b",
+      "sha256": "eed9d87e0c49d94d1f72aa7cb51f65e1a7a9bdbcd8e8cb0a102a3ef83c29cd7b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0022596486,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0785,
+        0.9541,
+        0.929
+      ],
+      "maxSecondaryDeviation": 0.1386,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Raised fist and rotated shoulder/upper arm change projected limb length; crouched celebratory stance remains coherent and grounded.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            208,
+            199
+          ],
+          [
+            251,
+            191
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            159,
+            278
+          ],
+          [
+            228,
+            383
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            159,
+            278
+          ],
+          [
+            131,
+            337
+          ]
+        ],
+        "ratios": [
+          1.0785,
+          0.9541,
+          0.929
+        ],
+        "maxSecondaryDeviation": 0.1386,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              127,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              333,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-contemplating.png",
+      "gitBlob": "756c12d57a5b7f22ed3d396ea313d5f7e0ca61d2",
+      "sha256": "41e6555cd7bd684da1db727ebb8079cb7b2615be0faef7b9a31a431c216a3f37",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019967116,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.953,
+        0.9518,
+        0.9606
+      ],
+      "maxSecondaryDeviation": 0.008,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            224,
+            188
+          ],
+          [
+            273,
+            181
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            185,
+            266
+          ],
+          [
+            229,
+            384
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            185,
+            266
+          ],
+          [
+            210,
+            324
+          ]
+        ],
+        "ratios": [
+          0.953,
+          0.9518,
+          0.9606
+        ],
+        "maxSecondaryDeviation": 0.008,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              182,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-disappointed.png",
+      "gitBlob": "3f2e3c4c228e6f827afc7ecffe0870465e5171d5",
+      "sha256": "6185ef11d2d90770765e3cb64aa97cd5359ea2776c9e411a21ce0e87779c0e15",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0021167528,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0103,
+        0.9213,
+        0.5729
+      ],
+      "maxSecondaryDeviation": 0.4329,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            270,
+            230
+          ],
+          [
+            302,
+            264
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            168,
+            251
+          ],
+          [
+            185,
+            380
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            168,
+            251
+          ],
+          [
+            188,
+            355
+          ]
+        ],
+        "ratios": [
+          1.0103,
+          0.9213,
+          0.5729
+        ],
+        "maxSecondaryDeviation": 0.4329,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              199,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              287,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-relaxing.png",
+      "gitBlob": "02cb508ab806c2cdcf0416a218c9c7ab5510a503",
+      "sha256": "b23dcdfa04cda56cde5f7fa8e0ac6049f728c17242ee7b99eb6f38d19b1b95e2",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017895691,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8541,
+        0.9088,
+        0.7536
+      ],
+      "maxSecondaryDeviation": 0.1176,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            177,
+            251
+          ],
+          [
+            232,
+            246
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            130,
+            344
+          ],
+          [
+            169,
+            470
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            130,
+            344
+          ],
+          [
+            121,
+            424
+          ]
+        ],
+        "ratios": [
+          0.8541,
+          0.9088,
+          0.7536
+        ],
+        "maxSecondaryDeviation": 0.1176,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              531
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              531
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              329,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              348,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-surprised.png",
+      "gitBlob": "e5d612660fa7753bacb1869f4f5236ad887b739e",
+      "sha256": "b3f789878e953e2d25d1f100f707726a0832d60f4514728c2464efff89bde6da",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020169833,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9627,
+        1.0021,
+        0.9977
+      ],
+      "maxSecondaryDeviation": 0.041,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            201,
+            192
+          ],
+          [
+            250,
+            192
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            162,
+            278
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            162,
+            278
+          ],
+          [
+            119,
+            321
+          ]
+        ],
+        "ratios": [
+          0.9627,
+          1.0021,
+          0.9977
+        ],
+        "maxSecondaryDeviation": 0.041,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              134,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              326,
+              546
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-vegetative-growth-working.png",
+      "gitBlob": "18d66a35aff292c2ddb09a8e7b61130c16891704",
+      "sha256": "a709fa21f29ef4dc7ae0143ecbb7a3758457b78a7b8a91383e0957804958db87",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0016917269,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8074,
+        1.062,
+        0.923
+      ],
+      "maxSecondaryDeviation": 0.3153,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            201
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            232,
+            219
+          ],
+          [
+            290,
+            226
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            178,
+            262
+          ],
+          [
+            218,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            161,
+            274
+          ],
+          [
+            147,
+            386
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            178,
+            262
+          ],
+          [
+            169,
+            322
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            161,
+            274
+          ],
+          [
+            176,
+            338
+          ]
+        ],
+        "ratios": [
+          0.8074,
+          1.062,
+          0.923
+        ],
+        "maxSecondaryDeviation": 0.3153,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              101,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              257,
+              351
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              314
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-flowering-affectionate.png",
+      "gitBlob": "a65f914881634ff7a44de4a9e14f1a9a2f568589",
+      "sha256": "6c2017af74500db04f496602d2d5130ff4c7481c331971225fe7c3a1aea6cdfc",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019155951,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0035,
+        1.0151,
+        1.4378
+      ],
+      "maxSecondaryDeviation": 0.4328,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            198,
+            194
+          ],
+          [
+            247,
+            190
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            224,
+            383
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            164,
+            269
+          ],
+          [
+            123,
+            293
+          ]
+        ],
+        "ratios": [
+          1.0035,
+          1.0151,
+          1.4378
+        ],
+        "maxSecondaryDeviation": 0.4328,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              221,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              221,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              143,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              299,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              252
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-flowering-celebrating.png",
+      "gitBlob": "ce9536b7257decee913236685b431d26517d39c8",
+      "sha256": "3c3cee78f06637c38b90b305d9ac912e01c68945aa932208d9feb029f545e429",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018775293,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9836,
+        1.016,
+        0.9079
+      ],
+      "maxSecondaryDeviation": 0.077,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            210,
+            199
+          ],
+          [
+            260,
+            195
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            162,
+            280
+          ],
+          [
+            235,
+            386
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            162,
+            280
+          ],
+          [
+            132,
+            349
+          ]
+        ],
+        "ratios": [
+          0.9836,
+          1.016,
+          0.9079
+        ],
+        "maxSecondaryDeviation": 0.077,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              231,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              126,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              336,
+              552
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-flowering-contemplating.png",
+      "gitBlob": "357f90c4700a7df437ebe5ff1f6a1a7fe185dd77",
+      "sha256": "6c13900432b282dcfe6cb3895b7ff814cbae30989f7fc6db9c8778b2591b15df",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017518347,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9177,
+        1.0468,
+        1.2204
+      ],
+      "maxSecondaryDeviation": 0.3298,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Hand at muzzle, folded supporting arm and head tilt shorten or rotate projected limb/face segments; characteristic muzzle and body continuity retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            225,
+            192
+          ],
+          [
+            278,
+            183
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            193,
+            273
+          ],
+          [
+            231,
+            392
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            193,
+            273
+          ],
+          [
+            211,
+            326
+          ]
+        ],
+        "ratios": [
+          0.9177,
+          1.0468,
+          1.2204
+        ],
+        "maxSecondaryDeviation": 0.3298,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              184,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              299,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-flowering-disappointed.png",
+      "gitBlob": "a790c44ca283d88d42c229fa27f09adceb33f092",
+      "sha256": "060e4019683c017d002d2e3aa63359e8c65f33cd256fce8d5764cf0901adaedc",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019300223,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0111,
+        1.0138,
+        0.651
+      ],
+      "maxSecondaryDeviation": 0.3561,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            275,
+            239
+          ],
+          [
+            309,
+            274
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            172,
+            255
+          ],
+          [
+            188,
+            383
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            172,
+            255
+          ],
+          [
+            192,
+            358
+          ]
+        ],
+        "ratios": [
+          1.0111,
+          1.0138,
+          0.651
+        ],
+        "maxSecondaryDeviation": 0.3561,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              198,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-flowering-relaxing.png",
+      "gitBlob": "217b1c33b305e594e217cb00ec2bebab537a71d4",
+      "sha256": "89d9b9cd6929b23db17700d6a8835aa3ef8087398eeee321cd0257836ee7491f",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0016774475,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8788,
+        1.0135,
+        0.9148
+      ],
+      "maxSecondaryDeviation": 0.1534,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            176,
+            249
+          ],
+          [
+            232,
+            245
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            127,
+            351
+          ],
+          [
+            169,
+            473
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            127,
+            351
+          ],
+          [
+            117,
+            425
+          ]
+        ],
+        "ratios": [
+          0.8788,
+          1.0135,
+          0.9148
+        ],
+        "maxSecondaryDeviation": 0.1534,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              536
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              536
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              320,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              368,
+              549
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-flowering-surprised.png",
+      "gitBlob": "8a633cd586cca5cb654db4d1d516892a43e2473d",
+      "sha256": "91b8193932deb6bc3445b540fbe024bdd182f438e2d6953318b853b069938c6d",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0022321945,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.1694,
+        1.1235,
+        1.0975
+      ],
+      "maxSecondaryDeviation": 0.0615,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            209,
+            197
+          ],
+          [
+            251,
+            193
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            165,
+            285
+          ],
+          [
+            235,
+            378
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            165,
+            285
+          ],
+          [
+            120,
+            328
+          ]
+        ],
+        "ratios": [
+          1.1694,
+          1.1235,
+          1.0975
+        ],
+        "maxSecondaryDeviation": 0.0615,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              139,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              326,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "flowering",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-flowering-working.png",
+      "gitBlob": "7ff9f35b94262857ad881c3c7950e06bfd92685a",
+      "sha256": "393c2d55b6394b1227e4ef4aa6bf2106b07bb5910917eb560024f29b0374d029",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0015522409,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8132,
+        1.2046,
+        0.9271
+      ],
+      "maxSecondaryDeviation": 0.4814,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            260,
+            162
+          ],
+          [
+            307,
+            177
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            219
+          ],
+          [
+            289,
+            228
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            182,
+            223
+          ],
+          [
+            217,
+            349
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            159,
+            283
+          ],
+          [
+            148,
+            391
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            182,
+            223
+          ],
+          [
+            161,
+            288
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            159,
+            283
+          ],
+          [
+            182,
+            353
+          ]
+        ],
+        "ratios": [
+          0.8132,
+          1.2046,
+          0.9271
+        ],
+        "maxSecondaryDeviation": 0.4814,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              99,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              282,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              258,
+              355
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              316
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-ripening-affectionate.png",
+      "gitBlob": "e26e925abedf59ef1ed402f158bc87feb876763b",
+      "sha256": "6bb52b408ead6dd3cd4d9ddb12312adb46d7187f81535987fd319c3dcdd35ee8",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020296142,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0679,
+        0.9626,
+        1.4361
+      ],
+      "maxSecondaryDeviation": 0.3449,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            202,
+            197
+          ],
+          [
+            249,
+            191
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            273
+          ],
+          [
+            226,
+            387
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            164,
+            273
+          ],
+          [
+            123,
+            293
+          ]
+        ],
+        "ratios": [
+          1.0679,
+          0.9626,
+          1.4361
+        ],
+        "maxSecondaryDeviation": 0.3449,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              305,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              258
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              355,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-ripening-celebrating.png",
+      "gitBlob": "45870282f977ff296b43ba66b1d7b4a8d4083022",
+      "sha256": "c3aa84a3b77299e5153b1733dc68107919ba58925414f5bc1b0925ad84673ff8",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017344817,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9126,
+        0.9986,
+        0.8824
+      ],
+      "maxSecondaryDeviation": 0.0943,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            213,
+            203
+          ],
+          [
+            268,
+            196
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            168,
+            285
+          ],
+          [
+            236,
+            390
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            168,
+            285
+          ],
+          [
+            134,
+            351
+          ]
+        ],
+        "ratios": [
+          0.9126,
+          0.9986,
+          0.8824
+        ],
+        "maxSecondaryDeviation": 0.0943,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              334,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-ripening-contemplating.png",
+      "gitBlob": "f4509b06ed2ff3bb1e245eddfb747d841d6d4d00",
+      "sha256": "e4ea4657aa00cc497a4567da40ab724861602de9a7ae1395976c9733e9c07b28",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019137754,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0069,
+        1.0368,
+        1.2466
+      ],
+      "maxSecondaryDeviation": 0.238,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Hand at muzzle, folded supporting arm and head tilt shorten or rotate projected limb/face segments; characteristic muzzle and body continuity retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            193
+          ],
+          [
+            279,
+            188
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            191,
+            278
+          ],
+          [
+            230,
+            392
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            191,
+            278
+          ],
+          [
+            210,
+            327
+          ]
+        ],
+        "ratios": [
+          1.0069,
+          1.0368,
+          1.2466
+        ],
+        "maxSecondaryDeviation": 0.238,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              184,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              302,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-ripening-disappointed.png",
+      "gitBlob": "9b73be96abfbfd11af36c2177152e8ea05eea08d",
+      "sha256": "812e39fce2fc78d7e88bb582a32176719dbf46cacea98959f544b4bd4bb2f9d6",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019233205,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0119,
+        1.01,
+        0.6375
+      ],
+      "maxSecondaryDeviation": 0.37,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            274,
+            240
+          ],
+          [
+            304,
+            280
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            261
+          ],
+          [
+            184,
+            384
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            171,
+            261
+          ],
+          [
+            190,
+            362
+          ]
+        ],
+        "ratios": [
+          1.0119,
+          1.01,
+          0.6375
+        ],
+        "maxSecondaryDeviation": 0.37,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              194,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              286,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-ripening-relaxing.png",
+      "gitBlob": "1339f719c0f921b80a944fdd74c7187ac7150a35",
+      "sha256": "a485d8483ae7652d09fa441ed0f8047c459973f9712b62615e7395d972a8d9a9",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0017484732,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9199,
+        0.9611,
+        0.8593
+      ],
+      "maxSecondaryDeviation": 0.0659,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            177,
+            241
+          ],
+          [
+            232,
+            241
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            122,
+            350
+          ],
+          [
+            164,
+            473
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            122,
+            350
+          ],
+          [
+            116,
+            426
+          ]
+        ],
+        "ratios": [
+          0.9199,
+          0.9611,
+          0.8593
+        ],
+        "maxSecondaryDeviation": 0.0659,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              537
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              537
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              322,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              348,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-ripening-surprised.png",
+      "gitBlob": "a43c75406ad2722e826da75b915743ad21216c24",
+      "sha256": "8f6852981e05307a9740dd05daa695016c7b4c8a3078c506c3342eb13bd4f0de",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.00216555,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.1394,
+        1.0838,
+        1.0409
+      ],
+      "maxSecondaryDeviation": 0.0864,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            199,
+            193
+          ],
+          [
+            243,
+            187
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            285
+          ],
+          [
+            236,
+            375
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            164,
+            285
+          ],
+          [
+            120,
+            330
+          ]
+        ],
+        "ratios": [
+          1.1394,
+          1.0838,
+          1.0409
+        ],
+        "maxSecondaryDeviation": 0.0864,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              132,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              329,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "ripening",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-ripening-working.png",
+      "gitBlob": "397baa01c30d33c4c8b85bfb7c19ee9649dc6368",
+      "sha256": "64c6df4978a4b14d0d35ba95219071650ac332770eafafc4aaf0e01b10cdd13c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0016999912,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8944,
+        1.1403,
+        0.856
+      ],
+      "maxSecondaryDeviation": 0.2749,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            251,
+            162
+          ],
+          [
+            299,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            239,
+            221
+          ],
+          [
+            295,
+            229
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            175,
+            225
+          ],
+          [
+            213,
+            344
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            158,
+            283
+          ],
+          [
+            147,
+            392
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            175,
+            225
+          ],
+          [
+            161,
+            289
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            158,
+            283
+          ],
+          [
+            181,
+            356
+          ]
+        ],
+        "ratios": [
+          0.8944,
+          1.1403,
+          0.856
+        ],
+        "maxSecondaryDeviation": 0.2749,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              98,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              283,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              257,
+              355
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              356,
+              316
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "path": "poses/abl-character-racket-raccoon-harvest-affectionate.png",
+      "gitBlob": "9f8f17a99250ac98aace183a4e34198b1e4521a5",
+      "sha256": "791e3840d9c5427c077e7fcaecc650d30ab2fa54c2c79b8fc6a3bbdad107422b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018859457,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9837,
+        1.0123,
+        1.3569
+      ],
+      "maxSecondaryDeviation": 0.3794,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            198,
+            199
+          ],
+          [
+            251,
+            197
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            276
+          ],
+          [
+            227,
+            385
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            164,
+            276
+          ],
+          [
+            121,
+            295
+          ]
+        ],
+        "ratios": [
+          0.9837,
+          1.0123,
+          1.3569
+        ],
+        "maxSecondaryDeviation": 0.3794,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              142,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              304,
+              551
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              78,
+              256
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              356,
+              247
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "poses/abl-character-racket-raccoon-harvest-celebrating.png",
+      "gitBlob": "bbfe7d7b24cf819c830e0175b1e71f08d3abb294",
+      "sha256": "4d33bc58ca0571d199fbaf38a2b008639f6b3c8cbcea0ea384366d1ef60c7e9d",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019376059,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0106,
+        1.0076,
+        0.8137
+      ],
+      "maxSecondaryDeviation": 0.1948,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Raised fist and rotated shoulder/upper arm change projected limb length; crouched celebratory stance remains coherent and grounded.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            203
+          ],
+          [
+            266,
+            195
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            172,
+            285
+          ],
+          [
+            241,
+            391
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            172,
+            285
+          ],
+          [
+            133,
+            353
+          ]
+        ],
+        "ratios": [
+          1.0106,
+          1.0076,
+          0.8137
+        ],
+        "maxSecondaryDeviation": 0.1948,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              335,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "poses/abl-character-racket-raccoon-harvest-contemplating.png",
+      "gitBlob": "9df0797b69a809785c25eb96305bc46b1cd3eddc",
+      "sha256": "c7a8d2a59b5979620c86edaf45e25bbc10caba786413c1d94b00d321de2eb2b1",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0020400782,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0641,
+        1.0252,
+        1.0558
+      ],
+      "maxSecondaryDeviation": 0.0366,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-within-threshold",
+      "disposition": "Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            233,
+            195
+          ],
+          [
+            281,
+            185
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            191,
+            279
+          ],
+          [
+            233,
+            396
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            191,
+            279
+          ],
+          [
+            216,
+            334
+          ]
+        ],
+        "ratios": [
+          1.0641,
+          1.0252,
+          1.0558
+        ],
+        "maxSecondaryDeviation": 0.0366,
+        "disposition": "Facial ratio; torso and upper arm are projected cross-checks."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              244,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              244,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              187,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "poses/abl-character-racket-raccoon-harvest-disappointed.png",
+      "gitBlob": "0722672d687c8e7fe2a00f1a8be971bbb37604b7",
+      "sha256": "59308b404fc796e9fffe743ff356558a30a8e620d73680af3a5000b465f992c9",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0018129746,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.9456,
+        0.9678,
+        0.5584
+      ],
+      "maxSecondaryDeviation": 0.4095,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            263,
+            244
+          ],
+          [
+            301,
+            284
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            149,
+            257
+          ],
+          [
+            170,
+            387
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            149,
+            257
+          ],
+          [
+            176,
+            368
+          ]
+        ],
+        "ratios": [
+          0.9456,
+          0.9678,
+          0.5584
+        ],
+        "maxSecondaryDeviation": 0.4095,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              233,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              233,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              187,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "path": "poses/abl-character-racket-raccoon-harvest-relaxing.png",
+      "gitBlob": "dcdf69403aa3619273e62ce0b045ed666bbd628e",
+      "sha256": "bf537c117b919478c4eaabd9085ae708a6462e700d9db19307dff31e3d4ed553",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0019221608,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.0026,
+        0.9781,
+        0.8023
+      ],
+      "maxSecondaryDeviation": 0.1998,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            182,
+            246
+          ],
+          [
+            234,
+            244
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            123,
+            353
+          ],
+          [
+            166,
+            476
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            123,
+            353
+          ],
+          [
+            114,
+            432
+          ]
+        ],
+        "ratios": [
+          1.0026,
+          0.9781,
+          0.8023
+        ],
+        "maxSecondaryDeviation": 0.1998,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "seat",
+        "points": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              539
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              539
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              320,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              366,
+              550
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "path": "poses/abl-character-racket-raccoon-harvest-surprised.png",
+      "gitBlob": "518fbd9a8b1050e9d42c1f9c9ded2e127a8b1ca9",
+      "sha256": "8445d34934ef6ec84a4b342d1d12af3ff69a8334a6a956ba00d5c62b5ed89d21",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.0022140761,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        1.1548,
+        1.0851,
+        1.0227
+      ],
+      "maxSecondaryDeviation": 0.1144,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Backward lean, raised open hands and rotated shoulders change muzzle angle and upper-arm projections; stable spread-foot recoil and surprised expression remain visually coherent.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            208,
+            201
+          ],
+          [
+            253,
+            197
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            166,
+            288
+          ],
+          [
+            239,
+            380
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            166,
+            288
+          ],
+          [
+            119,
+            329
+          ]
+        ],
+        "ratios": [
+          1.1548,
+          1.0851,
+          1.0227
+        ],
+        "maxSecondaryDeviation": 0.1144,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              324,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "path": "poses/abl-character-racket-raccoon-harvest-working.png",
+      "gitBlob": "1bb986deada95e9e1ad2149b0e5f10a2e028d1f9",
+      "sha256": "10ba8bbf3b98f83402e8aa3ae149fb971b921698184775049b16dffaa5d78c4d",
+      "dimensions": [
+        432,
+        576
+      ],
+      "scalePerBuddyHeight": 0.001676444,
+      "neutralRelativeHeight": 88,
+      "landmarkMethod": "same-stage near-eye-to-nose projected facial segment; uniform art scale",
+      "projectedRatios": [
+        0.8744,
+        1.1652,
+        0.8474
+      ],
+      "maxSecondaryDeviation": 0.3326,
+      "threshold": 0.1,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "disposition": "Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
+      "visualEvidence": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "landmarks": {
+        "neutralFace": [
+          [
+            263,
+            167
+          ],
+          [
+            314,
+            178
+          ]
+        ],
+        "poseFace": [
+          [
+            242,
+            227
+          ],
+          [
+            300,
+            241
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            176,
+            232
+          ],
+          [
+            216,
+            353
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            155,
+            287
+          ],
+          [
+            146,
+            396
+          ]
+        ],
+        "neutralShoulderElbow": [
+          [
+            176,
+            232
+          ],
+          [
+            161,
+            294
+          ]
+        ],
+        "poseShoulderElbow": [
+          [
+            155,
+            287
+          ],
+          [
+            180,
+            358
+          ]
+        ],
+        "ratios": [
+          0.8744,
+          1.1652,
+          0.8474
+        ],
+        "maxSecondaryDeviation": 0.3326,
+        "disposition": "Over 10% projected-landmark disagreement: shoulder/hip flexion, raised or bent upper arm and/or muzzle angle alter projected lengths; use the comparable facial reference as provisional art scale, not a certified physical measurement."
+      },
+      "anchors": {
+        "coordinateSpace": "native pixel-edge top-left, x right y down",
+        "primaryContact": "ground",
+        "points": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              103,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              283,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              255,
+              357
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              357,
+              317
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "geometryPrecision": "visually estimated illustration anchors, accepted for art/layout preparation; not measured anatomical ground truth",
+        "runtimeEligibility": false,
+        "propBinding": "No object-grip or compatible prop approved; verify actual seat, grip, hand layering and runtime scene geometry when specific props/scenes are authored."
+      }
+    }
+  ],
+  "limits": [
+    "Art-only calibration for static illustrations; all visual coordinates and laterality are estimated, not exact physical measurements.",
+    "No grip direction, approved prop pairing, paired character alignment, seat compatibility, collision or runtime placement qualification asserted. Future scene-specific validation is mandatory before runtime approval.",
+    "No artificial upscaling; preserve native PNGs and original neutral anchors. Six source masters retain earlier equivalent neutral render; consolidated sheet uses exact canonical neutrals."
+  ]
+}

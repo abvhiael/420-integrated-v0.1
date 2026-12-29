@@ -24,7 +24,9 @@
     "ageingClosureReceipt": "qualification/abl-gfx04/final/merge-and-closure.json",
     "gfx05RacketSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
     "gfx05RacketQualification": "qualification/abl-gfx05-03/final-qualification.json",
-    "gfx05RacketReconciliation": "qualification/abl-gfx05-03/archive-and-reconciliation.json"
+    "gfx05RacketReconciliation": "qualification/abl-gfx05-03/archive-and-reconciliation.json",
+    "gfx05RacketCalibration": "qualification/abl-gfx05-03/final-anchor-calibration.json",
+    "gfx05RacketConsolidatedReview": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -12043,7 +12045,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12065,7 +12067,7 @@
       "opaquePixels": 82596,
       "intermediatePixels": 1126,
       "renderScalePerBuddyHeight": 0.0024157018,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12093,7 +12095,78 @@
             246
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              137,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              294,
+              542
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              84,
+              267
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              345,
+              246
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12123,7 +12196,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12145,7 +12218,7 @@
       "opaquePixels": 77871,
       "intermediatePixels": 1067,
       "renderScalePerBuddyHeight": 0.0020740569,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12164,7 +12237,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              229,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              229,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              133,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              325,
+              547
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12194,7 +12308,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12216,7 +12330,7 @@
       "opaquePixels": 65503,
       "intermediatePixels": 834,
       "renderScalePerBuddyHeight": 0.0021009969,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12235,7 +12349,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              189,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              296,
+              546
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12265,7 +12420,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12287,7 +12442,7 @@
       "opaquePixels": 71194,
       "intermediatePixels": 747,
       "renderScalePerBuddyHeight": 0.0019746088,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12306,7 +12461,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              228,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              178,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12336,7 +12532,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12358,7 +12554,7 @@
       "opaquePixels": 86531,
       "intermediatePixels": 753,
       "renderScalePerBuddyHeight": 0.0017548041,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -12377,7 +12573,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              314,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              362,
+              539
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12407,7 +12644,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12429,7 +12666,7 @@
       "opaquePixels": 80709,
       "intermediatePixels": 1235,
       "renderScalePerBuddyHeight": 0.0018723304,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Backward lean, raised open hands and rotated shoulders change muzzle angle and upper-arm projections; stable spread-foot recoil and surprised expression remain visually coherent.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12448,7 +12685,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              324,
+              543
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12478,7 +12756,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12500,7 +12778,7 @@
       "opaquePixels": 71280,
       "intermediatePixels": 1016,
       "renderScalePerBuddyHeight": 0.0019350273,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12528,7 +12806,78 @@
             311
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              109,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              545
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              270,
+              338
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              349,
+              311
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12558,7 +12907,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12580,7 +12929,7 @@
       "opaquePixels": 85515,
       "intermediatePixels": 1218,
       "renderScalePerBuddyHeight": 0.0018594029,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12608,7 +12957,78 @@
             240
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              220,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              220,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              251
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              352,
+              240
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12638,7 +13058,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12660,7 +13080,7 @@
       "opaquePixels": 83795,
       "intermediatePixels": 1100,
       "renderScalePerBuddyHeight": 0.0020530106,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12679,7 +13099,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              234,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              136,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              331,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12709,7 +13170,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12731,7 +13192,7 @@
       "opaquePixels": 68037,
       "intermediatePixels": 793,
       "renderScalePerBuddyHeight": 0.0019697427,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12750,7 +13211,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              182,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              297,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12780,7 +13282,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12802,7 +13304,7 @@
       "opaquePixels": 71273,
       "intermediatePixels": 809,
       "renderScalePerBuddyHeight": 0.0020490143,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12821,7 +13323,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              191,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              289,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12851,7 +13394,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12873,7 +13416,7 @@
       "opaquePixels": 91263,
       "intermediatePixels": 764,
       "renderScalePerBuddyHeight": 0.001699412,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -12892,7 +13435,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              528
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              327,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              358,
+              546
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12922,7 +13506,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -12944,7 +13528,7 @@
       "opaquePixels": 88318,
       "intermediatePixels": 1279,
       "renderScalePerBuddyHeight": 0.0018923513,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -12963,7 +13547,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              143,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              329,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -12993,7 +13618,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13015,7 +13640,7 @@
       "opaquePixels": 76010,
       "intermediatePixels": 1025,
       "renderScalePerBuddyHeight": 0.0017818287,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13043,7 +13668,78 @@
             314
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              198,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              111,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              284,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              256,
+              349
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              352,
+              314
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13073,7 +13769,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13095,7 +13791,7 @@
       "opaquePixels": 88522,
       "intermediatePixels": 1220,
       "renderScalePerBuddyHeight": 0.0021480182,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13123,7 +13819,78 @@
             245
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              305,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              247
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13153,7 +13920,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13175,7 +13942,7 @@
       "opaquePixels": 89303,
       "intermediatePixels": 1086,
       "renderScalePerBuddyHeight": 0.0022596486,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Raised fist and rotated shoulder/upper arm change projected limb length; crouched celebratory stance remains coherent and grounded.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13194,7 +13961,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              127,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              333,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13224,7 +14032,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13246,7 +14054,7 @@
       "opaquePixels": 73620,
       "intermediatePixels": 854,
       "renderScalePerBuddyHeight": 0.0019967116,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13265,7 +14073,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              182,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13295,7 +14144,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13317,7 +14166,7 @@
       "opaquePixels": 74784,
       "intermediatePixels": 744,
       "renderScalePerBuddyHeight": 0.0021167528,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13336,7 +14185,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              199,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              287,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13366,7 +14256,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13388,7 +14278,7 @@
       "opaquePixels": 97886,
       "intermediatePixels": 853,
       "renderScalePerBuddyHeight": 0.0017895691,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -13407,7 +14297,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              531
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              531
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              329,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              348,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13437,7 +14368,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13459,7 +14390,7 @@
       "opaquePixels": 88185,
       "intermediatePixels": 1183,
       "renderScalePerBuddyHeight": 0.0020169833,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13478,7 +14409,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              134,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              326,
+              546
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13508,7 +14480,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13530,7 +14502,7 @@
       "opaquePixels": 79697,
       "intermediatePixels": 1063,
       "renderScalePerBuddyHeight": 0.0016917269,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13558,7 +14530,78 @@
             314
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              101,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              257,
+              351
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              314
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13588,7 +14631,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13610,7 +14653,7 @@
       "opaquePixels": 90113,
       "intermediatePixels": 1102,
       "renderScalePerBuddyHeight": 0.0019155951,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13638,7 +14681,78 @@
             245
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              221,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              221,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              143,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              299,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              252
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13668,7 +14782,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13690,7 +14804,7 @@
       "opaquePixels": 92098,
       "intermediatePixels": 1033,
       "renderScalePerBuddyHeight": 0.0018775293,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13709,7 +14823,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              231,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              126,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              336,
+              552
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13739,7 +14894,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13761,7 +14916,7 @@
       "opaquePixels": 75164,
       "intermediatePixels": 869,
       "renderScalePerBuddyHeight": 0.0017518347,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Hand at muzzle, folded supporting arm and head tilt shorten or rotate projected limb/face segments; characteristic muzzle and body continuity retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13780,7 +14935,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              184,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              299,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13810,7 +15006,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13832,7 +15028,7 @@
       "opaquePixels": 76574,
       "intermediatePixels": 681,
       "renderScalePerBuddyHeight": 0.0019300223,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13851,7 +15047,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              198,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              288,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13881,7 +15118,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13903,7 +15140,7 @@
       "opaquePixels": 99628,
       "intermediatePixels": 805,
       "renderScalePerBuddyHeight": 0.0016774475,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -13922,7 +15159,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              536
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              536
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              320,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              368,
+              549
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -13952,7 +15230,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -13974,7 +15252,7 @@
       "opaquePixels": 91295,
       "intermediatePixels": 1161,
       "renderScalePerBuddyHeight": 0.0022321945,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -13993,7 +15271,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              139,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              326,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14023,7 +15342,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14045,7 +15364,7 @@
       "opaquePixels": 82440,
       "intermediatePixels": 975,
       "renderScalePerBuddyHeight": 0.0015522409,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14073,7 +15392,78 @@
             316
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              99,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              282,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              258,
+              355
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              353,
+              316
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14103,7 +15493,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14125,7 +15515,7 @@
       "opaquePixels": 92927,
       "intermediatePixels": 1196,
       "renderScalePerBuddyHeight": 0.0020296142,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14153,7 +15543,78 @@
             245
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              305,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              76,
+              258
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              355,
+              245
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14183,7 +15644,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14205,7 +15666,7 @@
       "opaquePixels": 95258,
       "intermediatePixels": 977,
       "renderScalePerBuddyHeight": 0.0017344817,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14224,7 +15685,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              334,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14254,7 +15756,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14276,7 +15778,7 @@
       "opaquePixels": 76204,
       "intermediatePixels": 881,
       "renderScalePerBuddyHeight": 0.0019137754,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Hand at muzzle, folded supporting arm and head tilt shorten or rotate projected limb/face segments; characteristic muzzle and body continuity retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14295,7 +15797,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              184,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              302,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14325,7 +15868,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14347,7 +15890,7 @@
       "opaquePixels": 76822,
       "intermediatePixels": 706,
       "renderScalePerBuddyHeight": 0.0019233205,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14366,7 +15909,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              194,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              286,
+              548
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14396,7 +15980,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14418,7 +16002,7 @@
       "opaquePixels": 102245,
       "intermediatePixels": 794,
       "renderScalePerBuddyHeight": 0.0017484732,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -14437,7 +16021,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              537
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              537
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              322,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              348,
+              552
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14467,7 +16092,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14489,7 +16114,7 @@
       "opaquePixels": 93531,
       "intermediatePixels": 1209,
       "renderScalePerBuddyHeight": 0.00216555,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14508,7 +16133,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              230,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              230,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              132,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              329,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14538,7 +16204,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14560,7 +16226,7 @@
       "opaquePixels": 87425,
       "intermediatePixels": 1079,
       "renderScalePerBuddyHeight": 0.0016999912,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14588,7 +16254,78 @@
             316
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              98,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              283,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              257,
+              355
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              356,
+              316
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14618,7 +16355,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14640,7 +16377,7 @@
       "opaquePixels": 93999,
       "intermediatePixels": 1171,
       "renderScalePerBuddyHeight": 0.0018859457,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Arms reach forward/outward toward viewer; shoulder-to-elbow and torso projections are not comparable to a relaxed neutral stance. Open-arm silhouette, muzzle and stage wardrobe reviewed against same-stage neutral.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14668,7 +16405,78 @@
             247
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              142,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              304,
+              551
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              78,
+              256
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              356,
+              247
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-companion"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14698,7 +16506,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14720,7 +16528,7 @@
       "opaquePixels": 97478,
       "intermediatePixels": 950,
       "renderScalePerBuddyHeight": 0.0019376059,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Raised fist and rotated shoulder/upper arm change projected limb length; crouched celebratory stance remains coherent and grounded.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14739,7 +16547,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              138,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              335,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14769,7 +16618,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14791,7 +16640,7 @@
       "opaquePixels": 77120,
       "intermediatePixels": 879,
       "renderScalePerBuddyHeight": 0.0020400782,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-within-threshold; Same-stage facial reference retained; secondary landmark disagreement is within 10% review threshold.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14810,7 +16659,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              244,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              244,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              187,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              301,
+              549
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14840,7 +16730,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14862,7 +16752,7 @@
       "opaquePixels": 79573,
       "intermediatePixels": 761,
       "renderScalePerBuddyHeight": 0.0018129746,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Forward slump, dropped shoulders, head inclination and relaxed arms alter torso and shoulder-to-elbow projection; intended disappointed gesture and grounded boots remain recognizable.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -14881,7 +16771,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              233,
+              551
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              233,
+              551
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              187,
+              551
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              279,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14911,7 +16842,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -14933,7 +16864,7 @@
       "opaquePixels": 100724,
       "intermediatePixels": 785,
       "renderScalePerBuddyHeight": 0.0019221608,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Seated hip/knee flexion, reclined torso and angled muzzle make standing torso/arm comparison unreliable; separate seat contact retained, not standing ground alignment.",
       "anchor": {
         "type": "seat",
         "pixel": [
@@ -14952,7 +16883,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              172,
+              539
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              172,
+              539
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "optional-foot-support-1",
+            "type": "foot-support-proxy",
+            "pixel": [
+              320,
+              551
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          },
+          {
+            "id": "optional-foot-support-2",
+            "type": "foot-support-proxy",
+            "pixel": [
+              366,
+              550
+            ],
+            "laterality": "not certified in overlapping seated legs",
+            "precision": "visual support proxy; contact only if the future seat scene actually supports this foot"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -14982,7 +16954,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -15004,7 +16976,7 @@
       "opaquePixels": 95261,
       "intermediatePixels": 1156,
       "renderScalePerBuddyHeight": 0.0022140761,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Backward lean, raised open hands and rotated shoulders change muzzle angle and upper-arm projections; stable spread-foot recoil and surprised expression remain visually coherent.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -15023,7 +16995,48 @@
           ]
         ],
         "hands": null,
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              140,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              324,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -15053,7 +17066,7 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "approved",
-      "approvalScope": "Native-resolution artwork candidate only; scale and interaction anchor finalization outstanding; no runtime approval.",
+      "approvalScope": "Native-resolution artwork candidate and art-only scale/contact metadata accepted; no runtime or prop-binding approval.",
       "width": 432,
       "height": 576,
       "format": "PNG",
@@ -15075,7 +17088,7 @@
       "opaquePixels": 87932,
       "intermediatePixels": 1073,
       "renderScalePerBuddyHeight": 0.001676444,
-      "scaleDisposition": "Provisional artwork scale; see report and reconciliation receipt.",
+      "scaleDisposition": "accepted-art-only-projection-exception; Bent knees and forward task posture with both arms reaching cause torso/upper-arm foreshortening; no fixed tool or profession, open-hand contacts retained.",
       "anchor": {
         "type": "ground",
         "pixel": [
@@ -15103,7 +17116,78 @@
             317
           ]
         ],
-        "status": "visual-proxy; anatomical verification pending"
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193,
+              552
+            ],
+            "precision": "visual contact proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193,
+              552
+            ],
+            "precision": "same as primary contact"
+          },
+          {
+            "id": "ground-right",
+            "type": "ground",
+            "pixel": [
+              103,
+              552
+            ],
+            "laterality": "character-right, image-left near boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "ground-left",
+            "type": "ground",
+            "pixel": [
+              283,
+              550
+            ],
+            "laterality": "character-left, image-right far boot; visually inferred",
+            "precision": "sole-contact proxy"
+          },
+          {
+            "id": "hand-right",
+            "type": "hand",
+            "pixel": [
+              255,
+              357
+            ],
+            "laterality": "character-right near arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "near hand; potential foreground palm layer; no approved prop binding"
+          },
+          {
+            "id": "hand-left",
+            "type": "hand",
+            "pixel": [
+              357,
+              317
+            ],
+            "laterality": "character-left far arm, visually inferred from continuous sleeve to palm",
+            "interfaceTags": [
+              "open-hand-task"
+            ],
+            "approvedPropIds": [],
+            "gripDirection": null,
+            "occlusion": "far hand; potential background palm layer; no approved prop binding"
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-03/final-anchor-calibration.json"
       },
       "productionBaseline": [
         1536,
@@ -17226,7 +19310,9 @@
     "gfx05RacketExpressiveNativeCandidates": 42,
     "gfx05RacketSourceMasters": 6,
     "gfx05RacketRetainedNeutrals": 6,
-    "gfx05RacketRuntimeApproved": 0
+    "gfx05RacketRuntimeApproved": 0,
+    "gfx05RacketArtScaleAccepted": 42,
+    "gfx05RacketProjectionExceptions": 28
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

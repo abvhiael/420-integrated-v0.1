@@ -1,0 +1,105 @@
+name: RUM-04 isolated tabletop and customization qualification
+on:
+  push:
+    branches: ['implementation/rum-04-tabletop']
+    paths: ['qualification/rum04/request.json']
+permissions:
+  contents: write
+jobs:
+  tabletop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            /packages/rummy/
+            /docs/games/classics/rummy/v1/
+            /bong-goggles/web/assets/games/rummy/
+            /bong-goggles/web/core/rummy-art.js
+            /bong-goggles/web/core/rummy-art.json
+            /bong-goggles/web/scripts/rummy-art-publish.mjs
+            /bong-goggles/web/package.json
+            /bong-goggles/web/package-lock.json
+            /qualification/rum04/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source and unchanged qualified engine and artwork
+        run: |
+          set -euo pipefail
+          mkdir -p rum04-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 07b17e1df3d6d2fd04e44d634b6fc40d95905088
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          r=json.loads(pathlib.Path('qualification/rum04/request.json').read_text())
+          assert git('rev-parse','HEAD^')==r['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum04/request.json'
+          pinned=['packages/rummy/engine.mjs','packages/rummy/profile.json','docs/games/classics/rummy/v1/profile.json','bong-goggles/web/assets/games/rummy','bong-goggles/web/core/rummy-art.js','bong-goggles/web/core/rummy-art.json','bong-goggles/web/scripts/rummy-art-publish.mjs','bong-goggles/web/package-lock.json']
+          for p in pinned: assert git('rev-parse','HEAD:'+p)==git('rev-parse','07b17e1df3d6d2fd04e44d634b6fc40d95905088:'+p),p
+          pathlib.Path('rum04-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum04-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy/tabletop')+'\n')
+          pathlib.Path('rum04-output/DEPENDENCIES').write_text('\n'.join(git('rev-parse','HEAD:'+p)+'  '+p for p in pinned)+'\n')
+          PY
+          node --version | tee rum04-output/NODE
+      - name: Install pinned artwork publisher and browser tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Internal publication and release-lock checks
+        env:
+          RUMMY_INTERNAL_TABLETOP: '1'
+        run: |
+          set -euo pipefail
+          export RUMMY_TABLETOP_OUTPUT="$RUNNER_TEMP/rummy-tabletop"
+          test ! -e "$RUMMY_TABLETOP_OUTPUT"
+          if CF_PAGES=1 node packages/rummy/tabletop/build-internal.mjs "$RUNNER_TEMP/rummy-public"; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/rummy-public"
+          if node packages/rummy/tabletop/build-internal.mjs "$PWD/bong-goggles/web/dist"; then exit 1; fi
+          node packages/rummy/tabletop/build-internal.mjs "$RUMMY_TABLETOP_OUTPUT" | tee rum04-output/publication.log
+          cp "$RUMMY_TABLETOP_OUTPUT/internal-manifest.json" rum04-output/
+          echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
+      - name: Focused tabletop controller and browser interaction qualification
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/tabletop/model.test.mjs | tee rum04-output/model.tap
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum04-output" node packages/rummy/tabletop/browser.test.mjs | tee rum04-output/browser.log
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum04-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum04-tabletop
+          path: rum04-output/
+          retention-days: 30
+      - name: Archive passing receipts and independently verify repository readback
+        if: success()
+        run: |
+          set -euo pipefail
+          grep -q '# fail 0' rum04-output/model.tap
+          grep -q 'actual Chromium tabletop qualification PASS' rum04-output/browser.log
+          mkdir -p qualification/rum04/receipts
+          cp rum04-output/* qualification/rum04/receipts/
+          (cd qualification/rum04/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum04/receipts
+          git commit -m 'RUM-04: retain actual tabletop qualification evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-04-tabletop
+          git fetch --depth=1 origin refs/heads/implementation/rum-04-tabletop
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum04/receipts && sha256sum -c SHA256SUMS)

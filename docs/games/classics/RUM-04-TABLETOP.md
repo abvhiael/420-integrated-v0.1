@@ -1,4 +1,4 @@
-# RUM-04 — Retro tabletop and customization (QUALIFIED; closure effective on merge)
+# RUM-04 — Retro tabletop and customization (CLOSED)
 
 Implemented in `packages/rummy/tabletop/` using the qualified RUM-03 engine without modifying its source. Local hotseat setup, dynamic panels, deck and discard controls, expandable melds, card selection, drag/drop and keyboard-accessible controls, hand sorting/reorder, legal move choices including joker assignments, round and match summaries, rules, options and fullscreen are implemented. Avatar confirmation is mandatory for all 2–4 seats. All 25 avatars, six card backs and four table colours use the qualified resolver, live previews and per-seat validated cosmetic persistence. Names and avatars are player metadata; table and back choices remain per viewer; online transport belongs to RUM-08.
 
@@ -9,3 +9,7 @@ Qualification passed: actual Chromium interactions for desktop/tablet/mobile, co
 ## Retained qualification
 
 [Run #52559444754](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52559444754) passed at `572edaded3f79af1d691013094e692326b427032`. Exact source and eight unchanged engine/artwork dependency pins; 203 runtime PNGs (21,197,801 bytes) and eight bundle files; both public/repository output denial checks; four model tests; real Chromium interactions for 2, 3 and 4 players at desktop/tablet/mobile widths, including all cosmetic choices, handoff, drag meld, rank/suit and manual order, Options persistence, Rules, fullscreen, invalid feedback, expandable melds, scoring and joker layoffs. Five screenshots retained; no browser errors. All fourteen receipt checksums passed both archival and repository readback. [Evidence](../../../qualification/rum04/receipts) and [exact-source integration manifest](../../../qualification/rum04/FINAL.json). All ten customization requirements have implementation and scoped qualification; multiplayer-compatible preferences are independent per-viewer cosmetics and seat metadata, not a claim of live authenticated synchronization. The internal bundle remains excluded from public build and catalogue activation. RUM-05 and RUM-06 own AI and durable local gameplay; RUM-08 owns live multiplayer synchronization.
+
+## Formal closure
+
+PR #1907 merged into main at `57d866f7fed1c1ee6cac976053a7f4f6cd50eb72`; all 27 integration paths independently matched with no missing, unexpected or mismatched blobs. GitHub reported clean mergeability and accepted the merge. No separate documentation or duplicate application qualification was observed before merge. [Closure receipt](../../../qualification/rum04/CLOSURE.json). RUM-05 is active.

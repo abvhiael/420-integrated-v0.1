@@ -147,7 +147,8 @@ class ServiceHandler(DevelopmentHandler):
         self.error(417,"EXPECTATION_UNSUPPORTED")
         return False
     def _validate(self):
-        if len(self.path)>8192 or not self.path.startswith("/") or self.path.startswith("//") or re.search(r"[\x00-\x20\\#]",self.path):
+        raw_target=self.requestline.split()[1] if len(self.requestline.split())>=2 else ''
+        if raw_target!=self.path or len(self.path)>8192 or not self.path.startswith("/") or self.path.startswith("//") or re.search(r"[\x00-\x20\\#]",self.path):
             raise NativeError("INVALID_TARGET",400)
         if sum(len(k)+len(v)+4 for k,v in self.headers.items())>16384: raise NativeError("HEADER_LIMIT",431)
         for key in ("Host","Content-Length","Content-Type","Content-Encoding","Authorization","X-DoobTube-Assertion","Idempotency-Key"):
@@ -183,6 +184,7 @@ class ServiceHandler(DevelopmentHandler):
                 cfg=runtime_config(self.server.cfg,self.server.backend.native_runtime,True)
                 cfg["execution"]["status"]="SERVICE_CONFIGURED_LIVE_ACCEPTANCE_PENDING"
                 cfg["execution"]["requireHTTPS"]=True
+                cfg["features"]["feed"]=cfg["services"]["media"]["baseUrl"] is not None
                 return self._json(200,cfg)
             if p in ROUTES:
                 if self.command not in ROUTES[p]:return self.error(405,"METHOD_NOT_ALLOWED")

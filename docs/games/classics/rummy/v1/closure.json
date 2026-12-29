@@ -1,0 +1,21 @@
+{
+  "milestone": "RUM-02",
+  "status": "closed",
+  "profileVersion": "1.0.0",
+  "pr": 1903,
+  "mergeCommit": "12cd05985d4ee5254d3968f461e5f80da85cc071",
+  "qualifiedSource": "7d225943281c1b02572e01bc2dbd64ee009ff6db",
+  "mergedHead": "f41c18d180eebd01e7d897bb213a88fac64c115e",
+  "verifiedIntegrationPaths": 7,
+  "verifiedSourcePins": 5,
+  "mismatches": 0,
+  "contractVectorsPassed": 81,
+  "contractVectorsFailed": 0,
+  "artworkReferences": 89,
+  "standaloneNodeExecution": false,
+  "broadDocumentationCI": false,
+  "applicationCI": false,
+  "nextMilestone": "RUM-03",
+  "nextStatus": "active",
+  "release": "planned; artwork rights hold unchanged"
+}

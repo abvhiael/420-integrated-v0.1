@@ -1,0 +1,216 @@
+[
+  {
+    "path": ".github/workflows/auth-8-wallet-independent-social.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-0-12-classics-qualification.yml",
+    "events": [
+      "pull_request",
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-0-5-classic-rooms.yml",
+    "events": [
+      "pull_request",
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-1-6-cribbage-social.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-2-2-labyrinth-engine.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-2-5-labyrinth-multiplayer.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-3-3-chess-bots.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-3-4-chess-ui.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-3-6-chess-history.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-3-7-chess-adversarial.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bc-4-2-word-salad.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bg-backgammon-qualification.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/bonggoggles-live-auth-smoke.yml",
+    "events": [
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/bonggoggles-memory-qualification.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/ccc-account-multiplayer.yml",
+    "events": [
+      "pull_request",
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/ce6-crazy-eights-release.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/ck-2-1-checkers-rules.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/ck-4-2-checkers-players.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/docs-pages.yml",
+    "events": [
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/docs-qualify.yml",
+    "events": [
+      "pull_request",
+      "push"
+    ]
+  },
+  {
+    "path": ".github/workflows/eu6-euchre-multiplayer.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/eu8-euchre-security.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/eu9-euchre-performance.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/gf6-authoritative.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/gf8-go-fish-security.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/go3-rules.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/rs6-authoritative.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/rs7-completed-statistics.yml",
+    "events": [
+      "pull_request"
+    ]
+  },
+  {
+    "path": ".github/workflows/rs9-security-capacity.yml",
+    "events": [
+      "pull_request"
+    ]
+  }
+]

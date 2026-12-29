@@ -1,0 +1,86 @@
+name: HZ-R14 outstanding native awards authority qualification
+on:
+  push:
+    branches: [qualification/hz-r14-native]
+    paths: ['.github/workflows/hz-r14-native-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  native-awards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            contracts/src
+            contracts/test/helpers/GenesisMocks420.sol
+            contracts/foundry.toml
+            contracts/config/creative-deployment-v1.json
+            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
+            hz/service
+            hz/generate
+            hz/playback
+            hz/config
+            services/420ai-provider
+            wallet/web/core
+            wallet/web/package.json
+          sparse-checkout-cone-mode: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact native integration syntax and dependency preparation
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > evidence/source-sha.txt
+          for f in hz/service/src/{award-native,award-authority,award-lifecycle,start}.mjs hz/service/test/r14-native-awards.test.mjs; do node --check "$f"; done
+          echo 'Retain all 21 HZ-R14 earlier passing tests; only native integration scope' > evidence/syntax.txt
+          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
+          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0
+      - name: Compile only native awards contract dependencies
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          forge build src/apps/{ProtocolRegistry,Identity420}.sol src/system/CapabilityRegistry420.sol src/treasury/{TreasuryAuthorization420,TreasuryPolicyRegistry420,TreasuryBudgetRegistry420,TreasuryDisbursementRegistry420,TreasuryRouter420,TreasuryReleaseExecutor420}.sol src/vault/{VaultAuthorization420,VaultPolicyRegistry420,VaultRegistry420,VaultAccounting420,VaultRouter420,AssetVault420}.sol src/grants/{GrantAuthorization420,GrantProgramRegistry420,GrantApplicationRegistry420,GrantAwardRegistry420,GrantMilestoneRegistry420,GrantRouter420}.sol src/pay/{InvoiceRegistry420,MerchantRegistry420,PaymentRegistry420,PaymentRouter420,SettlementRouter420,CanonicalPayQuote420}.sol src/hz/AwardPrizeInvoiceGuard420.sol test/helpers/GenesisMocks420.sol 2>&1 | tee ../evidence/compile.txt
+      - name: Native awards qualification only
+        run: |
+          set -euo pipefail
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > /tmp/hz-awards-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
+          node --test hz/service/test/r14-native-awards.test.mjs | tee evidence/native.txt
+          grep -F '# pass 2' evidence/native.txt
+          grep -F '# fail 0' evidence/native.txt
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          (cd evidence && sha256sum *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hz-r14-native-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

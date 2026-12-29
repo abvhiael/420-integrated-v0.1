@@ -1,0 +1,440 @@
+[
+  {
+    "file": "germination-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-germination-poses.png",
+        "bytes": 2011722,
+        "sha256": "a4557f1450b8ec657eddfd90d529e81fcb2d2d618d1b46047d3299c5cdb5674d",
+        "gitBlob": "c2513e58055d31b5a7e0d61531f6437745c3a56f",
+        "base64Length": 2682296,
+        "startLine": 1,
+        "lineCount": 895
+      }
+    ]
+  },
+  {
+    "file": "taking-root-poses.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-celebrating.png",
+        "bytes": 305902,
+        "sha256": "abe047b10ed5f26e7dfe22a1ba74ed907a02db22b63272982a2b2feb17222d74",
+        "gitBlob": "69d8a4714c5f7ce16cfc538152ed2a204fe4d5cd",
+        "base64Length": 407872,
+        "startLine": 1,
+        "lineCount": 136
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-disappointed.png",
+        "bytes": 233034,
+        "sha256": "f44ee510db4cff9e4c1ec3d71e51d9917245f158d00bcbd16e0635e875077dab",
+        "gitBlob": "13cedc8ff2cc81293feb972b07be5da7b9e483ae",
+        "base64Length": 310712,
+        "startLine": 137,
+        "lineCount": 104
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-working.png",
+        "bytes": 269388,
+        "sha256": "cef5fc15374a8933b62255390ed9ca294b5004f4ee2b5e42facede2c1f7617c7",
+        "gitBlob": "fbee0b021bf1655ad245eee38433eb1d9f8ea8dc",
+        "base64Length": 359184,
+        "startLine": 241,
+        "lineCount": 120
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-relaxing.png",
+        "bytes": 296703,
+        "sha256": "36c7aa66061478f0210004dd9f4792eb8336e89e6b1319d864d926070fda1686",
+        "gitBlob": "8ff33a4a5e7479388f29886a0546b5334dddfca7",
+        "base64Length": 395604,
+        "startLine": 361,
+        "lineCount": 132
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-surprised.png",
+        "bytes": 304848,
+        "sha256": "d2079d99cb312baea1d3a74dd9b56fcefece7dfd983870eee5d7a95977cd21dd",
+        "gitBlob": "610070504e41c8424d36ae4584e1b181924926c3",
+        "base64Length": 406464,
+        "startLine": 493,
+        "lineCount": 136
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-contemplating.png",
+        "bytes": 247845,
+        "sha256": "3d2500a9dc9fd1d27efefb411c97fcf502712ba436016fcf683319e707887a95",
+        "gitBlob": "d210d78214d4411543e21653123ce7637fadff03",
+        "base64Length": 330460,
+        "startLine": 629,
+        "lineCount": 111
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-affectionate.png",
+        "bytes": 307703,
+        "sha256": "9d77e1f875b9feec91c2c4004526cd1c0c008b0795b38e909c05e5e69c4f5ecd",
+        "gitBlob": "353ffc6619448c21cbfd034e5daf5e60a8b40d99",
+        "base64Length": 410272,
+        "startLine": 740,
+        "lineCount": 137
+      }
+    ]
+  },
+  {
+    "file": "taking-root-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-taking-root-poses.png",
+        "bytes": 2157277,
+        "sha256": "c3df7fabd0db295ed66c89bc94f3d905396f237c0444e054b6176e7db7287a6e",
+        "gitBlob": "be3abce8da42ac02b2ebc0d83de36bae52d5086a",
+        "base64Length": 2876372,
+        "startLine": 1,
+        "lineCount": 959
+      }
+    ]
+  },
+  {
+    "file": "vegetative-growth-poses.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-celebrating.png",
+        "bytes": 330273,
+        "sha256": "f63ecd1afc7532642a5f07bcf769f020cbd7c065ce9858668a9119dfecd89629",
+        "gitBlob": "40ac6b89746fd0ac8ec90d06cd973ca9efe48643",
+        "base64Length": 440364,
+        "startLine": 1,
+        "lineCount": 147
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-disappointed.png",
+        "bytes": 258540,
+        "sha256": "458f125453efc51c3f93052db458b908302e5209b14b6efccd5ed5af86f80a95",
+        "gitBlob": "d89dc0effcc31043fd72b72ff3025464df4bf4cd",
+        "base64Length": 344720,
+        "startLine": 148,
+        "lineCount": 115
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-working.png",
+        "bytes": 295496,
+        "sha256": "08f7d7aedec9e032c4b417810dcbdbc77449884a56e5f46c60dc7d59ade96527",
+        "gitBlob": "0b2415d76f9a5ec509e07034c8749863096ccc46",
+        "base64Length": 393996,
+        "startLine": 263,
+        "lineCount": 132
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-relaxing.png",
+        "bytes": 318653,
+        "sha256": "9fde5aaefd32345f78db0d63ea5ae084570edee01ab05fada5bc56e82494fa44",
+        "gitBlob": "1673f670b3f0c92dbf49d0d83224c80ecc9b2696",
+        "base64Length": 424872,
+        "startLine": 395,
+        "lineCount": 142
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-surprised.png",
+        "bytes": 324812,
+        "sha256": "c977dd0e8990c302450705e74eb409c576cd91fbb1c0f13934db780852928ed8",
+        "gitBlob": "e8ac39e9a375e5f8c7a72f9dfc6d5c21c5a9644d",
+        "base64Length": 433084,
+        "startLine": 537,
+        "lineCount": 145
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-contemplating.png",
+        "bytes": 270181,
+        "sha256": "cbd47b40deb8972602c652b049d23ce18d1f9e70c607ad21e45a5e4f15a0503e",
+        "gitBlob": "61ff25780f1b65471d87323f2d881e06cf15e0ae",
+        "base64Length": 360244,
+        "startLine": 682,
+        "lineCount": 121
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-affectionate.png",
+        "bytes": 318755,
+        "sha256": "0d5aad3ad786ae44d5dffaceaf2e5e143418512adc26ad28b22b4f5c3eb6235e",
+        "gitBlob": "29a2c9fa7389d681f63dae7e6713559a8902a8d5",
+        "base64Length": 425008,
+        "startLine": 803,
+        "lineCount": 142
+      }
+    ]
+  },
+  {
+    "file": "vegetative-growth-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-vegetative-growth-poses.png",
+        "bytes": 2319672,
+        "sha256": "ac8cde5f7db2c54fcf9b2ff6722f9bda2eeec9868df0e5818628c259db9d7ef9",
+        "gitBlob": "7944ccb9408bc1f46c19000b4804ab78404ba2d0",
+        "base64Length": 3092896,
+        "startLine": 1,
+        "lineCount": 1031
+      }
+    ]
+  },
+  {
+    "file": "flowering-poses.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-celebrating.png",
+        "bytes": 361902,
+        "sha256": "5a0e3affeba005d4c0dc47d8b0a05ad230673b6986d79dcd9123051cf8c08a45",
+        "gitBlob": "7b7aab95d372665e9549dbc679523989008a0945",
+        "base64Length": 482536,
+        "startLine": 1,
+        "lineCount": 161
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-disappointed.png",
+        "bytes": 299153,
+        "sha256": "d5baa846632354694d79fa8d98ef5d2aa51d96ed2b147a4e530942d618bf0e6d",
+        "gitBlob": "fc1459f818ae68e8042f19874eb7e371c3e2b233",
+        "base64Length": 398872,
+        "startLine": 162,
+        "lineCount": 133
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-working.png",
+        "bytes": 336959,
+        "sha256": "21f13aa3d82157e936c9359a72ce10e9ec859dfe0bf2d675b861f3be9579801f",
+        "gitBlob": "9cb47f282c24637480603f8aa12b1f28d1ff0bcb",
+        "base64Length": 449280,
+        "startLine": 295,
+        "lineCount": 150
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-relaxing.png",
+        "bytes": 352963,
+        "sha256": "27294a246f3a31026a44cc9d986334b05a25bc888ac9fae7b2daacbec8854902",
+        "gitBlob": "ac814181c9d4c940ece7c59969885f89848b1fd5",
+        "base64Length": 470620,
+        "startLine": 445,
+        "lineCount": 157
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-surprised.png",
+        "bytes": 339409,
+        "sha256": "b908540fb1ba45521c126d9ad0aa750e07a696012aa2f907cf7762302a7de5c9",
+        "gitBlob": "10ed045791aee0abb08c1ab3890acc8230cffd20",
+        "base64Length": 452548,
+        "startLine": 602,
+        "lineCount": 151
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-contemplating.png",
+        "bytes": 296425,
+        "sha256": "ff6fbc195621f730e9326431caa4585c502717a7ef1a9eb2db188cf732e7285e",
+        "gitBlob": "6641ee7173d7793827604f25aea2bd0dca7e646c",
+        "base64Length": 395236,
+        "startLine": 753,
+        "lineCount": 132
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-affectionate.png",
+        "bytes": 353864,
+        "sha256": "d1d4bc57960d48c7b2c95070c745fd3902b8d74d19f5b0edd412bfb8a3e698aa",
+        "gitBlob": "cfd17f01a549e4a245b19bb93bd51f75240d7124",
+        "base64Length": 471820,
+        "startLine": 885,
+        "lineCount": 158
+      }
+    ]
+  },
+  {
+    "file": "flowering-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-flowering-poses.png",
+        "bytes": 2545557,
+        "sha256": "a720be896a411c25584875c9521cee174146d19b6b84b09db3b031f86e3eda0f",
+        "gitBlob": "41c63002db3cb3b5ed7e1832fe64a83790a9d980",
+        "base64Length": 3394076,
+        "startLine": 1,
+        "lineCount": 1132
+      }
+    ]
+  },
+  {
+    "file": "ripening-poses.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-celebrating.png",
+        "bytes": 366348,
+        "sha256": "0a2ca3b98e4cb2bd0b206849383daf573b49f3ec20fc540f5831697bc2809be4",
+        "gitBlob": "64b1be9cb6bd4918a64408e5525ef0f3219b76e8",
+        "base64Length": 488464,
+        "startLine": 1,
+        "lineCount": 163
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-disappointed.png",
+        "bytes": 285818,
+        "sha256": "8000bef7fecc160429a53c3380e57f62652887089e17a02c1b834419550ef62e",
+        "gitBlob": "e393a75cfa5ec405c56a170fb6605978805b1d73",
+        "base64Length": 381092,
+        "startLine": 164,
+        "lineCount": 128
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-working.png",
+        "bytes": 329568,
+        "sha256": "a3518e21df75c0341031f3f05743c5c84745650c66a3215da092529c7e914719",
+        "gitBlob": "403110ecc67c499a6111b0f8960c7a619772c568",
+        "base64Length": 439424,
+        "startLine": 292,
+        "lineCount": 147
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-relaxing.png",
+        "bytes": 345909,
+        "sha256": "fec9af36bd2e0fd77a19556849bf3e026d0bd4c1c9ff7f825439b12009bddddb",
+        "gitBlob": "68457cff7c2f707563371361905298f9f032bf91",
+        "base64Length": 461212,
+        "startLine": 439,
+        "lineCount": 154
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-surprised.png",
+        "bytes": 350518,
+        "sha256": "a0120e7c2ac023621b46555001bebdb4fb1cb943f40b912e75941ec2028d04dd",
+        "gitBlob": "13b08417f1e7694a41c187357c27d9aaf0fb3b87",
+        "base64Length": 467360,
+        "startLine": 593,
+        "lineCount": 156
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-contemplating.png",
+        "bytes": 293847,
+        "sha256": "5265ff7864b770c1c412b0b747e994a8a296a5896c73aaeb591f90599d50d573",
+        "gitBlob": "27964a384759c6d0ba26a68c0d1cdda966778b7c",
+        "base64Length": 391796,
+        "startLine": 749,
+        "lineCount": 131
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-affectionate.png",
+        "bytes": 354453,
+        "sha256": "824e3241d562d0a0bc903826f74202dc1d86949dcc57db5f65959aff4dd14738",
+        "gitBlob": "130dabc773b880371b96295b9692d6e6110ee69e",
+        "base64Length": 472604,
+        "startLine": 880,
+        "lineCount": 158
+      }
+    ]
+  },
+  {
+    "file": "ripening-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-ripening-poses.png",
+        "bytes": 2520364,
+        "sha256": "9059d5657b1eac9f328877c5ad052b4b2c72eb37c0bf5c227e28013f05c7c393",
+        "gitBlob": "14a02fcc9985f043389ef9a8c11e5a299aa29af6",
+        "base64Length": 3360488,
+        "startLine": 1,
+        "lineCount": 1121
+      }
+    ]
+  },
+  {
+    "file": "harvest-poses.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-celebrating.png",
+        "bytes": 375955,
+        "sha256": "0da08e048c6768baa2196591db23281886d63d875db5078e453c1b9e73a40851",
+        "gitBlob": "0271a48bdefa0a7c191bd27b26cf49d45cee7f46",
+        "base64Length": 501276,
+        "startLine": 1,
+        "lineCount": 168
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-disappointed.png",
+        "bytes": 299138,
+        "sha256": "caeb20508bc58feb4506301bbf25b964298bc27eebadb88294eb979488e5789e",
+        "gitBlob": "bb7c93d55aa26858eac80b7bacdcea2a22e5d754",
+        "base64Length": 398852,
+        "startLine": 169,
+        "lineCount": 133
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-working.png",
+        "bytes": 353546,
+        "sha256": "2efc3bd930422e9e9d1dd747ba9f124d840694e4defe1c57bb248eba0ccab1cf",
+        "gitBlob": "6531642bb5b0ee081d37f1ee5ca09512aa45a79b",
+        "base64Length": 471396,
+        "startLine": 302,
+        "lineCount": 158
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-relaxing.png",
+        "bytes": 365095,
+        "sha256": "c538d0e03dbc9843a014f0c16fd0920f106364fce1e240755d2aaa92aa050371",
+        "gitBlob": "22542fa8132af55efa253ba97225dba3da09f9c2",
+        "base64Length": 486796,
+        "startLine": 460,
+        "lineCount": 163
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-surprised.png",
+        "bytes": 356102,
+        "sha256": "63406587a023277ca6812d14310d8dcd14f95ee3fbdd2732171eb7a064aed2b5",
+        "gitBlob": "0815ab7d37ae40275f43792b0647b82e03fa7deb",
+        "base64Length": 474804,
+        "startLine": 623,
+        "lineCount": 159
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-contemplating.png",
+        "bytes": 303392,
+        "sha256": "bb59ab5066fd4dce0668a2d1af53fca0ecff15695ee066aaf239383f2b7fbd7a",
+        "gitBlob": "4a5cbdb6cb6c84ce9bb7582d923ae8b5e1645ff5",
+        "base64Length": 404524,
+        "startLine": 782,
+        "lineCount": 135
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-affectionate.png",
+        "bytes": 369429,
+        "sha256": "14748fdb5f32a6cd6670a1f308116fb40483b5f6b01411e0e1129393b1db9f08",
+        "gitBlob": "f1157149e4603847ae06a76e577da290af8f793a",
+        "base64Length": 492572,
+        "startLine": 917,
+        "lineCount": 165
+      }
+    ]
+  },
+  {
+    "file": "harvest-master.txt",
+    "entries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-harvest-poses.png",
+        "bytes": 2639826,
+        "sha256": "61919ce1387adcb186dcbae12328888bd6f084d226b27c4f8fe6cd7f9e9b6938",
+        "gitBlob": "5e4910ef5ae953b1e4f4a9b85f5509e4e1b26273",
+        "base64Length": 3519768,
+        "startLine": 1,
+        "lineCount": 1174
+      }
+    ]
+  },
+  {
+    "file": "review.txt",
+    "entries": [
+      {
+        "path": "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
+        "bytes": 1187362,
+        "sha256": "04ca3073aa73c37a8119b6cf8ad18003f5f8ff0c78b6faea918a7781754e31d6",
+        "gitBlob": "65532e19d72d8bbc80fc914347587edd1aedfa43",
+        "base64Length": 1583152,
+        "startLine": 1,
+        "lineCount": 528
+      }
+    ]
+  }
+]

@@ -1,0 +1,385 @@
+name: RUM-07 isolated Rummy authority and authenticated PostgreSQL qualification
+on:
+  push:
+    branches: ['implementation/rum-07-backend']
+    paths: ['qualification/rum07/request.json']
+permissions:
+  contents: write
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ca05
+          POSTGRES_PASSWORD: ca05_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U ca05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://ca05:ca05_ci@localhost:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages
+            services
+            cmd
+            internal
+            protocols
+            execution
+            sdk
+            deployments/bong-goggles-rummy
+            docs/games/classics/rummy/v1
+            qualification/rum07
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Confirm exact source and immutable rules profile
+        run: |
+          set -euo pipefail
+          mkdir -p rum07-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          req=json.loads(pathlib.Path('qualification/rum07/request.json').read_text())
+          assert git('rev-parse','HEAD^')==req['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum07/request.json'
+          pathlib.Path('rum07-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum07-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy','docs/games/classics/rummy/v1','go.mod','go.sum','services/bong-goggles-account-social','cmd/bong-goggles-social','deployments/bong-goggles-rummy')+'\n')
+          PY
+          cmp packages/rummy/profile.json docs/games/classics/rummy/v1/profile.json
+          node --version | tee rum07-output/NODE
+          go version | tee rum07-output/GO
+      - name: JavaScript production engine and shared full-state traces
+        env:
+          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum07-output/parity.json
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/engine.test.mjs packages/rummy/ai.test.mjs | tee rum07-output/javascript.tap
+      - name: Go authority, frozen fixtures, race detector and exact parity
+        env:
+          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum07-output/parity.json
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./packages/rummy | tee rum07-output/go.log
+      - name: Shared room registration, activation and server bot projection
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./cmd/bong-goggles-social -run '^TestRUM07Activation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          git('fetch','--no-tags','--depth=1','origin','58d48c17b028b4a3d138ac76e0dbd8ecab3532b2')
+          paths=set(git('diff','--name-only','58d48c17b028b4a3d138ac76e0dbd8ecab3532b2','HEAD').splitlines())
+          paths.discard('.github/workflows/rum07-backend-qualification.yml')
+          paths.update(['docs/games/classics/RUM-07-BACKEND.md','qualification/rum07/FINAL.json','qualification/rum07/receipts/SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered})
+          pathlib.Path('rum07-output/PR-TRIGGERS.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal actual qualification logs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum07-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum07-engine-parity
+          path: rum07-output/
+          retention-days: 30
+      - name: Permanently retain successful exact-source evidence and verify readback
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -q '# fail 0' rum07-output/javascript.tap
+          grep -q 'all state/projection/receipt digests matched' rum07-output/go.log
+          grep -q 'RUM07 AUTHENTICATED TRANSACTIONS AND SETTLEMENT PASS' rum07-output/postgres.log
+          grep -q 'RUM07 COLD SERVICE PROCESS PASS' rum07-output/postgres.log
+          grep -q 'RUM07 RESTRICTED GRANTS PASS' rum07-output/postgres.log
+          mkdir -p qualification/rum07/receipts
+          cp rum07-output/* qualification/rum07/receipts/
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum07/receipts/
+          git commit -m 'RUM-07: retain exact engine parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-07-backend
+          git fetch --depth=1 origin refs/heads/implementation/rum-07-backend
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+ | tee rum07-output/activation.log
+          go test -count=1 -v ./services/bong-goggles-account-social -run '^(TestRUM07BotProjection|TestBC05RoomSeatLimitsAndTeams)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          paths=set(git('ls-files','packages/rummy').splitlines())
+          paths.update(['docs/games/classics/RUM-07-ENGINES.md','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md','qualification/rum07/FINAL.json','qualification/rum07/receipts/SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered})
+          pathlib.Path('rum07-output/PR-TRIGGERS.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal actual qualification logs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum07-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum07-engine-parity
+          path: rum07-output/
+          retention-days: 30
+      - name: Permanently retain successful exact-source evidence and verify readback
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -q '# fail 0' rum07-output/javascript.tap
+          grep -q 'all state/projection/receipt digests matched' rum07-output/go.log
+          mkdir -p qualification/rum07/receipts
+          cp rum07-output/* qualification/rum07/receipts/
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum07/receipts/
+          git commit -m 'RUM-07: retain exact engine parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-07-backend
+          git fetch --depth=1 origin refs/heads/implementation/rum-07-backend
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+ | tee rum07-output/registration.log
+      - name: Authenticated PostgreSQL transactions and cold process
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=12m -v ./services/bong-goggles-account-social -run '^TestRUM07(AuthenticatedTransactions|RestrictedGrants)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          paths=set(git('ls-files','packages/rummy').splitlines())
+          paths.update(['docs/games/classics/RUM-07-ENGINES.md','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md','qualification/rum07/FINAL.json','qualification/rum07/receipts/SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered})
+          pathlib.Path('rum07-output/PR-TRIGGERS.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal actual qualification logs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum07-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum07-engine-parity
+          path: rum07-output/
+          retention-days: 30
+      - name: Permanently retain successful exact-source evidence and verify readback
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -q '# fail 0' rum07-output/javascript.tap
+          grep -q 'all state/projection/receipt digests matched' rum07-output/go.log
+          mkdir -p qualification/rum07/receipts
+          cp rum07-output/* qualification/rum07/receipts/
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum07/receipts/
+          git commit -m 'RUM-07: retain exact engine parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-07-backend
+          git fetch --depth=1 origin refs/heads/implementation/rum-07-backend
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+ | tee rum07-output/postgres.log
+      - name: Classify prospective pull request and main push triggers
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          paths=set(git('ls-files','packages/rummy').splitlines())
+          paths.update(['docs/games/classics/RUM-07-ENGINES.md','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md','qualification/rum07/FINAL.json','qualification/rum07/receipts/SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered})
+          pathlib.Path('rum07-output/PR-TRIGGERS.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal actual qualification logs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum07-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum07-engine-parity
+          path: rum07-output/
+          retention-days: 30
+      - name: Permanently retain successful exact-source evidence and verify readback
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -q '# fail 0' rum07-output/javascript.tap
+          grep -q 'all state/projection/receipt digests matched' rum07-output/go.log
+          mkdir -p qualification/rum07/receipts
+          cp rum07-output/* qualification/rum07/receipts/
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum07/receipts/
+          git commit -m 'RUM-07: retain exact engine parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-07-backend
+          git fetch --depth=1 origin refs/heads/implementation/rum-07-backend
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum07/receipts && sha256sum -c SHA256SUMS)

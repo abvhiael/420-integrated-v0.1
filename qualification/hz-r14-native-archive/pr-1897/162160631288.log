@@ -1,0 +1,79 @@
+﻿2026-12-29T01:05:17.8314658Z Current runner version: '2.338.2'
+2026-12-29T01:05:17.8344296Z ##[group]Runner Image Provisioner
+2026-12-29T01:05:17.8345884Z Hosted Compute Agent
+2026-12-29T01:05:17.8346814Z Version: 20261111.635
+2026-12-29T01:05:17.8347782Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T01:05:17.8348924Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T01:05:17.8349900Z Worker ID: {75491b73-4267-4958-95e2-39e11e3a1b1e}
+2026-12-29T01:05:17.8350975Z Region: eastus
+2026-12-29T01:05:17.8351816Z Cloud: Azure
+2026-12-29T01:05:17.8352598Z ##[endgroup]
+2026-12-29T01:05:17.8354534Z ##[group]Operating System
+2026-12-29T01:05:17.8355696Z Ubuntu
+2026-12-29T01:05:17.8356540Z 24.04.5
+2026-12-29T01:05:17.8357395Z LTS
+2026-12-29T01:05:17.8358125Z ##[endgroup]
+2026-12-29T01:05:17.8358899Z ##[group]Runner Image
+2026-12-29T01:05:17.8359763Z Image: ubuntu-24.04
+2026-12-29T01:05:17.8360632Z Version: 20261129.29.1
+2026-12-29T01:05:17.8362334Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T01:05:17.8363828Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T01:05:17.8364794Z ##[endgroup]
+2026-12-29T01:05:17.8366235Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T01:05:17.8368586Z Contents: read
+2026-12-29T01:05:17.8369152Z Metadata: read
+2026-12-29T01:05:17.8369721Z ##[endgroup]
+2026-12-29T01:05:17.8371692Z Secret source: Actions
+2026-12-29T01:05:17.8372604Z Cache mode: write
+2026-12-29T01:05:17.8374006Z Prepare workflow directory
+2026-12-29T01:05:17.8816795Z Prepare all required actions
+2026-12-29T01:05:17.8995060Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r02-closeout-scope.yml@refs/pull/1897/merge (14c9d52f933fc66422a66499417831208f0fe62d)
+2026-12-29T01:05:17.9003428Z Complete job name: hz-r02-scope / scope
+2026-12-29T01:05:18.0390982Z ##[group]Run python3 - <<'PY'
+2026-12-29T01:05:18.0392039Z [36;1mpython3 - <<'PY'[0m
+2026-12-29T01:05:18.0392977Z [36;1mimport base64, hashlib, io, json, os, subprocess, zipfile[0m
+2026-12-29T01:05:18.0394077Z [36;1mrepo=os.environ["REPO"]; head=os.environ["HEAD"]; base=os.environ["BASE"][0m
+2026-12-29T01:05:18.0395135Z [36;1manchor="f6f698aa6eb4a8ed225c856e3173bff1f415c63c"[0m
+2026-12-29T01:05:18.0411961Z [36;1mallowed=set(json.loads('''[".github/workflows/explorer-exp-2-1.yml",".github/workflows/420indexer.yml",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/docs-qualify.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","contracts/src/hz/AwardPrizeInvoiceGuard420.sol","hz/service/README.md","hz/service/package.json","hz/service/src/award-authority.mjs","hz/service/src/award-lifecycle.mjs","hz/service/src/award-native.mjs","hz/service/src/start.mjs","hz/service/test/r14-native-awards.test.mjs","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/SHA256SUMS","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/compile.txt","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/native.txt","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/original.zip","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/source-sha.txt","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/summary.json","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/syntax.txt","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/SHA256SUMS","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/compile.txt","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/native.txt","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/original.zip","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/source-sha.txt","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/summary.json","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/syntax.txt","qualification/hz-r14-native-archive/INTEGRATION.json","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/SHA256SUMS","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/compile.txt","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/native.txt","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/original.zip","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/source-sha.txt","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/summary.json","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/syntax.txt"]'''))[0m
+2026-12-29T01:05:18.0449176Z [36;1mpinned=json.loads('''{"contracts/src/hz/AwardPrizeInvoiceGuard420.sol":"cca444145685661b9faafa17d92edaca6c9a46b3","hz/service/package.json":"dd66026cc428c7dfa79f965c5e9df8d22a55768c","hz/service/src/award-authority.mjs":"82406adb7fe363cf3bee24dbc5dc2253e627bf62","hz/service/src/award-lifecycle.mjs":"820e94e7113c180d255ef832cbce11052508cae9","hz/service/src/award-native.mjs":"0a0b17f3d3553d867a8f72fd42ed008b6bbca159","hz/service/src/start.mjs":"eb6a509ab0a4dfe499324f06ff60863769852d65","hz/service/test/r14-native-awards.test.mjs":"8bb500102b9054ec2404542d60e26d4af2611b4a","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/SHA256SUMS":"ba5cab9cbcf80aab63ed1480b380a961c52b8ebd","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/compile.txt":"86f0a16a50051f9cb6a7203d9309430758a030c4","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/native.txt":"637ba0a6ecde50eb2c409d9cbe33267adea20607","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/original.zip":"ad1380fd03e2811c799dc91da33c25db220bdccf","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/source-sha.txt":"21e2c8e1c34ca9d582cfbf08d4671bbb83f77d4f","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/summary.json":"6084476c567ad878a0d74f2ac570cde39ad21bf4","qualification/hz-r14-native-archive/3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6/syntax.txt":"24c2003fc095e287582e55af95c7735dfc344cd2","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/SHA256SUMS":"eb2de425eb877988e1c738acc7f065540b244dd9","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/compile.txt":"acb597707ab99863dbb74760d64eb4dac01e229b","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/native.txt":"33037e6de8d8e102ef632693b01e0761a215554f","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/original.zip":"5b04f097f4307374fae5a45d10c4f19efede3258","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/source-sha.txt":"552e8d68d81773dbc5a734fbb4272e7c9d07dd2d","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/summary.json":"a5a7e4c76a5c072d498e08c72844e652cb8ae86c","qualification/hz-r14-native-archive/5da366141fa76e356cd1d7478baba220f7f3ace0/syntax.txt":"c8b264c57af6c506d646795217b95df4bef99b4c","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/SHA256SUMS":"1df195461922fa7811c374cc9300aa26081d13fe","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/compile.txt":"ec05599166115a85190a532f76366aac10b168e2","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/native.txt":"43576fb2b112fafad4e0cbcd5cf6f9622059a1b7","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/original.zip":"76014908c37491347f68057b8b347e6c2fab7591","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/source-sha.txt":"ca11cb0c0d75625b3f3cca51708e0a43f6b7bee7","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/summary.json":"07d87a03182f1a7c6b3800860978449e6dc4c540","qualification/hz-r14-native-archive/f811e4b5110f0d83b2f3901f63a9afe5046b9cf9/syntax.txt":"65612305d80fbea8045f959f99a4a9e848231f2c"}''')[0m
+2026-12-29T01:05:18.0471151Z [36;1mdef api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-29T01:05:18.0472584Z [36;1mdef compare(a,b):[0m
+2026-12-29T01:05:18.0473628Z [36;1m    if a==b: return [][0m
+2026-12-29T01:05:18.0474541Z [36;1m    d=api("compare/"+a+"..."+b)[0m
+2026-12-29T01:05:18.0475968Z [36;1m    assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a[0m
+2026-12-29T01:05:18.0477066Z [36;1m    return d["files"][0m
+2026-12-29T01:05:18.0478223Z [36;1mdef content(path,ref): return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])[0m
+2026-12-29T01:05:18.0479263Z [36;1mif base!=anchor:[0m
+2026-12-29T01:05:18.0480772Z [36;1m    assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-","bong-goggles/web/assets/games/a-buds-life/","bong-goggles/web/assets/games/rummy/")) for f in compare(anchor,base))[0m
+2026-12-29T01:05:18.0482343Z [36;1mchanges=compare(anchor,head)[0m
+2026-12-29T01:05:18.0483178Z [36;1massert set(f["filename"] for f in changes)==allowed[0m
+2026-12-29T01:05:18.0483952Z [36;1mfor p,sha in pinned.items():[0m
+2026-12-29T01:05:18.0484854Z [36;1m    assert api("contents/"+p+"?ref="+head)["sha"]==sha,p[0m
+2026-12-29T01:05:18.0486405Z [36;1mrec=json.loads(content("qualification/hz-r14-native-archive/INTEGRATION.json",head))[0m
+2026-12-29T01:05:18.0488706Z [36;1massert rec["pinned_blobs"]==pinned and rec["total_distinct_tests"]==23 and rec["live_activation"] is False[0m
+2026-12-29T01:05:18.0494043Z [36;1mfor source,run,aid,digest,passed,failed in [["5da366141fa76e356cd1d7478baba220f7f3ace0",52419746794,18101833192,"87847e68e85aec181e23716387177e18eed493d75c384b3f4413d7c446ac6669",1,1],["3d65ac4a0de7a10cf0ce0c22f1003d37256bbef6",52420126069,18103060327,"49458498a8fe41abbacb2acf2375ae94243ed8e0ed2ebfc2f33746bba1712eb3",1,0],["f811e4b5110f0d83b2f3901f63a9afe5046b9cf9",52420650083,18102538778,"2ce3af4cf0541d6ae37df653692f10f7bd9e1d59bbbc85772139bd9f2ab2be71",1,0]]:[0m
+2026-12-29T01:05:18.0499353Z [36;1m    prefix="qualification/hz-r14-native-archive/"+source+"/"[0m
+2026-12-29T01:05:18.0500700Z [36;1m    s=json.loads(content(prefix+"summary.json",head))[0m
+2026-12-29T01:05:18.0502386Z [36;1m    assert (s["source"],s["run"],s["artifact"],s["sha256"],s["passed"],s["failed"])==(source,run,aid,digest,passed,failed)[0m
+2026-12-29T01:05:18.0504165Z [36;1m    raw=content(prefix+"original.zip",head)[0m
+2026-12-29T01:05:18.0505604Z [36;1m    assert hashlib.sha256(raw).hexdigest()==digest[0m
+2026-12-29T01:05:18.0506705Z [36;1m    with zipfile.ZipFile(io.BytesIO(raw)) as z:[0m
+2026-12-29T01:05:18.0507724Z [36;1m        for n in z.namelist(): assert z.read(n)==content(prefix+n,head),n[0m
+2026-12-29T01:05:18.0508734Z [36;1m        for line in z.read("SHA256SUMS").decode().splitlines():[0m
+2026-12-29T01:05:18.0510244Z [36;1m            h,n=line.split(maxsplit=1); assert hashlib.sha256(z.read(n.strip().lstrip("*"))).hexdigest()==h[0m
+2026-12-29T01:05:18.0511620Z [36;1m        assert f"# pass {passed}" in z.read("native.txt").decode() and f"# fail {failed}" in z.read("native.txt").decode()[0m
+2026-12-29T01:05:18.0513461Z [36;1massert api("contents/qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json?ref="+base)["sha"]==api("contents/qualification/hz-r14-awards-archive/pr-1896/RECEIPT.json?ref="+head)["sha"][0m
+2026-12-29T01:05:18.0515501Z [36;1mprint("HZ-R14 exact source, 23 distinct passed scenarios and all original archives verified")[0m
+2026-12-29T01:05:18.0516682Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("isolated=true\n")[0m
+2026-12-29T01:05:18.0517550Z [36;1mPY[0m
+2026-12-29T01:05:18.1224772Z shell: /usr/bin/bash -e {0}
+2026-12-29T01:05:18.1226259Z env:
+2026-12-29T01:05:18.1230526Z   GH_TOKEN: ***
+2026-12-29T01:05:18.1231134Z   REPO: abvhiael/420-integrated-v0.1
+2026-12-29T01:05:18.1231789Z   HEAD: 4707f49800b3d2fe037d616db2a1a369d20942be
+2026-12-29T01:05:18.1232522Z   BASE: bd9f51279e23e6091e59f8e17e3ca26074818b13
+2026-12-29T01:05:18.1233166Z ##[endgroup]
+2026-12-29T01:05:34.0560424Z HZ-R14 exact source, 23 distinct passed scenarios and all original archives verified
+2026-12-29T01:05:34.0899861Z Evaluate and set job outputs
+2026-12-29T01:05:34.0907572Z Set output 'isolated'
+2026-12-29T01:05:34.0909587Z Cleaning up orphan processes

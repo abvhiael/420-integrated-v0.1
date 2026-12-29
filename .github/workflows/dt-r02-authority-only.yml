@@ -1,0 +1,121 @@
+name: DT-R02 focused contract authority qualification
+on:
+  push:
+    branches: [dt-r02-authority-only]
+    paths: [dt-r02-qualification.request]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0252249ddd1848cd1991fbc1aa45319909552e4a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /go.mod
+            /go.sum
+            *.go
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Exact source and affected adapter, integration and Wallet tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0252249ddd1848cd1991fbc1aa45319909552e4a"
+          mkdir -p "$RUNNER_TEMP/dt-r02-app"
+          python -m unittest -v doobtube.tests.test_doobtube_adapters doobtube.tests.test_doobtube_level2_integration 2>&1 | tee "$RUNNER_TEMP/dt-r02-app/python.log"
+          node --test --test-name-pattern='wallet' doobtube/web/test/web.test.js | tee "$RUNNER_TEMP/dt-r02-app/wallet.log"
+      - name: Media intent identity and idempotency owner boundary
+        run: |
+          set -euo pipefail
+          go test ./media/api -run '^(TestSigningIntentMatchesExactWalletChainNetworkAndPayload|TestIdempotentWriteReplaysAndRejectsFingerprintReuse)$' -count=1 -v | tee "$RUNNER_TEMP/dt-r02-app/media-api.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-application
+          path: ${{ runner.temp }}/dt-r02-app/
+          if-no-files-found: error
+          retention-days: 7
+  abi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0252249ddd1848cd1991fbc1aa45319909552e4a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /contracts/src/
+            /contracts/config/
+            /config/genesis-consumer-services.json
+            /config/genesis-application-decision-2.json
+            /docs/doobtube/
+            /docs/420-MEDIA-PHASE-1-DEPLOYMENT-GRAPH.md
+            /scripts/doobtube/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile selected ABI roots and derive selectors, topics and source commitments
+        env:
+          EXPECTED_SHA: 0252249ddd1848cd1991fbc1aa45319909552e4a
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$RUNNER_TEMP/dt-r02-abi"
+          npm install --prefix "$RUNNER_TEMP/dt-r02-solc" --ignore-scripts --no-audit --no-fund --no-save solc@0.8.24 js-sha3@0.9.3
+          node scripts/doobtube/contract-inventory.cjs "$RUNNER_TEMP/dt-r02-solc/node_modules/solc" "$RUNNER_TEMP/dt-r02-solc/node_modules/js-sha3" "$RUNNER_TEMP/dt-r02-abi/compiled-abi.json" | tee "$RUNNER_TEMP/dt-r02-abi/summary.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-abi
+          path: ${{ runner.temp }}/dt-r02-abi/
+          if-no-files-found: error
+          retention-days: 7
+  contract-boundaries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0252249ddd1848cd1991fbc1aa45319909552e4a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /contracts/src/
+            /contracts/test/EntryPoint420.t.sol
+            /contracts/test/SmartAccountSignature420.t.sol
+            /contracts/test/RegistryIdentityNames420.t.sol
+            /contracts/test/MediaPhase1PayCompute420.t.sol
+            /scripts/doobtube/
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Qualify isolated canonical account nonce, Registry and Media adapter boundaries
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0252249ddd1848cd1991fbc1aa45319909552e4a"
+          mkdir -p "$RUNNER_TEMP/dt-r02-contracts"
+          python3 scripts/doobtube/isolated-contract-tests.py "$RUNNER_TEMP/dt-r02-foundry"
+          cd "$RUNNER_TEMP/dt-r02-foundry"
+          forge --version | tee "$RUNNER_TEMP/dt-r02-contracts/toolchain.log"
+          forge test --match-test 'test(Owner|WrongOwner|Session|ERC1271|Replay|ExecutionFailure|ValidationWindow|InvalidSignature|HashBinds|UnsupportedInitCode|ProtocolRegistry|Pay|Compute)' -vv | tee "$RUNNER_TEMP/dt-r02-contracts/forge.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-contracts
+          path: ${{ runner.temp }}/dt-r02-contracts/
+          if-no-files-found: error
+          retention-days: 7

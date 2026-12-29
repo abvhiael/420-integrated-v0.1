@@ -1,0 +1,42 @@
+Compiling 34 files with Solc 0.8.24
+Solc 0.8.24 finished in 24.29s
+Compiler run successful!
+
+Ran 3 tests for test/RegistryIdentityNames420.t.sol:RegistryIdentityNames420Test
+[PASS] testProtocolRegistryCanonicalAndExtensionIds() (gas: 2239519)
+[PASS] testProtocolRegistryPreservesVersionHistory() (gas: 2208582)
+[PASS] testProtocolRegistryRejectsVersionGaps() (gas: 1813215)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 937.03µs (682.74µs CPU time)
+
+Ran 7 tests for test/SmartAccountSignature420.t.sol:SmartAccountSignature420Test
+[PASS] testERC1271OwnerSignature() (gas: 21416)
+[PASS] testOwnerRealSignatureValidates() (gas: 54743)
+[PASS] testSessionCannotUseOwnerExecutionSelector() (gas: 305767)
+[PASS] testSessionCannotUseOwnerNonceLane() (gas: 307102)
+[PASS] testSessionEnvelopeSignerMustMatchRecoveredSigner() (gas: 312242)
+[PASS] testSessionRealSignatureRequiresRegistryGrant() (gas: 407797)
+[PASS] testWrongOwnerSignatureFails() (gas: 59128)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 2.45ms (1.79ms CPU time)
+
+Ran 8 tests for test/EntryPoint420.t.sol:EntryPoint420Test
+[PASS] testExecutionFailureStillConsumesValidatedNonce() (gas: 166665)
+[PASS] testHashBindsEntryPointAndExcludesSignature() (gas: 1550340)
+[PASS] testInvalidSignatureRejectedWithoutNonceConsumption() (gas: 101035)
+[PASS] testOwnerOperationExecutesAndAdvancesOwnerNonce() (gas: 139825)
+[PASS] testReplayRejectedAfterSuccessfulValidation() (gas: 181270)
+[PASS] testSessionUsesSignerDerivedIndependentNonceLane() (gas: 473348)
+[PASS] testUnsupportedInitCodeAndPaymasterFailClosed() (gas: 116048)
+[PASS] testValidationWindowEnforcedBeforeNonceConsumption() (gas: 586543)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 4.45ms (4.43ms CPU time)
+
+Ran 7 tests for test/MediaPhase1PayCompute420.t.sol:MediaPhase1PayCompute420Test
+[PASS] testComputeBindingRequiresCanonicalProviderOperatorBeneficiaryAndGraph() (gas: 2517680)
+[PASS] testComputeProviderMismatchFailsClosed() (gas: 1848013)
+[PASS] testComputeSettlementRecordsActualEarnedAmountNotFundingCeiling() (gas: 3181515)
+[PASS] testComputeTerminalRefundRequiresPaidCanonicalPayerRefund() (gas: 2808089)
+[PASS] testPayBeneficiaryMismatchFailsClosed() (gas: 549902)
+[PASS] testPayRefundRequiresCanonicalRefundEvidence() (gas: 1250025)
+[PASS] testPaySettlementBindsExactPayerBeneficiaryAndIsReplaySafe() (gas: 1606432)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 3.02ms (3.08ms CPU time)
+
+Ran 4 test suites in 6.79ms (10.87ms CPU time): 25 tests passed, 0 failed, 0 skipped (25 total tests)

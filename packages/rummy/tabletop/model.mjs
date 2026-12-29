@@ -1,5 +1,5 @@
 import {LEVELS,observation,legalChoice,viableActions} from '../ai.mjs';
-import {Authority,VERSION} from '../engine.mjs';
+import {Authority,VERSION,transcript,secureShuffle,assertConservation} from '../engine.mjs';
 import {RUMMY_AVATARS,RUMMY_BACKS,RUMMY_TABLES,rummyAvatarPath,rummyBackPath,rummyTablePath,rummyCardPath,rummyArt} from './art.js';
 export const TABLES=Object.freeze(['green','red','brown','orange']);
 export const PREF_KEY='bonggoggles.rummy.cosmetics.v1';
@@ -24,7 +24,30 @@ export function validatedMetadata(seats,n){if(!Array.isArray(seats)||seats.lengt
 // Only the local trusted controller owns an Authority. The UI consumes seat projections.
 export class LocalTable {
  #authority;#serial=0;#viewer=null;#players;#history=[];
- constructor(config,seats,{authorityFactory=(settings)=>new Authority(settings),id=globalThis.crypto.randomUUID()}={}){const used=new Set(seats.filter(s=>(s.level??'human')==='human').map(s=>s.avatar));const assigned=seats.map((s,i)=>{if((s.level??'human')==='human')return s;const avatar=Array.from({length:25},(_,j)=>avatarId(j)).find(a=>!used.has(a));used.add(avatar);return {username:'Computer '+(i+1)+' ('+s.level+')',avatar,confirmed:true,level:s.level}});this.#players=validatedMetadata(assigned,config.playerCount);if(!this.#players.some(s=>s.level==='human'))throw Error('At least one human seat required');this.#authority=authorityFactory({matchId:id,variant:config.variant,mode:'local',playerCount:config.playerCount,config:config.match,avatars:this.#players.map(s=>s.avatar)});this.#authority.start(this.#id());this.#resetHistory();}
+ constructor(config,seats,{authorityFactory=(settings)=>new Authority(settings),id=globalThis.crypto.randomUUID(),restore=null}={}){if(restore){this.#restore(restore);return}const used=new Set(seats.filter(s=>(s.level??'human')==='human').map(s=>s.avatar));const assigned=seats.map((s,i)=>{if((s.level??'human')==='human')return s;const avatar=Array.from({length:25},(_,j)=>avatarId(j)).find(a=>!used.has(a));used.add(avatar);return {username:'Computer '+(i+1)+' ('+s.level+')',avatar,confirmed:true,level:s.level}});this.#players=validatedMetadata(assigned,config.playerCount);if(!this.#players.some(s=>s.level==='human'))throw Error('At least one human seat required');this.#authority=authorityFactory({matchId:id,variant:config.variant,mode:'local',playerCount:config.playerCount,config:config.match,avatars:this.#players.map(s=>s.avatar)});this.#authority.start(this.#id());this.#resetHistory();}
+ static restore(data){return new LocalTable(null,null,{restore:data})}
+ snapshot(){return {players:this.players,transcript:transcript(this.#authority.privateState())}}
+ #restore(data){
+ const t=data.transcript;if(!t||t.settings?.mode!=='local'||!Array.isArray(t.records)||!t.records.length||t.records.length>100000)throw Error('Invalid local transcript');
+ const players=validatedMetadata(data.players.map((s,i)=>{if(s.seat!==i)throw Error('Invalid seat');return {...s,confirmed:true}}),t.settings.playerCount);
+ if(!players.some(s=>s.level==='human')||JSON.stringify(players.map(s=>s.avatar))!==JSON.stringify(t.settings.avatars))throw Error('Invalid player metadata');
+ this.#players=players;let replaying=true,permutation=null;this.#authority=new Authority(t.settings,{testShuffle:tail=>{if(!replaying)return secureShuffle(tail);if(!Array.isArray(permutation))throw Error('Missing recycle permutation');return [...permutation]}});
+ let last=0;
+ for(const r of t.records){
+ const p=this.public(),e=r.envelope,seq=Number(e?.commandId?.slice(6));if(!/^table-[1-9]\d*$/.test(e?.commandId??'')||!Number.isSafeInteger(seq)||seq<=last||r.revision!==p.revision+1||e.expectedRevision!==p.revision||e.version!==VERSION||r.nowMs!==0)throw Error('Invalid command sequence');
+ if(!['START','NEXT_HAND','DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(e.type))throw Error('Invalid local command');
+ if(e.type==='START'||e.type==='NEXT_HAND'){if(r.actor!==null)throw Error('Invalid host command')}else{const v=this.#authority.seatState(r.actor);if(!legalChoice(viableActions(v),{type:e.type,...e.payload}))throw Error('Invalid saved move')}
+ permutation=r.recyclePermutation;const receipt=this.#authority.apply(r.actor,e,r.nowMs);if(receipt.revision!==r.revision)throw Error('Invalid replay revision');last=seq;
+ if(e.type==='START'||e.type==='NEXT_HAND')this.#resetHistory();else this.#observe(p,r.actor,e.type,e.payload);
+ }
+ replaying=false;this.#serial=last;assertConservation(this.#authority.privateState());
+ if(!['active','hand_complete','complete'].includes(this.public().status))throw Error('Invalid saved match status');
+ if(this.public().status==='active'&&!viableActions(this.#authority.seatState(this.public().turn)).length)throw Error('Saved turn has no legal continuation');
+ // Re-encode the entire transcript: rejects malformed fields, fake recycle
+ // permutations, noncanonical commands and duplicate/reordered records.
+ const canonical=x=>JSON.stringify(x===null||typeof x!=='object'?x:Array.isArray(x)?x.map(v=>JSON.parse(canonical(v))):Object.fromEntries(Object.keys(x).sort().map(k=>[k,JSON.parse(canonical(x[k]))])));
+ if(canonical(transcript(this.#authority.privateState()))!==canonical(t))throw Error('Noncanonical transcript');
+ }
  #id(){return 'table-'+(++this.#serial)}
 #resetHistory(){const p=this.public();this.#history=p.discardTop?[{kind:'reveal',seat:p.dealer,cards:[p.discardTop]}]:[]}
  get players(){return metadata(this.#players)}
@@ -36,7 +59,8 @@ export class LocalTable {
  computerObservation(){const p=this.public();if(p.status!=='active'||this.#players[p.turn].level==='human')return null;return observation(this.#authority.seatState(p.turn),this.#history)}
  computerCommand(action,revision){const p=this.public(),o=this.computerObservation();if(!o||p.revision!==revision||!legalChoice(viableActions(o),action))throw Error('Stale or illegal computer move');return this.#apply(p.turn,action)}
  command(action){const p=this.public();if(this.#viewer===null||p.turn!==this.#viewer)throw Error('Reveal the active hand first');if(!legalChoice(this.view().legalActions,action))throw Error('ILLEGAL_ACTION');return this.#apply(this.#viewer,action)}
- #apply(actor,action){const p=this.public();const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(actor,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});const next=this.public();if(next.recycles>p.recycles)this.#history.push({kind:'recycle',seat:actor,cards:[]});if(type==='DRAW_DISCARD')this.#history.push({kind:'take',seat:actor,cards:[p.discardTop]});if(type==='DISCARD')this.#history.push({kind:'discard',seat:actor,cards:[payload.cardId]});if(type==='MELD'||type==='LAY_OFF')this.#history.push({kind:'meld',seat:actor,cards:payload.cards.map(c=>c.id)});if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
+ #apply(actor,action){const p=this.public();const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(actor,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});this.#observe(p,actor,type,payload);const next=this.public();if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
+ #observe(p,actor,type,payload){const next=this.public();if(next.recycles>p.recycles)this.#history.push({kind:'recycle',seat:actor,cards:[]});if(type==='DRAW_DISCARD')this.#history.push({kind:'take',seat:actor,cards:[p.discardTop]});if(type==='DISCARD')this.#history.push({kind:'discard',seat:actor,cards:[payload.cardId]});if(type==='MELD'||type==='LAY_OFF')this.#history.push({kind:'meld',seat:actor,cards:payload.cards.map(c=>c.id)});}
  next(){if(this.public().status!=='hand_complete')throw Error('Hand not complete');this.#authority.nextHand(this.#id());this.#resetHistory();this.handoff()}
 }
 export const INVENTORY=Object.freeze({avatars:RUMMY_AVATARS.length,backs:RUMMY_BACKS.length,tables:RUMMY_TABLES.length});

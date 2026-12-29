@@ -102,7 +102,9 @@ export function createCanonicalChartSource420({config,modules,rpc,snapshot,liste
     if(!previous||item.publishedAt<previous.publishedAt||item.publishedAt===previous.publishedAt&&compare(rid,previous.releaseId)<0)recordings.set(recordingId,{...item,releaseId:rid});
     creators.set(creator.id,{id:creator.id,status:"ACTIVE",visibility:"PUBLIC"});
     releaseTracks.set(JSON.stringify([rid,recordingId]),{creator,publisher,recordingId});
-    if(indexed)catalog.push({releaseId:rid,recordingId,creatorId:creator.id,publisherId:publisher.id,position:i,publishedAt:l.at,recordingMetadataHash:request.recordingMetadataHash,releaseMetadataHash:request.releaseMetadataHash,disclosure:item.disclosure??null,source:{transactionHash:l.transactionHash,blockHash:l.blockHash,height:l.height,logIndex:l.index,address:l.address}});
+    const committedText=(value,expected,keys)=>{if(!value||typeof value!=="object"||"0x"+digest420(value)!==expected)return null;for(const k of keys)if(text(value[k],256))return value[k];return null};
+    const recordingTitle=committedText(p.metadata,request.recordingMetadataHash,["title","name"]),artistName=committedText(p.creatorMetadata,request.creatorMetadataHash,["displayName","name"]),releaseTitle=committedText(p.releaseMetadata,request.releaseMetadataHash,["title","name"]);
+    if(indexed)catalog.push({releaseId:rid,recordingId,creatorId:creator.id,publisherId:publisher.id,position:i,publishedAt:l.at,recordingMetadataHash:request.recordingMetadataHash,releaseMetadataHash:request.releaseMetadataHash,disclosure:item.disclosure??null,...(recordingTitle?{recordingTitle}:{}),...(artistName?{artistName}:{}),...(releaseTitle?{releaseTitle}:{}),source:{transactionHash:l.transactionHash,blockHash:l.blockHash,height:l.height,logIndex:l.index,address:l.address}});
    }
   }
   const events=[],seenSessions=new Set();

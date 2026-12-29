@@ -51,10 +51,10 @@ if not errors:
     need('chainId: null' in runtime, "pre-testnet chain ID must remain unresolved")
     need('indexerBaseUrl: null' in runtime, "pre-testnet indexer URL must remain unresolved")
 
-    need("button.disabled = true" in js, "state-changing controls must fail closed")
-    need("HZ-AUDIT-7" in js, "disabled-action testnet ownership missing")
-    need("liveReady" in js, "runtime readiness validation missing")
-
+    presentation = (WEB / "presentation-studio.mjs").read_text()
+    need("live readiness not asserted" in js and "testnet live" not in js, "configuration must not imply live readiness")
+    need("await connected.call" in presentation and 'q("royaltyRead").disabled=!api' in presentation, "owner controls require a verified service read")
+    need('globalThis.addEventListener?.("hz:disconnect",reset)' in presentation, "shared disconnect boundary missing")
 
     # HZ-GCA-16: verify every navigable product entry point, official branding,
     # explicit non-live states and unavailable state-changing controls.
@@ -65,16 +65,14 @@ if not errors:
          "Generate hero CTA is missing")
     need('id="currentAwardsSeason"' in html and 'id="awardsSeasonState"' in html,
          "current Awards season module missing")
-    need("No verified live season is available." in html, "unverified Awards season is misrepresented")
-    need('Nominate — testnet required</button>' in html and 'Vote — testnet required</button>' in html,
-         "voting and nomination availability states missing")
+    need("No verified season loaded." in html, "unverified Awards season is misrepresented")
+    need('id="awardNominate" disabled' in html and 'id="awardVote" disabled' in html, "awards mutations must start disabled")
     need('data-disclosure="AI_GENERATED"' in html and 'data-disclosure="AI_ASSISTED"' in html
          and 'data-disclosure="AI_DERIVATIVE"' in html and 'data-disclosure="HUMAN"' in html,
          "AI disclosure class legend missing")
-    need('Live rankings cannot be shown' in html, "charts may not imply live unverified results")
-    need('Live follows, playlists, reports' in html, "community availability must be explicit")
-    need('button type="button" class="button secondary" disabled' in html,
-         "Awards write controls must remain disabled until verified testnet")
+    need('id="chartStatus"' in html and 'id="communityStatus"' in html, "chart and community availability status required")
+    need('id="playerPrepare" type="button" disabled' in html and 'id="royaltyRead" type="button" disabled' in html, "playback and royalty owner gates missing")
+    need('id="navToggle"' in html and 'aria-controls="primaryNav"' in html, "responsive menu missing")
 
     need("Content-Security-Policy:" in headers, "CSP missing")
     need("frame-ancestors 'none'" in headers, "frame ancestry protection missing")

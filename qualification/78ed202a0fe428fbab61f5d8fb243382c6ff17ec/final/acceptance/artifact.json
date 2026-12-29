@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18010128049/zip",
+  "created_at": "2026-12-28T00:51:01Z",
+  "digest": "sha256:32f2da6f132b3e387c76087eca00941439d387f0eb32578dc8316325a3b9be36",
+  "expired": false,
+  "expires_at": "2027-01-04T00:50:17Z",
+  "id": 18010128049,
+  "name": "hz-r05-outstanding-acceptance",
+  "node_id": "MDg6QXJ0aWZhY3QxODAxMDEyODA0OQ==",
+  "size_in_bytes": 4259,
+  "updated_at": "2026-12-28T00:51:01Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18010128049",
+  "workflow_run": {
+    "head_branch": "qualification/hz-r05-economics",
+    "head_repository_id": 1345598861,
+    "head_sha": "5954d6c449a70fbf7afab34a7949ca26964b69f4",
+    "id": 52197794595,
+    "repository_id": 1345598861
+  }
+}

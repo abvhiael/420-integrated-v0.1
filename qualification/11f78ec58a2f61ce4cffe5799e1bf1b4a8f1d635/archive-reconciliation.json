@@ -1,0 +1,11 @@
+{
+  "candidate": "11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635",
+  "internal_manifest_checks": 7,
+  "orchestrator": "e0f7c92dc27218bb63b15f039f3cdc5b5fcf303a",
+  "original_artifact": 18001564278,
+  "original_artifact_sha256": "0a64d2951397d1e73cf99537616e28c866d0a51294a2c477c23ead2dc798f94f",
+  "original_job": 161337844893,
+  "original_run": 52174710136,
+  "qualification": "58 tests passed; 150000 fuzz iterations; 2048 invariant runs; 524288 invariant calls; 17 module ABIs; legacy seed verified",
+  "retention_only": true
+}

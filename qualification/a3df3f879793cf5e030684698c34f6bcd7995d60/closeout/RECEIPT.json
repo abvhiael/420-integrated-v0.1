@@ -1,0 +1,67 @@
+{
+  "milestone": "HZ-R06",
+  "scope": "Production service architecture and deployment package",
+  "originalAcceptance": "A reproducible, independently deployable 420Hz service package starts successfully with qualified dependencies and rejects incomplete or unsafe production configuration.",
+  "decision": "PASS_REPOSITORY_LOCAL_ARCHITECTURE",
+  "limitations": "Successful local PostgreSQL host startup used qualification authority adapters; packaged unsafe startup rejection verified; previous successful container builds retained. No fully bound live production startup, actual canonical mutation authority or deployment activation is claimed.",
+  "pr": 1878,
+  "head": "6dc2c71023a1a0d66611ea66076bab761086e333",
+  "merge": "a3df3f879793cf5e030684698c34f6bcd7995d60",
+  "mergedAt": "2026-12-28T05:19:19Z",
+  "mergedTree": "c0d8ddec34d009daabe277f23515b69fdfaf4e77",
+  "qualifiedHzTree": "8890be55e8552178c21b103fd67df7bf3c3698cc",
+  "unchangedContractsTree": "d0975125024981103c3171da20b362aacc6e5f85",
+  "qualification": [
+    {
+      "run": 52225887611,
+      "passed": 19,
+      "failed": 0,
+      "archive": "7c2c2d9df155c6e0926bc5d929bc8e317a69c1dd"
+    },
+    {
+      "run": 52227697832,
+      "passed": 2,
+      "failed": 0,
+      "retainedUnaffectedTests": 17,
+      "archive": "52880086d27412d2097de400ac00f4675ab91ff5"
+    }
+  ],
+  "documentation": {
+    "run": 52228824683,
+    "passedChecks": 33,
+    "strictMkdocs": "FAIL",
+    "disposition": "Unrelated TB-06 evidence-link defects, explicitly excluded from HZ-R06 remediation."
+  },
+  "otherChecks": {
+    "disposition": "Unrelated Cloudflare app build failures, no claim of passing.",
+    "apps": [
+      "shutterbud",
+      "420-integrated-explorer",
+      "doobtube",
+      "reeferreview",
+      "420-integrated-status"
+    ]
+  },
+  "ci": {
+    "supersededRunsCancelled": [
+      52228555044,
+      52228555068,
+      52228555387
+    ],
+    "scopeRun": 52228760352,
+    "finalSkipped": 21,
+    "temporaryWorkflowsExcluded": true
+  },
+  "handoff": {
+    "HZ_R07": "Database schema, persistence and distributed consistency",
+    "HZ_R08": "Wallet and Identity authorization",
+    "HZ_R09": "Compute execution",
+    "HZ_R10": "Workspace and storage",
+    "HZ_R11": "Creative registration and publication",
+    "HZ_R13": "Playback accounting and charts",
+    "HZ_R14": "Awards eligibility",
+    "HZ_R15": "Cross-service integration",
+    "HZ_R16": "Web qualification and activation boundaries",
+    "live": "HZ-GCA-18 / HZ-TN-01–12 remain open"
+  }
+}

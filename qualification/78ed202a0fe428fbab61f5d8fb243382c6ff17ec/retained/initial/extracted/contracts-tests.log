@@ -1,0 +1,8 @@
+Compiling 40 files with Solc 0.8.24
+Solc 0.8.24 finished in 32.29ms
+Error: Compiler run failed:
+Error (2314): Expected identifier but got reserved keyword 'partial'
+  --> test/StreamingRevenueAllocator420.t.sol:45:30:
+   |
+45 |         RecordingId[] memory partial = new RecordingId[](1);
+   |                              ^^^^^^^

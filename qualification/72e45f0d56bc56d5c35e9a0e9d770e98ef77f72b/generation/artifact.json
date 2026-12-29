@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18005365036/zip",
+  "created_at": "2026-12-27T22:28:33Z",
+  "digest": "sha256:ac3526422b32e6a4a1e650a9ad05cdb6724c9ea71266577b40a7c4702d71c2bf",
+  "expired": false,
+  "expires_at": "2027-01-03T22:28:19Z",
+  "id": 18005365036,
+  "name": "hz-r03-generation-consent",
+  "node_id": "MDg6QXJ0aWZhY3QxODAwNTM2NTAzNg==",
+  "size_in_bytes": 4810,
+  "updated_at": "2026-12-27T22:28:33Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18005365036",
+  "workflow_run": {
+    "head_branch": "qualification/hz-r03-rights",
+    "head_repository_id": 1345598861,
+    "head_sha": "1eff3c667859a834b0f7ecc30f53847e68faffb9",
+    "id": 52181239375,
+    "repository_id": 1345598861
+  }
+}

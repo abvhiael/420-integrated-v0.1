@@ -1,0 +1,4 @@
+
+> @420/creative-indexer@0.1.0 build
+> tsc -p tsconfig.json && mkdir -p dist/sql && cp sql/*.sql dist/sql/
+

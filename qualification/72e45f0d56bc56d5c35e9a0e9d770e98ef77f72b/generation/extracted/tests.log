@@ -1,0 +1,508 @@
+TAP version 13
+# Subtest: capacity-aware selection prefers lower price before reputation and SLA
+ok 1 - capacity-aware selection prefers lower price before reputation and SLA
+  ---
+  duration_ms: 2.040106
+  type: 'test'
+  ...
+# Subtest: capacity-aware selection rejects unavailable and over-budget workers
+ok 2 - capacity-aware selection rejects unavailable and over-budget workers
+  ---
+  duration_ms: 0.653075
+  type: 'test'
+  ...
+# Subtest: reputation and SLA are non-authoritative tie breakers only
+ok 3 - reputation and SLA are non-authoritative tie breakers only
+  ---
+  duration_ms: 0.374685
+  type: 'test'
+  ...
+# Subtest: development adapter uses the same GenerationJobManager lifecycle end to end
+ok 4 - development adapter uses the same GenerationJobManager lifecycle end to end
+  ---
+  duration_ms: 7.169589
+  type: 'test'
+  ...
+# Subtest: submission requires an unsigned authorization plan before canonical submission
+ok 5 - submission requires an unsigned authorization plan before canonical submission
+  ---
+  duration_ms: 1.641024
+  type: 'test'
+  ...
+# Subtest: missing authorization fails before Compute submission
+ok 6 - missing authorization fails before Compute submission
+  ---
+  duration_ms: 1.600033
+  type: 'test'
+  ...
+# Subtest: repeated submit remains one canonical Compute job
+ok 7 - repeated submit remains one canonical Compute job
+  ---
+  duration_ms: 1.477217
+  type: 'test'
+  ...
+# Subtest: canonical assignment or accepted-price drift fails closed
+ok 8 - canonical assignment or accepted-price drift fails closed
+  ---
+  duration_ms: 1.738541
+  type: 'test'
+  ...
+# Subtest: positive verification is required before application success
+ok 9 - positive verification is required before application success
+  ---
+  duration_ms: 2.316953
+  type: 'test'
+  ...
+# Subtest: cancellation is authorized and exposes refund reference without claiming payment
+ok 10 - cancellation is authorized and exposes refund reference without claiming payment
+  ---
+  duration_ms: 2.84559
+  type: 'test'
+  ...
+# Subtest: wrong chain or Compute graph fails before discovery or execution
+ok 11 - wrong chain or Compute graph fails before discovery or execution
+  ---
+  duration_ms: 0.416118
+  type: 'test'
+  ...
+# Subtest: development adapter preserves funding, verification, entitlement and settlement references separately
+ok 12 - development adapter preserves funding, verification, entitlement and settlement references separately
+  ---
+  duration_ms: 1.888337
+  type: 'test'
+  ...
+# Subtest: deterministic client request id is stable across key ordering
+ok 13 - deterministic client request id is stable across key ordering
+  ---
+  duration_ms: 2.078995
+  type: 'test'
+  ...
+# Subtest: client request id mismatch fails closed instead of accepting replay alias
+ok 14 - client request id mismatch fails closed instead of accepting replay alias
+  ---
+  duration_ms: 0.681387
+  type: 'test'
+  ...
+# Subtest: reference audio requires the explicit authorized storage path and authorization reference
+ok 15 - reference audio requires the explicit authorized storage path and authorization reference
+  ---
+  duration_ms: 0.273182
+  type: 'test'
+  ...
+# Subtest: instrumental mode rejects lyrics
+ok 16 - instrumental mode rejects lyrics
+  ---
+  duration_ms: 0.179781
+  type: 'test'
+  ...
+# Subtest: provider descriptor freezes capability, model version and capacity envelope
+ok 17 - provider descriptor freezes capability, model version and capacity envelope
+  ---
+  duration_ms: 1.236334
+  type: 'test'
+  ...
+# Subtest: provider descriptors cannot advertise unapproved reference-audio paths
+ok 18 - provider descriptors cannot advertise unapproved reference-audio paths
+  ---
+  duration_ms: 0.197889
+  type: 'test'
+  ...
+# Subtest: quoted lifecycle binds cost, capacity, provider identity and model version
+ok 19 - quoted lifecycle binds cost, capacity, provider identity and model version
+  ---
+  duration_ms: 2.332146
+  type: 'test'
+  ...
+# Subtest: full provider-neutral lifecycle reaches SUCCEEDED with mix stems lyrics timing and artwork
+ok 20 - full provider-neutral lifecycle reaches SUCCEEDED with mix stems lyrics timing and artwork
+  ---
+  duration_ms: 2.652248
+  type: 'test'
+  ...
+# Subtest: same logical create and submit are replay-safe and do not duplicate provider jobs
+ok 21 - same logical create and submit are replay-safe and do not duplicate provider jobs
+  ---
+  duration_ms: 1.292298
+  type: 'test'
+  ...
+# Subtest: transient submit failure stays quoted and can retry with the same logical binding
+ok 22 - transient submit failure stays quoted and can retry with the same logical binding
+  ---
+  duration_ms: 1.739142
+  type: 'test'
+  ...
+# Subtest: transient poll failure is retryable without resubmitting execution
+ok 23 - transient poll failure is retryable without resubmitting execution
+  ---
+  duration_ms: 1.719863
+  type: 'test'
+  ...
+# Subtest: cancellation works before and after provider submission
+ok 24 - cancellation works before and after provider submission
+  ---
+  duration_ms: 1.384287
+  type: 'test'
+  ...
+# Subtest: deadline timeout fails with provider-independent TIMEOUT without fabricating success
+ok 25 - deadline timeout fails with provider-independent TIMEOUT without fabricating success
+  ---
+  duration_ms: 1.144826
+  type: 'test'
+  ...
+# Subtest: provider capability revision drift after quote fails closed
+ok 26 - provider capability revision drift after quote fails closed
+  ---
+  duration_ms: 0.907859
+  type: 'test'
+  ...
+# Subtest: malformed output manifest fails the job rather than trusting provider success prose
+ok 27 - malformed output manifest fails the job rather than trusting provider success prose
+  ---
+  duration_ms: 1.333991
+  type: 'test'
+  ...
+# Subtest: output manifest integrity binds provider/model/job identity
+ok 28 - output manifest integrity binds provider/model/job identity
+  ---
+  duration_ms: 0.28571
+  type: 'test'
+  ...
+# Subtest: provider-independent error taxonomy is frozen and does not expose provider authority states
+ok 29 - provider-independent error taxonomy is frozen and does not expose provider authority states
+  ---
+  duration_ms: 0.196396
+  type: 'test'
+  ...
+# Subtest: canonical mode fails closed without a verifier or on forged provider result
+ok 30 - canonical mode fails closed without a verifier or on forged provider result
+  ---
+  duration_ms: 1.352259
+  type: 'test'
+  ...
+# Subtest: canonical mode accepts only positively verified provider manifests
+ok 31 - canonical mode accepts only positively verified provider manifests
+  ---
+  duration_ms: 0.695698
+  type: 'test'
+  ...
+# Subtest: M2: published source -> community -> charts; privacy, raw plays and replay cannot inflate rankings
+ok 32 - M2: published source -> community -> charts; privacy, raw plays and replay cannot inflate rankings
+  ---
+  duration_ms: 190.217088
+  type: 'test'
+  ...
+# Subtest: M3/M4: published recording -> nomination -> qualified ballot -> result/badge -> public projection with private fail-close
+ok 33 - M3/M4: published recording -> nomination -> qualified ballot -> result/badge -> public projection with private fail-close
+  ---
+  duration_ms: 6.504937
+  type: 'test'
+  ...
+# Subtest: production composition rejects absent source authorities and non-atomic stores
+ok 34 - production composition rejects absent source authorities and non-atomic stores
+  ---
+  duration_ms: 1.706693
+  type: 'test'
+  ...
+# Subtest: trusted wallet, rights, quota and replay must all pass
+ok 35 - trusted wallet, rights, quota and replay must all pass
+  ---
+  duration_ms: 0.408556
+  type: 'test'
+  ...
+# Subtest: private cross-service notification requires an authenticated recipient
+ok 36 - private cross-service notification requires an authenticated recipient
+  ---
+  duration_ms: 0.999517
+  type: 'test'
+  ...
+# Subtest: charts reject untrusted checkpoints and source-owned inflation
+ok 37 - charts reject untrusted checkpoints and source-owned inflation
+  ---
+  duration_ms: 0.452512
+  type: 'test'
+  ...
+# Subtest: production publish and voting refuse missing trusted authority adapters
+ok 38 - production publish and voting refuse missing trusted authority adapters
+  ---
+  duration_ms: 0.329326
+  type: 'test'
+  ...
+# Subtest: production Community requires independent canonical session verification
+ok 39 - production Community requires independent canonical session verification
+  ---
+  duration_ms: 0.950843
+  type: 'test'
+  ...
+# Subtest: production cross-service social projection suppresses blocked or unverified community activity
+ok 40 - production cross-service social projection suppresses blocked or unverified community activity
+  ---
+  duration_ms: 0.365561
+  type: 'test'
+  ...
+# Subtest: M4 production graph fails closed if any trust boundary is absent
+ok 41 - M4 production graph fails closed if any trust boundary is absent
+  ---
+  duration_ms: 2.044582
+  type: 'test'
+  ...
+# Subtest: M4 production graph enforces session, anti-fraud play and social suppression
+ok 42 - M4 production graph enforces session, anti-fraud play and social suppression
+  ---
+  duration_ms: 1.873334
+  type: 'test'
+  ...
+# Subtest: projects are private and never public-indexed
+ok 43 - projects are private and never public-indexed
+  ---
+  duration_ms: 2.038473
+  type: 'test'
+  ...
+# Subtest: project history is a parent-linked version tree
+ok 44 - project history is a parent-linked version tree
+  ---
+  duration_ms: 0.440684
+  type: 'test'
+  ...
+# Subtest: complete take stores artifact manifest and verifies integrity
+ok 45 - complete take stores artifact manifest and verifies integrity
+  ---
+  duration_ms: 1.075441
+  type: 'test'
+  ...
+# Subtest: favorite and selected take require complete outputs
+ok 46 - favorite and selected take require complete outputs
+  ---
+  duration_ms: 0.697422
+  type: 'test'
+  ...
+# Subtest: failed and incomplete output sets never become selectable artifacts
+ok 47 - failed and incomplete output sets never become selectable artifacts
+  ---
+  duration_ms: 0.973788
+  type: 'test'
+  ...
+# Subtest: quota exhaustion fails closed without deleting prior work
+ok 48 - quota exhaustion fails closed without deleting prior work
+  ---
+  duration_ms: 0.36486
+  type: 'test'
+  ...
+# Subtest: archive is private and bounded
+ok 49 - archive is private and bounded
+  ---
+  duration_ms: 1.036763
+  type: 'test'
+  ...
+# Subtest: archive expiry deletes and tombstones stored artifacts
+ok 50 - archive expiry deletes and tombstones stored artifacts
+  ---
+  duration_ms: 0.604041
+  type: 'test'
+  ...
+# Subtest: export is access-controlled and expires in 24 hours
+ok 51 - export is access-controlled and expires in 24 hours
+  ---
+  duration_ms: 0.870172
+  type: 'test'
+  ...
+# Subtest: delete revokes serving/indexing and blocks resurrection
+ok 52 - delete revokes serving/indexing and blocks resurrection
+  ---
+  duration_ms: 0.586083
+  type: 'test'
+  ...
+# Subtest: storage integrity tampering fails closed
+ok 53 - storage integrity tampering fails closed
+  ---
+  duration_ms: 0.4044
+  type: 'test'
+  ...
+# Subtest: failed take retention is seven days
+ok 54 - failed take retention is seven days
+  ---
+  duration_ms: 0.215645
+  type: 'test'
+  ...
+# Subtest: 365-day inactivity archives without changing privacy
+ok 55 - 365-day inactivity archives without changing privacy
+  ---
+  duration_ms: 0.142235
+  type: 'test'
+  ...
+# Subtest: storage idempotency tombstone prevents replay resurrection
+ok 56 - storage idempotency tombstone prevents replay resurrection
+  ---
+  duration_ms: 0.184489
+  type: 'test'
+  ...
+# Subtest: builds public provenance without private prompt or lyric plaintext
+ok 57 - builds public provenance without private prompt or lyric plaintext
+  ---
+  duration_ms: 1.919965
+  type: 'test'
+  ...
+# Subtest: private prompt and lyrics keys are rejected from public provenance
+ok 58 - private prompt and lyrics keys are rejected from public provenance
+  ---
+  duration_ms: 0.494715
+  type: 'test'
+  ...
+# Subtest: AI_DERIVATIVE requires source identity, canonical source authorization and transformation permission
+ok 59 - AI_DERIVATIVE requires source identity, canonical source authorization and transformation permission
+  ---
+  duration_ms: 0.878665
+  type: 'test'
+  ...
+# Subtest: training permission never substitutes for Creative transformation authorization
+ok 60 - training permission never substitutes for Creative transformation authorization
+  ---
+  duration_ms: 0.187263
+  type: 'test'
+  ...
+# Subtest: synthetic voice/persona claims require active scoped consent evidence
+ok 61 - synthetic voice/persona claims require active scoped consent evidence
+  ---
+  duration_ms: 0.404189
+  type: 'test'
+  ...
+# Subtest: expired voice consent fails closed
+ok 62 - expired voice consent fails closed
+  ---
+  duration_ms: 0.178469
+  type: 'test'
+  ...
+# Subtest: creator may publish explicit prompt/lyrics references without embedding private plaintext
+ok 63 - creator may publish explicit prompt/lyrics references without embedding private plaintext
+  ---
+  duration_ms: 0.879777
+  type: 'test'
+  ...
+# Subtest: publication finalizes exact immutable provenance version and Creative linkage
+ok 64 - publication finalizes exact immutable provenance version and Creative linkage
+  ---
+  duration_ms: 0.992446
+  type: 'test'
+  ...
+# Subtest: tampering with a published provenance snapshot fails commitment validation
+ok 65 - tampering with a published provenance snapshot fails commitment validation
+  ---
+  duration_ms: 0.853326
+  type: 'test'
+  ...
+# Subtest: SUCCEEDED generation job yields provenance bound to provider/model/request/result/artifacts
+ok 66 - SUCCEEDED generation job yields provenance bound to provider/model/request/result/artifacts
+  ---
+  duration_ms: 3.457162
+  type: 'test'
+  ...
+# Subtest: provenance cannot be created from unfinished generation
+ok 67 - provenance cannot be created from unfinished generation
+  ---
+  duration_ms: 0.31196
+  type: 'test'
+  ...
+# Subtest: complete Generate -> Work -> Recording -> Release flow publishes one release
+ok 68 - complete Generate -> Work -> Recording -> Release flow publishes one release
+  ---
+  duration_ms: 9.400533
+  type: 'test'
+  ...
+# Subtest: create-or-select Creator Profile reuses the authorized owner profile
+ok 69 - create-or-select Creator Profile reuses the authorized owner profile
+  ---
+  duration_ms: 1.893124
+  type: 'test'
+  ...
+# Subtest: rights splits require exactly 10000 bps and explicit holder acceptance
+ok 70 - rights splits require exactly 10000 bps and explicit holder acceptance
+  ---
+  duration_ms: 2.61331
+  type: 'test'
+  ...
+# Subtest: contributor credits are explicit and accepted before publication evidence closes
+ok 71 - contributor credits are explicit and accepted before publication evidence closes
+  ---
+  duration_ms: 2.26167
+  type: 'test'
+  ...
+# Subtest: AI disclosure is published without changing the generation declaration
+ok 72 - AI disclosure is published without changing the generation declaration
+  ---
+  duration_ms: 1.981618
+  type: 'test'
+  ...
+# Subtest: published generation provenance is immutable and bound to Creative IDs
+ok 73 - published generation provenance is immutable and bound to Creative IDs
+  ---
+  duration_ms: 2.54043
+  type: 'test'
+  ...
+# Subtest: derivative Recording fails closed without exact source authorization
+ok 74 - derivative Recording fails closed without exact source authorization
+  ---
+  duration_ms: 3.265984
+  type: 'test'
+  ...
+# Subtest: AI derivative requires Creative transformation permission even if another authorization exists
+ok 75 - AI derivative requires Creative transformation permission even if another authorization exists
+  ---
+  duration_ms: 2.815655
+  type: 'test'
+  ...
+# Subtest: generation success never implies registration or release success
+ok 76 - generation success never implies registration or release success
+  ---
+  duration_ms: 1.348282
+  type: 'test'
+  ...
+# Subtest: retry resumes failed publication attempt without duplicating Work or Recording
+ok 77 - retry resumes failed publication attempt without duplicating Work or Recording
+  ---
+  duration_ms: 1.834475
+  type: 'test'
+  ...
+# Subtest: replay of an already-published request is idempotent
+ok 78 - replay of an already-published request is idempotent
+  ---
+  duration_ms: 1.295663
+  type: 'test'
+  ...
+# Subtest: media/storage publication occurs only after Recording activation
+ok 79 - media/storage publication occurs only after Recording activation
+  ---
+  duration_ms: 0.274303
+  type: 'test'
+  ...
+# Subtest: Register & Publish rejects unsaved or incomplete selected takes
+ok 80 - Register & Publish rejects unsaved or incomplete selected takes
+  ---
+  duration_ms: 0.780537
+  type: 'test'
+  ...
+# Subtest: reference purpose and source must be bound
+ok 81 - reference purpose and source must be bound
+  ---
+  duration_ms: 1.104145
+  type: 'test'
+  ...
+# Subtest: production reference requires actor, proof and a live canonical grant
+ok 82 - production reference requires actor, proof and a live canonical grant
+  ---
+  duration_ms: 3.378073
+  type: 'test'
+  ...
+# Subtest: production cannot use deterministic kernel even with verifier
+ok 83 - production cannot use deterministic kernel even with verifier
+  ---
+  duration_ms: 0.181403
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 375.46826

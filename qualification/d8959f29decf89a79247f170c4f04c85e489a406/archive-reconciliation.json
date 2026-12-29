@@ -1,0 +1,16 @@
+{
+  "candidate": "d8959f29decf89a79247f170c4f04c85e489a406",
+  "historical_disposition": "Original runs and exact-SHA archive directories unavailable (HTTP 404); retain documentary history, no current qualification credit.",
+  "historical_original_runs": [
+    37960659496,
+    37960449378,
+    37869728517
+  ],
+  "internal_manifest_checks": 10,
+  "orchestrator": "c599a1a032795dae58d37893141c3865f03d0f23",
+  "original_artifact": 17999854668,
+  "original_artifact_sha256": "e785e3723fd350c40667523132c20b6b047d3578e4ead2f6671ef40190ab90a7",
+  "original_job": 161323424851,
+  "original_run": 52170240936,
+  "retention_only": true
+}

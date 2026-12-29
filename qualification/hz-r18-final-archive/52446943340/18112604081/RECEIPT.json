@@ -1,0 +1,22 @@
+{
+  "run": 52446943340,
+  "id": 18112604081,
+  "job": 162243371557,
+  "sha": "7da348fc27c56f2c25ac2a8da319eead95e0b74c",
+  "result": "superseded-failure",
+  "digest": "be2f2361160e9e32615b20fc7de47d4f69d200ab966453708ee8688f1b9a6f6d",
+  "originalBytes": 921,
+  "chunks": [
+    {
+      "path": "original.zip",
+      "sha256": "be2f2361160e9e32615b20fc7de47d4f69d200ab966453708ee8688f1b9a6f6d",
+      "bytes": 921
+    }
+  ],
+  "payloadFiles": {
+    "integrity.txt": "b1c412764f667fe980780b9f3e2eef6c9f6360b4ab54d8297e794627e8d870ec",
+    "source-sha.txt": "0fd4272cd5351810e18e80a95cf5a7bf54731e0e7cf95380513da0b3205a4eb0"
+  },
+  "originalDigestVerified": true,
+  "payloadChecksumsVerified": true
+}

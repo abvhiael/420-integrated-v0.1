@@ -1,0 +1,9 @@
+{
+  "acceptancePassed": 22,
+  "liveDeploymentClaimed": false,
+  "postgresPassed": 7,
+  "qualifiedSource": "78ed202a0fe428fbab61f5d8fb243382c6ff17ec",
+  "retainedArchive": "fdbd00fa523e85cbe5944af1fe4b3e29ef17f621",
+  "retainedPassed": 51,
+  "solidityPassed": 66
+}

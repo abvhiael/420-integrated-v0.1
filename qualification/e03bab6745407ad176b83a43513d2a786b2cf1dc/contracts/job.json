@@ -1,0 +1,108 @@
+{
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161369523932",
+  "completed_at": "2026-12-27T22:58:01Z",
+  "conclusion": "success",
+  "created_at": "2026-12-27T22:56:46Z",
+  "head_branch": "qualification/hz-r04-media",
+  "head_sha": "10ddebde4b892b1caa9fe4c7d466c0445d8527db",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52184509801/job/161369523932",
+  "id": 161369523932,
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "name": "contracts",
+  "node_id": "CR_kwDOUDQ1jc8AAAAlkl-G3A",
+  "run_attempt": 1,
+  "run_id": 52184509801,
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52184509801",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions",
+  "runner_id": 1000220671,
+  "runner_name": "GitHub Actions 1000220671",
+  "started_at": "2026-12-27T22:56:51Z",
+  "status": "completed",
+  "steps": [
+    {
+      "completed_at": "2026-12-27T22:56:52Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-27T22:56:51Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:56:54Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-27T22:56:52Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:56:56Z",
+      "conclusion": "success",
+      "name": "Run foundry-rs/foundry-toolchain@v1",
+      "number": 3,
+      "started_at": "2026-12-27T22:56:54Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:56:56Z",
+      "conclusion": "success",
+      "name": "Assemble exact media contract import closure",
+      "number": 4,
+      "started_at": "2026-12-27T22:56:56Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:57:59Z",
+      "conclusion": "success",
+      "name": "Qualify media, catalogue, source events and actual Creative lifecycle",
+      "number": 5,
+      "started_at": "2026-12-27T22:56:56Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:57:59Z",
+      "conclusion": "success",
+      "name": "Seal exact contract evidence",
+      "number": 6,
+      "started_at": "2026-12-27T22:57:59Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:58:00Z",
+      "conclusion": "success",
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "number": 7,
+      "started_at": "2026-12-27T22:57:59Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:58:00Z",
+      "conclusion": "success",
+      "name": "Post Run foundry-rs/foundry-toolchain@v1",
+      "number": 13,
+      "started_at": "2026-12-27T22:58:00Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:58:00Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 14,
+      "started_at": "2026-12-27T22:58:00Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T22:58:00Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 15,
+      "started_at": "2026-12-27T22:58:00Z",
+      "status": "completed"
+    }
+  ],
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161369523932",
+  "workflow_name": "HZ-R04 isolated media and playback qualification"
+}

@@ -1,0 +1,42 @@
+{
+  "milestone": "HZ-R08",
+  "scope": "Repository-local Wallet, Identity and production authorization",
+  "decision": "PASS_LOCAL_AUTHORIZATION",
+  "pr": 1881,
+  "head": "9791a29984a18fa09730414e3e962e5c96c9e524",
+  "merge": "21df7adebadb9d872a4903ba5d7ec0145c3bcd21",
+  "mergedAt": "2026-12-28T06:42:25Z",
+  "qualifiedSource": "3bd5ea7c710363bc4e1b37d12f29fe11fba059db",
+  "qualifiedHzTree": "dec82d8c3611909629333ad4383738099da35be6",
+  "unchangedContractsTree": "d0975125024981103c3171da20b362aacc6e5f85",
+  "qualification": {
+    "run": 52240858199,
+    "job": 161549755717,
+    "artifact": 18028076644,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "sourceBlobs": 75,
+    "internalChecksums": 6,
+    "sha256": "f7fa0ff29090e2a7638b17c62393065901bbab815df687291933c808b1d5fc66",
+    "gitBlob": "78b63fff12de688ef95380dc3baf533cb0fb68a4",
+    "archiveCommit": "506cdd86ab80059720733f8062f8a1b06b20e081",
+    "archiveRun": 52241251816,
+    "readbackVerified": true
+  },
+  "implementation": "Canonical Registry and factory-bound ERC1271 owner authorization at finalized and recent canonical latest checkpoints, exact request material, actor and network/audience binding, expiration and epoch revocation, server-selected Identity credential predicates, branded community and award authorization, exact playback path/range authorization, independently signed Compute transaction intent, and revalidation before transactional work.",
+  "limitations": "Local fixture qualification, not live canonical service deployment or end-to-end transaction execution. Owner ECDSA authorization only; delegated UserOperation/session-key and passkey ERC1271 authority are not inferred. Actual Compute execution HZ-R09; ballot-scoped unique-human eligibility HZ-R14; live binding and deployment gates remain open.",
+  "ci": {
+    "qualificationRuns": [
+      52240858199
+    ],
+    "archiveRuns": [
+      52241251816
+    ],
+    "temporaryWorkflowsExcluded": true,
+    "prWorkflowRuns": 0,
+    "postMergeWorkflowRuns": 0,
+    "unrelatedRuns": 0
+  },
+  "next": "HZ-R09"
+}

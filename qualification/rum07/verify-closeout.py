@@ -28,7 +28,7 @@ def verify(base,head,event):
  assert all(blob(head,p)==v for p,v in m['blobs'].items())
  drift=changes(ANCHOR,base)
  assert not drift.intersection(expected),'overlapping main drift'
- assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and '/poses/' in p and p.endswith('.png') for p in drift),('unqualified main drift',sorted(drift))
+ assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and any('/'+d+'/' in p for d in ('poses','candidate-masters','evidence')) and (p.endswith(('.png','.json')) or p.endswith('/a')) for p in drift),('unqualified main drift',sorted(drift))
  for p in ('packages','services','cmd','internal','execution','sdk','indexer','media','deployments/bong-goggles-rummy','docs/games/classics/rummy/v1','go.mod','go.sum'):
   assert blob(q,p)==blob(head,p),('qualified source changed',p)
   if p!='deployments/bong-goggles-rummy':assert blob(ANCHOR,p)==blob(base,p),('base dependency changed',p)

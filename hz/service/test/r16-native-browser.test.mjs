@@ -6,7 +6,9 @@ import pg from "pg";
 import {JsonRpcProvider,ContractFactory,Wallet,NonceManager,keccak256,getBytes,verifyMessage,ZeroHash} from "ethers";
 import {createCanonicalChartSource420} from "../src/chart-source.mjs";
 import {canonicalChartView420} from "../../generate/src/charts.js";
-import {digest420} from "../../generate/src/schema.js";
+import {digest420,canonicalJson420} from "../../generate/src/schema.js";
+import {createAwardAuthority420,awardRoles420,awardMethods420} from "../src/award-authority.mjs";
+import {authorizationDigest} from "../src/domains.mjs";
 import {createPostgresDomainRuntime420,migrateRuntime420} from "../src/postgres-runtime.mjs";
 import {composeProductionDomains420} from "../src/domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
@@ -66,6 +68,15 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
  const source=createCanonicalChartSource420({config,modules,rpc,snapshot,listenerKey:key,attestorRef:gov,authority});
  const pool=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:4}),pool2=new pg.Pool({connectionString:process.env.HZ_TEST_DATABASE_URL,max:3});
  const deps={canonicalChartSource:source,privateStorage:{get:denied,put:denied,delete:denied,has:()=>false},creativeKernel:Object.fromEntries(["selectOrCreateProfile","registerWork","proposeCredits","finalizeSplit","activateWork","registerRecording","activateRecording","publishMedia","createRelease","addTrack","publishRelease"].map(k=>[k,denied])),checkReady:async()=>true,resolveGenerationProvider:denied,preparePublication:denied,resolveChartCheckpoint:denied,observeExternalEffect:async()=>null,verifyExternalEffect:async()=>false};
+ let awardNow=Date.now();const awardStart=awardNow+1000,awardEnd=awardStart+1000,voteStart=awardEnd+1000,voteEnd=voteStart+1000;
+ const awardKeys=Object.fromEntries(awardRoles420.map(role=>[role,generateKeyPairSync("ed25519")]));
+ const awardPublicKeys=Object.fromEntries(awardRoles420.map(role=>[role,awardKeys[role].publicKey.export({type:"spki",format:"pem"})]));
+ deps.awardAuthority=createAwardAuthority420(config,Object.fromEntries(awardMethods420.map(method=>[method,async req=>{
+  const c=req.claim;
+  const decision=method==="authorize"?{allowed:["nominate","vote"].includes(c.action)||c.actor==="admin",curatorAuthorized:c.actor==="admin"}:method==="source"?{item:{id:c.targetId,owner:addr(artist),beneficiaryRef:addr(artist),status:"PUBLISHED",visibility:"PUBLIC",rightsBlocked:false,publishedAt:100,disclosure:"HUMAN",hasEligiblePublishedRecording:true}}:method==="abuse"?{allowed:true}:method==="funding"?{funding:{authorized:true,currency:"420",availableMinor:0}}:denied();
+  const payload={schemaVersion:1,method,role:req.role,chainId:config.chainId,networkId:config.networkId,serviceId:config.serviceId,claimCommitment:digest420(c),finality:"FINALIZED",sourceCheckpoint:(await snapshot()).sourceCheckpoint,issuedAt:c.at,expiresAt:c.at+60000,decision};
+  return {payload,signature:sign(null,Buffer.from(canonicalJson420(payload)),awardKeys[req.role].privateKey).toString("base64url")};
+ }])),awardPublicKeys,{clock:()=>awardNow});
  const surfaces=createProductionSurfaces420({wallet:{verifySession:yes,verifyCommunitySession:yes},creative:{verifyAuthorization:yes},provider:{verifyResult:()=>false},identity:{verifyEligibility:()=>({eligible:false})},replayStore:{consumeOnce:yes},rateStore:{consumeQuota:yes},communitySource:{creator:()=>null,recording:()=>null},chartRecording:()=>null,chartCreator:()=>null,awardDomain:new AwardsDomain420({authority:yes}),awardSource:()=>null,awardAuthorize:yes,abuse:{verifyAction:yes},playback:{verifyQualifiedPlay:()=>false},checkpoint:{verifyFinalized:()=>false},crossService:{verifySource:yes,authorizePrivate:yes},moderation:{allowCommunityEvent:yes}});
  const projectionKeys=generateKeyPairSync("ed25519"),credential="a".repeat(43),readCredential="b".repeat(43);
  let indexerOrigin,child,sourceServer,sourceRuntime;
@@ -76,7 +87,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   async readInbox(account){const res=await fetch(indexerOrigin+"/test/notifications/internal/420hz/projection/inbox?account="+encodeURIComponent(account),{headers:{Authorization:"Bearer "+readCredential}});assert.equal(res.status,200,await res.clone().text());return res.json()}
  };
  let reader;
- await migrateRuntime420({pool,config,key});const r1=createPostgresDomainRuntime420({pool,config,key,dependencies:deps}),r2=createPostgresDomainRuntime420({pool:pool2,config,key,dependencies:deps});
+ await migrateRuntime420({pool,config,key});const r1=createPostgresDomainRuntime420({pool,config,key,dependencies:deps,awardClock:()=>awardNow}),r2=createPostgresDomainRuntime420({pool:pool2,config,key,dependencies:deps,awardClock:()=>awardNow});
  const route=(runtime,op,payload={},cp)=>composeProductionDomains420({config,runtime,surfaces}).charts[op]({actor:null,input:{domain:"charts",operation:op,resourceRef:"catalog",payload,...(cp?{sourceCheckpoint:cp}:{})}});
  const chart=(runtime,family="TOP_RECORDINGS",window="ALL_TIME",cp)=>route(runtime,"snapshot",{family,window},cp);
  const wallets=new Map([artist,listener,listener2,colluder].map(w=>[addr(w),w]));
@@ -110,7 +121,7 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   // Actual browser preflight, including range and response header exposure.
   const preflight=origin=>fetch(apiOrigin+"/session/"+"a".repeat(64)+"/media",{method:"OPTIONS",headers:{Origin:origin,"Access-Control-Request-Method":"GET","Access-Control-Request-Headers":"authorization,range"}});
   assert.equal((await preflight(webOrigin)).status,204);assert.equal((await preflight("https://unapproved.example")).status,403);
-  const engine=process.env.HZ_BROWSER_ENGINE??"chromium",engines={chromium,firefox,webkit};browser=await engines[engine].launch({headless:true});
+  const engine="chromium";browser=await chromium.launch({headless:true,args:["--autoplay-policy=no-user-gesture-required"]});
   const context=await browser.newContext({viewport:{width:Number(process.env.HZ_VIEWPORT_WIDTH??1440),height:Number(process.env.HZ_VIEWPORT_HEIGHT??900)}});
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
   const identity=w=>({account:addr(w),initialOwner:addr(w),owner:addr(w),recoveryAuthority:gov,salt:H("salt"+addr(w)),epoch:1});let active=artist;
@@ -140,7 +151,42 @@ test("R16 native Creative browser catalogue, license, royalty and player", {time
   await page.locator("#recordingPlayer").evaluate(a=>a.play());await page.waitForFunction(()=>document.querySelector("#playerStatus").textContent.includes("completion accepted"),{},{timeout:15000});
   await page.locator("#accountDisconnect").click();assert.equal(await page.locator("#recordingPlayer").isHidden(),true);
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  assert.deepEqual(errors,[]);await context.close();
+  // Governance setup uses the real lifecycle and signed isolated authority; the
+  // user nomination and vote below go through actual HTTP Wallet authorization.
+  const manage=async(command,resourceRef,args={})=>{
+   const input={domain:"awards",operation:"manage",resourceRef,payload:{command,arguments:args},actorRef:"admin",idempotencyKey:randomUUID()};
+   const actor={actorRef:"admin",authorized:true,audience:config.serviceId,expiresAt:Date.now()+60000,authorizationRef:"fixture-governance",materialDigest:authorizationDigest(input,config),awardContext:{account:"admin"}};
+   return (await composeProductionDomains420({config,runtime:r1,surfaces}).awards.manage({input,actor})).data;
+  };
+  const change=(type,id,to)=>manage("change",id,{type,to});
+  await manage("program","program",{name:"Native awards"});await change("program","program","ACTIVE");
+  await manage("policy","policy",{version:1,rules:{nominationMode:"OPEN_SUBMISSION",selfNomination:"DISALLOWED",maxNominationsPerNominator:4,voterEligibility:"WALLET_ONE_ACCOUNT_ONE_VOTE",quorumMode:"MIN_VALID_VOTES",quorumValue:1,winnerMode:"PLURALITY",winnerValue:0,tieMode:"CO_WINNERS",allowAbstain:true}});
+  await manage("season","season",{programId:"program",policyId:"policy",nominationStart:awardStart,nominationEnd:awardEnd,votingStart:voteStart,votingEnd:voteEnd});
+  await manage("category","category",{seasonId:"season",policyId:"policy",key:"recording",targetType:"RECORDING",definitionCommitment:H("recording award"),version:1});await change("category","category","ACTIVE");await change("season","season","SCHEDULED");
+  awardNow=awardStart;await change("season","season","NOMINATIONS_OPEN");
+  await page.locator("#accountConnect").click();await page.waitForFunction(()=>document.querySelector("#accountStatus").textContent.startsWith("Verified Wallet connected"));
+  await page.locator("#awardRefresh").click();await page.locator("#awardOpen").click();await page.waitForFunction(()=>document.querySelector("#awardCategory").value==="category");
+  await page.locator("#awardTarget").fill("1");const nomination=page.waitForResponse(r=>r.url().endsWith("/v1/awards/nominate"));await page.locator("#awardNominate").click();const nominated=await (await nomination).json();assert.equal(nominated.status,"OK");await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("Nomination recorded"));
+  await manage("curate",nominated.data.id);awardNow=awardEnd+1;await change("season","season","NOMINATIONS_CLOSED");await manage("freeze","ballot",{categoryId:"category"});await change("season","season","BALLOT_FROZEN");
+  awardNow=voteStart;await change("ballot","ballot","OPEN");await change("season","season","VOTING_OPEN");
+  await page.locator("#awardOpen").click();await page.waitForFunction(()=>document.querySelector("#awardChoice").value==="1");assert.equal(await page.locator("#awardChoice option").count(),2);
+  page.on("dialog",d=>d.accept());await page.locator("#awardVote").click();await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("Vote receipt accepted"));
+  await page.locator("#awardVote").click();await page.waitForFunction(()=>document.querySelector("#awardsSeasonState").textContent.includes("VOTE_REPLAY"));
+  awardNow=voteEnd+1;await change("ballot","ballot","CLOSED");await change("season","season","VOTING_CLOSED");await manage("finalize","ballot",{resultId:"result"});await change("season","season","FINALIZED");await change("season","season","ARCHIVED");
+  await page.locator("#awardArchive").click();await page.waitForFunction(()=>document.querySelector("#awardHistory").textContent.includes("Result result"));
+  await page.locator("#accountDisconnect").click();
+  assert.deepEqual(errors,[]);await context.close();await browser.close();browser=null;
+  await finalize();await reader.batch();await r1.reconcileCrossService({surfaces});
+  for(const [name,engine,width,height] of [["firefox",firefox,820,1180],["webkit",webkit,390,844]]){
+   browser=await engine.launch({headless:true});const ctx=await browser.newContext({viewport:{width,height}});const pg=await ctx.newPage(),errs=[];pg.on("pageerror",e=>errs.push(e.message));
+   await pg.goto(webOrigin);await pg.locator("#navToggle").click();assert.equal(await pg.locator("#primaryNav").isVisible(),true);await pg.keyboard.press("Escape");assert.equal(await pg.locator("#primaryNav").isVisible(),false);
+   assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,name+" horizontal overflow");
+   await pg.locator("#catalogQuery").fill("Verified recording");await pg.locator("#catalogLoad").click();await pg.waitForFunction(()=>document.querySelectorAll("#catalogRows article").length===2);
+   await pg.locator("#catalogQuery").fill("no matching title");await pg.locator("#catalogLoad").click();await pg.waitForFunction(()=>document.querySelector("#catalogStatus").textContent.includes("No eligible recordings"));
+   await pg.route("**/v1/presentation/catalog",route=>route.abort());await pg.locator("#catalogLoad").click();await pg.waitForFunction(()=>document.querySelector("#catalogStatus").textContent.includes("Catalogue unavailable"));
+   assert.equal(await pg.locator("#catalogRows article").count(),0);assert.equal(await pg.locator("#royaltyRead").isDisabled(),true);assert.deepEqual(errs,[]);
+   await ctx.close();await browser.close();browser=null;console.log("R16 responsive "+name+" "+width+"x"+height+" verified");
+  }
   console.log("R16 actual native catalogue, commitment-verified title, rights and license, nonzero royalty, forbidden owner, exact CORS and browser playback qualified in "+engine);
  }finally{if(browser)await browser.close();if(host)await host.stop();if(web)await new Promise(resolve=>web.close(resolve));if(child)child.kill();if(sourceServer)await new Promise(resolve=>sourceServer.close(resolve));await pool2.end();await pool.end();provider.destroy()}
 });

@@ -52,7 +52,7 @@ export function createAwardLifecycle420({awards,prizes,authority,clock=Date.now,
   if(type==="nomination"){const n=d.get(d.nominations,id);if(!["NOMINATIONS_OPEN","NOMINATIONS_CLOSED"].includes(season(n.seasonId).state))fail("NOMINATIONS_LOCKED")}
   if(type==="category"&&season(category(id).seasonId).state!=="DRAFT")fail("CATEGORY_FROZEN");
  }
- function publicBallot(b){return {id:b.id,seasonId:b.seasonId,categoryId:b.categoryId,state:b.state,policyCommitment:b.policyCommitment,candidateSetCommitment:b.candidateSetCommitment,...(b.runoffOf?{runoffOf:b.runoffOf,votingStart:b.votingStart,votingEnd:b.votingEnd}:{}),targets:b.candidateIds.map(id=>d.get(d.nominations,id).targetId)}}
+ function publicBallot(b){const rules=d.get(d.policies,category(b.categoryId).policyId).rules;return {voterEligibility:rules.voterEligibility,allowAbstain:rules.allowAbstain,id:b.id,seasonId:b.seasonId,categoryId:b.categoryId,state:b.state,policyCommitment:b.policyCommitment,candidateSetCommitment:b.candidateSetCommitment,...(b.runoffOf?{runoffOf:b.runoffOf,votingStart:b.votingStart,votingEnd:b.votingEnd}:{}),targets:b.candidateIds.map(id=>d.get(d.nominations,id).targetId)}}
  function publicResult(r){return clone(r)}
  return Object.freeze({
   async nominate(context,args){

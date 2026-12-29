@@ -1,0 +1,235 @@
+name: HZ-R18 exact frozen release-candidate qualification
+on:
+  push:
+    branches: [qualification/hz-r18-freeze]
+    paths: ['.github/workflows/hz-r18-freeze.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hz-r18-freeze
+  cancel-in-progress: false
+env:
+  HZ_FROZEN_SOURCE: 7da348fc27c56f2c25ac2a8da319eead95e0b74c
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            hz/service
+            hz/web/runtime-config.js
+            creative-indexer/package.json
+            creative-indexer/package-lock.json
+            docs/audit/420hz-r01
+            qualification/hz-r18-freeze
+            qualification/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635
+            qualification/21df7adebadb9d872a4903ba5d7ec0145c3bcd21
+            qualification/3bd5ea7c710363bc4e1b37d12f29fe11fba059db
+            qualification/51553fafee9da86730768e703db4cc21f6e47d6b
+            qualification/71372cdba9eaf9a3c17d21eed0081aa920578172
+            qualification/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b
+            qualification/785f522aa94ff294953933d15759b7cfe1e1b8a3
+            qualification/78ed202a0fe428fbab61f5d8fb243382c6ff17ec
+            qualification/8d1d5ad4e983da263abaaca564a1f7ef18cdfa14
+            qualification/a3df3f879793cf5e030684698c34f6bcd7995d60
+            qualification/bb21e260c875838a15ae61d42b1518256b55f8cb
+            qualification/c8fc711bdcaa73022cb232f9d3f06d1cb3e3cce6
+            qualification/ccca228b2059f6cc0123cff3c56f5c6d017946aa
+            qualification/d8959f29decf89a79247f170c4f04c85e489a406
+            qualification/d95be0d56b02a62ae05bc735bdc1def26b03bdf8
+            qualification/e03bab6745407ad176b83a43513d2a786b2cf1dc
+            qualification/hz-r09-native-archive
+            qualification/hz-r10-workspace-archive
+            qualification/hz-r11-publication-archive
+            qualification/hz-r12-community-archive
+            qualification/hz-r13-charts-archive
+            qualification/hz-r14-awards-archive
+            qualification/hz-r14-native-archive
+            qualification/hz-r15-cross-service-archive
+            qualification/hz-r16-website-archive
+            qualification/hz-r17-security-archive
+      - name: Verify all prior evidence and exact source pins
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          python3 qualification/hz-r18-freeze/verify-freeze.py integrity "$HZ_FROZEN_SOURCE" 2>&1 | tee evidence/integrity.txt
+      - name: Seal evidence
+        if: always()
+        run: cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r18-integrity-7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          path: evidence/
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hz
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: hz
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            hz
+            creative-indexer
+            contracts/config
+            services/420ai-provider
+            wallet/web
+            ai/web
+            go.mod
+            go.sum
+            internal
+            indexer
+            420-indexer
+            consensus
+            execution
+            sdk
+            events
+            genesis
+            bridge
+            docs/420HZ-WEB.md
+            scripts/verify-420hz-web.py
+            qualification/hz-r17-security-archive/52439920577/18111415372
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Build frozen package and verify dependency installation
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$HZ_FROZEN_SOURCE"
+          git rev-parse HEAD > evidence/source-sha.txt
+          node --version > evidence/toolchain.txt
+          npm --version >> evidence/toolchain.txt
+          go version >> evidence/toolchain.txt
+          for d in hz/service creative-indexer; do
+            npm ci --prefix "$d" --ignore-scripts --no-audit --no-fund
+            npm ls --prefix "$d" --all --json > "evidence/$(basename "$d")-dependencies.json"
+            npm run build --prefix "$d" 2>&1 | tee "evidence/$(basename "$d")-build.txt"
+          done
+          go mod verify | tee evidence/go-integrity.txt
+          go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/hzprojection" ./creative-indexer/cmd/hzprojection
+          go version -m "$RUNNER_TEMP/hzprojection" > evidence/go-binary-dependencies.txt
+          python3 scripts/verify-420hz-web.py 2>&1 | tee evidence/web.txt
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf evidence/hz-web.tar.gz -C hz web
+          mkdir -p "$RUNNER_TEMP/indexer-release"
+          cp -a creative-indexer/dist creative-indexer/package.json creative-indexer/package-lock.json "$RUNNER_TEMP/indexer-release/"
+          cp "$RUNNER_TEMP/hzprojection" "$RUNNER_TEMP/indexer-release/"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf evidence/creative-indexer.tar.gz -C "$RUNNER_TEMP" indexer-release
+      - name: Final migration, startup and recovery smoke qualification
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='migration and exact network namespace|actual PostgreSQL host startup|R07 legacy migration|authenticated backup' hz/service/test/postgres-runtime.test.mjs 2>&1 | tee evidence/migration-host.txt
+          node --test hz/service/test/r17-security.test.mjs 2>&1 | tee evidence/security-smoke.txt
+      - name: Verify actual hardened runtime package matches scanned payload
+        run: |
+          set -euo pipefail
+          docker build -f hz/service/Dockerfile -t hz-r18-candidate .
+          docker image inspect hz-r18-candidate --format '{{.Id}} {{.Config.User}} {{json .Config.Cmd}}' | tee evidence/image.txt
+          test "$(docker image inspect hz-r18-candidate --format '{{.Config.User}}')" = 1000:1000
+          docker run --rm --entrypoint node hz-r18-candidate --input-type=module -e "import fs from 'node:fs';import crypto from 'node:crypto';const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):x.isFile()?[p+'/'+x.name]:[]);for(const p of [...walk('/app'),...walk('/lib'),...walk('/usr'),...walk('/etc')].filter(p=>!['/etc/hosts','/etc/hostname','/etc/resolv.conf'].includes(p)).sort())console.log(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'  '+p)" > evidence/runtime-payload.txt
+          python3 - <<'PY'
+          import zipfile,pathlib,json
+          p=pathlib.Path('qualification/hz-r17-security-archive/52439920577/18111415372/original.zip')
+          with zipfile.ZipFile(p) as z:
+              n=[x for x in z.namelist() if x.endswith('runtime-first.txt')]
+              assert len(n)==1,n
+              prior=z.read(n[0])
+              assert prior==pathlib.Path('evidence/runtime-payload.txt').read_bytes(),'runtime payload differs from scanned HZ-R17 image'
+          print('Exact runtime payload matches HZ-R17 zero-high/critical scan')
+          PY
+          docker run --rm --entrypoint node hz-r18-candidate -e 'const f=require("node:fs");if(process.getuid()!==1000||["/bin/sh","/usr/local/bin/npm"].some(x=>f.existsSync(x))||!["src/start.mjs","src/migrate.mjs","src/backup.mjs","sql/004-admission.sql"].every(x=>f.existsSync(x)))process.exit(1);console.log(process.version)' | tee evidence/runtime-hardening.txt
+          if docker run --rm hz-r18-candidate > evidence/missing-config.txt 2>&1; then exit 1; fi
+          docker save hz-r18-candidate | gzip -n > evidence/hz-service-image.tar.gz
+      - name: Seal package evidence
+        if: always()
+        run: cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r18-runtime-7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          path: evidence/
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            contracts/src
+            contracts/script/CreativeDeployment420.s.sol
+            contracts/test/CreativeRegistryDeployment420.t.sol
+            contracts/foundry.toml
+            contracts/config/creative-deployment-v1.json
+            hz/service/src/creative-reader.mjs
+            qualification/hz-r18-freeze/verify-freeze.py
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - name: Compile only owned deployment contracts and exact import closure
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git rev-parse HEAD)" = "$HZ_FROZEN_SOURCE"
+          git rev-parse HEAD > evidence/source-sha.txt
+          forge --version > evidence/foundry.txt
+          python3 - <<'PY'
+          import pathlib,re,shutil,os,hashlib,json
+          src=pathlib.Path('contracts').resolve()
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'hz-contracts'
+          dest.mkdir()
+          seen={}
+          def copy(p):
+              p=p.resolve()
+              rel=p.relative_to(src)
+              if str(rel) in seen:return
+              data=p.read_bytes()
+              seen[str(rel)]=hashlib.sha256(data).hexdigest()
+              target=dest/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(data)
+              if p.suffix=='.sol':
+                  for m in re.finditer(r'\bimport\s+(?:[^;]*?\sfrom\s+)?["\']([^"\']+)["\']\s*;',data.decode()):
+                      assert m[1].startswith('.'),m[1]
+                      copy(p.parent/m[1])
+          for p in ('foundry.toml','test/CreativeRegistryDeployment420.t.sol','script/CreativeDeployment420.s.sol','src/hz/AwardPrizeInvoiceGuard420.sol'):
+              copy(src/p)
+          pathlib.Path('evidence/contract-import-closure.json').write_text(json.dumps(seen,indent=2)+'\n')
+          PY
+          cd "$RUNNER_TEMP/hz-contracts"
+          forge test --match-path test/CreativeRegistryDeployment420.t.sol --no-match-test '^testFuzz' -vv 2>&1 | tee "$GITHUB_WORKSPACE/evidence/contract-deployment.txt"
+          forge build src/hz/AwardPrizeInvoiceGuard420.sol 2>&1 | tee "$GITHUB_WORKSPACE/evidence/award-guard-build.txt"
+          cd "$GITHUB_WORKSPACE"
+          cp -a "$RUNNER_TEMP/hz-contracts/out" contracts/out
+          python3 qualification/hz-r18-freeze/verify-freeze.py contracts "$HZ_FROZEN_SOURCE" 2>&1 | tee evidence/contract-abi.txt
+          cp contracts/out/AwardPrizeInvoiceGuard420.sol/AwardPrizeInvoiceGuard420.json evidence/contract-artifacts/
+      - name: Seal contract evidence
+        if: always()
+        run: cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r18-contracts-7da348fc27c56f2c25ac2a8da319eead95e0b74c
+          path: evidence/

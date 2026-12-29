@@ -1,0 +1,5 @@
+{
+  "candidate": "d7fede8d27beb279feedf227137b7e91bbc71f07",
+  "scope": "RUM-07 only: corrected engine parity, affected AI, shared room registration, activation and authenticated PostgreSQL backend lifecycle",
+  "attempt": 1
+}

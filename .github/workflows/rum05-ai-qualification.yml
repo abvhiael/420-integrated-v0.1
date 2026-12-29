@@ -1,0 +1,112 @@
+name: RUM-05 isolated computer opponents and worker qualification
+on:
+  push:
+    branches: ['implementation/rum-05-ai']
+    paths: ['qualification/rum05/request.json']
+permissions:
+  contents: write
+jobs:
+  tabletop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            /packages/rummy/
+            /docs/games/classics/rummy/v1/
+            /bong-goggles/web/assets/games/rummy/
+            /bong-goggles/web/core/rummy-art.js
+            /bong-goggles/web/core/rummy-art.json
+            /bong-goggles/web/scripts/rummy-art-publish.mjs
+            /bong-goggles/web/package.json
+            /bong-goggles/web/package-lock.json
+            /qualification/rum05/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source and unchanged qualified engine and artwork
+        run: |
+          set -euo pipefail
+          mkdir -p rum05-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 4522569ed84a5b43dc5a5488c8928f6ceb45c2a5
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          r=json.loads(pathlib.Path('qualification/rum05/request.json').read_text())
+          assert git('rev-parse','HEAD^')==r['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum05/request.json'
+          pinned=['packages/rummy/engine.mjs','packages/rummy/profile.json','docs/games/classics/rummy/v1/profile.json','bong-goggles/web/assets/games/rummy','bong-goggles/web/core/rummy-art.js','bong-goggles/web/core/rummy-art.json','bong-goggles/web/scripts/rummy-art-publish.mjs','bong-goggles/web/package-lock.json']
+          for p in pinned: assert git('rev-parse','HEAD:'+p)==git('rev-parse','4522569ed84a5b43dc5a5488c8928f6ceb45c2a5:'+p),p
+          pathlib.Path('rum05-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum05-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy')+'\n')
+          pathlib.Path('rum05-output/DEPENDENCIES').write_text('\n'.join(git('rev-parse','HEAD:'+p)+'  '+p for p in pinned)+'\n')
+          PY
+          node --version | tee rum05-output/NODE
+      - name: Install pinned artwork publisher and browser tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Internal publication and release-lock checks
+        env:
+          RUMMY_INTERNAL_TABLETOP: '1'
+        run: |
+          set -euo pipefail
+          export RUMMY_TABLETOP_OUTPUT="$RUNNER_TEMP/rummy-ai-tabletop"
+          test ! -e "$RUMMY_TABLETOP_OUTPUT"
+          if CF_PAGES=1 node packages/rummy/tabletop/build-internal.mjs "$RUNNER_TEMP/rummy-public"; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/rummy-public"
+          if node packages/rummy/tabletop/build-internal.mjs "$PWD/bong-goggles/web/dist"; then exit 1; fi
+          node packages/rummy/tabletop/build-internal.mjs "$RUMMY_TABLETOP_OUTPUT" | tee rum05-output/publication.log
+          cp "$RUMMY_TABLETOP_OUTPUT/internal-manifest.json" rum05-output/
+          echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
+      - name: AI legality, isolation, difficulty, endurance and worker lifecycle
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/ai.test.mjs | tee rum05-output/ai.tap
+          node --test packages/rummy/tabletop/ai-model.test.mjs packages/rummy/tabletop/model.test.mjs | tee rum05-output/model.tap
+      - name: Actual computer worker and affected human tabletop regressions
+        run: |
+          set -euo pipefail
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum05-output" node packages/rummy/tabletop/ai-browser.test.mjs | tee rum05-output/ai-browser.log
+          RUMMY_TABLETOP_EVIDENCE="$PWD/rum05-output" node packages/rummy/tabletop/browser.test.mjs | tee rum05-output/browser.log
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum05-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum05-tabletop
+          path: rum05-output/
+          retention-days: 30
+      - name: Archive passing receipts and independently verify repository readback
+        if: success()
+        run: |
+          set -euo pipefail
+          grep -q '# fail 0' rum05-output/model.tap
+          grep -q '# fail 0' rum05-output/ai.tap
+          grep -q 'RUM-05 actual AI worker and tabletop browser qualification PASS' rum05-output/ai-browser.log
+          grep -q 'actual Chromium tabletop qualification PASS' rum05-output/browser.log
+          mkdir -p qualification/rum05/receipts
+          cp rum05-output/* qualification/rum05/receipts/
+          (cd qualification/rum05/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum05/receipts
+          git commit -m 'RUM-05: retain AI and affected tabletop qualification evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-05-ai
+          git fetch --depth=1 origin refs/heads/implementation/rum-05-ai
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum05/receipts && sha256sum -c SHA256SUMS)

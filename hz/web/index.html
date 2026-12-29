@@ -14,8 +14,10 @@
   <script type="module" src="/private-studio.mjs"></script>
   <script type="module" src="/community-studio.mjs"></script>
   <script type="module" src="/charts-studio.mjs"></script>
+  <script type="module" src="/presentation-studio.mjs"></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <div class="noise" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -26,7 +28,8 @@
         <small>music • nature • higher • you</small>
       </span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <button id="navToggle" class="button ghost" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+    <nav id="primaryNav" class="nav" aria-label="Primary">
       <a href="#generate">Generate</a>
       <a href="#community">Community</a>
       <a href="#charts">Charts</a>
@@ -35,12 +38,12 @@
       <a href="#discover">discover</a>
       <a href="#artists">artists</a>
       <a href="#streaming">streaming</a>
-      <a href="#creators">creators</a>
+      <a href="#account">Account</a>
     </nav>
-    <button id="walletButton" class="button ghost" type="button" disabled>connect wallet</button>
+    <button id="walletButton" class="button ghost" type="button">connect wallet</button>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">artist-owned identity • transparent rights • native streaming economics</p>
@@ -49,7 +52,7 @@
         <div class="hero-actions">
           <a class="button primary generate-cta" href="#generate">Generate your own song</a>
           <a class="button secondary" href="#discover">explore 420Hz</a>
-          <button id="publishButton" class="button secondary" type="button" disabled>publish music</button>
+          <a id="publishButton" class="button secondary" href="#generate">publish music</a>
         </div>
         <div class="network-pill" id="networkPill" role="status" aria-live="polite">
           <span class="dot"></span>
@@ -69,7 +72,7 @@
       <div class="section-heading">
         <p class="eyebrow">generate studio</p>
         <h2 id="generateHeading">Generate your own song.</h2>
-        <p>Create private development takes through the qualified mock/dev workflow. Nothing here registers, publishes, settles, or exposes your drafts publicly.</p>
+        <p>Create private takes through a configured, verified generation service. Drafts stay private. Publication and settlement require separate authoritative operations and Wallet approval.</p>
       </div>
 
       <div id="generateStudio" class="studio-shell">
@@ -209,7 +212,7 @@
 
       <div class="search-shell">
         <label for="featureSearch">Explore 420Hz capabilities</label>
-        <input id="featureSearch" type="search" placeholder="search artists, releases, rights, streaming…" autocomplete="off">
+        <input aria-label="Search capability descriptions" id="featureSearch" type="search" placeholder="search artists, releases, rights, streaming…" autocomplete="off">
       </div>
 
       <div id="featureGrid" class="card-grid">
@@ -289,14 +292,20 @@
       </div>
     </section>
     <section id="awards" class="section product-preview" aria-labelledby="awardsHeading">
-      <div class="section-heading"><p class="eyebrow">420Hz awards • pre-testnet</p><h2 id="awardsHeading">Celebrate the work. Preserve the history.</h2>
-      <p>Eligibility, nominations, voting and finalized award history follow the 420Hz Awards domain rules. Voting and nominations require verified authority and a live season.</p></div>
-      <div id="currentAwardsSeason" class="season-module" aria-label="Current Awards season" role="status">
-        <strong>Current Awards season</strong>
-        <p id="awardsSeasonState">No verified live season is available.</p>
-        <span class="studio-badge">Pre-testnet • nominations and voting unavailable</span>
-        <button type="button" class="button secondary" disabled aria-label="Nominations unavailable until testnet">Nominate — testnet required</button>
-        <button type="button" class="button secondary" disabled aria-label="Voting unavailable until testnet">Vote — testnet required</button>
+      <div class="section-heading"><p class="eyebrow">420Hz awards</p><h2 id="awardsHeading">Celebrate the work. Preserve the history.</h2><p>Seasons, frozen ballots and results come from the Awards authority. Nomination and voting remain subject to its eligibility and timing rules.</p></div>
+      <div id="currentAwardsSeason" class="studio-panel presentation-panel">
+        <button id="awardRefresh" type="button">Load seasons</button>
+        <p id="awardsSeasonState" role="status" aria-live="polite">No verified season loaded.</p>
+        <label>Season <select id="awardSeason" disabled></select></label><button id="awardOpen" type="button" disabled>Open season</button>
+        <div id="awardDetails"></div>
+        <div class="form-grid">
+          <label>Category <select id="awardCategory" disabled></select></label><label>Nomination target reference <input id="awardTarget" autocomplete="off" maxlength="128"></label>
+          <label>Frozen ballot <select id="awardBallot" disabled></select></label><label>Vote for <select id="awardChoice" disabled></select></label>
+          <label>Eligibility proof reference (only if required by the authority) <input id="awardProof" autocomplete="off" maxlength="128"></label>
+        </div>
+        <div class="studio-actions"><button id="awardNominate" disabled type="button">Nominate</button><button id="awardVote" disabled type="button">Cast vote</button><button id="awardArchive" type="button">Load finalized archive</button></div>
+        <label>Prize plan reference <input id="awardPrize" autocomplete="off" maxlength="128"></label><button id="awardPrizeRead" type="button">View prize accounting</button>
+        <div id="awardHistory"></div>
       </div>
     </section>
     <section id="disclosure" class="section product-preview" aria-labelledby="disclosureHeading">
@@ -311,42 +320,49 @@
       <p class="fine-print">When live public recordings are available, each recording must display its actual canonical disclosure class.</p>
     </section>
 
-    <section id="artists" class="section split">
-      <div>
-        <p class="eyebrow">artists</p>
-        <h2>your work should know who made it.</h2>
-      </div>
-      <div class="copy-block">
-        <p>420Hz is designed around creator profiles, works, recordings, contributor credits and explicit rights versions. Artist pages will surface those relationships directly rather than flattening them into opaque platform metadata.</p>
-        <div class="empty-state">
-          <strong>live artist directory pending</strong>
-          <span>HZ-AUDIT-7 public-testnet deployment is the gate for real catalog data.</span>
+    <section id="artists" class="section" aria-labelledby="catalogHeading">
+      <div class="section-heading"><p class="eyebrow">artist and release catalogue</p><h2 id="catalogHeading">Browse the music.</h2><p>Current public releases only, with canonical artist and recording references. Unavailable metadata is not replaced with fictional names.</p></div>
+      <div class="presentation-panel">
+        <div class="form-grid">
+          <label>Search recording, release or artist ID <input id="catalogQuery" type="search" maxlength="128"></label>
+          <label>Artist ID <input id="catalogArtist" inputmode="numeric" maxlength="78"></label>
+          <label>Release ID <input id="catalogRelease" inputmode="numeric" maxlength="78"></label>
+          <label>AI disclosure <select id="catalogDisclosure"><option value="">All</option><option>HUMAN</option><option>AI_ASSISTED</option><option>AI_GENERATED</option><option>AI_DERIVATIVE</option></select></label>
         </div>
+        <button id="catalogLoad" type="button">Search verified catalogue</button>
+        <p id="catalogStatus" role="status" aria-live="polite">No verified catalogue loaded.</p>
+        <div id="catalogRows" class="presentation-grid"></div>
+        <div class="studio-actions"><button id="catalogPrev" type="button" disabled>Previous page</button><span id="catalogPage"></span><button id="catalogNext" type="button" disabled>Next page</button></div>
+        <section id="recordingDetail" hidden aria-labelledby="recordingHeading">
+          <h3 id="recordingHeading" tabindex="-1">Release and artist details</h3><div id="recordingInfo"></div>
+          <h4>Current work and recording rights</h4><div id="recordingRights"></div>
+          <label>License offer ID <input id="licenseOffer" inputmode="numeric" maxlength="78"></label><button id="licenseRead" type="button">Inspect license offer</button><div id="licenseInfo"></div>
+          <p class="fine-print">License offers are read from Creative. Purchasing licenses and rights transfers require a separately approved Wallet transaction flow; no browser purchase or transfer is represented here.</p>
+          <button id="playerPrepare" type="button" disabled>Prepare authorized playback</button>
+        </section>
       </div>
     </section>
-
-    <section id="streaming" class="section dark-panel">
-      <div class="section-heading compact">
-        <p class="eyebrow">streaming</p>
-        <h2>play counts are not money until the accounting closes.</h2>
+    <section id="streaming" class="section dark-panel" aria-labelledby="playerHeading">
+      <div class="section-heading compact"><p class="eyebrow">music player</p><h2 id="playerHeading">Listen to verified recordings.</h2><p>Choose a published recording, connect your verified Wallet and approve the exact media requests. No chart play is claimed until the authority confirms completion.</p></div>
+      <div class="presentation-panel">
+        <p id="playerStatus" role="status" aria-live="polite">No recording prepared.</p>
+        <audio id="recordingPlayer" controls preload="none" aria-label="Verified published recording" hidden></audio>
+        <button id="playerStop" type="button" disabled>Stop and close session</button>
       </div>
-      <div class="metrics">
-        <div><strong>ORIGINAL</strong><span>STREAM v1 economics defined</span></div>
-        <div><strong>REMIX</strong><span>STREAM v1 economics defined</span></div>
-        <div><strong>REBUILDABLE</strong><span>indexer projection</span></div>
-        <div><strong>FAIL-CLOSED</strong><span>pre-live environment</span></div>
+      <h3>Royalty dashboard</h3>
+      <div class="presentation-panel"><p>Read accrued native 420 royalties for a creator profile you control. Values are shown in exact atomic units, not estimated earnings. Claims require the separately authorized native Wallet flow.</p>
+        <div class="form-grid"><label>Creator profile ID <input id="royaltyCreator" inputmode="numeric" maxlength="78"></label><label>Asset type <select id="royaltyType"><option>RECORDING</option><option>WORK</option></select></label><label>Asset ID <input id="royaltyAsset" inputmode="numeric" maxlength="78"></label></div>
+        <button id="royaltyRead" type="button" disabled>Read my finalized royalty balance</button><div id="royaltyInfo" role="status" aria-live="polite"></div>
       </div>
     </section>
-
     <section id="creators" class="section split">
-      <div>
-        <p class="eyebrow">creator studio</p>
-        <h2>publish when the chain is ready.</h2>
-      </div>
-      <div class="copy-block">
-        <p>The creator studio will connect Wallet review, creator identity, work and recording registration, catalog publication, media manifests and STREAM economics against the verified deployment.</p>
-        <button id="creatorButton" class="button primary full" type="button" disabled>creator studio — testnet required</button>
-        <p class="fine-print">No transaction controls are enabled while the canonical testnet chain ID, deployment addresses and Registry bindings are unresolved.</p>
+      <div><p class="eyebrow">creator studio</p><h2>Make music. Retain your rights.</h2></div>
+      <div class="copy-block"><p>Open your private project workspace to generate, compare, save and register an eligible original recording. Each publication stage is independently authorized.</p><a id="creatorButton" class="button primary full" href="#generate">Open Creator Studio</a></div>
+    </section>
+    <section id="account" class="section" aria-labelledby="accountHeading">
+      <div class="section-heading"><p class="eyebrow">account settings</p><h2 id="accountHeading">Your Wallet and preferences.</h2></div>
+      <div class="presentation-panel"><p id="accountStatus" role="status" aria-live="polite">Wallet not connected.</p><button id="accountConnect" type="button">Connect verified Wallet</button><button id="accountDisconnect" type="button" disabled>Disconnect all 420Hz sessions</button>
+        <p>Manage follows, favorites, playlists, notifications, blocking and moderation in <a href="#community">Community settings</a>. Wallet ownership and recovery remain managed by Wallet.</p>
       </div>
     </section>
   </main>

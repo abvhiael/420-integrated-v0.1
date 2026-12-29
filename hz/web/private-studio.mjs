@@ -11,7 +11,7 @@ export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONF
  const clear=()=>{epoch++;revoke();p=null;job=null;clearPublication();pending.clear();for(const id of ["takeCards","workspaceVersions","workspaceJobs","workspaceProjects","workspaceExportResult","workspaceModel"])q(id).replaceChildren();for(const id of ["studioComparison","studioProgress","studioComposer","workspacePanel","studioFailure"])q(id).hidden=true;for(const id of ["songPrompt","songLyrics","workspaceTitle","workspaceNewTitle","songGenres","songStyles","songMoods","songInstrumentation"])q(id).value="";q("workspaceMetadata").value="{}";for(const id of ["quotePrice","quoteCapacity","quoteModel","workspaceSettlement"])q(id).textContent="—";q("studioLanding").hidden=false};
  const reset=()=>{api=null;clear();say("Wallet disconnected. Private workspace locked.")};
  wallet?.on?.("accountsChanged",reset);wallet?.on?.("chainChanged",reset);wallet?.on?.("disconnect",reset);
- globalThis.addEventListener?.("pagehide",reset,{once:true});
+ globalThis.addEventListener?.("pagehide",reset,{once:true});globalThis.addEventListener?.("hz:disconnect",reset);
  const run=fn=>async()=>{if(busy)return;busy=true;renderButtons();try{await fn()}catch(e){say(e.message)}finally{busy=false;renderButtons()}};
  const bind=(id,fn)=>q(id)?.addEventListener("click",run(fn));
  const call=async(domain,op,id,data={},options={})=>{if(!api)throw Error("Connect the verified Wallet first");const activeEpoch=epoch,value=await api.call(domain,op,id,data,options);if(activeEpoch!==epoch)throw Error("Wallet context changed");return value};
@@ -41,7 +41,7 @@ export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONF
  async function draft(){const data=fields();await w("update",data,true);await refresh()}
  async function models(){const descriptor=await call("generation","models",p.projectId);q("workspaceModel").replaceChildren(...descriptor.models.map(v=>{const o=el(doc,"option",v.modelId+" @ "+v.modelVersion);o.value=JSON.stringify([v.modelId,v.modelVersion]);return o}));say("Choose model and request authoritative quote.")}
  async function createJob(){const data=fields(),m=data.metadataDraft;await draft();job=await mutate("generation","create",p.projectId,{request:{prompt:data.promptDraft,lyrics:m.mode==="INSTRUMENTAL"?"":data.lyricsDraft,mode:m.mode,durationSec:m.durationSec,controls:m.controls}});showJob();await models()}
- bind("startGenerateButton",async()=>{const at=epoch;const connected=await createWorkspaceClient420({config,wallet,fetcher});if(epoch!==at)throw Error("Wallet context changed");api=connected;await projects();say("Verified Wallet connected. Create or open a private project.")});
+ bind("startGenerateButton",async()=>{const at=epoch;const connected=await createWorkspaceClient420({config,wallet,fetcher});if(epoch!==at)throw Error("Wallet context changed");api=connected;try{await projects()}catch(e){reset();throw e}say("Verified Wallet connected. Create or open a private project.")});
  bind("workspaceCreate",async()=>{p=await mutate("workspace","create",api.account,{title:q("workspaceNewTitle").value||"Untitled project"});await projects();await refresh(true)});
  bind("workspaceSaveDraft",draft);bind("generateSongButton",createJob);bind("regenerateButton",createJob);bind("retryGenerationButton",createJob);
  bind("workspaceQuote",async()=>{if(job?.state!=="DRAFT"&&job?.state!=="QUOTED")throw Error("Create a draft job first");const [modelId,modelVersion]=JSON.parse(q("workspaceModel").value);job=await mutate("generation","quote",job.jobId,{modelId,modelVersion});showJob()});
@@ -83,7 +83,7 @@ export function mountPrivateStudio420(doc=document,{config=globalThis.HZ420_CONF
   displayPublication(value);q("publicationMetadata").readOnly=true;
   await loadPublication();
  });
- q("workspaceDisconnect").addEventListener("click",reset);
+ q("workspaceDisconnect").addEventListener("click",()=>globalThis.dispatchEvent(new Event("hz:disconnect")));
  renderButtons();say("Connect verified Wallet to access private projects.");
  return {disconnect:reset};
 }

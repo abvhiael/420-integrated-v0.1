@@ -157,8 +157,12 @@
       "priority": "P0",
       "description": "Disabled Wallet/publishing and mock studio",
       "owner": "HZ-R16/HZ-R10",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Closed within repository-local HZ-R10/HZ-R16 scope only. Actual authenticated Studio generation/publication and Wallet connection/revocation qualified. Live Wallet/provider enrollment and public activation remain separate gates.",
+      "evidence": [
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r16-website-archive/pr-1899/RECEIPT.json"
+      ]
     },
     {
       "id": "HZ-F18",

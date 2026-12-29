@@ -17,7 +17,7 @@ on:
       - '.github/workflows/**'
       - '!.github/workflows/doobtube-baseline.yml'
       - '!.github/workflows/doobtube-integration.yml'
-      - '!scripts/verify-doobtube-level3.py'
+      - '!scripts/verify-doobtube-*.py'
       - '!scripts/doobtube/**'
       - '!.github/workflows/bnb-runtime.yml'
       - '!.github/workflows/bnb-r15-integration.yml'

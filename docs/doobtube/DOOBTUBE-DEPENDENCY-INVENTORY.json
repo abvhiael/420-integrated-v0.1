@@ -1,0 +1,104 @@
+{
+  "schema": "doobtube-dependency-baseline-v1",
+  "baseline": "aba59602b870803858769718884b5fa8c9713a80",
+  "policy": "doobtube/integrations/ecosystem.py",
+  "dependencies": [
+    {
+      "name": "420Registry",
+      "service_id": "420/service/protocol-registry/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Registry identity/version/freshness",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Wallet",
+      "service_id": "420/service/wallet/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "External signing/session",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420SmartAccounts",
+      "service_id": "420/service/smart-accounts/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Scoped account execution",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Media",
+      "service_id": "420/service/media/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Canonical media/stream authority",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Identity",
+      "service_id": "420/service/identity/v1",
+      "mode": "DIRECT_OPTIONAL",
+      "authority": "Profile enrichment",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Rights",
+      "service_id": "420/service/rights/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Publication/provenance",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Storage",
+      "service_id": "420/service/resource-protocol/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Storage readiness",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Search",
+      "service_id": "420/service/search/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Derived public discovery",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Notifications",
+      "service_id": "420/service/notifications/v1",
+      "mode": "DIRECT_REQUIRED",
+      "authority": "Subscription consent",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Pay",
+      "service_id": "420/service/pay/v1",
+      "mode": "TRANSITIVE_MEDIA",
+      "authority": "Media-owned settlement",
+      "native_live_binding": "UNQUALIFIED"
+    },
+    {
+      "name": "420Compute",
+      "service_id": "420/service/compute-market/v1",
+      "mode": "TRANSITIVE_MEDIA",
+      "authority": "Media-owned processing",
+      "native_live_binding": "UNQUALIFIED"
+    }
+  ],
+  "additional": [
+    {
+      "name": "420ID",
+      "mode": "DIRECT_OPTIONAL_ACCOUNT_ONLY",
+      "source": "services/420id/app-gateway/catalogue.json",
+      "origin": "https://doobtube.420integrated.org",
+      "native_live_binding": "DEFAULT_OFF"
+    },
+    {
+      "name": "420Indexer",
+      "mode": "PENDING_CANONICAL_EVENT_SOURCE_RECONCILIATION"
+    }
+  ],
+  "not_adopted": [
+    "420Arbitration",
+    "420Analytics",
+    "420Verify",
+    "420Explorer"
+  ],
+  "contract_disposition": "No DoobTube-owned contract. Upstream ABI/address/event inventory belongs to DT-R02."
+}

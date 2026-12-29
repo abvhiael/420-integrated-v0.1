@@ -13,3 +13,5 @@ Cloudflare: docs/compliance/qualification/COMP-R09-acceptance.json records faile
 CI: ResourceProtocol Audit and Resource 8A8 have broad scripts/workflow filters; explicit DoobTube-only exclusions are proposed in this candidate; no Resource runtime files changed. No PR opened pending trigger verification; no manual dispatch. Existing global branch protection is not modified. Historical Level 3 owner records remain preserved.
 
 See baseline inventory, findings, acceptance and roadmap in this directory. AST generator must be run on a full exact checkout with Python 3.12, Node 22 and Acorn 8.15.0 (audit-only parser). Output is not claimed until generated and independently checked.
+
+Automatic Level 2 now runs only its unique integration suite and verifier; paired baseline owns shared app checks. Manual Level 2 retains the full prior suite. This is a scheduling change, not a removal of tests.

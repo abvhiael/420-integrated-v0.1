@@ -13,6 +13,9 @@ on:
       - ".github/workflows/doobtube-integration.yml"
   workflow_dispatch:
 
+# Automatic app PRs run retained Level 1 suites in the paired baseline owner.
+# Explicit manual Level 2 qualification still executes every retained suite.
+
 concurrency:
   group: doobtube-level2-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -32,21 +35,28 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           node-version: "22"
       - name: Compile DoobTube package
+        if: github.event_name == 'workflow_dispatch'
         run: python3 -m compileall -q doobtube
       - name: Retain protocol adapter suite
+        if: github.event_name == 'workflow_dispatch'
         run: python3 -m unittest -v doobtube.tests.test_doobtube_adapters
       - name: Retain backend control-plane suite
+        if: github.event_name == 'workflow_dispatch'
         run: python3 -m unittest -v doobtube.tests.test_doobtube_backend
       - name: Retain media integration suite
+        if: github.event_name == 'workflow_dispatch'
         run: python3 -m unittest -v doobtube.tests.test_doobtube_media
       - name: Run Level 2 ecosystem integration suite
         run: python3 -m unittest -v doobtube.tests.test_doobtube_level2_integration
       - name: Retain web application qualification
+        if: github.event_name == 'workflow_dispatch'
         run: npm --prefix doobtube/web run qualify
       - name: Verify cumulative DoobTube baseline
+        if: github.event_name == 'workflow_dispatch'
         run: python3 scripts/verify-doobtube-baseline.py
       - name: Verify Level 2 ecosystem integration
         run: python3 scripts/verify-doobtube-level2.py

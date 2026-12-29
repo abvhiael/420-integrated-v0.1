@@ -1,0 +1,55 @@
+name: DT-R06 targeted correction and distributed replay qualification
+on:
+  push:
+    branches: [dt-r06-persistence-only]
+    paths: [dt-r06-corrective.request]
+permissions:
+  contents: read
+jobs:
+  affected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: doobtube_test
+          POSTGRES_USER: dt_r06_admin
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U dt_r06_admin -d doobtube_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DT_R06_TEST_ADMIN_DSN: postgresql://dt_r06_admin:disposable_ci_only@127.0.0.1:5432/doobtube_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7dc733163a6380f00c16e1c23b9bb6c4482fb59e
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build required launcher fixture and qualify only affected changes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "7dc733163a6380f00c16e1c23b9bb6c4482fb59e"
+          mkdir -p "$RUNNER_TEMP/dt-r06-corrective"
+          python -m pip install --only-binary=:all: -r doobtube/deploy/requirements-postgres.txt
+          python -m compileall -q doobtube
+          npm --prefix doobtube/web run build
+          python -m unittest -v doobtube.tests.test_doobtube_persistence doobtube.tests.test_doobtube_backend.DoobTubeBackendTests.test_bounded_job_retry_then_success doobtube.tests.test_doobtube_backend.DoobTubeBackendTests.test_bounded_job_retry_terminal_failure doobtube.tests.test_doobtube_service.ServiceTests.test_protected_operations_and_restart doobtube.tests.test_doobtube_service.ServiceTests.test_concurrent_requests_idempotency_and_isolation doobtube.tests.test_doobtube_service.ServiceTests.test_strict_framing_and_body_validation doobtube.tests.test_doobtube_service.ServiceTests.test_protected_media_actor_and_no_ambient_authority doobtube.tests.test_doobtube_ops.DoobTubeOpsTests.test_loopback_server_serves_health_readiness_web_and_rejects_writes 2>&1 | tee "$RUNNER_TEMP/dt-r06-corrective/tests.log"
+          grep -F 'test_actual_http_postgresql_runtime_and_cross_replica_replay' "$RUNNER_TEMP/dt-r06-corrective/tests.log"
+          if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/dt-r06-corrective/tests.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r06-corrective
+          path: ${{ runner.temp }}/dt-r06-corrective/
+          if-no-files-found: error
+          retention-days: 7

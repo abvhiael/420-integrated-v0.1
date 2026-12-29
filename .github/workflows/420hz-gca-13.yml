@@ -20,7 +20,14 @@ on:
 permissions:
   contents: read
 jobs:
+  hz-r14-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r14-awards'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r14-closeout-scope.yml
   rewards:
+    needs: [hz-r14-scope]
+    if: always() && !cancelled() && (needs.hz-r14-scope.result == 'skipped' || (needs.hz-r14-scope.result == 'success' && needs.hz-r14-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

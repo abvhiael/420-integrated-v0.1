@@ -15,7 +15,11 @@ permissions:
   contents: read
 
 jobs:
+  rum07-scope:
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07: merge qualified backend'))) }}
+    uses: ./.github/workflows/rum07-closeout-scope.yml
   public-auth:
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07: merge qualified backend'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

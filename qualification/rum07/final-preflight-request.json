@@ -1,0 +1,4 @@
+{
+  "candidate": "9d6598d25be915d437e10c586a593e14fff61e32",
+  "purpose": "Verify exact reconciled integration without repeating PR or application suites"
+}

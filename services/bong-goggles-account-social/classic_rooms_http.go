@@ -26,6 +26,7 @@ func (h *Handler) classicRoomsHTTP(ctx context.Context,w http.ResponseWriter,r *
     Format string `json:"format,omitempty"`
    }
    if strictJSON(r,&req)!=nil{deny(w,400);return}
+   if req.GameID=="rummy"&&h.Rummy==nil{deny(w,404);return}
    room,e:=h.Rooms.CreateWithFormat(ctx,viewer,req.GameID,req.Visibility,req.SeatCount,req.Format)
    if e!=nil{classicRoomError(w,e);return}
    writeJSON(w,201,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return

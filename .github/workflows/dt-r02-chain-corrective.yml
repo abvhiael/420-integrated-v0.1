@@ -1,0 +1,47 @@
+name: DT-R02 corrective cross-chain signature qualification
+on:
+  push:
+    branches: [dt-r02-authority-only]
+    paths: [dt-r02-chain-corrective.request]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cross-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08666697fe44f64e6ea3d7f2ac12556027bb3479
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /contracts/src/
+            /contracts/test/EntryPoint420.t.sol
+            /contracts/test/SmartAccountSignature420.t.sol
+            /contracts/test/RegistryIdentityNames420.t.sol
+            /contracts/test/MediaPhase1PayCompute420.t.sol
+            /scripts/doobtube/
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Run only new cross-chain signature rejection scenario
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "08666697fe44f64e6ea3d7f2ac12556027bb3479"
+          mkdir -p "$RUNNER_TEMP/dt-r02-chain"
+          python3 scripts/doobtube/isolated-contract-tests.py "$RUNNER_TEMP/dt-r02-chain-foundry"
+          cp scripts/doobtube/authority-cross-chain.t.sol "$RUNNER_TEMP/dt-r02-chain-foundry/test/"
+          cd "$RUNNER_TEMP/dt-r02-chain-foundry"
+          forge --version | tee "$RUNNER_TEMP/dt-r02-chain/toolchain.log"
+          forge test --match-contract DoobTubeCrossChainAuthorityTest --match-test 'testDoobTubeCrossChainSignedOperationDenied' -vv | tee "$RUNNER_TEMP/dt-r02-chain/forge.log"
+          grep -F "[PASS] testDoobTubeCrossChainSignedOperationDenied()" "$RUNNER_TEMP/dt-r02-chain/forge.log"
+          grep -F "1 passed; 0 failed; 0 skipped" "$RUNNER_TEMP/dt-r02-chain/forge.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r02-cross-chain-corrected
+          path: ${{ runner.temp }}/dt-r02-chain/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,50 @@
+name: DT-R05 actual edge-to-service integration
+on:
+  push:
+    branches: [dt-r05-service-only]
+    paths: [dt-r05-gateway.request]
+permissions:
+  contents: read
+jobs:
+  actual-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4c52ca91858303332de9df579dc63cfce64bde99
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /scripts/doobtube/
+            /services/420id/
+            /media/
+            /compute/worker/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Execute only affected actual gateway-to-service HTTP integration
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "4c52ca91858303332de9df579dc63cfce64bde99"
+          mkdir -p "$RUNNER_TEMP/dt-r05-gateway"
+          python scripts/doobtube/dt-r05-gateway-test.py 2>&1 | tee "$RUNNER_TEMP/dt-r05-gateway/gateway.log"
+          grep -F -- '--- PASS: TestDoobTubeActualPythonAndMedia' "$RUNNER_TEMP/dt-r05-gateway/gateway.log"
+          git diff --exit-code -- doobtube/authgateway/gateway_test.go
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r05-gateway
+          path: ${{ runner.temp }}/dt-r05-gateway/
+          if-no-files-found: error
+          retention-days: 7

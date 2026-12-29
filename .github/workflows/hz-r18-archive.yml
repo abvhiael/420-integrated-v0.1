@@ -1,4 +1,4 @@
-name: HZ-R18 permanent evidence archive and remote readback
+name: HZ-R18 corrective archive and independent readback
 on:
   push:
     branches: [qualification/hz-r18-freeze]

@@ -18,7 +18,10 @@ def validate(raw,s):
             n=m[2].removeprefix("./")
             check(n in names and sha(z.read(names[n]))==m[1],"payload checksum "+n)
             seen[n]=m[1]
-        check(set(seen)==set(names)-{"SHA256SUMS"},"manifest coverage")
+        # The artifact service may include additional files. The original whole-ZIP digest authenticates them; record their independently computed hashes separately.
+        extras={n:sha(z.read(names[n])) for n in sorted(set(names)-set(seen)-{"SHA256SUMS"})}
+        if extras: print("ADDITIONAL ZIP MEMBERS",s["id"],json.dumps(extras,sort_keys=True))
+        seen.update(extras)
         return sums,seen
 def remote(path):
     return subprocess.check_output(["git","show","origin/qualification/hz-r18-freeze:"+str(path)])

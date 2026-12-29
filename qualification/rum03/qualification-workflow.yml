@@ -1,0 +1,131 @@
+name: RUM-03 isolated JavaScript and Go authority parity
+on:
+  push:
+    branches: ['implementation/rum-03-engines']
+    paths: ['qualification/rum03/request.json']
+permissions:
+  contents: write
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages/rummy
+            docs/games/classics/rummy/v1
+            qualification/rum03
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Confirm exact source and immutable rules profile
+        run: |
+          set -euo pipefail
+          mkdir -p rum03-output
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          req=json.loads(pathlib.Path('qualification/rum03/request.json').read_text())
+          assert git('rev-parse','HEAD^')==req['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum03/request.json'
+          pathlib.Path('rum03-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum03-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy','docs/games/classics/rummy/v1','go.mod')+'\n')
+          PY
+          cmp packages/rummy/profile.json docs/games/classics/rummy/v1/profile.json
+          node --version | tee rum03-output/NODE
+          go version | tee rum03-output/GO
+      - name: JavaScript production engine and shared full-state traces
+        env:
+          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum03-output/parity.json
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/engine.test.mjs | tee rum03-output/javascript.tap
+      - name: Go authority, frozen fixtures, race detector and exact parity
+        env:
+          RUMMY_PARITY_OUTPUT: ${{ github.workspace }}/rum03-output/parity.json
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./packages/rummy | tee rum03-output/go.log
+      - name: Classify prospective pull request and main push triggers
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import subprocess,pathlib,re,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          paths=set(git('ls-files','packages/rummy').splitlines())
+          paths.update(['docs/games/classics/RUM-03-ENGINES.md','docs/BONG-GOGGLES-ROADMAP.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md','qualification/rum03/FINAL.json','qualification/rum03/receipts/SHA256SUMS'])
+          def match(p,v):
+              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,v) is not None
+          def selected(p,v):
+              state=False
+              for f in p:
+                  if match(f,v):state=not f.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict):return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+              if 'branches' in c and not selected(c['branches'],'main'):return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in c and 'branches' not in c:return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+              return True
+          report=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.load(path.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict):continue
+              events=d.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              if not isinstance(events,dict):continue
+              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if triggered:report.append({'path':str(path),'events':triggered})
+          pathlib.Path('rum03-output/PR-TRIGGERS.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Seal actual qualification logs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum03-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum03-engine-parity
+          path: rum03-output/
+          retention-days: 30
+      - name: Permanently retain successful exact-source evidence and verify readback
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -q '# fail 0' rum03-output/javascript.tap
+          grep -q 'all state/projection/receipt digests matched' rum03-output/go.log
+          mkdir -p qualification/rum03/receipts
+          cp rum03-output/* qualification/rum03/receipts/
+          (cd qualification/rum03/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum03/receipts/
+          git commit -m 'RUM-03: retain exact engine parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-03-engines
+          git fetch --depth=1 origin refs/heads/implementation/rum-03-engines
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum03/receipts && sha256sum -c SHA256SUMS)

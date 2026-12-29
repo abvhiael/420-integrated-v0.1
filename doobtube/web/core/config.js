@@ -25,6 +25,11 @@ export function validateRuntimeConfig(config){
   for(const key of ['doobtube','media','search','notifications']){
     if(!nullableURL(config.services?.[key]?.baseUrl))throw Error('invalid '+key+' service URL');
   }
+  if(config.execution?.accountGateway===true){
+    const origin='https://doobtube.420integrated.org';
+    if(config.services?.doobtube?.baseUrl!==origin||
+       ![null,origin+'/native/media'].includes(config.services?.media?.baseUrl))throw Error('Untrusted account gateway origin');
+  }
   const raw=JSON.stringify(config);
   if(/privateKey|seedPhrase|mnemonic|apiKey|authorizationToken|password|rawSecret/i.test(raw))throw Error('secret-like runtime field forbidden');
   return structuredClone(config);

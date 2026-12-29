@@ -1,0 +1,2007 @@
+{
+  "milestone": "GFX-05.05",
+  "status": "local candidate assembly, formal closure blocked",
+  "sourceMain": "9dc42afd450515efc0db2780d92ebfe781f3567c",
+  "originalRepositoryInventory": {
+    "expressive": 42,
+    "neutral": 6,
+    "exactMatches": 48
+  },
+  "candidateCounts": {
+    "changedExpressive": 21,
+    "unchangedExpressive": 21,
+    "canonicalNeutrals": 6,
+    "masters": 6,
+    "pixelExactMasterCells": 48
+  },
+  "records": [
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-celebrating.png",
+      "currentRepositoryGitBlob": "dcc67cb63ff6233baff385edbf0988809cfddd96",
+      "candidateGitBlob": "dcc67cb63ff6233baff385edbf0988809cfddd96",
+      "sha256": "8fce2140c0e29c4d28bd86b3d69b5c1e15e7884f69960bf0391b1541e6fa239d",
+      "bytes": 289896,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        59,
+        39,
+        372,
+        552
+      ],
+      "transparentPixels": 157896,
+      "opaquePixels": 0,
+      "intermediatePixels": 90936,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          106.0,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-disappointed.png",
+      "currentRepositoryGitBlob": "a51948fd407804e23e8bc0dd6fafaeffbce88f34",
+      "candidateGitBlob": "a51948fd407804e23e8bc0dd6fafaeffbce88f34",
+      "sha256": "ff3ff5a00bf97fa76ef78422888b2ffd5c8da27c02a0fba0f196b2250ddb6562",
+      "bytes": 219283,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        73,
+        46,
+        359,
+        552
+      ],
+      "transparentPixels": 178584,
+      "opaquePixels": 0,
+      "intermediatePixels": 70248,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          201.5,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-working.png",
+      "currentRepositoryGitBlob": "fffbc8a8c7871bf6704d3a9baf85bedf42e6ce5b",
+      "candidateGitBlob": "fffbc8a8c7871bf6704d3a9baf85bedf42e6ce5b",
+      "sha256": "f040b02afac8b2ce7c60b7ae1399078a0bc19390fadb6f69eb89f5032afbf016",
+      "bytes": 252509,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        61,
+        42,
+        370,
+        552
+      ],
+      "transparentPixels": 169430,
+      "opaquePixels": 0,
+      "intermediatePixels": 79402,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          109.5,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-relaxing.png",
+      "currentRepositoryGitBlob": "644252903321c7c8d5677da561d494d6c641b3ac",
+      "candidateGitBlob": "644252903321c7c8d5677da561d494d6c641b3ac",
+      "sha256": "3fd7b5a9fc83e2fd3d24989189555f3f72cc9bdfcfb0cc59a1539e0cd8b10f70",
+      "bytes": 273897,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        34,
+        172,
+        398,
+        552
+      ],
+      "transparentPixels": 158827,
+      "opaquePixels": 0,
+      "intermediatePixels": 90005,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          245.0,
+          549
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-surprised.png",
+      "currentRepositoryGitBlob": "741d3bd951be287fb1d82119562a6c584804dd05",
+      "candidateGitBlob": "741d3bd951be287fb1d82119562a6c584804dd05",
+      "sha256": "ed4972d97aa0b197fcff7803c1df405e51892655ce1b9bab433d5387dcd8995b",
+      "bytes": 284014,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        41,
+        47,
+        391,
+        552
+      ],
+      "transparentPixels": 160025,
+      "opaquePixels": 0,
+      "intermediatePixels": 88807,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          106.5,
+          548
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-contemplating.png",
+      "currentRepositoryGitBlob": "1fae6f4f0187e6bb9bfd397aa9c2329563c6e8f6",
+      "candidateGitBlob": "1fae6f4f0187e6bb9bfd397aa9c2329563c6e8f6",
+      "sha256": "2a11046d90a77b93ed91ed401b09c4ec8cf15f53d72a622ef810b9531b829cc9",
+      "bytes": 230308,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        81,
+        41,
+        350,
+        552
+      ],
+      "transparentPixels": 176207,
+      "opaquePixels": 0,
+      "intermediatePixels": 72625,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          155.0,
+          547
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-affectionate.png",
+      "currentRepositoryGitBlob": "b673736f3f19013e4f1d224068457126f2454b37",
+      "candidateGitBlob": "b673736f3f19013e4f1d224068457126f2454b37",
+      "sha256": "964aa1a863634e2168eca325daee68c534d10552d3d1b70a8277638276dc6f14",
+      "bytes": 276892,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        29,
+        42,
+        402,
+        552
+      ],
+      "transparentPixels": 162002,
+      "opaquePixels": 0,
+      "intermediatePixels": 86830,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          69.0,
+          547
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "germination",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-neutral.png",
+      "currentRepositoryGitBlob": "c8090dd459e1ab59f32fa92ebf6f1196f93aa120",
+      "candidateGitBlob": "c8090dd459e1ab59f32fa92ebf6f1196f93aa120",
+      "sha256": "099481398c2ae4faa5d72c200caf8781c0f39886149c411533eaaf79e3d1c997",
+      "bytes": 177664,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        87,
+        134,
+        344,
+        552
+      ],
+      "transparentPixels": 190809,
+      "opaquePixels": 52654,
+      "intermediatePixels": 5369,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          250.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-celebrating.png",
+      "currentRepositoryGitBlob": "f695447019a6141a597483b61df16fcafce21b19",
+      "candidateGitBlob": "69d8a4714c5f7ce16cfc538152ed2a204fe4d5cd",
+      "sha256": "abe047b10ed5f26e7dfe22a1ba74ed907a02db22b63272982a2b2feb17222d74",
+      "bytes": 305902,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        57,
+        36,
+        375,
+        552
+      ],
+      "transparentPixels": 150020,
+      "opaquePixels": 77623,
+      "intermediatePixels": 21189,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          117.5,
+          549
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-disappointed.png",
+      "currentRepositoryGitBlob": "8ccfaa0d97bb46ea1a4479905ca0698b2b0ac847",
+      "candidateGitBlob": "13cedc8ff2cc81293feb972b07be5da7b9e483ae",
+      "sha256": "f44ee510db4cff9e4c1ec3d71e51d9917245f158d00bcbd16e0635e875077dab",
+      "bytes": 233034,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        71,
+        45,
+        360,
+        552
+      ],
+      "transparentPixels": 173242,
+      "opaquePixels": 63075,
+      "intermediatePixels": 12515,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          199.0,
+          547
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-working.png",
+      "currentRepositoryGitBlob": "29a58889a945662fb162e58bad150c563b0b1e66",
+      "candidateGitBlob": "fbee0b021bf1655ad245eee38433eb1d9f8ea8dc",
+      "sha256": "cef5fc15374a8933b62255390ed9ca294b5004f4ee2b5e42facede2c1f7617c7",
+      "bytes": 269388,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        58,
+        40,
+        373,
+        552
+      ],
+      "transparentPixels": 162174,
+      "opaquePixels": 69514,
+      "intermediatePixels": 17144,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          99.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-relaxing.png",
+      "currentRepositoryGitBlob": "5fd296bbe3630937e8dbec58546e06cd1a18dd98",
+      "candidateGitBlob": "8ff33a4a5e7479388f29886a0546b5334dddfca7",
+      "sha256": "36c7aa66061478f0210004dd9f4792eb8336e89e6b1319d864d926070fda1686",
+      "bytes": 296703,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        20,
+        157,
+        412,
+        552
+      ],
+      "transparentPixels": 149625,
+      "opaquePixels": 86362,
+      "intermediatePixels": 12845,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          180.5,
+          550
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-surprised.png",
+      "currentRepositoryGitBlob": "1fc67748a755d7607cc3f446f850c865e8d4bdec",
+      "candidateGitBlob": "610070504e41c8424d36ae4584e1b181924926c3",
+      "sha256": "d2079d99cb312baea1d3a74dd9b56fcefece7dfd983870eee5d7a95977cd21dd",
+      "bytes": 304848,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        38,
+        41,
+        393,
+        552
+      ],
+      "transparentPixels": 151102,
+      "opaquePixels": 74686,
+      "intermediatePixels": 23044,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          116.5,
+          549
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-contemplating.png",
+      "currentRepositoryGitBlob": "3d31d1d8c21eef8e15251c17e32e22b1bdcebf4e",
+      "candidateGitBlob": "d210d78214d4411543e21653123ce7637fadff03",
+      "sha256": "3d2500a9dc9fd1d27efefb411c97fcf502712ba436016fcf683319e707887a95",
+      "bytes": 247845,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        79,
+        36,
+        353,
+        552
+      ],
+      "transparentPixels": 168828,
+      "opaquePixels": 64284,
+      "intermediatePixels": 15720,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          226.5,
+          548
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-affectionate.png",
+      "currentRepositoryGitBlob": "6caf7b776fd9fbe9322f27209c4fc5f6960dc2ee",
+      "candidateGitBlob": "353ffc6619448c21cbfd034e5daf5e60a8b40d99",
+      "sha256": "9d77e1f875b9feec91c2c4004526cd1c0c008b0795b38e909c05e5e69c4f5ecd",
+      "bytes": 307703,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        29,
+        36,
+        403,
+        552
+      ],
+      "transparentPixels": 150013,
+      "opaquePixels": 75009,
+      "intermediatePixels": 23810,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          182.0,
+          548
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-neutral.png",
+      "currentRepositoryGitBlob": "87e369a2b8d076850495b7d1991b24138b9ef1d8",
+      "candidateGitBlob": "87e369a2b8d076850495b7d1991b24138b9ef1d8",
+      "sha256": "41e6cd86a579dc42a8a3e0c5c2c7ddd25f849b0bb467a1751408e18cce77f60c",
+      "bytes": 187676,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        88,
+        134,
+        344,
+        552
+      ],
+      "transparentPixels": 188262,
+      "opaquePixels": 54958,
+      "intermediatePixels": 5612,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          176.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-celebrating.png",
+      "currentRepositoryGitBlob": "cde5154fb3b5fe552a2a5fa13889c97671138dbc",
+      "candidateGitBlob": "40ac6b89746fd0ac8ec90d06cd973ca9efe48643",
+      "sha256": "f63ecd1afc7532642a5f07bcf769f020cbd7c065ce9858668a9119dfecd89629",
+      "bytes": 330273,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        47,
+        40,
+        384,
+        552
+      ],
+      "transparentPixels": 140245,
+      "opaquePixels": 0,
+      "intermediatePixels": 108587,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          110.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-disappointed.png",
+      "currentRepositoryGitBlob": "766e9d9689f95fddf74707330a147824857d5fb5",
+      "candidateGitBlob": "d89dc0effcc31043fd72b72ff3025464df4bf4cd",
+      "sha256": "458f125453efc51c3f93052db458b908302e5209b14b6efccd5ed5af86f80a95",
+      "bytes": 258540,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        63,
+        37,
+        368,
+        552
+      ],
+      "transparentPixels": 163694,
+      "opaquePixels": 0,
+      "intermediatePixels": 85138,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          215.0,
+          547
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-working.png",
+      "currentRepositoryGitBlob": "d9d5d316f5fd36e65be398d3ff8e36546cc76c3e",
+      "candidateGitBlob": "0b2415d76f9a5ec509e07034c8749863096ccc46",
+      "sha256": "08f7d7aedec9e032c4b417810dcbdbc77449884a56e5f46c60dc7d59ade96527",
+      "bytes": 295496,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        51,
+        40,
+        380,
+        552
+      ],
+      "transparentPixels": 152013,
+      "opaquePixels": 0,
+      "intermediatePixels": 96819,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          108.5,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-relaxing.png",
+      "currentRepositoryGitBlob": "3dade5f585f7067e4673c003715723ccd512a372",
+      "candidateGitBlob": "1673f670b3f0c92dbf49d0d83224c80ecc9b2696",
+      "sha256": "9fde5aaefd32345f78db0d63ea5ae084570edee01ab05fada5bc56e82494fa44",
+      "bytes": 318653,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        23,
+        148,
+        409,
+        552
+      ],
+      "transparentPixels": 140157,
+      "opaquePixels": 0,
+      "intermediatePixels": 108675,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          201.5,
+          548
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-surprised.png",
+      "currentRepositoryGitBlob": "22f88f2f5c402409c6ac85d2597e7d93bd4333f8",
+      "candidateGitBlob": "e8ac39e9a375e5f8c7a72f9dfc6d5c21c5a9644d",
+      "sha256": "c977dd0e8990c302450705e74eb409c576cd91fbb1c0f13934db780852928ed8",
+      "bytes": 324812,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        33,
+        40,
+        398,
+        552
+      ],
+      "transparentPixels": 143145,
+      "opaquePixels": 0,
+      "intermediatePixels": 105687,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          114.5,
+          548
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-contemplating.png",
+      "currentRepositoryGitBlob": "5d902841ceac6bf023a8b061966625ab9122aa38",
+      "candidateGitBlob": "61ff25780f1b65471d87323f2d881e06cf15e0ae",
+      "sha256": "cbd47b40deb8972602c652b049d23ce18d1f9e70c607ad21e45a5e4f15a0503e",
+      "bytes": 270181,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        70,
+        36,
+        362,
+        552
+      ],
+      "transparentPixels": 160476,
+      "opaquePixels": 0,
+      "intermediatePixels": 88356,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          147.0,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-affectionate.png",
+      "currentRepositoryGitBlob": "9fe70a725bb26a91931e05ed8c6933b89bdd5710",
+      "candidateGitBlob": "29a2c9fa7389d681f63dae7e6713559a8902a8d5",
+      "sha256": "0d5aad3ad786ae44d5dffaceaf2e5e143418512adc26ad28b22b4f5c3eb6235e",
+      "bytes": 318755,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        26,
+        37,
+        405,
+        552
+      ],
+      "transparentPixels": 144606,
+      "opaquePixels": 0,
+      "intermediatePixels": 104226,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          90.5,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-neutral.png",
+      "currentRepositoryGitBlob": "adcfb4d6c78c7770c9076ba4a8794efa2fd8f730",
+      "candidateGitBlob": "adcfb4d6c78c7770c9076ba4a8794efa2fd8f730",
+      "sha256": "4a4af2ae90ecd2d854e6d1c75908cc5df8cbf243b11e9ac97e2b5e04682f207c",
+      "bytes": 196078,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        81,
+        134,
+        350,
+        552
+      ],
+      "transparentPixels": 185636,
+      "opaquePixels": 57649,
+      "intermediatePixels": 5547,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          179.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-celebrating.png",
+      "currentRepositoryGitBlob": "07c9439296902b7736cb22aa8d309313c92f77d7",
+      "candidateGitBlob": "7b7aab95d372665e9549dbc679523989008a0945",
+      "sha256": "5a0e3affeba005d4c0dc47d8b0a05ad230673b6986d79dcd9123051cf8c08a45",
+      "bytes": 361902,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        36,
+        31,
+        395,
+        552
+      ],
+      "transparentPixels": 130029,
+      "opaquePixels": 110371,
+      "intermediatePixels": 8432,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          107.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-disappointed.png",
+      "currentRepositoryGitBlob": "279e970ed5f92d926e16e5aa4432d9daf6a7cffc",
+      "candidateGitBlob": "fc1459f818ae68e8042f19874eb7e371c3e2b233",
+      "sha256": "d5baa846632354694d79fa8d98ef5d2aa51d96ed2b147a4e530942d618bf0e6d",
+      "bytes": 299153,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        53,
+        35,
+        379,
+        552
+      ],
+      "transparentPixels": 149708,
+      "opaquePixels": 94234,
+      "intermediatePixels": 4890,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          215.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-working.png",
+      "currentRepositoryGitBlob": "d26059bfb577130f6c4cb7317d4fb5415b34fd7a",
+      "candidateGitBlob": "9cb47f282c24637480603f8aa12b1f28d1ff0bcb",
+      "sha256": "21f13aa3d82157e936c9359a72ce10e9ec859dfe0bf2d675b861f3be9579801f",
+      "bytes": 336959,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        44,
+        32,
+        387,
+        552
+      ],
+      "transparentPixels": 137536,
+      "opaquePixels": 104438,
+      "intermediatePixels": 6858,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          226.5,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-relaxing.png",
+      "currentRepositoryGitBlob": "f618047bbbadc11029e55dad5a49f1339dc84164",
+      "candidateGitBlob": "ac814181c9d4c940ece7c59969885f89848b1fd5",
+      "sha256": "27294a246f3a31026a44cc9d986334b05a25bc888ac9fae7b2daacbec8854902",
+      "bytes": 352963,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        18,
+        130,
+        414,
+        552
+      ],
+      "transparentPixels": 129961,
+      "opaquePixels": 113794,
+      "intermediatePixels": 5077,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          199.5,
+          551
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-surprised.png",
+      "currentRepositoryGitBlob": "52f9346d19608ce67e73ccde5c72e6c2b495230d",
+      "candidateGitBlob": "10ed045791aee0abb08c1ab3890acc8230cffd20",
+      "sha256": "b908540fb1ba45521c126d9ad0aa750e07a696012aa2f907cf7762302a7de5c9",
+      "bytes": 339409,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        28,
+        42,
+        404,
+        552
+      ],
+      "transparentPixels": 137815,
+      "opaquePixels": 103623,
+      "intermediatePixels": 7394,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          109.0,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-contemplating.png",
+      "currentRepositoryGitBlob": "bb298e61643fb06d6dcd1d93390b6cdd56ef59ce",
+      "candidateGitBlob": "6641ee7173d7793827604f25aea2bd0dca7e646c",
+      "sha256": "ff6fbc195621f730e9326431caa4585c502717a7ef1a9eb2db188cf732e7285e",
+      "bytes": 296425,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        58,
+        38,
+        373,
+        552
+      ],
+      "transparentPixels": 150976,
+      "opaquePixels": 91517,
+      "intermediatePixels": 6339,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          232.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-affectionate.png",
+      "currentRepositoryGitBlob": "8825398cb351d9f9f2d93639fd37b53361906c50",
+      "candidateGitBlob": "cfd17f01a549e4a245b19bb93bd51f75240d7124",
+      "sha256": "d1d4bc57960d48c7b2c95070c745fd3902b8d74d19f5b0edd412bfb8a3e698aa",
+      "bytes": 353864,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        13,
+        36,
+        419,
+        552
+      ],
+      "transparentPixels": 131870,
+      "opaquePixels": 108325,
+      "intermediatePixels": 8637,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": true,
+      "contactProxy": {
+        "point": [
+          190.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "flowering",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-neutral.png",
+      "currentRepositoryGitBlob": "26c6f3a20137738ad1249237bea14300cd8eb7a1",
+      "candidateGitBlob": "26c6f3a20137738ad1249237bea14300cd8eb7a1",
+      "sha256": "e9b70e9e40d165fd8a411b2c8a7f6388dff5af1c0d1126dc6fe4a36edaf1caff",
+      "bytes": 200964,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        86,
+        134,
+        345,
+        552
+      ],
+      "transparentPixels": 185020,
+      "opaquePixels": 58011,
+      "intermediatePixels": 5801,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          250.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-celebrating.png",
+      "currentRepositoryGitBlob": "2ab9d6f9f96b48f82f121a6d3faae8caebadd209",
+      "candidateGitBlob": "2ab9d6f9f96b48f82f121a6d3faae8caebadd209",
+      "sha256": "cef38b8938574e408fe2ff3948c6974ed81163d485a5c336801b0730ef73b73a",
+      "bytes": 365939,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        41,
+        38,
+        390,
+        552
+      ],
+      "transparentPixels": 133861,
+      "opaquePixels": 0,
+      "intermediatePixels": 114971,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          223.0,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-disappointed.png",
+      "currentRepositoryGitBlob": "3cdc88d83c111869200398a63e53d8f909d898c2",
+      "candidateGitBlob": "3cdc88d83c111869200398a63e53d8f909d898c2",
+      "sha256": "10624043dad8db583b1655a82bed5a4590d4e4633d391cf36e8415fd876297a5",
+      "bytes": 285359,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        62,
+        35,
+        369,
+        552
+      ],
+      "transparentPixels": 158595,
+      "opaquePixels": 0,
+      "intermediatePixels": 90237,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          206.5,
+          549
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-working.png",
+      "currentRepositoryGitBlob": "8b0db499ccd0f527b744d3b2b0f6c503403d0d3c",
+      "candidateGitBlob": "8b0db499ccd0f527b744d3b2b0f6c503403d0d3c",
+      "sha256": "74750d5dd49c9cfac8d9f224c5679f121d45f3e3b27ba06d841deb7a2fba8af9",
+      "bytes": 329132,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        48,
+        38,
+        383,
+        552
+      ],
+      "transparentPixels": 144168,
+      "opaquePixels": 0,
+      "intermediatePixels": 104664,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          220.0,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-relaxing.png",
+      "currentRepositoryGitBlob": "41b9eda3e82b5a33e5c6a8856c0b6947a70d958a",
+      "candidateGitBlob": "41b9eda3e82b5a33e5c6a8856c0b6947a70d958a",
+      "sha256": "24dc988da34757f8683c632bc5295e53d9c634eef88a0743561b7a9cce92ad1c",
+      "bytes": 345518,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        16,
+        143,
+        416,
+        552
+      ],
+      "transparentPixels": 137677,
+      "opaquePixels": 0,
+      "intermediatePixels": 111155,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          252.0,
+          550
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-surprised.png",
+      "currentRepositoryGitBlob": "f1dc9a7f59ed3a44ed9e33122985579ed1076fc6",
+      "candidateGitBlob": "f1dc9a7f59ed3a44ed9e33122985579ed1076fc6",
+      "sha256": "bd03857e142a25a7ff41c94c4f8c8c05ff9ed11ec94cbf75b57a2066a73fe55f",
+      "bytes": 350175,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        28,
+        39,
+        404,
+        552
+      ],
+      "transparentPixels": 138886,
+      "opaquePixels": 0,
+      "intermediatePixels": 109946,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          106.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-contemplating.png",
+      "currentRepositoryGitBlob": "37bfa4a802c3f30727f8f97a9817c5bc95757a1a",
+      "candidateGitBlob": "37bfa4a802c3f30727f8f97a9817c5bc95757a1a",
+      "sha256": "c2f9f86c769d38bd55703d6483854548e279828400035dbdd0cb75d1ed8c7520",
+      "bytes": 293316,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        65,
+        35,
+        367,
+        552
+      ],
+      "transparentPixels": 156132,
+      "opaquePixels": 0,
+      "intermediatePixels": 92700,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          234.0,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-affectionate.png",
+      "currentRepositoryGitBlob": "0241e5b141ea4319b1a2265b8583108ddcc96667",
+      "candidateGitBlob": "0241e5b141ea4319b1a2265b8583108ddcc96667",
+      "sha256": "03ef7a0bf60551138a243c5375f40793f74e83260b4f477fc397b9f49829eebf",
+      "bytes": 353991,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        14,
+        38,
+        418,
+        552
+      ],
+      "transparentPixels": 137366,
+      "opaquePixels": 0,
+      "intermediatePixels": 111466,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          188.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "ripening",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-neutral.png",
+      "currentRepositoryGitBlob": "7e69bcffce3b0f351bbc6e4ff7d1054eef0ccb11",
+      "candidateGitBlob": "7e69bcffce3b0f351bbc6e4ff7d1054eef0ccb11",
+      "sha256": "a6edf41ed2394fcac14ae89986cae2103d65eb23aecdea6cf4ac2b92e263b29c",
+      "bytes": 202827,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        87,
+        134,
+        345,
+        552
+      ],
+      "transparentPixels": 185068,
+      "opaquePixels": 57907,
+      "intermediatePixels": 5857,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          244.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-celebrating.png",
+      "currentRepositoryGitBlob": "961bee563798734c3ecdec3baa3f2bb3e5efe5ac",
+      "candidateGitBlob": "961bee563798734c3ecdec3baa3f2bb3e5efe5ac",
+      "sha256": "6ee72aa7ca70d082ecdbe5a0e705d7aab87c13e864bf02f70b443aaa592f8457",
+      "bytes": 375918,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        33,
+        34,
+        398,
+        552
+      ],
+      "transparentPixels": 129257,
+      "opaquePixels": 103251,
+      "intermediatePixels": 16324,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          219.0,
+          550
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-disappointed.png",
+      "currentRepositoryGitBlob": "e5aeef337a0dff0f7d065d87dbbcc2f775a742b3",
+      "candidateGitBlob": "e5aeef337a0dff0f7d065d87dbbcc2f775a742b3",
+      "sha256": "5077bb105403eb7a8308ca3aa1c54f3c4e1b8c2abfde37ba522e0ecb777679ca",
+      "bytes": 299548,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        60,
+        31,
+        372,
+        552
+      ],
+      "transparentPixels": 152726,
+      "opaquePixels": 85362,
+      "intermediatePixels": 10744,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          191.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-working.png",
+      "currentRepositoryGitBlob": "7c4e197c95107fcc0bc52106bc5de04b8d6963d7",
+      "candidateGitBlob": "7c4e197c95107fcc0bc52106bc5de04b8d6963d7",
+      "sha256": "e8cac1aceb4b83a9f71b09c3b6cfb61af482884e1e8748afa70b5bab430982e5",
+      "bytes": 353735,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        39,
+        35,
+        392,
+        552
+      ],
+      "transparentPixels": 135223,
+      "opaquePixels": 99625,
+      "intermediatePixels": 13984,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          222.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-relaxing.png",
+      "currentRepositoryGitBlob": "f21dfa2bc18419effb856849ae71593e8c46e6ef",
+      "candidateGitBlob": "f21dfa2bc18419effb856849ae71593e8c46e6ef",
+      "sha256": "274679dcb4e2dee46ff88d169500175c9974ff0c4903d81328a4e519168845e2",
+      "bytes": 364302,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        9,
+        135,
+        422,
+        552
+      ],
+      "transparentPixels": 129428,
+      "opaquePixels": 108552,
+      "intermediatePixels": 10852,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          202.0,
+          552
+        ],
+        "kind": "seated lower silhouette proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-surprised.png",
+      "currentRepositoryGitBlob": "1d95854e82ada1ee41c49cc9e619dc3e01a586e2",
+      "candidateGitBlob": "1d95854e82ada1ee41c49cc9e619dc3e01a586e2",
+      "sha256": "6aeea1a2e316ae82ff5e6050242a8a8f7e18057c436f8a419c56e60130ab3774",
+      "bytes": 356034,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        24,
+        39,
+        408,
+        552
+      ],
+      "transparentPixels": 136298,
+      "opaquePixels": 95579,
+      "intermediatePixels": 16955,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          100.5,
+          551
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-contemplating.png",
+      "currentRepositoryGitBlob": "015becdd47d6c78831f7aac44b8ef66b368a3ccc",
+      "candidateGitBlob": "015becdd47d6c78831f7aac44b8ef66b368a3ccc",
+      "sha256": "7d19e69d9b0f447c318bef451f791526d78f0e2a6350e6e12d5daf32abd99255",
+      "bytes": 303713,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        61,
+        37,
+        371,
+        552
+      ],
+      "transparentPixels": 152071,
+      "opaquePixels": 84046,
+      "intermediatePixels": 12715,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          232.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-affectionate.png",
+      "currentRepositoryGitBlob": "6807206d732e8ea62c36c288b3e70e3a39e83923",
+      "candidateGitBlob": "6807206d732e8ea62c36c288b3e70e3a39e83923",
+      "sha256": "91b6f572f87e4ab49355a74f08b0b94df1bc27e509d7fd8dd6f2862111eb557f",
+      "bytes": 369510,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        12,
+        38,
+        420,
+        552
+      ],
+      "transparentPixels": 131695,
+      "opaquePixels": 99499,
+      "intermediatePixels": 17638,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          193.5,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "candidate-only-pending-art-acceptance"
+    },
+    {
+      "stage": "harvest",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-neutral.png",
+      "currentRepositoryGitBlob": "9c884a92edd9e886aeb8ca4443254e05104ebdd0",
+      "candidateGitBlob": "9c884a92edd9e886aeb8ca4443254e05104ebdd0",
+      "sha256": "5732f6594fa8d1d128fd1bc66d39b403de04a59bd7dffbea83b10f59bb6f6325",
+      "bytes": 225717,
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC",
+      "alphaBounds": [
+        80,
+        134,
+        351,
+        552
+      ],
+      "transparentPixels": 177559,
+      "opaquePixels": 65423,
+      "intermediatePixels": 5850,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "changed": false,
+      "contactProxy": {
+        "point": [
+          245.0,
+          552
+        ],
+        "kind": "ground contact proxy",
+        "method": "midpoint of alpha>=128 extent in lowest five rows; visual/anatomical/interaction validation pending"
+      },
+      "status": "canonical-neutral-unchanged"
+    }
+  ],
+  "masters": [
+    {
+      "stage": "germination",
+      "name": "abl-contact-gfx-05-catastrophe-jack-germination-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-germination-poses.png",
+      "bytes": 2011723,
+      "sha256": "e50e77bbcbed9b13dd234a9cd03e7da7ee55b71effd0fdf01743fbe7425d9f41",
+      "gitBlob": "adde3918d7d6867a61a0a78ca1f5e2bc5bddeee0",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "dcc67cb63ff6233baff385edbf0988809cfddd96",
+        "a51948fd407804e23e8bc0dd6fafaeffbce88f34",
+        "fffbc8a8c7871bf6704d3a9baf85bedf42e6ce5b",
+        "644252903321c7c8d5677da561d494d6c641b3ac",
+        "741d3bd951be287fb1d82119562a6c584804dd05",
+        "1fae6f4f0187e6bb9bfd397aa9c2329563c6e8f6",
+        "b673736f3f19013e4f1d224068457126f2454b37",
+        "c8090dd459e1ab59f32fa92ebf6f1196f93aa120"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    },
+    {
+      "stage": "taking-root",
+      "name": "abl-contact-gfx-05-catastrophe-jack-taking-root-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-taking-root-poses.png",
+      "bytes": 2157278,
+      "sha256": "adfe9713a9f36f273567f0a96c4024005579055879d8b1cfcac916551e8af533",
+      "gitBlob": "d3c9fbf8517d3a6cbb0c8c5bd5abb93ea8b54325",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "69d8a4714c5f7ce16cfc538152ed2a204fe4d5cd",
+        "13cedc8ff2cc81293feb972b07be5da7b9e483ae",
+        "fbee0b021bf1655ad245eee38433eb1d9f8ea8dc",
+        "8ff33a4a5e7479388f29886a0546b5334dddfca7",
+        "610070504e41c8424d36ae4584e1b181924926c3",
+        "d210d78214d4411543e21653123ce7637fadff03",
+        "353ffc6619448c21cbfd034e5daf5e60a8b40d99",
+        "87e369a2b8d076850495b7d1991b24138b9ef1d8"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    },
+    {
+      "stage": "vegetative-growth",
+      "name": "abl-contact-gfx-05-catastrophe-jack-vegetative-growth-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-vegetative-growth-poses.png",
+      "bytes": 2319673,
+      "sha256": "012b6e0e4902ae79e1ecded0b14ea7a8244de0a6b085f30c2e98d8ae3fc1d801",
+      "gitBlob": "be540a595d85437a504e94053b9f755249fc7b2a",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "40ac6b89746fd0ac8ec90d06cd973ca9efe48643",
+        "d89dc0effcc31043fd72b72ff3025464df4bf4cd",
+        "0b2415d76f9a5ec509e07034c8749863096ccc46",
+        "1673f670b3f0c92dbf49d0d83224c80ecc9b2696",
+        "e8ac39e9a375e5f8c7a72f9dfc6d5c21c5a9644d",
+        "61ff25780f1b65471d87323f2d881e06cf15e0ae",
+        "29a2c9fa7389d681f63dae7e6713559a8902a8d5",
+        "adcfb4d6c78c7770c9076ba4a8794efa2fd8f730"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    },
+    {
+      "stage": "flowering",
+      "name": "abl-contact-gfx-05-catastrophe-jack-flowering-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-flowering-poses.png",
+      "bytes": 2545558,
+      "sha256": "5169b126e23125d6c66319e94a5505d1ed8e5187c9b79523177c38829b182fdd",
+      "gitBlob": "ba65ba41d22c4ad297d34af122cfddcd2d4882a2",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "7b7aab95d372665e9549dbc679523989008a0945",
+        "fc1459f818ae68e8042f19874eb7e371c3e2b233",
+        "9cb47f282c24637480603f8aa12b1f28d1ff0bcb",
+        "ac814181c9d4c940ece7c59969885f89848b1fd5",
+        "10ed045791aee0abb08c1ab3890acc8230cffd20",
+        "6641ee7173d7793827604f25aea2bd0dca7e646c",
+        "cfd17f01a549e4a245b19bb93bd51f75240d7124",
+        "26c6f3a20137738ad1249237bea14300cd8eb7a1"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    },
+    {
+      "stage": "ripening",
+      "name": "abl-contact-gfx-05-catastrophe-jack-ripening-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-ripening-poses.png",
+      "bytes": 2517489,
+      "sha256": "f7f3658c51f7ca257249924fbe62852908bfa8cbf833dca62665f75f985e2548",
+      "gitBlob": "0ea8b6b9918610a7f56f1d6c5ab93a4f6dae6428",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "2ab9d6f9f96b48f82f121a6d3faae8caebadd209",
+        "3cdc88d83c111869200398a63e53d8f909d898c2",
+        "8b0db499ccd0f527b744d3b2b0f6c503403d0d3c",
+        "41b9eda3e82b5a33e5c6a8856c0b6947a70d958a",
+        "f1dc9a7f59ed3a44ed9e33122985579ed1076fc6",
+        "37bfa4a802c3f30727f8f97a9817c5bc95757a1a",
+        "0241e5b141ea4319b1a2265b8583108ddcc96667",
+        "7e69bcffce3b0f351bbc6e4ff7d1054eef0ccb11"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    },
+    {
+      "stage": "harvest",
+      "name": "abl-contact-gfx-05-catastrophe-jack-harvest-poses.png",
+      "proposedPath": "bong-goggles/web/assets/games/a-buds-life/characters/catastrophe-jack/reference/abl-contact-gfx-05-catastrophe-jack-harvest-poses.png",
+      "bytes": 2639611,
+      "sha256": "2d0ed186964f81259b34378efd37214320b4dbc8af43c329e9c0fdcdd3bfdca0",
+      "gitBlob": "279d581bf698e6b06a9b3485225dacb0ae134e02",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "961bee563798734c3ecdec3baa3f2bb3e5efe5ac",
+        "e5aeef337a0dff0f7d065d87dbbcc2f775a742b3",
+        "7c4e197c95107fcc0bc52106bc5de04b8d6963d7",
+        "f21dfa2bc18419effb856849ae71593e8c46e6ef",
+        "1d95854e82ada1ee41c49cc9e619dc3e01a586e2",
+        "015becdd47d6c78831f7aac44b8ef66b368a3ccc",
+        "6807206d732e8ea62c36c288b3e70e3a39e83923",
+        "9c884a92edd9e886aeb8ca4443254e05104ebdd0"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only candidate; not qualified or merged"
+    }
+  ],
+  "review": {
+    "name": "abl-contact-gfx-05-catastrophe-jack-all-poses.png",
+    "bytes": 12005068,
+    "sha256": "d933f88007c87d854aef93aba84c5eb8ea3a4795393713361ae4bc2cf0edf629",
+    "gitBlob": "0a2612204edbc073135c7ae7b0525c3ed65d6e2e",
+    "dimensions": [
+      3456,
+      3736
+    ],
+    "cells": 48
+  },
+  "limitations": [
+    "Taking Root source alpha extraction corrected locally; Vegetative Growth sRGB metadata restored; Flowering corrective art generated, extracted and visually reviewed locally.",
+    "Ripening and Harvest denim repair placement/wardrobe variance needs final artistic disposition; artwork generation attempts returned non-evidentiary completion posters and were discarded.",
+    "Preliminary ground-contact proxies only; anatomical landmarks and pose-specific hand/seat anchors not validated.",
+    "Binary candidates not uploaded to GitHub; repository records and PR merge remain pending. No closure or runtime acceptance asserted."
+  ],
+  "next": "Corrective binary transfer and final art/anchor qualification; then registry reconciliation, PR merge and independent verification."
+}

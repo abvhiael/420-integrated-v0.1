@@ -7,9 +7,9 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R01 | Baseline, inventory and historical reconciliation | CLOSED — STATIC QUALIFIED, ARCHIVED AND MERGED; HISTORICAL RAW ARTIFACTS UNAVAILABLE |
 | DT-R02 | Contracts, ABIs and authority | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R03 | Native dependency and transport | CLOSED — REPOSITORY TRANSPORT QUALIFIED, ARCHIVED AND MERGED |
-| DT-R04 | 420ID, Wallet and authentication | NEXT |
-| DT-R05 | Deployable backend | NOT STARTED |
-| DT-R06 | Persistence and durable jobs | NOT STARTED |
+| DT-R04 | 420ID, Wallet and authentication | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R05 | Deployable backend | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R06 | Persistence and durable jobs | NEXT — ACTIVE MILESTONE |
 | DT-R07 | Indexing and finality | NOT STARTED |
 | DT-R08 | Storage and uploads | NOT STARTED |
 | DT-R09 | Media processing and Compute | NOT STARTED |
@@ -27,4 +27,4 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 
 DOOBTUBE-12 retains real public-testnet evidence. DOOBTUBE-13 remains Genesis/production acceptance. Do not promote local or simulated evidence to live readiness.
 
-DT-R01 integration: `70a9f7a8438f83602b0ecb571fbedc1733d789ed`. Closure recorded in the acceptance register. DT-R02 and DT-R03 integration: `920de3c5a2a76bcf6b77b34389ef595c64142cfd`. Both repository milestones are formally closed; live canonical service/issuer, deployed contract identity, session gateway and release gates remain open. DT-R04 is next.
+DT-R01 integration: `70a9f7a8438f83602b0ecb571fbedc1733d789ed`. Closure recorded in the acceptance register. DT-R02 and DT-R03 integration: `920de3c5a2a76bcf6b77b34389ef595c64142cfd`. Both repository milestones are formally closed; live canonical service/issuer, deployed contract identity, session gateway and release gates remain open. DT-R04 and DT-R05 integrated at `019ce55f27d727d35564b7febecb0c7a7c6f04a8`. Both are formally closed at repository scope, with 49 and 43 passing tests respectively; container build and Compose validation passed. Live canonical owner/issuer deployment and release gates remain open. DT-R06 is active.

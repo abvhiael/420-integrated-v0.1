@@ -18,6 +18,9 @@ import (
  "time"
 
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
+ doobtube "github.com/420integrated/420-integrated/doobtube/authgateway"
+ account "github.com/420integrated/420-integrated/services/420id"
+ "net"
  _ "github.com/lib/pq"
 )
 func required(name string)string{
@@ -76,7 +79,33 @@ func main(){
  cancel()
  port:=os.Getenv("PORT");if port==""{port="10000"}
  number,e:=strconv.Atoi(port);if e!=nil||number<1||number>65535{log.Fatal("invalid server port")}
- server:=&http.Server{Addr:":"+port,Handler:g,ReadHeaderTimeout:5*time.Second,
+ var handler http.Handler=g
+ addr:=":"+port
+ if id=="doobtube"&&os.Getenv("DOOBTUBE_AUTH_EDGE")=="enabled"{
+  chain,e:=strconv.ParseInt(required("DOOBTUBE_CHAIN_ID"),10,64);if e!=nil||chain<=0{log.Fatal("invalid DoobTube chain")}
+  network:=required("DOOBTUBE_NETWORK")
+  var contract *account.Wallet1271RPC
+  if rpc:=os.Getenv("DOOBTUBE_WALLET_RPC");rpc!=""{contract,e=account.NewWallet1271RPC(rpc,chain,nil);if e!=nil{log.Fatal("invalid Wallet RPC")}}
+  edgeKey:=secret("DOOBTUBE_EDGE_KEY")
+  if string(edgeKey)==string(secret("APP420_SESSION_KEY"))||string(edgeKey)==string(secret("APP420_CLIENT_SECRET")){log.Fatal("edge key must be independent")}
+  config:=doobtube.Config{Account:g,ChainID:chain,Network:network,BackendURL:required("DOOBTUBE_BACKEND_URL"),AssertionKey:edgeKey,TrustedTLSProxy:true}
+  if contract!=nil{config.ContractVerifier=contract}
+  if os.Getenv("DOOBTUBE_IDENTITY_DISPLAY")=="enabled"{
+   reader,e:=account.NewIdentityNamesRPC(required("DOOBTUBE_WALLET_RPC"),chain,required("DOOBTUBE_IDENTITY_ADDRESS"),required("DOOBTUBE_IDENTITY_CODE_HASH"),required("DOOBTUBE_NAMES_ADDRESS"),required("DOOBTUBE_NAMES_CODE_HASH"),nil);if e!=nil{log.Fatal("invalid Identity presentation binding")};config.IdentityReader=reader
+  }
+  edge,e:=doobtube.New(config);if e!=nil{log.Fatal("DoobTube edge rejected")}
+  handler=edge;addr="127.0.0.1:"+port
+  introspectionKey:=secret("DOOBTUBE_INTROSPECTION_KEY")
+  if string(introspectionKey)==string(secret("APP420_SESSION_KEY"))||string(introspectionKey)==string(secret("APP420_CLIENT_SECRET")){log.Fatal("introspection key must be independent")}
+  introspection,e:=edge.IntrospectionHandler(introspectionKey);if e!=nil{log.Fatal("invalid Media introspection configuration")}
+  privateAddr:=required("DOOBTUBE_INTROSPECTION_BIND")
+  host,privatePort,e:=net.SplitHostPort(privateAddr);if e!=nil||host!="127.0.0.1"||privatePort==port{log.Fatal("introspection must bind separate loopback listener")}
+  private:=&http.Server{Addr:privateAddr,Handler:introspection,ReadHeaderTimeout:5*time.Second,ReadTimeout:8*time.Second,WriteTimeout:10*time.Second,MaxHeaderBytes:8*1024}
+  cert,key:=required("DOOBTUBE_INTROSPECTION_CERT"),required("DOOBTUBE_INTROSPECTION_TLS_KEY")
+  go func(){if e=private.ListenAndServeTLS(cert,key);e!=nil&&!errors.Is(e,http.ErrServerClosed){log.Fatal("Media introspection listener failed")}}()
+  go func(){<-ctx.Done();finish,cancel:=context.WithTimeout(context.Background(),8*time.Second);defer cancel();_ =private.Shutdown(finish)}()
+ }
+ server:=&http.Server{Addr:addr,Handler:handler,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,
   MaxHeaderBytes:16*1024}
  go func(){

@@ -1,0 +1,19 @@
+# Build from repository root: docker build -f doobtube/deploy/Dockerfile .
+ARG NODE_IMAGE=node:22.14.0-bookworm-slim
+ARG PYTHON_IMAGE=python:3.12.10-slim-bookworm
+FROM ${NODE_IMAGE} AS web
+ARG SOURCE_SHA
+WORKDIR /src
+COPY doobtube/web/ doobtube/web/
+RUN test -n "$SOURCE_SHA" && GITHUB_SHA="$SOURCE_SHA" npm --prefix doobtube/web run build
+FROM ${PYTHON_IMAGE}
+ARG SOURCE_SHA
+LABEL org.opencontainers.image.revision=$SOURCE_SHA
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/* && groupadd -g 10001 doobtube && useradd -u 10001 -g 10001 -M -s /usr/sbin/nologin doobtube && mkdir -p /var/lib/doobtube && chown 10001:10001 /var/lib/doobtube
+WORKDIR /app
+COPY doobtube/ doobtube/
+COPY --from=web /src/doobtube/web/dist/ doobtube/web/dist/
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 10001:10001
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["python","-m","doobtube.ops.service","--config","/run/doobtube/service.json"]

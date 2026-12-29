@@ -44,3 +44,22 @@ DT-R02 acceptance is retained in `DT-R02-ACCEPTANCE.json`; DT-R03 acceptance is 
 - Next: DT-R04 — 420ID, Wallet and authenticated session authority.
 
 Permanent integration receipt: `qualification/doobtube-dt-r02-r03-merge-receipt.json`.
+
+## DT-R04 repository qualification — 2026-12-29
+
+Exact final source `c499e10503749e998026f75387edc52aa51942bd`. 49 distinct passing tests: 23 Python, 13 browser-unit, 13 Go; app-gateway command compiled. Actual account gateway with PostgreSQL and confidential provider fixture, separate actual central passkey-to-SSO test, EIP-191 and EIP-1271 proof, optional Identity display, and actual authenticated edge → Python HTTP → Media security boundary qualified locally. Three initial gateway passes and two corrective gateway passes retained; corrected Registry fixture and sparse checkout diagnostics retained. Six original archives independently checked against GitHub SHA-256 and Git blob identities. Acceptance: `DT-R04-ACCEPTANCE.json`; evidence: `qualification/doobtube-dt-r04/RECEIPT.json`. No unrelated tests executed. Integration pending; no live issuer, deployment, production or on-chain authority claimed.
+
+## DT-R05 repository qualification — 2026-12-29
+
+42 Python tests and one actual Go-edge → production-capable Python service → Go Media security handler integration passed. Exact runtime/build source `e86465b515a4c0ac448423c4f88aee70c72a2ada`; final source `4c52ca91858303332de9df579dc63cfce64bde99` adds isolated qualification scripts and host service unit only. Docker image built from digest-pinned Node/Python bases, non-root runtime import and web build checked, Compose definition validated. All three original ZIPs independently checked against GitHub SHA-256 and Git blob identities. See `qualification/doobtube-dt-r05/RECEIPT.json` and `DT-R05-ACCEPTANCE.json`. No new live deployment, no redundant prior qualification, no unrelated jobs observed. DT-R04 and DT-R05 remain integration pending.
+
+## DT-R04 / DT-R05 final closure — 2026-12-29
+
+- Merge: `019ce55f27d727d35564b7febecb0c7a7c6f04a8`; prior main `de5660d5f055d1a117ac7604aee1c008bc53b1df`; qualified parent `ced899f08812cefb9c5873f3a6742b593f286be1`.
+- Verified all 81 integrated paths and eight qualified subtree identities; 90 intervening paths preserved without overlap. All nine original ZIP blob identities match retained independently checked SHA-256 receipts (six DT-R04, three DT-R05). Historical failed setup attempts remain preserved and distinguished from passing qualification.
+- Retained qualification: DT-R04 49 distinct passing tests; DT-R05 43 distinct passing tests and successful container build/non-root smoke/Compose validation. Counts are per milestone, not a deduplicated aggregate. DT-R05 supersedes and qualifies its affected Python service/transport changes and actual Go edge-to-service path; DT-R04 unaffected gateway/browser/provider/Media qualification is retained.
+- Non-force two-parent merge accepted and verified on main. No protection changes, no PR, no new runtime qualification, no merge-triggered workflows observed.
+- DT-R04 and DT-R05 CLOSED at repository scope. DT-F01, F03, F14, F24 and F25 closed at repository scope. DT-F07 remains open for DT-R06; live DT-F20/F23 remain release gates. No live deployment or production readiness claimed.
+- Next active milestone: DT-R06 — Persistence and durable jobs.
+
+Permanent integration receipt: `qualification/doobtube-dt-r04-r05-merge-receipt.json`.

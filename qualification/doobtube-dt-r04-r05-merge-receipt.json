@@ -1,0 +1,196 @@
+{
+  "schema": "doobtube-dt-r04-r05-merge-receipt-v1",
+  "date": "2026-12-29",
+  "status": "CLOSED_REPOSITORY_SCOPE",
+  "merge": "019ce55f27d727d35564b7febecb0c7a7c6f04a8",
+  "merge_tree": "9a639877601ea316156059bb08667f16023725df",
+  "prior_main": "de5660d5f055d1a117ac7604aee1c008bc53b1df",
+  "qualified_branch_parent": "ced899f08812cefb9c5873f3a6742b593f286be1",
+  "merge_base": "06d009ed54363f357c007200f9819ace4d52afbb",
+  "integration": {
+    "method": "direct non-force two-parent merge with expected prior head",
+    "main_readback_verified": true,
+    "main_protected": false,
+    "ruleset_enforcement": "disabled",
+    "protections_changed": false,
+    "paths_verified": 81,
+    "intervening_paths_preserved": 90,
+    "overlap": 0,
+    "qualified_subtrees": {
+      "doobtube": "910f2ce36406d8161596ac60c75bc2a841a94e66",
+      "cmd/420id-app-gateway": "184ab4d17e23b440029fe3d9a67270549de6e813",
+      "docs/doobtube": "4889aa57f23310245a1f4de2829423a99d236ada",
+      "media/api": "7058e4f4143b6b516a89d741582121b58a032c50",
+      "qualification/doobtube-dt-r04": "05532798b156e5164b28bb197edaf08367abdd37",
+      "qualification/doobtube-dt-r05": "765a0f38b9b44691eb853f14aa74b35af87d55e3",
+      "scripts/doobtube": "ea33e76834519e3f5805958655b2aec023a93cb8",
+      "services/420id": "42706c812698d445048951ec88b75dcbfac0de46"
+    },
+    "merge_delta_matches": true,
+    "qualified_ancestor_verified": true
+  },
+  "milestones": [
+    {
+      "id": "DT-R04",
+      "status": "CLOSED_REPOSITORY_SCOPE",
+      "qualified": "c499e10503749e998026f75387edc52aa51942bd",
+      "tests": {
+        "python_distinct": 23,
+        "browser_unit_distinct": 13,
+        "go_distinct": 13,
+        "total_distinct": 49,
+        "failed_current": 0,
+        "command_compile": "PASS; no test files"
+      },
+      "runs": [
+        52573146654,
+        52573676872,
+        52574432317
+      ]
+    },
+    {
+      "id": "DT-R05",
+      "status": "CLOSED_REPOSITORY_SCOPE",
+      "qualified": "4c52ca91858303332de9df579dc63cfce64bde99",
+      "tests": {
+        "python_distinct": 42,
+        "go_actual_http": 1,
+        "total_distinct": 43,
+        "failed_current": 0,
+        "container_build": "PASS",
+        "compose_config": "PASS"
+      },
+      "runs": [
+        52636796892,
+        52637102681
+      ]
+    }
+  ],
+  "evidence": {
+    "original_zip_count": 9,
+    "merged_git_blob_identities_verified": true,
+    "prior_independent_sha256_receipts_retained": true,
+    "artifacts": [
+      {
+        "name": "application",
+        "artifact_id": 18165463328,
+        "run": 52573146654,
+        "job": 162670225049,
+        "source_sha": "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e",
+        "sha256": "30624d52b5bc066d3caaf09fb8acfcb5d4aaabd022e549e652526ab9c64d9119",
+        "git_blob": "b85fefe016a958d5c02f5011cf2745e64cd73ce1",
+        "disposition": "PASS",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/application/original.zip"
+      },
+      {
+        "name": "gateway",
+        "artifact_id": 18165014405,
+        "run": 52573146654,
+        "job": 162670225461,
+        "source_sha": "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e",
+        "sha256": "579c3b3c673f4f2cf1427ad33c5d3d3116344607c41c1b9d844ce066f6707ee7",
+        "git_blob": "4e890472a1485e746259ca7c55b5847a2bf43d70",
+        "disposition": "MIXED: three tests passed; end-to-end Registry fixture failed; later steps skipped",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/gateway/original.zip"
+      },
+      {
+        "name": "corrective-application",
+        "artifact_id": 18166803439,
+        "run": 52573676872,
+        "job": 162672077321,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "d5a799b82de6d5e024db8a92c849a6a61b61b3580885daa5f616e26b400373cd",
+        "git_blob": "7a405c3bee577cbc7dca5e7778e1b17201afda12",
+        "disposition": "PASS: new optional-profile test",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/corrective-application/original.zip"
+      },
+      {
+        "name": "corrective-gateway",
+        "artifact_id": 18168025298,
+        "run": 52573676872,
+        "job": 162672081025,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "562dc03a36cfc8057fac0c825e48ca94ab55bc2d6237514c7823891833df2d9a",
+        "git_blob": "c27a9bcb4439c9dcf54307db64b011394a4ca934",
+        "disposition": "MIXED: two targeted gateway tests passed; provider setup failed due to missing embedded assets; command/Media skipped",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/corrective-gateway/original.zip"
+      },
+      {
+        "name": "provider",
+        "artifact_id": 18167946039,
+        "run": 52574432317,
+        "job": 162674721945,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "5cc1f20757af0c0da9f02133a32e0c8b0e4b373da3825da358cd0fb81311e5bc",
+        "git_blob": "2ac489b53a940683ebbf134848a21a7b198467ba",
+        "disposition": "PASS",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/provider/original.zip"
+      },
+      {
+        "name": "media",
+        "artifact_id": 18167281747,
+        "run": 52574432317,
+        "job": 162674721265,
+        "source_sha": "c499e10503749e998026f75387edc52aa51942bd",
+        "sha256": "dde054a5f01ca7e06c799c84c57b61d3f68303484700af4ef5ea50b936386148",
+        "git_blob": "a4426a0ea93b04b6ba951dbfcc0333710f1cbead",
+        "disposition": "PASS",
+        "milestone": "DT-R04",
+        "path": "qualification/doobtube-dt-r04/media/original.zip"
+      },
+      {
+        "name": "service",
+        "artifact_id": 18191814947,
+        "run": 52636796892,
+        "job": 162888448467,
+        "source_sha": "e86465b515a4c0ac448423c4f88aee70c72a2ada",
+        "sha256": "bc511cf615c088acc34efa0de3f0e24942d4bb46aabb605d7a4f16f8bfd48424",
+        "git_blob": "e04b93c3d672b8a697ae5c944242276908928875",
+        "disposition": "PASS",
+        "milestone": "DT-R05",
+        "path": "qualification/doobtube-dt-r05/service/original.zip"
+      },
+      {
+        "name": "build",
+        "artifact_id": 18194265354,
+        "run": 52636796892,
+        "job": 162888447810,
+        "source_sha": "e86465b515a4c0ac448423c4f88aee70c72a2ada",
+        "sha256": "e335fa1ca9b28ebca2cc0dc36f58ba6b135e9cdb607c318e5ac9ed77dad03e5f",
+        "git_blob": "d071310fe74095d08fe8eb3f56d97888850b749f",
+        "disposition": "PASS",
+        "milestone": "DT-R05",
+        "path": "qualification/doobtube-dt-r05/build/original.zip"
+      },
+      {
+        "name": "gateway",
+        "artifact_id": 18191724650,
+        "run": 52637102681,
+        "job": 162889494330,
+        "source_sha": "4c52ca91858303332de9df579dc63cfce64bde99",
+        "sha256": "84c4320acf684249f1b29ca7bbcd18e23813581604b2350ab0691ff315b1aa5f",
+        "git_blob": "5f3f886d35b2382f1aff2c9b53833ab880311473",
+        "disposition": "PASS",
+        "milestone": "DT-R05",
+        "path": "qualification/doobtube-dt-r05/gateway/original.zip"
+      }
+    ]
+  },
+  "ci": {
+    "new_qualification_runs": 0,
+    "manual_dispatches": 0,
+    "merge_push_workflows_observed": [],
+    "pull_request_opened": false,
+    "prior_tests_reused": true
+  },
+  "live": {
+    "ready": false,
+    "reason": "Canonical issuer and deployed owner endpoints, ingress, operator provisioning and live on-chain/production verification remain release gates. No deployment or new protocol authority authorized. Multi-process persistence and worker coordination remain DT-R06."
+  },
+  "next": "DT-R06"
+}

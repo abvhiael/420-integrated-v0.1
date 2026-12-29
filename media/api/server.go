@@ -172,6 +172,10 @@ func (s *Server) handleGetLivestream(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, http.StatusBadRequest, CodeInvalidRequest, "id and controller are required")
 		return
 	}
+	if err := requireActorMatch(r.Context(), controller); err != nil {
+		s.fail(w, http.StatusForbidden, CodeForbidden, err.Error())
+		return
+	}
 	item, err := s.Backend.GetLivestream(r.Context(), id, controller)
 	if err != nil {
 		s.backendError(w, err)

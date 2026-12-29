@@ -1,0 +1,12 @@
+**
+!doobtube/
+!doobtube/**
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+doobtube/web/dist/
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/.env
+.git/

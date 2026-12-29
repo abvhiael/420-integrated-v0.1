@@ -24,6 +24,7 @@ import (
  "path/filepath"
  "strings"
  "sync"
+ "sync/atomic"
  "testing"
  "time"
 
@@ -100,10 +101,10 @@ func TestDoobTubeWalletProofAndIsolation(t *testing.T){
 func TestDoobTubeContractProofRechecked(t *testing.T){
  backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]bool{"ok":true})}));defer backend.Close()
  g,_:=fixture(t,backend.URL)
- magic:=true;rpc:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+ var magic atomic.Bool;magic.Store(true);rpc:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   var req struct{Method string;Params []json.RawMessage}
   _=json.NewDecoder(r.Body).Decode(&req);var out string
-  switch req.Method{case "eth_chainId":out="0x1a4";case "eth_getCode":out="0x6001600155";case "eth_call":if string(req.Params[1])!="\"finalized\""{t.Error("not finalized")};if magic{out="0x1626ba7e"+strings.Repeat("0",56)}else{out="0x"+strings.Repeat("0",64)};default:t.Error("unexpected RPC")}
+  switch req.Method{case "eth_chainId":out="0x1a4";case "eth_getCode":out="0x6001600155";case "eth_call":if string(req.Params[1])!="\"finalized\""{t.Error("not finalized")};if magic.Load(){out="0x1626ba7e"+strings.Repeat("0",56)}else{out="0x"+strings.Repeat("0",64)};default:t.Error("unexpected RPC")}
   reply(w,200,map[string]any{"jsonrpc":"2.0","id":1,"result":out})
  }));defer rpc.Close()
  v,e:=account.NewWallet1271RPC(rpc.URL,420,rpc.Client());if e!=nil{t.Fatal(e)}
@@ -112,7 +113,7 @@ func TestDoobTubeContractProofRechecked(t *testing.T){
  want(t,b.call("POST","/doobtube-auth/challenge",map[string]any{"Wallet":address,"Kind":"contract","ChainID":420},Origin,nil),200)
  want(t,b.call("POST","/doobtube-auth/verify",map[string]string{"Signature":"0x"+strings.Repeat("1",130)},Origin,nil),200)
  token:=sessionToken(t,g,b);if _,e=g.Verify(context.Background(),token);e!=nil{t.Fatal(e)}
- magic=false
+ magic.Store(false)
  if _,e=g.Verify(context.Background(),token);e==nil{t.Fatal("invalidated smart-account proof accepted")}
 }
 type ownerBackend struct{mediaapi.Backend}

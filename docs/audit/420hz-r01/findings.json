@@ -165,16 +165,20 @@
       "priority": "P0",
       "description": "Live Creative Indexer ingestion",
       "owner": "HZ-R15",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local actual Creative publication/playback and 420Indexer ingestion qualified. Live Creative Indexer ingestion remains HZ-GCA-18/HZ-TN-02/04.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r15-cross-service-archive/pr-1898/RECEIPT.json"
     },
     {
       "id": "HZ-F19",
       "priority": "P0",
       "description": "Cross-service integration",
       "owner": "HZ-R15",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Repository-local signed cross-service replacement and durable source/sink qualification; deployed external transport and live propagation remain HZ-GCA-18/HZ-TN.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r15-cross-service-archive/pr-1898/RECEIPT.json"
     },
     {
       "id": "HZ-F20",
@@ -205,10 +209,11 @@
       "priority": "P0",
       "description": "Moderation/privacy propagation",
       "owner": "HZ-R12/HZ-R15",
-      "status": "OPEN",
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
       "classification": "audit intake, not a confirmed vulnerability",
-      "disposition": "HZ-R12 repository-local current moderation/privacy projection filtering qualified; HZ-R15 external propagation and live validation remain open.",
-      "hzR12Evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r12-community-archive/pr-1891/RECEIPT.json"
+      "disposition": "HZ-R12 local moderation/privacy retained; HZ-R15 repository-local visibility withdrawal and fail-closed current checkpoint/source propagation plus recipient isolation qualified. Approved deployed moderation authority and live external propagation remain HZ-TN-02/05.",
+      "hzR12Evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r12-community-archive/pr-1891/RECEIPT.json",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r15-cross-service-archive/pr-1898/RECEIPT.json"
     },
     {
       "id": "HZ-F24",

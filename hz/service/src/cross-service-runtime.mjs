@@ -125,7 +125,16 @@ export function readCrossServiceConfig420(config,env){
  requireThat(sinks.public.credential!==sinks.notifications.credential);
  const sourceCredential=env.HZ_PROJECTION_READ_CREDENTIAL;
  requireThat(typeof sourceCredential==="string"&&/^[A-Za-z0-9_-]{43,128}$/.test(sourceCredential)&&roles.every(r=>sinks[r].credential!==sourceCredential));
- const authorized=(role,header)=>role==="public"&&typeof header==="string"&&timingSafeEqual(createHash("sha256").update(header).digest(),createHash("sha256").update("Bearer "+sourceCredential).digest());
+ const notificationCredential=env.HZ_NOTIFICATION_SOURCE_READ_CREDENTIAL,inboxCredential=sinks.notifications.readCredential;
+ requireThat([sourceCredential,notificationCredential,inboxCredential,...roles.map(r=>sinks[r].credential)].every(s=>typeof s==="string"&&/^[A-Za-z0-9_-]{43,128}$/.test(s))&&new Set([sourceCredential,notificationCredential,inboxCredential,...roles.map(r=>sinks[r].credential)]).size===5);
+ const authorized=(role,header)=>roles.includes(role)&&typeof header==="string"&&timingSafeEqual(createHash("sha256").update(header).digest(),createHash("sha256").update("Bearer "+(role==="public"?sourceCredential:notificationCredential)).digest());
+ async function readInbox(account){
+  requireThat(ref(account));
+  const url=sinks.notifications.origin+"/internal/420hz/projection/inbox?account="+encodeURIComponent(account);
+  const res=await fetch(url,{headers:{Authorization:"Bearer "+inboxCredential},redirect:"error",signal:AbortSignal.timeout(10000)});
+  if(!res.ok)fail();const raw=await res.text();requireThat(raw.length<=8*1024*1024);
+  const body=JSON.parse(raw);requireThat(body?.role==="notifications"&&Array.isArray(body.data)&&body.data.every(n=>n.account===account));return body;
+ }
  async function deliver(snapshot,role){
   const body=signCrossServiceView420(snapshot,role,privateKey),target=sinks[role];
   const res=await fetch(target.origin+"/internal/420hz/projection",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+target.credential},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(10000)});
@@ -149,5 +158,5 @@ export function readCrossServiceConfig420(config,env){
   if(canonical?.hash!==receipt.sourceCheckpoint||txBlock?.hash!==tx.blockHash||tx.status!=="0x1"||BigInt(tx.blockNumber)>BigInt(claimed.number)||BigInt(claimed.number)>BigInt(tip.number))return false;
   return indexer.verifyPrizeReceipt(receipt);
  }
- return Object.freeze({indexer,privateKey,authorized,deliver,verifyPrizeReceipt});
+ return Object.freeze({indexer,privateKey,authorized,deliver,verifyPrizeReceipt,readInbox});
 }

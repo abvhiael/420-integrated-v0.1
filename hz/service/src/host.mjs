@@ -79,7 +79,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
   let requestId=null;
   try{
    const path=req.url??"";
-   if(req.method==="GET"&&path==="/internal/420hz/projection/public"&&bindings.crossServiceRead){if(req.headers.origin||req.headers.cookie)throw failure(403,"FORBIDDEN");if(!await probe())throw failure(503,"DEPENDENCY_UNAVAILABLE");return json(res,200,await bindings.crossServiceRead("public",req.headers.authorization))}
+   if(req.method==="GET"&&/^\/internal\/420hz\/projection\/(public|notifications)$/.test(path)&&bindings.crossServiceRead){if(req.headers.origin||req.headers.cookie)throw failure(403,"FORBIDDEN");if(!await probe())throw failure(503,"DEPENDENCY_UNAVAILABLE");return json(res,200,await bindings.crossServiceRead(path.split("/").at(-1),req.headers.authorization))}
    if(req.method==="GET"&&path==="/healthz")return json(res,closing?503:200,{status:closing?"stopping":"alive"});
    if(req.method==="GET"&&path==="/readyz"){const ok=await available();return json(res,ok?200:503,{status:ok?"ready":"not_ready"})}
    if(/^\/(playback|session)\//.test(path)){

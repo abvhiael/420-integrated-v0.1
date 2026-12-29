@@ -89,7 +89,8 @@ func main() {
   c,e:=hzprojection.ConfigFromEnv("notifications",cfg.ChainID,os.Getenv);if e!=nil{log.Fatal("invalid HZ notification configuration")}
   key,e:=hex.DecodeString(os.Getenv("HZ_PROJECTION_STORAGE_KEY"));if e!=nil{log.Fatal("invalid HZ notification storage key")}
   store,e:=hzprojection.Open(ctx,dsn,c,key);if e!=nil{log.Fatal("HZ notification store unavailable")};defer store.Close()
-  mux.Handle("/internal/420hz/",store.Handler(hzprojection.HTTPCheckpoint(cfg.IndexerURL,cfg.ChainID,os.Getenv("HZ_PROJECTION_GENESIS_HASH")),nil))
+  source,e:=hzprojection.Fetch(os.Getenv("HZ_PROJECTION_SOURCE_ORIGIN"),"/internal/420hz/projection/notifications",os.Getenv("HZ_PROJECTION_SOURCE_CREDENTIAL"));if e!=nil{log.Fatal("invalid HZ notification source")}
+  mux.Handle("/internal/420hz/",store.Handler(hzprojection.HTTPCheckpoint(cfg.IndexerURL,cfg.ChainID,os.Getenv("HZ_PROJECTION_GENESIS_HASH")),source))
  }
  server := &http.Server{Addr: cfg.ListenAddr, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("420Notifications listening on %s", cfg.ListenAddr)

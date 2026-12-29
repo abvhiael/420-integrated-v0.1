@@ -183,6 +183,10 @@ export function composeProductionDomains420({config,runtime,surfaces,assertActor
     return {status:data.status??"OK",data:data.data,source:"420hz:"+domain,sourceVersion:"1",...(data.sourceCheckpoint?{sourceCheckpoint:data.sourceCheckpoint}:{})};
    },{surfaces});
    if(!response||response.source!=="420hz:"+domain||response.sourceVersion!=="1")fail(503,"DEPENDENCY_MISMATCH");
+   if(domain==="community"&&operation==="notifications"&&typeof runtime.notificationInbox==="function"){
+    const lifecycle=await runtime.notificationInbox(a);
+    return {...response,data:[...response.data,...lifecycle]};
+   }
    return response;
   };
   result[domain]=Object.freeze(out);

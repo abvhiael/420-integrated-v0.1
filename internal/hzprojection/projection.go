@@ -133,6 +133,13 @@ func(s *Store) Current(ctx context.Context)(Envelope,error){var b []byte;er:=s.d
 func authorized(r *http.Request,secret string)bool{a:=sha256.Sum256([]byte(r.Header.Get("Authorization")));b:=sha256.Sum256([]byte("Bearer "+secret));return secretRE.MatchString(secret)&&r.Header.Get("Origin")==""&&r.Header.Get("Cookie")==""&&subtle.ConstantTimeCompare(a[:],b[:])==1}
 func write(w http.ResponseWriter,status int,v any){w.Header().Set("Content-Type","application/json");w.Header().Set("Cache-Control","no-store");w.WriteHeader(status);_ =json.NewEncoder(w).Encode(v)}
 func unavailable(w http.ResponseWriter){write(w,503,map[string]string{"error":"HZ_PROJECTION_UNAVAILABLE"})}
+func(s *Store) verifiedCurrent(ctx context.Context,v VerifyCheckpoint,sourceCurrent func(context.Context)(Envelope,error))(Envelope,Snapshot,error){
+ e,er:=s.Current(ctx);if er!=nil{return Envelope{},Snapshot{},er}
+ p,er:=s.cfg.Verify(e,time.Now());if er!=nil||v(ctx,p.Checkpoint)!=nil||sourceCurrent==nil{return Envelope{},Snapshot{},errUnavailable}
+ fresh,er:=sourceCurrent(ctx);if er!=nil{return Envelope{},Snapshot{},er}
+ f,er:=s.cfg.Verify(fresh,time.Now());if er!=nil||f.Sequence!=p.Sequence||f.Commitment!=p.Commitment||!bytes.Equal(f.Data,p.Data){return Envelope{},Snapshot{},errUnavailable}
+ return fresh,f,nil
+}
 func(s *Store) Handler(v VerifyCheckpoint,sourceCurrent func(context.Context)(Envelope,error))http.Handler{
  mux:=http.NewServeMux()
  mux.HandleFunc("POST /internal/420hz/projection",func(w http.ResponseWriter,r *http.Request){
@@ -142,9 +149,17 @@ func(s *Store) Handler(v VerifyCheckpoint,sourceCurrent func(context.Context)(En
  })
  if s.cfg.Role=="public"{mux.HandleFunc("GET /internal/420hz/projection/public",func(w http.ResponseWriter,r *http.Request){
   if !authorized(r,s.cfg.ReadCredential){w.WriteHeader(403);return}
-  e,er:=s.Current(r.Context());if er!=nil{unavailable(w);return};p,er:=s.cfg.Verify(e,time.Now());if er!=nil||v(r.Context(),p.Checkpoint)!=nil||sourceCurrent==nil{unavailable(w);return}
-  fresh,er:=sourceCurrent(r.Context());if er!=nil{unavailable(w);return};f,er:=s.cfg.Verify(fresh,time.Now());if er!=nil||f.Sequence!=p.Sequence||f.Commitment!=p.Commitment||!bytes.Equal(f.Data,p.Data){unavailable(w);return};write(w,200,fresh)
- })}
+  fresh,_,er:=s.verifiedCurrent(r.Context(),v,sourceCurrent);if er!=nil{unavailable(w);return};write(w,200,fresh)
+ })}else{
+  mux.HandleFunc("GET /internal/420hz/projection/inbox",func(w http.ResponseWriter,r *http.Request){
+   if !authorized(r,s.cfg.ReadCredential){w.WriteHeader(403);return}
+   account:=r.URL.Query().Get("account");if !refRE.MatchString(account)||len(r.URL.Query())!=1{w.WriteHeader(400);return}
+   _,p,er:=s.verifiedCurrent(r.Context(),v,sourceCurrent);if er!=nil{unavailable(w);return}
+   var raw []json.RawMessage;if json.Unmarshal(p.Data,&raw)!=nil{unavailable(w);return}
+   out:=make([]json.RawMessage,0);for _,n:=range raw{var v notice;if json.Unmarshal(n,&v)!=nil{unavailable(w);return};if v.Account==account{out=append(out,n)}}
+   write(w,200,map[string]any{"role":p.Role,"sequence":p.Sequence,"snapshotCommitment":p.Commitment,"data":out})
+  })
+ }
  return mux
 }
 func Fetch(origin,path,credential string)(func(context.Context)(Envelope,error),error){

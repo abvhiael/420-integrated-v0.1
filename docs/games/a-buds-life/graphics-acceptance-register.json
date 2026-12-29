@@ -1356,10 +1356,12 @@
       "archiveRefs": [
         "qualification/abl-gfx05-01/standard-validation.json",
         "qualification/abl-gfx05-01/merge-and-closure.json",
-        "qualification/abl-gfx05-02/template-qualification.json"
+        "qualification/abl-gfx05-02/template-qualification.json",
+        "qualification/abl-gfx05-02/merge-and-closure.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx05-01/merge-and-closure.json"
+        "qualification/abl-gfx05-01/merge-and-closure.json",
+        "qualification/abl-gfx05-02/merge-and-closure.json"
       ],
       "pullRequest": null,
       "mergeCommit": null,
@@ -1367,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.02 integration readback pending; 504 new standard poses, expression studies, applicable props and composition qualification remain outstanding."
+        "GFX-05.03 Racket Raccoon: seven new poses in each of six stages; 504 additional standard poses overall, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1392,7 +1394,7 @@
         {
           "id": "GFX-05.02",
           "title": "Canonical ageing artwork reconciliation and pose templates",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "deliverableRefs": [
             "docs/games/a-buds-life/pose-reference-registry.json",
             "docs/games/a-buds-life/pose-master-template.svg",
@@ -1402,8 +1404,19 @@
             "docs/games/a-buds-life/pose-production-templates.md"
           ],
           "evidenceRefs": [
-            "qualification/abl-gfx05-02/template-qualification.json"
-          ]
+            "qualification/abl-gfx05-02/template-qualification.json",
+            "qualification/abl-gfx05-02/merge-and-closure.json"
+          ],
+          "closedAt": "2026-12-28",
+          "qualifiedSourceCommit": "daf84b867294f9af63b1db960c6202b4277a30b2",
+          "pullRequest": 1895,
+          "mergeCommit": "03ea2ee9154a8912c03d848c9ff729a5389164ba",
+          "closureReceipt": "qualification/abl-gfx05-02/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.03",
+          "title": "Racket Raccoon — 42 additional standard poses",
+          "status": "planned-ready"
         }
       ]
     },
@@ -5249,6 +5262,16 @@
       "pullRequest": 1894,
       "mergeCommit": "f05168b4ff3a38f9801dde4c4243a594744e5735",
       "closureReceipt": "qualification/abl-gfx05-01/merge-and-closure.json"
+    },
+    "gfx0502": {
+      "status": "closed",
+      "registry": "docs/games/a-buds-life/pose-reference-registry.json",
+      "guide": "docs/games/a-buds-life/pose-production-templates.md",
+      "validation": "qualification/abl-gfx05-02/template-qualification.json",
+      "qualifiedSourceCommit": "daf84b867294f9af63b1db960c6202b4277a30b2",
+      "pullRequest": 1895,
+      "mergeCommit": "03ea2ee9154a8912c03d848c9ff729a5389164ba",
+      "closureReceipt": "qualification/abl-gfx05-02/merge-and-closure.json"
     }
   },
   "baselineMetrics": {
@@ -5271,7 +5294,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01 closed; GFX-05.02 ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

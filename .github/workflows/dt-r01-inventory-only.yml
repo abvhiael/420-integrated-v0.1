@@ -1,0 +1,104 @@
+name: DT-R01 exact-source inventory qualification
+on:
+  push:
+    branches: [dt-r01-inventory-only]
+    paths: ['dt-r01-qualification.request']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fcadc0d835dd749f70ff5acb2e5cb07125293c8d
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /scripts/doobtube/
+            /scripts/verify-doobtube-level3.py
+            /docs/doobtube/
+            /docs/audit/DOOBTUBE-*
+            /config/genesis-applications.json
+            /config/genesis-consumer-services.json
+            /services/420id/app-gateway/catalogue.json
+            *.py
+            *.js
+            *.mjs
+            *.cjs
+            *.go
+            *.json
+            *.yml
+            *.yaml
+            !/qualification/
+            !/docs/
+            /docs/doobtube/
+            /docs/audit/DOOBTUBE-*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and install audit-only parsers
+        run: |
+          test "$(git rev-parse HEAD)" = "fcadc0d835dd749f70ff5acb2e5cb07125293c8d"
+          npm install --prefix "$RUNNER_TEMP/dt-parser" --ignore-scripts --no-audit --no-fund --no-save acorn@8.15.0
+          python -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.2
+      - name: Generate exact-source AST and reverse dependency inventory
+        run: |
+          mkdir -p "$RUNNER_TEMP/dt-evidence"
+          python scripts/doobtube/inventory.py --expected-sha "fcadc0d835dd749f70ff5acb2e5cb07125293c8d" --acorn "$RUNNER_TEMP/dt-parser/node_modules/acorn" --output "$RUNNER_TEMP/dt-evidence/source-inventory.json"
+      - name: Verify inventory, historical identities and CI scope
+        env:
+          CANDIDATE: fcadc0d835dd749f70ff5acb2e5cb07125293c8d
+        run: |
+          python - <<'PY'
+          import ast,json,os,pathlib,subprocess,yaml
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'dt-evidence'
+          inventory=json.loads((p/'source-inventory.json').read_text())
+          base=json.loads(pathlib.Path('docs/doobtube/DOOBTUBE-BASELINE-INVENTORY.json').read_text())
+          assert inventory['source_sha']==os.environ['CANDIDATE']
+          assert set(x['path'] for x in inventory['files'])==set(x['path'] for x in base['files'])
+          for x in base['files']+base['historical_records']:
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+x['path']],text=True).strip()==x['blob'],x['path']
+          assert len(base['historical_records'])==12
+          modules={x['path']:x for x in inventory['files']}
+          assert len(modules['doobtube/api/service.py']['endpoints'])>=7
+          assert len(modules['doobtube/web/core/service.js']['http_calls'])>=12
+          assert any(x['kind']=='python_import' for x in inventory['internal_and_external_import_edges'])
+          assert any(x['kind']=='javascript_import' for x in inventory['internal_and_external_import_edges'])
+          assert inventory['reverse_references']
+          assert len([x for x in modules if x.startswith('doobtube/tests/test_')])==6
+          tree=ast.parse(pathlib.Path('doobtube/integrations/ecosystem.py').read_text())
+          ids=next(ast.literal_eval(x.value) for x in tree.body if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='SERVICE_IDS' for t in x.targets))
+          dep=json.loads(pathlib.Path('docs/doobtube/DOOBTUBE-DEPENDENCY-INVENTORY.json').read_text())
+          assert ids=={x['name']:x['service_id'] for x in dep['dependencies']}
+          for filename in ('doobtube-baseline.yml','doobtube-integration.yml','resource-protocol-audit.yml','resource-8a8-capacity-manifest.yml'):
+              text=pathlib.Path('.github/workflows',filename).read_text()
+              data=yaml.safe_load(text)
+              assert isinstance(data['jobs'],dict)
+              triggers=data.get('on',data.get(True))
+              paths=triggers['pull_request']['paths']
+              if filename.startswith('doobtube-'):
+                  assert 'doobtube/**' in paths and 'media/api/**' in paths
+                  assert not any(x.startswith('docs/') for x in paths)
+              else:
+                  assert '!scripts/doobtube/**' in paths
+                  assert '!scripts/verify-doobtube-*.py' in paths
+                  assert 'contracts/**' in paths and 'sdk/**' in paths
+          summary={'source_sha':inventory['source_sha'],'files':len(modules),'symbols':sum(len(x.get('symbols',[])) for x in modules.values()),'import_edges':len(inventory['internal_and_external_import_edges']),'reverse_candidates':len(inventory['reverse_references']),'external_parse_errors':inventory['external_parse_errors'],'historical_documents':12,'historical_raw_artifacts':'NOT_RECOVERED','scope':'static inventory only'}
+          (p/'receipt.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps(summary))
+          PY
+          cd "$RUNNER_TEMP/dt-evidence"
+          sha256sum source-inventory.json receipt.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dt-r01-exact-source-inventory
+          path: ${{ runner.temp }}/dt-evidence/
+          if-no-files-found: error
+          retention-days: 30

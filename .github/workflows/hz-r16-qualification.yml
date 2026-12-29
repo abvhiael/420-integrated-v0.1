@@ -1,89 +1,69 @@
-name: HZ-R16 affected Studio publication and pagination browser checks
+name: HZ-R16 original evidence archive and independent readback
 on:
   push:
     branches: [qualification/hz-r16-web]
     paths: ['.github/workflows/hz-r16-qualification.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  publication:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: hz
-          POSTGRES_PASSWORD: qualification-only
-          POSTGRES_DB: hz
-        ports: ['5432:5432']
-        options: --health-cmd "pg_isready -U hz" --health-interval 5s --health-timeout 5s --health-retries 10
+    timeout-minutes: 10
     env:
-      HZ_TEST_DATABASE_URL: postgresql://hz:qualification-only@127.0.0.1:5432/hz
-      HZ_NATIVE_QUALIFICATION: isolated-anvil-only
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            contracts/src
-            contracts/foundry.toml
-            contracts/config/creative-deployment-v1.json
-            contracts/config/predeploy/ProtocolRegistry-predeploy-state.json
-            hz/service
-            hz/web
-            hz/playback/src
-            hz/playback/package.json
-            hz/generate/src
-            hz/generate/package.json
-            hz/config
-            services/420ai-provider
-            wallet/web/core
-            wallet/web/package.json
-          sparse-checkout-cone-mode: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.16.0'
-      - name: Restore qualification dependencies; retain original successful syntax receipt
+          sparse-checkout: qualification/hz-r16-website-archive
+      - name: Verify and archive original bundles
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD > evidence/source-sha.txt
-          npm ci --prefix hz/service --ignore-scripts --no-audit --no-fund
-          npm install --prefix hz/service --no-save --package-lock=false --ignore-scripts --no-audit --no-fund ethers@6.15.0 playwright@1.55.0
-          npx --prefix hz/service playwright install --with-deps chromium
-          node --check hz/web/private-studio.mjs
-          node --test hz/service/test/r16-pagination-browser.test.mjs | tee evidence/pagination-browser.txt
-      - name: Materialize previously qualified Creative and Wallet deployment bytecode
-        working-directory: contracts
-        run: |
-          set -o pipefail
-          forge build src/creative/core/CreatorProfileRegistry420.sol src/creative/music/WorkRegistry420.sol src/creative/music/RecordingRegistry420.sol src/creative/rights/ContributorRegistry420.sol src/creative/rights/RightsRegistry420.sol src/creative/rights/AuthorizationRegistry420.sol src/creative/catalog/CatalogRegistry420.sol src/creative/media/MediaManifestRegistry420.sol src/creative/media/StorageSourceRegistry420.sol src/creative/media/PlaybackResolver420.sol src/accounts/SmartAccount420.sol src/system/CapabilityRegistry420.sol 2>&1 | tee ../evidence/compile.txt
-      - name: Authenticated browser publication only; retained five native/service passes
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile,os
+          records=[[52433392115,18107598969,"f9557a5c508e523be717c98192a01e0af81d926d","c6cd39ebc6a9f08bb05228b70fac795d5692b9668acaae7116fdf293e9219d21"],[52434169949,18108725961,"1d458f1b1f5f35878c3516890784c8b67f36a022","6b1f31c29a197b902914f84f2c0fb452d4f0842fd2e83878f8e1c72777761759"],[52434531228,18107583527,"94ead4a8b5050a9cf588ac87e0bf6676fff045b3","c8a7416f7fa5682d8120074fe6af43be15494bbb5134f28cee48998f7a5f3405"],[52434818244,18107339490,"d760b692cdf2f29219d99c3315fd828833021f56","da238f4dedc5e65b2cc72a386460a8f520762a145efe45c9559f65b82bfdeda9"]]
+          root=pathlib.Path("qualification/hz-r16-website-archive")
+          root.mkdir(parents=True,exist_ok=True)
+          for run,aid,source,expected in records:
+              d=root/str(run)
+              d.mkdir(exist_ok=True)
+              z=d/"original.zip"
+              with z.open("wb") as f:
+                  subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+              assert hashlib.sha256(z.read_bytes()).hexdigest()==expected,run
+              with zipfile.ZipFile(z) as a:
+                  names=a.namelist()
+                  prefix=next(p for p in ("","evidence/") if p+"SHA256SUMS" in names and p+"source-sha.txt" in names and a.read(p+"source-sha.txt").decode().strip()==source)
+                  sums=a.read(prefix+"SHA256SUMS").decode()
+                  verified=[]
+                  for line in sums.splitlines():
+                      digest,path=line.split(maxsplit=1)
+                      path=path.lstrip("*")
+                      assert "/" not in path and path not in (".",".."),path
+                      data=a.read(prefix+path)
+                      assert hashlib.sha256(data).hexdigest()==digest,path
+                      verified.append(path)
+                  assert a.read(prefix+"source-sha.txt").decode().strip()==source,run
+                  (d/"SHA256SUMS").write_text(sums)
+                  (d/"RECEIPT.json").write_text(json.dumps(dict(run=run,artifact=aid,source=source,sha256=expected,verified=verified),indent=2)+"\n")
+              print("VERIFIED",run,aid,expected,len(verified))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'qualification/hz-r16-website-archive'
+          git commit -m 'Archive HZ-R16 original qualification bundles [skip ci]'
+          git push origin HEAD:qualification/hz-r16-web
+      - name: Independently verify committed archives from remote
         run: |
           set -euo pipefail
-          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent >/tmp/hz-r11-anvil.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:8545)" = 31337
-          node --test hz/service/test/r11-browser.test.mjs | tee evidence/browser.txt
-          grep -F '# pass 1' evidence/browser.txt
-          grep -F '# fail 0' evidence/browser.txt
-      - name: Seal exact qualification evidence
-        if: always()
-        run: |
-          mkdir -p evidence
-          git rev-parse HEAD > evidence/source-sha.txt
-          (cd evidence && sha256sum *.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hz-r16-studio-${{ github.sha }}
-          path: evidence/
-          if-no-files-found: error
+          git fetch origin qualification/hz-r16-web
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show FETCH_HEAD:qualification/hz-r16-website-archive/52433392115/original.zip | sha256sum | cut -d' ' -f1)" = "c6cd39ebc6a9f08bb05228b70fac795d5692b9668acaae7116fdf293e9219d21"
+          echo 'READBACK VERIFIED 52433392115 c6cd39ebc6a9f08bb05228b70fac795d5692b9668acaae7116fdf293e9219d21'
+          test "$(git show FETCH_HEAD:qualification/hz-r16-website-archive/52434169949/original.zip | sha256sum | cut -d' ' -f1)" = "6b1f31c29a197b902914f84f2c0fb452d4f0842fd2e83878f8e1c72777761759"
+          echo 'READBACK VERIFIED 52434169949 6b1f31c29a197b902914f84f2c0fb452d4f0842fd2e83878f8e1c72777761759'
+          test "$(git show FETCH_HEAD:qualification/hz-r16-website-archive/52434531228/original.zip | sha256sum | cut -d' ' -f1)" = "c8a7416f7fa5682d8120074fe6af43be15494bbb5134f28cee48998f7a5f3405"
+          echo 'READBACK VERIFIED 52434531228 c8a7416f7fa5682d8120074fe6af43be15494bbb5134f28cee48998f7a5f3405'
+          test "$(git show FETCH_HEAD:qualification/hz-r16-website-archive/52434818244/original.zip | sha256sum | cut -d' ' -f1)" = "da238f4dedc5e65b2cc72a386460a8f520762a145efe45c9559f65b82bfdeda9"
+          echo 'READBACK VERIFIED 52434818244 da238f4dedc5e65b2cc72a386460a8f520762a145efe45c9559f65b82bfdeda9'

@@ -33,7 +33,7 @@ func rummyProject(r rummyRecord,viewer string,accepted int64)(RummyView,error){s
 func rummyRoom(ctx context.Context,tx *sql.Tx,viewer,id string)(ClassicRoom,error){
  var r ClassicRoom;if !uuid.MatchString(viewer)||!uuid.MatchString(id){return r,ErrInvalid}
  r,e:=scanClassicRoom(tx.QueryRowContext(ctx,"SELECT "+classicRoomColumns+" FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",id));if errors.Is(e,sql.ErrNoRows)||e==nil&&r.GameID!="rummy"{return r,ErrNotFound};if e!=nil{return r,e}
- var member bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2 AND controller='human')",id,viewer).Scan(&member);e!=nil{return r,e};if !member{return r,ErrNotFound};return r,nil
+ var member bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2 AND controller='human')",id,viewer).Scan(&member);e!=nil{return r,e};if !member{return r,ErrNotFound};var blocked bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s JOIN bg_account_social.blocks b ON (b.blocker=$2 AND b.blocked=s.subject) OR (b.blocked=$2 AND b.blocker=s.subject) WHERE s.room_id=$1)",id,viewer).Scan(&blocked);e!=nil{return r,e};if blocked{return r,ErrForbidden};return r,nil
 }
 func rummyLobby(ctx context.Context,tx *sql.Tx,r ClassicRoom)(RummyLobby,error){
  v:=RummyLobby{Revision:r.Revision,Config:RummyConfig{"classic","hands",5},Ready:[]string{}}
@@ -67,9 +67,9 @@ func(s *RummyMatches)read(ctx context.Context,tx *sql.Tx,id string)(rummyRecord,
  if cached{a,e:=ru.RestoreVerifiedSnapshot(r.state);return r,a,e}
  transcript,e:=ru.PrivateTranscript(r.state);if e!=nil||int64(len(transcript.Records))!=rev{return r,nil,ErrUnavailable}
  rows,e=tx.QueryContext(ctx,"SELECT revision,record,before_digest,after_digest FROM bg_account_social.rummy_events WHERE match_id=$1 ORDER BY revision",id);if e!=nil{return r,nil,e}
- var last []byte;idx:=0
- for rows.Next(){if e=ctx.Err();e!=nil{rows.Close();return r,nil,e};var n int64;var b,prev,next []byte;var rec ru.ReplayRecord;if e=rows.Scan(&n,&b,&prev,&next);e!=nil{rows.Close();return r,nil,e};if idx>=len(transcript.Records)||n!=int64(idx+1)||!bytes.Equal(last,prev)||len(next)!=32||json.Unmarshal(b,&rec)!=nil||!bytes.Equal(rummyCanonical(rummyJSON(rec)),rummyCanonical(rummyJSON(transcript.Records[idx]))){rows.Close();return r,nil,ErrUnavailable};last=next;idx++}
- e=rows.Err();rows.Close();if e!=nil{return r,nil,e};if idx!=len(transcript.Records)||!bytes.Equal(last,r.digest){return r,nil,ErrUnavailable};a,e:=ru.Replay(transcript);if e!=nil||!bytes.Equal(rummyDigest(a.PrivateState()),r.digest){return r,nil,ErrUnavailable};return r,a,nil
+ var last []byte;digests:=[][]byte{};idx:=0
+ for rows.Next(){if e=ctx.Err();e!=nil{rows.Close();return r,nil,e};var n int64;var b,prev,next []byte;var rec ru.ReplayRecord;if e=rows.Scan(&n,&b,&prev,&next);e!=nil{rows.Close();return r,nil,e};if idx>=len(transcript.Records)||n!=int64(idx+1)||!bytes.Equal(last,prev)||len(next)!=32||json.Unmarshal(b,&rec)!=nil||!bytes.Equal(rummyCanonical(rummyJSON(rec)),rummyCanonical(rummyJSON(transcript.Records[idx]))){rows.Close();return r,nil,ErrUnavailable};last=next;digests=append(digests,append([]byte(nil),next...));idx++}
+ e=rows.Err();rows.Close();if e!=nil{return r,nil,e};if idx!=len(transcript.Records)||!bytes.Equal(last,r.digest){return r,nil,ErrUnavailable};a,e:=ru.ReplayChecked(transcript,func(st ru.State)error{if st.Revision<1||st.Revision>int64(len(digests))||!bytes.Equal(rummyDigest(st),digests[st.Revision-1]){return ErrUnavailable};return nil});if e!=nil||!bytes.Equal(rummyDigest(a.PrivateState()),r.digest){return r,nil,ErrUnavailable};return r,a,nil
 }
 func rummyEvent(ctx context.Context,tx *sql.Tx,r rummyRecord,before []byte)error{
  t,e:=ru.PrivateTranscript(r.state);if e!=nil||len(t.Records)==0{return ErrUnavailable};rec:=t.Records[len(t.Records)-1];if rec.Revision!=r.state.Revision{return ErrUnavailable}

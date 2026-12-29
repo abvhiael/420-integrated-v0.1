@@ -1271,7 +1271,14 @@
       "deliverableRefs": [
         "docs/games/a-buds-life/character-pose-standard.json",
         "docs/games/a-buds-life/character-pose-standard.md",
-        "qualification/abl-gfx05-01/standard-validation.json"
+        "qualification/abl-gfx05-01/standard-validation.json",
+        "docs/games/a-buds-life/pose-reference-registry.json",
+        "docs/games/a-buds-life/pose-master-template.svg",
+        "docs/games/a-buds-life/pose-reference-viewer.html",
+        "docs/games/a-buds-life/pose-extraction-template.json",
+        "docs/games/a-buds-life/pose-manifest-template.json",
+        "docs/games/a-buds-life/pose-production-templates.md",
+        "qualification/abl-gfx05-02/template-qualification.json"
       ],
       "gateResults": [
         {
@@ -1348,7 +1355,8 @@
       "qualifiedSourceCommit": null,
       "archiveRefs": [
         "qualification/abl-gfx05-01/standard-validation.json",
-        "qualification/abl-gfx05-01/merge-and-closure.json"
+        "qualification/abl-gfx05-01/merge-and-closure.json",
+        "qualification/abl-gfx05-02/template-qualification.json"
       ],
       "independentVerificationRefs": [
         "qualification/abl-gfx05-01/merge-and-closure.json"
@@ -1359,7 +1367,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.02 exact ageing reference reconciliation and pose template qualification; 504 new standard poses, expression studies, applicable specialized poses/props and later composition qualification remain outstanding."
+        "GFX-05.02 integration readback pending; 504 new standard poses, expression studies, applicable props and composition qualification remain outstanding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1384,7 +1392,18 @@
         {
           "id": "GFX-05.02",
           "title": "Canonical ageing artwork reconciliation and pose templates",
-          "status": "planned-ready"
+          "status": "qualified-pending-merge",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "docs/games/a-buds-life/pose-master-template.svg",
+            "docs/games/a-buds-life/pose-reference-viewer.html",
+            "docs/games/a-buds-life/pose-extraction-template.json",
+            "docs/games/a-buds-life/pose-manifest-template.json",
+            "docs/games/a-buds-life/pose-production-templates.md"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-02/template-qualification.json"
+          ]
         }
       ]
     },

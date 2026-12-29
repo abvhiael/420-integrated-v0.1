@@ -4,7 +4,7 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 
 | Milestone | Scope | Gate |
 |---|---|---|
-| DT-R01 | Baseline, inventory and historical reconciliation | IN PROGRESS |
+| DT-R01 | Baseline, inventory and historical reconciliation | STATIC QUALIFIED; INTEGRATION OPEN; HISTORICAL RAW ARTIFACTS UNAVAILABLE |
 | DT-R02 | Contracts, ABIs and authority | NOT STARTED |
 | DT-R03 | Native dependency and transport | NOT STARTED |
 | DT-R04 | 420ID, Wallet and authentication | NOT STARTED |

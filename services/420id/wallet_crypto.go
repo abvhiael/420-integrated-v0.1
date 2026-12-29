@@ -164,3 +164,7 @@ func VerifyApplicationWalletProof(message,address,signature string) bool {
  canonical,e:=canonicalWalletAddress(address)
  return e==nil&&canonical==address&&len(message)>0&&len(message)<=4096&&verifyEOAWallet(message,address,signature)
 }
+
+// ApplicationWalletProofDigest is the canonical EIP-191 digest for externally
+// approved application challenges; callers must not treat it as a transaction.
+func ApplicationWalletProofDigest(message string) [32]byte { return walletMessageDigest(message) }

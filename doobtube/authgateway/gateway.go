@@ -49,6 +49,7 @@ type proofVerifier func(context.Context,string,string,string,string)(bool,error)
 type flow struct {
  subject,central, wallet,kind,message string
  expires time.Time
+ inFlight bool
 }
 type session struct {
  id,subject,central,wallet,kind,message,signature,mediaToken string
@@ -145,22 +146,23 @@ func (g *Gateway) begin(w http.ResponseWriter,r *http.Request,subject,central st
  raw,e:=random();if e!=nil{fail(w,503);return}
  expiry:=g.now().Add(2*time.Minute)
  msg:=fmt.Sprintf("DoobTube application session\nOrigin: %s\nApplication: doobtube\nAccount: %s\nChain ID: %d\nNetwork: %s\nWallet: %s\nKind: %s\nNonce: %s\nExpires (Unix): %d\nPurpose: prove control for DoobTube application API access only. No transaction, spending, contract execution or financial authority.",Origin,subject,g.chain,g.network,q.Wallet,q.Kind,raw,expiry.Unix())
- g.mu.Lock();g.purgeLocked(g.now());delete(g.flows,digest(cookie(r,FlowCookie)));if len(g.flows)>=maxRecords{g.mu.Unlock();fail(w,429);return};g.flows[digest(raw)]=flow{subject,central,q.Wallet,q.Kind,msg,expiry};g.mu.Unlock()
+ g.revoke(cookie(r,SessionCookie));setCookie(w,SessionCookie,"",-1)
+ g.mu.Lock();g.purgeLocked(g.now());delete(g.flows,digest(cookie(r,FlowCookie)));if len(g.flows)>=maxRecords{g.mu.Unlock();fail(w,429);return};g.flows[digest(raw)]=flow{subject,central,q.Wallet,q.Kind,msg,expiry,false};g.mu.Unlock()
  setCookie(w,FlowCookie,raw,120);reply(w,200,map[string]any{"message":msg,"expiresAt":expiry.Unix()})
 }
 func (g *Gateway) complete(w http.ResponseWriter,r *http.Request,subject,central string){
  var q struct{Signature string}
  if decodeBody(r,&q)!=nil||len(q.Signature)<132||len(q.Signature)>4098{fail(w,400);return}
  key:=digest(cookie(r,FlowCookie))
- g.mu.Lock();g.purgeLocked(g.now());f,ok:=g.flows[key];delete(g.flows,key);g.mu.Unlock();setCookie(w,FlowCookie,"",-1)
- if !ok||f.subject!=subject||f.central!=central||!g.now().Before(f.expires){fail(w,401);return}
+ g.mu.Lock();g.purgeLocked(g.now());f,ok:=g.flows[key];if !ok||f.inFlight||f.subject!=subject||f.central!=central||!g.now().Before(f.expires){g.mu.Unlock();fail(w,401);return};f.inFlight=true;g.flows[key]=f;g.mu.Unlock()
+ defer func(){g.mu.Lock();delete(g.flows,key);g.mu.Unlock()}();setCookie(w,FlowCookie,"",-1)
  valid,e:=g.verifyProof(r.Context(),f.kind,f.wallet,f.message,q.Signature);if e!=nil{fail(w,503);return};if !valid{fail(w,403);return}
  // Recheck the account and expiry after the potentially remote signature verification.
  sub,cc,e:=g.identity(r);if e!=nil||sub!=subject||cc!=central||!g.now().Before(f.expires){fail(w,401);return}
  raw,e:=random();if e!=nil{fail(w,503);return};media,e:=random();if e!=nil{fail(w,503);return};id,e:=random();if e!=nil{fail(w,503);return}
  g.revoke(cookie(r,SessionCookie))
  s:=session{id,subject,central,f.wallet,f.kind,f.message,q.Signature,media,g.now().Add(15*time.Minute)}
- g.mu.Lock();g.purgeLocked(g.now());if len(g.sessions)>=maxRecords{g.mu.Unlock();fail(w,429);return};g.sessions[digest(raw)]=s;g.media[digest(media)]=digest(raw);g.mu.Unlock()
+ g.mu.Lock();g.purgeLocked(g.now());current,ok:=g.flows[key];if !ok||!current.inFlight||current.message!=f.message{g.mu.Unlock();fail(w,401);return};delete(g.flows,key);if len(g.sessions)>=maxRecords{g.mu.Unlock();fail(w,429);return};g.sessions[digest(raw)]=s;g.media[digest(media)]=digest(raw);g.mu.Unlock()
  setCookie(w,SessionCookie,raw,900);g.status(w,subject,s,true)
 }
 func (g *Gateway) status(w http.ResponseWriter,subject string,s session,ok bool){data:=map[string]any{"account":subject,"wallet":nil,"walletVerified":false,"chainId":g.chain,"network":g.network,"financialAuthority":false};if ok{data["wallet"]=s.wallet;data["walletVerified"]=true;data["expiresAt"]=s.expires.Unix()};reply(w,200,data)}
@@ -221,6 +223,8 @@ func (g *Gateway) forward(w http.ResponseWriter,r *http.Request,subject string,s
 }
 func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if !g.secure(r){fail(w,403);return}
+ // Never expose internal introspection or assertion material on the public edge.
+ r.Header.Del("X-DoobTube-Assertion")
  if strings.HasPrefix(r.URL.Path,appgateway.APIPath){
   if r.URL.Path==appgateway.APIPath+"auth/logout"{if r.Method!="POST"||!sameOrigin(r){fail(w,403);return};g.clearBrowser(w,r)}
   if r.Method=="GET"&&r.URL.Path==appgateway.APIPath+"auth/callback"{g.clearBrowser(w,r)}

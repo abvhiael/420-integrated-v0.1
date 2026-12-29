@@ -121,7 +121,10 @@ class Handler(BaseHTTPRequestHandler):
         prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
         media=path.startswith("/native/media/v1/") and (self.command!="GET" or re.fullmatch(r"/native/media/v1/livestreams/[A-Za-z0-9._:-]{1,160}",path))
         if not prefs and not media:return False
-        if not self.server.edge:return False
+        if not self.server.edge:
+            if self.command=="GET":
+                self._json(401,{"version":"v1","error":{"code":"AUTH_REQUIRED","message":"authenticated gateway unavailable"}});return True
+            return False
         try:
             lengths=self.headers.get_all("Content-Length",[])
             if self.headers.get("Transfer-Encoding") or len(lengths)>1:raise NativeError("INVALID_BODY",400)
@@ -261,7 +264,7 @@ def main(argv=None) -> int:
     cfg=NonProductionConfig.load(args.config)
     server=create_server(cfg)
     print(f"DoobTube non-production deployment: http://{cfg.host}:{cfg.port}")
-    print("Authority-bearing writes are disabled until a qualified auth/session gateway is integrated.")
+    print("Protected requests require the opt-in verified DoobTube edge; direct browser writes denied.")
     try:
         server.serve_forever()
     finally:

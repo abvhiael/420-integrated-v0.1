@@ -12,7 +12,7 @@ export function validateSession(value,expected){
 export class SessionClient{
  constructor({expected,origin=globalThis.location?.origin,fetchImpl=fetch,onChange=()=>{}}){
   if(origin!==AUTH_ORIGIN||!Number.isSafeInteger(expected?.chainId)||expected.chainId<=0||typeof expected.network!=='string'||!expected.network)throw Error('Pinned DoobTube account origin and network required');
-  this.expected=expected;this.fetch=fetchImpl;this.onChange=onChange;this.epoch=0;this.value=null;this.abort=null;
+  this.expected=expected;this.fetch=fetchImpl;this.onChange=onChange;this.epoch=0;this.value=null;this.abort=null;this.proving=false;
  }
  invalidate(){++this.epoch;this.abort?.abort();this.abort=null;this.value=null;this.onChange(null);}
  async req(path,body,signal){
@@ -24,13 +24,14 @@ export class SessionClient{
   return JSON.parse(text);
  }
  async refresh(){
+  if(this.proving)throw Error('Wallet proof in progress');
   const ticket=++this.epoch;this.abort?.abort();const controller=new AbortController();this.abort=controller;
   try{const s=validateSession(await this.req('session',undefined,controller.signal),this.expected);if(ticket!==this.epoch)throw Error('Session changed');this.value=s;this.onChange(s);return s;}
   catch(e){if(ticket===this.epoch)this.invalidate();throw e;}
  }
  async prove(provider,wallet){
   if(!validNetwork(wallet,this.expected.chainId))throw Error('Wrong wallet network');
-  this.invalidate();const ticket=this.epoch,controller=new AbortController();this.abort=controller;
+  this.invalidate();this.proving=true;const ticket=this.epoch,controller=new AbortController();this.abort=controller;
   const address=wallet.account.toLowerCase();
   const current=async()=>{
    const accounts=await provider.request({method:'eth_accounts'});
@@ -52,7 +53,7 @@ export class SessionClient{
    await current();
    if(s.wallet!==address||!s.walletVerified)throw Error('Wallet session substitution');
    this.value=s;this.onChange(s);return s;
-  }catch(e){if(ticket===this.epoch)this.invalidate();throw e;}
+  }catch(e){if(ticket===this.epoch)this.invalidate();throw e;}finally{this.proving=false;}
  }
  async logout(){this.invalidate();try{const v=await this.req('logout',{});if(v.signedOut!==true)throw Error('Logout not confirmed');}finally{this.invalidate();}}
 }

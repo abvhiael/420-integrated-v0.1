@@ -16,11 +16,15 @@ function clearSensitive(){
   state.authorityEpoch++;state.session=null;state.live=null;state.assets=[];state.assetCursor='';
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
+  for(const selector of ['#upload-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
+  status('#live-state','Wallet authority cleared.');status('#upload-state','Wallet authority cleared.');
+  status('#moderation-state','Wallet authority cleared.');
   if($('#pref-autoplay'))$('#pref-autoplay').checked=false;
   if($('#pref-reduced'))$('#pref-reduced').checked=false;
 }
 function acceptSession(value){
   const old=state.session;
+  if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
   if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet))clearSensitive();
   state.session=value;
   renderRuntime();
@@ -76,7 +80,7 @@ async function boot(){
       state.accountPanel=mountAppSession({root:document.querySelector('[data-420id-app]'),app:'doobtube',enabled:true,onSessionChange:account=>{
         // 420ID display identity never authorizes Wallet operations.
         if(state.session&&(state.session.account||'')!==(account?.subject||'')){clearSensitive();state.auth.invalidate();}
-        if(document.visibilityState!=='hidden')void state.auth.refresh().catch(()=>{});
+        if(document.visibilityState!=='hidden'&&!state.auth.proving)void state.auth.refresh().catch(()=>{});
       }});
       show('#disconnect-wallet',true);
       await state.auth.refresh().catch(()=>{});
@@ -189,7 +193,7 @@ async function prepareUpload(event){
   event.preventDefault();
   try{
     const w=requireWallet('upload');const file=$('#upload-file').files?.[0];if(!file?.type?.startsWith('video/'))throw Error('Choose a video/* file.');
-    const form=new FormData(event.currentTarget);const hash=await digest(file);const payload=uploadPayload(form,file,hash,w);const key=idempotencyKey('upload');
+    const epoch=state.authorityEpoch;const form=new FormData(event.currentTarget);const hash=await digest(file);if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');requireWallet('upload');const payload=uploadPayload(form,file,hash,w);const key=idempotencyKey('upload');
     const retry=rememberRetry('upload',key,{payload,file,plan:null});status('#upload-state','Preparing idempotent upload…','pending');
     retry.payload.plan=await state.media.prepareUpload(payload,key);show('#retry-upload',true);await doTransport(retry.payload.plan,file);
   }catch(e){status('#upload-state','Upload paused safely: '+(e.message||String(e)),'error');show('#retry-upload',!!retryState('upload'));}
@@ -222,7 +226,7 @@ async function savePreferences(event){
 }
 async function report(event){
   event.preventDefault();
-  try{const w=requireWallet(),f=new FormData(event.currentTarget);if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'report-'+crypto.randomUUID(),reporter_ref:w.account,target_kind:'MediaAsset',target_id:String(f.get('targetId')).trim(),reason:String(f.get('reason')).trim(),evidence_ref:String(f.get('evidenceRef')).trim()};await state.media.report(payload,idempotencyKey('report'));status('#moderation-state','Report submitted. The report itself does not hide/delete/transfer media.','success');}
+  try{const w=requireWallet('moderation'),f=new FormData(event.currentTarget);if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'report-'+crypto.randomUUID(),reporter_ref:w.account,target_kind:'MediaAsset',target_id:String(f.get('targetId')).trim(),reason:String(f.get('reason')).trim(),evidence_ref:String(f.get('evidenceRef')).trim()};await state.media.report(payload,idempotencyKey('report'));status('#moderation-state','Report submitted. The report itself does not hide/delete/transfer media.','success');}
   catch(e){status('#moderation-state',e.message||String(e),'error');}
 }
 async function appeal(event){

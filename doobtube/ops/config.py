@@ -19,6 +19,7 @@ class NonProductionConfig:
     media_available: bool=False
     registry_available: bool=False
     native_discovery: dict=field(default_factory=dict)
+    auth_edge: bool=False
 
     @classmethod
     def load(cls,path: str | Path) -> "NonProductionConfig":
@@ -40,6 +41,7 @@ class NonProductionConfig:
             media_available=bool(deps.get("420Media",False)),
             registry_available=bool(deps.get("420Registry",False)),
             native_discovery=raw.get("nativeDiscovery") or {},
+            auth_edge=raw.get("authEdge") is True,
         )
         cfg.validate()
         return cfg

@@ -147,9 +147,11 @@ class Backend:
     def _auth(self, request: Request, *, capability: str | None = None) -> AuthContext:
         auth = request.auth
         if auth is None or auth.anonymous:
-            raise APIError(UNAUTHORIZED, "wallet authorization required", 401)
+            raise APIError(UNAUTHORIZED, "authenticated account or wallet required", 401)
         if auth.chain_id != self.config.chain_id or auth.network != self.config.network:
             raise APIError(DEPENDENCY_MISMATCH, "wallet chain/network mismatch", 409)
+        if capability and capability != "doobtube.preferences" and not auth.wallet:
+            raise APIError(FORBIDDEN, "wallet authority required", 403)
         if capability and capability not in auth.capabilities:
             raise APIError(FORBIDDEN, "required capability unavailable", 403)
         return auth
@@ -200,17 +202,17 @@ class Backend:
                 raise APIError(INVALID_REQUEST, "invalid muted_creators", 400)
 
         def effect():
-            self.abuse.require(auth.wallet or "", "preferences.write")
+            self.abuse.require(auth.preference_actor, "preferences.write")
             payload = dict(request.body)
-            self.store.put_preferences(auth.wallet or "", payload, rfc3339(self.now()))
+            self.store.put_preferences(auth.preference_actor, payload, rfc3339(self.now()))
             return {"preferences": payload, "updated_at": rfc3339(self.now())}
 
-        data = self._idempotent(request, actor=auth.wallet or "", operation="preferences.put", effect=effect)
+        data = self._idempotent(request, actor=auth.preference_actor, operation="preferences.put", effect=effect)
         return self._ok(200, data)
 
     def get_preferences(self, request: Request) -> Response:
-        auth = self._auth(request)
-        payload = self.store.get_preferences(auth.wallet or "") or {}
+        auth = self._auth(request, capability="doobtube.preferences")
+        payload = self.store.get_preferences(auth.preference_actor) or {}
         return self._ok(200, {"preferences": payload})
 
     def feed(self, request: Request) -> Response:

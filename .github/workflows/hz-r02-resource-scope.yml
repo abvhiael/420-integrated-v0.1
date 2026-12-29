@@ -12,8 +12,70 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     outputs:
-      isolated: ${{ steps.r13.outputs.isolated || steps.r12.outputs.isolated || steps.r11.outputs.isolated || steps.r09.outputs.isolated || steps.r06.outputs.isolated || steps.r05.outputs.isolated || steps.r04.outputs.isolated || steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
+      isolated: ${{ steps.r14.outputs.isolated || steps.r13.outputs.isolated || steps.r12.outputs.isolated || steps.r11.outputs.isolated || steps.r09.outputs.isolated || steps.r06.outputs.isolated || steps.r05.outputs.isolated || steps.r04.outputs.isolated || steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
     steps:
+      - name: Verify exact HZ-R14 source and archived awards qualification
+        id: r14
+        if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r14-awards'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,io,json,os,re,subprocess,zipfile
+          repo=os.environ["REPO"];head=os.environ["HEAD"];base=os.environ["BASE"]
+          anchor="7b5be7753c90eb0d42710be4fd9e00508c59a760"
+          pinned=json.loads('''{"hz/generate/src/award-prizes.js":"4df484c74cfbd4b52cde693e02937364729f3f03","hz/generate/src/award-voting.js":"7279590fac67259b83bd030af6a59c684cbc141e","hz/generate/src/awards.js":"7c80599ec4a80df97d18b9e7b7f4821a84c03d48","hz/service/package.json":"08cfcc7631f3d9e17734f06bfe84c21359b8c092","hz/service/src/authorization.mjs":"cec85090828412ce1f4d7b18e6e36bf1b101a2ce","hz/service/src/award-authority.mjs":"853740f501dd6e207be81b7136e1b7a5d9bc5f2c","hz/service/src/award-lifecycle.mjs":"adaf57490c82c7f2e94c27d4c980402f72052109","hz/service/src/domains.mjs":"a10f022a98ba82f88a83b5658970175fe9ad30fb","hz/service/src/host.mjs":"e0b43bbd5e466cca1537215444dca69de0cb475d","hz/service/src/postgres-runtime.mjs":"8c32d0e6ab683077369d7d9fe0ecad2de3542b5a","hz/service/src/start.mjs":"33b4c770d7811f5cd502494fe1527dcdac3fc252","hz/service/test/r14-awards.test.mjs":"885ec8ee38aa60443dc8d502097bee14e0d5c396","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/SHA256SUMS":"1d2937e605bf068b7c8a299cf824ab0d1872cd6d","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/original.zip":"77f6128b637ebdef726c262c9016c429f5cb134b","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/summary.json":"4377cdc614a4f2779a7fe20e6a2ecc17efc3cd87","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/SHA256SUMS":"bd391f810a5634352a71cb9e283cfb4a10649b05","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/original.zip":"1a747bc656ba343c1e5310ac2f721db88481c295","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/summary.json":"5bad7a20fe0668ce8f2c0651bbd4f6b84360f8b8"}''')
+          allowed=set(json.loads('''[".github/workflows/420hz-gca-10.yml",".github/workflows/420hz-gca-11.yml",".github/workflows/420hz-gca-13.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/hz-r14-closeout-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","hz/generate/src/award-prizes.js","hz/generate/src/award-voting.js","hz/generate/src/awards.js","hz/service/README.md","hz/service/package.json","hz/service/src/authorization.mjs","hz/service/src/award-authority.mjs","hz/service/src/award-lifecycle.mjs","hz/service/src/domains.mjs","hz/service/src/host.mjs","hz/service/src/postgres-runtime.mjs","hz/service/src/start.mjs","hz/service/test/r14-awards.test.mjs","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/SHA256SUMS","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/original.zip","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/summary.json","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/SHA256SUMS","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/original.zip","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/summary.json","qualification/hz-r14-awards-archive/INTEGRATION.json"]'''))
+          expected=json.loads('''[{"source":"579648154eaa278149c773d5aaa47da21a734c22","run":52415242795,"artifact":18098164561,"sha256":"1c3ca4d418836d4773fb4a37a5da8f89f27da3e03eff65d1e443e25caa122956","passed":20,"failed":1},{"source":"1d1856fe71d527d430ec1e30689362f804eeff1b","run":52415455547,"artifact":18099823564,"sha256":"170dda19d0dc1f35b4eeed8a728edd6588137d1ab22b34e5c439bc00af2b5f2b","passed":1,"failed":0}]''')
+          def api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))
+          def compare(a,b):
+              d=api("compare/"+a+"..."+b)
+              assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a
+              return d["files"]
+          def content(path,ref): return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])
+          if base!=anchor:
+              assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-")) for f in compare(anchor,base))
+          diff=api("compare/"+base+"..."+head)
+          assert len(diff["files"])<300
+          common=diff["merge_base_commit"]["sha"]
+          if common!=base:
+              assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-")) for f in compare(common,base))
+          changes={f["filename"]:f for f in diff["files"]}
+          assert set(changes)==allowed
+          assert all(f["status"] in ("added","modified") for f in changes.values())
+          assert all(changes[p]["sha"]==s for p,s in pinned.items())
+          rec=json.loads(content("qualification/hz-r14-awards-archive/INTEGRATION.json",head))
+          assert rec["qualifiedSource"]=="1d1856fe71d527d430ec1e30689362f804eeff1b" and rec["retainedSource"]=="579648154eaa278149c773d5aaa47da21a734c22"
+          assert rec["uniquePassingTests"]==21 and rec["failedCurrentTests"]==0 and rec["readbackVerified"] is True
+          assert rec["pinnedSourceBlobs"]==pinned and rec["temporaryQualificationWorkflowExcluded"] is True and rec["evidence"]==expected
+          for e in expected:
+              prefix="qualification/hz-r14-awards-archive/"+e["source"]+"/"
+              summary=json.loads(content(prefix+"summary.json",head))
+              assert summary["source"]==e["source"] and summary["run"]==e["run"] and summary["artifact"]==e["artifact"] and summary["digest"]==e["sha256"] and summary["retained"]==e["passed"]
+              raw=content(prefix+"original.zip",head)
+              assert hashlib.sha256(raw).hexdigest()==e["sha256"]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.read("source-sha.txt").decode().strip()==e["source"]
+                  sums=z.read("SHA256SUMS")
+                  assert content(prefix+"SHA256SUMS",head)==sums
+                  seen=set()
+                  for line in sums.decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.strip().lstrip("*")
+                      assert n not in seen and hashlib.sha256(z.read(n)).hexdigest()==h
+                      seen.add(n)
+                  assert seen|{"SHA256SUMS"}==set(z.namelist())
+                  logs=[z.read(n).decode() for n in seen if n.endswith(".txt")]
+                  assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# pass (\d+)$",log,re.M))==e["passed"]
+                  assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# fail (\d+)$",log,re.M))==e["failed"]
+                  if e["failed"]==0: assert "R14 actual PostgreSQL persistent lifecycle, signed role proofs, concurrent unique voter rejection, deterministic runoff, immutable history, zero/funded prizes and lost-response recovery verified" in z.read("awards.txt").decode()
+          doc=content("hz/service/README.md",head).decode()
+          assert all(x in doc for x in ("HZ_AWARD_AUTHORITY_KEYS_JSON","HZ-TN-07","HZ-TN-08","not deployed Identity"))
+          print("HZ-R14 exact source, 21 distinct passing tests, both original archives and scoped paths verified",head)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated=true\n")
+          PY
       - name: Verify exact HZ-R13 source and archived native, ranking and browser qualification
         id: r13
         if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r13-charts'
@@ -561,7 +623,7 @@ jobs:
             /qualification/tb10/
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
-        if: github.head_ref != 'implementation/hz-r13-charts' && github.head_ref != 'implementation/hz-r12-community' && github.head_ref != 'implementation/hz-r11-publication' && github.head_ref != 'implementation/hz-r09-native-settlement' && github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics' && github.head_ref != 'implementation/hz-r06-service'
+        if: github.head_ref != 'implementation/hz-r14-awards' && github.head_ref != 'implementation/hz-r13-charts' && github.head_ref != 'implementation/hz-r12-community' && github.head_ref != 'implementation/hz-r11-publication' && github.head_ref != 'implementation/hz-r09-native-settlement' && github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media' && github.head_ref != 'implementation/hz-r05-economics' && github.head_ref != 'implementation/hz-r06-service'
         id: scope
         env:
           HEAD: ${{ github.event.pull_request.head.sha }}

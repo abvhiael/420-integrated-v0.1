@@ -1,0 +1,81 @@
+{
+  "pr": 1896,
+  "head": "2bc63af5826b77e3525d41c6208bcc45844b4f85",
+  "mergeCommit": "c37df656ecf8b1cf05e957bd1ad7d21fbdae6db3",
+  "qualificationSha": "1d1856fe71d527d430ec1e30689362f804eeff1b",
+  "archiveCommit": "fd0b64e9c8ccb59b120488d8935d16a7efc1ccf8",
+  "archiveRun": 52415931352,
+  "uniquePassingTests": 21,
+  "failedCurrentTests": 0,
+  "scopeChecks": [
+    {
+      "run": 52416615061,
+      "job": 162141712717,
+      "conclusion": "success",
+      "skipped": 7
+    },
+    {
+      "run": 52416615057,
+      "job": 162141712559,
+      "conclusion": "success",
+      "skipped": 5
+    },
+    {
+      "run": 52416615011,
+      "job": 162141712377,
+      "conclusion": "success",
+      "skipped": 4
+    },
+    {
+      "run": 52416615032,
+      "job": 162141712497,
+      "conclusion": "success",
+      "skipped": 12
+    },
+    {
+      "run": 52416615049,
+      "job": 162141712258,
+      "conclusion": "success",
+      "skipped": 1
+    },
+    {
+      "run": 52416615153,
+      "job": 162141712213,
+      "conclusion": "success",
+      "skipped": 1
+    },
+    {
+      "run": 52416615017,
+      "job": 162141712310,
+      "conclusion": "success",
+      "skipped": 1
+    },
+    {
+      "run": 52416615501,
+      "job": 162141714815,
+      "conclusion": "success",
+      "skipped": 25
+    },
+    {
+      "run": 52416615783,
+      "job": 162141721898,
+      "conclusion": "success",
+      "skipped": 5
+    }
+  ],
+  "skippedGitHubJobsInScopeRuns": 61,
+  "observedExternalChecks": {
+    "status": "pending at merge",
+    "apps": [
+      "reeferreview",
+      "420-integrated-status",
+      "shutterbud",
+      "420-integrated-explorer",
+      "doobtube"
+    ]
+  },
+  "mergeVerified": true,
+  "nativeAuthorityDeploymentVerified": false,
+  "nativeFundedSettlementVerified": false,
+  "disposition": "Repository-local awards integration qualified and merged; no live authority enrollment, actual external canonical proof or payout asserted."
+}

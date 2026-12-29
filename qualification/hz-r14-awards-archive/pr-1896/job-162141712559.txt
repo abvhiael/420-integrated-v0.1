@@ -1,0 +1,96 @@
+﻿2026-12-29T00:24:56.2071874Z Current runner version: '2.338.2'
+2026-12-29T00:24:56.2103128Z ##[group]Runner Image Provisioner
+2026-12-29T00:24:56.2104246Z Hosted Compute Agent
+2026-12-29T00:24:56.2104973Z Version: 20261111.635
+2026-12-29T00:24:56.2105943Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T00:24:56.2106933Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T00:24:56.2107787Z Worker ID: {5ae75159-7d0a-4af7-a3b6-c652ed1d1e2e}
+2026-12-29T00:24:56.2108940Z Region: eastus
+2026-12-29T00:24:56.2109619Z Cloud: Azure
+2026-12-29T00:24:56.2110379Z ##[endgroup]
+2026-12-29T00:24:56.2112156Z ##[group]Operating System
+2026-12-29T00:24:56.2112946Z Ubuntu
+2026-12-29T00:24:56.2113686Z 24.04.5
+2026-12-29T00:24:56.2114308Z LTS
+2026-12-29T00:24:56.2115030Z ##[endgroup]
+2026-12-29T00:24:56.2115738Z ##[group]Runner Image
+2026-12-29T00:24:56.2116500Z Image: ubuntu-24.04
+2026-12-29T00:24:56.2117213Z Version: 20261129.29.1
+2026-12-29T00:24:56.2119060Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T00:24:56.2121104Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T00:24:56.2122428Z ##[endgroup]
+2026-12-29T00:24:56.2123767Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T00:24:56.2126097Z Contents: read
+2026-12-29T00:24:56.2126811Z Metadata: read
+2026-12-29T00:24:56.2127669Z ##[endgroup]
+2026-12-29T00:24:56.2130556Z Secret source: Actions
+2026-12-29T00:24:56.2131815Z Cache mode: write
+2026-12-29T00:24:56.2132720Z Prepare workflow directory
+2026-12-29T00:24:56.2602587Z Prepare all required actions
+2026-12-29T00:24:56.2770518Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r14-closeout-scope.yml@refs/pull/1896/merge (ddf006932cdf3da9301eafeeea768e43472d3052)
+2026-12-29T00:24:56.2777782Z Complete job name: hz-r14-scope / scope
+2026-12-29T00:24:56.4180503Z ##[group]Run python3 - <<'PY'
+2026-12-29T00:24:56.4181412Z [36;1mpython3 - <<'PY'[0m
+2026-12-29T00:24:56.4182283Z [36;1mimport base64,hashlib,io,json,os,re,subprocess,zipfile[0m
+2026-12-29T00:24:56.4183505Z [36;1mrepo=os.environ["REPO"];head=os.environ["HEAD"];base=os.environ["BASE"][0m
+2026-12-29T00:24:56.4184562Z [36;1manchor="7b5be7753c90eb0d42710be4fd9e00508c59a760"[0m
+2026-12-29T00:24:56.4199030Z [36;1mpinned=json.loads('''{"hz/generate/src/award-prizes.js":"4df484c74cfbd4b52cde693e02937364729f3f03","hz/generate/src/award-voting.js":"7279590fac67259b83bd030af6a59c684cbc141e","hz/generate/src/awards.js":"7c80599ec4a80df97d18b9e7b7f4821a84c03d48","hz/service/package.json":"08cfcc7631f3d9e17734f06bfe84c21359b8c092","hz/service/src/authorization.mjs":"cec85090828412ce1f4d7b18e6e36bf1b101a2ce","hz/service/src/award-authority.mjs":"853740f501dd6e207be81b7136e1b7a5d9bc5f2c","hz/service/src/award-lifecycle.mjs":"adaf57490c82c7f2e94c27d4c980402f72052109","hz/service/src/domains.mjs":"a10f022a98ba82f88a83b5658970175fe9ad30fb","hz/service/src/host.mjs":"e0b43bbd5e466cca1537215444dca69de0cb475d","hz/service/src/postgres-runtime.mjs":"8c32d0e6ab683077369d7d9fe0ecad2de3542b5a","hz/service/src/start.mjs":"33b4c770d7811f5cd502494fe1527dcdac3fc252","hz/service/test/r14-awards.test.mjs":"885ec8ee38aa60443dc8d502097bee14e0d5c396","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/SHA256SUMS":"1d2937e605bf068b7c8a299cf824ab0d1872cd6d","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/original.zip":"77f6128b637ebdef726c262c9016c429f5cb134b","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/summary.json":"4377cdc614a4f2779a7fe20e6a2ecc17efc3cd87","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/SHA256SUMS":"bd391f810a5634352a71cb9e283cfb4a10649b05","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/original.zip":"1a747bc656ba343c1e5310ac2f721db88481c295","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/summary.json":"5bad7a20fe0668ce8f2c0651bbd4f6b84360f8b8"}''')[0m
+2026-12-29T00:24:56.4224466Z [36;1mallowed=set(json.loads('''[".github/workflows/420hz-gca-10.yml",".github/workflows/420hz-gca-11.yml",".github/workflows/420hz-gca-13.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/hz-r14-closeout-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","hz/generate/src/award-prizes.js","hz/generate/src/award-voting.js","hz/generate/src/awards.js","hz/service/README.md","hz/service/package.json","hz/service/src/authorization.mjs","hz/service/src/award-authority.mjs","hz/service/src/award-lifecycle.mjs","hz/service/src/domains.mjs","hz/service/src/host.mjs","hz/service/src/postgres-runtime.mjs","hz/service/src/start.mjs","hz/service/test/r14-awards.test.mjs","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/SHA256SUMS","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/original.zip","qualification/hz-r14-awards-archive/1d1856fe71d527d430ec1e30689362f804eeff1b/summary.json","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/SHA256SUMS","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/original.zip","qualification/hz-r14-awards-archive/579648154eaa278149c773d5aaa47da21a734c22/summary.json","qualification/hz-r14-awards-archive/INTEGRATION.json"]'''))[0m
+2026-12-29T00:24:56.4240560Z [36;1mexpected=json.loads('''[{"source":"579648154eaa278149c773d5aaa47da21a734c22","run":52415242795,"artifact":18098164561,"sha256":"1c3ca4d418836d4773fb4a37a5da8f89f27da3e03eff65d1e443e25caa122956","passed":20,"failed":1},{"source":"1d1856fe71d527d430ec1e30689362f804eeff1b","run":52415455547,"artifact":18099823564,"sha256":"170dda19d0dc1f35b4eeed8a728edd6588137d1ab22b34e5c439bc00af2b5f2b","passed":1,"failed":0}]''')[0m
+2026-12-29T00:24:56.4244624Z [36;1mdef api(p): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-29T00:24:56.4245800Z [36;1mdef compare(a,b):[0m
+2026-12-29T00:24:56.4246464Z [36;1m    d=api("compare/"+a+"..."+b)[0m
+2026-12-29T00:24:56.4247376Z [36;1m    assert len(d["files"])<300 and d["merge_base_commit"]["sha"]==a[0m
+2026-12-29T00:24:56.4248281Z [36;1m    return d["files"][0m
+2026-12-29T00:24:56.4249470Z [36;1mdef content(path,ref): return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])[0m
+2026-12-29T00:24:56.4250580Z [36;1mif base!=anchor:[0m
+2026-12-29T00:24:56.4251793Z [36;1m    assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-")) for f in compare(anchor,base))[0m
+2026-12-29T00:24:56.4253128Z [36;1mdiff=api("compare/"+base+"..."+head)[0m
+2026-12-29T00:24:56.4253891Z [36;1massert len(diff["files"])<300[0m
+2026-12-29T00:24:56.4254689Z [36;1mcommon=diff["merge_base_commit"]["sha"][0m
+2026-12-29T00:24:56.4255425Z [36;1mif common!=base:[0m
+2026-12-29T00:24:56.4256585Z [36;1m    assert all(f["filename"].startswith(("docs/games/a-buds-life/","qualification/abl-")) for f in compare(common,base))[0m
+2026-12-29T00:24:56.4258014Z [36;1mchanges={f["filename"]:f for f in diff["files"]}[0m
+2026-12-29T00:24:56.4259047Z [36;1massert set(changes)==allowed[0m
+2026-12-29T00:24:56.4259979Z [36;1massert all(f["status"] in ("added","modified") for f in changes.values())[0m
+2026-12-29T00:24:56.4261083Z [36;1massert all(changes[p]["sha"]==s for p,s in pinned.items())[0m
+2026-12-29T00:24:56.4262315Z [36;1mrec=json.loads(content("qualification/hz-r14-awards-archive/INTEGRATION.json",head))[0m
+2026-12-29T00:24:56.4264176Z [36;1massert rec["qualifiedSource"]=="1d1856fe71d527d430ec1e30689362f804eeff1b" and rec["retainedSource"]=="579648154eaa278149c773d5aaa47da21a734c22"[0m
+2026-12-29T00:24:56.4266273Z [36;1massert rec["uniquePassingTests"]==21 and rec["failedCurrentTests"]==0 and rec["readbackVerified"] is True[0m
+2026-12-29T00:24:56.4268208Z [36;1massert rec["pinnedSourceBlobs"]==pinned and rec["temporaryQualificationWorkflowExcluded"] is True and rec["evidence"]==expected[0m
+2026-12-29T00:24:56.4269774Z [36;1mfor e in expected:[0m
+2026-12-29T00:24:56.4270318Z [36;1m    prefix="qualification/hz-r14-awards-archive/"+e["source"]+"/"[0m
+2026-12-29T00:24:56.4271023Z [36;1m    summary=json.loads(content(prefix+"summary.json",head))[0m
+2026-12-29T00:24:56.4272111Z [36;1m    assert summary["source"]==e["source"] and summary["run"]==e["run"] and summary["artifact"]==e["artifact"] and summary["digest"]==e["sha256"] and summary["retained"]==e["passed"][0m
+2026-12-29T00:24:56.4273340Z [36;1m    raw=content(prefix+"original.zip",head)[0m
+2026-12-29T00:24:56.4273905Z [36;1m    assert hashlib.sha256(raw).hexdigest()==e["sha256"][0m
+2026-12-29T00:24:56.4274479Z [36;1m    with zipfile.ZipFile(io.BytesIO(raw)) as z:[0m
+2026-12-29T00:24:56.4275096Z [36;1m        assert z.read("source-sha.txt").decode().strip()==e["source"][0m
+2026-12-29T00:24:56.4275679Z [36;1m        sums=z.read("SHA256SUMS")[0m
+2026-12-29T00:24:56.4276208Z [36;1m        assert content(prefix+"SHA256SUMS",head)==sums[0m
+2026-12-29T00:24:56.4276721Z [36;1m        seen=set()[0m
+2026-12-29T00:24:56.4277197Z [36;1m        for line in sums.decode().splitlines():[0m
+2026-12-29T00:24:56.4277762Z [36;1m            h,n=line.split(maxsplit=1);n=n.strip().lstrip("*")[0m
+2026-12-29T00:24:56.4278638Z [36;1m            assert n not in seen and hashlib.sha256(z.read(n)).hexdigest()==h[0m
+2026-12-29T00:24:56.4279251Z [36;1m            seen.add(n)[0m
+2026-12-29T00:24:56.4279720Z [36;1m        assert seen|{"SHA256SUMS"}==set(z.namelist())[0m
+2026-12-29T00:24:56.4280323Z [36;1m        logs=[z.read(n).decode() for n in seen if n.endswith(".txt")][0m
+2026-12-29T00:24:56.4281318Z [36;1m        assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# pass (\d+)$",log,re.M))==e["passed"][0m
+2026-12-29T00:24:56.4282259Z [36;1m        assert sum(int(m.group(1)) for log in logs for m in re.finditer(r"^# fail (\d+)$",log,re.M))==e["failed"][0m
+2026-12-29T00:24:56.4283904Z [36;1m        if e["failed"]==0: assert "R14 actual PostgreSQL persistent lifecycle, signed role proofs, concurrent unique voter rejection, deterministic runoff, immutable history, zero/funded prizes and lost-response recovery verified" in z.read("awards.txt").decode()[0m
+2026-12-29T00:24:56.4285364Z [36;1mdoc=content("hz/service/README.md",head).decode()[0m
+2026-12-29T00:24:56.4286171Z [36;1massert all(x in doc for x in ("HZ_AWARD_AUTHORITY_KEYS_JSON","HZ-TN-07","HZ-TN-08","not deployed Identity"))[0m
+2026-12-29T00:24:56.4287205Z [36;1mprint("HZ-R14 exact source, 21 distinct passing tests, both original archives and scoped paths verified",head)[0m
+2026-12-29T00:24:56.4288111Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated=true\n")[0m
+2026-12-29T00:24:56.4288825Z [36;1mPY[0m
+2026-12-29T00:24:56.5045452Z shell: /usr/bin/bash -e {0}
+2026-12-29T00:24:56.5046256Z env:
+2026-12-29T00:24:56.5049781Z   GH_TOKEN: ***
+2026-12-29T00:24:56.5050219Z   REPO: abvhiael/420-integrated-v0.1
+2026-12-29T00:24:56.5050714Z   HEAD: 2bc63af5826b77e3525d41c6208bcc45844b4f85
+2026-12-29T00:24:56.5051219Z   BASE: 7b5be7753c90eb0d42710be4fd9e00508c59a760
+2026-12-29T00:24:56.5051678Z ##[endgroup]
+2026-12-29T00:24:58.7042609Z HZ-R14 exact source, 21 distinct passing tests, both original archives and scoped paths verified 2bc63af5826b77e3525d41c6208bcc45844b4f85
+2026-12-29T00:24:58.7253280Z Evaluate and set job outputs
+2026-12-29T00:24:58.7262950Z Set output 'isolated'
+2026-12-29T00:24:58.7265429Z Cleaning up orphan processes

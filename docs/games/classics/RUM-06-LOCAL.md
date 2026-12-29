@@ -27,3 +27,6 @@ Qualification passed: local model and actual browser recovery, history, practice
 ## Formal closure
 
 PR #1909 merged into main at `d15445834a5d200c5be328f876cc5d40c9a33d82`; all 41 integration paths independently matched without missing, unexpected or mismatched blobs. GitHub reported clean mergeability and accepted the ordinary merge. No separate PR documentation qualification was observed. [Closure receipt](../../../qualification/rum06/CLOSURE.json). RUM-07 is active; RUM-05-F01 is its direct authority entry requirement.
+
+
+**RUM-05-F01 disposition (RUM-07): RESOLVED.** Both JavaScript and Go direct authorities now reject stranded protected-discard meld/layoff actions and allow ordinary final discards after the protected card is consumed. The corrected 33-scenario/3,790-command parity suite and authenticated service qualification passed. [RUM-07 closure](RUM-07-BACKEND.md). Historical RUM-05 and RUM-06 receipts remain unchanged.

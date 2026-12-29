@@ -1,4 +1,4 @@
-# RUM-07 — Authoritative multiplayer backend (QUALIFIED — pending integration)
+# RUM-07 — Authoritative multiplayer backend (CLOSED)
 
 RUM-06 is closed. [Local acceptance](RUM-06-LOCAL.md), [engine acceptance](RUM-03-ENGINES.md), [AI acceptance](RUM-05-AI.md), [frozen v1 rules](rummy/v1/README.md). Preserve wallet-free local play and all qualified local persistence and presentation paths; do not introduce a backend dependency for local gameplay. Production multiplayer remains a later milestone.
 
@@ -22,8 +22,12 @@ Migration 033 registers the Rummy game and adds immutable seats, private snapsho
 
 - Corrected run [52633461681](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52633461681): 33 shared scenarios and 3,790 commands, exact JavaScript/Go state, projection and receipt parity, Go race detector, direct protected-discard and secure cold-recycle regressions.
 - Final run [52636162505](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52636162505): real isolated PostgreSQL 16; authenticated 2/3/4-seat transactions, concurrent idempotency, actual cold OS process, restricted grants, terminal settlement and migration replay. Both earlier artifacts were checksum-verified and passing tests reused. Final and original receipts are retained in [qualification/rum07](https://github.com/abvhiael/420-integrated-v0.1/tree/implementation/rum-07-backend/qualification/rum07).
-- Source `c6a3cfde847a673af12ddb956b4a0ef5f90c0518`; archive `f15e359bbdfb12492305a8789bed634ed48610cc`. RUM-05-F01 resolved. RUM-01-F01 and public artwork rights hold remain open. Production multiplayer remains disabled. Closure is effective only on verified merge.
+- Source `c6a3cfde847a673af12ddb956b4a0ef5f90c0518`; archive `f15e359bbdfb12492305a8789bed634ed48610cc`. RUM-05-F01 resolved. RUM-01-F01 and public artwork rights hold remain open. Production multiplayer remains disabled. Closure is effective on verified merge.
 
 ### Concurrent integration reconciliation
 
 The independently merged DT-R04/05 changes touched Media API livestream authorization, the DoobTube gateway and additive 420ID wallet helpers. Rummy authority, service, activation and profile blobs are unchanged. [Compatibility run #52639484794](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52639484794) passed the dependency-affected authenticated transaction suite, including all three seat counts and cold restart, with independently verified archival. Previous engine, registration and grant evidence remains valid. Documentation qualification on PR #1910 failed on inherited strict MkDocs link warnings from earlier Rummy/ABL milestones; no RUM-07 broken-link warning was emitted. No global documentation cleanup or unrelated app qualification is within RUM-07.
+
+## Formal closure
+
+[PR #1910](https://github.com/abvhiael/420-integrated-v0.1/pull/1910) merged into main at `277f8d7dde28a53b8d43e84c2c6bf1baf80805b4` after [final reconciled exact-source verification #52640061885](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52640061885). GitHub reported clean mergeability; ordinary merge accepted. Independently compared all 128 integration paths against the pinned final manifest: zero missing, unexpected or mismatched blobs. All 44 non-documentation PR receipt checks passed; inherited documentation failure is retained and not represented as successful. Permanent original, corrected, PostgreSQL, compatibility and scope receipts are preserved. [Formal closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/rum07/CLOSURE.json). RUM-05-F01 is resolved. RUM-08 is active; production and artwork holds remain unchanged.

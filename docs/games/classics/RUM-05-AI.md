@@ -27,3 +27,6 @@ Original run #52563516885 passed four strategy/worker tests, exact-source verifi
 ## Formal closure
 
 PR #1908 merged into main at `e59c572ad61e02bad35fc2a060c53d6ac86c0c96`; all 43 integration paths independently matched, without missing or unexpected files or blob mismatches. GitHub reported clean mergeability and accepted the ordinary merge. No separate PR documentation qualification was observed. [Closure receipt](../../../qualification/rum05/CLOSURE.json). RUM-06 is active. RUM-05-F01 remains recorded for future direct authority integration.
+
+
+**RUM-05-F01 disposition (RUM-07): RESOLVED.** Both JavaScript and Go direct authorities now reject stranded protected-discard meld/layoff actions and allow ordinary final discards after the protected card is consumed. The corrected 33-scenario/3,790-command parity suite and authenticated service qualification passed. [RUM-07 closure](RUM-07-BACKEND.md). Historical RUM-05 and RUM-06 receipts remain unchanged.

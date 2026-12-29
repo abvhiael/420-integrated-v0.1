@@ -1,0 +1,80 @@
+name: DT-R06 isolated persistence and durable jobs qualification
+on:
+  push:
+    branches: [dt-r06-persistence-only]
+    paths: [dt-r06-qualification.request]
+permissions:
+  contents: read
+jobs:
+  persistence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: doobtube_test
+          POSTGRES_USER: dt_r06_admin
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U dt_r06_admin -d doobtube_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DT_R06_TEST_ADMIN_DSN: postgresql://dt_r06_admin:disposable_ci_only@127.0.0.1:5432/doobtube_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f5f62387d05b294a75f8b68b879a291a818d3bbf
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact affected persistence, migration, worker and database consumers
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f5f62387d05b294a75f8b68b879a291a818d3bbf"
+          mkdir -p "$RUNNER_TEMP/dt-r06-persistence"
+          python -m pip install --only-binary=:all: -r doobtube/deploy/requirements-postgres.txt
+          python -m compileall -q doobtube
+          python -m unittest -v doobtube.tests.test_doobtube_persistence doobtube.tests.test_doobtube_backend doobtube.tests.test_doobtube_service doobtube.tests.test_doobtube_media doobtube.tests.test_doobtube_edge doobtube.tests.test_doobtube_ops doobtube.tests.test_doobtube_native.NativeTests.test_actual_launcher_public_feed_proxy_and_mutation_denial 2>&1 | tee "$RUNNER_TEMP/dt-r06-persistence/tests.log"
+          grep -F 'test_role_separation_and_postgres_restore' "$RUNNER_TEMP/dt-r06-persistence/tests.log"
+          if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/dt-r06-persistence/tests.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r06-persistence
+          path: ${{ runner.temp }}/dt-r06-persistence/
+          if-no-files-found: error
+          retention-days: 7
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f5f62387d05b294a75f8b68b879a291a818d3bbf
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - name: Affected runtime database-driver build and compose validation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dt-r06-build"
+          export SOURCE_SHA="f5f62387d05b294a75f8b68b879a291a818d3bbf"
+          export NODE_IMAGE="node@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b"
+          export PYTHON_IMAGE="python@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db"
+          docker build -f doobtube/deploy/Dockerfile --build-arg SOURCE_SHA --build-arg NODE_IMAGE --build-arg PYTHON_IMAGE -t doobtube-dt-r06:qualified . 2>&1 | tee "$RUNNER_TEMP/dt-r06-build/build.log"
+          docker run --rm --entrypoint python doobtube-dt-r06:qualified -c 'import os,psycopg; from doobtube.api.persistence import Store; assert os.getuid()==10001; s=Store(":memory:"); assert s.require_schema()==3; s.close(); print("PostgreSQL driver",psycopg.__version__,"and nonroot schema smoke PASS")' | tee "$RUNNER_TEMP/dt-r06-build/smoke.log"
+          export DOOBTUBE_CONFIG_DIR="$RUNNER_TEMP/config" DOOBTUBE_DATA_DIR="$RUNNER_TEMP/data" DOOBTUBE_EDGE_KEY="fixture" DOOBTUBE_OPERATOR_KEY="fixture" DOOBTUBE_DATABASE_DSN="fixture"
+          docker compose -f doobtube/deploy/compose.service.yml config --quiet
+          echo 'Compose validation PASS; no deployment' >> "$RUNNER_TEMP/dt-r06-build/smoke.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r06-build
+          path: ${{ runner.temp }}/dt-r06-build/
+          if-no-files-found: error
+          retention-days: 7

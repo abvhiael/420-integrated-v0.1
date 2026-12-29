@@ -1,4 +1,5 @@
 import {createServer} from "node:http";
+import {boundedJson420} from "../../generate/src/media-safety.js";
 import {authorizationMaterial,authorizationDigest} from "./domains.mjs";
 import {createProductionSurfaces420} from "../../generate/src/production-surfaces.js";
 import {createPlaybackServer420} from "../../playback/src/server.mjs";
@@ -34,7 +35,7 @@ async function body(req){
  if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers["content-type"]??""))throw failure(415,"INVALID_ARGUMENT");
  let size=0,parts=[];for await(const chunk of req){size+=chunk.length;if(size>65536)throw failure(413,"INVALID_ARGUMENT");parts.push(chunk)}
  let value;try{value=JSON.parse(Buffer.concat(parts).toString("utf8"))}catch{throw failure(400,"INVALID_ARGUMENT")}
- if(!value||typeof value!=="object"||Array.isArray(value))throw failure(400,"INVALID_ARGUMENT");return value;
+ if(!value||typeof value!=="object"||Array.isArray(value))throw failure(400,"INVALID_ARGUMENT");try{boundedJson420(value)}catch{throw failure(400,"INVALID_ARGUMENT")}return value;
 }
 function bearer(req){const m=/^Bearer ([A-Za-z0-9._~-]{1,2048})$/.exec(req.headers.authorization??"");if(!m)throw failure(401,"UNAUTHORIZED");return m[1]}
 function envelope(input,domain,operation,mutation,config){
@@ -57,7 +58,9 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
  const surfaces=createProductionSurfaces420(bindings.authorities);
  const domains=await required(bindings.composeDomains,"composeDomains")({config,surfaces});
  for(const [domain,operation] of routes)required(domains?.[domain]?.[operation],domain+"."+operation);
- const playback=createPlaybackServer420(bindings.playback);
+ const admission=bindings.admission;
+ const admit=async(scope,id)=>{if(admission&&await admission[scope](id)!==true)throw failure(429,"RATE_LIMITED")};
+ const playback=createPlaybackServer420({...bindings.playback,admitListener:id=>admit("actor",id)});
  const playbackHandler=playback.listeners("request")[0];
  const workers=workerNames.map(name=>({name,run:required(bindings.workers?.[name],name),running:false,healthy:true}));
  let closing=false,ready=false,checking=null,timer;
@@ -75,11 +78,14 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
   }));
  }
  const available=async()=>!closing&&workers.every(w=>w.healthy)&&await probe();
+ let inflight=0;
  const server=createServer(async(req,res)=>{
   res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
-  let requestId=null;
+  let requestId=null,held=false;
   try{
    const path=req.url??"";
+   if(path.length>512)throw failure(414,"INVALID_ARGUMENT");
+   if(path!=="/healthz"){if(inflight>=32)throw failure(503,"CAPACITY_EXCEEDED");inflight++;held=true;await admit("peer",req.socket.remoteAddress??"unknown");}
    if(req.method==="GET"&&/^\/internal\/420hz\/projection\/(public|notifications)$/.test(path)&&bindings.crossServiceRead){if(req.headers.origin||req.headers.cookie)throw failure(403,"FORBIDDEN");if(!await probe())throw failure(503,"DEPENDENCY_UNAVAILABLE");return json(res,200,await bindings.crossServiceRead(path.split("/").at(-1),req.headers.authorization))}
    if(req.method==="GET"&&path==="/healthz")return json(res,closing?503:200,{status:closing?"stopping":"alive"});
    if(req.method==="GET"&&path==="/readyz"){const ok=await available();return json(res,ok?200:503,{status:ok?"ready":"not_ready"})}
@@ -90,14 +96,14 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
      if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"GET, POST","Access-Control-Allow-Headers":"Authorization, Range","Cache-Control":"no-store"});return res.end()}
     }else if(req.headers.origin||req.method==="OPTIONS")throw failure(403,"FORBIDDEN");
     if(!await available())throw failure(503,"DEPENDENCY_UNAVAILABLE");
-    return playbackHandler(req,res);
+    return await playbackHandler(req,res);
    }
    const route=[...routes,...(bindings.webPresentation?presentationRoutes:[])].find(([d,o])=>path==="/v1/"+d+"/"+o);
    if(!route)throw failure(404,"NOT_FOUND");
    if(req.headers.origin&&config.webOrigin===req.headers.origin){
     res.setHeader("Access-Control-Allow-Origin",config.webOrigin);res.setHeader("Vary","Origin");
     if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"Authorization, Content-Type","Cache-Control":"no-store"});return res.end()}
-   }else if(req.method==="OPTIONS")throw failure(403,"FORBIDDEN");
+   }else if(req.headers.origin||req.method==="OPTIONS")throw failure(403,"FORBIDDEN");
    if(req.method!=="POST")throw failure(405,"NOT_SUPPORTED");
    const [domain,operation,publicRead,mutation]=route;
    const input=await body(req);requestId=token(input.requestId)?input.requestId:null;
@@ -106,6 +112,7 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    if(!publicRead||req.headers.authorization){
     actor=await deadline(()=>authenticate({token:bearer(req),...authorizationMaterial(input,config),materialDigest:authorizationDigest(input,config)}));
     if(!actor||!token(actor.actorRef)||actor.authorized!==true||actor.audience!==config.serviceId||!Number.isSafeInteger(actor.expiresAt)||actor.expiresAt<=Date.now()||(input.actorRef!==undefined&&input.actorRef!==actor.actorRef))throw failure(403,"FORBIDDEN");
+    await admit("actor",actor.actorRef);
    }else if(input.actorRef!==undefined)throw failure(403,"FORBIDDEN");
    // Adapters receive the authenticated actor separately and must implement domain
    // authorization, idempotency and canonical persistence; no client-provided role is trusted.
@@ -114,8 +121,9 @@ export async function createHost420(config,bindings,{workerIntervalMs=30000}={})
    if(!result||!["OK","ACCEPTED","PENDING","PARTIAL","REJECTED","FAILED"].includes(result.status)||!token(result.source)||!token(result.sourceVersion))throw failure(503,"DEPENDENCY_MISMATCH");
    const status={OK:200,ACCEPTED:202,PENDING:202,PARTIAL:200,REJECTED:403,FAILED:503}[result.status];
    return json(res,status,{...result,schemaVersion:1,requestId});
-  }catch(e){if(!res.headersSent)json(res,e.status??503,{schemaVersion:1,requestId,status:"FAILED",error:e.code??"DEPENDENCY_UNAVAILABLE",source:"420hz-host",sourceVersion:"1"});else res.destroy()}
+  }catch(e){if(!res.headersSent)json(res,e.status??503,{schemaVersion:1,requestId,status:"FAILED",error:e.code??"DEPENDENCY_UNAVAILABLE",source:"420hz-host",sourceVersion:"1"});else res.destroy()}finally{if(held)inflight--;}
  });
+ server.maxConnections=128;server.setTimeout(30000,socket=>socket.destroy());
  server.requestTimeout=15000;server.headersTimeout=10000;server.keepAliveTimeout=5000;server.maxRequestsPerSocket=100;
  return Object.freeze({server,async start(){if(closing)throw Error("HOST_CLOSED");await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(config.port,config.host,()=>{server.off("error",reject);resolve()})});timer=setInterval(()=>{void runWorkers()},workerIntervalMs);timer.unref();return server.address()},async stop(){if(closing)return;closing=true;clearInterval(timer);if(server.listening)await new Promise(resolve=>server.close(resolve));while(workers.some(w=>w.running))await new Promise(resolve=>setTimeout(resolve,25));await close()},probe});
 }

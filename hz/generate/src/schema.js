@@ -238,7 +238,8 @@ export function validateOutputManifest420(manifest, expected = {}) {
   const modelId = manifestString(manifest.modelId, "manifest.modelId", { required: true, max: 256 });
   const modelVersion = manifestString(manifest.modelVersion, "manifest.modelVersion", { required: true, max: 128 });
   const providerJobRef = manifestString(manifest.providerJobRef, "manifest.providerJobRef", { required: true, max: 256 });
-  const artifacts = (manifest.artifacts ?? []).map(validateArtifact);
+  if(!Array.isArray(manifest.artifacts)||manifest.artifacts.length>32)throw new GenerationError420("MALFORMED_RESULT","artifact count invalid");
+  const artifacts = manifest.artifacts.map(validateArtifact);
   if (!artifacts.some((a) => a.kind === "MIX")) {
     throw new GenerationError420("MALFORMED_RESULT", "output manifest must contain a MIX artifact");
   }

@@ -1,7 +1,0 @@
-# 8A.7.6 SDK private witness proof generation
-
-The opt-in Go 1.24 zkstorage SDK module now loads independently pinned R1CS, proving and verifying key digests, checks exact compiled circuit equivalence, decodes retained keys safely, and proves a local encrypted shard against the consumer-pinned commitment. It locally verifies every generated proof and exports only 288-byte adapter payload and public root/scope/challenge. No setup generation or network upload occurs in the runtime API.
-
-Scope V1 is keccak256(abi.encode("420/STORAGE/PRIVATE_WITNESS_SCOPE/V1", chainId, scheduler, agreementId, providerId, commitmentId, schemeId, uint32(windowIndex))). The caller must read canonical resolved challenge, window timing and identifiers at a consistent trusted chain state. The SDK does not itself authenticate RPC responses. Scope integration with the canonical settlement caller remains 8A.7.7; the candidate read-only adapter accepts the SDK payload now. Production eligibility remains disabled.
-
-Dedicated CI downloads the exact original 8A.7.4 candidate bundle (run 46799707112, artifact 15565427290), pins the ZIP SHA-256 and relation/VK digests, checks its internal checksums, and never regenerates setup. It generates a new synthetic encrypted-shard proof, verifies it locally and on the actual exported core through the merged adapter, and checks scope ABI and negative paths. The existing artifact is subject to GitHub retention; durable storage of the original keys is required for continued reuse after expiration. No production ceremony is asserted.

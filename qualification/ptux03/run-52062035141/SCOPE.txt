@@ -1,4 +1,0 @@
-.github/workflows/pt-ux03-card-ack.yml
-bong-goggles/web/core/potopoly-local-ui.js
-bong-goggles/web/test/potopoly-ptux03-card-ack.mjs
-docs/games/PT-UX03-TABLETOP.md

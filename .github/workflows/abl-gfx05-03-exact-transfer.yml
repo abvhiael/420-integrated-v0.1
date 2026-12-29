@@ -1,0 +1,28 @@
+name: ABL GFX-05.03 exact PNG transfer
+on:
+  push:
+    branches:
+      - abl-gfx05-03-png-archive-transfer
+permissions:
+  contents: write
+jobs:
+  exact-png-transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify original PNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/abl-gfx05-03
+          out=qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png
+          cat transfer/part-*.b64 | base64 -d > "$out"
+          test "$(wc -c < "$out")" = 3864890
+          echo "2c2955a8a0045bcdceb70d1f07a83ce2cdc81dce82824e03b654925ff0ab0ba1  $out" | sha256sum -c -
+          test "$(git hash-object "$out")" = 15dd1269390ad90ca9101d405b0dae4aedc836ea
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$out"
+          git commit -m 'Archive exact original GFX-05.03 review PNG [skip ci]'
+          git push origin HEAD:abl-gfx05-03-png-archive-transfer

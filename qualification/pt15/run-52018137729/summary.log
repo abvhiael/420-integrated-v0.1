@@ -1,1 +1,0 @@
-{"status":"PASS","matches":10000,"canonical":{"completed":5000,"censored":0,"meanCommands":618.1514},"penaltyRemoval":{"completed":5000,"censored":0,"meanCommands":615.7348},"meanPairedDifference":2.4166,"relativeRestrictedDurationChange":0.003924741625777939}

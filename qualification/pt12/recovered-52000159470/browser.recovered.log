@@ -1,5 +1,0 @@
-2026-12-26T19:57:30.7708019Z === RUN   TestPT12ChromiumSocial
-2026-12-26T19:57:41.4366476Z {"status":"PASS","clients":3,"outsiderExcluded":true,"roomChat":true,"privateChat":true,"storedXSSRejected":true,"report":true,"personalHide":true,"statistics":true,"consent":true,"viewports":[1440,390,320],"browserErrors":0,"externalRequests":0}
-2026-12-26T19:57:41.5719032Z --- PASS: TestPT12ChromiumSocial (10.80s)
-2026-12-26T19:57:41.5745625Z PASS
-2026-12-26T19:57:41.5746607Z ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	10.813s

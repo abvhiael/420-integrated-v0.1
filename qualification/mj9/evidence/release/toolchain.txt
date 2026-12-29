@@ -1,3 +1,0 @@
-go version go1.26.11 linux/amd64
-v22.23.5
-10.9.9

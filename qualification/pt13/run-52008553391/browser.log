@@ -1,5 +1,0 @@
-=== RUN   TestPT13ChromiumRecovery
-{"status":"PASS","browserRefresh":true,"lostResponseReplay":true,"networkDisconnect":true,"deviceSwitch":true,"revision":7,"balances":[1450,1550],"browserErrors":0,"externalRequests":0}
---- PASS: TestPT13ChromiumRecovery (7.04s)
-PASS
-ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	7.053s

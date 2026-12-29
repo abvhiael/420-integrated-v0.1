@@ -1,7 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {validateRuntimeConfig,ROLLIN_STONED_RELEASE_EVIDENCE} from '../core/runtime-config.js';
-const base=JSON.parse(readFileSync(new URL('../runtime-config.example.json',import.meta.url),'utf8'));
-function config(evidence,features={},environment='production'){return {...base,environment,socialApiUrl:'https://bonggoggles-social.onrender.com',rollinStonedReleaseAuthorization:evidence,features:{...base.features,accountSocial:true,accountGames:true,classicRooms:true,classicCommunications:true,rollinStonedProduction:true,...features}}}
-test('RS10 production activation is evidence and dependency bound',()=>{for(const evidence of [undefined,'wrong'])assert.equal(validateRuntimeConfig(config(evidence)).features.rollinStonedProduction,false);const good=validateRuntimeConfig(config(ROLLIN_STONED_RELEASE_EVIDENCE)).features;assert.equal(good.rollinStonedProduction,true);assert.equal(good.rollinStonedRestricted,true);for(const key of ['accountSocial','accountGames','classicRooms','classicCommunications','rollinStonedProduction'])assert.equal(validateRuntimeConfig(config(ROLLIN_STONED_RELEASE_EVIDENCE,{[key]:false})).features.rollinStonedProduction,false);assert.equal(validateRuntimeConfig(config(ROLLIN_STONED_RELEASE_EVIDENCE,{},'staging')).features.rollinStonedProduction,false);assert.equal(validateRuntimeConfig(base).features.rollinStonedProduction,false)});

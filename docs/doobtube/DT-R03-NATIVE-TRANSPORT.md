@@ -24,3 +24,7 @@ Media /v1/search accepts only cursor and limit. The consumer filters text locall
 
 ### Shared Media authority correction
 Secure Media replay receipts are now namespaced by verified stable actor, wallet, chain, network and client key; cross-actor replay cannot bypass the actor check, while refreshed sessions of the same principal retain idempotency. The internal unsecured compatibility constructor retains its prior behavior. Durable distributed replay storage and atomic concurrent effect claims remain owning-service deployment obligations, not proven by in-memory receipts. Pinned TLS uses the configured IP with the original hostname/SNI, and the handshake shares the operation deadline.
+
+### Integrated regression fixture location
+
+The original cross-language test source has been preserved byte-for-byte as `scripts/doobtube/native_media_transport_test.go.txt`. For an explicitly scoped future run, copy it to `media/api/doobtube_native_transport_test.go` in the temporary qualification checkout. This prevents an unrelated mixed-package Go discovery error; original qualified-source receipts remain unchanged.

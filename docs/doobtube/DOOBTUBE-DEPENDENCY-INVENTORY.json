@@ -119,6 +119,11 @@
     "native_clients": "doobtube/integrations/native.py",
     "native_runtime": "doobtube/ops/server.py",
     "live": false,
-    "acceptance": "docs/doobtube/DT-R03-ACCEPTANCE.json"
+    "acceptance": "docs/doobtube/DT-R03-ACCEPTANCE.json",
+    "integration": {
+      "merge_commit": "920de3c5a2a76bcf6b77b34389ef595c64142cfd",
+      "status": "CLOSED_REPOSITORY_SCOPE",
+      "live": false
+    }
   }
 }

@@ -31,4 +31,16 @@ Supplement: run 52460183906 passed on `86e27930eb640c857bc9b9291b59cfdd55d48533`
 
 ## DT-R02 and DT-R03 repository qualification
 
-DT-R02 acceptance is retained in `DT-R02-ACCEPTANCE.json`; DT-R03 acceptance is retained in `DT-R03-ACCEPTANCE.json`. Both are qualified and archived on the dependent implementation branch, not yet merged. DT-R03: 33 distinct Python, 9 JavaScript and 6 Go test cases passed across exact source candidates, 48 distinct tests total. Signed-discovery verification and actual authenticated Media handler transport are qualified locally; live issuer, service identity and production authorization are not claimed. See `qualification/doobtube-dt-r03/RECEIPT.json` and the original ZIPs. No new deployment or broad qualification was authorized.
+DT-R02 acceptance is retained in `DT-R02-ACCEPTANCE.json`; DT-R03 acceptance is retained in `DT-R03-ACCEPTANCE.json`. Both are repository-qualified, archived and merged; see the final closure record below. DT-R03: 33 distinct Python, 9 JavaScript and 6 Go test cases passed across exact source candidates, 48 distinct tests total. Signed-discovery verification and actual authenticated Media handler transport are qualified locally; live issuer, service identity and production authorization are not claimed. See `qualification/doobtube-dt-r03/RECEIPT.json` and the original ZIPs. No new deployment or broad qualification was authorized.
+
+## DT-R02 / DT-R03 final closure — 2026-12-29
+
+- Merge: `920de3c5a2a76bcf6b77b34389ef595c64142cfd`; prior main `a8c068f96fc08051c5b54e9b97e77d6cede0158b`; qualified branch parent `d40cfd094e1e219e8dc9ca976de73fcb40fd4aee`. Both qualified milestones are ancestors of main. No intervening main changes overlapped the qualified delta.
+- Exact DoobTube application, Media API and both qualification archive trees verified. All 14 original ZIP Git blob identities match retained verification (8 DT-R02; 6 DT-R03).
+- Retained qualification: DT-R02 55 passing tests; DT-R03 48 distinct passing tests; no current failures. Counts are per milestone and not a deduplicated aggregate. No new tests required for this integration.
+- Integration-only fixture rename: `scripts/doobtube/native_media_transport_test.go.txt` preserves the identical tested blob, avoids mixed Go package discovery and can be copied to `media/api/doobtube_native_transport_test.go` for future focused qualification. Historical workflow evidence retains its original source revision and path.
+- Direct non-force two-parent merge accepted by GitHub. Main reported unprotected; no protection changes, no PR or manual dispatch. Exact-source qualification is retained without redundant CI or deployment.
+- DT-R02 and DT-R03 CLOSED at repository scope. Live canonical Registry publication/issuer, deployed contract and service identity, Wallet session gateway, deployable backend and public-testnet/production gates remain outstanding. No live readiness claim.
+- Next: DT-R04 — 420ID, Wallet and authenticated session authority.
+
+Permanent integration receipt: `qualification/doobtube-dt-r02-r03-merge-receipt.json`.

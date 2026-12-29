@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r03-acceptance-v1",
   "milestone": "DT-R03",
-  "status": "QUALIFIED_IMPLEMENTED_REPOSITORY_SCOPE_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "baseline_dt_r02": "8760214ecf80e649252f078e069d53b1b6fa7971",
   "qualified_final": "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77",
   "source_candidates": [
@@ -141,5 +141,19 @@
     ],
     "independent_download_digest_and_blob_verified": true
   },
-  "integration_pending": true
+  "integration_pending": false,
+  "integration": {
+    "merge_commit": "920de3c5a2a76bcf6b77b34389ef595c64142cfd",
+    "verified": true,
+    "qualified_ancestor": true,
+    "receipt": "qualification/doobtube-dt-r02-r03-merge-receipt.json",
+    "fixture_only_rename": {
+      "from": "scripts/doobtube/native_media_transport_test.go",
+      "to": "scripts/doobtube/native_media_transport_test.go.txt",
+      "blob": "8eb91aee1bb5e985339a102a925472426c54f393",
+      "reason": "avoid mixed Go packages during ordinary package discovery; contents unchanged; original test source retained in qualified commit"
+    },
+    "live_release_authorized": false
+  },
+  "next": "DT-R04"
 }

@@ -1,0 +1,60 @@
+{
+  "schema": "doobtube-dt-r02-r03-integration-v1",
+  "date": "2026-12-29",
+  "status": "CLOSED_REPOSITORY_SCOPE",
+  "merge_commit": "920de3c5a2a76bcf6b77b34389ef595c64142cfd",
+  "prior_main": "a8c068f96fc08051c5b54e9b97e77d6cede0158b",
+  "qualified_branch_parent": "d40cfd094e1e219e8dc9ca976de73fcb40fd4aee",
+  "dt_r02_qualified_source": "abd5a5addaea39140296ae26c79f102fd643395d",
+  "dt_r02_reconciled_head": "8760214ecf80e649252f078e069d53b1b6fa7971",
+  "dt_r03_qualified_source": "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77",
+  "dt_r03_archive_head": "d40cfd094e1e219e8dc9ca976de73fcb40fd4aee",
+  "intervening_main_commits": 23,
+  "overlapping_paths": 0,
+  "merge_method": "user-authorized two-parent non-force ref update; main reported unprotected; no protection settings changed",
+  "source_trees": {
+    "doobtube": "c5741f41c7f18df761ce8bfd15e774062cdd72c0",
+    "media/api": "ac9197ed2edc13a50f542a24b9d227147c7e61bf",
+    "qualification/doobtube-dt-r02": "1fa793f27e97c7585976bfae34e8c84e9d3852ee",
+    "qualification/doobtube-dt-r03": "4bfad9dc3cbf4146ac1d7338b9c20a7690879847"
+  },
+  "archive": {
+    "original_zips": 14,
+    "r02_files": 50,
+    "r03_files": 27,
+    "original_zip_blob_ids_verified": true,
+    "previous_independent_sha256_verification_preserved": true
+  },
+  "fixture_rename": {
+    "from": "scripts/doobtube/native_media_transport_test.go",
+    "to": "scripts/doobtube/native_media_transport_test.go.txt",
+    "blob": "8eb91aee1bb5e985339a102a925472426c54f393",
+    "reason": "avoid mixed Go packages during ordinary package discovery; contents unchanged; original test source retained in qualified commit"
+  },
+  "qualification": {
+    "dt_r02_passing_tests": 55,
+    "dt_r03_distinct_passing_tests": 48,
+    "current_failed": 0,
+    "new_tests_executed": 0,
+    "scope": "retained repository qualification; counts per milestone, not a deduplicated aggregate"
+  },
+  "live_release": {
+    "authorized": false,
+    "verified": false,
+    "gates": [
+      "canonical Registry issuer/publication and on-chain bindings",
+      "deployed Media and other owner service endpoints",
+      "DT-R04 authenticated session gateway",
+      "DT-R05 deployable backend",
+      "DT-R19 and DOOBTUBE-12 live qualification"
+    ]
+  },
+  "ci": {
+    "pr_created": false,
+    "manual_dispatches": 0,
+    "skip_ci_merge": true,
+    "skip_ci_closure": true,
+    "reason": "retain applicable exact-source qualification; no redundant PR suites or documentation deployment"
+  },
+  "next": "DT-R04"
+}

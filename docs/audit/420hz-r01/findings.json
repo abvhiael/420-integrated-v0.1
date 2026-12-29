@@ -189,16 +189,20 @@
       "priority": "P0",
       "description": "Distributed replay and quotas",
       "owner": "HZ-R07/HZ-R17",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Closed within repository-local HZ-R07/HZ-R17 scope: atomic PostgreSQL distributed request admission and bounded host capacity, durable replay and concurrent quota/restart qualification; live edge admission, NAT/proxy topology, DDoS/Sybil capacity and live authority remain gated.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r17-security-archive/pr-1901/RECEIPT.json"
     },
     {
       "id": "HZ-F21",
       "priority": "P0",
       "description": "Media upload and integrity",
       "owner": "HZ-R04/HZ-R17",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Closed within repository-local HZ-R04/HZ-R17 scope: bounded structure/size/UTF-8/prototype-safe artifact validation, canonical PCM duration/integrity and inert artwork/lyrics controls at provider acceptance, retrieval, publication and playback. Unsupported formats fail closed; broader media scanning, isolated third-party provider and live storage/media deployment remain gated.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r17-security-archive/pr-1901/RECEIPT.json"
     },
     {
       "id": "HZ-F22",
@@ -224,8 +228,10 @@
       "priority": "P1",
       "description": "Dependency and supply chain",
       "owner": "HZ-R17",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "disposition": "Closed within repository-local HZ-R17 scope: pinned Creative Indexer lockfile, npm audit/provenance and Go vulnerability/reproducibility checks; final non-root shell-free runtime payload reproduced with zero high/critical Trivy findings. Rejected candidates preserved; dependency scans are point-in-time and live release/deployment gates remain.",
+      "evidence": "https://github.com/abvhiael/420-integrated-v0.1/blob/main/qualification/hz-r17-security-archive/pr-1901/RECEIPT.json"
     },
     {
       "id": "HZ-F25",

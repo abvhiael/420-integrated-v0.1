@@ -250,7 +250,9 @@ class ServiceHandler(DevelopmentHandler):
             if self.command not in ("GET","HEAD") or q:return self.error(404,"NOT_FOUND")
             rel=p.lstrip("/") or "index.html"
             target=(self.server.web_root/rel).resolve()
-            content_type=STATIC_TYPES.get(target.suffix)\n            if rel in ("build-meta.json","asset-manifest.json") and target==self.server.web_root/rel:content_type="application/json"\n            if self.server.web_root not in target.parents or not content_type or not target.is_file():return self.error(404,"NOT_FOUND")
+            content_type=STATIC_TYPES.get(target.suffix)
+            if rel in ("build-meta.json","asset-manifest.json") and target==self.server.web_root/rel:content_type="application/json"
+            if self.server.web_root not in target.parents or not content_type or not target.is_file():return self.error(404,"NOT_FOUND")
             if target.stat().st_size>8<<20:return self.error(503,"STATIC_FILE_LIMIT")
             payload=target.read_bytes()
             self.send_response(200);self.send_header("Content-Type",content_type)

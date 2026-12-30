@@ -2,6 +2,7 @@
 # namespace (or colocate both processes on the host); terminate TLS at edge ingress.
 services:
   backend:
+    image: doobtube-backend:${SOURCE_SHA:?exact source revision required}
     build:
       context: ../..
       dockerfile: doobtube/deploy/Dockerfile
@@ -30,3 +31,29 @@ services:
       interval: 30s
       timeout: 3s
       retries: 3
+
+  projector:
+    profiles: ["projection"]
+    image: doobtube-backend:${SOURCE_SHA:?exact source revision required}
+    pull_policy: never
+    entrypoint: ["python","-m","doobtube.ops.projector","--config","/run/doobtube/service.json"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    volumes:
+      - "${DOOBTUBE_CONFIG_DIR:?operator config directory required}:/run/doobtube:ro"
+    environment:
+      DOOBTUBE_DATABASE_DSN: ${DOOBTUBE_DATABASE_DSN:?runtime PostgreSQL credential required}
+      DOOBTUBE_MEDIA_HISTORY_TOKEN: ${DOOBTUBE_MEDIA_HISTORY_TOKEN:-}
+    restart: on-failure:3
+    stop_grace_period: 35s
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      disable: true

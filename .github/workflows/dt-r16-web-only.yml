@@ -1,0 +1,70 @@
+name: DT-R16 browser corrective qualification
+on:
+  push:
+    branches: [dt-r16-web-only]
+    paths: [dt-r16-web.request]
+permissions:
+  contents: read
+jobs:
+  browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DT16_BROWSER: ${{ matrix.engine }}
+      DT10_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c3c1b1105081f6fb4d81ee8915196facecc3031
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact source and install pinned browser qualification dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+          d="$RUNNER_TEMP/dt16-browser"; mkdir -p "$d"; git rev-parse HEAD > "$d/source.txt"
+          node --check doobtube/web/app.js
+          node doobtube/web/scripts/build.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps "$DT16_BROWSER"
+          if [ "$DT16_BROWSER" = chromium ]; then python -m playwright install chrome; fi
+          npm install --prefix "$RUNNER_TEMP/dt16-axe" --no-audit --no-fund axe-core@4.10.3
+      - name: Responsive, accessibility and actual owner frontend paths
+        run: |
+          set -euo pipefail
+          export DT16_AXE="$RUNNER_TEMP/dt16-axe/node_modules/axe-core/axe.min.js"
+          python -m unittest -v doobtube.tests.test_dt_r16_browser 2>&1 | tee "$RUNNER_TEMP/dt16-browser/responsive.log"
+      - name: Real media playback, seek, recovery and local captions
+        if: always()
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_dt_r10_browser 2>&1 | tee "$RUNNER_TEMP/dt16-browser/playback.log"
+      - name: Existing affected consent, moderation and data frontend regressions
+        if: matrix.engine == 'chromium' && always()
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_dt_r12_owner_browser doobtube.tests.test_dt_r13_browser doobtube.tests.test_dt_r14_browser 2>&1 | tee "$RUNNER_TEMP/dt16-browser/owner-regression.log"
+      - name: Actual Chrome camera capture and live viewing
+        if: matrix.engine == 'chromium' && always()
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_dt_r11_browser 2>&1 | tee "$RUNNER_TEMP/dt16-browser/live.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt16-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt16-browser
+          if-no-files-found: error

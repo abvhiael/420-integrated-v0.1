@@ -55,8 +55,8 @@
   },
   "live": {
     "backend": "not provisioned",
-    "database": "Dedicated Neon PostgreSQL 16 provisioned; schema v5 and least-privilege table grant readback passed; deployed process connectivity and backup/recovery not yet qualified",
-    "gateway": "isolated only",
+    "database": "Dedicated Neon PostgreSQL 16 application and gateway databases provisioned; 14+3 tables, role grants and runtime cross-database CONNECT isolation verified. Actual application and gateway process connectivity and backup/recovery not yet qualified.",
+    "gateway": "Isolated runtime qualification retained; dedicated gateway database provisioned; live issuer registration and process not qualified",
     "dns_tls": "unverified",
     "media": "no authenticated live bindings"
   },
@@ -67,7 +67,10 @@
   "integration": {
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
     "status": "HOLD_MAIN_MERGE",
-    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge."
+    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge.",
+    "reconciled_main": "40d465d9c7d00b3fc42a0261fa544530e0661614",
+    "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d"
   },
-  "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json"
+  "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
+  "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json"
 }

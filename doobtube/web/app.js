@@ -51,7 +51,7 @@ function card(item){
   const small=document.createElement('small');small.textContent=(item.creator_ref||item.owner_ref||'Unknown creator')+' · '+(item.status||item.state||'PUBLIC');
   a.append(strong,small);return a;
 }
-function renderItems(sel,items){setChildren(sel,items.map(card));}
+function renderItems(sel,items){setChildren(sel,items.filter(x=>/^dt-[0-9a-f]{64}$/.test(x.media_asset_id||x.id||'')).map(card));}
 function route({focus=false}={}){
   const r=parseRoute(location.hash);
   $$('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===r.name));
@@ -63,7 +63,7 @@ function route({focus=false}={}){
   if(r.name==='library')loadLibrary();
   if(r.name==='status')renderStatus();
   if(r.name==='data'){resetData();if(/^dt-[0-9a-f]{64}$/.test(r.param))$('#data-id').value=r.param;renderDataControls();}else resetData();
-  if(r.name==='moderation'&&/^dt-[0-9a-f]{64}$/.test(r.param))$('#case-target').value=r.param;
+  if(r.name==='moderation'){caseEpoch++;caseSnapshot=null;reviewEpoch++;reviewSnapshot=null;setChildren('#case-history',[]);setChildren('#moderator-history',[]);$('#case-target').value=/^dt-[0-9a-f]{64}$/.test(r.param)?r.param:'';}
   if(r.name==='subscriptions'){void loadPreferences();void loadSubscriptions();}
   if(r.name==='live'){void refreshPublicLive();scheduleLivePoll();if(state.session?.walletVerified)void refreshLive();}
   else{stopCapture();clearLiveViewer();clearTimeout(livePoll);}
@@ -71,7 +71,7 @@ function route({focus=false}={}){
 function renderRuntime(){
   show('#moderator-panel',state.session?.moderator===true&&feature(state.config,'moderation'));
   const ready=state.config?readiness(state.config):{ready:false,missing:['config']};
-  text('#runtime-state',ready.ready?'Runtime resolved':'Runtime unresolved');
+  text('#runtime-state',ready.ready&&state.media&&state.compat&&state.caps?'Runtime resolved':'Runtime unresolved');
   text('#wallet-state',state.session?.walletVerified?'Wallet verified '+state.session.wallet.slice(0,8)+'…':state.wallet?'Wallet connected; API proof required':'Wallet disconnected');
   $('#connect-wallet').textContent=state.wallet?'Reconnect wallet':'Connect wallet';
   renderDataControls();
@@ -134,7 +134,8 @@ async function loadFeed({append=false}={}){
   try{
     const p=await state.dt.feed({cursor:append?state.feedCursor:'',limit:24});
     if(epoch!==feedEpoch)return;
-    const items=Array.isArray(p.items)?p.items:[];
+    if(!Array.isArray(p.items)||p.items.length>24)throw Error('Invalid public feed page');
+    const items=p.items.filter(v=>/^dt-[0-9a-f]{64}$/.test(v.media_asset_id||v.id||''));
     state.feed=append?[...state.feed,...items]:items;state.feedCursor=p.next_cursor||'';
     renderPreferredFeed();show('#feed-more',!!state.feedCursor);
   }catch(e){if(epoch!==feedEpoch)return;show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',false);}
@@ -200,8 +201,9 @@ function renderAsset(asset){
 }
 async function refreshPublication(){
   try{
-    requireWallet('upload');const id=$('#publication-id').value.trim();const epoch=state.authorityEpoch;
-    const item=await state.media.publication(id);if(epoch!==state.authorityEpoch)throw Error('Authority changed');
+    const wallet=requireWallet('upload').account.toLowerCase();const id=$('#publication-id').value.trim();const epoch=state.authorityEpoch;
+    $('#publication-version').value='';const item=await state.media.publication(id);if(epoch!==state.authorityEpoch||$('#publication-id').value.trim()!==id)return;
+    if(item.id!==id||item.owner_ref!==wallet||!Number.isSafeInteger(item.version)||item.version<1)throw Error('Owner publication unavailable.');
     $('#publication-version').value=String(item.version);
     status('#publication-status',item.status+' · '+item.visibility+' · revision '+item.version);
   }catch(e){status('#publication-status',e.message||String(e),'error');}
@@ -209,14 +211,15 @@ async function refreshPublication(){
 async function changePublication(event){
   event.preventDefault();
   try{
-    requireWallet('upload');const epoch=state.authorityEpoch;
+    const wallet=requireWallet('upload').account.toLowerCase();const epoch=state.authorityEpoch;
     const id=$('#publication-id').value.trim(),version=Number($('#publication-version').value);
     const action=$('#publication-action').value,payload={action,version};
     if(!Number.isSafeInteger(version)||version<1)throw Error('Refresh current publication revision first.');
     if(action==='attach')payload.job_id=$('#publication-job').value.trim();
     if(action==='publish'||action==='visibility')payload.visibility=$('#publication-visibility').value;
     const result=await state.media.changePublication(id,payload,idempotencyKey('publication'));
-    if(epoch!==state.authorityEpoch)throw Error('Authority changed');
+    if(epoch!==state.authorityEpoch||$('#publication-id').value.trim()!==id)return;
+    if(result.id!==id||result.owner_ref!==wallet||!Number.isSafeInteger(result.version)||result.version<=version)throw Error('Publication change not confirmed. Refresh state.');
     $('#publication-version').value=String(result.version);
     status('#publication-status',result.status+' · '+result.visibility+' · revision '+result.version,'success');
   }catch(e){status('#publication-status',e.message||String(e),'error');}
@@ -236,7 +239,7 @@ async function renderCreator(ref,{append=false}={}){
  if(!append||creatorRef!==ref){creatorRef=ref;creatorCursor='';creatorItems=[];renderItems('#creator-items',[]);}
  text('#creator-name',ref?'Wallet-controlled channel: '+ref:'Creator reference unavailable');show('#creator-more',false);
  status('#creator-state','Loading canonical creator videos…');
- if(!state.media||!ref){status('#creator-state','Creator unavailable.','error');return;}
+ if(!state.media||!/^0x[0-9a-f]{40}$/.test(ref)){status('#creator-state','Creator unavailable.','error');return;}
  try{
   const p=await state.media.creator(ref,{cursor:append?creatorCursor:'',limit:24});
   if(epoch!==creatorEpoch||parseRoute(location.hash).name!=='creator'||parseRoute(location.hash).param!==ref)return;
@@ -371,6 +374,7 @@ async function retryUpload(){
 }
 async function abandonUpload(){
   if(state.uploadBusy)return;const authority=state.authorityEpoch;const r=retryState('upload');if(!r)return status('#upload-state','No selected upload. Reselect the canonical placement first.','error');
+  if(!confirm('Abandon the selected staged upload? Canonical capacity is not cancelled.'))return;
   setUploadBusy(true);try{requireWallet('upload');const epoch=state.authorityEpoch;const v=await state.media.admitUpload(r.payload.payload,idempotencyKey('admit'));
     if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
     const out=await state.media.abandonUpload(v.upload_id,idempotencyKey('abandon'));if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
@@ -479,7 +483,7 @@ function applyPreferences(p){
 }
 async function loadPreferences(){
  const ticket=++preferencesEpoch,authority=state.authorityEpoch;
- if(!state.dt||!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified)return;
+ if(!state.dt||!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified){status('#preferences-state','Sign in or connect a verified Wallet to manage preferences.');return;}
  try{
   const v=await state.dt.preferences();if(ticket!==preferencesEpoch||authority!==state.authorityEpoch)return;
   if(!v.preferences||typeof v.preferences!=='object'||Array.isArray(v.preferences))throw Error('Invalid preferences');
@@ -585,6 +589,7 @@ $('#live-viewer').addEventListener('error',()=>{const p=$('#live-viewer');if(p.g
 $('#preferences-form').addEventListener('submit',savePreferences);$('#report-form').addEventListener('submit',report);$('#appeal-form').addEventListener('submit',appeal);
 $('#publication-form').addEventListener('submit',changePublication);
 $('#publication-refresh').addEventListener('click',refreshPublication);
+$('#publication-id').addEventListener('input',()=>{$('#publication-version').value='';status('#publication-status','Refresh the current publication revision.');});
 $('#playback-refresh').addEventListener('click',()=>{const id=parseRoute(location.hash).param;if(id)void loadAsset(id);});
 $('#data-form').addEventListener('submit',e=>{e.preventDefault();void manageData('status');});
 $('#data-id').addEventListener('input',()=>{state.dataEpoch++;status('#data-state','Check this publication before requesting deletion.');});
@@ -613,7 +618,7 @@ async function loadLocalCaptions(){
  try{
   if(!$('#player').getAttribute('src')||file.size<7||file.size>256*1024||!file.name.toLowerCase().endsWith('.vtt'))throw Error('Select a local WebVTT file of at most 256 KiB for the current video.');
   const raw=await file.text();if(ticket!==captionEpoch||playback!==state.playbackEpoch)return;
-  if(!/^\uFEFF?WEBVTT(?:[ \t][^\r\n]*)?\r?\n/.test(raw))throw Error('Invalid WebVTT header.');
+  if(!/^(?:\uFEFF)?WEBVTT(?:[ \t][^\r\n]*)?\r?\n/.test(raw))throw Error('Invalid WebVTT header.');
   localCaptionURL=URL.createObjectURL(new Blob([raw],{type:'text/vtt'}));
   const track=document.createElement('track');track.kind='captions';track.label='Local captions';track.src=localCaptionURL;track.default=true;
   track.addEventListener('load',()=>{if(ticket===captionEpoch){track.track.mode='showing';text('#caption-state','Local captions loaded. They have not been verified by the publisher.');}});

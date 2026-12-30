@@ -36,3 +36,5 @@ progress{display:block;max-width:100%;width:100%;height:1.25rem;accent-color:var
 @media(max-width:420px){.shell{width:calc(100% - 1rem)}.panel{padding:.75rem}.kv{grid-template-columns:1fr;gap:.1rem}.nav{gap:.25rem}.nav a{padding:.45rem .65rem}.actions>*{min-width:0;flex:1 1 auto}.hero-brand{gap:.75rem}}
 
 #library-page-state:focus{outline:3px solid var(--accent);outline-offset:3px}
+
+input,select,textarea{border-color:#74887a}button:disabled{opacity:.65}.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.25em}.actions>a{display:inline-flex;align-items:center;min-height:44px}

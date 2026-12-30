@@ -25,6 +25,7 @@ type Server struct {
 	projectionToken [32]byte
 	scopedUploads ScopedUploads
  videoPublications VideoPublications
+ browserBroadcasts BrowserBroadcasts
 }
 
 func NewServer(backend Backend) (*Server, error) {
@@ -57,7 +58,15 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/uploads/{id}/chunk", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/uploads/{id}/finish", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/uploads/{id}/abandon", s.handleScopedUpload)
-	mux.HandleFunc("POST /v1/livestreams", s.handleCreateLivestream)
+ mux.HandleFunc("GET /v1/broadcasts",s.handleBroadcast)
+ mux.HandleFunc("POST /v1/broadcasts",s.handleBroadcast)
+ mux.HandleFunc("GET /v1/broadcasts/{id}",s.handleBroadcast)
+ mux.HandleFunc("POST /v1/broadcasts/{id}/grant",s.handleBroadcast)
+ mux.HandleFunc("POST /v1/broadcasts/{id}/clip",s.handleBroadcast)
+ mux.HandleFunc("POST /v1/broadcasts/{id}/stop",s.handleBroadcast)
+ mux.HandleFunc("GET /v1/broadcast-viewers",s.handleBroadcast)
+ mux.HandleFunc("GET /v1/broadcast-viewers/{id}/{seq}",s.handleBroadcast)
+ mux.HandleFunc("POST /v1/livestreams", s.handleCreateLivestream)
 	mux.HandleFunc("GET /v1/livestreams/{id}", s.handleGetLivestream)
 	mux.HandleFunc("POST /v1/livestreams/{id}/start", s.handleStartLivestream)
 	mux.HandleFunc("POST /v1/livestreams/{id}/stop", s.handleStopLivestream)
@@ -112,7 +121,9 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 		caps.Features["media.scoped_upload_v1"]=true
  if s.videoPublications!=nil { caps.Features["media.video_publication_v1"]=true }
 	}
-	s.write(w, http.StatusOK, caps)
+ if caps.Features==nil{caps.Features=map[string]bool{}}
+ caps.Features["media.browser_broadcast_v1"]=s.browserBroadcasts!=nil&&s.Security!=nil
+ s.write(w, http.StatusOK, caps)
 }
 
 func (s *Server) handleCompatibility(w http.ResponseWriter, r *http.Request) {

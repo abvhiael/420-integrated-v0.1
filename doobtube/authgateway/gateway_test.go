@@ -279,3 +279,22 @@ func TestDT10PublicationGatewayRoute(t *testing.T){
  w:=b.call("GET",play,nil,"",map[string]string{"Range":"bytes=0-2"})
  want(t,w,206);if assertionCount!=1||w.Header().Get("Cache-Control")!="no-store"{t.Fatal("verified playback relay failed")}
 }
+
+func TestDT11BroadcastGatewayScope(t *testing.T){
+ id:="10000000-0000-4000-8000-000000000001";base:="/native/media/v1/broadcasts"
+ public:="/native/media/v1/broadcast-viewers/"+id+"/1"
+ if !mediaRoute("GET",base)||!mediaRoute("GET",base+"/"+id)||!mediaRoute("POST",base+"/"+id+"/grant")||!mediaRoute("POST",base+"/"+id+"/clip")||!mediaRoute("POST",base+"/"+id+"/stop")||mediaRoute("GET",public)||mediaRoute("POST",public)||mediaRoute("POST",base+"/"+id+"/arbitrary"){t.Fatal("broadcast route drift")}
+ var asserted int
+ upstream:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  if r.Header.Get("Cookie")!=""||r.Header.Get("Authorization")!=""{t.Error("browser credentials forwarded")}
+  if r.Header.Get("X-DoobTube-Assertion")!=""{asserted++}
+  w.Header().Set("Content-Type","application/json");w.WriteHeader(200);_,_=w.Write([]byte("{}"))
+ }));defer upstream.Close()
+ g,_:=fixture(t,upstream.URL);b:=newBrowser(g)
+ want(t,b.call("GET",public,nil,"",nil),200);if asserted!=0{t.Fatal("public request received private assertion")}
+ want(t,b.call("GET",base,nil,"",nil),401);want(t,b.call("POST",base+"/"+id+"/grant",map[string]any{},Origin,nil),401)
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("A",43)}
+ login(t,b,key(t,0x61));want(t,b.call("GET",base,nil,"",nil),200);want(t,b.call("POST",base+"/"+id+"/grant",map[string]any{},Origin,nil),200)
+ want(t,b.call("POST",base+"/"+id+"/clip",map[string]any{},"https://other.example",nil),403)
+ if asserted!=2{t.Fatal("verified broadcast requests missing scoped assertion")}
+}

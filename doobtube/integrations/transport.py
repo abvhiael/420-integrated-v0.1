@@ -146,7 +146,7 @@ class Transport:
             self.slots.release()
 
     def playback(self, method, path, *, token=None, byte_range=None):
-        if method not in ("GET","HEAD") or not re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",path):
+        if method not in ("GET","HEAD") or not (re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",path) or re.fullmatch(r"/v1/broadcast-viewers/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/[1-9][0-9]{0,2}",path) and token is None):
             raise NativeError("INVALID_PLAYBACK",400)
         headers={"Accept":"video/mp4, video/webm","Accept-Encoding":"identity","Connection":"close"}
         if token is not None:
@@ -230,14 +230,15 @@ class Transport:
                 if mime not in ("video/mp4","video/webm") or len(lengths)!=1 or not re.fullmatch(r"[0-9]{1,9}",lengths[0]):
                     raise NativeError("MEDIA_RESPONSE_SCHEMA",502)
                 length=int(lengths[0])
-                if not 0<length<=16<<20 or response.getheader("Content-Encoding") or response.getheader("Transfer-Encoding"):
+                limit=256<<10 if path.startswith("/v1/broadcast-viewers/") else 16<<20
+                if not 0<length<=limit or path.startswith("/v1/broadcast-viewers/") and mime!="video/mp4" or response.getheader("Content-Encoding") or response.getheader("Transfer-Encoding"):
                     raise NativeError("MEDIA_RESPONSE_LIMIT",502)
                 content_range=response.getheader("Content-Range","")
                 if response.status==206:
                     match=re.fullmatch(r"bytes ([0-9]{1,9})-([0-9]{1,9})/([0-9]{1,9})",content_range)
                     if not match:raise NativeError("MEDIA_RANGE_SCHEMA",502)
                     start,last,total=map(int,match.groups())
-                    if not 0<=start<=last<total<=16<<20 or last-start+1!=length:
+                    if not 0<=start<=last<total<=limit or last-start+1!=length:
                         raise NativeError("MEDIA_RANGE_SCHEMA",502)
                     requested=headers.get("Range","")
                     spec=re.fullmatch(r"bytes=([0-9]{0,9})-([0-9]{0,9})",requested)

@@ -10,7 +10,7 @@
   },
   "features":{
     "feed":true,"search":true,"playback":true,"library":true,"upload":true,
-    "livestreaming":true,"subscriptions":true,"moderation":true,
+    "livestreaming":false,"live_viewing":false,"subscriptions":true,"moderation":true,
     "preferences":true,"delete":false,"export":false
   },
   "execution":{

@@ -4,6 +4,7 @@ import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
 import {DoobTubeService,MediaService,safeMediaURL} from './core/service.js';
 import {verifiedPlaybackLocator} from './core/playback.js';
+import {validateBroadcast,liveClipPath,openCapture,broadcastCapture} from './core/broadcast.js';
 import {transferScopedUpload,admissionFromForm} from './core/upload.js';
 import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
 import {mountAppSession} from './420id-client.mjs';
@@ -15,6 +16,7 @@ function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
 function clearSensitive(){
+  stopCapture();pendingLiveCreate=null;liveSessions=[];setChildren('#live-session',[new Option('Select a session','')]);
   clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
   state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
@@ -57,6 +59,8 @@ function route(){
   if(r.name==='creator')renderCreator(r.param);
   if(r.name==='library')loadLibrary();
   if(r.name==='status')renderStatus();
+  if(r.name==='live'){void refreshPublicLive();scheduleLivePoll();if(state.session?.walletVerified)void refreshLive();}
+  else{stopCapture();clearLiveViewer();clearTimeout(livePoll);}
 }
 function renderRuntime(){
   const ready=state.config?readiness(state.config):{ready:false,missing:['config']};
@@ -259,21 +263,99 @@ async function abandonUpload(){
     clearRetry('upload');show('#retry-upload',false);status('#upload-state','Staging abandoned ('+out.state+'). Canonical capacity is not cancelled.','success');
   }catch(e){status('#upload-state','Abandon paused: '+(e.message||String(e)),'error');}
 }
-async function createLive(event){
-  event.preventDefault();
-  try{
-    const w=requireWallet('livestreaming'),f=new FormData(event.currentTarget);
-    const payload={id:String(f.get('id')).trim(),controller:w.account,protocol:String(f.get('protocol')),direction:String(f.get('direction')),endpoint:String(f.get('endpoint')).trim(),credential_ref:String(f.get('credentialRef')).trim(),stream_ref:String(f.get('streamRef')).trim(),max_duration_seconds:Number(f.get('maxDuration'))};
-    state.live=await state.media.createLive(payload,idempotencyKey('live-create'));status('#live-state','Session '+(state.live.status||'CREATED')+'.','success');
-  }catch(e){status('#live-state','Create failed safely: '+(e.message||String(e)),'error');}
+let captureAbort=null,captureStream=null,liveSessions=[],pendingLiveCreate=null,livePoll=null,viewingLive='',viewSequence=0,publicLive=[],publicEpoch=0,liveRefreshEpoch=0,liveBusy=false;
+function liveGuard(){
+ const w=requireWallet('livestreaming');
+ if(!state.media||state.caps?.features?.['media.browser_broadcast_v1']!==true)throw Error('Canonical browser broadcast capability unavailable');
+ return w.account.toLowerCase();
 }
-async function refreshLive(){
-  try{const w=requireWallet('livestreaming');if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.live(state.live.id,w.account);status('#live-state','Canonical session '+(state.live.status||'UNKNOWN')+'.','success');}
-  catch(e){status('#live-state','Status unavailable: '+(e.message||String(e)),'error');}
+function stopCapture(){
+ captureAbort?.abort();captureAbort=null;
+ for(const t of captureStream?.getTracks()||[])t.stop();captureStream=null;
+ const p=$('#live-preview');if(p){p.srcObject=null;p.hidden=true;}
+}
+function showLive(v){
+ state.live=v;status('#live-state',v.title+' · '+v.status+' · '+v.sequence+' confirmed clips',v.status==='LIVE'?'success':'pending');
+}
+async function createLive(event){
+ event.preventDefault();
+ if(liveBusy)return;
+ try{
+  const wallet=liveGuard(),epoch=state.authorityEpoch,f=new FormData(event.currentTarget);
+  const title=String(f.get('title')).trim(),stream_ref=String(f.get('streamRef')).trim().toLowerCase(),duration_seconds=Number(f.get('maxDuration'));
+  const fields={title,stream_ref,duration_seconds};
+  if(!pendingLiveCreate||JSON.stringify(fields)!==pendingLiveCreate.fields)pendingLiveCreate={fields:JSON.stringify(fields),payload:{id:crypto.randomUUID(),...fields},key:idempotencyKey('broadcast-create')};
+  liveBusy=true;const v=validateBroadcast(await state.media.createBroadcast(pendingLiveCreate.payload,pendingLiveCreate.key),wallet,pendingLiveCreate.payload.id);
+  if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
+  pendingLiveCreate=null;showLive(v);await refreshLive(v.id);
+ }catch(e){status('#live-state','Create not confirmed: '+(e.message||String(e)),'error');}
+ finally{liveBusy=false;}
+}
+async function refreshLive(preferred=state.live?.id||$('#live-session').value){
+ const ticket=++liveRefreshEpoch;
+ try{
+  const wallet=liveGuard(),epoch=state.authorityEpoch;
+  const page=await state.media.broadcasts();if(epoch!==state.authorityEpoch||ticket!==liveRefreshEpoch)return;
+  if(!Array.isArray(page.items)||page.items.length>128)throw Error('Invalid owner session list');
+  liveSessions=page.items.map(v=>validateBroadcast(v,wallet));
+  setChildren('#live-session',[new Option('Select a session',''),...liveSessions.map(v=>new Option(v.title+' — '+v.status,v.id))]);
+  const item=liveSessions.find(v=>v.id===preferred);$('#live-session').value=item?.id||'';
+  if(item)showLive(item);else{state.live=null;status('#live-state','Select or create a saved session.');}
+ }catch(e){if(ticket===liveRefreshEpoch)status('#live-state','Status unavailable: '+(e.message||String(e)),'error');}
 }
 async function liveAction(action){
-  try{const w=requireWallet('livestreaming');if(!state.live?.id)throw Error('Create/select a session first.');state.live=await state.media.liveAction(state.live.id,action,{controller:w.account},idempotencyKey('live-'+action));status('#live-state','Canonical '+action+' result: '+(state.live.status||'UNKNOWN')+'.','success');}
-  catch(e){status('#live-state',action+' failed. Refresh canonical status before retry: '+(e.message||String(e)),'error');}
+ if(liveBusy)return;
+ try{
+  const wallet=liveGuard(),id=state.live?.id,epoch=state.authorityEpoch;
+  if(!id)throw Error('Create or select a saved session first.');
+  const guard=()=>{if(epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='live'||liveGuard()!==wallet||state.live?.id!==id)throw Error('Wallet or session changed');};
+  if(action==='stop'){
+   stopCapture();liveBusy=true;
+   const v=validateBroadcast(await state.media.broadcastAction(id,'stop',{},idempotencyKey('broadcast-stop')),wallet,id);guard();showLive(v);await refreshLive(id);return;
+  }
+  stopCapture();liveBusy=true;
+  const ctl=new AbortController();captureAbort=ctl;const stream=await openCapture($('#live-audio').checked);
+  if(ctl.signal.aborted||captureAbort!==ctl){for(const t of stream.getTracks())t.stop();return;}
+  try{guard();}catch(e){for(const t of stream.getTracks())t.stop();throw e;}
+  captureStream=stream;const preview=$('#live-preview');preview.srcObject=stream;preview.hidden=false;
+  // Release the setup lock: the creator can stop while the capture loop runs.
+  liveBusy=false;
+  void broadcastCapture({client:state.media,id,wallet,stream,signal:ctl.signal,guard,onState:showLive,key:idempotencyKey})
+    .catch(e=>{if(!ctl.signal.aborted)status('#live-state','Broadcast interrupted. Reconnect to resume: '+(e.message||String(e)),'error');})
+    .finally(()=>{if(captureAbort===ctl)stopCapture();});
+ }catch(e){stopCapture();status('#live-state','Broadcast action not confirmed: '+(e.message||String(e)),'error');}
+ finally{liveBusy=false;}
+}
+function clearLiveViewer(){
+ publicEpoch++;viewingLive='';viewSequence=0;publicLive=[];
+ const p=$('#live-viewer');if(p){p.pause();p.removeAttribute('src');p.load();p.hidden=true;}
+ setChildren('#live-view-list',[]);
+}
+function renderLiveClip(v,force=false){
+ const p=$('#live-viewer');
+ if(!v||v.status!=='LIVE'){p.pause();p.removeAttribute('src');p.load();p.hidden=true;viewSequence=0;return;}
+ if(v.sequence===viewSequence||(!force&&!p.paused&&!p.ended&&p.getAttribute('src')))return;
+ if(new URL(state.media.base).origin!==location.origin)throw Error('Untrusted live delivery origin');
+ p.hidden=false;p.src=liveClipPath(v);viewSequence=v.sequence;p.load();void p.play().catch(()=>{});
+}
+async function refreshPublicLive(){
+ const ticket=++publicEpoch;
+ if(parseRoute(location.hash).name!=='live')return;
+ if(!state.media||!feature(state.config,'live_viewing')||state.caps?.features?.['media.browser_broadcast_v1']!==true){clearLiveViewer();text('#live-view-state','Live viewing unavailable until the Media owner is configured.');return;}
+ try{
+  const page=await state.media.publicBroadcasts();if(ticket!==publicEpoch||parseRoute(location.hash).name!=='live')return;
+  if(!Array.isArray(page.items)||page.items.length>4)throw Error('Invalid public broadcast list');
+  publicLive=page.items.map(v=>validateBroadcast(v)).filter(v=>v.status==='LIVE'&&v.sequence>0);
+  setChildren('#live-view-list',publicLive.map(v=>{
+   const b=document.createElement('button');b.type='button';b.className='card';b.textContent=v.title+' · Live';
+   b.onclick=()=>{viewingLive=v.id;viewSequence=0;renderLiveClip(v,true);text('#live-view-state','Watching '+v.title);};return b;
+  }));
+  if(viewingLive){const v=publicLive.find(x=>x.id===viewingLive);if(v)renderLiveClip(v);else{renderLiveClip(null);viewingLive='';text('#live-view-state','Broadcast ended or is temporarily unavailable.');}}
+  else text('#live-view-state',publicLive.length?'Select a live broadcast.':'No broadcasts currently live.');
+ }catch(e){if(ticket===publicEpoch){clearLiveViewer();text('#live-view-state','Live delivery unavailable.');}}
+}
+function scheduleLivePoll(){
+ clearTimeout(livePoll);livePoll=setTimeout(async()=>{if(parseRoute(location.hash).name==='live'){await refreshPublicLive();scheduleLivePoll();}},2500);
 }
 async function savePreferences(event){
   event.preventDefault();
@@ -299,7 +381,11 @@ $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventL
 $('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));
 $('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);$('#abandon-upload').addEventListener('click',abandonUpload);
-$('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',refreshLive);$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));
+$('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',()=>refreshLive());$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));
+$('#live-session').addEventListener('change',()=>{stopCapture();const item=liveSessions.find(v=>v.id===$('#live-session').value);if(item)showLive(item);else state.live=null;});
+$('#live-view-refresh').addEventListener('click',refreshPublicLive);
+$('#live-viewer').addEventListener('ended',()=>{const v=publicLive.find(x=>x.id===viewingLive);if(v)renderLiveClip(v,true);});
+$('#live-viewer').addEventListener('error',()=>{const p=$('#live-viewer');if(p.getAttribute('src')){p.removeAttribute('src');p.load();text('#live-view-state','Waiting for the next verified clip.');}});
 $('#preferences-form').addEventListener('submit',savePreferences);$('#report-form').addEventListener('submit',report);$('#appeal-form').addEventListener('submit',appeal);
 $('#publication-form').addEventListener('submit',changePublication);
 $('#publication-refresh').addEventListener('click',refreshPublication);

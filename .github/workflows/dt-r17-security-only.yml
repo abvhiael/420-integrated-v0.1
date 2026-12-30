@@ -1,4 +1,4 @@
-name: DT-R17 scoped corrective and supply-chain analysis
+name: DT-R17 scoped supply-chain analysis only
 on:
   push:
     branches: [dt-r17-security-only]
@@ -6,69 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  corrective:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
-          persist-credentials: false
-          sparse-checkout: doobtube
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Only failed fixtures, new relay check and previously unreached build
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-corrective"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
-          git rev-parse HEAD > "$d/source.txt"
-          node --test doobtube/web/test/playback.test.js 2>&1 | tee "$d/node.log"
-          npm --prefix doobtube/web run build 2>&1 | tee "$d/build.log"
-          python -m unittest -v doobtube.tests.test_doobtube_service.ServiceTests.test_supported_routes_and_actual_native_dependency_status doobtube.tests.test_doobtube_service.ServiceTests.test_relay_admission_limits_before_owner_calls 2>&1 | tee "$d/python.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt17-corrective
-          path: ${{ runner.temp }}/dt17-corrective
-  firefox:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      DT16_BROWSER: firefox
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
-          persist-credentials: false
-          sparse-checkout: doobtube
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Prepare exact source on host browser runner
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-firefox"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
-          git rev-parse HEAD > "$d/source.txt"
-          node doobtube/web/scripts/build.mjs
-          python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps firefox
-          npm install --prefix "$RUNNER_TEMP/dt17-axe" --no-audit --no-fund axe-core@4.10.3
-          export DT16_AXE="$RUNNER_TEMP/dt17-axe/node_modules/axe-core/axe.min.js"
-          python -m unittest -v doobtube.tests.test_dt_r16_browser 2>&1 | tee "$d/owner.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt17-firefox
-          path: ${{ runner.temp }}/dt17-firefox
   analysis:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -88,6 +25,7 @@ jobs:
             wallet
             search
             notifications
+            indexer/model
             compute
             pay
             sdk

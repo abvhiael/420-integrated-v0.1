@@ -59055,7 +59055,7 @@
     "closureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
   },
   "foxMulderpQualification": {
-    "status": "qualified-pending-merge; native artwork and art-only calibration",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "fb29a0fc1ebd2fc5e8f8b83e89f253dd7ef23580",
     "calibrationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
@@ -59067,6 +59067,8 @@
       "Taking Root affectionate is a closed self-embrace, not the standard open-arm companion pose; static art variant only, no open-arm or paired-scene eligibility.",
       "Flowering and Harvest seated sprite source reaches the original sheet edge; the existing source is retained with a transparent border, without invented missing pixels.",
       "Neutral satchel and papers intentionally omitted from expressive candidates; no baked props. Minor ageing/ink/trim differences retained."
-    ]
+    ],
+    "mergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
+    "closureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
   }
 }

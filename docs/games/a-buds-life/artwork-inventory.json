@@ -75,7 +75,9 @@
     "gfx05FoxCalibration": "qualification/abl-gfx05-09/final-anchor-calibration.json",
     "gfx05FoxConsolidatedReview": "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
     "gfx05FoxIndependentReadback": "qualification/abl-gfx05-09/independent-readback.json",
-    "gfx05FoxStatus": "qualified-pending-merge; static art only"
+    "gfx05FoxStatus": "closed",
+    "gfx05FoxMergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
+    "gfx05FoxClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -49171,7 +49173,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 366,
-        "notes": "72 canonical neutral age sprites; 294 of 504 additional non-neutral native combinations qualified across seven characters (Fox integration pending); no runtime approval."
+        "notes": "72 canonical neutral age sprites; 294 of 504 additional non-neutral native combinations qualified and integrated across seven characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",

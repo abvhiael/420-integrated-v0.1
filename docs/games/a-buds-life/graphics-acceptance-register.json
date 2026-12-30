@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.09 art-only candidate qualification complete; integration pending. 210 expressive native combinations remain across five other characters; runtime composition qualification remains outside scope."
+        "GFX-05.09 closed; 210 additional expressive native combinations remain across five characters. Runtime binding remains outside art-only qualification."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1623,7 +1623,7 @@
         {
           "id": "GFX-05.09",
           "title": "Fox Mulderp — 42 additional standard poses",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "predecessor": "GFX-05.08",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1641,7 +1641,8 @@
             "qualification/abl-gfx05-09/final-native-qualification.json",
             "qualification/abl-gfx05-09/final-anchor-calibration.json",
             "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
-            "qualification/abl-gfx05-09/independent-readback.json"
+            "qualification/abl-gfx05-09/independent-readback.json",
+            "qualification/abl-gfx05-09/merge-and-closure.json"
           ],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json",
@@ -1656,7 +1657,21 @@
             "Taking Root affectionate is a closed self-embrace, not the standard open-arm companion pose; static art variant only, no open-arm or paired-scene eligibility.",
             "Flowering and Harvest seated sprite source reaches the original sheet edge; the existing source is retained with a transparent border, without invented missing pixels.",
             "Neutral satchel and papers intentionally omitted from expressive candidates; no baked props. Minor ageing/ink/trim differences retained."
-          ]
+          ],
+          "pullRequest": 1925,
+          "closedAt": "2026-12-30",
+          "mergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
+          "closureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.10",
+          "title": "Prairie Dawn — 42 additional standard poses",
+          "status": "planned-ready",
+          "predecessor": "GFX-05.09",
+          "deliverableRefs": [],
+          "evidenceRefs": [],
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
         }
       ]
     },
@@ -5534,7 +5549,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–08 closed; GFX-05.09 qualified pending merge. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–09 closed; GFX-05.10 Prairie Dawn ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

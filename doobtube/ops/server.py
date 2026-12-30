@@ -44,7 +44,7 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
         },
         "features":{
             "feed":True,"search":bool(status and status["workflows"]["ecosystem_search"] and media_url),"playback":bool(media_url),"library":bool(auth_edge and media_url and status.get("media_features",{}).get("media.owner_library_v1") is True),
-            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":False,
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":bool(auth_edge and status and status["workflows"]["subscriptions"]),
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
@@ -161,6 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",path):media=True
         if self.command=="GET" and path=="/native/media/v1/library":media=True
+        if self.command=="GET" and re.fullmatch(r"/native/media/v1/creator-subscriptions(?:/dt-sub-[0-9a-f]{64}/notices)?",path):media=True
         if not prefs and not media:return False
         if not self.server.edge:
             if self.command=="GET":
@@ -189,11 +190,16 @@ class Handler(BaseHTTPRequestHandler):
             if not a["wallet"] or not a["token"]:raise NativeError("WALLET_AUTH_REQUIRED",401)
             native=self.server.backend.native_runtime
             if not native:raise NativeError("DEPENDENCY_UNRESOLVED")
-            client=native.media();token=a["token"];wallet=a["wallet"]
+            token=a["token"];wallet=a["wallet"]
             p=path.removeprefix("/native/media/v1/")
             query=parse_qs(parsed.query,keep_blank_values=True)
             if any(len(v)!=1 for v in query.values()):raise NativeError("INVALID_QUERY",400)
             q={k:v[0] for k,v in query.items()}
+            if re.fullmatch(r"creator-subscriptions(?:/dt-sub-[0-9a-f]{64}(?:/notices)?)?",p):
+                if self.command in ("GET","POST") and q or self.command=="DELETE" and set(q)!={"revision"}:raise NativeError("INVALID_QUERY",400)
+                data=native.notifications().subscriptions(self.command,p,wallet=wallet,session=token,key=key,payload=payload,revision=q.get("revision"))
+                self._json(200,{"version":"v1","data":data});return True
+            client=native.media()
             def bind(field):
                 if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
                 payload[field]=wallet

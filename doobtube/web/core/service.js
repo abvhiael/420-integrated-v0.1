@@ -53,6 +53,10 @@ export class MediaService extends Client{
   createLive(payload,key){return this.req('/v1/livestreams',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   live(id,controller){return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'?controller='+encodeURIComponent(bounded(controller)));}
   liveAction(id,action,payload,key){if(!['start','stop'].includes(action))throw Error('invalid live action');return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'/'+action,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
+  creatorSubscriptions(){return this.req('/v1/creator-subscriptions');}
+  subscribeChannel(ref,revision,key){if(!/^0x[0-9a-f]{40}$/.test(ref)||!Number.isSafeInteger(revision)||revision<0)throw Error('Invalid creator or revision');return this.req('/v1/creator-subscriptions',{method:'POST',headers:idem(key),body:JSON.stringify({creator_ref:ref,consent:true,expected_revision:revision})});}
+  cancelChannel(id,revision,key){if(!/^dt-sub-[0-9a-f]{64}$/.test(id)||!Number.isSafeInteger(revision)||revision<1)throw Error('Invalid subscription or revision');return this.req('/v1/creator-subscriptions/'+id+'?revision='+revision,{method:'DELETE',headers:idem(key)});}
+  creatorNotices(id){if(!/^dt-sub-[0-9a-f]{64}$/.test(id))throw Error('Invalid subscription');return this.req('/v1/creator-subscriptions/'+id+'/notices');}
   subscribe(payload,key){return this.req('/v1/notifications/subscriptions',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   unsubscribe(id,userRef,key){return this.req('/v1/notifications/subscriptions/'+encodeURIComponent(bounded(id))+'?user_ref='+encodeURIComponent(bounded(userRef)),{method:'DELETE',headers:idem(key)});}
   report(payload,key){return this.req('/v1/moderation/reports',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}

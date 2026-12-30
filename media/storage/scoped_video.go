@@ -108,6 +108,8 @@ func (u *ScopedVideoUploads) rights(ctx context.Context,r scopedRecord)error{
 }
 func (u *ScopedVideoUploads) verify(ctx context.Context,r scopedRecord)(provider.MediaPlacementEvidence,error){
  var zero provider.MediaPlacementEvidence
+ if r.Chain!=u.ChainID||r.Network!=u.Network{return zero,denied()}
+ if e:=u.Provider.Reader.Backend.VerifyMediaChain(ctx,u.ChainID);e!=nil{return zero,unavailable()}
  if e:=u.rights(ctx,r);e!=nil{return zero,e}
  p:=placement(r);v,e:=u.Provider.Reader.VerifyMediaPlacement(ctx,p,false)
  if e!=nil{return zero,unavailable()}
@@ -259,6 +261,7 @@ func (u *ScopedVideoUploads) Abandon(ctx context.Context,id string)(api.UploadVi
 // from the journal, and an active reservation is never cancelled.
 func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,error){
  unlock,e:=u.lock(ctx);if e!=nil{return 0,e};defer unlock()
+ if e:=u.Provider.Reader.Backend.VerifyMediaChain(ctx,u.ChainID);e!=nil{return 0,unavailable()}
  es,e:=os.ReadDir(u.Root);if e!=nil{return 0,e};count:=0
  for _,v:=range es{
   if ctx.Err()!=nil{return count,ctx.Err()}
@@ -268,6 +271,7 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
   }
   if !strings.HasSuffix(v.Name(),".json"){continue}
   id:=strings.TrimSuffix(v.Name(),".json");r,e:=u.load(id);if e!=nil{return count,e}
+  if r.Chain!=u.ChainID||r.Network!=u.Network{return count,unavailable()}
   if (r.View.State=="RECEIVING"||r.View.State=="INGESTING"||r.View.State=="STORED_PENDING_CONFIRM")&&now.After(r.View.ExpiresAt.Add(24*time.Hour)){
    if r.View.State=="RECEIVING"{r.View.State="ABANDONED"}else{r.View.State="RETIRE_PENDING"};if e=u.save(r);e!=nil{return count,e};count++
   }
@@ -311,10 +315,23 @@ func(u *ScopedVideoUploads) Retire(ctx context.Context,id string)(api.UploadView
  if r.View.State=="RETIRED"{return r.View,nil}
  if r.View.State!="STORED"&&r.View.State!="RETIRE_PENDING"&&r.View.State!="ABANDONED"{return zero,conflict()}
  r.View.State="RETIRE_PENDING";if e=u.save(r);e!=nil{return zero,e}
- if u.RetirementRuntime!=nil{
+ if u.RetirementRuntime!=nil&&u.Provider.Reader.Backend.VerifyMediaChain(ctx,u.ChainID)==nil{
   if _,e=u.RetirementRuntime.RetireMediaPlacement(ctx,u.Provider.Reader,placement(r));e==nil{
    r.View.State="RETIRED";if e=u.save(r);e!=nil{return zero,e}
   }
  }
  return r.View,nil
+}
+
+
+// RunReconciliation is the trusted owner scheduler entry point. The caller
+// controls process lifetime and reporting; it never impersonates a wallet.
+func(u *ScopedVideoUploads) RunReconciliation(ctx context.Context,interval time.Duration,report func(error))error{
+ if interval<time.Minute||interval>time.Hour||report==nil{return invalid()}
+ ticker:=time.NewTicker(interval);defer ticker.Stop()
+ for{
+  if ctx.Err()!=nil{return ctx.Err()}
+  if _,e:=u.Reconcile(ctx,time.Now().UTC());e!=nil{report(e)}
+  select{case <-ctx.Done():return ctx.Err();case <-ticker.C:}
+ }
 }

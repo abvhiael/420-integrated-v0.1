@@ -60,11 +60,12 @@ func dt08new(n uint64,data []byte,now time.Time)*dt08Placement{
  return &dt08Placement{admission:in,wallet:dt08wallet(owner),agreement:a,manifest:m,place:[][32]byte{mid,aid,cid,node,root,size,dt08word(0),dt08word(1)},commit:c,reservation:[][32]byte{node,aid,size,end,dt08word(1),dt08word(1)}}
 }
 func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
- ctx:=context.Background();now:=time.Now().UTC();data:=dt08media(t);a,b:=dt08new(100,data,now),dt08new(200,data,now);placements:=[]*dt08Placement{a,b}
+ ctx:=context.Background();now:=time.Now().UTC();data:=dt08media(t);a,b,c:=dt08new(100,data,now),dt08new(200,data,now),dt08new(300,data,now);placements:=[]*dt08Placement{a,b,c};var wrongChain atomic.Bool
  rpc:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   var q struct{Method string;Params []json.RawMessage};if e:=json.NewDecoder(r.Body).Decode(&q);e!=nil{t.Error(e);http.Error(w,"bad",400);return}
   var result any
   switch q.Method{
+  case "eth_chainId":result="0x1a4";if wrongChain.Load(){result="0x1a5"}
   case "eth_blockNumber":result="0x10"
   case "eth_getBlockByNumber":result=map[string]string{"number":"0x10","hash":dt08hex(dt08word(999))}
   case "eth_call":
@@ -102,7 +103,14 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
   rights.rights[rid]=authority.Right{SubjectID:sid,Holder:p.wallet,Effective:true}
   sessions[fmt.Sprintf("wallet-%d",i)]=security.SessionClaims{SessionID:fmt.Sprintf("session-%d",i),Actor:p.wallet,Wallet:p.wallet,ChainID:420,Network:"testnet",ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true,"media.retire":true}}
  }
- tls:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){h:=handlers[strings.TrimPrefix(r.URL.Path,"/v1/shards/")];if h==nil{http.NotFound(w,r);return};h.ServeHTTP(w,r)}));defer tls.Close()
+ var loseAck atomic.Bool;loseAck.Store(true)
+ tls:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  id:=strings.TrimPrefix(r.URL.Path,"/v1/shards/");h:=handlers[id];if h==nil{http.NotFound(w,r);return}
+  if r.Method=="PUT"&&id==a.admission.CommitmentID&&loseAck.CompareAndSwap(true,false){
+   rec:=httptest.NewRecorder();h.ServeHTTP(rec,r);if rec.Code!=200&&rec.Code!=201{t.Errorf("provider did not store: %d %s",rec.Code,rec.Body.String())};http.Error(w,"lost acknowledgement",503);return
+  }
+  h.ServeHTTP(w,r)
+ }));defer tls.Close()
  p:=provider.MediaProvider{Reader:reader,Origin:tls.URL,ServiceID:"storage-fixture",ReadToken:"read-only",WriteToken:"write-only",Client:tls.Client(),Discovery:dt08Discovery{provider.ResourceEndpoint{ProviderID:dt08hex(dt08word(901)),NodeID:a.admission.NodeID,ServiceID:"storage-fixture",Capability:provider.ResourceCapabilityStore,State:provider.ResourceServiceRunning,Endpoint:tls.URL}}}
  root:=t.TempDir();if e:=os.Chmod(root,0700);e!=nil{t.Fatal(e)}
  mk:=func()*ScopedVideoUploads{u,e:=NewScopedVideoUploads(root,420,"testnet",p,authority.Guard{Rights:rights},runtimes[a.wallet]);if e!=nil{t.Fatal(e)};return u}
@@ -116,6 +124,7 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  }
  view:=func(token,method,path string,body any)api.UploadView{code,raw:=call(token,method,path,body);if code!=200{t.Fatalf("%s %s => %d %s",method,path,code,raw)};var e api.Envelope[api.UploadView];if json.Unmarshal(raw,&e)!=nil{t.Fatal(string(raw))};return e.Data}
  if code,_:=call("","POST","/v1/uploads/admit",a.admission);code!=401{t.Fatal(code)}
+ wrongChain.Store(true);if code,_:=call("wallet-0","POST","/v1/uploads/admit",a.admission);code!=503{t.Fatal("wrong chain admission",code)};wrongChain.Store(false)
  first:=view("wallet-0","POST","/v1/uploads/admit",a.admission)
  second:=view("wallet-1","POST","/v1/uploads/admit",b.admission)
  if first.ID==second.ID||first.AssetID==second.AssetID||first.Size!=second.Size{t.Fatal("content collision",first,second)}
@@ -134,7 +143,10 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  if code,_:=call("wallet-0","POST",path+"/chunk",part(api.UploadChunkBytes,data[api.UploadChunkBytes:]));code!=409{t.Fatal("expired authorization",code)}
  view("wallet-0","POST","/v1/uploads/admit",a.admission)
  v=view("wallet-0","POST",path+"/chunk",part(api.UploadChunkBytes,data[api.UploadChunkBytes:]));if v.Offset!=uint64(len(data)){t.Fatal(v)}
- v=view("wallet-0","POST",path+"/finish",struct{}{});if v.State!="STORED"{t.Fatal(v)}
+ if code,_:=call("wallet-0","POST",path+"/finish",struct{}{});code!=503{t.Fatal("lost provider acknowledgement",code)}
+ if runtimes[a.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal("provider effect missing")}
+ v=view("wallet-0","GET",path,nil);if v.State!="INGESTING"{t.Fatal("uncertain intent not durable",v)}
+ u=mk();view("wallet-0","POST","/v1/uploads/admit",a.admission);v=view("wallet-0","POST",path+"/finish",struct{}{});if v.State!="STORED"{t.Fatal(v)}
  u=mk();v=view("wallet-0","POST",path+"/finish",struct{}{});if v.State!="STORED"||runtimes[a.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal("duplicate capacity",v)}
  if code,_:=call("wallet-1","GET",path+"/content",nil);code!=403{t.Fatal("foreign read",code)}
  if code,raw:=call("wallet-0","GET",path+"/content",nil);code!=200||!bytes.Equal(raw,data){t.Fatal("private exact bytes",code,len(raw))}
@@ -142,6 +154,14 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  view("wallet-1","POST",other+"/chunk",part(0,data[:api.UploadChunkBytes]))
  view("wallet-1","POST",other+"/chunk",part(api.UploadChunkBytes,data[api.UploadChunkBytes:]))
  v=view("wallet-1","POST",other+"/finish",struct{}{});if v.State!="STORED"||runtimes[b.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal(v)}
+ third:=view("wallet-2","POST","/v1/uploads/admit",c.admission);thirdPath:="/v1/uploads/"+third.ID
+ view("wallet-2","POST",thirdPath+"/chunk",part(0,data[:api.UploadChunkBytes]))
+ expiredThird,e:=u.load(third.ID);if e!=nil{t.Fatal(e)};expiredThird.View.ExpiresAt=now.Add(-25*time.Hour);if e=u.save(expiredThird);e!=nil{t.Fatal(e)}
+ orphan:=strings.Repeat("f",64);if e=os.WriteFile(u.path(orphan,".part"),[]byte("orphan"),0600);e!=nil{t.Fatal(e)}
+ if _,e=u.Reconcile(ctx,time.Now());e!=nil{t.Fatal(e)}
+ if v=view("wallet-2","GET",thirdPath,nil);v.State!="ABANDONED"{t.Fatal("expired staging",v)}
+ for _,id:=range []string{third.ID,orphan}{if _,e=os.Stat(u.path(id,".part"));!os.IsNotExist(e){t.Fatal("orphan stage retained",id,e)}}
+ if runtimes[c.wallet].Capacity().UsedBytes!=0{t.Fatal("abandoned staging wrote provider bytes")}
  if code,_:=call("wallet-0","POST",path+"/abandon",struct{}{});code!=409{t.Fatal("stored object abandon",code)}
  v=view("wallet-0","POST",path+"/retire",struct{}{});if v.State!="RETIRE_PENDING"||runtimes[a.wallet].Capacity().UsedBytes==0{t.Fatal("early retirement",v)}
  if code,_:=call("wallet-0","GET",path+"/content",nil);code!=403{t.Fatal("withdrawn private bytes",code)}

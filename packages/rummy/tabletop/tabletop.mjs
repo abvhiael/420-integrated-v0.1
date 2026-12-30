@@ -6,6 +6,18 @@ import {LocalTable,readPreferences,savePreferences,validPreferences,avatarId,ava
 import {RUMMY_LOGO,RUMMY_WALLPAPER,rummyArt} from './art.js';
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='on')for(const [event,fn] of Object.entries(v))n.addEventListener(event,fn);else if(k==='disabled')n.disabled=v;else if(v!==null&&v!==undefined)n.setAttribute(k,String(v))}n.append(...kids.filter(x=>x!==null&&x!==undefined));return n};
 const image=(src,alt,cls='')=>el('img',{src,alt,class:cls,draggable:'false'});
+// Stable artwork revision bypasses stale unversioned CDN/browser responses.
+// A single fresh retry preserves the original artwork and never changes card identity.
+export const CARD_ASSET_REVISION='b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46';
+export const cardImageURL=id=>cardPath(id)+'?v='+CARD_ASSET_REVISION;
+export function cardFace(id){
+ const label=cardLabel(id),src=cardImageURL(id),pic=el('img',{alt:label,class:'face',draggable:'false','data-card-face':id});
+ let retried=false;pic.addEventListener('error',()=>{
+  if(!retried){retried=true;pic.src=src+'&retry='+Date.now();return}
+  const fallback=el('span',{class:'face card-face-fallback','data-card-face':id,role:'img','aria-label':label,text:label});
+  pic.replaceWith(fallback);
+ });pic.src=src;return pic
+}
 const btn=(text,on,opts={})=>el('button',{type:'button',text,on:{click:on},...opts});
 const select=(label,values,value,change)=>{const s=el('select',{'aria-label':label,on:{change:e=>change(e.target.value)}});for(const [id,name] of values){const o=el('option',{value:id,text:name});o.selected=String(id)===String(value);s.append(o)}return el('label',{class:'field'},el('span',{text:label}),s)};
 const rules=[
@@ -25,7 +37,7 @@ export function mountRummy(root,{storage,authorityFactory,idFactory,runnerFactor
  const setup=Array.from({length:4},(_,i)=>({username:'Player '+(i+1),avatar:prefs[i].avatar,confirmed:false,level:'human'}));
  const shell=el('div',{class:'rum-shell'},image(RUMMY_WALLPAPER,'','wallpaper'));root.replaceChildren(shell);
  const header=el('header',{class:'rum-header'},image(RUMMY_LOGO,'Rummy','logo'),el('div',{class:'brand'},el('h1',{text:'BongGoggles Rummy'}),el('span',{text:'The retro lounge · local tabletop'})));
- const fs=el('button',{type:'button',text:'Fullscreen','aria-pressed':'false'}),disposeFullscreen=fullscreen(shell,fs,t=>say(t,true));const nav=el('nav',{'aria-label':'Game tools'},btn('Rules',()=>showRules()),btn('Options',()=>showOptions()),btn('History & statistics',()=>showHistory()),fs);
+ const fs=el('button',{type:'button',text:'Fullscreen','aria-pressed':'false'}),disposeFullscreen=fullscreen(shell,fs,t=>say(t,true));const nav=el('nav',{'aria-label':'Game tools'},el('a',{class:'return-games',href:'/games',text:'Return to Games'}),btn('Rules',()=>showRules()),btn('Options',()=>showOptions()),btn('History & statistics',()=>showHistory()),fs);
  header.append(nav);shell.append(header);
  const content=el('section',{class:'rum-content','aria-label':'Rummy game'}),turnStatus=el('p',{class:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'}),feedback=el('p',{class:'feedback',role:'status','aria-live':'polite','aria-atomic':'true'});const saveStatus=el('p',{class:'save-status',role:'status','aria-live':'polite'});shell.append(feedback,saveStatus,turnStatus,content);
  function say(t,invalid=false){message=t;bad=invalid;updateText(feedback,t);feedback.classList.toggle('invalid',bad)}
@@ -58,7 +70,7 @@ export function mountRummy(root,{storage,authorityFactory,idFactory,runnerFactor
  function toggle(id){if(selected.has(id))selected.delete(id);else selected.add(id);render()}
  function drop(event,fn){event.preventDefault();const id=dragId;dragId=null;if(!id||table.public().turn!==table.viewer||!table.view()?.hand.includes(id))return;if(!selected.has(id))selected=new Set([id]);fn()}
  function droppable(n,fn){n.addEventListener('dragover',e=>{if(dragId)e.preventDefault()});n.addEventListener('drop',e=>drop(e,fn));return n}
- function card(id,selectable=false){const pic=image(cardPath(id),cardLabel(id),'face');if(!selectable)return pic;const b=btn('',()=>toggle(id),{class:'hand-card','aria-label':cardLabel(id),'aria-pressed':selected.has(id),'data-focus':'card-'+id,draggable:'true','data-card':id});b.append(pic);b.addEventListener('dragstart',e=>{dragId=id;if(!selected.has(id))selected=new Set([id]);e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'});b.addEventListener('dragend',()=>{dragId=null});b.addEventListener('dragover',e=>{if(dragId)e.preventDefault()});b.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();if(dragId&&table.view()?.hand.includes(dragId)){orders[table.viewer]=moveCard(orders[table.viewer],dragId,id);dragId=null;checkpoint();render()}});return b}
+ function card(id,selectable=false){const pic=cardFace(id);if(!selectable)return pic;const b=btn('',()=>toggle(id),{class:'hand-card','aria-label':cardLabel(id),'aria-pressed':selected.has(id),'data-focus':'card-'+id,draggable:'true','data-card':id});b.append(pic);b.addEventListener('dragstart',e=>{dragId=id;if(!selected.has(id))selected=new Set([id]);e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'});b.addEventListener('dragend',()=>{dragId=null});b.addEventListener('dragover',e=>{if(dragId)e.preventDefault()});b.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();if(dragId&&table.view()?.hand.includes(dragId)){orders[table.viewer]=moveCard(orders[table.viewer],dragId,id);dragId=null;checkpoint();render()}});return b}
  function tabletop(){const p=table.public(),v=table.view(),i=seat(),pref=prefs[i],myTurn=p.status==='active'&&v!==null&&p.turn===i;const board=el('section',{class:'board seats-'+p.playerCount,'aria-label':'Game table','data-table':pref.table},image(tablePath(pref.table),'','felt'));const panels=el('div',{class:'player-panels'});for(const player of table.players){const j=player.seat;panels.append(el('article',{class:'player-panel'+(p.turn===j?' active':''),'data-seat':j},image(avatarPath(player.avatar),'','avatar'),el('div',{},el('strong',{text:player.username}),el('span',{text:'Score '+p.scores[j]+' · '+p.handCounts[j]+' cards'}),el('small',{text:(p.dealer===j?'Dealer · ':'')+(player.level==='human'?'Human':player.level+' AI')+(p.turn===j?' · Current turn':'')})),p.handCounts[j]>0?image(backPath(pref.back),'Hidden cards','opponent-back'):null));}board.append(panels);
  const stock=btn('',()=>execute({type:'DRAW_STOCK'}),{class:'pile','aria-label':'Draw stock','data-focus':'stock',disabled:!v?.legalActions.some(a=>a.type==='DRAW_STOCK')});stock.append(image(backPath(pref.back),'','face'),el('span',{text:'Stock '+p.stockCount}));
  const disc=btn('',()=>execute({type:'DRAW_DISCARD'}),{class:'pile','aria-label':'Draw discard','data-focus':'discard-pile',disabled:!v?.legalActions.some(a=>a.type==='DRAW_DISCARD')});disc.append(p.discardTop?card(p.discardTop):el('span',{class:'empty-card',text:'Empty'}),el('span',{text:'Discard '+p.discardCount}));droppable(disc,()=>choose('DISCARD'));

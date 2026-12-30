@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile,readdir,stat} from 'node:fs/promises';
-import {resolve,dirname,relative,isAbsolute} from 'node:path';
+import {resolve,relative,isAbsolute,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {publishRummyArt,verifyPublishedRummyArt} from './rummy-art-publish.mjs';
@@ -37,7 +37,7 @@ export async function publishRummyLocal(web,out,options={}){
 // repository directory, production build, or deployment output.
 export async function buildRestrictedRummyCandidate(web,out,{env=process.env}={}){
  const repo=resolve(web,'../..'),rel=relative(repo,resolve(out));
- if(env.RUMMY_INTERNAL_TABLETOP!=='1'||env.CF_PAGES==='1'||env.NODE_ENV==='production'||!rel.startsWith('..'+(process.platform==='win32'?'\\':'/'))&&!isAbsolute(rel))throw Error('Restricted Rummy candidate must remain outside deployable output');
+ if(env.RUMMY_INTERNAL_TABLETOP!=='1'||env.CF_PAGES==='1'||env.NODE_ENV==='production'||!rel.startsWith('..'+sep)&&!isAbsolute(rel))throw Error('Restricted Rummy candidate must remain outside deployable output');
  try{await stat(out);throw Error('Output already exists')}catch(e){if(e.code!=='ENOENT')throw e}
  await mkdir(out,{recursive:true});
  const art=await publishRummyArt(web,out);
@@ -50,13 +50,17 @@ export async function verifyRummyLocal(web,out,{env=process.env,production=false
  const art=await verifyPublishedRummyArt(web,out,{publicBuild:mode==='disabled'});
  const dest=resolve(out,'games/rummy');
  if(mode==='disabled'){await assert.rejects(stat(dest),{code:'ENOENT'});return {enabled:false,art,paths:new Set(['core/rummy-release.js'])};}
+ return {enabled:true,art,paths:await verifyLocalFiles(web,out)};
+}
+export async function verifyLocalFiles(web,out){
+ const dest=resolve(out,'games/rummy');
  const report=JSON.parse(await readFile(resolve(dest,'local-manifest.json'),'utf8'));
  assert.equal(report.entry,'games/rummy/play/index.html');assert.equal(report.online,false);
  const names=report.files.map(x=>x.name).sort();
  assert.deepEqual(names,['ai-runtime.mjs','ai-worker-classic.js','ai-worker.mjs','ai.mjs','engine.mjs','online/index.html','play/accessibility.mjs','play/art.js','play/entry.mjs','play/index.html','play/local.mjs','play/model.mjs','play/tabletop.css','play/tabletop.mjs','profile.json'].sort());
  async function walk(dir,prefix=''){const paths=[];for(const e of await readdir(dir,{withFileTypes:true})){const name=prefix+e.name;if(e.isDirectory())paths.push(...await walk(resolve(dir,e.name),name+'/'));else{assert.ok(e.isFile());paths.push(name)}}return paths}
  assert.deepEqual((await walk(dest)).sort(),[...names,'local-manifest.json'].sort());
- let bytes=0;for(const f of report.files){const b=await readFile(resolve(dest,f.name));assert.equal(b.length,f.bytes);assert.equal(hash(b),f.sha256);bytes+=b.length;}
+ let bytes=0;for(const f of report.files){const b=await readFile(resolve(dest,f.name));assert.equal(b.length,f.bytes);assert.equal(hash(b),f.sha256);bytes+=b.length;const p=f.name==='online/index.html'?resolve(web,'scripts/rummy-online-locked.html'):f.name==='play/art.js'?resolve(web,'core/rummy-art.js'):f.name.startsWith('play/')?resolve(web,'../../packages/rummy/tabletop',f.name.slice(5)):f.name==='ai-worker-classic.js'?null:resolve(web,'../../packages/rummy',f.name);if(p)assert.deepEqual(b,await readFile(p),f.name+' source identity');}
  assert.ok(bytes<512*1024,'Rummy dedicated code allocation');
- return {enabled:true,art,paths:new Set(['core/rummy-release.js',...names.map(n=>'games/rummy/'+n),'games/rummy/local-manifest.json'])};
+ return new Set(['core/rummy-release.js',...names.map(n=>'games/rummy/'+n),'games/rummy/local-manifest.json']);
 }

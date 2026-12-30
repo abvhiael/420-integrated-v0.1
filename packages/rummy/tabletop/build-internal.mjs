@@ -13,7 +13,6 @@ export async function buildInternal(out,{env=process.env}={}){
  if(env.RUMMY_INTERNAL_TABLETOP!=='1'||env.CF_PAGES==='1'||env.NODE_ENV==='production')throw Error('Rummy public release is locked; internal acceptance only');
  out=resolve(out);const rel=relative(repo,out);if(!rel.startsWith('..')&&!isAbsolute(rel))throw Error('Internal tabletop output must be outside the repository and deployable dist');
  try{await lstat(out);throw Error('Output already exists')}catch(e){if(e.code!=='ENOENT')throw e}
- const canonical=await readFile(resolve(repo,'docs/games/classics/rummy/v1/profile.json'));assert.deepEqual(await readFile(resolve(here,'../profile.json')),canonical);
  const manifest=JSON.parse(await readFile(resolve(web,'core/rummy-art.json'),'utf8'));
  const source=[];for(const [name,a] of Object.entries(manifest.assets)){if(a.role!=='runtime')continue;const data=await readFile(resolve(web,manifest.root,name));source.push({name,sha256:hash(data)})}
  await mkdir(out,{recursive:true});
@@ -25,6 +24,7 @@ export async function buildInternal(out,{env=process.env}={}){
 // Shared byte-identical packaging for the internal and qualified local-only output.
 export async function writeRummyTabletopFiles(out,{entryDir='tabletop',online=true}={}){
  if(!['tabletop','play'].includes(entryDir)||entryDir==='play'&&online)throw Error('Invalid Rummy entry layout');
+ const canonical=await readFile(resolve(repo,'docs/games/classics/rummy/v1/profile.json'));assert.deepEqual(await readFile(resolve(here,'../profile.json')),canonical);
  const files=[['engine.mjs',resolve(here,'../engine.mjs')],...['ai.mjs','ai-worker.mjs','ai-runtime.mjs'].map(n=>[n,resolve(here,'../'+n)]),['profile.json',resolve(here,'../profile.json')],[entryDir+'/art.js',resolve(web,'core/rummy-art.js')],...['index.html','entry.mjs','model.mjs','local.mjs','tabletop.mjs','tabletop.css',...(online?['online.html','online.css','online-entry.mjs','online-model.mjs']:[]),'accessibility.mjs'].map(n=>[entryDir+'/'+n,resolve(here,n)])];
  const records=[];for(const [name,path] of files){const dest=resolve(out,name);await mkdir(dirname(dest),{recursive:true});await cp(path,dest);const src=await readFile(path),dst=await readFile(dest);assert.deepEqual(src,dst);records.push({name,sha256:hash(dst),bytes:dst.length})}
  // Standalone classic worker avoids WebKit module/JSON worker import failures.

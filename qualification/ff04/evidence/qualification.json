@@ -1,0 +1,118 @@
+{
+  "milestone": "FF-04",
+  "source": "d8e45b8f67e08cadb3f0843975f7fbb1273119c5",
+  "run": 52834738697,
+  "matrix": {
+    "rank": {
+      "count": 32,
+      "digest": "2b341fc598c4d6ed"
+    },
+    "effective": {
+      "count": 208,
+      "digest": "09227acd33c5ed79"
+    },
+    "pairWinners": {
+      "count": 21216,
+      "digest": "d93409c5232ecbb9"
+    },
+    "longWinners": {
+      "count": 33280,
+      "digest": "1e8cd6bd7f5c1c89"
+    },
+    "legalSmall": {
+      "count": 1103232,
+      "digest": "9aa3800d00789219"
+    },
+    "legalLarge": {
+      "count": 40784,
+      "digest": "cafe1b19969ed319"
+    },
+    "robEligibility": {
+      "count": 28336,
+      "digest": "ef08cef5fccf6979"
+    },
+    "awards": {
+      "count": 2296,
+      "digest": "e037d85d8f371bf9"
+    },
+    "endings": {
+      "count": 27540,
+      "digest": "cd492315562302f1"
+    }
+  },
+  "total": 1256924,
+  "robCases": 84,
+  "exchanges": 280,
+  "bonusCases": 3,
+  "houseRuleInteractions": 272,
+  "illegalActionRejections": 3795,
+  "node": "2/2 passed",
+  "go": "2/2 passed",
+  "browser": {
+    "browser": "chromium",
+    "version": "141.0.7390.37",
+    "errors": [],
+    "matrix": {
+      "rank": {
+        "count": 32,
+        "digest": "2b341fc598c4d6ed"
+      },
+      "effective": {
+        "count": 208,
+        "digest": "09227acd33c5ed79"
+      },
+      "pairWinners": {
+        "count": 21216,
+        "digest": "d93409c5232ecbb9"
+      },
+      "longWinners": {
+        "count": 33280,
+        "digest": "1e8cd6bd7f5c1c89"
+      },
+      "legalSmall": {
+        "count": 1103232,
+        "digest": "9aa3800d00789219"
+      },
+      "legalLarge": {
+        "count": 40784,
+        "digest": "cafe1b19969ed319"
+      },
+      "robEligibility": {
+        "count": 28336,
+        "digest": "ef08cef5fccf6979"
+      },
+      "awards": {
+        "count": 2296,
+        "digest": "e037d85d8f371bf9"
+      },
+      "endings": {
+        "count": 27540,
+        "digest": "cd492315562302f1"
+      }
+    },
+    "total": 1256924,
+    "robCases": 84,
+    "exchanges": 280,
+    "bonusCases": 3,
+    "interactions": 272,
+    "illegalActionRejections": 3795
+  },
+  "sourceSha256": {
+    "packages/forty-fives/FF04.md": "f2488165b92fe7d2a641d9461a8e65b92fbf2757789e1c0d7565a3962260db9d",
+    "packages/forty-fives/README.md": "992ca44f28d85b36f6aac9bf04570b61bfbf215ff342b44ef4679601a97343f5",
+    "packages/forty-fives/engine.mjs": "e51d1777227839ec4a4a146acc40c8e4159a4bb32201172414b4d3ceb1e60be6",
+    "packages/forty-fives/engine.test.mjs": "469ded7112f756163dde4155cafd8ef9cd55b752dbd23c8e7dbc1e9babf5465e",
+    "packages/forty-fives/ff04-browser.mjs": "36e669df7bdcd02bb80a2de18bcc17297fecc139993b17f9708b1208bb9eb03e",
+    "packages/forty-fives/ff04-matrix.mjs": "931a079ba32a4844f52becdbc0b2cd0adb9cc1acb2c1819b4a7fad3131dd13e3",
+    "packages/forty-fives/ff04-oracle.mjs": "2562ad0e8a09344190aebd2b9591e60d040fef5219636b72aabd7a130a1f97f9",
+    "packages/forty-fives/ff04-scenarios.json": "17e0ff1f61b1abf525f189368bd6f1349a89df82ff76a58c2c4e6a42ed9df7ce",
+    "packages/forty-fives/ff04.test.mjs": "67fa15b19a283925b61bc897f10b2f26b7dcfc38be5112fe30f16b2bd427de60",
+    "packages/forty-fives/profile.mjs": "2b8c8433ea3895c5e95ed003988dfb5422e9c5bf549a9d9c60f68acd3f7942ee",
+    "packages/forty-fives/replay-traces.json": "a0ee3602e167d0bfe934b9ad1a52c58d3d851bf18e13fc8f35013bf40d6c0d04",
+    "packages/forty-fives/replay-vectors.json": "90a86981421e798fdfcefc42ec61bd0824796dd526b860a03ef66ae5f610d624",
+    "packages/forty-fives/rulesgo/go.mod": "c1d642b8074e476918bf7a56a35b1ca0de3b3e8b2ff9aef5f0ac65cbe92a7f26",
+    "packages/forty-fives/rulesgo/rules.go": "a3d5fbc0198084a79189f266a22b11887a9621e1ff2666e6a262e34f5a4fc48a",
+    "packages/forty-fives/rulesgo/rules_test.go": "79705cf1b81adf3b85e00327da0b1a5953c5789f172b41cd068aa4261491388d"
+  },
+  "scope": "FF-04 standalone rule kernel and actual browser ES modules only; no full Go state runtime or live deployment"
+}

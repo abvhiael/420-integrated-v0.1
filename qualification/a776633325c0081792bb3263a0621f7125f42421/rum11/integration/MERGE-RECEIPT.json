@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "milestone": "RUM-11",
+  "disposition": "Integrated; owner acceptance of local gameplay; final canonical-overlay automated verification remains an explicit outstanding finding",
+  "pr": 1916,
+  "merge": "11ec242913711e1c78ee7d7fe753947b7abdbcc1",
+  "tree": "259b8c648b38529e257d12ca3dffdd85ff4ddd55",
+  "base": "ad6d112569fdc9ee63026e28b4a11f3dc231a341",
+  "head": "a98d85ac50665dc27c409600c019514bac249785",
+  "source": "a776633325c0081792bb3263a0621f7125f42421",
+  "qualificationArchive": "8e1ff55d35a9ca08fc68b53118c01ad62c93bbc6",
+  "priorContinuousHandArchive": "b84b866089688f49634882beb37b36d08240d83e",
+  "originalProductionArchive": "81b676726f29dbeda0ec90386efdace182f6ddc7",
+  "qualifiedOverlayArtifact": {
+    "id": 18210197559,
+    "sha256": "e97a1974ab52f127f00ab3c79a1a332993cf7bae5d0f7e85a8e54f38cf9a8f49"
+  },
+  "matchedPaths": {
+    "bong-goggles/web/core/classics-ui.js": "35bea90e684ba3616dcb5246596943efa4e7db20",
+    "bong-goggles/web/core/classics.js": "1a01a2683a8c5c019af594f9a891db16f65483f7",
+    "bong-goggles/web/core/games-ui.js": "80e38e9542d7eac3d59ed7ec7542aedc79a32672",
+    "bong-goggles/web/core/rummy-release.js": "a464bf072548fe1c18acfa868aad5e1fa88a0006",
+    "bong-goggles/web/scripts/build.mjs": "a9fea2aa0a6882678a9bd301315eccda9fa2da56",
+    "bong-goggles/web/scripts/qualify-web.mjs": "bc6a0f4e6d198c0c755ea9ba1b3b036f2e5a8664",
+    "bong-goggles/web/scripts/rum11-pages.mjs": "a7e3af93a15e9ceb17abdff6af3c17f242b12335",
+    "bong-goggles/web/scripts/rummy-local-publish.mjs": "1a43259cee5f481583c703b61bcbd7bd666695ef",
+    "bong-goggles/web/scripts/rummy-online-locked.html": "20feace2c12a376c3d869a9adaf9b5ce849aaf5e",
+    "bong-goggles/web/test/rummy-release.test.js": "077eb49465501b905f3dbfe54e9e78a0e72f0c52",
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": "fb408c15dee4cfb78d6fbdc7162b8a1fae2f1cde",
+    "docs/BONG-GOGGLES-ROADMAP.md": "03c35e33982f740883ade81321110aa9aee4624f",
+    "docs/games/classics/RUM-01-ARTWORK.md": "9ffe51651b6a1097a7ff8d4ff7c538bf6fc5156b",
+    "docs/games/classics/RUM-11-OWNER-AUTHORIZATION.md": "b5ff2e0419f8014344ef26675a247986e7451cac",
+    "packages/rummy/tabletop/ai-browser.test.mjs": "4969bc6dbcc260847f00afa5088e81ee7f8e1c34",
+    "packages/rummy/tabletop/ai-model.test.mjs": "6c73db763ae21663e492cfc763a9a21ee08c515a",
+    "packages/rummy/tabletop/build-internal.mjs": "475df80fe0eb4c9f6ec24ce2253d50bfce5154b1",
+    "packages/rummy/tabletop/local-browser.test.mjs": "d2d71e49d82839b1df09d3363b3f19c0eb422cca",
+    "packages/rummy/tabletop/local.test.mjs": "28a904c1ee722233f3c1f79428401e7362868c05",
+    "packages/rummy/tabletop/model.mjs": "53258688022b2654a073f13aed8592ebfd5ec05b",
+    "packages/rummy/tabletop/rum11-browser.test.mjs": "c5bbf852473cae14c6abc63174a7ffe0026d9e8e",
+    "packages/rummy/tabletop/tabletop.mjs": "b247978cf622af074da171919200b19e7f32ef60"
+  },
+  "temporaryPathsRemoved": [
+    ".github/workflows/rum11-local-release.yml",
+    "qualification/rum11/request.json"
+  ],
+  "ci": {
+    "scanned": 1144,
+    "pullRequestTarget": 0,
+    "cleanupPushRuns": [],
+    "pullRequestRuns": [],
+    "mergePushRuns": [],
+    "checks": [
+      {
+        "name": "Workers Builds: 420-integrated-explorer",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Workers Builds: shutterbud",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Workers Builds: doobtube",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Workers Builds: reeferreview",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Workers Builds: 420-integrated-status",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "ownerAcceptance": "User confirmed 'its working nicely.' and directed merge, closure and advancement.",
+  "qualification": {
+    "affectedModel": "12/12 PASS",
+    "localBrowser": "PASS",
+    "aiBrowser": "PASS",
+    "priorLiveInventory": "226 files passed",
+    "latestOverlayDeployment": "Not completed in run 52678306934: shell unbound variable before deployment",
+    "latestAutomatedLive": "Not executed for final overlay; independent public HTTP access unavailable in current session"
+  },
+  "residualFinding": "RUM-11-F01: reconcile canonical Pages source and exact continuous-hand overlay and complete final automated live browser/readback evidence; no redundant test suites; retain owner's acceptance",
+  "multiplayer": "Deferred; no production DB or multiplayer changes"
+}

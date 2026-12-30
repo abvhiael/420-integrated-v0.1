@@ -75,7 +75,7 @@ try{
   await click(p,'History & statistics');assert.equal(await p.locator('.history-record').count(),1);await b(p.getByRole('dialog'),'Close').click();
   await p.reload();await click(p,'Resume saved game');assert.ok(await p.getByRole('heading',{name:'Match complete'}).isVisible());
   const completed=await latest(p);assert.equal(completed.game.transcript.records.length,final.game.transcript.records.length);
-  const lock=await ctx.newPage();attach(lock);await lock.goto(origin+'/games/rummy/online/');assert.match(await lock.getByRole('status').textContent(),/multiplayer is deferred/);assert.equal(await lock.locator('script').count(),0);
+  const lock=await ctx.newPage();attach(lock);await lock.goto(origin+'/games/rummy/online/');assert.match(await lock.getByRole('status').textContent(),/multiplayer is deferred/);const scripts=await lock.locator('script').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),inline:n.textContent.trim()})));assert.ok(scripts.every(s=>live&&s.src&&new URL(s.src,origin).origin==='https://static.cloudflareinsights.com'&&new URL(s.src,origin).pathname==='/beacon.min.js'&&!s.inline),'online lock must contain no application scripts');assert.equal(await lock.locator('form').count(),0);
   results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true,continuousHand:true,computerTurns,scoring});await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);

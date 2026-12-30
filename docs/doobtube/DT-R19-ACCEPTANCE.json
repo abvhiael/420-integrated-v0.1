@@ -1,7 +1,7 @@
 {
   "schema": "dt-r19-acceptance-v1",
   "milestone": "DT-R19",
-  "status": "REPOSITORY_QUALIFIED_EXTERNAL_HOSTING_BLOCKED",
+  "status": "REPOSITORY_QUALIFIED_TESTNET_DEPLOYMENT_DEFERRED_PENDING_INTEGRATION",
   "qualified_source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
   "archive_commit": "ca7a88b6049321bcc7dceb2834608de421efe519",
   "qualification_runs": [
@@ -36,15 +36,48 @@
   },
   "integration": {
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
-    "status": "CLOUDFLARE_HOLD_CLEARED_LIVE_QUALIFICATION_OPEN",
-    "reason": "Prior Cloudflare accidental activation hold cleared by independently verified upload-only configuration. Dedicated host, live issuer and owner bindings, ingress and remaining end-to-end acceptance remain open; no main merge performed.",
-    "reconciled_main": "e6173b0b4dc67319cf3fed5662905bff257a1467",
-    "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d"
+    "status": "ELIGIBLE_FOR_REPOSITORY_SCOPE_INTEGRATION",
+    "reason": "Cloudflare upload-only settings independently verified. Owner explicitly deferred live hosting and subscription-dependent work until testnet; no live admission authorized. Preserve all release gates.",
+    "reconciled_main": "e228308490ee61162f9224dc48974bace9c89948",
+    "synchronization_commit": "cd3d6b42707d6309cf1c46f5b01ed314fa7637e2"
   },
-  "next": "DT-R19 remains active; DT-R20 remains not started",
+  "next": "Complete repository integration receipt, then DT-R20 final pre-testnet freeze; live gates remain DOOBTUBE-12/13.",
   "evidence": "qualification/doobtube-dt-r19/receipt.json",
   "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
   "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json",
   "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json",
-  "cloudflare_configuration_evidence": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json"
+  "cloudflare_configuration_evidence": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json",
+  "owner_testnet_deferral": "qualification/doobtube-dt-r19/testnet-deferral.json",
+  "deferred_live_gates": [
+    {
+      "id": "DT-R19-L01",
+      "scope": "Revisit budget and approve any paid hosting or subscription changes only at testnet; provision dedicated compatible host and independent projector with enforced limits.",
+      "status": "DEFERRED_TESTNET"
+    },
+    {
+      "id": "DT-R19-L02",
+      "scope": "Recover existing 420ID compute after quota reset; diagnose and restore Render issuer, register gateway, inject independent credentials and verify real login and logout.",
+      "status": "DEFERRED_TESTNET"
+    },
+    {
+      "id": "DT-R19-L03",
+      "scope": "Admit authentic signed Registry descriptors, Media endpoint pins and history credentials; deploy and qualify projection worker and owner integration.",
+      "status": "DEFERRED_TESTNET"
+    },
+    {
+      "id": "DT-R19-L04",
+      "scope": "Inject verify-full database DSNs into deployed processes; verify connectivity, persistence, backup schedule, recovery and operational SLOs; revisit paid backup features only with owner approval.",
+      "status": "DEFERRED_TESTNET"
+    },
+    {
+      "id": "DT-R19-L05",
+      "scope": "Provision trusted ingress; verify canonical DNS, TLS, HTTPS redirect, private listener isolation and protected runtime bindings, secret rotation and alerting.",
+      "status": "DEFERRED_TESTNET"
+    },
+    {
+      "id": "DT-R19-L06",
+      "scope": "Verify exact-source hosted artifacts and actual Cloudflare build, then qualify live end-to-end workflows and archive evidence before release or public admission.",
+      "status": "DEFERRED_TESTNET"
+    }
+  ]
 }

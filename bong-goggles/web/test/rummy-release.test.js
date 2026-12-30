@@ -19,9 +19,9 @@ test('RUM-11 production local is authorized, preview remains disabled and rollba
  await assert.rejects(stat(resolve(out,'games/rummy')),{code:'ENOENT'});
  }finally{await rm(t,{recursive:true,force:true})}
 });
-test('RUM-11 restricted release-layout candidate has exact local files, catalogue and no online code',async()=>{
+test('RUM-11 authorized production-layout package has exact local files, catalogue and no online code',async()=>{
  const t=await mkdtemp(resolve(tmpdir(),'rum11-candidate-'));try{
- const out=resolve(t,'out');const r=await buildRestrictedRummyCandidate(root,out,{env:{RUMMY_INTERNAL_TABLETOP:'1'}});assert.equal(r.art.length,203);assert.equal(r.files.length,15);
+ const out=resolve(t,'out');const r=await publishRummyLocal(root,out,{env:prod,production:true});assert.equal(r.art.length,203);assert.equal(r.files.length,15);
  const paths=await verifyLocalFiles(root,out);assert.equal(paths.size,17);
  // Copy source core modules for the isolated catalogue render, never deploy.
  const flag=await readFile(resolve(out,'core/rummy-release.js'));await cp(resolve(root,'core'),resolve(out,'core'),{recursive:true});await writeFile(resolve(out,'core/rummy-release.js'),flag);await writeFile(resolve(out,'package.json'),'{"type":"module"}');

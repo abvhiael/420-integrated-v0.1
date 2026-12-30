@@ -24,7 +24,7 @@ export function mountRummy(root,{storage,authorityFactory,idFactory,runnerFactor
  const prefs=Array.from({length:4},(_,i)=>readPreferences(storage,i));
  const setup=Array.from({length:4},(_,i)=>({username:'Player '+(i+1),avatar:prefs[i].avatar,confirmed:false,level:'human'}));
  const shell=el('div',{class:'rum-shell'},image(RUMMY_WALLPAPER,'','wallpaper'));root.replaceChildren(shell);
- const header=el('header',{class:'rum-header'},image(RUMMY_LOGO,'Rummy','logo'),el('div',{class:'brand'},el('h1',{text:'BongGoggles Rummy'}),el('span',{text:'The retro lounge · internal tabletop'})));
+ const header=el('header',{class:'rum-header'},image(RUMMY_LOGO,'Rummy','logo'),el('div',{class:'brand'},el('h1',{text:'BongGoggles Rummy'}),el('span',{text:'The retro lounge · local tabletop'})));
  const fs=el('button',{type:'button',text:'Fullscreen','aria-pressed':'false'}),disposeFullscreen=fullscreen(shell,fs,t=>say(t,true));const nav=el('nav',{'aria-label':'Game tools'},btn('Rules',()=>showRules()),btn('Options',()=>showOptions()),btn('History & statistics',()=>showHistory()),fs);
  header.append(nav);shell.append(header);
  const content=el('section',{class:'rum-content','aria-label':'Rummy game'}),turnStatus=el('p',{class:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'}),feedback=el('p',{class:'feedback',role:'status','aria-live':'polite','aria-atomic':'true'});const saveStatus=el('p',{class:'save-status',role:'status','aria-live':'polite'});shell.append(feedback,saveStatus,turnStatus,content);

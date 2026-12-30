@@ -1,64 +1,152 @@
-name: RUM-11 restricted local release candidate
+name: RUM-11 wallet-free production publication
 on:
   push:
     branches: ['implementation/rum-11-local-release']
     paths: ['qualification/rum11/request.json']
 permissions:
-  contents: read
+  contents: write
   actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
 jobs:
-  candidate:
+  publication:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
+    env:
+      RUM11_EVIDENCE: ${{ github.workspace }}/rum11-evidence
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
-          sparse-checkout: |
-            packages/rummy
-            bong-goggles/web/core
-            bong-goggles/web/scripts
-            bong-goggles/web/test
-            bong-goggles/web/assets/games/rummy
-            bong-goggles/web/package.json
-            bong-goggles/web/package-lock.json
-            docs/games/classics/rummy/v1
-            qualification/rum11
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install pinned publisher and Chromium harness
+      - name: Pin approved artwork and affected source
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUM11_EVIDENCE"
+          git fetch --depth=1 origin 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main)" = "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb"
+          test "$(git rev-parse HEAD:bong-goggles/web/assets/games/rummy)" = "$(git rev-parse 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb:bong-goggles/web/assets/games/rummy)"
+          test "$(git rev-parse HEAD:bong-goggles/web/core/rummy-art.json)" = "$(git rev-parse 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb:bong-goggles/web/core/rummy-art.json)"
+          git rev-parse HEAD > "$RUM11_EVIDENCE/SOURCE"
+          git diff --no-renames --name-only 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb HEAD > "$RUM11_EVIDENCE/CHANGED"
+          git ls-tree -r HEAD packages/rummy bong-goggles/web/core/rummy-art.json bong-goggles/web/core/rummy-release.js bong-goggles/web/core/classics.js bong-goggles/web/core/classics-ui.js bong-goggles/web/core/games-ui.js bong-goggles/web/scripts/rummy-local-publish.mjs bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/rummy-online-locked.html bong-goggles/web/test/rummy-release.test.js > "$RUM11_EVIDENCE/SOURCE-BLOBS"
+      - name: Install pinned dependencies for release qualification
         working-directory: bong-goggles/web
         run: |
           npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Exact source and affected publication checks only
+      - name: Identify canonical Pages and preserve live configuration
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/rum11-pages.mjs prepare
+      - name: Focused Rummy publisher and catalogue checks
         run: |
           set -euo pipefail
-          mkdir -p rum11-evidence
-          git rev-parse HEAD > rum11-evidence/SOURCE
-          git diff --name-only HEAD^ HEAD | grep -Fx qualification/rum11/request.json
-          git ls-tree -r HEAD packages/rummy bong-goggles/web/core/rummy-art.json bong-goggles/web/core/rummy-release.js bong-goggles/web/core/rummy-release-rights.json bong-goggles/web/core/classics.js bong-goggles/web/core/classics-ui.js bong-goggles/web/core/games-ui.js bong-goggles/web/scripts/rummy-local-publish.mjs bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/rummy-online-locked.html bong-goggles/web/test/rummy-release.test.js > rum11-evidence/SOURCE-BLOBS
-          for f in packages/rummy/tabletop/build-internal.mjs packages/rummy/tabletop/rum11-browser.test.mjs bong-goggles/web/scripts/{rummy-local-publish,build,qualify-web}.mjs bong-goggles/web/core/{classics,classics-ui,games-ui,rummy-release}.js; do node --check "$f"; done
-          node --test bong-goggles/web/test/rummy-release.test.js 2>&1 | tee rum11-evidence/publication.tap
-      - name: Restricted loopback browser qualification (no production deploy)
+          for f in packages/rummy/tabletop/{build-internal,rum11-browser.test,tabletop}.mjs bong-goggles/web/scripts/{rummy-local-publish,rum11-pages,build,qualify-web}.mjs bong-goggles/web/core/{classics,classics-ui,games-ui,rummy-release}.js; do node --check "$f"; done
+          node --test bong-goggles/web/test/rummy-release.test.js 2>&1 | tee "$RUM11_EVIDENCE/publication.tap"
+      - name: Build exact authorized Pages package and verify Rummy output
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          export RUM11_CANDIDATE="$RUNNER_TEMP/rum11-restricted"
-          export RUM11_EVIDENCE="$PWD/rum11-evidence"
-          node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee rum11-evidence/browser.log
-      - name: Seal receipts only (no restricted artwork bundle)
+          npm run build | tee "$RUM11_EVIDENCE/build.log"
+          node scripts/rum11-pages.mjs candidate
+          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUM11_EVIDENCE/package.sha256"
+          python3 -m http.server 18765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/rum11-http.log" 2>&1 &
+          server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/rummy/play/ >/dev/null; then break; fi; sleep 1; done
+          node --input-type=module - <<'JS'
+          import {chromium} from 'playwright';import assert from 'node:assert/strict';
+          const b=await chromium.launch();try{const p=await b.newPage();await p.goto('http://127.0.0.1:18765/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();await p.goto('http://127.0.0.1:18765/games/rummy/online/');assert.match(await p.getByRole('status').textContent(),/multiplayer is deferred/);assert.equal(await p.locator('script').count(),0);console.log('RUM11 production package route and lock PASS')}finally{await b.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        id: package
+        with:
+          name: rum11-exact-pages-package
+          path: bong-goggles/web/dist/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publish exact qualified package to canonical Pages
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
+          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main)" = "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb"
+          test "$(git ls-remote origin refs/heads/implementation/rum-11-local-release | cut -f1)" = "$GITHUB_SHA"
+          node scripts/rum11-pages.mjs check-before
+          (cd dist; sha256sum -c "$RUM11_EVIDENCE/package.sha256" >/dev/null)
+          printf '%s\n' "$PACKAGE_ID $PACKAGE_DIGEST" > "$RUM11_EVIDENCE/PACKAGE-RECEIPT"
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy dist --project-name=bonggoggles --branch=main --commit-hash="$GITHUB_SHA" --commit-message="RUM-11 owner-approved wallet-free Rummy" 2>&1 | tee "$RUM11_EVIDENCE/deploy.log"
+      - name: Verify canonical and immutable deployment identities
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/rum11-pages.mjs live
+      - name: Live desktop tablet and mobile matches and actual catalogue
+        run: |
+          set -euo pipefail
+          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/live-browser.log"
+          cd bong-goggles/web
+          node --input-type=module - <<'JS'
+          import {chromium} from 'playwright';import assert from 'node:assert/strict';import {writeFile} from 'node:fs/promises';
+          const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:1440,height:900}});await p.goto('https://bonggoggles.420integrated.org/games');const link=p.getByRole('link',{name:'Play local Rummy (no account or wallet)',exact:true});await link.waitFor({timeout:60000});assert.equal(await link.getAttribute('href'),'/games/rummy/play/');await link.click();await p.waitForURL('**/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();await writeFile(process.env.RUM11_EVIDENCE+'/LIVE-CATALOGUE.json',JSON.stringify({status:'PASS',route:'/games/rummy/play/',walletFree:true},null,2)+'\n')}finally{await b.close()}
+          JS
+      - name: Seal receipts (including unsuccessful partial runs)
         if: always() && !cancelled()
         run: |
-          mkdir -p rum11-evidence; cd rum11-evidence
+          set -euo pipefail
+          mkdir -p "$RUM11_EVIDENCE"; cd "$RUM11_EVIDENCE"
           printf '%s\n' "$GITHUB_SHA" > SOURCE
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always() && !cancelled()
         with:
-          name: rum11-restricted-qualification
+          name: rum11-production-evidence
           path: rum11-evidence/
           if-no-files-found: error
+      - name: Permanently archive exact evidence and independently read back
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          parent="$(git rev-parse FETCH_HEAD)"
+          prefix="qualification/$GITHUB_SHA/rum11"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/rum11-index"
+          git read-tree "$parent"
+          while IFS= read -r -d '' f; do
+            name="${f#"$RUM11_EVIDENCE/"}"; blob="$(git hash-object -w "$f")"
+            git update-index --add --cacheinfo "100644,$blob,$prefix/$name"
+          done < <(find "$RUM11_EVIDENCE" -type f -print0)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(printf 'RUM-11: permanent publication evidence [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
+          git push origin "$commit:refs/heads/qualification-evidence"
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git show "$commit:$prefix/SHA256SUMS" > "$RUNNER_TEMP/readback"
+          while read -r h name; do
+            test "$(git show "$commit:$prefix/${name#./}" | sha256sum | cut -d' ' -f1)" = "$h"
+          done < "$RUNNER_TEMP/readback"
+          echo "RUM11 independent evidence readback PASS $commit" | tee -a "$GITHUB_STEP_SUMMARY"

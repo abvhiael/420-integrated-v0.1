@@ -9,7 +9,8 @@ const {chromium}=req('playwright');
 const web=resolve(import.meta.dirname,'../../../bong-goggles/web');
 const out=resolve(process.env.RUM11_CANDIDATE),evidence=resolve(process.env.RUM11_EVIDENCE);
 await mkdir(evidence,{recursive:true});
-const candidate=await buildRestrictedRummyCandidate(web,out,{env:{RUMMY_INTERNAL_TABLETOP:'1'}});
+const live=process.env.RUM11_LIVE_ORIGIN;const candidate=live?{art:JSON.parse(await readFile(resolve(web,'core/rummy-art.json'))).assets,files:JSON.parse(await readFile(resolve(out,'games/rummy/local-manifest.json'))).files}:await buildRestrictedRummyCandidate(web,out,{env:{RUMMY_INTERNAL_TABLETOP:'1'}});
+if(live)candidate.art=Object.entries(candidate.art).filter(([,v])=>v.role==='runtime');
 assert.equal(candidate.art.length,203);assert.equal((await verifyLocalFiles(web,out)).size,17);
 const server=createServer(async(req,res)=>{try{
  const p=new URL(req.url,'http://127.0.0.1').pathname;
@@ -19,7 +20,7 @@ const server=createServer(async(req,res)=>{try{
  const b=await readFile(path),ext=extname(path);
  res.writeHead(200,{'Content-Type':({'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'})[ext]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(b);
  }catch{res.writeHead(404);res.end('Not found')}});
-await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+if(!live)await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=live??('http://127.0.0.1:'+server.address().port);
 const browser=await chromium.launch({headless:true});const results=[],errors=[],outside=[];
 const b=(p,name)=>p.getByRole('button',{name,exact:true});
 const click=async(p,name)=>b(p,name).click();
@@ -75,6 +76,6 @@ try{
   results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true});await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- await writeFile(resolve(evidence,'candidate-browser.json'),JSON.stringify({scope:'restricted loopback candidate; NOT live production',artCount:candidate.art.length,results,errors,outside,files:candidate.files},null,2)+'\n');
- console.log('RUM11 RESTRICTED RELEASE LAYOUT WALLET-FREE MATCHES PASS');
-}finally{await browser.close();await new Promise(r=>server.close(r))}
+ await writeFile(resolve(evidence,'candidate-browser.json'),JSON.stringify({scope:live?'canonical production origin':'isolated loopback candidate',artCount:candidate.art.length,results,errors,outside,files:candidate.files},null,2)+'\n');
+ console.log('RUM11 WALLET-FREE MATCHES PASS');
+}finally{await browser.close();if(!live)await new Promise(r=>server.close(r))}

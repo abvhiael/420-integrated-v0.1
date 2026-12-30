@@ -1,0 +1,8 @@
+{
+  "candidate": "b095942cbea62678d30f27f1e27c7823c5d8e201",
+  "base": "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb",
+  "scope": "Owner-authorized original Rummy artwork; exact local wallet-free production package; live desktop/tablet/mobile matches; multiplayer locked",
+  "productionLocal": true,
+  "productionMultiplayer": false,
+  "ownerAuthorization": "docs/games/classics/RUM-11-OWNER-AUTHORIZATION.md"
+}

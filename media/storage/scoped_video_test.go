@@ -72,7 +72,11 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
    var x map[string]string;var tag string;json.Unmarshal(q.Params[0],&x);json.Unmarshal(q.Params[1],&tag)
    raw:=x["data"];if tag!="0x10"||len(raw)<74{t.Error("unpinned call");http.Error(w,"bad",400);return}
    arg:="0x"+raw[10:74];sel:=raw[2:10];var p *dt08Placement
-   for _,v:=range placements{if arg==v.admission.AgreementID||arg==v.admission.CommitmentID||arg==v.admission.ReservationID||arg==v.admission.ManifestID||arg==dt08hex(v.agreement[0]){p=v;break}}
+   for _,v:=range placements{
+    if sel=="a7f3a0b6"{
+     if len(raw)>=138&&arg==dt08hex(v.agreement[0])&&"0x"+raw[74:138]==v.admission.ObjectID{p=v;break}
+    }else if arg==v.admission.AgreementID||arg==v.admission.CommitmentID||arg==v.admission.ReservationID||arg==v.admission.ManifestID{p=v;break}
+   }
    if p==nil{http.Error(w,"unknown placement",400);return}
    flag:=dt08word(1);if p.retired.Load(){flag=dt08word(0)}
    switch sel{
@@ -150,6 +154,16 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  u=mk();v=view("wallet-0","POST",path+"/finish",struct{}{});if v.State!="STORED"||runtimes[a.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal("duplicate capacity",v)}
  if code,_:=call("wallet-1","GET",path+"/content",nil);code!=403{t.Fatal("foreign read",code)}
  if code,raw:=call("wallet-0","GET",path+"/content",nil);code!=200||!bytes.Equal(raw,data){t.Fatal("private exact bytes",code,len(raw))}
+ if os.Getenv("DT09_CODEC_IMAGE")!=""{
+  t.Run("DT09CanonicalDerivatives",func(t *testing.T){
+   qualifyDT09CanonicalDerivatives(t,u,first.ID,a,func(p *dt08Placement){
+    placements=append(placements,p)
+    ev,e:=reader.VerifyMediaPlacement(ctx,placement(scopedRecord{Admission:p.admission,Wallet:p.wallet}),false);if e!=nil{t.Fatal(e)}
+    h,_,e:=provider.SS07FixtureTransport(ev.Assignment,t.TempDir(),"read-only","write-only");if e!=nil{t.Fatal(e)}
+    handlers[p.admission.CommitmentID]=h
+   },rights)
+  })
+ }
  other:="/v1/uploads/"+second.ID
  view("wallet-1","POST",other+"/chunk",part(0,data[:api.UploadChunkBytes]))
  view("wallet-1","POST",other+"/chunk",part(api.UploadChunkBytes,data[api.UploadChunkBytes:]))

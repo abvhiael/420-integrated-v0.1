@@ -1,0 +1,247 @@
+{
+  "schema": "doobtube-dt-r09-integration-manifest-v1",
+  "qualified_final": "f5e417fe6df6a7f17b3973b82e25d578b5f06a49",
+  "qualified_parent": "4be38666b846e25c6fe886dd276dc9ff87135da0",
+  "prior_main": "616d11bd77b7bc22d05f8c4cd7b42568f2034d93",
+  "base": "1a818c70d60610ec5a3450a1cd9852be9c287ebc",
+  "intervening_paths": 52,
+  "overlap": 0,
+  "excluded": [
+    ".github/workflows/dt-r09-processing-only.yml",
+    "dt-r09-processing.request"
+  ],
+  "pins": [
+    {
+      "path": "cmd/420media-node/main.go",
+      "status": "modified",
+      "sha": "7468ff25ffa6b00385c51963644814422eac7a0d"
+    },
+    {
+      "path": "cmd/420media-node/processing.go",
+      "status": "added",
+      "sha": "92405f11a84a77f0aa6ccc30120b85c9f96e3b2c"
+    },
+    {
+      "path": "cmd/420media-node/processing_test.go",
+      "status": "added",
+      "sha": "dfdea53e054fb55d9a1779f54d9dfe831e2a7556"
+    },
+    {
+      "path": "contracts/test/DoobTubeDT09CanonicalComputeMedia420.t.sol",
+      "status": "added",
+      "sha": "feff50d968710c4f519bade447b2c6afd9fb5443"
+    },
+    {
+      "path": "docs/doobtube/DOOBTUBE-ACCEPTANCE-REGISTER.md",
+      "status": "modified",
+      "sha": "708703050aa58bb3db9092e93887a964d2eef8a5"
+    },
+    {
+      "path": "docs/doobtube/DOOBTUBE-FINDINGS-REGISTER.md",
+      "status": "modified",
+      "sha": "b4a903dda772f3b4f36dcecaddd3dc357074ca9c"
+    },
+    {
+      "path": "docs/doobtube/DOOBTUBE-REMEDIATION-ROADMAP.md",
+      "status": "modified",
+      "sha": "2b137e5702b944f12532e32fbc4f14f1a2d469b6"
+    },
+    {
+      "path": "docs/doobtube/DT-R09-ACCEPTANCE.json",
+      "status": "added",
+      "sha": "2d1a142fa8cc7b8cdf306ccfdd527b82aa8ee9cc"
+    },
+    {
+      "path": "docs/doobtube/DT-R09-PROGRESS.json",
+      "status": "added",
+      "sha": "f59c4a8d4e9ee1eb8fe1b3fb0d4eefe7066c2c2d"
+    },
+    {
+      "path": "media/node/ethadapter/compute_funding.go",
+      "status": "added",
+      "sha": "a5db572f45de2bc20369f895eeadac1deea98b70"
+    },
+    {
+      "path": "media/node/ethadapter/compute_funding_test.go",
+      "status": "added",
+      "sha": "b18fe2583dfb30feb1d28bd0a375ed60817d4b3e"
+    },
+    {
+      "path": "media/node/ethadapter/dt09_anvil_result_test.go",
+      "status": "added",
+      "sha": "787d3971747ad831593ad3c8e8b24229fdf5a8f1"
+    },
+    {
+      "path": "media/node/ethadapter/result_confirmation.go",
+      "status": "added",
+      "sha": "7debce1085316da75f68c2983a05ab2a27e743fb"
+    },
+    {
+      "path": "media/node/lease_file.go",
+      "status": "modified",
+      "sha": "41b2203134cf0259cf43cfc80caaf3be0a66536b"
+    },
+    {
+      "path": "media/node/lease_file_test.go",
+      "status": "modified",
+      "sha": "9bcad0ad40233bc3e5927daa32fe38e32793b6ae"
+    },
+    {
+      "path": "media/node/mediaprocessor/derivatives.go",
+      "status": "added",
+      "sha": "d394867397d4fbfe9076afb195671e21335e22eb"
+    },
+    {
+      "path": "media/node/mediaprocessor/derivatives_test.go",
+      "status": "added",
+      "sha": "9290b863121be8a441a40ac8bdc0d466ffbcfa94"
+    },
+    {
+      "path": "media/node/mediaprocessor/isolated.go",
+      "status": "added",
+      "sha": "1d050b8398ac60f8d82616ae81f4f9aace837c98"
+    },
+    {
+      "path": "media/node/mediaprocessor/isolated_test.go",
+      "status": "added",
+      "sha": "223bb5645397377a91ba60ac7a65d8510121ddde"
+    },
+    {
+      "path": "media/node/mediaprocessor/processor.go",
+      "status": "modified",
+      "sha": "b663cab29aaacdbeb1ddc95fa7ccfc635e28cfe1"
+    },
+    {
+      "path": "media/node/mediaprocessor/processor_test.go",
+      "status": "modified",
+      "sha": "995b8e2a3090510de1f73cb830a48d7f72b984be"
+    },
+    {
+      "path": "media/node/mediaprocessor/resource_bounds_test.go",
+      "status": "added",
+      "sha": "2f3ad7be22ef4062d7412982804eda93b89a1548"
+    },
+    {
+      "path": "media/node/runner.go",
+      "status": "modified",
+      "sha": "945385958317e026b7c89e11bab941bce8b6da3e"
+    },
+    {
+      "path": "media/security/clamd.go",
+      "status": "added",
+      "sha": "bb4323eba6983dd1637aa753b931cb5b9e477387"
+    },
+    {
+      "path": "media/security/clamd_real_test.go",
+      "status": "added",
+      "sha": "aae5fcf4237df55950c7ea83aa632af583645680"
+    },
+    {
+      "path": "media/security/clamd_test.go",
+      "status": "added",
+      "sha": "9ddaecd45d3073b1fa008294a23685b68ee6def0"
+    },
+    {
+      "path": "media/security/policy.go",
+      "status": "modified",
+      "sha": "61f13c09fdca0464ce0c68b38445e1cdddf3a63b"
+    },
+    {
+      "path": "media/storage/derivative_runtime.go",
+      "status": "added",
+      "sha": "95595efe64bf19f93ffffed030af17ce6f2edebd"
+    },
+    {
+      "path": "media/storage/derivative_runtime_test.go",
+      "status": "added",
+      "sha": "375c4957b02b3000f6a3cad481bf2ed5921a5f12"
+    },
+    {
+      "path": "media/storage/scoped_video_test.go",
+      "status": "modified",
+      "sha": "acdf404b19cf310236de8610315f73f6ff6494c8"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/PARTIAL-RECEIPT.json",
+      "status": "added",
+      "sha": "a63e0c562a42957fe714f1e4a722289fd460d6a5"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-contracts.zip",
+      "status": "added",
+      "sha": "ada0208ad7737757313ab4287dc96a8846c359be"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-funding-composition.zip",
+      "status": "added",
+      "sha": "b137e8934e5550f4fbe623fa2979f27705ede97a"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-binding.zip",
+      "status": "added",
+      "sha": "3bc7d1ae46226d6ef17f1e34823a477c5141dd7f"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-custody.zip",
+      "status": "added",
+      "sha": "51e0376c4d0f0a17b880622c19fd44ea41c8ce3d"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-canonical-custody.zip",
+      "status": "added",
+      "sha": "5da6b874acd1b04dd53c07ad3ccc71ae3270041e"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-2.zip",
+      "status": "added",
+      "sha": "a7ca3b401a6bbbb8ad043577ca6bd14c1e6a3b03"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-3.zip",
+      "status": "added",
+      "sha": "c0ca13874443fb04a09c29fda1bb15f99b77f63c"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction.zip",
+      "status": "added",
+      "sha": "84b1fb638efc87bd45a68ac4cc8a469657f54fd0"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivatives-codecs.zip",
+      "status": "added",
+      "sha": "19920f2881db34398ffae194ed59bfe1a039778a"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-leases.zip",
+      "status": "added",
+      "sha": "3e8e6824557a42d63d3f03a58cff41380a90a1b1"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-owner-executable.zip",
+      "status": "added",
+      "sha": "afc0479b2b122ce7bfa1a97d3f8b3af5ae62c20e"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-correction-1.zip",
+      "status": "added",
+      "sha": "84608835ab694f8bf3436b298167f5e55d878652"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-initial.zip",
+      "status": "added",
+      "sha": "82a7c30772c59fb047a26c8259c71caa961c75b5"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-real-scanner.zip",
+      "status": "added",
+      "sha": "f217474c22bfccd617dbaee7a76b2bf55d379a63"
+    },
+    {
+      "path": "qualification/doobtube-dt-r09/dt-r09-resource-bounds.zip",
+      "status": "added",
+      "sha": "68f774738b80820504c006b97f514a9bc8f3d68f"
+    }
+  ],
+  "scope": "repository qualification; live owner deployment and public-testnet gate remain open",
+  "verification": "All changed runtime and contract-test blob identities match exact qualified source; all 15 archive blobs verified on qualified parent."
+}

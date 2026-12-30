@@ -1,0 +1,245 @@
+{
+  "schema": "doobtube-dt-r18-evidence-v1",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+  "artifacts": [
+    {
+      "artifact_id": 18274200719,
+      "name": "dt18-storage-budget",
+      "run_id": 52830178130,
+      "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+      "bytes": 410,
+      "sha256": "5862627cb78cede33871ead453b4ae347d4f72dff5725de992d68242f479e42d",
+      "git_blob": "bed9b8b02734f6401cca83cc1d2e0bada9e81587",
+      "result": "PASS actual persisted staging quota and restart/release",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274200719.zip",
+      "verification": "Original ZIP SHA-256 matched GitHub; CRC, pinned source, independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273498971,
+      "name": "dt18-operations",
+      "run_id": 52830178130,
+      "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+      "bytes": 952,
+      "sha256": "ef7db170b363613ac11a4dc805dd107f3c8bcd0dd10c8bc89f62d7cee260da98",
+      "git_blob": "90de565b8c42130cb471835e7303ad9cb0b39fdd",
+      "result": "PASS nine actual service and relay tests, bounded concurrent fixture and suspension",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273498971.zip",
+      "verification": "Original ZIP SHA-256 matched GitHub; CRC, pinned source, independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273639321,
+      "name": "dt18-recovery",
+      "run_id": 52831003467,
+      "source": "68a81305be32ac42761172487708154f0e359a1c",
+      "bytes": 555,
+      "sha256": "8a9f1a9606fb6bdafe5d237ce7ada3242f281c2c2bb446832c6e5b6228eb266d",
+      "git_blob": "69b1b586013f08aa87d9666c2385d5ccccd6498e",
+      "result": "PASS three telemetry, alert, restored service and worker retry tests",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273639321.zip",
+      "verification": "Original ZIP SHA-256, CRC, pinned source and independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273397492,
+      "name": "dt18-live-endurance",
+      "run_id": 52831003467,
+      "source": "68a81305be32ac42761172487708154f0e359a1c",
+      "bytes": 510,
+      "sha256": "ec49f948ecd69f0835e303730e1bb353da90ed3a7d52246b8ca69cba995e04f9",
+      "git_blob": "ec1093a9d8d4b2faabc19325ac733faf7e153d72",
+      "result": "PASS actual owner journal endurance with controlled authority and normalized clip fixture",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273397492.zip",
+      "verification": "Original ZIP SHA-256, CRC, pinned source and independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18274656159,
+      "name": "dt18-rollback",
+      "run_id": 52831260967,
+      "source": "b66a8072d068ee06a007643062bf893cd3ad1ebc",
+      "previous_source": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+      "bytes": 666,
+      "sha256": "3fc2d036b378e394e4e2fb5684a75a8489e12f81051d104f51ce7da3d4f51b21",
+      "git_blob": "a9a1e778aaf7180dc51021d84bc1a884d6517000",
+      "result": "PASS exact prior-source local compatible rollback and forward transition",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274656159.zip",
+      "verification": "Original ZIP SHA-256, CRC, current and previous pinned source and independently computed Git blob matched."
+    }
+  ],
+  "initial": {
+    "run": 52830178130,
+    "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+    "python_tests": 9,
+    "go_tests": 1,
+    "soak": {
+      "requests": 96,
+      "concurrency": 4,
+      "elapsed_seconds": 2.478
+    },
+    "mixed": {
+      "upload_transactions": 2,
+      "playback_requests": 13,
+      "live_clips": 12,
+      "reconnects": 1,
+      "elapsed_seconds": 0.117
+    },
+    "storage": "256 MiB persisted staging admission budget refused and recovered"
+  },
+  "recovery": {
+    "run": 52831003467,
+    "source": "68a81305be32ac42761172487708154f0e359a1c",
+    "python_tests": 3,
+    "go_tests": 1,
+    "recovery_elapsed_seconds": 0.067,
+    "logical_live_seconds": 183,
+    "confirmed_clips": 60,
+    "codec_outage_recovered": true,
+    "cold_reconnect": true,
+    "retention_clips_max": 2
+  },
+  "invalid_workflow_without_jobs": 52830726323,
+  "rollback": {
+    "run": 52831260967,
+    "source": "b66a8072d068ee06a007643062bf893cd3ad1ebc",
+    "previous_source": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+    "tests": 1,
+    "status": "PASS",
+    "compatible_schema": true,
+    "preferences_and_idempotency_retained": true,
+    "current_admissions_suspended_after_forward": true
+  },
+  "retained": [
+    "DT-R06 actual PostgreSQL worker fencing, process-exit recovery, role separation, backup and restore",
+    "DT-R07 durable projection rebuild and restart",
+    "DT-R08 actual provider custody, staging and interrupted transfer recovery",
+    "DT-R09 actual scanned codec and constrained runtime; processing receipts and provider reconciliation",
+    "DT-R10 real playback across three engines and range integrity",
+    "DT-R11 actual local canonical registry, scanner and codec, broadcast recovery and expiry",
+    "DT-R16 real browser upload/live controls",
+    "DT-R17 schema v5, durable shared admission budgets and actual PostgreSQL restore"
+  ],
+  "limits": {
+    "connection_default": 24,
+    "connection_maximum": 64,
+    "request_seconds": 12,
+    "default_drain_seconds": 15,
+    "playback_buffers_max": 4,
+    "playback_payload_max_bytes": 16777216,
+    "combined_playback_payload_ceiling_bytes": 67108864,
+    "compose_memory_mib": 512,
+    "compose_cpu_cores": 2,
+    "postgres_pool_max": 16,
+    "owner_staging_bytes": 268435456,
+    "owner_staging_records": 4096,
+    "upload_bytes_max": 16777216,
+    "upload_chunk_bytes": 49152,
+    "log_events_per_second": 10,
+    "owner_broadcast_clips_retained": 2
+  },
+  "limitations": [
+    "Measurements use bounded local fixtures; 96 requests are a short bounded workload, not a production or multi-hour load test.",
+    "The 60-clip owner test advances a logical clock by 183 seconds and uses controlled authority and normalized media bytes; actual registry, scanner and codec evidence is retained separately from DT-R11.",
+    "Concurrent uploads use controlled owner responses through the actual HTTP relay; prior DT-R08 canonical provider custody and recovery evidence is retained, not repeated. Staging exhaustion tests exercise real journal quota without allocating full disk capacity; live provider capacity remains a deployment gate.",
+    "Local disaster recovery and rollback use an isolated SQLite database with the identical schema; PostgreSQL restore and fencing evidence from DT-R06/17 is retained. Actual deployed image rollback, ingress suspension and full site disaster-recovery rehearsal remain release gates.",
+    "SLOs and thresholds are explicit proposed operating targets, not measured public service commitments. Alert collection/delivery, actual live owner processing latency, backup scheduling and operator-approved monetary budgets require provisioned deployment; no spending authority or live performance claimed.",
+    "Configured memory/CPU caps require runtime inspection during DT-R19. No public testnet, production endpoint, production load or financial action was performed."
+  ],
+  "merge_receipt": "qualification/doobtube-dt-r18-merge-receipt.json",
+  "integration": {
+    "schema": "doobtube-dt-r18-merge-receipt-v1",
+    "milestone": "DT-R18",
+    "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+    "pr": 1929,
+    "merge_commit": "5bba9540b14205fa37b3c9707006c2244870250f",
+    "prior_main": "abc77ff5d8c7607d30091f10c16c81f62dc27a8c",
+    "qualified_candidate": "658ae57baa12e38ee0f6b891c9c0592abd8108cb",
+    "tree": "6cd81a807afa92341b3c479ac20e9de7119c96ea",
+    "exact_tree_verified": true,
+    "main_ref_verified": true,
+    "merge_parents_verified": true,
+    "integrated_paths": 19,
+    "intervening_unrelated_paths_preserved": 209,
+    "original_zip_count": 5,
+    "original_zip_blob_and_size_verified": true,
+    "evidence_register": "qualification/doobtube-dt-r18/RECEIPT.json",
+    "qualification_runs": [
+      52830178130,
+      52831003467,
+      52831260967
+    ],
+    "invalid_workflow_without_jobs": 52830726323,
+    "manual_dispatches": 0,
+    "temporary_triggers_absent": true,
+    "merge_triggered_workflows_observed": [],
+    "branch_protection_changed": false,
+    "qualification": {
+      "initial": {
+        "run": 52830178130,
+        "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+        "python_tests": 9,
+        "go_tests": 1,
+        "soak": {
+          "requests": 96,
+          "concurrency": 4,
+          "elapsed_seconds": 2.478
+        },
+        "mixed": {
+          "upload_transactions": 2,
+          "playback_requests": 13,
+          "live_clips": 12,
+          "reconnects": 1,
+          "elapsed_seconds": 0.117
+        },
+        "storage": "256 MiB persisted staging admission budget refused and recovered"
+      },
+      "recovery": {
+        "run": 52831003467,
+        "source": "68a81305be32ac42761172487708154f0e359a1c",
+        "python_tests": 3,
+        "go_tests": 1,
+        "recovery_elapsed_seconds": 0.067,
+        "logical_live_seconds": 183,
+        "confirmed_clips": 60,
+        "codec_outage_recovered": true,
+        "cold_reconnect": true,
+        "retention_clips_max": 2
+      },
+      "rollback": {
+        "run": 52831260967,
+        "source": "b66a8072d068ee06a007643062bf893cd3ad1ebc",
+        "previous_source": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+        "tests": 1,
+        "status": "PASS",
+        "compatible_schema": true,
+        "preferences_and_idempotency_retained": true,
+        "current_admissions_suspended_after_forward": true
+      }
+    },
+    "limits": {
+      "connection_default": 24,
+      "connection_maximum": 64,
+      "request_seconds": 12,
+      "default_drain_seconds": 15,
+      "playback_buffers_max": 4,
+      "playback_payload_max_bytes": 16777216,
+      "combined_playback_payload_ceiling_bytes": 67108864,
+      "compose_memory_mib": 512,
+      "compose_cpu_cores": 2,
+      "postgres_pool_max": 16,
+      "owner_staging_bytes": 268435456,
+      "owner_staging_records": 4096,
+      "upload_bytes_max": 16777216,
+      "upload_chunk_bytes": 49152,
+      "log_events_per_second": 10,
+      "owner_broadcast_clips_retained": 2
+    },
+    "limitations": [
+      "Measurements use bounded local fixtures; 96 requests are a short bounded workload, not a production or multi-hour load test.",
+      "The 60-clip owner test advances a logical clock by 183 seconds and uses controlled authority and normalized media bytes; actual registry, scanner and codec evidence is retained separately from DT-R11.",
+      "Concurrent uploads use controlled owner responses through the actual HTTP relay; prior DT-R08 canonical provider custody and recovery evidence is retained, not repeated. Staging exhaustion tests exercise real journal quota without allocating full disk capacity; live provider capacity remains a deployment gate.",
+      "Local disaster recovery and rollback use an isolated SQLite database with the identical schema; PostgreSQL restore and fencing evidence from DT-R06/17 is retained. Actual deployed image rollback, ingress suspension and full site disaster-recovery rehearsal remain release gates.",
+      "SLOs and thresholds are explicit proposed operating targets, not measured public service commitments. Alert collection/delivery, actual live owner processing latency, backup scheduling and operator-approved monetary budgets require provisioned deployment; no spending authority or live performance claimed.",
+      "Configured memory/CPU caps require runtime inspection during DT-R19. No public testnet, production endpoint, production load or financial action was performed."
+    ],
+    "live_ready": false,
+    "next": "DT-R19 — Deployment reconciliation"
+  }
+}

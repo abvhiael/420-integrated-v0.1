@@ -34,6 +34,7 @@ from doobtube.integrations.transport import NativeError, strict_json, MAX_REQUES
 from doobtube.ops.config import NonProductionConfig
 from doobtube.ops.server import Handler as DevelopmentHandler, runtime_config
 from doobtube.security.edge import EdgeAuthority
+from doobtube.ops.telemetry import Operations, Suspension, request_class
 
 ORIGIN="https://doobtube.420integrated.org"
 ROUTES={"/v1/health":{"GET"},"/v1/readiness":{"GET"},"/v1/feed":{"GET"},
@@ -59,6 +60,7 @@ class ServiceConfig:
     request_seconds:int=12
     drain_seconds:int=15
     database_mode:str='isolated_sqlite'
+    suspension_file:str|None=None
 
     @classmethod
     def load(cls,path):
@@ -68,9 +70,9 @@ class ServiceConfig:
         if not exact(d,("schema","bind","runtime","nativeDiscovery","operatorRef","limits")) or d["schema"]!="doobtube-service-v1":
             raise ValueError("service configuration schema")
         b,rt,limits=d["bind"],d["runtime"],d["limits"]
-        if not exact(b,("host","port")) or not exact(rt,("chainId","network","databasePath","webRoot","databaseMode")) or not exact(limits,("connections","requestSeconds","drainSeconds")):
+        if not exact(b,("host","port")) or not exact(rt,("chainId","network","databasePath","webRoot","databaseMode")) or not isinstance(limits,dict) or set(limits) not in ({"connections","requestSeconds","drainSeconds"},{"connections","requestSeconds","drainSeconds","suspensionFile"}):
             raise ValueError("service configuration fields")
-        c=cls(b["host"],b["port"],rt["chainId"],rt["network"],rt["databasePath"],rt["webRoot"],d["nativeDiscovery"],d["operatorRef"],limits["connections"],limits["requestSeconds"],limits["drainSeconds"],rt["databaseMode"])
+        c=cls(b["host"],b["port"],rt["chainId"],rt["network"],rt["databasePath"],rt["webRoot"],d["nativeDiscovery"],d["operatorRef"],limits["connections"],limits["requestSeconds"],limits["drainSeconds"],rt["databaseMode"],limits.get("suspensionFile"))
         c.validate()
         return c
 
@@ -87,6 +89,8 @@ class ServiceConfig:
             raise ValueError("bounded connection and shutdown budgets required")
         if self.database_mode not in ("isolated_sqlite","postgresql"):
             raise ValueError("explicit isolated_sqlite or postgresql persistence required")
+        if self.suspension_file is not None and (not isinstance(self.suspension_file,str) or not Path(self.suspension_file).is_absolute()):
+            raise ValueError("absolute suspension file required")
         d=self.discovery
         if not isinstance(d,dict) or not {"manifest","publicKey","publicKeySha256","pins","revisionFloors"}==set(d) or not isinstance(d["pins"],dict) or "420Media" not in d["pins"] or not isinstance(d["revisionFloors"],dict):
             raise ValueError("signed discovery and pinned Media required")
@@ -110,7 +114,11 @@ class ServiceHandler(DevelopmentHandler):
     def setup(self):
         self.request.settimeout(min(4,self.server.config.request_seconds))
         super().setup()
+    def send_response(self,code,message=None):
+        self.response_status=code
+        super().send_response(code,message)
     def handle(self):
+        begin=time.monotonic();self.response_status=0;self.operation='invalid';self.playback_slot=False
         def disconnected():
             try:
                 if not select.select([self.connection],[],[],0)[0]: return False
@@ -126,9 +134,12 @@ class ServiceHandler(DevelopmentHandler):
         token=current.set(self.budget)
         try:
             self.handle_one_request()
-        except (OSError,RequestCancelled): pass
+        except (OSError,RequestCancelled): self.response_status=0
         finally:
+            if self.playback_slot:self.server.playback_slots.release()
             timer.cancel();current.reset(token);self.close_connection=True
+            cancelled=self.budget.cancelled.is_set()
+            self.server.operations.observe(self.operation,0 if cancelled else self.response_status,time.monotonic()-begin,cancelled)
     def end_headers(self):
         self.send_header("Connection","close")
         self.send_header("X-DoobTube-API-Version","v1")
@@ -184,11 +195,20 @@ class ServiceHandler(DevelopmentHandler):
     def _dispatch(self):
         try:
             parsed,q,n=self._validate();p=parsed.path
+            self.operation=request_class(self.command,p)
+            if self.command in ('GET','HEAD') and self.operation in ('playback','live_view'):
+                self.playback_slot=self.server.playback_slots.acquire(blocking=False)
+                if not self.playback_slot:
+                    self.server.backend.metrics.inc('playback_admission_rejected_total')
+                    return self.error(503,'PLAYBACK_CAPACITY')
+            suspended=self.server.suspension.state()
             if p=="/runtime-config.json" and self.command=="GET" and not q:
                 cfg=runtime_config(self.server.cfg,self.server.backend.native_runtime,True)
                 cfg["execution"]["status"]="SERVICE_CONFIGURED_LIVE_ACCEPTANCE_PENDING"
                 cfg["execution"]["requireHTTPS"]=True
                 cfg["features"]["feed"]=cfg["services"]["media"]["baseUrl"] is not None
+                if "upload" in suspended:cfg["features"]["upload"]=False
+                if "broadcast" in suspended:cfg["features"]["livestreaming"]=False
                 return self._json(200,cfg)
             if p in ROUTES:
                 if self.command not in ROUTES[p]:return self.error(405,"METHOD_NOT_ALLOWED")
@@ -196,6 +216,7 @@ class ServiceHandler(DevelopmentHandler):
                 if p=="/v1/preferences":
                     return self._protected()
                 auth=self._operator(p) if p in OPERATIONS else None
+                if self.server.suspension.blocks(self.command,p,suspended):return self.error(503,'FEATURE_SUSPENDED')
                 data={}
                 if n:
                     raw=self.rfile.read(n)
@@ -212,10 +233,14 @@ class ServiceHandler(DevelopmentHandler):
                     info.update({"persistence_mode":self.server.config.database_mode,"schema_version":1,"database_schema_version":schema,"required_database_schema_version":SCHEMA_VERSION,"database_ready":schema==SCHEMA_VERSION,"service_mode":"private_edge_backend","live_qualified":False})
                     ready=out.status==200 and schema==SCHEMA_VERSION and not self.server.draining.is_set()
                     info["status"]="ready" if ready else "not_ready"
+                    info["suspended_features"]=sorted(suspended)
                     return self._json(200 if ready else 503,{"version":"v1","data":info})
                 if p in OPERATIONS:
                     with self.server.serial():out=self.server.backend.handle(req)
                 else:out=self.server.backend.handle(req)
+                if p=="/v1/metrics" and out.status==200:
+                    body=dict(out.body);body["data"]={**body["data"],"operations":self.server.operations.snapshot(),"capacity":self.server.capacity(),"suspended_features":sorted(suspended)}
+                    return self._json(200,body)
                 return self._json(out.status,dict(out.body))
             if p.startswith("/native/media/"):
                 if self._protected():return
@@ -254,8 +279,12 @@ class Service(ThreadingHTTPServer):
         self.web_root=Path(config.web_root).resolve()
         self.operator_digest=hashlib.sha256(b"Bearer "+base64.urlsafe_b64encode(operator_key).rstrip(b"=")).digest()
         self.slots=threading.BoundedSemaphore(config.connections)
+        # Whole-object relay buffers are bounded separately from control traffic.
+        self.playback_limit=min(4,max(1,config.connections//2))
+        self.playback_slots=threading.BoundedSemaphore(self.playback_limit)
         self.preference_lock=threading.RLock()
         self.active=set();self.lock=threading.Lock();self.draining=threading.Event()
+        self.operations=Operations();self.suspension=Suspension(config.suspension_file)
         super().__init__((config.host,config.port),ServiceHandler)
     @contextlib.contextmanager
     def serial(self):
@@ -272,8 +301,11 @@ class Service(ThreadingHTTPServer):
     def schema(self):
         row=self.backend.store.db.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
         return int(row["v"]) if row else None
+    def capacity(self):
+        with self.lock:return {"active_connections":len(self.active),"connection_limit":self.config.connections,"playback_limit":self.playback_limit,"request_seconds":self.config.request_seconds,"draining":self.draining.is_set()}
     def process_request(self,request,client_address):
         if self.draining.is_set() or not self.slots.acquire(blocking=False):
+            self.operations.observe('admission',503,0,False)
             try:
                 request.settimeout(.1)
                 body=b'{"version":"v1","error":{"code":"CONNECTION_LIMIT","message":"service unavailable"}}'
@@ -330,6 +362,8 @@ def create_service(cfg):
     except BaseException:backend.close();raise
 
 def main(argv=None):
+    import logging
+    logging.basicConfig(level=logging.INFO,format='%(message)s')
     p=argparse.ArgumentParser(description="Private DoobTube HTTP control plane")
     p.add_argument("--config",required=True);args=p.parse_args(argv)
     server=create_service(ServiceConfig.load(args.config))

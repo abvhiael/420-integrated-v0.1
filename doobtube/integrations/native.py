@@ -250,7 +250,7 @@ class NativeRuntime:
             "media_search":media_ready and "search" in resources,
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
-            "upload":False,"livestream":False,"subscriptions":False,
+            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":False,"subscriptions":False,
             "moderation":False,"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,

@@ -44,7 +44,7 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
         },
         "features":{
             "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
-            "upload":False,"livestreaming":False,"subscriptions":False,
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":False,"subscriptions":False,
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{

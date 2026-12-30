@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r17-progress-v1",
-  "status": "QUALIFIED_REMEDIATIONS_PENDING_INTEGRATION_MILESTONE_OPEN",
+  "status": "QUALIFIED_REMEDIATIONS_MERGED_MILESTONE_OPEN",
   "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
   "receipt": "qualification/doobtube-dt-r17/RECEIPT.json",
   "original_zip_count": 12,
@@ -22,5 +22,16 @@
     "Reconcile complete application-specific threat/acceptance register and verify any further actionable remediations.",
     "Live owner endpoint, production egress and scanner configuration, runtime image SBOM and actual deployed toolchain remain release gates."
   ],
-  "live_ready": false
+  "live_ready": false,
+  "merge": {
+    "pr": 1926,
+    "commit": "cbbe38aecc866cd441c1ff333bf340180bb995f9",
+    "prior_main": "3cd256b377a814131c100d2c8c8868549fcc299a",
+    "qualified_branch_head": "0e23add46c5d859cb1ee3e038d2653cf8b04b228",
+    "tree": "2f9f40af5db17cc6a8efaa6b4bfc17fe41c0f9e0",
+    "exact_tree_verified": true,
+    "original_zip_count": 12,
+    "verified_paths": 44,
+    "merge_triggered_workflows_observed": []
+  }
 }

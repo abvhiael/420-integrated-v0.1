@@ -1,6 +1,6 @@
 # A Bud's Life — Canonical graphics roadmap
 **Programme:** ABL-GFX · **Deliverable:** GFX-01-D13 · **House style:** Little Critters Underground  
-**Revision:** 2.9 — GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 Racket Raccoon closed; GFX-05.04 Marigold Marten closed; GFX-05.05 Catastrophe Jack closed; GFX-05.06 Prickly Pete closed; GFX-05.07 Skunky Brewster closed; GFX-05.08 Possum Malone closed; GFX-05.09 Fox Mulderp closed; GFX-05.10 Prairie Dawn qualified; integration pending.  
+**Revision:** 3.0 — GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 Racket Raccoon closed; GFX-05.04 Marigold Marten closed; GFX-05.05 Catastrophe Jack closed; GFX-05.06 Prickly Pete closed; GFX-05.07 Skunky Brewster closed; GFX-05.08 Possum Malone closed; GFX-05.09 Fox Mulderp closed; GFX-05.10 Prairie Dawn closed; GFX-05.11 Molasses Mortimer ready.  
 **Scope:** Graphics production, content/visual design and isolated artwork qualification only. No gameplay implementation, runtime activation, unrelated application changes or automatic deployment.
 
 ## 1. Authority and sequencing
@@ -142,4 +142,4 @@ All 14 foundational deliverables are accepted for their defined scope. Global do
 
 ### GFX-05.10 final static-art qualification
 
-Seven Vegetative Growth furry-tail corrections, 42 expressive native candidates, six unchanged canonical neutrals, six exact-source master sheets, 48-pose review and 42 approximate static-art scale and contact registrations qualified. Affected-only run 52852403314 passed; 55/55 exact asset metadata readback and 42/42 calibration blob matches. Minor artistic variations retained as static artwork only; no runtime activation. PR #1932 awaits integration.
+Seven Vegetative Growth furry-tail corrections, 42 expressive native candidates, six unchanged canonical neutrals, six exact-source master sheets, 48-pose review and 42 approximate static-art scale and contact registrations qualified. Affected-only run 52852403314 passed; 55/55 exact asset metadata readback and 42/42 calibration blob matches. Minor artistic variations retained as static artwork only; no runtime activation. PR #1932 merged into `main` at `b181db0c6f0fd2002e1a341db542e41a3116d85e`; independent post-merge readback verified 55/55 artwork and review files, and 42/42 registration blobs. [Closure receipt](../../../qualification/abl-gfx05-10/merge-and-closure.json). GFX-05.10 is formally closed. Next: GFX-05.11 Molasses Mortimer.

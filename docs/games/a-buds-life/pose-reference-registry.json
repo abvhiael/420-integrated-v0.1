@@ -67177,7 +67177,7 @@
     "closureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
   },
   "prairieDawnQualification": {
-    "status": "qualified static artwork; integration pending",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
     "calibrationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
@@ -67188,6 +67188,8 @@
       "Age/wardrobe variation, baked musical/gardening/seating accessories, decorative marks and closed-arm affectionate poses retained as static-art candidate variants only; no modular prop, paired-scene or runtime interaction eligibility.",
       "Approximate visible facial, torso, hand and contact proxies; projection exceptions accepted for static layout only."
     ],
-    "runtimeEligibility": false
+    "runtimeEligibility": false,
+    "mergeCommit": "b181db0c6f0fd2002e1a341db542e41a3116d85e",
+    "closureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json"
   }
 }

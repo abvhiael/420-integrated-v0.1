@@ -83,8 +83,10 @@
     "gfx05PrairieReconciliation": "qualification/abl-gfx05-10/upload-reconciliation.json",
     "gfx05PrairieConsolidatedReview": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
     "gfx05PrairieIndependentReadback": "qualification/abl-gfx05-10/independent-readback.json",
-    "gfx05PrairieStatus": "Static native artwork, localized species correction and approximate layout registration qualified; integration pending.",
-    "gfx05PrairieCalibration": "qualification/abl-gfx05-10/final-anchor-calibration.json"
+    "gfx05PrairieStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
+    "gfx05PrairieCalibration": "qualification/abl-gfx05-10/final-anchor-calibration.json",
+    "gfx05PrairieMergeCommit": "b181db0c6f0fd2002e1a341db542e41a3116d85e",
+    "gfx05PrairieClosureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -55072,7 +55074,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 408,
-        "notes": "72 retained canonical neutrals; 336 of 504 additional non-neutral native combinations qualified across eight characters; no runtime approval. Prairie Dawn integration pending."
+        "notes": "72 retained canonical neutrals; 336 of 504 additional non-neutral native combinations qualified and integrated across eight characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",

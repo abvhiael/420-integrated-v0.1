@@ -12,11 +12,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium]
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9fc58ff7edf4bf140364cf5aa0c173919adaebed
+          ref: f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e
           persist-credentials: false
           sparse-checkout: doobtube
       - uses: actions/setup-node@v4
@@ -35,15 +35,16 @@ jobs:
           DT10_BROWSER: ${{ matrix.engine }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "9fc58ff7edf4bf140364cf5aa0c173919adaebed"
+          test "$(git rev-parse HEAD)" = "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
           mkdir -p "$RUNNER_TEMP/dt-r10-browser"
           git rev-parse HEAD > "$RUNNER_TEMP/dt-r10-browser/source.txt"
           node doobtube/web/scripts/build.mjs
+          if [ "$DT10_BROWSER" = chromium ]; then node --test doobtube/web/test/playback.test.js; fi
           python -m unittest -v doobtube.tests.test_dt_r10_browser 2>&1 | tee "$RUNNER_TEMP/dt-r10-browser/browser.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r10-browser-diagnostic-${{ matrix.engine }}
+          name: dt-r10-browser-correction-${{ matrix.engine }}
           path: ${{ runner.temp }}/dt-r10-browser/
           if-no-files-found: warn
           retention-days: 7

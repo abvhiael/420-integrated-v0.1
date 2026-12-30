@@ -39,8 +39,7 @@ def _unsafe_ip(value: str) -> bool:
     try: ip=ipaddress.ip_address(value)
     except ValueError: return False
     return (
-        ip.is_loopback or ip.is_private or ip.is_unspecified or ip.is_link_local
-        or ip.is_multicast or getattr(ip, "is_reserved", False)
+        not ip.is_global or ip.is_multicast or getattr(ip, "is_reserved", False)
     )
 
 def validate_endpoint(
@@ -52,7 +51,14 @@ def validate_endpoint(
 ) -> str:
     if not raw or len(raw.encode()) > MAX_ENDPOINT_BYTES:
         raise UnsafeEndpoint("bounded endpoint required")
-    u=urlparse(raw.strip())
+    if raw!=raw.strip() or any(ord(c)<33 or ord(c)==127 for c in raw):
+        raise UnsafeEndpoint("invalid endpoint text")
+    try:
+        u=urlparse(raw)
+        port=u.port
+    except ValueError:
+        raise UnsafeEndpoint("invalid endpoint") from None
+    if port is not None and not 1<=port<=65535:raise UnsafeEndpoint("invalid endpoint port")
     schemes={x.lower() for x in allowed_schemes}
     if u.scheme.lower() not in schemes or not u.hostname or u.username is not None or u.password is not None or u.fragment:
         raise UnsafeEndpoint("invalid endpoint")
@@ -65,13 +71,13 @@ def validate_endpoint(
     if resolver is None:
         raise UnsafeEndpoint("DNS-aware resolver required")
     addrs=resolver(host)
-    if not addrs:
-        raise UnsafeEndpoint("unresolved endpoint")
+    if not isinstance(addrs,(list,tuple)) or not 1<=len(addrs)<=32:
+        raise UnsafeEndpoint("unresolved or unbounded endpoint")
     for addr in addrs:
-        if _unsafe_ip(addr):
-            ip=ipaddress.ip_address(addr)
-            if not (allow_loopback_dev and ip.is_loopback):
-                raise UnsafeEndpoint("resolved unsafe IP denied")
+        try:ip=ipaddress.ip_address(addr)
+        except (ValueError,TypeError):raise UnsafeEndpoint("invalid resolved address") from None
+        if _unsafe_ip(addr) and not (allow_loopback_dev and ip.is_loopback):
+            raise UnsafeEndpoint("resolved unsafe IP denied")
     return raw.strip()
 
 def validate_upload_plan(plan: UploadPlan, inspection: UploadInspection, *, resolver) -> None:

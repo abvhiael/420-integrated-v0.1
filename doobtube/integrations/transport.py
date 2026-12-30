@@ -54,7 +54,7 @@ class Endpoint:
             if ip.is_loopback:
                 if not self.allow_loopback or u.hostname not in ("localhost","127.0.0.1","::1"):
                     raise ValueError()
-            elif not ip.is_global:
+            elif not ip.is_global or ip.is_multicast or ip.is_reserved:
                 raise ValueError()
             if u.scheme=="http" and not (self.allow_loopback and ip.is_loopback):
                 raise ValueError()

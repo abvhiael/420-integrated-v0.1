@@ -283,7 +283,7 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
     def test_v3_projection_migration_preserves_finalized_anchor(self):
         self.owner.db.execute("INSERT INTO projection_blocks VALUES(0,'h0','',1,'now')")
         self.owner.db.execute("INSERT INTO feed_items VALUES('old',0,'h0','old','creator','now')")
-        for t in ("projection_events","projection_state","feed_snapshots"):self.owner.db.execute("DROP TABLE "+t)
+        for t in ("projection_events","projection_state","feed_snapshots","relay_abuse_windows"):self.owner.db.execute("DROP TABLE "+t)
         self.owner.db.execute("UPDATE meta SET v='3'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
@@ -292,7 +292,7 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
             self.assertEqual(self.owner.db.execute("SELECT count(*) AS n FROM feed_items").fetchone()["n"],0)
             self.assertEqual(self.owner.db.execute("SELECT needs_rebuild FROM projection_state").fetchone()["needs_rebuild"],1)
         finally:
-            # Restore owner grants for new v4 tables; the next test resets them.
+            # Restore owner grants for recreated schema tables; the next test resets them.
             sql=pathlib.Path("doobtube/deploy/postgres-roles.sql").read_text()
             sql="\n".join(x for x in sql.splitlines() if not x.startswith("--"))
             with self.owner.tx():
@@ -305,14 +305,17 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
         with self.assertRaises(Exception):self.backup_store.db.execute("INSERT INTO preferences VALUES('bad','{}','now')")
         enqueue(self.s,"pg-backup")
         self.s.put_preferences("a",{"autoplay":False},rfc3339(now()))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
         f=self.root/"pg.json";sha=export_snapshot(self.backup_store,f)
         reset(self.owner)
         self.assertEqual(restore_snapshot(self.owner,f),sha)
         self.assertEqual(self.other.get_preferences("a"),{"autoplay":False})
         self.assertEqual(row(self.other,"pg-backup")["state"],"PENDING")
+        self.assertTrue(self.other.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
+        self.assertFalse(self.s.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
         self.owner.db.execute("UPDATE meta SET v='99'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
-        finally:self.owner.db.execute("UPDATE meta SET v='4'")
+        finally:self.owner.db.execute("UPDATE meta SET v=?",(str(SCHEMA_VERSION),))
 
 if __name__=="__main__":unittest.main()

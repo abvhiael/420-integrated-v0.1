@@ -9,16 +9,15 @@ export async function boundedJSON(response,maxBytes,label='JSON'){
   if(length!==null&&(!/^\d+$/.test(length)||!Number.isSafeInteger(Number(length))||Number(length)>maxBytes))return reject(label+' response too large');
   if(!response.body?.getReader)return reject(label+' response stream unavailable');
   const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
-  let count=0;const parts=[];
+  let count=0;const bytes=new Uint8Array(maxBytes);
   try{
     while(true){
       const {done,value}=await reader.read();
       if(done)break;
       if(!(value instanceof Uint8Array)||value.byteLength>maxBytes-count)throw Error(label+' response too large');
-      count+=value.byteLength;parts.push(decoder.decode(value,{stream:true}));
+      bytes.set(value,count);count+=value.byteLength;
     }
-    parts.push(decoder.decode());
-    return JSON.parse(parts.join(''));
+    return JSON.parse(decoder.decode(bytes.subarray(0,count)));
   }catch(e){try{await reader.cancel();}catch{}throw Error(e.message.includes('response too large')?label+' response too large':label+' invalid response');}
   finally{reader.releaseLock();}
 }

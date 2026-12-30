@@ -1,0 +1,27 @@
+{
+  "id": "4ed0ed20-766c-4c36-bb6d-a4c4b05ea577",
+  "url": "https://4ed0ed20.bonggoggles.pages.dev",
+  "source": "394591a02e85f7da2dd021fd3b2a2463521b3525",
+  "witnesses": {
+    "core/classics.js": "f2476289a05898a5752e65898935be593a574870e5e9c5dfb1085cc3145d08fb",
+    "core/classics-ui.js": "bc161f6ac7247fecbce06694820e61c899c4898afbc58da9a832708ca46bb82b",
+    "core/games-ui.js": "d85093bcbe48b32fd0dbaf914a3d476bb7f7e338527313666766d8d00f3fa941",
+    "core/tarabish-release.js": "f25a3764f7e013482632390c3b9e9be5186d31386d8d1eed4438e008ebb8172a",
+    "core/canasta-release.js": "30bdb2f9e56f4200af65893a67097d80d96b6bc2585db7d2f0fee337d232ce6d",
+    "runtime-config.json": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15"
+  },
+  "domains": [
+    "bonggoggles.pages.dev",
+    "bonggoggles.420integrated.org"
+  ],
+  "variableNames": [
+    "BG_ACCOUNT_SOCIAL_ACTIVATION",
+    "BG_BACKGAMMON_ACTIVATION",
+    "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+    "BG_GO_ACTIVATION",
+    "BG_HEARTS_ACTIVATION",
+    "BG_HEARTS_RELEASE_AUTHORIZATION",
+    "BG_SOCIAL_API_URL",
+    "NODE_VERSION"
+  ]
+}

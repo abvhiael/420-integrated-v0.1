@@ -36,6 +36,8 @@ type config struct {
 	IndexerTimeout          time.Duration
 	ShutdownTimeout         time.Duration
 	PublicCommonsVisibility []string
+ MediaOrigin string
+ MediaNetwork string
 }
 
 type startup struct {
@@ -101,6 +103,7 @@ func loadConfig(getenv func(string) string) (config, error) {
 		PublicCommonsVisibility: []string{"public"},
 	}
 	cfg.IndexerURL = strings.TrimSpace(getenv("SEARCH_INDEXER_URL"))
+ cfg.MediaOrigin=strings.TrimSpace(getenv("SEARCH_MEDIA_ORIGIN"));cfg.MediaNetwork=strings.TrimSpace(getenv("SEARCH_MEDIA_NETWORK"));if (cfg.MediaOrigin=="")!=(cfg.MediaNetwork==""){return config{},errors.New("partial Media visibility configuration")}
 	if cfg.IndexerURL == "" {
 		return config{}, errors.New("SEARCH_INDEXER_URL is required")
 	}
@@ -171,7 +174,8 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	api, err := httpapi.New(service)
+	if cfg.MediaOrigin!=""{v,e:=searchruntime.NewMediaVisibility(cfg.MediaOrigin,cfg.MediaNetwork,cfg.RequiredChainID,nil);if e!=nil{return nil,e};if e=service.ConfigureMediaVisibility(v);e!=nil{return nil,e}}
+ api, err := httpapi.New(service)
 	if err != nil {
 		return nil, err
 	}

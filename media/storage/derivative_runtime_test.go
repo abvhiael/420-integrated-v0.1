@@ -88,7 +88,12 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
    "other":security.SessionClaims{SessionID:"other-session",Actor:dt08wallet(dt08word(999)),Wallet:dt08wallet(dt08word(999)),ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
    "another":security.SessionClaims{SessionID:"another-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
   }
-  server:=&api.Server{Security:&api.SecurityConfig{Sessions:sessions,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network}}
+  moderator,reviewer:=dt08wallet(dt08word(991)),dt08wallet(dt08word(992))
+  for _,key:=range []string{"owner","other","another"}{sessions[key].Capabilities["media.report"]=true;sessions[key].Capabilities["media.appeal"]=true}
+  for key,wallet:=range map[string]string{"moderator":moderator,"reviewer":reviewer,"unlisted-mod":dt08wallet(dt08word(993))}{sessions[key]=security.SessionClaims{SessionID:key,Actor:wallet,Wallet:wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.moderate":true,"media.report":true}}}
+  allow,err:=security.NewModeratorAllowlist([]string{moderator,reviewer});if err!=nil{t.Fatal(err)}
+  limiter,err:=security.NewRateLimiter(10,time.Minute);if err!=nil{t.Fatal(err)};mods,err:=security.NewModerationService(allow,limiter);if err!=nil{t.Fatal(err)}
+  server:=&api.Server{Security:&api.SecurityConfig{Sessions:sessions,Moderation:mods,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network,MinimumContentAge:19}}
   pub,err:=ConfigureVideoPublication(server,u,rt,dt08word(877));if err!=nil{t.Fatal(err)}
   pub.now=func()time.Time{return now}
   path:="/v1/publications/"+asset
@@ -140,6 +145,43 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   want(call("HEAD",public.Path,"","",nil),200)
   want(call("GET",public.Path,"","bytes=0-1,3-5",nil),416)
   want(call("GET",public.Path,"","bytes=999999999-",nil),416)
+  t.Run("DT13Moderation",func(t *testing.T){
+   base:="/v1/moderation/cases/"+asset;review:=base+"/review"
+   command:=func(path,token,id,action,cid,category,reason,evidence,right string,rev uint64,wantStatus int)*httptest.ResponseRecorder{t.Helper();w:=call("POST",path,token,"",api.CaseCommand{ID:id,Action:action,CaseID:cid,Category:category,Reason:reason,EvidenceSHA256:evidence,RightID:right,ExpectedRevision:rev});want(w,wantStatus);return w}
+   history:=func(w *httptest.ResponseRecorder)api.CaseHistory{t.Helper();var out api.Envelope[api.CaseHistory];if json.Unmarshal(w.Body.Bytes(),&out)!=nil||out.Data.AssetID!=asset{t.Fatal(w.Body.String())};return out.Data}
+   want(call("GET",base,"","",nil),401);want(call("GET",base,"other","",nil),404);want(call("GET",review,"other","",nil),401);want(call("GET",review,"unlisted-mod","",nil),403)
+   policy:=call("GET","/v1/moderation/policy","","",nil);want(policy,200);if !strings.Contains(policy.Body.String(),`"restricted_delivery":false`){t.Fatal(policy.Body.String())}
+   hash:=strings.Repeat("e",64)
+   w:=command(base,"other","case-age","REPORT","","AGE","age concern",hash,"",0,200);if history(w).Restricted{t.Fatal("report restricted without decision")}
+   command(base,"other","case-age","REPORT","","AGE","age concern",hash,"",0,200)
+   ownerView:=call("GET",base,"owner","",nil);want(ownerView,200);if strings.Contains(ownerView.Body.String(),hash)||strings.Contains(ownerView.Body.String(),"age concern"){t.Fatal("report evidence leaked to owner")}
+   want(call("GET","/v1/moderation/queue","other","",nil),401);queue:=call("GET","/v1/moderation/queue","moderator","",nil);want(queue,200);if !strings.Contains(queue.Body.String(),asset)||strings.Contains(queue.Body.String(),hash){t.Fatal("queue scope")}
+   command(base,"other","invalid-right","REPORT","","RIGHTS","proof",hash,rec.Admission.RightID,0,403)
+   rightID:=dt08word(994);newRight:=rights.rights[word(rec.Admission.RightID)];newRight.Holder=sessions["other"].Wallet;rights.rights[rightID]=newRight
+   command(base,"other","case-right","REPORT","","RIGHTS","claim",hash,dt08hex(rightID),0,200)
+   command(base,"other","bad-hide","HIDE","case-age","","invalid","","",2,403)
+   command(review,"moderator","age-decision","AGE_RESTRICT","case-age","","age policy","","",2,200)
+   command(review,"moderator","right-decision","TAKEDOWN","case-right","","verified right","","",3,200)
+   want(call("GET",path,"","",nil),404);want(call("GET",path+"/locator","","",nil),403);want(call("GET",public.Path,"","",nil),403);want(call("GET","/v1/ecosystem-shares/"+asset,"","",nil),404)
+   for _,route:=range []string{"/v1/publications","/v1/channel-publications/"+source.wallet}{w:=call("GET",route,"","",nil);want(w,200);if strings.Contains(w.Body.String(),asset){t.Fatal("restricted listing",route)}}
+   want(change("publish","PUBLIC","",version,"owner"),403)
+   command(base,"other","bad-appeal","APPEAL","case-age","","not owner","","",4,403)
+   command(base,"owner","age-appeal","APPEAL","case-age","","review requested","","",4,200)
+   command(review,"moderator","self-review","RESTORE","case-age","","same reviewer","","",5,403)
+   w=command(review,"reviewer","age-restore","RESTORE","case-age","","separate review","","",5,200);if !history(w).Restricted{t.Fatal("second case bypassed")}
+   command(base,"owner","right-appeal","APPEAL","case-right","","review requested","","",6,200)
+   original:=rights.rights[word(rec.Admission.RightID)];revoked:=original;revoked.Effective=false;rights.rights[word(rec.Admission.RightID)]=revoked
+   command(review,"reviewer","right-restore","RESTORE","case-right","","separate review","","",7,403)
+   rights.rights[word(rec.Admission.RightID)]=original
+   w=command(review,"reviewer","right-restore","RESTORE","case-right","","separate review","","",7,200);if history(w).Restricted{t.Fatal("restoration failed")}
+   want(call("GET",public.Path,"","",nil),403)
+   saved,e:=u.load(sourceID);if e!=nil||len(saved.Cases)!=8||!validCaseJournal(saved.Cases){t.Fatal("journal integrity",e)}
+   altered:=append([]api.CaseEvent(nil),saved.Cases...);altered[0].Reason="rewritten";if validCaseJournal(altered){t.Fatal("tampered history accepted")}
+   recovered,e:=ConfigureVideoPublication(server,u,rt,dt08word(877));if e!=nil{t.Fatal(e)};recovered.now=pub.now;pub=recovered
+   persisted:=call("GET",review,"reviewer","",nil);want(persisted,200);if h:=history(persisted);h.Revision!=8||h.Restricted||h.Events[0].Digest==""||h.Events[7].Previous!=h.Events[6].Digest{t.Fatal(h)}
+   public=issue("");want(call("GET",public.Path,"","bytes=0-10",nil),206)
+   delete(rights.rights,rightID)
+  })
   version=view(change("visibility","UNLISTED","",version,"owner"),"PUBLISHED").Version
   want(call("GET",public.Path,"","",nil),403)
   list=call("GET","/v1/publications","","",nil);want(list,200)
@@ -170,7 +212,7 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   want(change("publish","PUBLIC","",version,"owner"),409)
   // Reset only the fixture's new publication record; historical DT09 test
   // below still exercises the same completed journal and custody replay.
-  rec.Publication=videoPublicationRecord{};if err=u.save(rec);err!=nil{t.Fatal(err)}
+  rec.Publication=videoPublicationRecord{};rec.Cases=nil;if err=u.save(rec);err!=nil{t.Fatal(err)}
   chain.job.Status=medianode.JobRunning
   chain.submitted=[32]byte{};chain.finalized=false;chain.submits=0;chain.loseAck=false
   saved,e:=rt.load(chain.job.ID);if e!=nil{t.Fatal(e)}

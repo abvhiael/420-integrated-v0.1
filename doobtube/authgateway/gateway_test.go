@@ -315,3 +315,15 @@ func TestDT12CreatorGatewayScope(t *testing.T){
  want(t,b.call("POST",base,map[string]any{},"https://other.example",nil),403)
  if asserted!=5{t.Fatal("verified scoped requests missing assertion",asserted)}
 }
+
+func TestDT13ModeratorGateway(t *testing.T){
+ upstream:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if r.Header.Get("X-DoobTube-Assertion")==""{t.Error("missing gateway assertion")};reply(w,200,map[string]bool{"ok":true})}));defer upstream.Close()
+ g,_:=fixture(t,upstream.URL);b:=newBrowser(g);moderator:=key(t,0x51);ordinary:=key(t,0x52)
+ mods,e:=mediasecurity.NewModeratorAllowlist([]string{moderator.Address()});if e!=nil{t.Fatal(e)};g.moderators=mods
+ base:="/native/media/v1/moderation/cases/dt-"+strings.Repeat("a",64);queue:="/native/media/v1/moderation/queue"
+ want(t,b.call("GET",base,nil,"",nil),401);want(t,b.call("GET",queue,nil,"",nil),401)
+ login(t,b,ordinary);c,e:=g.Verify(context.Background(),sessionToken(t,g,b));if e!=nil||c.Capabilities["media.moderate"]{t.Fatal("ordinary role",e)}
+ want(t,b.call("GET",base,nil,"",nil),200);want(t,b.call("GET",queue,nil,"",nil),403);want(t,b.call("POST",base+"/review",map[string]any{},Origin,nil),403)
+ login(t,b,moderator);c,e=g.Verify(context.Background(),sessionToken(t,g,b));if e!=nil||!c.Capabilities["media.moderate"]||c.Capabilities["pay.spend"]{t.Fatal("moderator scope",e)}
+ want(t,b.call("GET",queue,nil,"",nil),200);want(t,b.call("GET",base+"/review",nil,"",nil),200);want(t,b.call("POST",base+"/review",map[string]any{},Origin,nil),200);want(t,b.call("POST",base+"/review",map[string]any{},"https://other.example",nil),403)
+}

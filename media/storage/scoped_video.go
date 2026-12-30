@@ -53,6 +53,7 @@ type scopedRecord struct{
  Network string
  Plan provider.DeveloperUploadPlan
  Publication videoPublicationRecord
+ Cases []api.CaseEvent `json:",omitempty"`
 }
 func NewScopedVideoUploads(root string,chain uint64,network string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
  if !filepath.IsAbs(root)||chain==0||network==""||g.Rights==nil{return nil,unavailable()}
@@ -76,7 +77,7 @@ func (u *ScopedVideoUploads) lock(ctx context.Context)(func(),error){
 func (u *ScopedVideoUploads) path(id,ext string)string{return filepath.Join(u.Root,id+ext)}
 func syncDir(root string)error{f,e:=os.Open(root);if e!=nil{return e};defer f.Close();return f.Sync()}
 func (u *ScopedVideoUploads) save(r scopedRecord)error{
- b,e:=json.Marshal(r);if e!=nil||len(b)>16384{return unavailable()}
+ b,e:=json.Marshal(r);if e!=nil||len(b)>131072{return unavailable()}
  f,e:=os.CreateTemp(u.Root,".journal-");if e!=nil{return unavailable()};defer os.Remove(f.Name())
  if _,e=f.Write(b);e!=nil{f.Close();return unavailable()};if e=f.Sync();e!=nil{f.Close();return unavailable()};if e=f.Close();e!=nil{return unavailable()}
  if e=os.Rename(f.Name(),u.path(r.View.ID,".json"));e!=nil{return unavailable()};if e=syncDir(u.Root);e!=nil{return unavailable()};return nil
@@ -86,11 +87,11 @@ func (u *ScopedVideoUploads) load(id string)(scopedRecord,error){
  if !scopedID.MatchString(id){return r,invalid()}
  path:=u.path(id,".json");st,e:=os.Lstat(path)
  if errors.Is(e,os.ErrNotExist){return r,scopedError{api.CodeNotFound}}
- if e!=nil||!st.Mode().IsRegular()||st.Size()>16384||st.Mode().Perm()&0077!=0{return r,unavailable()}
+ if e!=nil||!st.Mode().IsRegular()||st.Size()>131072||st.Mode().Perm()&0077!=0{return r,unavailable()}
  f,e:=os.Open(path);if e!=nil{return r,unavailable()};defer f.Close()
- d:=json.NewDecoder(io.LimitReader(f,16385));d.DisallowUnknownFields()
+ d:=json.NewDecoder(io.LimitReader(f,131073));d.DisallowUnknownFields()
  if e=d.Decode(&r);e!=nil||r.View.ID!=id||r.View.Offset>r.View.Size||r.View.Size!=r.Admission.Size||r.View.ChunkBytes!=api.UploadChunkBytes{return scopedRecord{},unavailable()}
- var extra any;if d.Decode(&extra)!=io.EOF{return scopedRecord{},unavailable()}
+ var extra any;if d.Decode(&extra)!=io.EOF||!validCaseJournal(r.Cases){return scopedRecord{},unavailable()}
  return r,nil
 }
 func validAdmission(a api.UploadAdmission)bool{
@@ -295,7 +296,7 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
 func (u *ScopedVideoUploads) ReadPrivate(ctx context.Context,id string)([]byte,error){
  unlock,e:=u.lock(ctx);if e!=nil{return nil,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.read");if e!=nil{return nil,e}
- if r.View.State!="STORED"||r.Admission.Visibility!="PRIVATE"{return nil,denied()}
+ if r.View.State!="STORED"||r.Admission.Visibility!="PRIVATE"||caseRestricted(r.Cases){return nil,denied()}
  if _,e=u.verify(ctx,r);e!=nil{return nil,e}
  b,_,e:=u.Provider.ReadStored(ctx,placement(r));if e!=nil{return nil,unavailable()}
  if uint64(len(b))!=r.View.Size{return nil,unavailable()}

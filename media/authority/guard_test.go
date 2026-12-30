@@ -24,6 +24,7 @@ type rightsFake struct {
 	subject RightsSubject
 	right   Right
 	canUse  bool
+ licensedRight [32]byte
 	err     error
 }
 
@@ -33,6 +34,7 @@ func (f *rightsFake) Subject(context.Context, [32]byte) (RightsSubject, error) {
 func (f *rightsFake) Right(context.Context, [32]byte) (Right, error) {
 	return f.right, f.err
 }
+func(f *rightsFake) LicenseRight(context.Context,[32]byte)([32]byte,error){return f.licensedRight,f.err}
 func (f *rightsFake) CanUse(context.Context, [32]byte, string, [32]byte) (bool, error) {
 	return f.canUse, f.err
 }
@@ -114,12 +116,16 @@ func TestReuseRequiresExactLicenseActorScopeAndLiveRight(t *testing.T) {
 		subject: RightsSubject{Controller: walletB, ProvenanceHash: binding.ProvenanceHash},
 		right:   Right{SubjectID: binding.SubjectID, Holder: walletB, Effective: true},
 		canUse:  true,
+ licensedRight:binding.RightID,
 	}
 	g := Guard{Rights: rights}
 	if err := g.AuthorizeReuse(context.Background(), Actor{Wallet: walletA}, binding); err != nil {
 		t.Fatal(err)
 	}
-	rights.canUse = false
+	rights.licensedRight=word(99)
+ if err:=g.AuthorizeReuse(context.Background(),Actor{Wallet:walletA},binding);!errors.Is(err,ErrLicenseDenied){t.Fatal("unrelated license authorized",err)}
+ rights.licensedRight=binding.RightID
+ rights.canUse = false
 	if err := g.AuthorizeReuse(context.Background(), Actor{Wallet: walletA}, binding); !errors.Is(err, ErrLicenseDenied) {
 		t.Fatalf("license err=%v", err)
 	}

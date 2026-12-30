@@ -21,6 +21,7 @@ import (
  doobtube "github.com/420integrated/420-integrated/doobtube/authgateway"
  account "github.com/420integrated/420-integrated/services/420id"
  "net"
+ "strings"
  _ "github.com/lib/pq"
 )
 func required(name string)string{
@@ -89,6 +90,7 @@ func main(){
   edgeKey:=secret("DOOBTUBE_EDGE_KEY")
   if string(edgeKey)==string(secret("APP420_SESSION_KEY"))||string(edgeKey)==string(secret("APP420_CLIENT_SECRET")){log.Fatal("edge key must be independent")}
   config:=doobtube.Config{Account:g,ChainID:chain,Network:network,BackendURL:required("DOOBTUBE_BACKEND_URL"),AssertionKey:edgeKey,TrustedTLSProxy:true}
+  if raw:=os.Getenv("DOOBTUBE_MODERATOR_WALLETS");raw!=""{config.ModeratorWallets=strings.Split(raw,",")}
   if contract!=nil{config.ContractVerifier=contract}
   if os.Getenv("DOOBTUBE_IDENTITY_DISPLAY")=="enabled"{
    reader,e:=account.NewIdentityNamesRPC(required("DOOBTUBE_WALLET_RPC"),chain,required("DOOBTUBE_IDENTITY_ADDRESS"),required("DOOBTUBE_IDENTITY_CODE_HASH"),required("DOOBTUBE_NAMES_ADDRESS"),required("DOOBTUBE_NAMES_CODE_HASH"),nil);if e!=nil{log.Fatal("invalid Identity presentation binding")};config.IdentityReader=reader

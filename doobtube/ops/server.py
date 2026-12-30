@@ -45,7 +45,7 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
         "features":{
             "feed":True,"search":bool(status and status["workflows"].get("ecosystem_search",False) and media_url),"playback":bool(media_url),"library":bool(auth_edge and media_url and status.get("media_features",{}).get("media.owner_library_v1") is True),
             "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":bool(auth_edge and status and status["workflows"].get("subscriptions",False)),
-            "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
+            "moderation":bool(auth_edge and status and status["workflows"].get("moderation",False)),"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
             "status":"NONPRODUCTION_NATIVE_PUBLIC_READS" if media_url else "NONPRODUCTION_LOOPBACK_DEPENDENCIES_UNRESOLVED",
@@ -161,6 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",path):media=True
         if self.command=="GET" and path=="/native/media/v1/library":media=True
+        if self.command=="GET" and (path=="/native/media/v1/moderation/queue" or re.fullmatch(r"/native/media/v1/moderation/cases/dt-[0-9a-f]{64}(?:/review)?",path)):media=True
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/creator-subscriptions(?:/dt-sub-[0-9a-f]{64}/notices)?",path):media=True
         if not prefs and not media:return False
         if not self.server.edge:
@@ -200,6 +201,13 @@ class Handler(BaseHTTPRequestHandler):
                 data=native.notifications().subscriptions(self.command,p,wallet=wallet,session=token,key=key,payload=payload,revision=q.get("revision"))
                 self._json(200,{"version":"v1","data":data});return True
             client=native.media()
+            if self.command=="GET" and p=="moderation/queue" and set(q)<= {"cursor","limit"}:
+                data=client.moderation_queue(q.get("cursor",""),int(q.get("limit","24")),token)
+                self._json(200,{"version":"v1","data":data});return True
+            if re.fullmatch(r"moderation/cases/dt-[0-9a-f]{64}(?:/review)?",p):
+                if q or self.command not in ("GET","POST"):raise NativeError("INVALID_CASE_REQUEST",400)
+                data=client.publication_cases(self.command,p.split("/")[2],token,key if self.command=="POST" else None,payload if self.command=="POST" else None,review=p.endswith("/review"))
+                self._json(200,{"version":"v1","data":data});return True
             def bind(field):
                 if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
                 payload[field]=wallet

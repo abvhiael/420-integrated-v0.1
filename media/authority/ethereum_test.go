@@ -99,6 +99,9 @@ func TestEthereumRightsReaderChecksSubjectRightAndExactLicenseUse(t *testing.T) 
 		),
 		router + "|" + effectiveSelector: encodeWords(uintWord(1)),
 		router + "|" + canUseSelector:    encodeWords(uintWord(1)),
+ router+"|0xd90fa572":encodeWords(addressWord("0x7777777777777777777777777777777777777777")),
+ router+"|0xdcc59b6f":encodeWords(addressWord(claims)),
+ "0x7777777777777777777777777777777777777777|0x4024db80":encodeWords(rightID,addressWord(walletB),addressWord(walletA),word(5),word(6),word(1),word(0),word(1),word(0),word(1)),
 	}}
 	reader, err := NewEthereumRightsReader(
 		rpc, assets, claims, router,
@@ -115,7 +118,8 @@ func TestEthereumRightsReaderChecksSubjectRightAndExactLicenseUse(t *testing.T) 
 	if err != nil || !right.Effective || right.SubjectID != subjectID || right.Holder != walletA {
 		t.Fatalf("right=%+v err=%v", right, err)
 	}
-	allowed, err := reader.CanUse(context.Background(), word(4), walletA, word(5))
+	licensed,err:=reader.LicenseRight(context.Background(),word(4));if err!=nil||licensed!=rightID{t.Fatal(licensed,err)}
+ allowed, err := reader.CanUse(context.Background(), word(4), walletA, word(5))
 	if err != nil || !allowed {
 		t.Fatalf("allowed=%v err=%v", allowed, err)
 	}

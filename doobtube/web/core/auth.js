@@ -7,7 +7,7 @@ export function validateSession(value,expected){
  if(!value||value.financialAuthority!==false||value.chainId!==expected.chainId||value.network!==expected.network||typeof value.walletVerified!=='boolean'||typeof value.account!=='string'||value.account&&!UUID.test(value.account))throw Error('Untrusted DoobTube session');
  if(value.walletVerified){if(!ADDRESS.test(value.wallet||'')||value.wallet==='0x'+'0'.repeat(40)||!Number.isSafeInteger(value.expiresAt)||value.expiresAt<=Date.now()/1000||value.expiresAt>Date.now()/1000+901)throw Error('Invalid wallet session');}
  else if(value.wallet!==null)throw Error('Unverified wallet');
- return {account:value.account,wallet:value.wallet,walletVerified:value.walletVerified,expiresAt:value.expiresAt||0};
+ return {account:value.account,wallet:value.wallet,walletVerified:value.walletVerified,moderator:value.walletVerified&&value.moderator===true,expiresAt:value.expiresAt||0};
 }
 export class SessionClient{
  constructor({expected,origin=globalThis.location?.origin,fetchImpl=(...args)=>globalThis.fetch(...args),onChange=()=>{}}){

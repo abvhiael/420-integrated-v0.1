@@ -17,11 +17,13 @@ type SecurityConfig struct {
 	Moderation      *mediasecurity.ModerationService
 	ExpectedChainID uint64
 	ExpectedNetwork string
+ MinimumContentAge uint8
 	Now             func() time.Time
 }
 
 func NewSecureServer(backend Backend, config SecurityConfig) (*Server, error) {
-	if config.Sessions == nil || config.Moderation == nil || config.ExpectedChainID == 0 || strings.TrimSpace(config.ExpectedNetwork) == "" {
+	if config.MinimumContentAge!=0&&(config.MinimumContentAge<18||config.MinimumContentAge>21){return nil,errors.New("420media api: invalid content age policy")}
+ if config.Sessions == nil || config.Moderation == nil || config.ExpectedChainID == 0 || strings.TrimSpace(config.ExpectedNetwork) == "" {
 		return nil, errors.New("420media api: complete security configuration is required")
 	}
 	server, err := NewServer(backend)
@@ -68,6 +70,8 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
 }
 
 func protectedCapability(method, path string) (string, bool) {
+ if method=="GET"&&path=="/v1/moderation/queue"{return "media.moderate",true}
+ if strings.HasPrefix(path,"/v1/moderation/cases/")&&(method=="GET"||method=="POST"){if strings.HasSuffix(path,"/review"){return "media.moderate",true};return "media.report",true}
  if method=="GET"&&path=="/v1/library"{return "media.upload",true}
  if (method=="GET"||method=="POST")&&(path=="/v1/broadcasts"||strings.HasPrefix(path,"/v1/broadcasts/")){return "media.livestream",true}
  if method==http.MethodPost&&strings.HasPrefix(path,"/v1/publications/"){return "media.upload",true}
@@ -131,7 +135,8 @@ func (s *Server) handleModerationReport(w http.ResponseWriter, r *http.Request) 
 		if err := requireActorMatch(ctx, req.ReporterRef); err != nil {
 			return nil, codedSecurityError{code: CodeForbidden, err: err}
 		}
-		return s.Security.Moderation.Report(ctx, req)
+		if publicationID.MatchString(req.TargetID){return nil,codedSecurityError{code:CodeConflict,err:errors.New("use durable publication cases")}}
+ return s.Security.Moderation.Report(ctx, req)
 	})
 }
 

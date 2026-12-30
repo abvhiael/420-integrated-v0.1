@@ -144,7 +144,11 @@ func (g Guard) AuthorizeReuse(ctx context.Context, actor Actor, binding Binding)
 	if !right.Effective {
 		return ErrRightsNotEffective
 	}
-	allowed, err := g.Rights.CanUse(ctx, binding.LicenseID, actor.Wallet, binding.ScopeHash)
+	// A valid license for an unrelated right cannot authorize this subject.
+ reader,ok:=g.Rights.(interface{LicenseRight(context.Context,[32]byte)([32]byte,error)})
+ if !ok{return ErrLicenseDenied}
+ licensedRight,err:=reader.LicenseRight(ctx,binding.LicenseID);if err!=nil{return err};if licensedRight!=binding.RightID{return ErrLicenseDenied}
+ allowed, err := g.Rights.CanUse(ctx, binding.LicenseID, actor.Wallet, binding.ScopeHash)
 	if err != nil {
 		return err
 	}

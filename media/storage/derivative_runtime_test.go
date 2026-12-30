@@ -19,13 +19,14 @@ import (
  "github.com/420integrated/420-integrated/media/security"
 )
 
-type dt09FixtureChain struct{ job medianode.Job; submitted [32]byte; denyFunding bool }
+type dt09FixtureChain struct{ job medianode.Job; submitted [32]byte; denyFunding bool; finalized bool; submits int; loseAck bool }
 func(c *dt09FixtureChain) VerifyBoundJob(_ context.Context,j medianode.Job)error{if c.denyFunding||j.ID!=c.job.ID||j.FundedAmount!=c.job.FundedAmount{return ErrAccessDenied};return nil}
 func(c *dt09FixtureChain) PendingJobs(context.Context)([]medianode.Job,error){return nil,nil}
 func(c *dt09FixtureChain) AcceptJob(context.Context,[32]byte)error{return errors.New("unexpected accept")}
 func(c *dt09FixtureChain) RefreshJob(_ context.Context,id [32]byte)(medianode.Job,error){if id!=c.job.ID{return medianode.Job{},ErrAccessDenied};return c.job,nil}
 func(c *dt09FixtureChain) MarkRunning(context.Context,[32]byte)error{return errors.New("unexpected mark")}
-func(c *dt09FixtureChain) CommitResult(_ context.Context,id,ref [32]byte)error{if id!=c.job.ID||ref==([32]byte{}){return ErrAccessDenied};c.submitted=ref;return nil}
+func(c *dt09FixtureChain) CommitResult(_ context.Context,id,ref [32]byte)error{if id!=c.job.ID||ref==([32]byte{}){return ErrAccessDenied};c.submitted=ref;c.submits++;if c.loseAck{return errors.New("lost acknowledgement")};return nil}
+func(c *dt09FixtureChain) ObserveResult(_ context.Context,id,ref [32]byte)(bool,error){if id!=c.job.ID{return false,ErrAccessDenied};if c.submitted!=([32]byte{})&&c.submitted!=ref{return false,ErrDependencyMismatch};return c.finalized&&c.submitted==ref,nil}
 type dt09CleanScanner struct{}
 func(dt09CleanScanner) Scan(_ context.Context,i security.Inspection)(security.ScanResult,error){if i.SizeBytes==0{return security.ScanResult{},security.ErrInvalidMedia};return security.ScanResult{Verdict:security.ScanClean,ScannerID:"qualified-fixture"},nil}
 
@@ -65,12 +66,21 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
  }
  invalid:=append([]DerivativePlacement(nil),plans...)
  invalid[0].Rights.ProvenanceHash=dt08word(99)
- if _,err=rt.CommitResult(ctx,chain.job.ID,invalid);err==nil||chain.submitted!=([32]byte{}){t.Fatal("invalid provenance submitted")}
+ if _,err=rt.CommitConfirmed(ctx,chain.job.ID,invalid);err==nil||chain.submitted!=([32]byte{}){t.Fatal("invalid provenance submitted")}
  // Revoked output rights must block all canonical result submission.
  rid:=plans[1].Rights.RightID;old:=rights.rights[rid];revoked:=old;revoked.Effective=false;rights.rights[rid]=revoked
- if _,err=rt.CommitResult(ctx,chain.job.ID,plans);err==nil||chain.submitted!=([32]byte{}){t.Fatal("revoked rights submitted")}
+ if _,err=rt.CommitConfirmed(ctx,chain.job.ID,plans);err==nil||chain.submitted!=([32]byte{}){t.Fatal("revoked rights submitted")}
  rights.rights[rid]=old
- result,err:=restored.CommitResult(ctx,chain.job.ID,plans);if err!=nil{t.Fatal(err)}
+ chain.loseAck=true
+ if _,err=restored.CommitConfirmed(ctx,chain.job.ID,plans);!errors.Is(err,ErrResultPending)||chain.submits!=1{t.Fatal("lost acknowledgement did not retain intent",err)}
+ recovered,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{},chain);if err!=nil{t.Fatal(err)}
+ if _,err=recovered.CommitConfirmed(ctx,chain.job.ID,plans);!errors.Is(err,ErrResultPending)||chain.submits!=1{t.Fatal("ambiguous submission repeated",err)}
+ chain.finalized=true
+ chain.job.Status=medianode.JobResultCommitted
+ result,err:=recovered.CommitConfirmed(ctx,chain.job.ID,plans);if err!=nil{t.Fatal(err)}
+ if _,err=recovered.CommitConfirmed(ctx,chain.job.ID,plans);err!=nil||chain.submits!=1{t.Fatal("confirmed replay resubmitted",err)}
+ if _,err=recovered.CommitConfirmed(ctx,chain.job.ID,invalid);err==nil{t.Fatal("altered replay admitted")}
+ chain.job.Status=medianode.JobRunning
  if result.OutputRef==([32]byte{})||result.OutputRef!=chain.submitted||hex.EncodeToString(result.EvidenceHash[:])!=set.EvidenceSHA256{t.Fatal("canonical result mismatch")}
  again,err:=rt.CommitArtifacts(ctx,chain.job.ID,plans);if err!=nil||again.OutputRef!=result.OutputRef{t.Fatal("duplicate output",err)}
  // Verify actual provider readback from every canonical placement.

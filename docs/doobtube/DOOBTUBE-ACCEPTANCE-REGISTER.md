@@ -63,3 +63,7 @@ Exact final source `c499e10503749e998026f75387edc52aa51942bd`. 49 distinct passi
 - Next active milestone: DT-R06 — Persistence and durable jobs.
 
 Permanent integration receipt: `qualification/doobtube-dt-r04-r05-merge-receipt.json`.
+
+## DT-R06 repository qualification — 2026-12-29
+
+Exact final source `7dc733163a6380f00c16e1c23b9bb6c4482fb59e`. 64 distinct passing tests (21 new persistence tests across SQLite and real PostgreSQL 16, 43 affected existing regressions); initial 58 of 59 passed, one launcher test lacked web build; corrective 28 of 28 passed including new cross-replica replay, worker completion fencing and actual PostgreSQL service composition. Previously successful unaffected tests and container build on `f5f62387d05b294a75f8b68b879a291a818d3bbf` retained; final source has unchanged build inputs, changed runtime code qualified directly. Three original ZIPs independently checked against GitHub SHA-256 and Git blob identities. Schema v3 inventories ten tables, transaction-safe migration, pool ownership, role denial, leases and dead letters, durable local idempotency and owner-reconciled job effects, shared edge nonce replay, logical backup and restore. Live DB and owner-specific external adapters remain unprovisioned; no live readiness claim. See `DT-R06-ACCEPTANCE.json` and `qualification/doobtube-dt-r06/RECEIPT.json`. Integration pending; DT-R07 follows.

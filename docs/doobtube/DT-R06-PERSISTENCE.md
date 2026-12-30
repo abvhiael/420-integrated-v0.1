@@ -33,3 +33,7 @@ Use separate migration/backup credentials via DOOBTUBE_ADMIN_DSN:
 - python -m doobtube.ops.database restore --file /secure/backup.json
 
 Restore only into a migrated empty isolated target with service stopped; never restore into an active database. Snapshot uses one repeatable-read transaction, includes all tables and exact schema, checksum verifies integrity (not origin/authentication); private file permissions, no overwrite. Encrypt backup at rest and independently authenticate provenance. Logical format bounded to 64 MiB/100,000 rows per table; for larger production datasets use operator-managed PostgreSQL physical/PITR backups and restore rehearsal. Recover running jobs through normal expiry and owner reconciliation, not by assuming no external effect occurred. SQLite-to-PostgreSQL logical export/restore supported for schema v3; migrate legacy SQLite before export. Do not start both restored and original workers against the same external owners. Live database credentials, physical backup infrastructure and deployment are not provisioned or claimed here.
+
+## Qualification
+
+Runs 52640762289 and 52641266144 retain 64 distinct passing tests. Initial missing launcher fixture corrected without rerunning unaffected tests; actual two-instance PostgreSQL HTTP persistence, shared nonce replay and external-completion fencing passed on `7dc733163a6380f00c16e1c23b9bb6c4482fb59e`. Original evidence, prior build source identity and exact checksums are archived in `qualification/doobtube-dt-r06/RECEIPT.json`. No live database deployed.

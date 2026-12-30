@@ -10,7 +10,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | CLOSED — native workflow readiness corrected, qualified and merged. Schema version 1 remains the public API schema, not SQLite migration version. |
 | DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | OPEN |
 | DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | OPEN |
-| DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | OPEN |
+| DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | REPOSITORY QUALIFIED — bounded SQLite transactions, dedicated PostgreSQL connection ownership, durable leased claims, recovery and dead letters; integration pending |
 | DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | OPEN |
 | DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
 | DT-F10 | high | Required deletion and export disabled; upstream API gap | DT-R14 | OPEN |
@@ -29,3 +29,5 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F23 | critical | Canonical Media secure server deployment, external Registry issuer and owner transport endpoints not materialized | DT-R04 / DT-R05 / DT-R19 / DOOBTUBE-12 | Native client and consumer verification implemented; live owner materialization remains blocked by documented release prerequisites |
 | DT-F24 | high | Media livestream read lacked authenticated controller scope | DT-R04 | CLOSED — repository qualified and merged — actual handler rejects anonymous and mismatched controller |
 | DT-F25 | high | Unbounded HTTP thread admission, missing request-wide cancellation, and schema readiness ambiguity | DT-R05 | CLOSED — repository qualified and merged — bounded connection admission, deadlines/cancellation, actual DB schema readiness, serialized local DB operations |
+| DT-F26 | critical | Process-local edge assertion nonce tracking permits replay across backend replicas or restart | DT-R06 | REPOSITORY QUALIFIED — shared hashed nonce ledger, expiry, capacity and cross-replica actual HTTP denial; integration pending |
+| DT-F27 | high | External effect completion without durable owner reconciliation | DT-R06 | REPOSITORY QUALIFIED — fenced intent, stable owner key, bounded retry, ambiguous terminal reconciliation and verified fixture owner receipts; integration pending |

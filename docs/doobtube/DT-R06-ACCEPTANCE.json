@@ -1,0 +1,111 @@
+{
+  "schema": "doobtube-dt-r06-acceptance-v1",
+  "milestone": "DT-R06",
+  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "baseline": "e9611ef8b35fbed6b2ede3740805096dd387ac6d",
+  "qualified_final": "7dc733163a6380f00c16e1c23b9bb6c4482fb59e",
+  "tests": {
+    "distinct_pass": 64,
+    "initial": 59,
+    "initial_pass": 58,
+    "corrective": 28,
+    "corrective_pass": 28,
+    "new_persistence_tests": 21,
+    "failed_current": 0,
+    "skipped_current": 0
+  },
+  "criteria": [
+    {
+      "id": "schema_inventory",
+      "status": "PASS_10_TABLES_INDEXES_CONSTRAINTS_AND_TRANSACTIONAL_V1_V2_V3_MIGRATION"
+    },
+    {
+      "id": "sqlite_restriction",
+      "status": "PASS_EXPLICIT_ISOLATED_SQLITE_AND_POSTGRESQL_DEPLOYMENT_DEFAULT"
+    },
+    {
+      "id": "postgresql",
+      "status": "PASS_REAL_POSTGRESQL_16_V2_TO_V3_AND_TWO_HTTP_INSTANCES"
+    },
+    {
+      "id": "transaction_connections",
+      "status": "PASS_BOUNDED_CONNECTIONS_DATABASE_WIDE_IDEMPOTENCY_LOCK_AND_ATOMIC_LOCAL_JOB_EFFECT"
+    },
+    {
+      "id": "job_leases",
+      "status": "PASS_ATOMIC_SKIP_LOCKED_CLAIM_FENCING_RENEWAL_ABANDONED_RECOVERY"
+    },
+    {
+      "id": "idempotency_effects",
+      "status": "PASS_DURABLE_REQUEST_IDEMPOTENCY_EXTERNAL_INTENT_OWNER_RECONCILIATION_FIXTURE_SHARED_NONCE_LEDGER"
+    },
+    {
+      "id": "retry_deadletter",
+      "status": "PASS_BOUNDED_BACKOFF_AND_TERMINAL_FAILED_OR_RECONCILE"
+    },
+    {
+      "id": "role_permissions",
+      "status": "PASS_DISTINCT_OWNER_RUNTIME_BACKUP_AND_RUNTIME_DDL_METADATA_TRUNCATE_DENIAL"
+    },
+    {
+      "id": "backup_restore",
+      "status": "PASS_TRANSACTIONAL_LOGICAL_SNAPSHOT_CHECKSUM_EMPTY_TARGET_RESTORE_CROSS_BACKEND_AND_SCHEMA_DENIAL"
+    },
+    {
+      "id": "restart_concurrency_interruption_duplicate",
+      "status": "PASS_REAL_DB_CONCURRENT_CLAIMS_TWO_HTTP_REPLICAS_PROCESS_EXIT_OWNER_COMMIT_RESPONSE_LOSS"
+    }
+  ],
+  "ci": {
+    "runs": [
+      52640762289,
+      52641266144
+    ],
+    "manual_dispatches": 0,
+    "unrelated_workflows_observed": false,
+    "corrective_reason": "Missing launcher website build; additional affected security fixes for cross-replica replay and external completion fencing",
+    "retained_results": "Prior non-root build, unaffected media/edge/HTTP/legacy API regression tests retained. Requalification scoped to changed persistence/worker and protected HTTP tests plus one missing launcher fixture."
+  },
+  "archive": {
+    "path": "qualification/doobtube-dt-r06",
+    "artifacts": [
+      {
+        "name": "persistence",
+        "artifact_id": 18195840457,
+        "run": 52640762289,
+        "job": 162901685235,
+        "source_sha": "f5f62387d05b294a75f8b68b879a291a818d3bbf",
+        "sha256": "5f0a0ebc807f8104e6d57caa9c75141955bc226908c2ff87f04c1ba2caa733e5",
+        "git_blob": "8f4a910d30c73ce14e7e22d2b56d8ff435504049",
+        "disposition": "MIXED: 58 passing tests; one launcher fixture missing web build; corrected subsequently"
+      },
+      {
+        "name": "build",
+        "artifact_id": 18194919505,
+        "run": 52640762289,
+        "job": 162901684860,
+        "source_sha": "f5f62387d05b294a75f8b68b879a291a818d3bbf",
+        "sha256": "7531c20a04a40ec5fe4feb27af50e9bee6d8101df0a7372a4f1d8c794120e0bf",
+        "git_blob": "d66d6812c6b185a8b7c942fc23cc5ef8ef65da64",
+        "disposition": "PASS: pinned container build, PostgreSQL driver, nonroot schema smoke and Compose"
+      },
+      {
+        "name": "corrective",
+        "artifact_id": 18195996045,
+        "run": 52641266144,
+        "job": 162903387303,
+        "source_sha": "7dc733163a6380f00c16e1c23b9bb6c4482fb59e",
+        "sha256": "3a99da228c28c9b205f8329d55dfaa74da746de85b7397453a145e9fd00160af",
+        "git_blob": "e0fa666b825a37be1c46c19d5c749901cad8f376",
+        "disposition": "PASS: 28 affected tests; five new tests, six affected existing tests, one previously blocked launcher, sixteen affected persistence tests"
+      }
+    ],
+    "independent_download_sha256_and_git_blob_verified": true
+  },
+  "live": {
+    "ready": false,
+    "reason": "Local real PostgreSQL and SQLite qualified; no live database, credentials or physical/PITR backup infrastructure provisioned. Owner external effect lookup/dispatch fixture qualified; real owner-specific handlers require their owning milestones. Canonical projection source and rebuild worker registration DT-R07. Existing Wallet gateway session store remains single-instance; only backend assertion replay is distributed."
+  },
+  "integration_pending": true,
+  "next": "DT-R07 after formal integration"
+}

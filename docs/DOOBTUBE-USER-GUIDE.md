@@ -41,6 +41,8 @@ Playback uses a locator supplied by the qualified service.
 
 DoobTube does not derive playback URLs from Storage object IDs.
 
+For a video with a currently authorized playback locator, you may select a local WebVTT (.vtt) caption file of at most 256 KiB, or remove local captions. The file remains on your device, is not uploaded, and is not a publisher-verified track. It is cleared when playback authority changes or the watch view is left. A locator refresh may require you to reselect the file. The current Media owner does not supply publisher caption tracks, transcripts or live captions.
+
 ## Wallet connection
 
 Connect an injected Wallet when you need an authority-bearing action.
@@ -69,7 +71,7 @@ They are not a second Identity system and are not proof of real-world identity.
 
 A connected creator can open **Library** to inspect creator-authorized media state.
 
-Possible states include loading, empty, populated, load-more and error/revalidation-required.
+Possible states include loading, empty, populated, paginated results and error/revalidation-required. Use Next page or Previous page to move through at most 24 publications at a time. Refresh restarts at the first page. The focused page announcement describes the current page. Manage publication opens the owner publication controls; deletion status and metadata export are available only with qualified owner authority.
 
 ## Upload
 
@@ -83,6 +85,8 @@ The repository V1 upload workflow requires:
 6. idempotent Media upload preparation;
 7. qualified upload transport;
 8. canonical Media state revalidation.
+
+The accessible progress indicator reports owner-confirmed bytes rather than local bytes sent. Resume safely re-admits the selected file and resumes from the confirmed offset. After reopening the browser, reselect the same file and canonical placement. Abandon staging requires confirmation and does not cancel canonical Storage capacity.
 
 Uploading bytes does **not** mean the media is READY.
 
@@ -131,19 +135,19 @@ Creator-update notices link only to the referenced canonical watch route after c
 
 ## Delete/export
 
-The repository-qualified DT-R14 Media owner API supports authenticated deletion requests and owner metadata/provenance export when the canonical runtime exposes that capability. Withdrawal is immediate; physical retirement is subject to retention, holds, canonical Storage release and provider confirmation. Where the capability is unavailable, the Data surface fails closed. Immutable protocol history, externally retained copies and backups are not guaranteed erased.
+The repository-qualified DT-R14 Media owner API supports authenticated deletion requests and owner metadata/provenance export when the canonical runtime exposes that capability. Withdrawal is immediate; physical retirement is subject to retention, holds, canonical Storage release and provider confirmation. Use Data to enter a canonical publication ID, check its deletion/retention status, export its metadata or confirm withdrawal and retirement. An invalid ID does not initiate an owner request. Deletion checks the current publication revision; export contains metadata/provenance, not media bytes. Where the capability is unavailable, the Data surface fails closed. Immutable protocol history, externally retained copies and backups are not guaranteed erased.
 
 ## Accessibility
 
 The web application includes:
 
-- semantic navigation;
+- semantic navigation and skip-to-content without changing the application route;
 - labelled forms;
 - keyboard-native controls;
 - visible focus;
 - status/alert announcements;
 - native video controls;
-- reduced-motion support;
+- reduced-motion support, keyboard focus on the destination heading and page-status announcements;
 - responsive layouts.
 
 ## Safety and privacy

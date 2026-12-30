@@ -43,7 +43,6 @@ jobs:
     env:
       DT16_BROWSER: ${{ matrix.engine }}
       DT10_BROWSER: ${{ matrix.engine }}
-      DT16_AXE: ${{ runner.temp }}/dt16-axe/node_modules/axe-core/axe.min.js
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,6 +67,7 @@ jobs:
       - name: Responsive, accessibility and actual owner frontend paths
         run: |
           set -euo pipefail
+          export DT16_AXE="$RUNNER_TEMP/dt16-axe/node_modules/axe-core/axe.min.js"
           python -m unittest -v doobtube.tests.test_dt_r16_browser 2>&1 | tee "$RUNNER_TEMP/dt16-browser/responsive.log"
       - name: Real media playback, seek, recovery and local captions
         if: always()

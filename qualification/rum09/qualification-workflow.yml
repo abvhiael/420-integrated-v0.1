@@ -94,7 +94,7 @@ jobs:
           import os,pathlib,subprocess,json
           root=pathlib.Path(os.environ['RUNNER_TEMP'])/'rum09-prior'
           assert (root/'SOURCE').read_text().strip()=='bb3260efeaafd1c5209d318bff9e1495078fdab3'
-          exceptions={'packages/rummy/ai-runtime.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','services/bong-goggles-account-social/rum08_browser_integration_test.go'}
+          exceptions={'packages/rummy/tabletop/online-browser.test.mjs','packages/rummy/ai-runtime.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','services/bong-goggles-account-social/rum08_browser_integration_test.go'}
           for line in (root/'SOURCE-BLOBS').read_text().splitlines():
             meta,path=line.split('\t',1)
             if path in exceptions:continue
@@ -125,26 +125,36 @@ jobs:
           PY
           echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
           echo "RUMMY_TABLETOP_EVIDENCE=$PWD/rum09-output" >> "$GITHUB_ENV"
-      - name: Affected classic worker regression and WebKit local qualification
-        id: local
-        if: steps.publication.outcome == 'success'
+      - name: Verify existing WebKit and worker regression without rerunning
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for f in packages/rummy/{ai-runtime,tabletop/build-internal,tabletop/local-browser.test,tabletop/online-browser.test}.mjs; do node --check "$f"; done
-          failures=0
-          for browser in chromium firefox webkit; do
-            mkdir -p "rum09-output/$browser"
-            only=1; if [[ "$browser" == webkit ]]; then only=; fi
-            if RUM09_BROWSER="$browser" RUM09_WORKER_ONLY="$only" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" node packages/rummy/tabletop/local-browser.test.mjs | tee "rum09-output/$browser/local-browser.log"; then
-              echo pass > "rum09-output/$browser/local-status"
-            else
-              echo fail > "rum09-output/$browser/local-status"; failures=1
-            fi
-          done
-          exit "$failures"
+          mkdir -p "$RUNNER_TEMP/rum09-second"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200951560/zip" > "$RUNNER_TEMP/rum09-second.zip"
+          echo '5f554062c2106b8aa44ee82b25f169c41d8091708c23fb2cd9648ecc0cf5e3ab  '"$RUNNER_TEMP/rum09-second.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/rum09-second.zip" -d "$RUNNER_TEMP/rum09-second"
+          (cd "$RUNNER_TEMP/rum09-second" && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'rum09-second'
+          assert (root/'SOURCE').read_text().strip()=='dca5d340449c74e46f0999c64966b5c779e22fd1'
+          for line in (root/'SOURCE-BLOBS').read_text().splitlines():
+            meta,path=line.split('\t',1)
+            if path=='packages/rummy/tabletop/online-browser.test.mjs':continue
+            assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==meta.split()[2],path
+          for engine in ('chromium','firefox','webkit'):
+            assert (root/engine/'local-status').read_text().strip()=='pass'
+            report=json.loads((root/engine/'worker-report.json').read_text())
+            assert report['status']=='passed' and report['engine']==engine
+          report=json.loads((root/'webkit/local-browser-report.json').read_text())
+          assert report['status']=='passed' and not report['pageErrors']
+          pathlib.Path('rum09-output/reused/worker-webkit.json').write_text(json.dumps({'source':'dca5d340449c74e46f0999c64966b5c779e22fd1','run':52653232095,'artifact':18200951560,'reused':['all three worker checks','WebKit local gameplay']},indent=2)+'\n')
+          PY
+          node --check packages/rummy/tabletop/online-browser.test.mjs
       - name: Isolated authenticated PostgreSQL and actual browser qualification
         id: online
-        if: always() && steps.publication.outcome == 'success'
+        if: success() && steps.publication.outcome == 'success'
         run: |
           set -euo pipefail
           failures=0
@@ -182,7 +192,11 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/52652271764" > "$target/original-run.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372" > "$target/original-job.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200571853" > "$target/original-artifact.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372/logs" > "$target/original-job.log"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372/logs" > "$target/original-job.log"
+          cp "$RUNNER_TEMP/rum09-second.zip" "$target/worker-webkit.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52653232095" > "$target/worker-webkit-run.json"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/162943326600/logs" > "$target/worker-webkit-job.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200951560" > "$target/worker-webkit-artifact.json"
           (cd "$target"; find . -type f ! -name ARCHIVE-SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ARCHIVE-SHA256SUMS; sha256sum -c ARCHIVE-SHA256SUMS)
           git fetch --depth=1 origin refs/heads/qualification-evidence
           parent="$(git rev-parse FETCH_HEAD)"

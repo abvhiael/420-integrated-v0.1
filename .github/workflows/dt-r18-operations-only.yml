@@ -1,0 +1,83 @@
+name: DT-R18 recovery and endurance qualification
+on:
+  push:
+    branches: [dt-r18-operations-only]
+    paths: [dt-r18-operations.request]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 68a81305be32ac42761172487708154f0e359a1c
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+            media/storage/testdata
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source and operational checks
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt18-app"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "68a81305be32ac42761172487708154f0e359a1c"
+          git rev-parse HEAD > "$d/source.txt"
+          python -m compileall -q doobtube
+          python -m unittest -v doobtube.tests.test_dt_r18_operations.TelemetryTests doobtube.tests.test_dt_r18_operations.AlertTests doobtube.tests.test_dt_r18_operations.OperationalTests.test_disaster_recovery_and_worker_retry 2>&1 | tee "$d/recovery.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt18-recovery
+          path: ${{ runner.temp }}/dt18-app
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 68a81305be32ac42761172487708154f0e359a1c
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+            media
+            services/420id
+            internal
+            contracts
+            config
+            execution
+            wallet
+            search
+            notifications
+            indexer
+            compute
+            pay
+            sdk
+            go.mod
+            go.sum
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Actual owner broadcast endurance and cold reconnect
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt18-live"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "68a81305be32ac42761172487708154f0e359a1c"
+          git rev-parse HEAD > "$d/source.txt"
+          go test ./media/livestream -run '^TestDT18BroadcastEnduranceAndReconnect -count=1 -v 2>&1 | tee "$d/storage.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt18-live-endurance
+          path: ${{ runner.temp }}/dt18-live
+ -count=1 -v 2>&1 | tee "$d/storage.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt18-live-budget
+          path: ${{ runner.temp }}/dt18-live

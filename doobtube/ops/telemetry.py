@@ -3,6 +3,7 @@ import json
 import logging
 import threading
 import time
+import uuid
 from pathlib import Path
 
 OPERATIONS=("invalid","admission","health","readiness","metrics","static","feed","preferences","upload","playback","live_view","broadcast","owner","rebuild")
@@ -23,7 +24,7 @@ def request_class(method,path):
 class Operations:
     """Fixed-cardinality counters and cumulative latency buckets per process."""
     def __init__(self,logger=None,clock=time.monotonic):
-        self.lock=threading.Lock();self.clock=clock
+        self.lock=threading.Lock();self.clock=clock;self.instance_id=uuid.uuid4().hex
         self.logger=logger if logger is not None else logging.getLogger("doobtube.operations")
         self.rows={key:{"requests":0,"success":0,"client_error":0,"server_error":0,"incomplete":0,"cancelled":0,"latency_ms_le":{str(n):0 for n in LIMITS}} for key in OPERATIONS}
         self.window=int(clock());self.emitted=0;self.suppressed=0
@@ -49,7 +50,7 @@ class Operations:
             self.logger.info(json.dumps({"event":"http_complete","operation":operation,"status":status,"duration_ms":millis,"cancelled":bool(cancelled)},separators=(",",":")))
 
     def snapshot(self):
-        with self.lock:return {"scope":"process_since_start","log_suppressed_total":self.suppressed,"routes":json.loads(json.dumps(self.rows))}
+        with self.lock:return {"scope":"process_since_start","instance_id":self.instance_id,"log_suppressed_total":self.suppressed,"routes":json.loads(json.dumps(self.rows))}
 
 class Suspension:
     """Operator-controlled atomic JSON file; absent config preserves legacy mode.

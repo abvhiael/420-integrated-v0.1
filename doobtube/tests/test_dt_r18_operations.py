@@ -15,6 +15,11 @@ import time
 from dataclasses import replace
 from unittest import TestCase
 from doobtube.ops.telemetry import Operations, Suspension, OPERATIONS
+from doobtube.ops.alerts import evaluate
+from doobtube.api.backup import export_snapshot, restore_snapshot
+from doobtube.api.persistence import Store
+from doobtube.api.types import utc_now
+from datetime import timedelta
 from doobtube.tests.test_doobtube_service import ServiceTests, WALLET
 
 class TelemetryTests(TestCase):
@@ -208,3 +213,61 @@ class OperationalTests(ServiceTests):
         finally:
             self.s.backend.native_runtime=original
             owner.shutdown();owner.server_close();thread.join(2)
+
+    def test_disaster_recovery_and_worker_retry(self):
+        path="/v1/preferences";body=b'{"autoplay":true}'
+        code,original=self.req("PUT",path,body,self.auth("PUT",path,body,"recovery-preference"))
+        self.assertEqual(code,200)
+        rebuild="/v1/control/rebuild"
+        code,job=self.req("POST",rebuild,b"{}",self.operator("recovery-job"))
+        self.assertEqual(code,202)
+        job_id=job["data"]["job_id"]
+        start=time.monotonic()
+        snapshot=self.root/"backup.json"
+        with self.s.serial():checksum=export_snapshot(self.s.backend.store,snapshot)
+        self.stop()
+        target=str(self.root/"restored.sqlite")
+        store=Store(target)
+        try:self.assertEqual(restore_snapshot(store,snapshot),checksum)
+        finally:store.close()
+        self.cfg=replace(self.cfg,database_path=target)
+        self.start()
+        self.assertEqual(self.req("GET",path,headers=self.auth("GET",path))[1]["data"]["preferences"],{"autoplay":True})
+        self.assertEqual(self.req("PUT",path,body,self.auth("PUT",path,body,"recovery-preference")),(200,original))
+        self.assertEqual(self.req("POST",rebuild,b"{}",self.operator("recovery-job")),(202,job))
+        backend=self.s.backend
+        def unavailable(_):raise RuntimeError("private fixture text never persisted")
+        self.assertEqual(backend.run_due_jobs({"projection_rebuild":unavailable},worker_id="failed-worker",limit=1),1)
+        row=backend.store.db.execute("SELECT state,last_error FROM jobs WHERE job_id=?",(job_id,)).fetchone()
+        self.assertEqual((row["state"],row["last_error"]),("RETRY","HANDLER_FAILED"))
+        # Isolated clock advancement exercises durable retry without delaying CI.
+        backend.now=lambda:utc_now()+timedelta(seconds=4)
+        effects=[]
+        self.assertEqual(backend.run_due_jobs({"projection_rebuild":lambda payload:effects.append(payload)},worker_id="recovered-worker",limit=1),1)
+        self.assertEqual(len(effects),1)
+        self.assertEqual(backend.store.db.execute("SELECT state FROM jobs WHERE job_id=?",(job_id,)).fetchone()["state"],"DONE")
+        self.assertEqual(backend.run_due_jobs({"projection_rebuild":lambda payload:effects.append(payload)},worker_id="recovered-worker",limit=1),0)
+        self.assertEqual(len(effects),1)
+        status,result=self.req("GET","/v1/metrics",headers=self.operator())
+        self.assertEqual(status,200)
+        self.assertEqual(result["data"]["counters"]["jobs_failed_total"],1)
+        self.assertEqual(result["data"]["counters"]["jobs_completed_total"],1)
+        print("DT18_RECOVERY",json.dumps({"snapshot_restored":True,"idempotency_preserved":True,"worker_retry":True,"elapsed_seconds":round(time.monotonic()-start,3)}),flush=True)
+
+class AlertTests(TestCase):
+    def test_evaluator_thresholds_and_replica_reset(self):
+        logger=logging.getLogger("doobtube.dt18.alerts");logger.disabled=True
+        try:
+            ops=Operations(logger)
+            before={"operations":ops.snapshot(),"counters":{}}
+            for i in range(100):ops.observe("playback",503 if i<2 else 200,.1,False)
+            after={"operations":ops.snapshot(),"counters":{"jobs_failed_total":1}}
+            out=evaluate(before,after,elapsed_seconds=300,readiness_failures=3,capacity_high_samples=10,backup_age_seconds=901)
+            self.assertTrue(out["window_valid"])
+            self.assertEqual(out["eligible_requests"],100)
+            self.assertEqual(out["failed_requests"],2)
+            self.assertEqual(set(out["alerts"]),{"READINESS_DEGRADED","CONNECTION_SATURATION","BACKUP_RPO_EXCEEDED","RELAY_ERROR_BUDGET","WORKER_FAILURE_GROWTH"})
+            self.assertFalse(evaluate(before,after,elapsed_seconds=30,readiness_failures=0,capacity_high_samples=0,backup_age_seconds=0)["window_valid"])
+            reset={"operations":Operations(logger).snapshot(),"counters":{}}
+            self.assertEqual(evaluate(after,reset,elapsed_seconds=300,readiness_failures=0,capacity_high_samples=0,backup_age_seconds=0)["alerts"],["REPLICA_RESTARTED"])
+        finally:logger.disabled=False

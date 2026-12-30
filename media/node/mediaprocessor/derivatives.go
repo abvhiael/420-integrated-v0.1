@@ -61,7 +61,7 @@ func (e *IsolatedExecutor) GenerateDerivatives(parent context.Context, source st
   out,x:=e.path(filepath.Join(dir,spec.kind+"."+spec.ext),true)
   if x!=nil{return DerivativeSet{},x}
   filter:=fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2,setsar=1",spec.w,spec.h,spec.w,spec.h)
-  args:=[]string{"-nostdin","-hide_banner","-loglevel","error","-xerror","-y","-protocol_whitelist","file","-filter_threads","1","-threads","1","-err_detect","explode","-i","/input","-map","0:v:0","-an","-sn","-dn","-map_metadata","-1","-map_chapters","-vf",filter}
+  args:=[]string{"-nostdin","-hide_banner","-loglevel","error","-xerror","-y","-protocol_whitelist","file","-filter_threads","1","-threads","1","-err_detect","explode","-i","/input","-map","0:v:0","-an","-sn","-dn","-map_metadata","-1","-vf",filter}
   var expected float64
   if spec.preview{
    expected=math.Min(duration,10)

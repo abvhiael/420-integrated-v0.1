@@ -2,12 +2,16 @@
 ARG NODE_IMAGE=node:22.14.0-bookworm-slim
 ARG PYTHON_IMAGE=python:3.12.10-slim-bookworm
 FROM ${NODE_IMAGE} AS web
+ARG NODE_IMAGE
 ARG SOURCE_SHA
+RUN printf "%s" "$NODE_IMAGE" | grep -Eq "@sha256:[0-9a-f]{64}$"
 WORKDIR /src
 COPY doobtube/web/ doobtube/web/
 RUN DOOBTUBE_RELEASE_BUILD=1 DOOBTUBE_SOURCE_SHA="$SOURCE_SHA" npm --prefix doobtube/web run build
 FROM ${PYTHON_IMAGE}
+ARG PYTHON_IMAGE
 ARG SOURCE_SHA
+RUN printf "%s" "$PYTHON_IMAGE" | grep -Eq "@sha256:[0-9a-f]{64}$"
 LABEL org.opencontainers.image.revision=$SOURCE_SHA
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/* && groupadd -g 10001 doobtube && useradd -u 10001 -g 10001 -M -s /usr/sbin/nologin doobtube && mkdir -p /var/lib/doobtube && chown 10001:10001 /var/lib/doobtube
 WORKDIR /app

@@ -22,6 +22,7 @@ def materialize(inputs,config_dir,web_root,data_dir):
     config_dir,web_root,data_dir=map(Path,(config_dir,web_root,data_dir))
     if any(not p.is_absolute() for p in (config_dir,web_root,data_dir)):raise ValueError("absolute deployment paths required")
     if not isinstance(inputs["pins"],dict) or any(not isinstance(v,dict) or set(v)!={"origin","address"} for v in inputs["pins"].values()):raise ValueError("exact non-secret pins required")
+    if not isinstance(inputs["revisionFloors"],dict) or not {"420Registry","420Media"}<=set(inputs["revisionFloors"]):raise ValueError("independently admitted revision floors required")
     d={"manifest":str(config_dir/"registry.json"),"publicKey":str(config_dir/"registry-public.pem"),"publicKeySha256":inputs["registryPublicKeySha256"],"pins":inputs["pins"],"revisionFloors":inputs["revisionFloors"]}
     cfg=ServiceConfig("127.0.0.1",8420,inputs["chainId"],inputs["network"],str(data_dir/"state.sqlite"),str(web_root),d,"operator:doobtube",24,12,15,"postgresql",str(config_dir/"suspension.json"))
     cfg.validate()
@@ -36,6 +37,7 @@ def verify_tls_dsn(raw):
 def preflight(config,source,root,manifest_path,*,probe=False):
     cfg=ServiceConfig.load(config)
     if cfg.database_mode!="postgresql" or cfg.suspension_file is None:raise ValueError("production-shaped PostgreSQL and suspension configuration required")
+    if Path(cfg.web_root).resolve()!=(Path(root)/"web/dist").resolve():raise ValueError("runtime web root does not match exact-source artifact")
     verify_tls_dsn(os.environ.get("DOOBTUBE_DATABASE_DSN",""))
     if read_json(manifest_path)!=inventory(root,source):raise ValueError("deployment artifact manifest mismatch")
     d=cfg.discovery
@@ -50,10 +52,21 @@ def preflight(config,source,root,manifest_path,*,probe=False):
         if not status["public_ready"]:raise ValueError("required live owner compatibility or capability unavailable")
     return {"schema":"doobtube-deployment-preflight-v1","sourceSha":source,"chainId":cfg.chain_id,"network":cfg.network,"configuredServices":sorted(resolved),"suspendedFeatures":sorted(Suspension(cfg.suspension_file).state()),"ownerProbe":bool(probe),"liveQualified":False}
 
+def write_new(path,raw):
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o640)
+    try:
+        with os.fdopen(fd,"wb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    except BaseException:Path(path).unlink(missing_ok=True);raise
+
+def gateway_settings(config):
+    rt=config["runtime"]
+    return {"APP420_MODE":"restricted-acceptance","APP420_TLS_TERMINATION":"trusted-proxy","APP420_APP_ID":"doobtube","APP420_ORIGIN":"https://doobtube.420integrated.org","PORT":"10000","DOOBTUBE_AUTH_EDGE":"enabled","DOOBTUBE_CHAIN_ID":str(rt["chainId"]),"DOOBTUBE_NETWORK":rt["network"],"DOOBTUBE_BACKEND_URL":"http://127.0.0.1:8420","DOOBTUBE_INTROSPECTION_BIND":"127.0.0.1:8443","DOOBTUBE_INTROSPECTION_CERT":str(Path(config["nativeDiscovery"]["manifest"]).parent/"media-introspection-cert.pem"),"DOOBTUBE_INTROSPECTION_TLS_KEY":str(Path(config["nativeDiscovery"]["manifest"]).parent/"media-introspection-key.pem")}
+
 def main():
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest="command",required=True)
     m=sub.add_parser("materialize")
     for key in ("inputs","config-dir","web-root","data-dir","output"):m.add_argument("--"+key,required=True)
+    m.add_argument("--gateway-output")
     v=sub.add_parser("verify")
     for key in ("config","source","root","manifest"):v.add_argument("--"+key,required=True)
     v.add_argument("--probe",action="store_true")
@@ -61,10 +74,13 @@ def main():
     if a.command=="materialize":
         value=materialize(read_json(a.inputs),a.config_dir,a.web_root,a.data_dir)
         raw=(json.dumps(value,indent=2)+"\n").encode()
-        fd=os.open(a.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o640)
-        try:
-            with os.fdopen(fd,"wb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
-        except BaseException:Path(a.output).unlink(missing_ok=True);raise
+        if a.gateway_output and (Path(a.output).resolve()==Path(a.gateway_output).resolve() or Path(a.gateway_output).exists()):raise ValueError("gateway output must be a new file")
+        settings=gateway_settings(value)
+        if any(not isinstance(v,str) or any(c in v for c in "\n\r\0") for v in settings.values()):raise ValueError("invalid gateway setting")
+        write_new(a.output,raw)
+        if a.gateway_output:
+            try:write_new(a.gateway_output,("\n".join(k+"="+v for k,v in settings.items())+"\n").encode())
+            except BaseException:Path(a.output).unlink(missing_ok=True);raise
         print("Non-secret deployment runtime materialized")
     else:print(json.dumps(preflight(a.config,a.source,a.root,a.manifest,probe=a.probe),sort_keys=True))
 if __name__=="__main__":

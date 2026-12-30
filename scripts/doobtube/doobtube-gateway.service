@@ -10,6 +10,7 @@ User=doobtube
 Group=doobtube
 WorkingDirectory=/opt/doobtube/current
 EnvironmentFile=/etc/doobtube/gateway.env
+EnvironmentFile=/etc/doobtube/gateway-settings.env
 ExecStart=/opt/doobtube/current/bin/420id-app-gateway
 Restart=on-failure
 TimeoutStopSec=15

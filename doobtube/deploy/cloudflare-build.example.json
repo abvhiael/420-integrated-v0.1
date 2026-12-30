@@ -12,11 +12,11 @@
     "build_command": "DOOBTUBE_RELEASE_BUILD=1 npm run build",
     "deploy_command": "npx --yes wrangler@4.42.0 versions upload --config wrangler.jsonc",
     "path_includes": [
-      "doobtube/web/**"
+      "doobtube/web/*"
     ],
     "path_excludes": [
-      "doobtube/web/test/**",
-      "doobtube/web/**/*.md"
+      "doobtube/web/test/*",
+      "*.md"
     ],
     "environment_variables": {
       "NODE_VERSION": {

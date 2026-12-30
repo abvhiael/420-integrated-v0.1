@@ -125,17 +125,13 @@ Moderators have app-scoped Media authority only.
 
 ## Sharing
 
-DoobTube shares application references.
+DoobTube copies canonical application references on the approved DoobTube origin. PUBLIC and UNLISTED published videos have a direct watch link; PRIVATE, withdrawn and unavailable videos cannot be shared. Only a currently eligible PUBLIC scoped publication is exposed as a SmokeSignals ecosystem preview. An UNLISTED direct link never becomes a public preview or grants PRIVATE access. Sharing does not upload another copy, transfer Media/Storage ownership or create a reward claim.
 
-Sharing a PRIVATE item is not treated as an access grant.
+Creator-update notices link only to the referenced canonical watch route after current consent and notice validation. Direct Messenger sending, advertising, sponsored viewing, creator monetization, comments, reactions and playlists are not adopted in V1.
 
 ## Delete/export
 
-The current repository-qualified Media API does not expose a DoobTube-qualified delete/export endpoint.
-
-The Data surface therefore reports those operations unavailable rather than fabricating success.
-
-Immutable/canonical protocol history may remain even if a future owning service supports logical deletion.
+The repository-qualified DT-R14 Media owner API supports authenticated deletion requests and owner metadata/provenance export when the canonical runtime exposes that capability. Withdrawal is immediate; physical retirement is subject to retention, holds, canonical Storage release and provider confirmation. Where the capability is unavailable, the Data surface fails closed. Immutable protocol history, externally retained copies and backups are not guaranteed erased.
 
 ## Accessibility
 

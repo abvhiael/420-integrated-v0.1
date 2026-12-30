@@ -1,0 +1,110 @@
+{
+  "milestone": "GFX-05.07",
+  "status": "harvest-alpha-corrected-artistic-qualification-pending",
+  "sourceCommit": "616d11bd77b7bc22d05f8c4cd7b42568f2034d93",
+  "parent": "6292502213ffa265c1d0ba6611a3dcb77b89d1da",
+  "method": "Fetched pinned repository PNG bytes, verified PNG chunk CRCs and decoded RGBA, set alpha 250–254 to 255, re-encoded losslessly with original row filter types and original ancillary chunks, decoded output and compared every channel against the exact intended transformation. Corrected repository encodings differ from earlier local candidate encodings; corrected pixel content is equivalent under the specified operation.",
+  "counts": {
+    "corrected": 7,
+    "runtimeApproved": 0
+  },
+  "records": [
+    {
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-celebrating.png",
+      "sourceGitBlob": "5566f817945bec7a911e8b05e1fe39ef5b061e83",
+      "correctedGitBlob": "98391e989ad85437fec0b6daf3a0cdade5bb2253",
+      "bytes": 572448,
+      "changedAlpha": 128830,
+      "dimensions": [
+        475,
+        531
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-disappointed.png",
+      "sourceGitBlob": "0874990ce76bd8e31849af709c86af22f40be98a",
+      "correctedGitBlob": "d8ec9cc81b25dcb24e661bebf3961cdbf3d43c9f",
+      "bytes": 460135,
+      "changedAlpha": 101020,
+      "dimensions": [
+        359,
+        528
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-working.png",
+      "sourceGitBlob": "206b0a6f28672956ca3126777ce84dd86cb751a2",
+      "correctedGitBlob": "12d776b0571acae8ec93c2ae0290a89dad3822ca",
+      "bytes": 658734,
+      "changedAlpha": 146136,
+      "dimensions": [
+        458,
+        520
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-relaxing.png",
+      "sourceGitBlob": "116c2e21d9001cca3335ed312c348cddaa25ca8c",
+      "correctedGitBlob": "44b5b505d0aed6db59c5b34b7eec7c5e97a8b2c8",
+      "bytes": 591171,
+      "changedAlpha": 132551,
+      "dimensions": [
+        506,
+        529
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-surprised.png",
+      "sourceGitBlob": "82f6067294e74d90745c8a4101154ae01edc9f63",
+      "correctedGitBlob": "86b20f2d2a08bc4f2e1172f3359a43aff751d63b",
+      "bytes": 511824,
+      "changedAlpha": 112328,
+      "dimensions": [
+        432,
+        528
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-contemplating.png",
+      "sourceGitBlob": "99ace307dbc890017e649cf82eb5d8f3608cb26d",
+      "correctedGitBlob": "89ac8030a2b1a6ed340fa9a80cbed175df91317e",
+      "bytes": 456300,
+      "changedAlpha": 103993,
+      "dimensions": [
+        362,
+        524
+      ],
+      "decodedPixelComparison": "pass"
+    },
+    {
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-affectionate.png",
+      "sourceGitBlob": "c7013e0155c5add1dc7b81cccd61d5facb1b2eba",
+      "correctedGitBlob": "a7722e78c16fa190c2988b337a5fd5f3b8995b6a",
+      "bytes": 529240,
+      "changedAlpha": 120459,
+      "dimensions": [
+        409,
+        523
+      ],
+      "decodedPixelComparison": "pass"
+    }
+  ],
+  "remaining": [
+    "Wardrobe and fixed-prop visual continuity",
+    "Anatomical calibration",
+    "Final exact-source master sheets and review",
+    "Canonical records, final PR, merge and closure"
+  ]
+}

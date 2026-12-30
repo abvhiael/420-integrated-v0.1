@@ -1,6 +1,6 @@
 import {validateRuntimeConfig,readiness,feature,IDS,validateMediaAuthority} from './core/config.js';
 import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
-import {parseRoute,href} from './core/routes.js';
+import {parseRoute,href,shareReference,creatorNoticeItems} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
 import {DoobTubeService,MediaService,safeMediaURL} from './core/service.js';
 import {verifiedPlaybackLocator} from './core/playback.js';
@@ -218,8 +218,7 @@ async function share(){
   if(!state.selected)return status('#global-status','Select an eligible media item first.','error');
   const id=state.selected.id,epoch=state.authorityEpoch;
   try{const current=await state.media.publication(id);if(epoch!==state.authorityEpoch||state.selected?.id!==id)return;
-   if(current.id!==id||current.status!=='PUBLISHED'||!['PUBLIC','UNLISTED'].includes(current.visibility))throw Error('Publication is not shareable.');
-   const value=location.origin+location.pathname+href('watch',id);
+   const value=shareReference(current,id,location.origin);
    if(!navigator.clipboard?.writeText){status('#global-status','Share reference: '+value,'pending');return;}
    await navigator.clipboard.writeText(value);status('#global-status',current.visibility==='PUBLIC'?'Public DoobTube reference copied.':'Unlisted direct reference copied; not a public ecosystem preview.','success');
   }catch(e){status('#global-status',e.message||String(e),'error');}
@@ -299,10 +298,11 @@ async function loadNotices(v){
  const ticket=++subscriptionsEpoch,epoch=state.authorityEpoch;
  setChildren('#subscription-notices',[]);status('#subscriptions-state','Checking current public Media updates…');
  try{
-  subscriptionGuard();const p=await state.media.creatorNotices(v.id);
+  const wallet=subscriptionGuard();const p=await state.media.creatorNotices(v.id);
+  const items=await creatorNoticeItems(p,v,wallet);
   if(ticket!==subscriptionsEpoch||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='subscriptions')return;
-  if(!Array.isArray(p.items)||p.items.length>24||p.items.some(x=>x.creator_ref!==v.creator_ref))throw Error('Notice scope mismatch');
-  renderItems('#subscription-notices',p.items.map(x=>({id:x.asset_id,owner_ref:x.creator_ref,title:'Creator video update',status:'PUBLIC'})));
+  if(subscriptionGuard()!==wallet)throw Error('Notice wallet changed');
+  renderItems('#subscription-notices',items);
   status('#subscriptions-state',p.delivery_status==='available_in_app'?p.items.length+' current in-app update(s)'+(p.more?'; more on creator channel.':'.'):'No new public updates since consent.','success');
  }catch(e){if(ticket===subscriptionsEpoch&&epoch===state.authorityEpoch){setChildren('#subscription-notices',[]);status('#subscriptions-state','Delivery status unavailable; retry.','error');}}
 }

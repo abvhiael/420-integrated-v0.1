@@ -1,4 +1,4 @@
-import json,time,unittest,mimetypes
+import hashlib,json,time,unittest,mimetypes
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from playwright.sync_api import sync_playwright
@@ -42,7 +42,9 @@ class OwnerBrowser(unittest.TestCase):
                 if p.endswith("/creator-subscriptions/"+SID) and method=="DELETE":
                     if q.get("revision")!=[str(rev)]:return reply({},409)
                     active=False;rev+=1;return reply(subscription())
-                if p.endswith("/creator-subscriptions/"+SID+"/notices"):return reply({"items":[{"asset_id":ID,"creator_ref":B}],"more":False,"delivery_status":"available_in_app"})
+                if p.endswith("/creator-subscriptions/"+SID+"/notices"):
+                    digest=hashlib.sha256(json.dumps(["420/NOTIFICATIONS/DOOBTUBE/NOTICE/V1",SID,rev,ID,1],separators=(",",":")).encode()).hexdigest()
+                    return reply({"items":[{"id":"dt-notice-"+digest,"asset_id":ID,"creator_ref":B,"version":1,"updated_at":"2026-12-30T00:00:00Z"}],"more":False,"delivery_status":"available_in_app"})
                 file=ROOT/(p.lstrip("/") or "index.html")
                 if file.is_file():r.fulfill(status=200,content_type=mimetypes.guess_type(file)[0] or "application/octet-stream",body=file.read_bytes())
                 else:r.fulfill(status=404,body="")
@@ -55,6 +57,7 @@ class OwnerBrowser(unittest.TestCase):
             page.wait_for_function("document.querySelector('#pref-reduced').checked&&document.documentElement.classList.contains('reduce-motion')")
             page.locator("#subscription-list").get_by_text("Check new videos").click()
             page.locator("#subscription-notices").get_by_text("Creator video update").wait_for()
+            self.assertEqual(page.locator("#subscription-notices a").get_attribute("href"),"#/watch/"+ID)
             page.locator("#subscription-list").get_by_text("Cancel subscription").click()
             page.locator("#subscription-list").get_by_text("Resubscribe").wait_for();self.assertFalse(active);self.assertEqual(page.locator("#subscription-notices a").count(),0)
             page.locator("#subscription-list").get_by_text("Resubscribe").click()

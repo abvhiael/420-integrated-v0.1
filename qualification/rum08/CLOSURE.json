@@ -1,0 +1,52 @@
+{
+  "milestone": "RUM-08",
+  "status": "CLOSED",
+  "qualification": "passed",
+  "pr": 1912,
+  "prUrl": "https://github.com/abvhiael/420-integrated-v0.1/pull/1912",
+  "qualifiedSource": "a147eaa585be2fe4c925d778b367f6c20af3d6f3",
+  "archive": "a3f37ff56d8230944b0857f28c83e40348981759",
+  "finalHead": "755146ac3c07b2d4acd4d72ca7524b3e4a55d771",
+  "mergeCommit": "4cad74345ad4c436367a3e0ef959f6a471ce8fb4",
+  "mergeBase": "3669dc517fde3bd5442bb4584c368992bbc7dc79",
+  "mergeTree": "e7f01641755b4d417d9fc80517c10b864d72f3f4",
+  "mergeMethod": "merge",
+  "mergeability": "mergeable, unstable due to inherited documentation warnings",
+  "integrationPaths": 90,
+  "missingPaths": [],
+  "unexpectedPaths": [],
+  "blobMismatches": [],
+  "qualificationRun": 52645421168,
+  "qualificationJob": 162917339283,
+  "artifactId": 18197540826,
+  "receiptChecksums": 16,
+  "archiveReadback": "passed",
+  "finalScopeRun": 52647007759,
+  "finalScopeJob": 162922667170,
+  "prScopePasses": 44,
+  "documentation": {
+    "run": 52647144638,
+    "job": 162923149107,
+    "conclusion": "failure",
+    "disposition": "36 inherited strict MkDocs link warnings from RUM-01/03/04/05/06 and ABL graphics records, including six additional ABL-GFX05-05 warnings. No RUM-08 warning. Existing global documentation link cleanup outside RUM-08."
+  },
+  "ciCorrection": {
+    "initialScopeRun": 52646586925,
+    "reason": "YAML colon-space in new scope predicate",
+    "invalidWorkflowRecords": 43,
+    "runnerJobs": 0,
+    "correctedScopeRun": 52647007759
+  },
+  "resourceScopes": {
+    "resource8A8": 52647144985,
+    "resourceProtocol": 52647145099,
+    "fullSuites": "skipped"
+  },
+  "preservedFindings": [
+    "RUM-01-F01",
+    "artwork rights hold"
+  ],
+  "productionEnabled": false,
+  "productionMigrationApplied": false,
+  "productionDeploymentRequested": false
+}

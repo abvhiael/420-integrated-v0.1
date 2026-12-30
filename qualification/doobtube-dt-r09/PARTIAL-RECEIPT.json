@@ -1,5 +1,5 @@
 {
-  "status": "REPOSITORY_QUALIFICATION_PASSED_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "archives": [
     {
       "name": "dt-r09-processing-initial.zip",
@@ -163,5 +163,6 @@
     "resource": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7",
     "owner_executable": "f44ac0fee12357a1e74881c66f6570f7c1595eca",
     "canonical_contracts": "f5e417fe6df6a7f17b3973b82e25d578b5f06a49"
-  }
+  },
+  "integration_receipt": "qualification/doobtube-dt-r09-merge-receipt.json"
 }

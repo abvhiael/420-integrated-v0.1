@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         if p.startswith("/v1/assets/"):
             asset=p.rsplit("/",1)[1];self.reply(200,{"id":asset,"status":"READY","visibility":"PRIVATE" if asset=="secret" else "PUBLIC"});return
         if p=="/v1/search":
-            self.reply(200,{"results":[],"snapshot":self.snapshot()} if self.server.search else {"items":[{"id":"search-result","title":"Video","canonical_url":"/media/asset-1"},{"id":"secret","title":"Video"}],"next_cursor":"native-search-cursor"},not self.server.search);return
+            self.reply(200,{"results":getattr(self.server,"results",[]),"snapshot":self.snapshot()} if self.server.search else {"items":[{"id":"search-result","title":"Video","canonical_url":"/media/asset-1"},{"id":"secret","title":"Video"}],"next_cursor":"native-search-cursor"},not self.server.search);return
         self.reply(404,{})
     def do_POST(self):
         self.server.calls.append((self.command,self.path,self.headers.get("Authorization")))
@@ -197,6 +197,7 @@ class NativeTests(unittest.TestCase):
                 code,value=get("/v1/feed");self.assertEqual(code,200);self.assertEqual([x["media_asset_id"] for x in value["data"]["items"]],["asset-1"])
                 code,value=get("/v1/feed?cursor=native-cursor");self.assertEqual(code,400)
                 code,value=get("/native/media/v1/assets/secret");self.assertEqual(code,404)
+                self.search.results=[{"schema":"420-search-result-v1","domain":"asset","sourceKey":"media:"+id,"id":"srch_"+hashlib.sha256(("420-search-result-v1|asset|420Indexer|media:"+id).encode()).hexdigest(),"presentation":{"category":"media_asset","canonicalUrl":"/media/"+id,"title":"Video"},"provenance":{"source":"420Indexer","chainId":420}} for id in ("asset-1","secret")]
                 code,value=get("/native/media/v1/search?q=video");self.assertEqual(code,200);self.assertEqual([x["id"] for x in value["data"]["items"]],["asset-1"])
                 code,value=get("/native/media/v1/uploads/prepare","POST");self.assertEqual(code,501)
             finally:conn.close();s.shutdown();s.backend.close();s.server_close();t.join(2)

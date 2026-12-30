@@ -1,6 +1,6 @@
 import unittest
 from doobtube.api.owner_feed import OwnerFeed
-from doobtube.api.store import Store
+from doobtube.api.persistence import Store
 from doobtube.api.errors import APIError
 
 class CreatorPagination(unittest.TestCase):

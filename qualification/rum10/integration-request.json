@@ -1,6 +1,0 @@
-{
-  "qualifiedSource": "b93da12a181e3720c35145ee6a97eeedec320a54",
-  "base": "1a818c70d60610ec5a3450a1cd9852be9c287ebc",
-  "scope": "Exact implementation identity, dependency drift and automatic-trigger preflight; compile only shared test dependency closure",
-  "production": false
-}

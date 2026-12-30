@@ -1,4 +1,5 @@
 import * as E from './engine.mjs';
+import {seatsAfter,marginalOwnership,probabilityAny} from './trick-bot-tools.mjs';
 function policyModule(E){
   const difficulties=Object.freeze(["easy","standard","expert"]);
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -34,25 +35,19 @@ function policyModule(E){
     const slots=o.remaining.map((n,i)=>i===o.seat?0:Math.max(0,n-(fixed?.seat===i?1:0)));
     const outside=Math.max(0,unknown.length-slots.reduce((a,b)=>a+b,0));
     function probability(card,seats){
-      if(fixed?.card===card)return seats.includes(fixed.seat)?1:0;
-      if(!unknown.includes(card))return 0;
-      let den=outside,num=0;
-      for(let i=0;i<o.seats;i++)if(!excluded[i].has(card)){den+=slots[i];if(seats.includes(i))num+=slots[i];}
-      return den?num/den:0;
+      return marginalOwnership(card,seats,slots,outside,excluded,fixed,unknown);
     }
     return {unknown,fixed,excluded,probability};
   }
   function currentWinner(plays,o){return plays[E.trickWinner(plays.map(p=>p.card),o.trump,o.options.aceHigh)];}
-  function futureSeats(o){const n=o.seats-o.current.length-1;return Array.from({length:n},(_,i)=>(o.seat+i+1)%o.seats);}
+  function futureSeats(o){return seatsAfter(o.seat,o.seats,o.current.length);}
   function threatRisk(candidate,lead,opponents,o,info){
     if(!opponents.length)return 0;
     const threats=[...info.unknown,...(info.fixed?[info.fixed.card]:[])].filter(c=>{
       // A higher led-suit card or trump can defeat the provisional winner.
       return E.trickWinner([lead,candidate,c].filter((x,i,a)=>a.indexOf(x)===i),o.trump,o.options.aceHigh)=== (lead===candidate?1:2);
     });
-    let safe=1;
-    for(const c of threats)safe*=1-info.probability(c,opponents);
-    return clamp(1-safe,0,1);
+    return probabilityAny(threats.map(c=>info.probability(c,opponents)));
   }
   function cardValue(c,o){
     const s=strength(c,o),tr=isTrump(c,o);
@@ -69,10 +64,45 @@ function policyModule(E){
     let weight=1+clamp((others-ours)/45,-.3,.8);
     if(others>=35||ours>=35)weight+=.4;
     if(o.options.scoring==="majority"||o.options.scoring==="difference")weight+=.25;
-    if(o.options.finish==="exact"&&o.options.scoring==="tricks"&&ours+5*wins>=45)weight=-.35;
+    if(o.options.finish==="exact"&&o.options.scoring==="tricks"&&!o.options.doubleSweep&&ours+5*wins>=45)weight=-.35;
     if(o.options.finish==="immediate"&&ours>=40)weight+=1.5;
     if(wins===0&&remaining===1)weight+=.15;
     return weight;
+  }
+  // Compare terminal hand awards under public score/trick counts. For earlier
+  // tricks, enumerate possible allocations of remaining tricks and use a
+  // neutral distribution; the policy does not peek at the actual deal.
+  function endgameValue(o,winningSide,bonusSide){
+    const own=side(o.seat,o),n=o.scores.length,mode=o.options.scoring,finish=o.options.finish;
+    const counts=Array(n).fill(0);for(const t of o.tricks)counts[side(t.winner,o)]++;
+    const left=4-o.tricks.length;
+    const utility=(scores,winners)=>{
+      if(winners.length)return winners.includes(own)?(winners.length===1?24:12):-24;
+      const theirs=Math.max(...scores.filter((_,i)=>i!==own));
+      return (scores[own]-theirs)*.13;
+    };
+    if(finish==="immediate"){
+      const award=Array(n).fill(0);award[winningSide]=5;
+      const x=E.settleScores(finish,o.scores,award);
+      return utility(x.scores,x.winners);
+    }
+    counts[winningSide]++;
+    let total=0,weight=0;
+    function walk(k,p){
+      if(!k){
+        // In bonus mode, an observed provisional best trump can be superseded.
+        // For future tricks consider both retained and potential other awards.
+        const candidates=mode==="trick-bonus"?(left?[-1,...counts.flatMap((v,i)=>v?[i]:[])]:[bonusSide]):[-1];
+        for(const b of candidates){
+          if(b>=0&&!counts[b])continue;
+          const a=E.handAwards(mode,counts,b<0?null:b,o.options.doubleSweep),x=E.settleScores(finish,o.scores,a);
+          const w=p*((b===bonusSide&&left)?2:1);total+=w*utility(x.scores,x.winners);weight+=w;
+        }return;
+      }
+      for(let i=0;i<n;i++){counts[i]++;walk(k-1,p/n);counts[i]--;}
+    }
+    walk(left,1);
+    return weight?total/weight:0;
   }
   function chooseRob(o,level){
     const ranked=o.hand.map(c=>({c,v:cardValue(c,o)})).sort((a,b)=>a.v-b.v||E.deck.indexOf(a.c)-E.deck.indexOf(b.c));
@@ -104,6 +134,18 @@ function policyModule(E){
     if(partnerAlready&&win.seat===o.seat)score-=.8;
     if(ourWin&&win.seat===o.seat&&isTrump(c,o))score+=bonusValue(c,o)*(1-risk)*.45;
     if(!ourWin&&isTrump(c,o))score-=bonusValue(c,o)*.6;
+    if(level==="expert"&&(o.tricks.length>=3||Math.max(...o.scores)>=35)){
+      const completed=[...o.tricks,{winner:win.seat,plays}];
+      const provisional=E.highestTrump(completed,o.trump,o.teams);
+      const winningSide=side(win.seat,o);
+      let expected=endgameValue(o,winningSide,provisional?.side??-1);
+      if(ourWin&&risk&&opponents.length){
+        const opposingSides=[...new Set(opponents.map(s=>side(s,o)))];
+        const loss=opposingSides.reduce((sum,s)=>sum+endgameValue(o,s,provisional?.side??-1),0)/opposingSides.length;
+        expected=expected*(1-risk)+loss*risk;
+      }
+      score+=expected*.65;
+    }
     if(!o.current.length){
       if(!isTrump(c,o))score+=.6;
       if(level==="expert"&&isTrump(c,o)&&strength(c,o)===0&&opponents.length>0)score+=1.6;

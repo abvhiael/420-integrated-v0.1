@@ -34681,11 +34681,13 @@
     "closureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json"
   },
   "catastropheJackQualification": {
-    "status": "qualified-pending-merge; native artwork and art-only calibration",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "409f33986accdf8ee0258b5e363acf6925fe2ed2",
     "calibrationRef": "qualification/abl-gfx05-05/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
     "projectionExceptions": 42,
-    "independentReadback": "qualification/abl-gfx05-05/independent-readback.json"
+    "independentReadback": "qualification/abl-gfx05-05/independent-readback.json",
+    "mergeCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
+    "closureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
   }
 }

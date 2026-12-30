@@ -39,7 +39,9 @@
     "gfx05JackCalibration": "qualification/abl-gfx05-05/final-anchor-calibration.json",
     "gfx05JackConsolidatedReview": "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
     "gfx05JackIndependentReadback": "qualification/abl-gfx05-05/independent-readback.json",
-    "gfx05JackStatus": "qualified-pending-merge"
+    "gfx05JackStatus": "closed",
+    "gfx05JackMergeCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
+    "gfx05JackClosureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -27537,7 +27539,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 198,
-        "notes": "72 canonical neutral age sprites; 126 of 504 additional non-neutral native combinations qualified pending integration of Jack; no runtime approval."
+        "notes": "72 canonical neutral age sprites; 126 of 504 additional non-neutral native combinations qualified and integrated across three characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",

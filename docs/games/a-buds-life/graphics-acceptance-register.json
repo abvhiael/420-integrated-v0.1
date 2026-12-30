@@ -1479,7 +1479,7 @@
         {
           "id": "GFX-05.05",
           "title": "Catastrophe Jack — 42 additional standard poses",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "predecessor": "GFX-05.04",
           "predecessorClosureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json",
           "qualifiedSourceCommit": "409f33986accdf8ee0258b5e363acf6925fe2ed2",
@@ -1499,22 +1499,28 @@
             "qualification/abl-gfx05-05/final-native-qualification.json",
             "qualification/abl-gfx05-05/final-anchor-calibration.json",
             "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
-            "qualification/abl-gfx05-05/independent-readback.json"
+            "qualification/abl-gfx05-05/independent-readback.json",
+            "qualification/abl-gfx05-05/merge-and-closure.json"
           ],
           "nativeArtworkQualified": true,
           "artScaleQualified": true,
           "interactionAnchorsQualifiedArtOnly": true,
           "acceptedProjectionExceptions": 42,
-          "openIssues": []
+          "openIssues": [],
+          "closedAt": "2026-12-29",
+          "pullRequest": 1911,
+          "mergeCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
+          "closureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
         },
         {
           "id": "GFX-05.06",
           "title": "Prickly Pete — 42 additional standard poses",
-          "status": "planned-blocked-by-predecessor",
+          "status": "planned-ready",
           "predecessor": "GFX-05.05",
           "deliverableRefs": [],
           "evidenceRefs": [],
-          "openIssues": []
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
         }
       ]
     },
@@ -5392,7 +5398,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–04 closed; GFX-05.05 qualified pending merge; GFX-05.06 blocked until predecessor closes. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–05 closed; GFX-05.06 Prickly Pete ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -5412,7 +5418,7 @@
     "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 5,
+    "revision": 6,
     "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
     "history": [
       {
@@ -5458,6 +5464,15 @@
         "evidenceRefs": [
           "qualification/abl-gfx05-05/final-native-qualification.json",
           "qualification/abl-gfx05-05/final-anchor-calibration.json",
+          "qualification/abl-gfx05-05/independent-readback.json"
+        ]
+      },
+      {
+        "revision": 6,
+        "sourceCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
+        "disposition": "GFX-05.05 PR #1911 merged and independently verified. 55 artwork records matched; 126 of 504 expressive poses completed. GFX-05.06 ready.",
+        "evidenceRefs": [
+          "qualification/abl-gfx05-05/merge-and-closure.json",
           "qualification/abl-gfx05-05/independent-readback.json"
         ]
       }

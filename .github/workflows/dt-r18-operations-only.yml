@@ -69,15 +69,9 @@ jobs:
           d="$RUNNER_TEMP/dt18-live"; mkdir -p "$d"
           test "$(git rev-parse HEAD)" = "68a81305be32ac42761172487708154f0e359a1c"
           git rev-parse HEAD > "$d/source.txt"
-          go test ./media/livestream -run '^TestDT18BroadcastEnduranceAndReconnect -count=1 -v 2>&1 | tee "$d/storage.log"
+          go test ./media/livestream -run '^TestDT18BroadcastEnduranceAndReconnect$' -count=1 -v 2>&1 | tee "$d/live.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dt18-live-endurance
-          path: ${{ runner.temp }}/dt18-live
- -count=1 -v 2>&1 | tee "$d/storage.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt18-live-budget
           path: ${{ runner.temp }}/dt18-live

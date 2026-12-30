@@ -1,0 +1,71 @@
+{
+  "schema": "doobtube-dt-r11-evidence-v1",
+  "milestone": "DT-R11",
+  "base": "c5d8ea8f9fa3997fa953772d3986602806be58da",
+  "qualified_source": "688b03e1b792c10d47cc65492a9c0e52659c8a6d",
+  "owner_and_relay_source": "8f511cf965abfa06a6acbadd0b919204008420da",
+  "recheck_difference": [
+    ".github/workflows/dt-r11-broadcast-only.yml",
+    "doobtube/tests/test_dt_r11_browser.py",
+    "dt-r11-broadcast.request"
+  ],
+  "verified": {
+    "original_zip_count": 4,
+    "sha256": true,
+    "zip_crc": true,
+    "git_blob": true
+  },
+  "artifacts": [
+    {
+      "name": "dt-r11-application-52685086466.zip",
+      "artifact": 18214220080,
+      "run": 52685086466,
+      "job": 163048180972,
+      "result": "PASS",
+      "source": "8f511cf965abfa06a6acbadd0b919204008420da",
+      "sha256": "1af704c41dd33e854877fa728acf2669f4f937210737c02f8f1149873a36dffc",
+      "git_blob": "26afb419a549967e14dcf5902507bb735685ebee"
+    },
+    {
+      "name": "dt-r11-owner-52685086466.zip",
+      "artifact": 18212789865,
+      "run": 52685086466,
+      "job": 163048180569,
+      "result": "PASS",
+      "source": "8f511cf965abfa06a6acbadd0b919204008420da",
+      "sha256": "a6e01d6af2653be7bc347e6829b278c9951004471b18c2506f43d53b2c188a4a",
+      "git_blob": "b3f6bea6ff82ca283afd37146900b2b00ad9d3fb"
+    },
+    {
+      "name": "dt-r11-browser-failed-52685086466.zip",
+      "artifact": 18213014100,
+      "run": 52685086466,
+      "job": 163048180958,
+      "result": "FAIL",
+      "source": "8f511cf965abfa06a6acbadd0b919204008420da",
+      "sha256": "3d6310b2027d76cac19614dfd94ce1f5d7b0ee4f06208fd06fd9918a541aef4c",
+      "git_blob": "04a4eaf717686fa66b188d9176445669f1080eba"
+    },
+    {
+      "name": "dt-r11-browser-chrome-52685440690.zip",
+      "artifact": 18214215788,
+      "run": 52685440690,
+      "job": 163049308156,
+      "result": "PASS",
+      "source": "688b03e1b792c10d47cc65492a9c0e52659c8a6d",
+      "sha256": "3c5742c06c6e5d389b237a92d30618b62b0f423709fd3070503a1e58572b8bb0",
+      "git_blob": "bf831d37f5580e4405ab8861e2e7ff8cd315bc8c"
+    }
+  ],
+  "qualification": {
+    "owner": "actual local Anvil MediaStreamRegistry420, actual ClamAV test signature database, immutable isolated FFmpeg normalization, owner API lifecycle and capacity",
+    "relay": "two Python tests, Node validation, Go authenticated gateway route",
+    "browser": "actual full Chrome 390x844 viewer MP4 playback, live discovery and removal; camera and microphone WebM capture from browser synthetic devices, ffprobe verification",
+    "initial_browser_failure": "bundled Chromium timed out awaiting MP4 metadata; full Chrome codec-capable fixture passed. No implementation source change; passing backend retained."
+  },
+  "limitations": [
+    "No production endpoint or live chain evidence.",
+    "webm-clip-v1 delayed segmented capture only, not continuous low-latency streaming.",
+    "No supported external encoder provider or archive adoption."
+  ]
+}

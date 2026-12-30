@@ -1,0 +1,335 @@
+{
+  "milestone": "GFX-05.10",
+  "status": "source-reconciled; visual and final qualification pending",
+  "baseCommit": "08efd520ecd6bc389f83efeb895f7e2132ed6e99",
+  "sourceCount": 48,
+  "expressiveCount": 42,
+  "alternateNeutralCount": 6,
+  "canonicalNeutralsRetained": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-neutral.png",
+      "sha": "a88c1b8c34cdd304fdf151b2817360ce7e6ad4d6",
+      "bytes": 226286
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-neutral.png",
+      "sha": "5f3d09ef215226579dd18e14cd0e3ed6bbc6503c",
+      "bytes": 188010
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-neutral.png",
+      "sha": "8d317d85461d2d873db1431b56a86f3e2d686243",
+      "bytes": 267148
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-neutral.png",
+      "sha": "5ecb9b5b882f54e25e10ff77475b8863aa715363",
+      "bytes": 245945
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-neutral.png",
+      "sha": "73646469320b5da7e16fd86b792b657bd52b746f",
+      "bytes": 250585
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-neutral.png",
+      "sha": "ea88bb87a267e3c9bcccaf80cf500510ef876a5c",
+      "bytes": 276054
+    }
+  ],
+  "moves": [
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-affectionate.png",
+      "sha": "a4a8b6395dd6373697aef01912db18a848b304a7",
+      "bytes": 384327
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-celebrating.png",
+      "sha": "c9cd7ad55792e895faf10458c09a8f675e4b3098",
+      "bytes": 410558
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-contemplating.png",
+      "sha": "6051db29c368e73d22db9995a32a322bf0379c3f",
+      "bytes": 366813
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-disappointed.png",
+      "sha": "28cc137397bac44736757ab7eed37c68bc15f86a",
+      "bytes": 324841
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-flowering-neutral-standing.png",
+      "sha": "7f79b319fb504e054213f5f077e3e380e970d7b5",
+      "bytes": 365449
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-relaxing.png",
+      "sha": "ca8694dc87305843b33c26d0d99c1a4088983286",
+      "bytes": 413221
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-surprised.png",
+      "sha": "730ce4fffd51d0ad30e848df5e632d72e8accc71",
+      "bytes": 380383
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-flowering-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-working.png",
+      "sha": "fabf4f871ed9fe759f4be7e64f42c8e02bc6864a",
+      "bytes": 397076
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-affectionate.png",
+      "sha": "0f58e491a03ad5aa24075d329ea3c474db7aaa05",
+      "bytes": 460568
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-celebrating.png",
+      "sha": "0b4f43d38cbb04813ebac6600b20c0ca0e5acb9a",
+      "bytes": 475257
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-contemplating.png",
+      "sha": "fc08066b8577936fe91831048e540f668f990272",
+      "bytes": 399335
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-disappointed.png",
+      "sha": "37116609d0a48873a03c66f7636db21510b7af11",
+      "bytes": 358589
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-harvest-neutral-standing.png",
+      "sha": "bb73fb409d557ff09c132fb081857e946bd1dca6",
+      "bytes": 406693
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-relaxing.png",
+      "sha": "36a2f832b5ab255e9ba67c0f412875c38964140e",
+      "bytes": 461950
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-surprised.png",
+      "sha": "e3f9ea6f62c61e67247f8abfc08b5b7d1d817def",
+      "bytes": 410083
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-harvest-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-working.png",
+      "sha": "5d9797f876795071819c626c7bed9f6dab895c40",
+      "bytes": 506985
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-affectionate.png",
+      "sha": "6f9706c70af7d24e246285f50978d08e52ff478b",
+      "bytes": 2094576
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
+      "sha": "9d7cf528cce79f5c51b0162c1345f0805dab1925",
+      "bytes": 2454991
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-contemplating.png",
+      "sha": "e2d6f3b2bd0668fb4111eae4dc2af03df37e679f",
+      "bytes": 1918008
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-disappointed.png",
+      "sha": "c852516ad1efe38e2fb341efdd01b158291066a3",
+      "bytes": 2040656
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-ripening-neutral-standing.png",
+      "sha": "4e018772e025a44a8db63b955399bde70fe942f1",
+      "bytes": 2334035
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-relaxing.png",
+      "sha": "bc64cc6297220edfbda8502a02d5bb8c9fe3b4a1",
+      "bytes": 2100506
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-surprised.png",
+      "sha": "fc7932f0e040c2248c4c9e419f14ba5e1081ca58",
+      "bytes": 2302517
+    },
+    {
+      "source": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/prairie-dawn-ripening-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-working.png",
+      "sha": "245f040851f38b9f8b00c708d818e5880262dc4a",
+      "bytes": 2422900
+    },
+    {
+      "source": "prairie-dawn-germination-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-affectionate.png",
+      "sha": "e51f7fb76e79c4dd54b38a107ceb3309cf493cdb",
+      "bytes": 1861068
+    },
+    {
+      "source": "prairie-dawn-germination-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-celebrating.png",
+      "sha": "ecc586b1673a8d0086d2c5778ec5c0c8f20af6b9",
+      "bytes": 2141996
+    },
+    {
+      "source": "prairie-dawn-germination-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-contemplating.png",
+      "sha": "a40203ab223779f17544c741f263809984a312cc",
+      "bytes": 1902139
+    },
+    {
+      "source": "prairie-dawn-germination-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-disappointed.png",
+      "sha": "e4a4a6ff2d10d71145b881bdbe84c0a9197e5c61",
+      "bytes": 1914351
+    },
+    {
+      "source": "prairie-dawn-germination-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-germination-neutral-standing.png",
+      "sha": "0d2fbe42577195dfb5591904f63692074ce05768",
+      "bytes": 1794592
+    },
+    {
+      "source": "prairie-dawn-germination-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-relaxing.png",
+      "sha": "8eba2179e792eb16a3d5a6fbffff55f8f90841f4",
+      "bytes": 2046765
+    },
+    {
+      "source": "prairie-dawn-germination-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-surprised.png",
+      "sha": "4ab4653358894b502b019c36c0bb9259d87974ce",
+      "bytes": 2162719
+    },
+    {
+      "source": "prairie-dawn-germination-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-working.png",
+      "sha": "149d4870329245bfa4fe6cc846357d67b20cadac",
+      "bytes": 2063469
+    },
+    {
+      "source": "prairie-dawn-taking-root-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-affectionate.png",
+      "sha": "9f847d2e9cdcb9472e6fdd5acfdff4d05e35bf28",
+      "bytes": 312319
+    },
+    {
+      "source": "prairie-dawn-taking-root-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-celebrating.png",
+      "sha": "6d48bc80b10d8c2eca7316bdcf2091b7c27263c6",
+      "bytes": 310325
+    },
+    {
+      "source": "prairie-dawn-taking-root-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-contemplating.png",
+      "sha": "596e2a851e1d6ead26d53967f9721cad2acc1ace",
+      "bytes": 276608
+    },
+    {
+      "source": "prairie-dawn-taking-root-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-disappointed.png",
+      "sha": "48163cd35d8592d66cb058ec20d43bde8eb5d1ef",
+      "bytes": 250821
+    },
+    {
+      "source": "prairie-dawn-taking-root-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-taking-root-neutral-standing.png",
+      "sha": "104d2dda227d66f06c78571400cfa7f435f84c96",
+      "bytes": 263594
+    },
+    {
+      "source": "prairie-dawn-taking-root-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-relaxing.png",
+      "sha": "2df609fd1b27084aeaaf772811a0c90ac633d4a0",
+      "bytes": 340508
+    },
+    {
+      "source": "prairie-dawn-taking-root-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-surprised.png",
+      "sha": "9316aba6a2868ac91fc295cbe720853d2b4db321",
+      "bytes": 320402
+    },
+    {
+      "source": "prairie-dawn-taking-root-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-working.png",
+      "sha": "87f130e58f7626e5a99338909073a5b4c6cc1ffd",
+      "bytes": 314295
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-affectionate.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-affectionate.png",
+      "sha": "ff7e2ccb4407be7bb083fb258c0b9c1fa19baed0",
+      "bytes": 1986536
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-celebrating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
+      "sha": "483a881ed9d3cb78bbb4dfe4ed89c1fb9ef12b9e",
+      "bytes": 2218151
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-contemplating.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-contemplating.png",
+      "sha": "8a4886f17e05e3be8dcf3b4530dadf77df424f5e",
+      "bytes": 2207502
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-disappointed.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-disappointed.png",
+      "sha": "594cdd6aac97fa1ae73a3f53aa87cb837c2c5a27",
+      "bytes": 1894696
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-neutral-standing.png",
+      "destination": "qualification/abl-gfx05-10/source-alternates/prairie-dawn-vegetative-growth-neutral-standing.png",
+      "sha": "a92dbc6f917bd3e3e8dc654f85a9a0b2eabff6cf",
+      "bytes": 2096061
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-relaxing.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-relaxing.png",
+      "sha": "9f4f2ee308a7f3490544b57f0024609fcd85adf3",
+      "bytes": 1930457
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-surprised.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-surprised.png",
+      "sha": "9981d376a8a7109185bdc3c6ffdeadcb9e78c49b",
+      "bytes": 2428957
+    },
+    {
+      "source": "prairie-dawn-vegetative-growth-working.png",
+      "destination": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-working.png",
+      "sha": "0686f9f85aca75b96f1ffff6d5703103f5c30009",
+      "bytes": 2217388
+    }
+  ],
+  "notes": [
+    "All uploaded blobs match local stage archives; original bytes retained.",
+    "Twenty-one expressive source PNGs have nonzero alpha at canvas edges (Germination, Vegetative Growth, Ripening); normalization and visual review remain outstanding.",
+    "Prior visual holds remain open; no runtime approval or formal milestone closure."
+  ]
+}

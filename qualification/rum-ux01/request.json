@@ -1,0 +1,8 @@
+{
+  "candidate": "e96ab3d2a1b74f2b25b4f8ec95a820137c43046b",
+  "scope": "Diagnose and verify all 54 card faces; cache-versioned retry; Return to Games; preserve previous qualified package and continuous hand; targeted live verification",
+  "retainedPackage": 18210197559,
+  "artworkChanged": false,
+  "fullRebuild": false,
+  "multiplayer": false
+}

@@ -67,9 +67,9 @@ func (e *IsolatedExecutor) GenerateDerivatives(parent context.Context, source st
    expected=math.Min(duration,10)
    args=append(args,"-t",strconv.FormatFloat(expected,'f',6,64),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-b:v","800k","-movflags","+faststart","-f","mp4","/output")
   }else{
-   args=append(args,"-ss",strconv.FormatFloat(duration/2,'f',6,64),"-frames:v","1","-c:v","mjpeg","-q:v","3","-f","image2","-update","1","/output")
+   args=append(args,"-ss",strconv.FormatFloat(duration/2,'f',6,64),"-frames:v","1","-c:v","mjpeg","-threads","1","-pix_fmt","yuvj420p","-q:v","3","-f","mjpeg","/output")
   }
-  if x=e.container(ctx,"ffmpeg",source,out,args,io.Discard);x!=nil{return DerivativeSet{},x}
+  if x=e.container(ctx,"ffmpeg",source,out,args,io.Discard);x!=nil{return DerivativeSet{},fmt.Errorf("%s encoding: %w",spec.kind,x)}
   sum,n,x:=hashArtifact(ctx,out,e.cfg.MaxOutputBytes);if x!=nil{return DerivativeSet{},x}
   if x=e.scan(ctx,out,sum,n);x!=nil{return DerivativeSet{},x}
   actual:=0.0

@@ -3,7 +3,7 @@ import {SessionClient,validateSession,AUTH_ORIGIN} from '../core/auth.js';
 import {MediaService} from '../core/service.js';
 const network={chainId:420,network:'testnet'},account='0x'+'a'.repeat(40),subject='23456789-1234-4234-8234-123456789abc';
 const session={account:subject,wallet:account,walletVerified:true,financialAuthority:false,...network,expiresAt:Math.floor(Date.now()/1000)+600};
-function response(data){return {ok:true,headers:{get:()=> 'application/json'},text:async()=>JSON.stringify(data)};}
+function response(data){return new Response(JSON.stringify(data),{headers:{'content-type':'application/json'}});}
 test('account and wallet authority cannot be conflated',()=>{
  assert.equal(validateSession(session,network).wallet,account);
  for(const x of [{financialAuthority:true},{chainId:421},{network:'mainnet'},{account:'foreign'},{expiresAt:1},{walletVerified:false}])assert.throws(()=>validateSession({...session,...x},network));

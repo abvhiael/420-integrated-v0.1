@@ -1,3 +1,4 @@
+import {boundedJSON} from './bounded-json.js';
 function baseURL(value,label){
   if(!value)throw Error(label+' URL unresolved');
   const u=new URL(value,globalThis.location?.href);
@@ -8,10 +9,8 @@ function baseURL(value,label){
 }
 function bounded(value,max=512){const s=String(value??'').trim();if(s.length>max)throw Error('input too long');return s;}
 async function json(response,label){
-  const text=await response.text();
-  if(text.length>2*1024*1024)throw Error(label+' response too large');
-  let body;try{body=JSON.parse(text);}catch{throw Error('invalid '+label+' JSON');}
-  if(!response.ok){const e=Error(body?.error?.message||label+' '+response.status);e.code=body?.error?.code||'UNAVAILABLE';e.status=response.status;throw e;}
+  const body=await boundedJSON(response,2*1024*1024,label);
+  if(!response.ok){const e=Error(label+' request unavailable ('+response.status+')');e.code=typeof body?.error?.code==='string'&&/^[A-Z0-9_]{1,64}$/.test(body.error.code)?body.error.code:'UNAVAILABLE';e.status=response.status;throw e;}
   if(body?.version&&body.version!=='v1')throw Error(label+' API version mismatch');
   return Object.prototype.hasOwnProperty.call(body||{},'data')?body.data:body;
 }

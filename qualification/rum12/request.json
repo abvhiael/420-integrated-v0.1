@@ -1,11 +1,8 @@
 {
-  "candidate": "b3600948f6baa41262195d60c5850cff9e659cba",
-  "scope": "Recover initial source-preflight-only failure; isolated RUM-12 activation and only outstanding local match qualification on exact UX01 deployment",
-  "priorRun": 52686164164,
-  "retainedRUM10": "b93da12a181e3720c35145ee6a97eeedec320a54",
-  "retainedUX01": "19c8aff7155bf509ee302ca6b965e7e76c572d95",
-  "productionDatabase": false,
-  "renderDeploy": false,
-  "pagesDeploy": false,
-  "productionMultiplayer": false
+  "candidate": "5fc1659e04eae7b2ef5a2d2dd8a47d9c307eed17",
+  "scope": "Static live lock only; retain successful isolated production gates and preceding completed match assertions",
+  "priorRun": 52686465270,
+  "priorArchive": "20048107e857c49f01f0b709c8cb135987e63978",
+  "productionMutations": false,
+  "rerunMatches": false
 }

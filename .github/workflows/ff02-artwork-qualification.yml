@@ -13,9 +13,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      FF02_EVIDENCE: ${{ runner.temp }}/ff02
       FF02_SOURCE: 3cce6d91925801b29803e6557e35fd312446b752
     steps:
+      - name: Initialize evidence directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/ff02"
+          echo "FF02_EVIDENCE=$RUNNER_TEMP/ff02" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: 3cce6d91925801b29803e6557e35fd312446b752

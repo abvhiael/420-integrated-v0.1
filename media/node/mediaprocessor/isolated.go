@@ -214,7 +214,9 @@ func (e *IsolatedExecutor) RunVerified(ctx context.Context,binary string,args []
  source,size,err:=hashArtifact(ctx,in,e.cfg.MaxInputBytes);if err!=nil{return zero,err}
  if err=e.scan(ctx,in,source,size);err!=nil{return zero,err}
  if current,_,err:=hashArtifact(ctx,in,e.cfg.MaxInputBytes);err!=nil||current!=source{return zero,ErrUnsafeArtifact}
- _,duration,err:=e.probe(ctx,in);if err!=nil{return zero,err}
+ input,duration,err:=e.probe(ctx,in);if err!=nil{return zero,err}
+ sourceAudio:=false
+ for _,s:=range input.Streams{if s.Type=="audio"{sourceAudio=true}}
  _,argv,err:=command(p,"/input","/output");if err!=nil{return zero,err}
  safe:=[]string{"-nostdin","-hide_banner","-loglevel","error","-xerror","-y","-protocol_whitelist","file","-err_detect","explode","-i","/input",
  "-map","0:v:0","-map","0:a:0?","-sn","-dn","-map_metadata","-1","-map_chapters","-1","-pix_fmt","yuv420p"}
@@ -233,7 +235,13 @@ func (e *IsolatedExecutor) RunVerified(ctx context.Context,binary string,args []
   default:return zero,ErrUnsafeArtifact
   }
  }
- if video!=1||audio>1{return zero,ErrUnsafeArtifact}
+ if video!=1||audio>1||(sourceAudio&&audio!=1){return zero,ErrUnsafeArtifact}
+ format:=result.Format.Name
+ switch p.Container{
+ case "mp4":if !strings.Contains(","+format+",",",mp4,"){return zero,ErrUnsafeArtifact}
+ case "webm","matroska":if !strings.Contains(","+format+",",","+p.Container+","){return zero,ErrUnsafeArtifact}
+ case "mpegts":if format!="mpegts"{return zero,ErrUnsafeArtifact}
+ }
  if current,_,err:=hashArtifact(ctx,out,e.cfg.MaxOutputBytes);err!=nil||current!=digest{return zero,ErrUnsafeArtifact}
  // This is local processing evidence, not a canonical Storage or Rights receipt.
  // The sink and chain verifier retain their existing authority.

@@ -25,7 +25,7 @@ func(s *dt09Scanner)Scan(_ context.Context,i security.Inspection)(security.ScanR
 func dt09Config(root,image,user string)IsolatedConfig{return IsolatedConfig{Root:root,Image:image,User:user,CPUs:1,Pids:64,MemoryBytes:512<<20,TempBytes:16<<20,MaxInputBytes:16<<20,MaxOutputBytes:16<<20,MaxMediaSeconds:30}}
 
 func TestDT09IsolatedPolicyAndQuarantineBeforeParser(t *testing.T){
- root:=t.TempDir();scanner:=&dt09Scanner{reject:true};cfg:=dt09Config(root,"sha256:"+strings.Repeat("a",64),"65532:65532")
+ root:=t.TempDir();if err:=os.Chmod(root,0700);err!=nil{t.Fatal(err)};scanner:=&dt09Scanner{reject:true};cfg:=dt09Config(root,"sha256:"+strings.Repeat("a",64),"65532:65532")
  e,err:=NewIsolatedExecutor(cfg,scanner);if err!=nil{t.Fatal(err)}
  e.run=func(context.Context,string,[]string,io.Writer,io.Writer)error{t.Fatal("quarantined source reached codec");return nil}
  in,out:=filepath.Join(root,"in"),filepath.Join(root,"out")
@@ -37,7 +37,7 @@ func TestDT09IsolatedPolicyAndQuarantineBeforeParser(t *testing.T){
  p.Container="webm";if isolatedProfile(p){t.Fatal("H264/AAC webm accepted")}
 }
 func TestDT09IsolatedRejectsRemoteAndSymlinkInput(t *testing.T){
- root:=t.TempDir();e,err:=NewIsolatedExecutor(dt09Config(root,"sha256:"+strings.Repeat("b",64),"65532:65532"),&dt09Scanner{});if err!=nil{t.Fatal(err)}
+ root:=t.TempDir();if err:=os.Chmod(root,0700);err!=nil{t.Fatal(err)};e,err:=NewIsolatedExecutor(dt09Config(root,"sha256:"+strings.Repeat("b",64),"65532:65532"),&dt09Scanner{});if err!=nil{t.Fatal(err)}
  if _,err=e.path("https://example.org/a.mp4",false);err==nil{t.Fatal("network input accepted")}
  outside:=filepath.Join(t.TempDir(),"outside");if err=os.WriteFile(outside,[]byte("x"),0600);err!=nil{t.Fatal(err)}
  link:=filepath.Join(root,"link");if err=os.Symlink(outside,link);err!=nil{t.Fatal(err)}
@@ -47,7 +47,7 @@ func TestDT09IsolatedRejectsRemoteAndSymlinkInput(t *testing.T){
 func TestDT09ActualIsolatedCodecs(t *testing.T){
  image:=os.Getenv("DT09_CODEC_IMAGE");if image==""{t.Skip("requires a locally built immutable codec image")}
  if os.Getuid()==0||os.Getgid()==0{t.Fatal("qualification requires non-root host user")}
- root:=t.TempDir();source:=filepath.Join(root,"source.mp4")
+ root:=t.TempDir();if err:=os.Chmod(root,0700);err!=nil{t.Fatal(err)};source:=filepath.Join(root,"source.mp4")
  cmd:=exec.Command("ffmpeg","-nostdin","-hide_banner","-loglevel","error","-f","lavfi","-i","color=c=green:s=160x120:r=10","-f","lavfi","-i","sine=frequency=440:sample_rate=44100","-t","1","-c:v","libx264","-c:a","aac","-pix_fmt","yuv420p","-y",source)
  if output,err:=cmd.CombinedOutput();err!=nil{t.Fatalf("fixture encode: %v %s",err,output)}
  if err:=os.Chmod(source,0600);err!=nil{t.Fatal(err)}

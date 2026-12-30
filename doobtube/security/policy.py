@@ -62,6 +62,25 @@ class AbuseGuard:
                 raise SecurityDenied("rate limited")
             self._windows[key]=(start,used+1)
 
+class SharedAbuseGuard:
+    """Database-backed default for application-local operations across replicas."""
+    def __init__(self, store, policies: Mapping[str, AbusePolicy] | None = None, *, now: Callable[[], datetime]):
+        self.store = store
+        self.policies = dict(DEFAULT_POLICIES if policies is None else policies)
+        self.now = now
+        if any(not isinstance(name,str) or not name or len(name)>52 or policy.window_seconds>3600 for name,policy in self.policies.items()):
+            raise ValueError("bounded shared abuse policy required")
+
+    def require(self, actor: str, operation: str) -> None:
+        actor = str(actor or "").strip().lower()
+        if not actor or len(actor)>160:
+            raise SecurityDenied("actor required for abuse control")
+        policy = self.policies.get(operation)
+        if policy is None:
+            raise SecurityDenied("operation has no abuse policy")
+        if not self.store.consume_relay_budget(actor, "application."+operation, self.now(), policy.limit, min(100000, policy.limit*100), policy.window_seconds):
+            raise SecurityDenied("rate limited")
+
 SECRET_FIELD=re.compile(r"(private.?key|seed.?phrase|mnemonic|password|raw.?secret|authorization.?token|api.?key|stream.?key)",re.I)
 BEARER=re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]+")
 SECRET_REF=re.compile(r"(?i)\b(secret|vault|keyring)://[^\s'\"<>]+")

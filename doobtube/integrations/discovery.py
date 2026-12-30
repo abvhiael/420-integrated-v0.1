@@ -78,7 +78,7 @@ class Discovery:
                 with tempfile.TemporaryDirectory() as td:
                     paths=[Path(td)/n for n in ("public.pem","signature","message")]
                     for p,b in zip(paths,(key,signature,DOMAIN+payload)): p.write_bytes(b)
-                    verified=subprocess.run(["openssl","dgst","-sha256","-verify",str(paths[0]),"-signature",str(paths[1]),str(paths[2])],capture_output=True,timeout=remaining(3),check=False)
+                    verified=subprocess.run(["/usr/bin/openssl","dgst","-sha256","-verify",str(paths[0]),"-signature",str(paths[1]),str(paths[2])],capture_output=True,timeout=remaining(3),check=False)
                     if verified.returncode: raise NativeError("DISCOVERY_SIGNATURE_INVALID")
                 remaining(3)
                 value=strict_json(payload)

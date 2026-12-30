@@ -7,6 +7,7 @@ from doobtube.api.schema import SCHEMA_VERSION, TABLES, statements
 from doobtube.api.jobs import Worker, ExternalHandler
 from doobtube.api.backup import export_snapshot,restore_snapshot
 from doobtube.api.types import rfc3339
+from doobtube.security import SharedAbuseGuard, AbusePolicy
 
 def now():return datetime.now(timezone.utc)
 def enqueue(s,name,attempts=3):
@@ -50,6 +51,18 @@ class Shared:
             results=list(pool.map(lambda i:(a if i%2 else b).handle(r),range(16)))
         self.assertTrue(all(x.status==202 and x.body==results[0].body for x in results))
         self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM jobs").fetchone()["n"],1)
+    def test_shared_application_abuse_and_idempotency(self):
+        policies={"preferences.write":AbusePolicy(2,3600)}
+        a=Backend(RuntimeConfig(420,"testnet","unused"),store=self.s,abuse_guard=SharedAbuseGuard(self.s,policies,now=now))
+        b=Backend(RuntimeConfig(420,"testnet","unused"),store=self.other,abuse_guard=SharedAbuseGuard(self.other,policies,now=now))
+        auth=AuthContext("0xabc",420,"testnet",frozenset({"doobtube.preferences"}))
+        def req(key):return Request("PUT","/v1/preferences",{},{"Idempotency-Key":key},{"autoplay":True},auth)
+        self.assertEqual(a.handle(req("one")).status,200)
+        self.assertEqual(b.handle(req("one")).status,200)
+        self.assertEqual(b.handle(req("two")).status,200)
+        self.assertEqual(a.handle(req("three")).status,429)
+        self.assertEqual(b.handle(req("one")).status,200)
+        self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM idempotency").fetchone()["n"],2)
     def test_local_handler_rollback_and_dead_letter(self):
         enqueue(self.s,"local",1)
         def fail(payload):

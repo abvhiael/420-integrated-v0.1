@@ -144,15 +144,18 @@ class Shared:
         self.s.confirm_effect(j,now(),{"effect_key":key,"confirmed":True})
         self.assertEqual(row(self.s,"one")["state"],"DONE")
     def test_shared_relay_abuse_ledger(self):
-        from datetime import datetime,timezone
-        now=datetime.now(timezone.utc)
-        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
-        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
-        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
-        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
-        self.assertFalse(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
-        for _ in range(4):self.assertTrue(self.s.consume_relay_budget("wallet-b","test.owner",now,4,8,60))
-        self.assertFalse(self.s.consume_relay_budget("wallet-c","test.owner",now,4,8,60))
+        stamp=now()
+        def attempt(i):
+            return (self.s if i%2==0 else self.other).consume_relay_budget("wallet-a","test.owner",stamp,4,8,3600)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            self.assertEqual(sum(pool.map(attempt,range(24))),4)
+        self.assertFalse(self.other.consume_relay_budget("wallet-a","test.owner",stamp,4,8,3600))
+        for _ in range(4):self.assertTrue(self.other.consume_relay_budget("wallet-b","test.owner",stamp,4,8,3600))
+        self.assertFalse(self.s.consume_relay_budget("wallet-c","test.owner",stamp,4,8,3600))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.other",stamp,4,8,3600))
+        rows=self.other.db.execute("SELECT bucket,used FROM relay_abuse_windows WHERE scope=?",("test.owner",)).fetchall()
+        self.assertEqual(sorted(row["used"] for row in rows),[4,4,8])
+        self.assertTrue(all(row["bucket"]=="global" or len(row["bucket"])==64 for row in rows))
 
     def test_shared_edge_nonce_ledger(self):
         import hashlib

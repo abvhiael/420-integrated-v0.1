@@ -31053,56 +31053,915 @@
       "stageId": "germination",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "0bf89e7437ff48e5c6f81b071df16cefd2928293",
+      "sha256": "3e3de867846f7f82a9f16be41f0523dda046c5219557ca562fdde7869d241fb4",
+      "width": 432,
+      "height": 576,
+      "byteLength": 254130,
+      "alphaBounds": [
+        61,
+        47,
+        371,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017870027,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            207,
+            126
+          ],
+          [
+            257,
+            105
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            169,
+            207
+          ],
+          [
+            245,
+            320
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 54.231,
+          "neutralTorso": 109.124,
+          "poseTorso": 136.18
+        },
+        "ratios": [
+          0.93371,
+          0.80132
+        ],
+        "secondaryDeviation": 0.14179,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            125.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              125.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              125.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              94,
+              104
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              328,
+              91
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "8d15f60803ac97791f468e90529ca03162f1507b",
+      "sha256": "acd6ad7230fe3fdb63ccb898183faf9b407e9beb464f255d074af13c014d129b",
+      "width": 432,
+      "height": 576,
+      "byteLength": 232930,
+      "alphaBounds": [
+        94,
+        51,
+        338,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017734862,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            258,
+            190
+          ],
+          [
+            289,
+            235
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            165,
+            208
+          ],
+          [
+            214,
+            328
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 54.644,
+          "neutralTorso": 109.124,
+          "poseTorso": 129.619
+        },
+        "ratios": [
+          0.92665,
+          0.84188
+        ],
+        "secondaryDeviation": 0.09147,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            159,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              159,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              159,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              159,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "394cfb849a33510f1e1e751af002060a97b578c9",
+      "sha256": "c6ad890b40aa903781f99f3ec6f715d93ef68d769c5fad9bd32caa68f7b19e70",
+      "width": 432,
+      "height": 576,
+      "byteLength": 245864,
+      "alphaBounds": [
+        72,
+        52,
+        360,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018413351,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            245,
+            181
+          ],
+          [
+            286,
+            214
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            160,
+            219
+          ],
+          [
+            213,
+            328
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 52.631,
+          "neutralTorso": 109.124,
+          "poseTorso": 121.202
+        },
+        "ratios": [
+          0.9621,
+          0.90034
+        ],
+        "secondaryDeviation": 0.06419,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            118,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              118,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              118,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              118,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              262,
+              285
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              331,
+              262
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "c5358cf872f0b8101b7593ffcbf923b9337236d9",
+      "sha256": "026acfa8171b2bf123b947933960a9e451839fd963e8477f691a0cb8e5a90500",
+      "width": 432,
+      "height": 576,
+      "byteLength": 222294,
+      "alphaBounds": [
+        92,
+        47,
+        339,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0014020053,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            230,
+            119
+          ],
+          [
+            297,
+            102
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            215
+          ],
+          [
+            265,
+            310
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 69.123,
+          "neutralTorso": 109.124,
+          "poseTorso": 129.495
+        },
+        "ratios": [
+          0.73255,
+          0.84269
+        ],
+        "secondaryDeviation": 0.15035,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            249,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              249,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              249,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              223,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              275,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "a0dda4535e3b3e2d0e9d49670f75df32548da746",
+      "sha256": "2b20880cf186cd36049ae20fb3c211cdc4e82e73a0db5e19a7c9db50bf1d83e8",
+      "width": 432,
+      "height": 576,
+      "byteLength": 248306,
+      "alphaBounds": [
+        65,
+        50,
+        367,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017918835,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            217,
+            131
+          ],
+          [
+            271,
+            134
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            166,
+            219
+          ],
+          [
+            234,
+            329
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 54.083,
+          "neutralTorso": 109.124,
+          "poseTorso": 129.321
+        },
+        "ratios": [
+          0.93626,
+          0.84382
+        ],
+        "secondaryDeviation": 0.09873,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            231.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              231.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              133.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              330,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              182,
+              247
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              319,
+              231
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "04be1f237ee995ec8140c9668253c9ccbac51fa5",
+      "sha256": "eeac57ade6b7b3ce9ada9f0db4cbc769b16df19ecdd2f0a771de9d7e9db64b94",
+      "width": 432,
+      "height": 576,
+      "byteLength": 224604,
+      "alphaBounds": [
+        91,
+        52,
+        341,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017147676,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            239,
+            132
+          ],
+          [
+            294,
+            119
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            187,
+            222
+          ],
+          [
+            252,
+            318
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 56.515,
+          "neutralTorso": 109.124,
+          "poseTorso": 115.935
+        },
+        "ratios": [
+          0.89597,
+          0.94125
+        ],
+        "secondaryDeviation": 0.05054,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            239.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              239.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              239.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              172.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              306,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "germination",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/germination",
+      "gitBlob": "9616115f5267268a6b15b35cb3c26fd6de25b168",
+      "sha256": "3e6e93569d0a5f95e2a17bbde7f5be065a7c7d5fb05a361807f1d9785bac987e",
+      "width": 432,
+      "height": 576,
+      "byteLength": 245748,
+      "alphaBounds": [
+        37,
+        50,
+        395,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0015260143,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            262,
+            197
+          ],
+          [
+            312,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            183,
+            123
+          ],
+          [
+            246,
+            115
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            189,
+            282
+          ],
+          [
+            261,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            142,
+            216
+          ],
+          [
+            229,
+            315
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 50.636,
+          "poseFace": 63.506,
+          "neutralTorso": 109.124,
+          "poseTorso": 131.795
+        },
+        "ratios": [
+          0.79734,
+          0.82798
+        ],
+        "secondaryDeviation": 0.03842,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            193.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              262,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              207,
+              234
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              359,
+              275
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
@@ -31120,56 +31979,931 @@
       "stageId": "taking-root",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "9c1f5abb752131932718deac38b90ebb94e2462c",
+      "sha256": "9ffcf4188eb02df4dbebf6181f98c69031166e5c6de8085241945ba7ce622737",
+      "width": 432,
+      "height": 576,
+      "byteLength": 267450,
+      "alphaBounds": [
+        54,
+        53,
+        377,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017744093,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            204,
+            121
+          ],
+          [
+            258,
+            103
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            170,
+            207
+          ],
+          [
+            246,
+            320
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 56.921,
+          "neutralTorso": 111.126,
+          "poseTorso": 136.18
+        },
+        "ratios": [
+          0.92713,
+          0.81602
+        ],
+        "secondaryDeviation": 0.11984,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            126.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              126.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              126.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              126.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              96,
+              104
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              328,
+              90
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "0b4df023d422ea6bd1904f0ee399a987bf155f13",
+      "sha256": "5ff1a43a1408f14854a99a0db36ed1618de7805f36c8bb660f7296cc15214bc9",
+      "width": 432,
+      "height": 576,
+      "byteLength": 248838,
+      "alphaBounds": [
+        86,
+        53,
+        345,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018755442,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            268,
+            190
+          ],
+          [
+            296,
+            236
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            169,
+            208
+          ],
+          [
+            217,
+            328
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 53.852,
+          "neutralTorso": 111.126,
+          "poseTorso": 129.244
+        },
+        "ratios": [
+          0.97997,
+          0.85982
+        ],
+        "secondaryDeviation": 0.12261,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            217.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              217.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              217.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              165,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              269.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "420132dd935d256ee66c23e61a0d9588aaa55f07",
+      "sha256": "b4679e6abde6dfd78ee476b42f970576d955cc97a5c74661a9ba8ab3ec2ffd26",
+      "width": 432,
+      "height": 576,
+      "byteLength": 271996,
+      "alphaBounds": [
+        70,
+        57,
+        361,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018079209,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            256,
+            185
+          ],
+          [
+            295,
+            225
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            163,
+            220
+          ],
+          [
+            214,
+            334
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 55.866,
+          "neutralTorso": 111.126,
+          "poseTorso": 124.888
+        },
+        "ratios": [
+          0.94464,
+          0.88981
+        ],
+        "secondaryDeviation": 0.05805,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            213.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              213.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              213.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              127.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              300,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              239,
+              262
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              331,
+              305
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "d46332a6d45721bbf5e960f72246498b8918d5fe",
+      "sha256": "abc8a662333e785ebd88de14ad98db603e958a76c2ae46f11a617c202df71e91",
+      "width": 432,
+      "height": 576,
+      "byteLength": 244603,
+      "alphaBounds": [
+        83,
+        48,
+        348,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0014922657,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            233,
+            119
+          ],
+          [
+            299,
+            104
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            214
+          ],
+          [
+            268,
+            311
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 67.683,
+          "neutralTorso": 111.126,
+          "poseTorso": 133.004
+        },
+        "ratios": [
+          0.77971,
+          0.83551
+        ],
+        "secondaryDeviation": 0.07157,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            248.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              248.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              248.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              219,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              278.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "cacea4b362c38ef07739fe3e7ea2c1164d86d4f7",
+      "sha256": "bcf248c9af60e849d8ee575830dfc25054618905a8212b7d7cc47d99ba57ccae",
+      "width": 432,
+      "height": 576,
+      "byteLength": 262975,
+      "alphaBounds": [
+        57,
+        50,
+        374,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0019334126,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            223,
+            130
+          ],
+          [
+            275,
+            135
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            166,
+            219
+          ],
+          [
+            237,
+            329
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 52.24,
+          "neutralTorso": 111.126,
+          "poseTorso": 130.924
+        },
+        "ratios": [
+          1.01021,
+          0.84879
+        ],
+        "secondaryDeviation": 0.15979,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            236,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              236,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              135.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              336.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              180,
+              247
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              319,
+              230
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "a145a514eabdd00ba796db2c3157011671394db6",
+      "sha256": "d67da100c6c7ce8bd7239d0ac4725c0b28421b2eaaee443683e7270896c404b4",
+      "width": 432,
+      "height": 576,
+      "byteLength": 241223,
+      "alphaBounds": [
+        83,
+        50,
+        348,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0016656337,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            240,
+            132
+          ],
+          [
+            299,
+            118
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            187,
+            222
+          ],
+          [
+            253,
+            318
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 60.638,
+          "neutralTorso": 111.126,
+          "poseTorso": 116.499
+        },
+        "ratios": [
+          0.87029,
+          0.95388
+        ],
+        "secondaryDeviation": 0.09604,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            243,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              174.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              311.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "taking-root",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/taking-root",
+      "gitBlob": "6e18e98196443174d56278c0ff75a5e26f1fa003",
+      "sha256": "0ddbac549fd1abe9bb5afc5d0307e868250d28533fe85303fdcd52936c9e2a76",
+      "width": 432,
+      "height": 576,
+      "byteLength": 269349,
+      "alphaBounds": [
+        30,
+        49,
+        402,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0015659563,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            266,
+            196
+          ],
+          [
+            318,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            185,
+            122
+          ],
+          [
+            249,
+            114
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            190,
+            282
+          ],
+          [
+            265,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            143,
+            216
+          ],
+          [
+            231,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.773,
+          "poseFace": 64.498,
+          "neutralTorso": 111.126,
+          "poseTorso": 133.207
+        },
+        "ratios": [
+          0.81821,
+          0.83424
+        ],
+        "secondaryDeviation": 0.01959,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            196.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              128.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              264,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              207,
+              233
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              363,
+              275
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
@@ -31187,56 +32921,931 @@
       "stageId": "vegetative-growth",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "f60f54648617cbc3ed8bd54a635156a5ef9d6163",
+      "sha256": "ebab736901f113df068467872667db714c390b0b91a02feb15111079a23eda9d",
+      "width": 432,
+      "height": 576,
+      "byteLength": 298684,
+      "alphaBounds": [
+        49,
+        52,
+        383,
+        552
+      ],
+      "scalePerBuddyHeight": 0.001939935,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            205,
+            121
+          ],
+          [
+            261,
+            105
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            171,
+            204
+          ],
+          [
+            248,
+            321
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 58.241,
+          "neutralTorso": 114.56,
+          "poseTorso": 140.064
+        },
+        "ratios": [
+          1.01362,
+          0.81791
+        ],
+        "secondaryDeviation": 0.19308,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            237,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              237,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              237,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              130,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              344,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              96,
+              103
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              329,
+              89
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "6620fe9fe2321e793d8dde82389142ed411b3622",
+      "sha256": "37188ee30fec7e467a61d30a8641c4a250186c5e11da05dc6f9d78e0ebd41e9a",
+      "width": 432,
+      "height": 576,
+      "byteLength": 284396,
+      "alphaBounds": [
+        75,
+        50,
+        357,
+        552
+      ],
+      "scalePerBuddyHeight": 0.002089066,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            273,
+            188
+          ],
+          [
+            303,
+            233
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            170,
+            209
+          ],
+          [
+            221,
+            329
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 54.083,
+          "neutralTorso": 114.56,
+          "poseTorso": 130.388
+        },
+        "ratios": [
+          1.09154,
+          0.87861
+        ],
+        "secondaryDeviation": 0.19507,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            228.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              228.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              172.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              284.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "aadd75fc082a34a0f5bc61866156c02baed89ffa",
+      "sha256": "4e716a7b797c1c082ac8293f5566074d7d726b7a1e707b3546e26cc891192f41",
+      "width": 432,
+      "height": 576,
+      "byteLength": 308457,
+      "alphaBounds": [
+        58,
+        49,
+        374,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0020994997,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            267,
+            182
+          ],
+          [
+            303,
+            222
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            163,
+            217
+          ],
+          [
+            218,
+            335
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 53.814,
+          "neutralTorso": 114.56,
+          "poseTorso": 130.188
+        },
+        "ratios": [
+          1.09699,
+          0.87996
+        ],
+        "secondaryDeviation": 0.19784,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            136,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              136,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              136,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              136,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              240,
+              257
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              346,
+              306
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "1cab893a51b8276484b2f8e2c19a830483ce6db4",
+      "sha256": "6b2eaf771f981cef8fd55e6fb132b6344554d1a73bd5121f5eac2cc4eb5988e0",
+      "width": 432,
+      "height": 576,
+      "byteLength": 275395,
+      "alphaBounds": [
+        73,
+        46,
+        358,
+        552
+      ],
+      "scalePerBuddyHeight": 0.00155695,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            231,
+            116
+          ],
+          [
+            302,
+            101
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            176,
+            213
+          ],
+          [
+            268,
+            312
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 72.567,
+          "neutralTorso": 114.56,
+          "poseTorso": 135.148
+        },
+        "ratios": [
+          0.81351,
+          0.84766
+        ],
+        "secondaryDeviation": 0.04199,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            249.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              249.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              249.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              221.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              278,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "b1398f299d0e85cd1f8f4c31b06bd6e5f2728dd8",
+      "sha256": "a390bd10625495c80749e48f9e5a754f7ade0af129c33fa5ace03c7ae1ea71d4",
+      "width": 432,
+      "height": 576,
+      "byteLength": 289102,
+      "alphaBounds": [
+        51,
+        47,
+        380,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0020488345,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            130
+          ],
+          [
+            284,
+            134
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            167,
+            219
+          ],
+          [
+            238,
+            330
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 55.145,
+          "neutralTorso": 114.56,
+          "poseTorso": 131.765
+        },
+        "ratios": [
+          1.07052,
+          0.86943
+        ],
+        "secondaryDeviation": 0.18784,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            242,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              144,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              340,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              181,
+              244
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              322,
+              230
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "41d8c7c79b159020738d4aae8abc1391c0caa081",
+      "sha256": "5c56ac3ec78adab1cc29d14fa161c678a36155d6fc63c90c0bddb502268aec21",
+      "width": 432,
+      "height": 576,
+      "byteLength": 275338,
+      "alphaBounds": [
+        71,
+        45,
+        361,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018521888,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            245,
+            128
+          ],
+          [
+            305,
+            117
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            181,
+            220
+          ],
+          [
+            256,
+            319
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 61,
+          "neutralTorso": 114.56,
+          "poseTorso": 124.201
+        },
+        "ratios": [
+          0.96777,
+          0.92237
+        ],
+        "secondaryDeviation": 0.04691,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            244.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              244.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              244.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              168,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              321.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "vegetative-growth",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/vegetative-growth",
+      "gitBlob": "0d6518dd59c8746b6e09349d243e4143c135262f",
+      "sha256": "450c364a1a5398f9e854bbb89fa62e3793b77b66763e148c3386d92b97c86325",
+      "width": 432,
+      "height": 576,
+      "byteLength": 301417,
+      "alphaBounds": [
+        21,
+        46,
+        410,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018459979,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            272,
+            197
+          ],
+          [
+            330,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            196,
+            119
+          ],
+          [
+            257,
+            114
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            282
+          ],
+          [
+            271,
+            364
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            147,
+            216
+          ],
+          [
+            236,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 59.034,
+          "poseFace": 61.205,
+          "neutralTorso": 114.56,
+          "poseTorso": 133.869
+        },
+        "ratios": [
+          0.96453,
+          0.85576
+        ],
+        "secondaryDeviation": 0.11277,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            202.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              202.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              202.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              126.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              278,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              220,
+              232
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              370,
+              276
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
@@ -31254,56 +33863,939 @@
       "stageId": "flowering",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "e901875beef29be382d3817ace31a638cdd5b5a6",
+      "sha256": "e9490ffa21d81585f7d82e6385d6fe59b0cc59301b2a9bd5ac1ec3dd594d7fbc",
+      "width": 432,
+      "height": 576,
+      "byteLength": 309995,
+      "alphaBounds": [
+        40,
+        50,
+        392,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018823229,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            211,
+            120
+          ],
+          [
+            267,
+            103
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            174,
+            207
+          ],
+          [
+            255,
+            322
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 58.523,
+          "neutralTorso": 118.089,
+          "poseTorso": 140.663
+        },
+        "ratios": [
+          0.98351,
+          0.83952
+        ],
+        "secondaryDeviation": 0.14641,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            242.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              242.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              135.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              349.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              103,
+              101
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              339,
+              88
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "24a60ae82cafd86580561c37f66c18034872cfab",
+      "sha256": "a4670692da3dd1d153c8bdc516cf62963b766f03769c4d48cba78ccb8f37cca9",
+      "width": 432,
+      "height": 576,
+      "byteLength": 292322,
+      "alphaBounds": [
+        70,
+        52,
+        362,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0022296697,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            281,
+            193
+          ],
+          [
+            310,
+            233
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            175,
+            209
+          ],
+          [
+            228,
+            331
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 49.406,
+          "neutralTorso": 118.089,
+          "poseTorso": 133.015
+        },
+        "ratios": [
+          1.165,
+          0.88779
+        ],
+        "secondaryDeviation": 0.23795,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            240,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              240,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              240,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              182.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              297.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "d7e363b0b64e2316086cc0bf4ce60c3a173cfa74",
+      "sha256": "da1ba2f7db20f820242eac9c4d34152fd14e6fc126cdeb3ad1f9a2c3aaeb722e",
+      "width": 432,
+      "height": 576,
+      "byteLength": 322937,
+      "alphaBounds": [
+        48,
+        51,
+        384,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0019966507,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            269,
+            181
+          ],
+          [
+            307,
+            221
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            164,
+            217
+          ],
+          [
+            222,
+            335
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 55.172,
+          "neutralTorso": 118.089,
+          "poseTorso": 131.484
+        },
+        "ratios": [
+          1.04325,
+          0.89813
+        ],
+        "secondaryDeviation": 0.13911,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            229,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              229,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              229,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              142,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              316,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              247,
+              259
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              353,
+              310
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "cc72fc7313e5d9ec75c5767d121228bb2bc5a8a1",
+      "sha256": "a4de3c5f9c97ce4c3c5df52634ba02ea9569a1ff59d500d7f9b515e00c6fab39",
+      "width": 432,
+      "height": 576,
+      "byteLength": 294573,
+      "alphaBounds": [
+        63,
+        42,
+        369,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0014978418,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            235,
+            116
+          ],
+          [
+            307,
+            101
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            213
+          ],
+          [
+            272,
+            312
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 73.546,
+          "neutralTorso": 118.089,
+          "poseTorso": 137.208
+        },
+        "ratios": [
+          0.78262,
+          0.86066
+        ],
+        "secondaryDeviation": 0.09971,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            256.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              256.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              256.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              226.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              287,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "efe46aa83392f7cd6c5074562d9d0f4b44cd6d2b",
+      "sha256": "e78a52aa93e48c5805cf576a3bac8d9cc34927b89a6bdd0cfc6582caaa77bff0",
+      "width": 432,
+      "height": 576,
+      "byteLength": 300563,
+      "alphaBounds": [
+        46,
+        46,
+        386,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018922941,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            131
+          ],
+          [
+            287,
+            136
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            170,
+            218
+          ],
+          [
+            243,
+            331
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 58.215,
+          "neutralTorso": 118.089,
+          "poseTorso": 134.529
+        },
+        "ratios": [
+          0.98872,
+          0.8778
+        ],
+        "secondaryDeviation": 0.11219,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            247,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              247,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              247,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              147.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              346.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              245
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              332,
+              229
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "4cda56aa336e03001c7e695421771ab44852969c",
+      "sha256": "c0d3a0f8d0f52e853e42de9a2cd1b4cbb23a4fe27b3b3b029293d4608ea381ef",
+      "width": 432,
+      "height": 576,
+      "byteLength": 285764,
+      "alphaBounds": [
+        65,
+        48,
+        367,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017664667,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            251,
+            132
+          ],
+          [
+            311,
+            115
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            185,
+            219
+          ],
+          [
+            260,
+            319
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 62.362,
+          "neutralTorso": 118.089,
+          "poseTorso": 125
+        },
+        "ratios": [
+          0.92298,
+          0.94471
+        ],
+        "secondaryDeviation": 0.02355,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            251.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              251.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              251.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              175,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              328,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "flowering",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/flowering",
+      "gitBlob": "eaadf5e8994fb0a68c4f29d592300df6f844b502",
+      "sha256": "0d466a953919f3d0b826feb34a92edf51a6d66d5d8114a5cf08a4ddce6476c7f",
+      "width": 432,
+      "height": 576,
+      "byteLength": 308305,
+      "alphaBounds": [
+        12,
+        48,
+        419,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0016089058,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            197
+          ],
+          [
+            335,
+            205
+          ]
+        ],
+        "poseFace": [
+          [
+            196,
+            123
+          ],
+          [
+            264,
+            115
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            282
+          ],
+          [
+            276,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            149,
+            216
+          ],
+          [
+            241,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.559,
+          "poseFace": 68.469,
+          "neutralTorso": 118.089,
+          "poseTorso": 135.882
+        },
+        "ratios": [
+          0.84065,
+          0.86905
+        ],
+        "secondaryDeviation": 0.03378,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            205.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              205.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              205.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              282,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              222,
+              234
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              378,
+              276
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
@@ -31321,56 +34813,963 @@
       "stageId": "ripening",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "08a72d24b6e9ac25357485f70f55f2968ce6eafa",
+      "sha256": "9286e6625560fbf8a01e2432083bf6b99a5e4fd3635d63e989503e7161eb4a7e",
+      "width": 432,
+      "height": 576,
+      "byteLength": 330664,
+      "alphaBounds": [
+        39,
+        42,
+        393,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018871508,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            108
+          ],
+          [
+            268,
+            92
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            167,
+            207
+          ],
+          [
+            257,
+            320
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 55.362,
+          "neutralTorso": 118.089,
+          "poseTorso": 144.461
+        },
+        "ratios": [
+          0.98604,
+          0.81744
+        ],
+        "secondaryDeviation": 0.17098,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            260.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              260.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              260.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              134,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              295.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              352,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              103,
+              90
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              343,
+              80
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "6caaa925e1240a224e5cc80651b84c8797f37abb",
+      "sha256": "85a42404d2f1856415a9d9b33816706f9dd0d98ed8a030c0515eb8d441f74da6",
+      "width": 432,
+      "height": 576,
+      "byteLength": 310418,
+      "alphaBounds": [
+        64,
+        42,
+        368,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0020143999,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            290,
+            185
+          ],
+          [
+            319,
+            228
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            208
+          ],
+          [
+            230,
+            332
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 51.865,
+          "neutralTorso": 118.089,
+          "poseTorso": 134.852
+        },
+        "ratios": [
+          1.05252,
+          0.87569
+        ],
+        "secondaryDeviation": 0.16801,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            244,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              244,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              244,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              186,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              302,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "999ca4ff5dccddf93ddd8a4a9b8ebc9a89097aa7",
+      "sha256": "450d6f0bdebf37b8a8a0b0914b4870859e344dcddffd8ec34ed1f81c3c8d0046",
+      "width": 432,
+      "height": 576,
+      "byteLength": 336008,
+      "alphaBounds": [
+        45,
+        42,
+        387,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0019334387,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            276,
+            170
+          ],
+          [
+            310,
+            212
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            161,
+            212
+          ],
+          [
+            220,
+            333
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 54.037,
+          "neutralTorso": 118.089,
+          "poseTorso": 134.618
+        },
+        "ratios": [
+          1.01022,
+          0.87722
+        ],
+        "secondaryDeviation": 0.13166,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            232,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              232,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              141.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              322.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              246,
+              248
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              351,
+              303
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "c4d1c39cae9d70b46019dac7ab608a8151fe8aa5",
+      "sha256": "cdc5e89a6531e28d0963c90779549c32db98e83fede565732e7a7c7e09713aa9",
+      "width": 432,
+      "height": 576,
+      "byteLength": 309869,
+      "alphaBounds": [
+        54,
+        42,
+        377,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0016378646,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            246,
+            108
+          ],
+          [
+            308,
+            93
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            179,
+            211
+          ],
+          [
+            273,
+            312
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 63.789,
+          "neutralTorso": 118.089,
+          "poseTorso": 137.975
+        },
+        "ratios": [
+          0.85578,
+          0.85587
+        ],
+        "secondaryDeviation": 0.00011,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            255.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              255.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              255.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              223,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              288,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "114183424739e236f46c6f957bd0dddcdd394b06",
+      "sha256": "0168b6da7ca133f2ef68bf70137926ad7e5134e947e2150862f48bd81f02b9ec",
+      "width": 432,
+      "height": 576,
+      "byteLength": 314238,
+      "alphaBounds": [
+        40,
+        42,
+        391,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0018843862,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            227,
+            127
+          ],
+          [
+            282,
+            134
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            165,
+            215
+          ],
+          [
+            242,
+            331
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 55.444,
+          "neutralTorso": 118.089,
+          "poseTorso": 139.23
+        },
+        "ratios": [
+          0.98459,
+          0.84816
+        ],
+        "secondaryDeviation": 0.13857,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            245,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              245,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              141,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              349,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              184,
+              243
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              326,
+              225
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "ee15221492f8b14e73cb7c929d885aeaa7004026",
+      "sha256": "b64ce14387aa2e65c48fc83994d1771e2de316393eaed41551c7dff52f95a5be",
+      "width": 432,
+      "height": 576,
+      "byteLength": 306929,
+      "alphaBounds": [
+        61,
+        42,
+        370,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017203879,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            251,
+            127
+          ],
+          [
+            309,
+            109
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            187,
+            219
+          ],
+          [
+            260,
+            320
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 60.729,
+          "neutralTorso": 118.089,
+          "poseTorso": 124.619
+        },
+        "ratios": [
+          0.8989,
+          0.9476
+        ],
+        "secondaryDeviation": 0.05417,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            255.8,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              255.8,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              255.8,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              166,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              272,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              329.5,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "ripening",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/ripening",
+      "gitBlob": "4266f9476339ad95b98f2e1ce6f0dc186608c181",
+      "sha256": "3b913e12879366ec226975d56531cae36be1a705622bc2188077af0bcf7fc168",
+      "width": 432,
+      "height": 576,
+      "byteLength": 325309,
+      "alphaBounds": [
+        12,
+        45,
+        420,
+        552
+      ],
+      "scalePerBuddyHeight": 0.001874654,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            277,
+            198
+          ],
+          [
+            331,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            204,
+            123
+          ],
+          [
+            259,
+            114
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            191,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            150,
+            215
+          ],
+          [
+            242,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.589,
+          "poseFace": 55.731,
+          "neutralTorso": 118.089,
+          "poseTorso": 136.62
+        },
+        "ratios": [
+          0.97951,
+          0.86436
+        ],
+        "secondaryDeviation": 0.11755,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            212.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              212.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              127.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              225.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              283.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              220,
+              234
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              376,
+              277
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
@@ -31388,56 +35787,979 @@
       "stageId": "harvest",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "984cf26b94ebe149e7bb7f60bc18a8d6e697232b",
+      "sha256": "44b1d83ddefdd47b326669c7da57033fd9509d4f24e01d46e6368abc672d44f6",
+      "width": 432,
+      "height": 576,
+      "byteLength": 360551,
+      "alphaBounds": [
+        32,
+        42,
+        400,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0016552772,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            212,
+            103
+          ],
+          [
+            273,
+            89
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            167,
+            200
+          ],
+          [
+            258,
+            318
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 62.586,
+          "neutralTorso": 117.38,
+          "poseTorso": 149.013
+        },
+        "ratios": [
+          0.86488,
+          0.78771
+        ],
+        "secondaryDeviation": 0.08923,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            262.6,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              262.6,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              262.6,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              134,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              295.3,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              358.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              101,
+              86
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              343,
+              79
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "34b708b91300638254d918dd3e70a293844ed7c5",
+      "sha256": "557795cb8fce88a2bb977b083f0148bf52395a3b05b4fa2fafe684edf4ae360a",
+      "width": 432,
+      "height": 576,
+      "byteLength": 329350,
+      "alphaBounds": [
+        62,
+        42,
+        369,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017508602,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            292,
+            177
+          ],
+          [
+            322,
+            228
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            205
+          ],
+          [
+            232,
+            330
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 59.169,
+          "neutralTorso": 117.38,
+          "poseTorso": 136.565
+        },
+        "ratios": [
+          0.91482,
+          0.85952
+        ],
+        "secondaryDeviation": 0.06046,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            245,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              245,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              184,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              306,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "b46c58bd9e232e94081465a080f31f51627ee76c",
+      "sha256": "ede302cb3203067a3fc399cd522d747fe4ea8e5fb36f0040a42e8dbb0ac2a91c",
+      "width": 432,
+      "height": 576,
+      "byteLength": 366212,
+      "alphaBounds": [
+        42,
+        42,
+        390,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017498608,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            278,
+            168
+          ],
+          [
+            314,
+            215
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            160,
+            207
+          ],
+          [
+            223,
+            333
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 59.203,
+          "neutralTorso": 117.38,
+          "poseTorso": 140.872
+        },
+        "ratios": [
+          0.9143,
+          0.83324
+        ],
+        "secondaryDeviation": 0.08867,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            248.3,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              248.3,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              248.3,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              142,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              272.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              330.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              246,
+              248
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              355,
+              306
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "be7cdc4f474afc4558a174f622c84a2c69106fb6",
+      "sha256": "4a4cf6e87994a3b2f446027e03988138d351343524de8ede163b7e9ee1b6f1ab",
+      "width": 432,
+      "height": 576,
+      "byteLength": 337991,
+      "alphaBounds": [
+        51,
+        42,
+        381,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0014875674,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            241,
+            108
+          ],
+          [
+            308,
+            89
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            180,
+            207
+          ],
+          [
+            273,
+            309
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 69.642,
+          "neutralTorso": 117.38,
+          "poseTorso": 138.033
+        },
+        "ratios": [
+          0.77725,
+          0.85038
+        ],
+        "secondaryDeviation": 0.09408,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            255.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              255.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              255.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              223,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              288,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "2d56e411006ea8385635d58238dd60f352c61efc",
+      "sha256": "bcaf8ba5ebf9a8af4afa3f3dca22c547c6c3202197af19db1d840337922a3819",
+      "width": 432,
+      "height": 576,
+      "byteLength": 339741,
+      "alphaBounds": [
+        35,
+        42,
+        396,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017227938,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            224,
+            126
+          ],
+          [
+            284,
+            130
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            165,
+            211
+          ],
+          [
+            242,
+            330
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 60.133,
+          "neutralTorso": 117.38,
+          "poseTorso": 141.739
+        },
+        "ratios": [
+          0.90016,
+          0.82814
+        ],
+        "secondaryDeviation": 0.08001,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            260.3,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              260.3,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              260.3,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              289.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              354.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              240
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              332,
+              223
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "c729b2e8eadae85ed43be0b2bdd971ecc2052909",
+      "sha256": "47f3f4f3efba9d40cbcb364c777ea5f93b2a2bd35854d96c80389b122bb03f6c",
+      "width": 432,
+      "height": 576,
+      "byteLength": 328814,
+      "alphaBounds": [
+        55,
+        42,
+        377,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0016612253,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            247,
+            123
+          ],
+          [
+            307,
+            106
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            184,
+            216
+          ],
+          [
+            259,
+            320
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 62.362,
+          "neutralTorso": 117.38,
+          "poseTorso": 128.222
+        },
+        "ratios": [
+          0.86799,
+          0.91544
+        ],
+        "secondaryDeviation": 0.05466,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            257.5,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              257.5,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              257.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              166.5,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              336,
+              552
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "prickly-pete",
       "stageId": "harvest",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prickly-pete/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "prickly-pete/harvest",
+      "gitBlob": "99a7b8c16c72115fba9eae95b3a44ec195616c85",
+      "sha256": "fa4d817c1133bd575d4d27293a7f3166ea67ae1594b7c753a47f5bbe5bacfba5",
+      "width": 432,
+      "height": 576,
+      "byteLength": 341914,
+      "alphaBounds": [
+        12,
+        54,
+        420,
+        552
+      ],
+      "scalePerBuddyHeight": 0.0017358035,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Native-grid projected static art scale; expression and posture vary secondary projection. Art-only acceptance, not physical anatomy or runtime binding.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            278,
+            198
+          ],
+          [
+            331,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            206,
+            128
+          ],
+          [
+            265,
+            119
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            192,
+            283
+          ],
+          [
+            275,
+            366
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            154,
+            222
+          ],
+          [
+            244,
+            327
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 54.129,
+          "poseFace": 59.682,
+          "neutralTorso": 117.38,
+          "poseTorso": 138.293
+        },
+        "ratios": [
+          0.90696,
+          0.84877
+        ],
+        "secondaryDeviation": 0.06415,
+        "threshold": 0.1,
+        "precision": "approximate projected native-grid landmarks; expression, quills and clothing affect projection"
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            219.2,
+            552
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              219.2,
+              552
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              219.2,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              132,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              233,
+              552
+            ]
+          },
+          {
+            "id": "boot-contact-3",
+            "type": "ground",
+            "pixel": [
+              292.5,
+              552
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              224,
+              241
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              381,
+              282
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-06/final-native-qualification.json"
     },
     {
       "characterId": "skunky-brewster",
@@ -34689,5 +40011,13 @@
     "independentReadback": "qualification/abl-gfx05-05/independent-readback.json",
     "mergeCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
     "closureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
+  },
+  "pricklyPeteQualification": {
+    "status": "qualified-pending-integration",
+    "sourceCommit": "cbb788e3d9bd1fa9505b8b71b4f9a1da81872879",
+    "calibrationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json",
+    "reviewRepositoryPath": "qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
+    "projectionExceptions": 19,
+    "independentReadback": "qualification/abl-gfx05-06/independent-readback.json"
   }
 }

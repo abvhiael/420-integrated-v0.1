@@ -38,10 +38,10 @@ func dt08hex(a [32]byte)string{return "0x"+hex.EncodeToString(a[:])}
 func dt08wallet(a [32]byte)string{return "0x"+hex.EncodeToString(a[12:])}
 func dt08encode(a [][32]byte)string{var b strings.Builder;b.WriteString("0x");for _,v:=range a{b.WriteString(hex.EncodeToString(v[:]))};return b.String()}
 func dt08box(kind string,data []byte)[]byte{b:=make([]byte,8+len(data));binary.BigEndian.PutUint32(b,uint32(len(b)));copy(b[4:8],kind);copy(b[8:],data);return b}
-func dt08media()[]byte{
- // Well-framed MP4 fixture; this test is container admission, not codec decode.
- // mdat deliberately spans multiple parts.
- return bytes.Join([][]byte{dt08box("ftyp",[]byte("isom\x00\x00\x02\x00isomiso2")),dt08box("moov",dt08box("free",[]byte("metadata"))),dt08box("mdat",bytes.Repeat([]byte{42},api.UploadChunkBytes+1024))},nil)
+func dt08media(t *testing.T)[]byte{
+ t.Helper();data,e:=os.ReadFile("testdata/dt-r08-sample.mp4");if e!=nil{t.Fatal(e)}
+ // A legal free box extends the real encoded video across chunk boundaries.
+ return append(data,dt08box("free",bytes.Repeat([]byte{0},api.UploadChunkBytes+1024))...)
 }
 type dt08Placement struct{
  admission api.UploadAdmission
@@ -60,7 +60,7 @@ func dt08new(n uint64,data []byte,now time.Time)*dt08Placement{
  return &dt08Placement{admission:in,wallet:dt08wallet(owner),agreement:a,manifest:m,place:[][32]byte{mid,aid,cid,node,root,size,dt08word(0),dt08word(1)},commit:c,reservation:[][32]byte{node,aid,size,end,dt08word(1),dt08word(1)}}
 }
 func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
- ctx:=context.Background();now:=time.Now().UTC();data:=dt08media();a,b:=dt08new(100,data,now),dt08new(200,data,now);placements:=[]*dt08Placement{a,b}
+ ctx:=context.Background();now:=time.Now().UTC();data:=dt08media(t);a,b:=dt08new(100,data,now),dt08new(200,data,now);placements:=[]*dt08Placement{a,b}
  rpc:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   var q struct{Method string;Params []json.RawMessage};if e:=json.NewDecoder(r.Body).Decode(&q);e!=nil{t.Error(e);http.Error(w,"bad",400);return}
   var result any
@@ -149,10 +149,21 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  v=view("wallet-0","GET",path,nil);if v.State!="RETIRED"||runtimes[a.wallet].Capacity().UsedBytes!=0||runtimes[b.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal("canonical release or isolation",v)}
 }
 func TestDT08ProbeRejectsWrongTypeAndDigest(t *testing.T){
- data:=dt08media();h:=sha256.Sum256(data);p:=api.UploadAdmission{Mime:"video/mp4",Size:uint64(len(data)),Digest:hex.EncodeToString(h[:])}
+ data:=dt08media(t);h:=sha256.Sum256(data);p:=api.UploadAdmission{Mime:"video/mp4",Size:uint64(len(data)),Digest:hex.EncodeToString(h[:])}
  f,e:=os.CreateTemp(t.TempDir(),"video");if e!=nil{t.Fatal(e)};defer f.Close();if _,e=f.Write(data);e!=nil{t.Fatal(e)}
  if e=validateSpool(f,p);e!=nil{t.Fatal(e)}
  p.Mime="video/webm";if e=validateSpool(f,p);e==nil{t.Fatal("misdeclared type")}
  p.Mime="video/mp4";p.Digest=strings.Repeat("0",64);if e=validateSpool(f,p);e==nil{t.Fatal("incorrect digest")}
  p.Digest=hex.EncodeToString(h[:]);if e=f.Truncate(int64(len(data)-1));e!=nil{t.Fatal(e)};if e=validateSpool(f,p);e==nil{t.Fatal("truncated media")}
+}
+
+func TestDT08RealWebMVideoAndContainerConfusion(t *testing.T){
+ data,e:=os.ReadFile("testdata/dt-r08-sample.webm");if e!=nil{t.Fatal(e)}
+ h:=sha256.Sum256(data);p:=api.UploadAdmission{Mime:"video/webm",Size:uint64(len(data)),Digest:hex.EncodeToString(h[:])}
+ f,e:=os.CreateTemp(t.TempDir(),"webm");if e!=nil{t.Fatal(e)};defer f.Close();if _,e=f.Write(data);e!=nil{t.Fatal(e)}
+ if e=validateSpool(f,p);e!=nil{t.Fatal(e)}
+ // A matching hash and forged magic prefix are not a video.
+ fake:=[]byte{0x1a,0x45,0xdf,0xa3,0x88,0x42,0x82,0x84,'w','e','b','m',0,0,0,0};h=sha256.Sum256(fake);p.Size=uint64(len(fake));p.Digest=hex.EncodeToString(h[:])
+ if e=f.Truncate(0);e!=nil{t.Fatal(e)};if _,e=f.WriteAt(fake,0);e!=nil{t.Fatal(e)}
+ if e=validateSpool(f,p);e==nil{t.Fatal("forged WebM admitted")}
 }

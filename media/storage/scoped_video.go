@@ -208,7 +208,7 @@ func validateSpool(f *os.File,a api.UploadAdmission)error{
  // The bounded container probe rejects mismatched declared media and
  // truncated top-level MP4 boxes. Decode/transcoding is Media's next stage.
  if a.Mime=="video/mp4"{if e=validateMP4(f,a.Size);e!=nil{return e}}
- if a.Mime=="video/webm"&&!bytes.Contains(head[:n],[]byte("webm")){return invalid()}
+ if a.Mime=="video/webm"{if e=validateWebM(f,a.Size);e!=nil{return e}}
  if _,e=f.Seek(0,io.SeekStart);e!=nil{return unavailable()}
  h:=sha256.New();count,e:=io.CopyBuffer(h,io.LimitReader(f,int64(a.Size)+1),make([]byte,64<<10))
  if e!=nil||uint64(count)!=a.Size||hex.EncodeToString(h.Sum(nil))!=a.Digest{return invalid()}

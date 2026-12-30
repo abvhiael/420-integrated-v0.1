@@ -238,3 +238,22 @@ func decodeBool(word [32]byte) (bool, error) {
 
 var _ IdentityReader = (*EthereumIdentityReader)(nil)
 var _ RightsReader = (*EthereumRightsReader)(nil)
+
+// LicenseRight reads the immutable license/right binding through the canonical
+// router's own license registry. The router's canUse independently verifies
+// current effective state, exact actor and exact scope.
+func(r *EthereumRightsReader) LicenseRight(ctx context.Context,id [32]byte)([32]byte,error){
+ var zero [32]byte
+ if id==zero{return zero,ErrInvalidRights}
+ raw,e:=r.call(ctx,r.router,"0xd90fa572");if e!=nil{return zero,e}
+ words,e:=decodeWords(raw,1);if e!=nil{return zero,e}
+ registry,e:=decodeAddress(words[0]);if e!=nil{return zero,e}
+ raw,e=r.call(ctx,r.router,"0xdcc59b6f");if e!=nil{return zero,e}
+ words,e=decodeWords(raw,1);if e!=nil{return zero,e}
+ claims,e:=decodeAddress(words[0]);if e!=nil||claims!=r.claims{return zero,ErrMalformedAuthorityState}
+ raw,e=r.call(ctx,registry,"0x4024db80"+hex.EncodeToString(id[:]));if e!=nil{return zero,e}
+ words,e=decodeWords(raw,10);if e!=nil{return zero,e}
+ exists,e:=decodeBool(words[9]);if e!=nil||!exists||words[0]==zero{return zero,ErrMalformedAuthorityState}
+ revoked,e:=decodeBool(words[8]);if e!=nil||revoked{return zero,ErrLicenseDenied}
+ return words[0],nil
+}

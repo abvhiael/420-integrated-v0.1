@@ -45,6 +45,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
 	mux.HandleFunc("GET /v1/publications", s.handlePublicationList)
  mux.HandleFunc("GET /v1/library", s.handleOwnerLibrary)
+ mux.HandleFunc("GET /v1/moderation/queue",s.handleCaseQueue)
+ mux.HandleFunc("GET /v1/moderation/policy",s.handleCasePolicy)
  mux.HandleFunc("GET /v1/moderation/cases/{asset}",s.handleCases)
  mux.HandleFunc("POST /v1/moderation/cases/{asset}",s.handleCases)
  mux.HandleFunc("GET /v1/moderation/cases/{asset}/review",s.handleCases)

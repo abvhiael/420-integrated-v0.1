@@ -5,6 +5,8 @@ import(
  "strings"
  "time"
  "regexp"
+ "os"
+ "sort"
  "github.com/420integrated/420-integrated/media/api"
  "github.com/420integrated/420-integrated/media/authority"
 )
@@ -42,7 +44,7 @@ func(v *VideoPublication) caseView(r scopedRecord,w string,moderator bool)api.Ca
  for _,e:=range r.Cases{if e.Action=="REPORT"&&e.Actor==w{own[e.CaseID]=true}}
  for _,e:=range r.Cases{
   if !moderator&&r.Wallet!=w&&!own[e.CaseID]{continue}
-  if !moderator{e.Digest="";e.Previous="";e.Actor="";if !own[e.CaseID]&&e.Action=="REPORT"{e.Reason="";e.EvidenceSHA256="";e.RightID=""};if e.Action!="REPORT"{e.EvidenceSHA256="";e.RightID=""}}
+  if !moderator{e.Digest="";e.Previous="";e.Actor="";if !own[e.CaseID]&&e.Action=="REPORT"{e.Reason="";e.EvidenceSHA256="";e.RightID=""};if e.Action!="REPORT"{e.EvidenceSHA256="";e.RightID="";if e.Action=="APPEAL"&&r.Wallet!=w{e.Reason=""}}}
   out.Events=append(out.Events,e)
  }
  return out
@@ -69,15 +71,16 @@ func(v *VideoPublication) ApplyCase(ctx context.Context,id string,in api.CaseCom
   if old.Actor!=w||old.CaseID!=cid||old.Action!=in.Action||old.Category!=in.Category||old.Reason!=in.Reason||old.EvidenceSHA256!=in.EvidenceSHA256||old.RightID!=in.RightID{return zero,conflict()}
   return v.caseView(r,w,moderator),nil
  }}
- if len(r.Cases)>=maxCaseEvents||in.ExpectedRevision!=uint64(len(r.Cases)){return zero,conflict()}
+ if len(r.Cases)>=maxCaseEvents||in.Action!="REPORT"&&in.ExpectedRevision!=uint64(len(r.Cases))||in.Action=="REPORT"&&in.ExpectedRevision!=0{return zero,conflict()}
  var report,last,restriction api.CaseEvent
  for _,old:=range r.Cases{if old.CaseID==cid{last=old;if old.Action=="REPORT"{report=old};if restrictionAction(old.Action){restriction=old}}}
  switch in.Action{
  case "REPORT":
   if report.ID!=""{return zero,conflict()}
+  reports:=0;for _,old:=range r.Cases{if old.Action=="REPORT"{reports++;if old.Actor==w&&old.Category==in.Category{return zero,conflict()}}};if reports>=12{return zero,conflict()}
   // An unrelated reporter may complain only about a currently public
   // publication, not use case creation to enumerate private drafts.
-  if r.Wallet!=w&&(!r.Publication.Published||pubVisibility(r)!="PUBLIC"||v.ready(ctx,r,false)!=nil){return zero,scopedError{api.CodeNotFound}}
+  if r.Wallet!=w&&(!r.Publication.Published||pubVisibility(r)!="PUBLIC"||in.Category!="RIGHTS"&&v.ready(ctx,r,false)!=nil){return zero,scopedError{api.CodeNotFound}}
   switch in.Category{
   case "CONTENT","AGE","SAFETY":if in.RightID!=""{return zero,invalid()}
   case "RIGHTS":
@@ -110,3 +113,21 @@ func(v *VideoPublication) ApplyCase(ctx context.Context,id string,in api.CaseCom
  return v.caseView(r,w,moderator),nil
 }
 var _ api.PublicationCases=(*VideoPublication)(nil)
+
+func(v *VideoPublication) CaseQueue(ctx context.Context,cursor string,limit int)(api.Page[api.CaseSummary],error){
+ out:=api.Page[api.CaseSummary]{Items:[]api.CaseSummary{}}
+ w,e:=v.caseActor(ctx,"media.moderate");if e!=nil||!v.moderatorAllowed(ctx,w){return out,denied()}
+ if limit<1||limit>24||cursor!=""&&(!strings.HasPrefix(cursor,"dt-")||!scopedID.MatchString(strings.TrimPrefix(cursor,"dt-"))){return out,invalid()}
+ unlock,e:=v.uploads.lock(ctx);if e!=nil{return out,e};defer unlock()
+ files,e:=os.ReadDir(v.uploads.Root);if e!=nil{return out,unavailable()};count:=0
+ var entries []api.CaseSummary
+ for _,f:=range files{
+  if !strings.HasSuffix(f.Name(),".json"){continue};count++;if count>scopedMaxRecords{return out,unavailable()}
+  r,e:=v.uploads.load(strings.TrimSuffix(f.Name(),".json"));if e!=nil{return out,e}
+  if r.View.AssetID<=cursor||len(r.Cases)==0{continue}
+  entries=append(entries,api.CaseSummary{AssetID:r.View.AssetID,Revision:uint64(len(r.Cases)),Restricted:caseRestricted(r.Cases)})
+ }
+ sort.Slice(entries,func(i,j int)bool{return entries[i].AssetID<entries[j].AssetID})
+ if len(entries)>limit{out.NextCursor=entries[limit-1].AssetID;entries=entries[:limit]};out.Items=append(out.Items,entries...)
+ return out,ctx.Err()
+}

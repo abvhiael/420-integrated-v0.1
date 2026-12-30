@@ -1,4 +1,4 @@
-name: DT-R17 shared policy and patched toolchain qualification
+name: DT-R17 PostgreSQL fixture and Go vet corrective only
 on:
   push:
     branches: [dt-r17-security-only]
@@ -46,11 +46,11 @@ jobs:
         if: steps.setup.outcome == 'success'
         run: |
           set -euo pipefail
-          python -m unittest -v doobtube.tests.test_doobtube_security doobtube.tests.test_doobtube_native doobtube.tests.test_doobtube_service doobtube.tests.test_doobtube_persistence.SQLiteTests.test_shared_application_abuse_and_idempotency doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_shared_application_abuse_and_idempotency doobtube.tests.test_doobtube_persistence.SQLiteTests.test_database_atomic_idempotency_concurrency doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_database_atomic_idempotency_concurrency 2>&1 | tee "$RUNNER_TEMP/dt17-app/application.log"
+          python -m unittest -v doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_shared_application_abuse_and_idempotency doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_database_atomic_idempotency_concurrency 2>&1 | tee "$RUNNER_TEMP/dt17-app/application.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt17-app-shared
+          name: dt17-app-postgres-corrective
           path: ${{ runner.temp }}/dt17-app
   analysis:
     runs-on: ubuntu-24.04
@@ -71,8 +71,7 @@ jobs:
             wallet
             search
             notifications
-            indexer/model
-            indexer/store
+            indexer
             compute
             pay
             sdk
@@ -89,62 +88,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Establish exact source and scoped dependency closure
-        id: setup
+      - name: Complete previously blocked scoped Go vet
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/dt17-analysis"; mkdir -p "$d"
           test "$(git rev-parse HEAD)" = "01c42db2578ad582e9fca019a8d8d26e7922024e"
           git rev-parse HEAD > "$d/source.txt"
           go version > "$d/go-version.txt"
-          python --version > "$d/python-version.txt"
-          node --version > "$d/node-version.txt"
-          python -m venv "$RUNNER_TEMP/dt17-runtime"
-          "$RUNNER_TEMP/dt17-runtime/bin/pip" install -r doobtube/deploy/requirements-postgres.txt
-          "$RUNNER_TEMP/dt17-runtime/bin/pip" freeze > "$d/python-freeze.txt"
-          go list -deps -f '{{if .Module}}{{.Module.Path}} {{.Module.Version}}{{end}}' ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage | sort -u > "$d/go-modules.txt"
-          python doobtube/security/sbom.py --source "01c42db2578ad582e9fca019a8d8d26e7922024e" --go-modules "$d/go-modules.txt" --python-freeze "$d/python-freeze.txt" --go-version-file "$d/go-version.txt" --out "$d/doobtube.cdx.json"
-      - name: Scoped Go static analysis and module verification
-        if: steps.setup.outcome == 'success'
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-analysis"
-          go mod verify 2>&1 | tee "$d/go-mod-verify.log"
           go vet ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage 2>&1 | tee "$d/go-vet.log"
-      - name: Reconcile Python static observations and patched Go advisories
-        if: "!cancelled() && steps.setup.outcome == 'success'"
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-analysis"
-          python -m pip install bandit==1.8.3
-          set +e
-          bandit -r doobtube -x doobtube/tests,doobtube/web/dist -f json -o "$d/python-static.json" 2>"$d/bandit.log"; b=$?
-          set -e
-          printf 'bandit=%s\n' "$b" > "$d/analysis-status.txt"
-          test "$b" -le 1
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
-          "$(go env GOPATH)/bin/govulncheck" -json ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage > "$d/go-advisories.json" 2>"$d/govulncheck.log"
-          python - "$d/go-advisories.json" <<'PY' | tee "$d/go-summary.txt"
-          import json,sys
-          dec=json.JSONDecoder(); data=open(sys.argv[1]).read(); n=0; called=set()
-          while data.strip():
-              event,pos=dec.raw_decode(data.lstrip()); data=data.lstrip()[pos:]; n+=1
-              finding=event.get("finding")
-              if finding and any(frame.get("function") for frame in finding.get("trace",[])):
-                  called.add(finding["osv"])
-          if n==0: raise SystemExit("No analysis output")
-          print("Reachable advisory count:",len(called))
-          if called: raise SystemExit(1)
-          PY
-      - name: Existing canonical defensive boundary regressions
-        if: "!cancelled() && steps.setup.outcome == 'success'"
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-analysis"
-          go test ./media/security -run 'Test(OutboundEndpointRejectsLocalPrivateAndResolvedSSRF|RateLimiterFailsClosedAfterBound|QuarantineGateRequiresScannerAndCleanVerdict|WebhookVerifierRejectsTamperExpiryReplayAndSupportsKeyVersion|SessionBoundaryValidatesExpiryChainNetworkAndCapability)$' -count=1 -v 2>&1 | tee "$d/media-boundaries.log"
-          go test ./media/node/mediaprocessor -run 'TestDT09Isolated(PolicyAndQuarantineBeforeParser|RejectsRemoteAndSymlinkInput)$' -count=1 -v 2>&1 | tee "$d/isolation.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt17-analysis-patched
+          name: dt17-go-vet-corrective
           path: ${{ runner.temp }}/dt17-analysis

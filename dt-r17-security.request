@@ -1,2 +1,2 @@
 01c42db2578ad582e9fca019a8d8d26e7922024e
-shared application policy and patched Go toolchain
+Only unfinished PostgreSQL and Go vet checks; retain all other passes.

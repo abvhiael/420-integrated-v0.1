@@ -72,7 +72,11 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
    var x map[string]string;var tag string;json.Unmarshal(q.Params[0],&x);json.Unmarshal(q.Params[1],&tag)
    raw:=x["data"];if tag!="0x10"||len(raw)<74{t.Error("unpinned call");http.Error(w,"bad",400);return}
    arg:="0x"+raw[10:74];sel:=raw[2:10];var p *dt08Placement
-   for _,v:=range placements{if arg==v.admission.AgreementID||arg==v.admission.CommitmentID||arg==v.admission.ReservationID||arg==v.admission.ManifestID||arg==dt08hex(v.agreement[0]){p=v;break}}
+   for _,v:=range placements{
+    if sel=="a7f3a0b6"{
+     if len(raw)>=138&&arg==dt08hex(v.agreement[0])&&"0x"+raw[74:138]==v.admission.ObjectID{p=v;break}
+    }else if arg==v.admission.AgreementID||arg==v.admission.CommitmentID||arg==v.admission.ReservationID||arg==v.admission.ManifestID{p=v;break}
+   }
    if p==nil{http.Error(w,"unknown placement",400);return}
    flag:=dt08word(1);if p.retired.Load(){flag=dt08word(0)}
    switch sel{

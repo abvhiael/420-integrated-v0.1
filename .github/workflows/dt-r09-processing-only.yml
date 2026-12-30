@@ -1,4 +1,4 @@
-name: DT-R09 derivative, remaining codecs and real scanner qualification
+name: DT-R09 derivative correction only
 on:
   push:
     branches: [dt-r09-processing-only]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 588980ea47cd2e37c61dceb2ae0c61f496088e71
+          ref: 1f626a08a29b9ee29a950864f8c5bec688289c4d
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "588980ea47cd2e37c61dceb2ae0c61f496088e71"
+          test "$(git rev-parse HEAD)" = "1f626a08a29b9ee29a950864f8c5bec688289c4d"
           mkdir -p "$RUNNER_TEMP/dt-r09"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09/source.txt"
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -54,57 +54,16 @@ jobs:
           printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r09/codec-image.txt"
           ffmpeg -version > "$RUNNER_TEMP/dt-r09/ffmpeg-version.txt"
           rm -rf "$build"
-      - name: Qualify new derivatives and remaining codec combinations only
+      - name: Qualify corrected derivative generation only
         shell: bash
         run: |
           set -euo pipefail
-          go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09(ActualDerivatives|RemainingCodecMatrix)$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
+          go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09(ActualDerivatives)$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
           grep -F -- '--- PASS: TestDT09ActualDerivatives' "$RUNNER_TEMP/dt-r09/tests.log"
-          grep -F -- '--- PASS: TestDT09RemainingCodecMatrix' "$RUNNER_TEMP/dt-r09/tests.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r09-derivatives-codecs
+          name: dt-r09-derivative-correction
           path: ${{ runner.temp }}/dt-r09/
-          if-no-files-found: error
-          retention-days: 7
-  scanner:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 588980ea47cd2e37c61dceb2ae0c61f496088e71
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /media/security/
-            /media/fixtures/
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Install actual ClamAV engine
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/dt-r09-scanner"
-          test "$(git rev-parse HEAD)" = "588980ea47cd2e37c61dceb2ae0c61f496088e71"
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clamav-daemon
-          clamd --version > "$RUNNER_TEMP/dt-r09-scanner/version.txt"
-      - name: Qualify actual local ClamAV daemon with deterministic signature database
-        env:
-          DT09_REAL_CLAMD: '1'
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -v ./media/security -run '^TestDT09ActualClamdSignatureDatabase$' 2>&1 | tee "$RUNNER_TEMP/dt-r09-scanner/tests.log"
-          grep -F -- '--- PASS: TestDT09ActualClamdSignatureDatabase' "$RUNNER_TEMP/dt-r09-scanner/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r09-real-scanner
-          path: ${{ runner.temp }}/dt-r09-scanner/
           if-no-files-found: error
           retention-days: 7

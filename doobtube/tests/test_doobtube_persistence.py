@@ -183,8 +183,9 @@ class SQLiteTests(Shared,unittest.TestCase):
         s.db.execute("UPDATE meta SET v='99'");s.close()
         with self.assertRaises(PersistenceError):Store(path)
 
+from doobtube.tests.test_doobtube_projection import Checks as ProjectionChecks
 @unittest.skipUnless(os.environ.get("DT_R06_TEST_ADMIN_DSN"),"isolated PostgreSQL qualification only")
-class PostgreSQLTests(Shared,unittest.TestCase):
+class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import psycopg

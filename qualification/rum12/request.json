@@ -1,0 +1,10 @@
+{
+  "candidate": "3c1ed16eb331f43f6034332963323e5237947bd7",
+  "scope": "Isolated RUM-12 production authorization and publication gates, and only outstanding RUM-11-F01 complete live local matches on exact UX01 deployment",
+  "retainedRUM10": "b93da12a181e3720c35145ee6a97eeedec320a54",
+  "retainedUX01": "19c8aff7155bf509ee302ca6b965e7e76c572d95",
+  "productionDatabase": false,
+  "renderDeploy": false,
+  "pagesDeploy": false,
+  "productionMultiplayer": false
+}

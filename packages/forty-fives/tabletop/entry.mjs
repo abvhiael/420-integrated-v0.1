@@ -89,7 +89,7 @@ function render(v){
  const opponents=el('opponents');opponents.style.setProperty('--cols',Math.min(v.seatCount-1,5));opponents.replaceChildren(...Array.from({length:v.seatCount-1},(_,i)=>seat(v,i+1)));
  el('human-seat').replaceChildren(seat(v,0));
  const trump=el('trump');trump.replaceChildren();
- if(v.trump){trump.append(cardImage(v.turned),node('strong','', 'Trump '+symbols[v.trump]+' '+pretty(suitNames[v.trump])+' • Hand '+v.handNo+' • '+v.tricks+'/5 tricks'));const details=node('details','rank-inline');details.append(node('summary','','Rank order'),ranking(v.trump,v.options.aceHigh));trump.append(details);}
+ if(v.trump){trump.append(cardImage(v.turned),node('strong','', 'Revealed • Trump '+symbols[v.trump]+' '+pretty(suitNames[v.trump])+' • Hand '+v.handNo+' • '+v.tricks+'/5 tricks'));const details=node('details','rank-inline');details.append(node('summary','','Rank order'),ranking(v.trump,v.options.aceHigh));trump.append(details);}
  el('trick').replaceChildren(...v.trick.map(p=>{const d=node('div','played');d.dataset.playSeat=p.seat;d.append(cardImage(p.card),node('span','',seatName(p.seat)));return d;}));
  el('announcement').textContent=v.announcement;
  const hand=el('hand'),focus=document.activeElement?.dataset?.card;

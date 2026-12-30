@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r10-evidence-v1",
-  "status": "BACKEND_RECHECK_PASS_BROWSER_CORRECTION_PENDING",
+  "status": "REPOSITORY_SCOPE_TARGETED_PASS_INTEGRATION_PENDING",
   "source": "656c089a7ebf956d70766161885a6c937e6b5c67",
   "run": 52678975878,
   "archives": [
@@ -81,6 +81,54 @@
       "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
       "download_sha256_verified": true,
       "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-correction-chromium.zip",
+      "git_blob": "4a5d83e93311c5604bd930f879e9e54a4b36c632",
+      "sha256": "1badce7a27d01772c24209412524d1c4c0fa13b500d3df4aabcd2d0f52bcba81",
+      "artifact_id": 18211339326,
+      "job_id": 163035232722,
+      "outcome": "PASS",
+      "run": 52681133410,
+      "source": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-correction-firefox.zip",
+      "git_blob": "3330c02da80fae04ae9263cd6a2c0be2256d9d7c",
+      "sha256": "8ddf0999fff08e515378d290cef0596789f425351bc85f23b31d2c14676a6f77",
+      "artifact_id": 18211269652,
+      "job_id": 163035232800,
+      "outcome": "PASS",
+      "run": 52681133410,
+      "source": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-correction-webkit.zip",
+      "git_blob": "f918e80a978a930e3f8ec14fdfb8c6bda825f536",
+      "sha256": "ea0e73ae5bc600bd8c1f364fc26ee9f41ab92236e77efcbebc39663f68da2209",
+      "artifact_id": 18210819195,
+      "job_id": 163035232479,
+      "outcome": "PASS",
+      "run": 52681133410,
+      "source": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-diagnostic-chromium.zip",
+      "git_blob": "5bc3daaa3589370da9fd83038638b508fd74e1b5",
+      "sha256": "f8a21bd159568cb8f4f116f822523baf99a23f3f0d9480b8116fbc6d6ec3af2e",
+      "artifact_id": 18210493917,
+      "job_id": null,
+      "outcome": "FAIL",
+      "run": 52680527262,
+      "source": "9fc58ff7edf4bf140364cf5aa0c173919adaebed",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
     }
   ],
   "retained": [
@@ -90,11 +138,13 @@
     "authenticated gateway range route",
     "4 Python relay and owner feed tests",
     "updated Go provider-backed DRAFT/PENDING/public list/retire-pending invalidation",
-    "updated Go scoped gateway capability"
+    "updated Go scoped gateway capability",
+    "Chromium Firefox WebKit actual browser watch playback and seek/recovery under 64 KB/s and 390x844 viewport",
+    "Node locator checks after native fetch correction"
   ],
   "remaining": [
-    "browser correction qualification",
-    "owner capability and final integration"
+    "independent integration verification and formal repository closure",
+    "live canonical owner configuration/ingress and actual live records (release gate)"
   ],
   "browser_diagnostic": {
     "run": 52680527262,
@@ -102,5 +152,11 @@
     "cause": "Illegal invocation of browser-native fetch",
     "correction": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
     "recheck": 52681133410
+  },
+  "final_source": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+  "conditional_owner_capabilities": {
+    "adaptive_streaming": "No native HLS/DASH owner contract or manifests exposed; progressive MP4/WebM only.",
+    "captions_transcripts": "No owner caption/transcript delivery contract exposed; not advertised.",
+    "privacy": "Authorized playback bytes cannot be recalled or guaranteed uncopyable; subsequent requests fail closed after withdrawal/retirement, current Rights or session denial."
   }
 }

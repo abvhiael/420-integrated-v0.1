@@ -159,10 +159,22 @@
       "result": "DIAGNOSTIC: intermittent WebKit locator visibility/stability stalls",
       "path": "qualification/doobtube-dt-r16/dt-r16-18267235365.zip",
       "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    },
+    {
+      "artifact_id": 18265678030,
+      "name": "dt16-data-webkit",
+      "run_id": 52812577136,
+      "source": "c0a2976e79d83edecd81d79f6a95d42a35baef35",
+      "bytes": 1818,
+      "sha256": "455719561c86182075fb6938146734cbbee24e70ee75391dcd624ca044ea679c",
+      "git_blob": "7fb5158e6676ac0baba0c430cc1bd325a9b864e3",
+      "result": "DIAGNOSTIC: WebKit 1.51 browser/page closed unexpectedly during both Data scenarios (TargetClosedError)",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265678030.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
     }
   ],
   "initial_workflow_validation_failure": 52804870014,
-  "remaining": "WebKit native owner-workflow interactions; integration and closure",
+  "remaining": "Complete WebKit qualification; integration and closure",
   "current_run": null,
   "limitations": [
     "Owner API/browser scenarios use controlled fixtures; earlier actual owner qualifications are retained.",

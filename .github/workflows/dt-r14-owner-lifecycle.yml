@@ -1,0 +1,48 @@
+name: DT-R14 owner lifecycle qualification
+on:
+  push:
+    branches: [dt-r14-deletion-only]
+    paths: [dt-r14-owner.request]
+permissions:
+  contents: read
+jobs:
+  owner-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dab52764dbdf3ca6b52aaac1342010a70f94714d
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /media/
+            /execution/storage/
+            /sdk/storage420/
+            /cmd/420media-node/
+            /indexer/
+            *.go
+            *.sql
+            *.json
+            /go.mod
+            /go.sum
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Qualify actual provider-backed owner scheduler lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "dab52764dbdf3ca6b52aaac1342010a70f94714d"
+          mkdir -p "$RUNNER_TEMP/dt-r14-owner"
+          git rev-parse HEAD > "$RUNNER_TEMP/dt-r14-owner/source.txt"
+          DT14_QUALIFY=1 go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$/^DT14Deletion$' 2>&1 | tee "$RUNNER_TEMP/dt-r14-owner/tests.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT14Deletion' "$RUNNER_TEMP/dt-r14-owner/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r14-owner-lifecycle
+          path: ${{ runner.temp }}/dt-r14-owner/
+          if-no-files-found: error
+          retention-days: 7

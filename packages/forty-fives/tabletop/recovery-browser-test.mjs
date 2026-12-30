@@ -11,7 +11,7 @@ const manifest=await buildRestrictedFortyFives(out);
 assert.equal(manifest.assets,453);assert.equal(manifest.publicActivation,false);
 const {chromium,firefox,webkit}=await import(pathToFileURL(resolve(process.env.FF07_PLAYWRIGHT,'node_modules/playwright/index.mjs')).href);
 const mime={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'};
-const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost'),p=resolve(out,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));if(!p.startsWith(out+sep)){res.writeHead(403);res.end();return;}res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(await readFile(p));}catch{res.writeHead(404);res.end();}});
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end();return;}const p=resolve(out,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));if(!p.startsWith(out+sep)){res.writeHead(403);res.end();return;}const data=await readFile(p);if(res.destroyed)return;res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(data);}catch{if(res.destroyed)return;if(!res.headersSent)res.writeHead(404);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/games/45s/play/',key='bonggoggles:45s:match:v1';
 let seed;for(let i=0;i<1000;i++){let s=E.createGame({seed:i,seats:2});s=E.dispatch(s,E.legalActions(s)[0]);if(s.phase==='rob'&&s.active===0){seed=i;break;}}assert.notEqual(seed,undefined);

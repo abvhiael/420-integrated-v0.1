@@ -1,0 +1,2655 @@
+{
+  "schemaVersion": 1,
+  "sourceTreeCommit": "2e3e9a2c2d6bf45f0689b899c1cf3f4c3e6241ba",
+  "assetRoot": "assets/games/45s/",
+  "checksumAlgorithm": "Git blob SHA-1 (blob header + exact bytes); publication computes SHA-256 for each runtime asset",
+  "status": "implementation-candidate; quarantine retained pending corrective qualification",
+  "assets": [
+    {
+      "path": "a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "avatars/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "avatars/avatar-01.png",
+      "blob": "d84dec209627b0b9c7c4752fd55ef290cf84b56c",
+      "bytes": 126714,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-02.png",
+      "blob": "67b2c6c354ab3ac78e5bee41c7a6f08fb1ae29f0",
+      "bytes": 126748,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-03.png",
+      "blob": "a04d0fc5d27208d885fa3358af923b273ac2989a",
+      "bytes": 119101,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-04.png",
+      "blob": "bb8d54d4b52547bef0608b08d2ae16f89eee8cd7",
+      "bytes": 124669,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-05.png",
+      "blob": "7631613de42287698f9ab6bea6fdd7d89adf1229",
+      "bytes": 123995,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-06.png",
+      "blob": "c48fcf7a9e833c56ff529d0453a6633f2fc07417",
+      "bytes": 133135,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-07.png",
+      "blob": "ada0bd90d1abc7c3e64abaedaee86120854fbb05",
+      "bytes": 121919,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-08.png",
+      "blob": "c27b880ec64b8f47a8979525f11bf779bb4deeef",
+      "bytes": 119922,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-09.png",
+      "blob": "586ac4e12c87f5f84cc632b243c487b5235fec5c",
+      "bytes": 130265,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-10.png",
+      "blob": "94be044e1315641e81d32461cc6e465a4e51b640",
+      "bytes": 123071,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-11.png",
+      "blob": "3be55d45875da414fa31b11bb7c3e198e069039a",
+      "bytes": 119273,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-12.png",
+      "blob": "682f9c6e19442dddb3cf1a7bc6e8f4dfe2358ed8",
+      "bytes": 117176,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-13.png",
+      "blob": "e1d471c393ac240b6c163d6539c4619fbfa7e359",
+      "bytes": 123133,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-14.png",
+      "blob": "7744b8d78c3fd06f5d0370e289035d7dc53e522b",
+      "bytes": 126004,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-15.png",
+      "blob": "eb74a75046a07aef5de3b839ffef10885a1122f8",
+      "bytes": 128468,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-16.png",
+      "blob": "73b251c87747762b4b77e4c24db2a9c89f58d71c",
+      "bytes": 122912,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-17.png",
+      "blob": "ef3457a4a1753cb7a75936646ed7832a4ec86b71",
+      "bytes": 126754,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-18.png",
+      "blob": "b98a8e887f12a0763814f4edbc4095da9fe775a6",
+      "bytes": 121336,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-19.png",
+      "blob": "dbc04d58b049dccb0444a2ad3c5d9de01347b665",
+      "bytes": 119431,
+      "role": "runtime"
+    },
+    {
+      "path": "avatars/avatar-20.png",
+      "blob": "5d86b0cadaf24e0d6e701fdab483d16db376e643",
+      "bytes": 121379,
+      "role": "runtime"
+    },
+    {
+      "path": "card-backs/atlantic-lobster.png",
+      "blob": "43ec3a62c3f5283985dd7b2f2828a41662d0d837",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "card-backs/celtic-clover.png",
+      "blob": "05548c850f4de3993d17fe0bd6d267b80a592335",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "card-backs/heritage-tartan.png",
+      "blob": "36eb59a9c83d9a41bcfe5c9ccd9d09a47f3b425d",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "card-backs/maritime-anchor.png",
+      "blob": "716c269d18b249d458b22f50f42c2f8f30400946",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "cards/clubs/10.png",
+      "blob": "4174a4d3c34dd323c749a4f8b06ebfa09fa4d82b",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/2.png",
+      "blob": "7b90033be5f3d48a1fa315ba0162424b30a6b06d",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/3.png",
+      "blob": "9dd9dbf7b1bc9cff917af34a36125aefb7d3b469",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/4.png",
+      "blob": "f11bb3a6ac8e4b53c9560d43fe2db23c3269a318",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/5.png",
+      "blob": "9685efd4ce235c627f07dd8990072ed0bd521404",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/6.png",
+      "blob": "6819648b1ee7b7212a2f123978b439a4833087af",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/7.png",
+      "blob": "d16be7761eb03513fb5f3070f554c350c711399c",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/8.png",
+      "blob": "5a92c068dbabf20a18962339e35b70693f3a2d0c",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/9.png",
+      "blob": "21cb3bf3292182d21c862a63cf596a92322a9184",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "cards/clubs/a.png",
+      "blob": "bf18072d0c6f9ed2d67281dbc1bead80a01615c2",
+      "bytes": 163530,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/j.png",
+      "blob": "bf6fda18f4e9cf21cec219a6828898cb6c67899e",
+      "bytes": 176669,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/k.png",
+      "blob": "96eb7a7c02cf39eb6413548362b5bdc5cd54923f",
+      "bytes": 176809,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/clubs/q.png",
+      "blob": "50ba5ceeb792839645c64743e8d17673d4ee1efb",
+      "bytes": 178667,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/10.png",
+      "blob": "c11a079c6abcc4a87ea34a1efbf725366d9a6abd",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/2.png",
+      "blob": "a7ea2dc848e5df27f2f079600ead5d437f043b23",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/3.png",
+      "blob": "b00dafbc9a46c351b783f6e897df11ec9879a98e",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/4.png",
+      "blob": "7cb4afce9b3da195c5e711c518dc57c7bbd71aff",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/5.png",
+      "blob": "74f18744a5ed756bf2db6a5d8c9e7ef92030eb3b",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/6.png",
+      "blob": "a6d8577ebf670fed80d8d94eeaff4377d725c912",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/7.png",
+      "blob": "c2d65c8c274dd155f92dfb419d83c1dfa69cb62e",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/8.png",
+      "blob": "b1a213ef2aa5f9a274485a2c10ccf6e2ee23242b",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/9.png",
+      "blob": "dcce6a3e9ce2516289aaf8158743f538c581e73c",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "cards/diamonds/a.png",
+      "blob": "1bec43e79764b415bc5d99b6a70912c0399ff5c2",
+      "bytes": 156342,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/j.png",
+      "blob": "af50c6b4d1269f25a230ca45d031a06014a07205",
+      "bytes": 167323,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/k.png",
+      "blob": "f89c7026a3b8e21a6a3442e66d3607415fb624bf",
+      "bytes": 175817,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/diamonds/q.png",
+      "blob": "dd0e588a6a1f57fa621f42893a1d08612f039586",
+      "bytes": 172295,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/10.png",
+      "blob": "e46c10a0a8227c3a4b8b04e1acdef7a3f23cd32c",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/2.png",
+      "blob": "3dfaced54bfecc3719fe328fabda5fcf7b305620",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/3.png",
+      "blob": "c1c1566c088c525ddc6c5a8f7242e0208d8e0f92",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/4.png",
+      "blob": "408ec172b35751670923f54c1d254980e467a624",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/5.png",
+      "blob": "0b16864deafc92b25547ff1831481d98f83a395e",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/6.png",
+      "blob": "f7a6dd34014aeb3eaba6825f5b4f527835c41aad",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/7.png",
+      "blob": "9476341f4d53dfaac32efb3a6207950885bbc749",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/8.png",
+      "blob": "e16c921f71bf95ade1b1da6f0b82b165caab79fc",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/9.png",
+      "blob": "5caab72579ac325bc970075ea6bbaf834e9fc530",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "cards/hearts/a.png",
+      "blob": "d3601049856a39b38746a81f67e868ac32f216df",
+      "bytes": 163317,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/j.png",
+      "blob": "d991db7d7a337ce9d82f94e4362bf7b6ecc731bb",
+      "bytes": 173853,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/k.png",
+      "blob": "afe5b9f45c8b9e322c70535ec0d33587d5166a36",
+      "bytes": 185406,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/hearts/q.png",
+      "blob": "3c03a348445ed0be9708ec7f9066dbf840cf3f02",
+      "bytes": 181482,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/10.png",
+      "blob": "3366ae85579bd8ba60c88ab1f97eac55aca2ac0e",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/2.png",
+      "blob": "cb35b2d4f3c3afd94713bb034d79615a0cac2092",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/3.png",
+      "blob": "3fdeb630090c33777a60fac7fd1c5d1915a144eb",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/4.png",
+      "blob": "25da88202ca78f8a2564ef11f274407de1eccb46",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/5.png",
+      "blob": "cae45b5754fa46e7d8d32e1a989fa447399393e1",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/6.png",
+      "blob": "26ee6dbb34a02d60060b837d7c25c089eaa7efd1",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/7.png",
+      "blob": "054f68f33c978bdbeb2e35b1f71e04062ece5c64",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/8.png",
+      "blob": "27b114dbd268f6c38a4d4bfe630188495d81d61b",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/9.png",
+      "blob": "ced0798579f6b455c0616107f3ab88ce65b2a2f1",
+      "bytes": 350443,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "cards/spades/a.png",
+      "blob": "d4fef306354f6d2c32c0978d6bf71b28191038eb",
+      "bytes": 163992,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/j.png",
+      "blob": "abff54a21268341cdbbe5e3763280847043215dd",
+      "bytes": 182381,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/k.png",
+      "blob": "b024178cf513458a00d70aa2db1e5dbfcf4c4267",
+      "bytes": 173292,
+      "role": "runtime"
+    },
+    {
+      "path": "cards/spades/q.png",
+      "blob": "de70a4772824d17d75d2deb3a231514c21416def",
+      "bytes": 182845,
+      "role": "runtime"
+    },
+    {
+      "path": "logo.png",
+      "blob": "e3811f2e2a348a6ae1bcc39d3c2164f930c31898",
+      "bytes": 2897897,
+      "role": "runtime"
+    },
+    {
+      "path": "reference/cards/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "reference/cards/card-back-01-clover-celtic.png",
+      "blob": "6bbb31e8eb25947a2661ced67ffe619bb5e66bce",
+      "bytes": 464011,
+      "role": "reference"
+    },
+    {
+      "path": "reference/cards/card-back-02-anchor-rope.png",
+      "blob": "33d9a891d2816e006755d1e52df9ed7b7290f717",
+      "bytes": 463613,
+      "role": "reference"
+    },
+    {
+      "path": "reference/cards/card-back-03-lobster-parchment.png",
+      "blob": "2746ba28790dbf2313be8be4f154d90e2c493dd3",
+      "bytes": 456125,
+      "role": "reference"
+    },
+    {
+      "path": "reference/cards/card-back-04-tartan-celtic.png",
+      "blob": "cb648421b1aadf1dc611e7f354e8115fbd604a19",
+      "bytes": 466768,
+      "role": "reference"
+    },
+    {
+      "path": "reference/table/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "reference/table/table-felt-01-green.png",
+      "blob": "8caa8e82f63dddde0223c82e43d86697971f9774",
+      "bytes": 272091,
+      "role": "reference"
+    },
+    {
+      "path": "reference/table/table-felt-02-burgundy.png",
+      "blob": "89e0874044eefd4d1b4f298c4c3102d17e76474c",
+      "bytes": 273012,
+      "role": "reference"
+    },
+    {
+      "path": "reference/table/table-felt-03-navy.png",
+      "blob": "56689506b0191c09a2fcddfe3e2dd4f495f78d2a",
+      "bytes": 271341,
+      "role": "reference"
+    },
+    {
+      "path": "reference/table/table-felt-04-plum.png",
+      "blob": "529857d9abc1cc40227738642546042250715dda",
+      "bytes": 270487,
+      "role": "reference"
+    },
+    {
+      "path": "table-colors/burgundy.png",
+      "blob": "6470c4e7c92e714d33de0b13b28ac6a8cf6fd6f2",
+      "bytes": 512423,
+      "role": "runtime"
+    },
+    {
+      "path": "table-colors/emerald.png",
+      "blob": "930a9393d12330439322eeef87e571b90fa7c27d",
+      "bytes": 512423,
+      "role": "runtime"
+    },
+    {
+      "path": "table-colors/felt-mask.png",
+      "blob": "8674745626004aeb771175c3fffa6c76bdf0a202",
+      "bytes": 1575683,
+      "role": "runtime"
+    },
+    {
+      "path": "table-colors/navy.png",
+      "blob": "8566f22784a5a07fc0e32c690f9a402cf5a4c898",
+      "bytes": 512423,
+      "role": "runtime"
+    },
+    {
+      "path": "table-colors/plum.png",
+      "blob": "5bcd8628d32521a79dac382df5cfea42aa12637c",
+      "bytes": 512423,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/buttons/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/buttons/button-001.png",
+      "blob": "bcaec203214b79371e9dfce6af42c80a0386db8e",
+      "bytes": 108547,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-002.png",
+      "blob": "75947a64c97d122be615d9392115b130d4750c29",
+      "bytes": 98882,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-003.png",
+      "blob": "23352dba170ea0b80e14914a3fd1e0d2310125ec",
+      "bytes": 80161,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-004.png",
+      "blob": "e486979edcd95b1c546d1e68fe597675663661e1",
+      "bytes": 38858,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-005.png",
+      "blob": "2b2bcd5d55a381835c06e5dc3f7f904130fe0180",
+      "bytes": 69718,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/buttons/button-006.png",
+      "blob": "50971e3a5e539ab3ea34cf357fef4ff0dfd75a17",
+      "bytes": 84552,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-007.png",
+      "blob": "c7fca3e9b967848fe7dce5be80d5767e886d13de",
+      "bytes": 70137,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-008.png",
+      "blob": "acb80260af85bbb34f009e81355242e363afd92d",
+      "bytes": 64324,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-009.png",
+      "blob": "ab7e1695d79a2a7d66758c39fdceb2c7d3dbfd97",
+      "bytes": 34118,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-010.png",
+      "blob": "8000ba5bd6016437844d1720483f66ba0aab3563",
+      "bytes": 67807,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/buttons/button-011.png",
+      "blob": "acc199cd18667780831c31e636e491a71434aa76",
+      "bytes": 85740,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-012.png",
+      "blob": "1db8cddf5158c6a042569493589870a5165f251d",
+      "bytes": 78268,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-013.png",
+      "blob": "dc1f2cc434311d8844af121cbcf669be4f75252b",
+      "bytes": 64329,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-014.png",
+      "blob": "4a57c2d04a56ae46f45cc99614393fce2c02be66",
+      "bytes": 37599,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-015.png",
+      "blob": "78556de4706f350edfd08e5c7d99890b98624023",
+      "bytes": 67703,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/buttons/button-016.png",
+      "blob": "0419eaf566a16e626d06b1ee772b418767022681",
+      "bytes": 81998,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-017.png",
+      "blob": "ff557e0c2817e56bccd4c7aa478893b439ebde46",
+      "bytes": 74445,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-018.png",
+      "blob": "b8dc8772f217e965f03956b66ce3b7965fd79443",
+      "bytes": 59278,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-019.png",
+      "blob": "62f870f90bc40087cc4f043dd1e8352120a4804a",
+      "bytes": 68620,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/buttons/button-020.png",
+      "blob": "9551523b7c77120893afec2a71c5be2049822cc7",
+      "bytes": 36388,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-021.png",
+      "blob": "3f4e98c2f76dd732bf5e153b94a23b3822959871",
+      "bytes": 72823,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/buttons/button-022.png",
+      "blob": "8bc181e017a0cf3b3b0421bc8047ad74693557a5",
+      "bytes": 76161,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-023.png",
+      "blob": "c3c613d78838e76f4eba0c938f108ee9e1e7d1fd",
+      "bytes": 65135,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-024.png",
+      "blob": "b6903a3b46e6a72cad2381c3d10cda02cf2353f0",
+      "bytes": 57553,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-025.png",
+      "blob": "d6f342dfa2fe9fb56ccaaeb90579cfe78edb62cd",
+      "bytes": 31024,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-026.png",
+      "blob": "2b8dab87bd2b06e70252e6ad5e53db5b82fbcc91",
+      "bytes": 19235,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-027.png",
+      "blob": "4770d7c8a219a273f14972bb71c8ac929466e7ae",
+      "bytes": 19325,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-028.png",
+      "blob": "1611c31ca15ae2356e14782bc21ec6808bf5b305",
+      "bytes": 18301,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-029.png",
+      "blob": "fd3614cd4fd8292b0dd58ad34fc9f7603c9967fe",
+      "bytes": 19540,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-030.png",
+      "blob": "b1f9137053c69e6be161675b9fccbd411546fce0",
+      "bytes": 20449,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-031.png",
+      "blob": "71eeee0d25ed1372364fe751f0f83950d87e7708",
+      "bytes": 19673,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-032.png",
+      "blob": "1220673c6578e05a2b8a44c7d144b9c79b3c0aa7",
+      "bytes": 20764,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-033.png",
+      "blob": "437549da82f1717afb200a6bef557bca3c78f379",
+      "bytes": 38214,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-034.png",
+      "blob": "9d9adaf7a6514059c9cc318368109fc92fc4c05e",
+      "bytes": 40273,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-035.png",
+      "blob": "ee9a9660b41105d136dec3a5c6f8ce3809978371",
+      "bytes": 36989,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-036.png",
+      "blob": "854c81ae01d2994c5c78669f567560060e91f035",
+      "bytes": 34181,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-037.png",
+      "blob": "08aa2dc4988e94745503b1a7af26a17a27b9e2bd",
+      "bytes": 35705,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-038.png",
+      "blob": "6166d26902fb3795695b629ac92c2f999d7f5210",
+      "bytes": 33137,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-039.png",
+      "blob": "0401daa6c084d2287191774ec36309cde667aa25",
+      "bytes": 37155,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-040.png",
+      "blob": "bd3d3e86ffd960d5fab364a5c48e608ae7891d0b",
+      "bytes": 32566,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-041.png",
+      "blob": "04879f6d619e58090735100d79ea978404758a5c",
+      "bytes": 33242,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-042.png",
+      "blob": "3fd83125fd09df84081eef773fc3b0d6050b3061",
+      "bytes": 19027,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-043.png",
+      "blob": "4e90ac577cbdf7ca8fb126d85b7fcf60a6e4becc",
+      "bytes": 18985,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-044.png",
+      "blob": "ba97ef6b9b9dc4518347fe20cf879caaeba231bb",
+      "bytes": 17917,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-045.png",
+      "blob": "14d36e3d306f5a9800a163851b0c0c60407ac46f",
+      "bytes": 18963,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-046.png",
+      "blob": "07703a4788c6c0451f714b33db1fdadb352758f4",
+      "bytes": 16286,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-047.png",
+      "blob": "ef8a33e889faae3a0a8e9b7a10b28b1fd2a8d0c7",
+      "bytes": 15470,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-048.png",
+      "blob": "6af5741a0b86f04bf0a148f1ce18ba9d5c6cf13f",
+      "bytes": 15783,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-049.png",
+      "blob": "d3fa6084ca36ad2b03719d2b8de1900ec7c38610",
+      "bytes": 29750,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-050.png",
+      "blob": "d1f768438abeae16801aa9e03a74c5860e6e61b6",
+      "bytes": 29903,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-051.png",
+      "blob": "506bc5613309976521301eac5316750a41997d93",
+      "bytes": 29443,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-052.png",
+      "blob": "739570b2086bb3fc2b45696e8c6dda0fab09eef9",
+      "bytes": 16045,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-053.png",
+      "blob": "ce9d10c58e365696ce85e5d6d02f4446e19d8293",
+      "bytes": 15180,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-054.png",
+      "blob": "fb5c1780c208c04b0bbc2d6ee1b490339ec96a0c",
+      "bytes": 15448,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-055.png",
+      "blob": "14b05b052728ae3eec5e87984906ecf4e243f357",
+      "bytes": 12254,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-056.png",
+      "blob": "399711981e8e6968be1246349af53d8d1aa18a9b",
+      "bytes": 11394,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-057.png",
+      "blob": "8ba8b22a48fa06d774e3f7c8f160a0a327dc0a8d",
+      "bytes": 12404,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-058.png",
+      "blob": "6258bdbb9d2c2b2bba3c16c9734bb1d91cad3e9d",
+      "bytes": 12637,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-059.png",
+      "blob": "04d4e2167718fe4e27345efb2392062bbd7b9f2d",
+      "bytes": 11525,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-060.png",
+      "blob": "5ddd277328b8416c96a545ee6032eedfebd238aa",
+      "bytes": 12149,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-061.png",
+      "blob": "b9c099a41468b2a76cac0eeeab8d9f489a903d0c",
+      "bytes": 12194,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-062.png",
+      "blob": "9bd9f4082159caff5bfe8e36b1ae3024c21610e8",
+      "bytes": 11248,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-063.png",
+      "blob": "1d04394c3ac748eda76a840b8d780c11c72cffbe",
+      "bytes": 11677,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-064.png",
+      "blob": "972bcb2accd16f3697f304835ac08efbb56f012e",
+      "bytes": 11186,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-065.png",
+      "blob": "03d708f77b10e701d2f7757a5e777c4bff270b8c",
+      "bytes": 10793,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-066.png",
+      "blob": "6db60a1e5b07670a38dd06a4d6e3e04c33266e47",
+      "bytes": 11169,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-067.png",
+      "blob": "e2eba41a88cc4c3f5e035dc2ce6ace01b2e890aa",
+      "bytes": 10841,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-068.png",
+      "blob": "08c9093e0a085aa02b992d2eb4ff942ec9194c60",
+      "bytes": 10406,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-069.png",
+      "blob": "96c0b601a8c03309ea122d8367028d4d7a76c7a0",
+      "bytes": 10531,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-070.png",
+      "blob": "349d2e4ce6ca7d7bb552740560fcfd284929fec3",
+      "bytes": 11005,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-071.png",
+      "blob": "31fff4bc3ff2664c4a8650f54209b1508509ef5b",
+      "bytes": 10663,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-072.png",
+      "blob": "5cf6e3552e6c3c1ffcd5bb42dd3ca22952e0c2f9",
+      "bytes": 11007,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-073.png",
+      "blob": "8becf908786ba13d263f6bf8ab7193756c7af1d5",
+      "bytes": 17300,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-074.png",
+      "blob": "b05b1a48b6cc5850648a5157f170a295cfd0ea88",
+      "bytes": 15180,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-075.png",
+      "blob": "d73f2be5180f24f48d0d4e5343bafffbd34eda84",
+      "bytes": 15878,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-076.png",
+      "blob": "81a19ee04b8bab46ffc2be2439c745b8ee9faa7d",
+      "bytes": 15953,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-077.png",
+      "blob": "8e5086abadde7cdbf7cce7fb63bc195760654d62",
+      "bytes": 18833,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-078.png",
+      "blob": "3a8fc76329e7bad3196cea8b6769e55000129ba6",
+      "bytes": 17541,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-079.png",
+      "blob": "1e3f9ec885ddc64cc74d4d8c60487f83af6bc25e",
+      "bytes": 18505,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-080.png",
+      "blob": "393dd60d3d250b4f2d42f3b7192dd0ca710b2750",
+      "bytes": 14400,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-081.png",
+      "blob": "847d604a63b446aa575aaf8ea177f6be0a48ef3a",
+      "bytes": 15131,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-082.png",
+      "blob": "fcac548b4eb2ea34a577454bd5bc4b9ccf2af06a",
+      "bytes": 13502,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-083.png",
+      "blob": "06433c069f76db2964745b039eade7d987463b3e",
+      "bytes": 8692,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-084.png",
+      "blob": "cb7066841f5201c75908a5d232607e697ad3da11",
+      "bytes": 8789,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-085.png",
+      "blob": "eb6c79a5be6889201f98cbd6a949d7be68c85e14",
+      "bytes": 17283,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-086.png",
+      "blob": "9701b5628051f45d93b9fe95c7ccc0d53610af9a",
+      "bytes": 15622,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-087.png",
+      "blob": "cadbeacf205a299f01b64233330171b43e6fa9ca",
+      "bytes": 16030,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-088.png",
+      "blob": "bb040d3f6ff500e847bf33bf5cf5c606f66355a6",
+      "bytes": 17431,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/elements/element-001.png",
+      "blob": "e9943a8dd277645c7feacb6b96be1a9b8c923c9e",
+      "bytes": 225874,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-002.png",
+      "blob": "611221cbe8aae5d26c5a7868455e2da4aafa9486",
+      "bytes": 177026,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-003.png",
+      "blob": "8d91fd8e59581ccab7419f18e6bf4546a52ea793",
+      "bytes": 71162,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-004.png",
+      "blob": "bb4f68de59eab27b32e3192343ffbbd73aa66d34",
+      "bytes": 96424,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-005.png",
+      "blob": "bc18ae3dbc41defb75761c6e52e8dfb97ec99de3",
+      "bytes": 43516,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-006.png",
+      "blob": "1857dc9564d696a0a215bb784522e21182068728",
+      "bytes": 36611,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-007.png",
+      "blob": "f017267eb829011f3bee21ab79869863f1022369",
+      "bytes": 32342,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-008.png",
+      "blob": "dad8536be9f72b9878eb923262c3dbde0bf00c82",
+      "bytes": 20623,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-009.png",
+      "blob": "5d3360f324a594b41305c4a5df1b989b1c6caf89",
+      "bytes": 21647,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-010.png",
+      "blob": "a46eecace71f1ad9df567f071b812f7ecf1596ea",
+      "bytes": 15277,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-011.png",
+      "blob": "8c2fcc8e909b20b92f03af9504d7baa990479f2e",
+      "bytes": 14146,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-012.png",
+      "blob": "a8ebef05c90ba510cfd51044fe065ff45b767825",
+      "bytes": 13930,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-013.png",
+      "blob": "e0773c38ad40d88549f84948b668417800974572",
+      "bytes": 14609,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-014.png",
+      "blob": "459e242e6a7269556abd1269f6f900c31158a9d6",
+      "bytes": 15050,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-015.png",
+      "blob": "d54d4f07fc47f804e2cc5be5bc3c389b9196df29",
+      "bytes": 15181,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-016.png",
+      "blob": "d5950b6889d202fb6c4f191e852fd92031610dc5",
+      "bytes": 42457,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-017.png",
+      "blob": "9e8f3ef0380a67e07e3b0b07b78dafb1b9ba4d4f",
+      "bytes": 37411,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-018.png",
+      "blob": "c982a1606ae70c44caf1464a3ea63628d4970282",
+      "bytes": 36053,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-019.png",
+      "blob": "2ad0a8122fa219378001be47f84bdc2562f120b2",
+      "bytes": 20683,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-020.png",
+      "blob": "1035ac6deb4531c8d991ea09cd5920901b012076",
+      "bytes": 19454,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-021.png",
+      "blob": "dfaaf936b551c77f071d2946429e95b1cc9f34fa",
+      "bytes": 175745,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-022.png",
+      "blob": "cfc51b4a97b4fd47a44308da55280b525f920c6e",
+      "bytes": 177444,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-023.png",
+      "blob": "8be7f4582dc24fd032b6fbdb8e8d7eda31d66fbf",
+      "bytes": 164821,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-024.png",
+      "blob": "7052e3abc6cd0acba0980379a22f5454878c468f",
+      "bytes": 190282,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/elements/element-025.png",
+      "blob": "49dc6b6cb6c9581af8882933bced9fb7c15fa063",
+      "bytes": 28418,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-026.png",
+      "blob": "c1631f0d9d0931cf2c69632b78eae605c0be3d66",
+      "bytes": 23980,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-027.png",
+      "blob": "0a90df85fe440f3bbfa7aa47fcbfec13ec21493e",
+      "bytes": 26570,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-028.png",
+      "blob": "df3572b1bd15dbc3893fabe0be14ab8faa7bdd04",
+      "bytes": 26486,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-029.png",
+      "blob": "e1ac000a7553032ed08a130a86a34f78c97e92d0",
+      "bytes": 57557,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-030.png",
+      "blob": "22b5d179b05bb3e3ebb4b1716668fd24d986968d",
+      "bytes": 57422,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-031.png",
+      "blob": "cd65888945e840596f1358672da74ee9d70dd16b",
+      "bytes": 53987,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-032.png",
+      "blob": "5f499413248d1f342d6d72a5cd520da4e6a54778",
+      "bytes": 45885,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-033.png",
+      "blob": "756768b642a14a88d636d2f5bd32d18728f62a66",
+      "bytes": 54701,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-034.png",
+      "blob": "1aee2f962784e9d03f87e259fa2417e3fdb7907a",
+      "bytes": 49296,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-035.png",
+      "blob": "135cb850e99ce42d690f919452fb03823bc3e939",
+      "bytes": 44507,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-036.png",
+      "blob": "2e6563db0836c59cf239e0edeb7ccb117be66d5c",
+      "bytes": 42991,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-037.png",
+      "blob": "c9e124801e482e1a6e5dc3a52f8ff7a53fe1018a",
+      "bytes": 38241,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-038.png",
+      "blob": "45b726f1f1f25c7256bc0b140ee381da61847a9f",
+      "bytes": 40003,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-039.png",
+      "blob": "1d1454e2b050d23e0b3a19f5a60c85cadb07846a",
+      "bytes": 14958,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-040.png",
+      "blob": "06b6150c9e5ab90f397b6e580cd784de5f29da86",
+      "bytes": 14351,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-041.png",
+      "blob": "9f61ab4996d1fbfc8431d2876b1ebc5dc1b2ddc2",
+      "bytes": 13447,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-042.png",
+      "blob": "47025b8ab5d9a4ef9b25f6eaeeba03e1995cfe24",
+      "bytes": 13628,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-043.png",
+      "blob": "abe890c89a8937be5d51e7a38bc5000ac1b98e14",
+      "bytes": 14804,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-044.png",
+      "blob": "ab550ef791daaeac0f3e3bafbe14392f7c80b674",
+      "bytes": 16135,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-045.png",
+      "blob": "6cde5400b41c7c1735acd3539361c0490b707108",
+      "bytes": 15869,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-046.png",
+      "blob": "02024c0588cff01c382d3221c370fa9fc122aa76",
+      "bytes": 15293,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-047.png",
+      "blob": "bed0275887be67847c8ee4f49c2e0be077d37296",
+      "bytes": 36689,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-048.png",
+      "blob": "018315a02b352d0234dcc521e47a04f5fe38234c",
+      "bytes": 8962,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-049.png",
+      "blob": "e15b7e8408df8def95428c5d0f20fd80480a16cb",
+      "bytes": 9338,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-050.png",
+      "blob": "f034de54524f64fd749e82d1cfec689a92c0d70b",
+      "bytes": 6167,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-051.png",
+      "blob": "b470d906e2e45da734d4d91ac38443d6ca619bff",
+      "bytes": 5744,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-052.png",
+      "blob": "94f6a224f2d3dcc33758705b48aa9246f5e468d8",
+      "bytes": 5923,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-053.png",
+      "blob": "70683ec9ff123396b02ea48cda662eae6fdadf4b",
+      "bytes": 5720,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-054.png",
+      "blob": "cc883b80711e64f9746d8b948f55f7b47dcfb250",
+      "bytes": 25091,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-055.png",
+      "blob": "c3955663229bcb2c9522fd36ad73ee60fbfaaf93",
+      "bytes": 8889,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-056.png",
+      "blob": "bf585836a2df342b8cf7dc5affd7db4a53f62344",
+      "bytes": 9317,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-057.png",
+      "blob": "331da77b24f813335828461967aa693b2ce31b5b",
+      "bytes": 6473,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-058.png",
+      "blob": "c583b305f8f5a0aa8df95c9aa345a816c7462f0f",
+      "bytes": 5772,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-059.png",
+      "blob": "7eeca8638ec7d5e5ad2ccb663c174e17e33db9be",
+      "bytes": 5887,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-060.png",
+      "blob": "4d7479c8d4dc679fa0fcd8bb0635baa178bd08e5",
+      "bytes": 6011,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-061.png",
+      "blob": "5810cfd4cceb7d3eec58e7a870261ba452395a79",
+      "bytes": 14144,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-062.png",
+      "blob": "230e124ce2194fdb7b744a394b9e4aa1350b3a8a",
+      "bytes": 13528,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-063.png",
+      "blob": "8071d3d45f2b2cb63798294e6c7c594dee58a009",
+      "bytes": 13444,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-064.png",
+      "blob": "f7ae43f0dd443904180ebf58818077963825708b",
+      "bytes": 14197,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-065.png",
+      "blob": "026f1f928ae187784a4636dc506ed9539b8e0cf6",
+      "bytes": 8765,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-066.png",
+      "blob": "2d05ef80309508a2cb3d95ec674f6cd64a285357",
+      "bytes": 9326,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-067.png",
+      "blob": "a0fe4b1aedb0dbcc08f835b1a8df9f36e2bfa3b7",
+      "bytes": 10246,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-068.png",
+      "blob": "df60e91b55d269b017a4feb28dc3ae919afbb458",
+      "bytes": 10846,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-069.png",
+      "blob": "c76d53afb77e8a580efdabd897c6305be598e7db",
+      "bytes": 26829,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-070.png",
+      "blob": "2e4b4372a76b9af4d372f850807ca17843293d39",
+      "bytes": 8202,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-071.png",
+      "blob": "2e3a685350e2baf1f37ffe1bffebc4546bbb0493",
+      "bytes": 6323,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-072.png",
+      "blob": "e1b719337338d2aa5a085a70eea6f62cfa12464b",
+      "bytes": 12491,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-073.png",
+      "blob": "b27d9a676d7bc7b7522caed35f843109c1555553",
+      "bytes": 6280,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-074.png",
+      "blob": "c6975edae86eac5ba21b00b7583d4fde41582437",
+      "bytes": 16267,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/elements/element-075.png",
+      "blob": "f6966b9947f18e10181372a9e62d2a041509a691",
+      "bytes": 26981,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/elements/element-076.png",
+      "blob": "0a6d83ac9bee17953c8e84ab1c799e4b384f71f4",
+      "bytes": 44843,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-077.png",
+      "blob": "73d99cf020ecf664fc36b2ec1d270c3f782fafc1",
+      "bytes": 30516,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-078.png",
+      "blob": "abc6228751fc1e1855543150178ade7fe44cb5aa",
+      "bytes": 47325,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-079.png",
+      "blob": "1ebb9be0bb34971e80bb05bb7bb87a4d4989a8f4",
+      "bytes": 18780,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-080.png",
+      "blob": "c775e383c5b77a4c539e8ab6a287c25d0499e4f3",
+      "bytes": 7411,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-081.png",
+      "blob": "02b4eec5de4b0cac1dd97b52e7d5693375bea47e",
+      "bytes": 19099,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-082.png",
+      "blob": "49042ffd73a62644e89dc6e56cc600f3c2398028",
+      "bytes": 16119,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/frames/avatar-frame-01-celtic-clover-a.png",
+      "blob": "96229271921a95075e64858505c52e0b289501ea",
+      "bytes": 158495,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-02-celtic-clover-b.png",
+      "blob": "6460e60ea804fbe47c18046c193ba70a6c14baaa",
+      "bytes": 153936,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-03-ships-wheel.png",
+      "blob": "356b8722e3b1df66f6556056bd9ec7ebdc266e1f",
+      "bytes": 157573,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-04-green-knot-clover.png",
+      "blob": "b63e35e5523adab2f0ba8b0adb5e3d00ba174ddc",
+      "bytes": 148593,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-05-rope-lighthouse.png",
+      "blob": "5b889795587a59e89b8f0228f25bf3fc80fde6b7",
+      "bytes": 164348,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-06-thistle-wreath.png",
+      "blob": "39f04f255d39e17daa7d3dea111b6529dc1b4a0e",
+      "bytes": 171359,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-07-maple-laurel.png",
+      "blob": "eb2b4975dea047a1e576d722d31f306bff0359ae",
+      "bytes": 168896,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-08-cannabis-laurel-open.png",
+      "blob": "077ba22529cbc5fb125b9e7002f7c9f6e2f1cc84",
+      "bytes": 164700,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-09-gold-laurel-open.png",
+      "blob": "75bfb6a77fe1af2c16ef63f6ba76c50cc00712cb",
+      "bytes": 149019,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/avatar-frame-10-cannabis-laurel-ring.png",
+      "blob": "ac69a96638fe5f9feea0efc534aad5fa0288956a",
+      "bytes": 172627,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-001.png",
+      "blob": "e3efee2b60f85eea345c9d23e3fc1ec82faaf5bf",
+      "bytes": 42151,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-002.png",
+      "blob": "833bc36b59a4cd844f6ed3456bbeb36596a99fe3",
+      "bytes": 47634,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-003.png",
+      "blob": "7dc13f6a385bdf124a153a7575817df730942592",
+      "bytes": 47075,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-004.png",
+      "blob": "425031da40c477b547457ae8f21b0ba91094154e",
+      "bytes": 48401,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-005.png",
+      "blob": "448393184a8a79b96580eb82bd8ce7ecb3c2e27c",
+      "bytes": 97706,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/frames/frame-detail-006.png",
+      "blob": "ecee3d18f6cf6301cdebcf3939de370108ce36ad",
+      "bytes": 46261,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-007.png",
+      "blob": "66ca07d2eb49dee3be83a9c0f0b9e7aac75086b8",
+      "bytes": 36368,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-008.png",
+      "blob": "58cd7ee297bc6ad52cdacd60896675e3314e3c5c",
+      "bytes": 47459,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-009.png",
+      "blob": "9abf8f762d11efeec36784e91db4b97c9e12825d",
+      "bytes": 42105,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-010.png",
+      "blob": "2b8d843e47b3426f17796f7218da43396ae37bb4",
+      "bytes": 45068,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/icons/status-icon-011.png",
+      "blob": "36ff6ea949dbd3950d219ef3e40da3a6053940f8",
+      "bytes": 23482,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-012.png",
+      "blob": "49a9e522183601879bad38fbd50a529f8eae6630",
+      "bytes": 25010,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-013.png",
+      "blob": "a32d59a24881ac389348a649f3c8306dd4596004",
+      "bytes": 21802,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-014.png",
+      "blob": "a6e6ece3a72d7fcb6e1b1841a86be52ed3adee8f",
+      "bytes": 49457,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/icons/status-icon-015.png",
+      "blob": "f8cab484d1a7a00f4a04ea69ae0b383619fa4a47",
+      "bytes": 16149,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-016.png",
+      "blob": "23d9eac6c0be05fa15491fececc2fbbc8536d979",
+      "bytes": 41237,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-017.png",
+      "blob": "77b1a5fc913a5bc18d2964dac771253159875ad3",
+      "bytes": 30435,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-018.png",
+      "blob": "a4249887a7a9f7b7f08beacae1d953745ecce84f",
+      "bytes": 36431,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-019.png",
+      "blob": "53f32552f220d9a49df3fac3e39a7a65455d2e4e",
+      "bytes": 31745,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-020.png",
+      "blob": "559516044c5417195b59a6b0d23caad9e93536f6",
+      "bytes": 33801,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-021.png",
+      "blob": "21aeb214c00762d86449a85197628ce27abaf5e9",
+      "bytes": 31528,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-022.png",
+      "blob": "a7268e7794310b22594bf56316fed5c8ab8f7bd6",
+      "bytes": 32562,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/panels/panel-a-001.png",
+      "blob": "0fbcd0c7d681bf3931ff87c9d48b345008664445",
+      "bytes": 149725,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-002.png",
+      "blob": "a258789a43af5f2e8df85862dcb0bb1344f87970",
+      "bytes": 55312,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-003.png",
+      "blob": "bea5196ba12a527042666cc3e6c7dceeb59f41f0",
+      "bytes": 67749,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-004.png",
+      "blob": "d9269f0a3968dd866ddf954bce67766b2d54ba59",
+      "bytes": 122278,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-005.png",
+      "blob": "ed3a8c850dd98fe003a894d4f07cd5328ab1ccdc",
+      "bytes": 185391,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-006.png",
+      "blob": "f28bb114faf9bd5c3b233423cb78eb354977ab28",
+      "bytes": 17812,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-007.png",
+      "blob": "67f8f927fa975e56cd8af404310dc7b88b9e0236",
+      "bytes": 25963,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-008.png",
+      "blob": "25a4dd3258515dc32ec3d9776f207849ef811145",
+      "bytes": 14667,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009.png",
+      "blob": "98e868eeb7c95d8b8161a2a3795eca2beba0654b",
+      "bytes": 1092945,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-010.png",
+      "blob": "02d36e9131ed693209d5fb5fa00f57cd5bb5a033",
+      "bytes": 127144,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-011.png",
+      "blob": "6dd96daa9e6162ab63fbc5020dd0893d88a6bc2b",
+      "bytes": 255272,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-012.png",
+      "blob": "e9c11eef7a546b3e128cc4389dd689a10bb0a4c8",
+      "bytes": 43831,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-013.png",
+      "blob": "eefa2ae79659e94a9dc1e2b3fe8c3434d54f4716",
+      "bytes": 35844,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-014.png",
+      "blob": "ffb333570034d11dfdd051309ee62bb8e6208e1a",
+      "bytes": 123885,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-015.png",
+      "blob": "9e1f09d122188c9bed6dc8376f902de03a47eea8",
+      "bytes": 236977,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-016.png",
+      "blob": "fdb2bbe134085a51090cc9b683db0195a506dabe",
+      "bytes": 68374,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/panels/panel-a-017.png",
+      "blob": "c7091df2139ae4c68b916f75bb545673f9742335",
+      "bytes": 17763,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-018.png",
+      "blob": "bfcd25fa64d2813f06511e15cbd0a150d4bbf558",
+      "bytes": 117321,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-019.png",
+      "blob": "c8d8e6fe6f0d7de42d9833a72f6a8d4357711295",
+      "bytes": 105753,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-020.png",
+      "blob": "5f1ab739e8b5a4587dcc3353be43a28e84665afb",
+      "bytes": 110620,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-021.png",
+      "blob": "d7fffd7d363b939b60e11cc28653c09106ecb674",
+      "bytes": 30629,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-022.png",
+      "blob": "1ac3f7d7825f3e6301f7da2328a05e7847fb5938",
+      "bytes": 31075,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-023.png",
+      "blob": "3191425174653fab725df80020caa65fecb3ccac",
+      "bytes": 8025,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-024.png",
+      "blob": "778f5c800d9f06d574a4774ee537493a80d42975",
+      "bytes": 7685,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-025.png",
+      "blob": "5be754a857dc97a493076e843fc6c77c9a4bf585",
+      "bytes": 77945,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-026.png",
+      "blob": "7178b101dd6b4e9b587cd13e1b0c85f1c1646839",
+      "bytes": 23391,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-027.png",
+      "blob": "5049a314badeea992a180b22feeed4c965c888ae",
+      "bytes": 51161,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-028.png",
+      "blob": "5868502c54b2d8948275abdd54b455415c57ba77",
+      "bytes": 38602,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-029.png",
+      "blob": "d6b68a75b65269f191c4ffdae4e8b7f0aac36ff4",
+      "bytes": 15569,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-030.png",
+      "blob": "539ff86d0f69967a507b52abcb2063ac249bbbad",
+      "bytes": 17099,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-031.png",
+      "blob": "fa6525d5f65d549d28dbf12d90cfeebbfc6e518d",
+      "bytes": 7136,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-032.png",
+      "blob": "d32a413e1d492cdaa333df0f86869c8f192ed006",
+      "bytes": 6640,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-033.png",
+      "blob": "58aaa8daa5e9d223ced434918b627fa408290de7",
+      "bytes": 6681,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-034.png",
+      "blob": "bf063ac06a93309fdad4485f7bbc10d2f4ab3f06",
+      "bytes": 6681,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-035.png",
+      "blob": "edbf4ad37c4366bcd5524d7f2a9929f14e6803e6",
+      "bytes": 6352,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-036.png",
+      "blob": "3c58bb33bee5ebc312ea13306bbdf043514b0d19",
+      "bytes": 6553,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-037.png",
+      "blob": "dcde2421e76ec8e5b1975386ffef2d78553d30a6",
+      "bytes": 6578,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-038.png",
+      "blob": "983231c113ce08b0b54ee0a0b4504fe25104e7b9",
+      "bytes": 6740,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/a",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "bytes": 1,
+      "role": "marker"
+    },
+    {
+      "path": "ui/props/avatar-prop-023.png",
+      "blob": "22f771212861d14948d52f4bd6b3c4d04d4aa4f2",
+      "bytes": 31871,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-024.png",
+      "blob": "730d33cbe235e16faa41e08089a5a62b34276cbe",
+      "bytes": 30978,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-025.png",
+      "blob": "aa032ccfef0ed73f2c5f4faaeabd1d9ea593050f",
+      "bytes": 30935,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-026.png",
+      "blob": "dfc60d14a1d056417403ad31383635ec580dd805",
+      "bytes": 32174,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-027.png",
+      "blob": "0cf5f3cc61e5d46ddc81dc50bbaaf97871b60e21",
+      "bytes": 25758,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-028.png",
+      "blob": "1a44a60530bbca2261201e53c95f6be6b4afd499",
+      "bytes": 28894,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-029.png",
+      "blob": "fb2470b01814d1803cc25cc1d5fb783fc808284c",
+      "bytes": 29740,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-030.png",
+      "blob": "e99e4a7c1e23479b7eb16adc12877fae82620ce8",
+      "bytes": 20582,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-031.png",
+      "blob": "3a1395c88a428c927cb3d77d2c8da650d6baf236",
+      "bytes": 32788,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-032.png",
+      "blob": "a03c29eb32203fe2955733b7bf8ba7cf096bb320",
+      "bytes": 52796,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-033.png",
+      "blob": "233c87ed3ebfebf54d2bc66070efe5513d5425eb",
+      "bytes": 22944,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-034.png",
+      "blob": "de8fb371870fbbd3787a2fec0d15864abbabed21",
+      "bytes": 49580,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/avatar-prop-035.png",
+      "blob": "d62beaa694aac2531b875b3d6091428bab47fd9e",
+      "bytes": 30749,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-036.png",
+      "blob": "61bf81d7ba95402e31c80250610f56aee6ef9ba7",
+      "bytes": 35316,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-001.png",
+      "blob": "f2938d6fd9d742e91904f266f36d3d7f6c010fac",
+      "bytes": 231567,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-002.png",
+      "blob": "8b1d1fda8d4e9281a49b43a0989f7927a157d2c5",
+      "bytes": 247966,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-003.png",
+      "blob": "d65da5e6b1dc43745aa4ce0d3e677c43cd1a8c35",
+      "bytes": 103652,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-004.png",
+      "blob": "89158bc9a610d6cbce8f88261c6508313d282289",
+      "bytes": 90457,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-005.png",
+      "blob": "0302bb78e586200a9f4909c502c4fec0c4e97285",
+      "bytes": 87212,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-006.png",
+      "blob": "785db1ef73d1ae00c8f3b1ebd075de627877ab0e",
+      "bytes": 161261,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-007.png",
+      "blob": "944c5be705ec6f6e37fc4b1c144b594dc959a441",
+      "bytes": 105223,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-008.png",
+      "blob": "c469e576eaf467e80f8bc20dd7957cb9b8295575",
+      "bytes": 80251,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-009.png",
+      "blob": "19eeb8245f2f07f975def2b6e8d86501b991e750",
+      "bytes": 107709,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-010.png",
+      "blob": "3decd095c74fe2f5cd7e691ad9c816c8616f7107",
+      "bytes": 82899,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-011.png",
+      "blob": "e60dacc90c312bbd52e3686fa61577034571b846",
+      "bytes": 75224,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-012.png",
+      "blob": "5eaa7718b9cf5b1aaae24fb4d9ed939b34dad9b9",
+      "bytes": 65334,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-013.png",
+      "blob": "db38e37331a7b6203f671bd7f3013b619840652e",
+      "bytes": 64735,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-014.png",
+      "blob": "5570b0a7287ba586aa7f82572f07f8c67cf7f238",
+      "bytes": 60347,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-015.png",
+      "blob": "124a0ace9b55f317fa26e4b47597536948821919",
+      "bytes": 47786,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-016.png",
+      "blob": "af58e5a6e91a9583e11de04d737e512e4f78c0a3",
+      "bytes": 138891,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-017.png",
+      "blob": "1881208587a9b57f7b564424c0a3228d2f6cf38c",
+      "bytes": 10321,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-018.png",
+      "blob": "3491802ce929745e8f7a4ac9480d6ae96a409d05",
+      "bytes": 33006,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-019.png",
+      "blob": "6f5e2174370924f08388dbf1a6309ae3a69f81d9",
+      "bytes": 20126,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-020.png",
+      "blob": "832c2f2a6ec5cbbddd75ed9c8e2dca33320db65a",
+      "bytes": 101603,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-021.png",
+      "blob": "d507e491f21d41b115346d8cfaf5d38c0b39ae96",
+      "bytes": 29171,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-022.png",
+      "blob": "db38cf4d6315f1d04bf7279ab0fce545f247dd2f",
+      "bytes": 148189,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-023.png",
+      "blob": "703a958eefdadc979303d8adf9b6373d59c9c68c",
+      "bytes": 27659,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-024.png",
+      "blob": "94df9f71c5f23ad9755fa1ca390d49f74708142f",
+      "bytes": 20485,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-025.png",
+      "blob": "34a57c9ff2e8685b7a071cac2514e53ec1603fce",
+      "bytes": 95035,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-026.png",
+      "blob": "21c3a49f2626b6232d7eadd2369404b6d85a9b6a",
+      "bytes": 20457,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-027.png",
+      "blob": "a7d4f1e5f64dbe5bc7bc548d28e535a0dde4667f",
+      "bytes": 51200,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-028.png",
+      "blob": "929cdcfee40dfd63950c30a5a63b81fbf9099c09",
+      "bytes": 9892,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-029.png",
+      "blob": "52c1629a535017e13dae5b2e55fa5bb999802771",
+      "bytes": 19468,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-030.png",
+      "blob": "25003826bddfc16de9b5b3053ebffa8e6ec0ffd7",
+      "bytes": 68186,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-031.png",
+      "blob": "0d1cbfd1de122b66f22e772e4c49388c1a8d4013",
+      "bytes": 17302,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-032.png",
+      "blob": "ef1256289cd226adfd3f8a140aba87798df6bcca",
+      "bytes": 12205,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-033.png",
+      "blob": "000ba7fa98a72da1244a910a361e3a18be5614eb",
+      "bytes": 9108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-034.png",
+      "blob": "0bcce1866eb5b96d1158a0541cb8d731fd585786",
+      "bytes": 24635,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-035.png",
+      "blob": "b85083f6bcf08635223b9b42559566fed6f1b416",
+      "bytes": 22538,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-036.png",
+      "blob": "0498a9dda746a07687fd0bf8718fd72689e148ea",
+      "bytes": 18942,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-037.png",
+      "blob": "6afb794dc9a95b64235adefecef1a971edbc750a",
+      "bytes": 6394,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-038.png",
+      "blob": "37024f3437fbf88f252a05c852892fcebc460070",
+      "bytes": 6223,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-039.png",
+      "blob": "b7f77fa82b0e16beff33acded5e0e7ecb2d6d23a",
+      "bytes": 6438,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-040.png",
+      "blob": "8b81eb5a1420e115e304febb4a3a4d0ca143a9d6",
+      "bytes": 16415,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-041.png",
+      "blob": "c7543b69665a4efb14a997742dc491a45a6c15dd",
+      "bytes": 11362,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-042.png",
+      "blob": "50f927d5f841634a14dd63c851c66d9f1c033df7",
+      "bytes": 22513,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-043.png",
+      "blob": "607d152d02620fcdeb80c653e32d03b81e28621b",
+      "bytes": 34902,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-044.png",
+      "blob": "a3c3dd6e855cd6b73f6fe86d4fe4293138d07e37",
+      "bytes": 42265,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-045.png",
+      "blob": "6ca1f9ff8e42e4313b9f5c71fdb4fc7a0a5a6ce1",
+      "bytes": 58567,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-046.png",
+      "blob": "3029439fe336792043dd9928dc93713d13720b0a",
+      "bytes": 36135,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-047.png",
+      "blob": "fe073bbb1646fa53f86c44221c3b58323be27704",
+      "bytes": 33803,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-048.png",
+      "blob": "a75b00afceffd39c44031678eac37ba696a4ab35",
+      "bytes": 67506,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-049.png",
+      "blob": "160231b983cbfb60d1d182c0493cae78017cf5ab",
+      "bytes": 23444,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-050.png",
+      "blob": "0cce0e40fb7c0246fc8764732ec962133e112c13",
+      "bytes": 23715,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-051.png",
+      "blob": "17a32cfd3811608fc84350bcd36b874ac2236747",
+      "bytes": 24077,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-052.png",
+      "blob": "31bcdba20b8987956cd164f07e8156a924337e61",
+      "bytes": 24031,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-053.png",
+      "blob": "eab9ca82b299e6abfdcb058074c02576f550162d",
+      "bytes": 44497,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-054.png",
+      "blob": "f5df862613107efdedad0082c590d51236cb5517",
+      "bytes": 33831,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-055.png",
+      "blob": "9067477d4702b87af761c1df0e02f791be2e4f7e",
+      "bytes": 30837,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-056.png",
+      "blob": "e6a72d8b84bf22dd8ef113a118b01e4ffb75d598",
+      "bytes": 26260,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-057.png",
+      "blob": "8e2dcc2578195427b01af3a7a58e0f2740ca8086",
+      "bytes": 40816,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-058.png",
+      "blob": "c5672e53e0c6a0c93cd900e8c53fa38c62266b13",
+      "bytes": 70814,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-059.png",
+      "blob": "f090978981dd968f341dd290baac672eda3d48ff",
+      "bytes": 39832,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-060.png",
+      "blob": "822876487872bee8adf95ab2bfbdfec446295d7d",
+      "bytes": 34386,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-061.png",
+      "blob": "5d710aae7bd9d8a462623632b85b9ddd85959223",
+      "bytes": 44584,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-062.png",
+      "blob": "2c0060fe2a3c27129f9adb5b5f03a2ba21a34b59",
+      "bytes": 37837,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/props/prop-063.png",
+      "blob": "15f844009b52a6bf9baf09e408a83ccc2bc0df48",
+      "bytes": 39885,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-064.png",
+      "blob": "3c16996c44551e03b3f20351d15001eae3e7a38e",
+      "bytes": 53005,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-065.png",
+      "blob": "a79ee65a407fa0fb2a399a9ae5a435d87fb6cb4a",
+      "bytes": 43476,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-066.png",
+      "blob": "800da3e3569b0077b91feb0818d68e822c629611",
+      "bytes": 182023,
+      "role": "quarantined"
+    },
+    {
+      "path": "ui/qualified/avatar-disc.png",
+      "blob": "efeebbe287bb18ab1d4e9b408b7f3dcbe5bce650",
+      "bytes": 77496,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/caption-panel.png",
+      "blob": "cd0a1094edc9155036cc615a9cf5bac721b1b5d8",
+      "bytes": 231392,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/chat-panel.png",
+      "blob": "b680e686cd2dcc4d31636c3edfcab9807000695a",
+      "bytes": 269588,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/clover-nameplate.png",
+      "blob": "bb6a28122671f872d8c37a90591045c443bb1d8f",
+      "bytes": 71626,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/scoreboard.png",
+      "blob": "801a791c1e0e8dc2239b99c84f2ff212796cd2bd",
+      "bytes": 344853,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/selection-panel.png",
+      "blob": "12adf710859547fda327be1e0986370d6609d597",
+      "bytes": 174621,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/tab-strip.png",
+      "blob": "3401d77247f7b873732e6f3580f35b9b6bbc5c45",
+      "bytes": 126892,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/qualified/tabbed-panel.png",
+      "blob": "246e949c658e5bdec2500fff8945c62b9b8a027b",
+      "bytes": 361377,
+      "role": "runtime"
+    },
+    {
+      "path": "wallpaper.png",
+      "blob": "79de07207e50d560965dd7481668831d6384b3b6",
+      "bytes": 3155816,
+      "role": "runtime"
+    }
+  ],
+  "counts": {
+    "runtime": 365,
+    "reference": 8,
+    "superseded": 0,
+    "quarantined": 46,
+    "marker": 16
+  },
+  "required": {
+    "cards": 52,
+    "avatars": 20,
+    "frames": 10,
+    "cardBacks": 4,
+    "tableColors": 4
+  },
+  "avatarSourceReadingOrder": [
+    1,
+    2,
+    4,
+    5,
+    3,
+    7,
+    8,
+    9,
+    10,
+    6,
+    11,
+    14,
+    12,
+    15,
+    13,
+    16,
+    17,
+    19,
+    20,
+    18
+  ]
+}

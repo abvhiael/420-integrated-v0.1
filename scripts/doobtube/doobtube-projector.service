@@ -1,0 +1,29 @@
+[Unit]
+Description=DoobTube canonical projection and reconciliation worker
+After=network-online.target doobtube-backend.service
+Wants=network-online.target
+Requires=doobtube-backend.service
+
+[Service]
+Type=simple
+User=doobtube
+Group=doobtube
+WorkingDirectory=/opt/doobtube/current
+EnvironmentFile=/etc/doobtube/projector.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/opt/doobtube/current/venv/bin/python -m doobtube.ops.deployment verify --config /etc/doobtube/service.json --source ${DOOBTUBE_SOURCE_SHA} --root /opt/doobtube/current/doobtube --manifest /opt/doobtube/current/doobtube/backend-build.json
+ExecStart=/opt/doobtube/current/venv/bin/python -m doobtube.ops.projector --config /etc/doobtube/service.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=35
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TasksMax=96
+MemoryMax=256M
+CPUQuota=100%
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

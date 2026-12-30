@@ -1,0 +1,48 @@
+{
+  "status": "PARTIAL_EVIDENCE_NOT_ACCEPTANCE",
+  "archives": [
+    {
+      "name": "dt-r09-processing-initial.zip",
+      "git_blob": "82a7c30772c59fb047a26c8259c71caa961c75b5",
+      "sha256": "11145dc3c0da23840c568e75a71ba059c02ebbaa1e168ec4dd245dff9296e2ca",
+      "artifact_id": 18206051918,
+      "run_id": 52666140318,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-processing-correction-1.zip",
+      "git_blob": "84608835ab694f8bf3436b298167f5e55d878652",
+      "sha256": "6ee90f343a85873f4638d48263bbffececccf94bb355f22d259c0b8b52ae9054",
+      "artifact_id": 18205976907,
+      "run_id": 52666487913,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivatives-codecs.zip",
+      "git_blob": "19920f2881db34398ffae194ed59bfe1a039778a",
+      "sha256": "d479e4b0ac37374a4d68aa0c4b2e91a708e687738a2d5d84c27069b48b0be741",
+      "artifact_id": 18205763259,
+      "run_id": 52667660151,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-real-scanner.zip",
+      "git_blob": "f217474c22bfccd617dbaee7a76b2bf55d379a63",
+      "sha256": "65a46f981a6c035bb2290596f9b1d67511a1964d0895572cfddfb80206fd21d0",
+      "artifact_id": 18205289322,
+      "run_id": 52667660151,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "retained": [
+    "initial worker and security qualification",
+    "corrected processor",
+    "13 remaining codec profiles",
+    "actual ClamAV deterministic signature test"
+  ],
+  "note": "Full milestone acceptance remains open; these original archives are retained, including failure evidence."
+}

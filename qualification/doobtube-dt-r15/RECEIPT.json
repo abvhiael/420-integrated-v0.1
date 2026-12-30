@@ -1,0 +1,71 @@
+{
+  "schema": "doobtube-dt-r15-evidence-v1",
+  "milestone": "DT-R15",
+  "status": "QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "base": "bd3e07314ad50aecbf4e7e47329fbec854430956",
+  "qualified_source": "16c09e803b262e36d0deb0ceab3719a4a4c17e89",
+  "trigger_source": "83adeb787bb1ab27943efed8ae523c6c30e9ff39",
+  "run_id": 52792411366,
+  "original_zip_count": 2,
+  "originals": [
+    {
+      "artifact_id": 18258151638,
+      "job": "web-interoperability",
+      "bytes": 1457,
+      "sha256": "20ad66976e90956d769817667f843a08c32773a45fad4a490f839880e053c005",
+      "blob_sha": "c865d38e655d8d887bb9fc300015a4432cb96d62",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18258151638.zip",
+      "source": "16c09e803b262e36d0deb0ceab3719a4a4c17e89",
+      "run_id": 52792411366,
+      "result": "PASS"
+    },
+    {
+      "artifact_id": 18256929575,
+      "job": "reference-consumer",
+      "bytes": 541,
+      "sha256": "b0c2fa692ed832818ee2ebbcb0cbe748454ae63c35f4d53a4413a51385de3b67",
+      "blob_sha": "28c761c583d85862095d82f9b78e56ac5201a844",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18256929575.zip",
+      "source": "16c09e803b262e36d0deb0ceab3719a4a4c17e89",
+      "run_id": 52792411366,
+      "result": "PASS"
+    }
+  ],
+  "integrity": {
+    "github_artifact_sha256_matched": true,
+    "local_zip_crc_verified": true,
+    "local_git_blob_sha1_matched_created_blobs": true,
+    "pinned_source_verified": true
+  },
+  "qualification": {
+    "node_tests": 11,
+    "chromium_tests": 2,
+    "go_race_tests": 2,
+    "postgres_reference_and_reward_isolation": "PASS",
+    "canonical_account_client_blob": "dc0a6d32607b7225581a388e13f9a207ef9ae8ee",
+    "identity_authority": "unchanged account-only client; prior DT-R04 evidence retained",
+    "notifications": "consent-bound browser destinations; prior DT-R12 owner persistence and visibility qualification retained",
+    "media": "public current scoped publication reference; prior provider/codec withdrawal qualification retained"
+  },
+  "scope": "docs/doobtube/DT-R15-ECOSYSTEM.md",
+  "limits": [
+    "No live deployment or service activation asserted.",
+    "BongGoggles/ShutterBud catalogue/link-only interoperability; no direct video import or reciprocal posting adopted.",
+    "Direct Messenger, Attention/Cannaseur, ads, sponsorship, creator monetization, comments, reactions and playlists not adopted in frozen V1.",
+    "Legacy non-navigable Media asset previews intentionally denied; no underlying ownership change.",
+    "Browser clipboard and service responses controlled fixtures; SmokeSignals actual local PostgreSQL reference persistence and current source HTTP composition."
+  ],
+  "ci": {
+    "automatic_runs": [
+      52792411366
+    ],
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "reused_passing": [
+      "DT-R04",
+      "DT-R12",
+      "DT-R13",
+      "DT-R14"
+    ]
+  }
+}

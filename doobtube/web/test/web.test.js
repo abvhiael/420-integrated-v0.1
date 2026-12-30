@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {validateRuntimeConfig,readiness,IDS,validateMediaAuthority} from '../core/config.js';
 import {connectWallet,validNetwork} from '../core/wallet.js';
-import {parseRoute,href} from '../core/routes.js';
+import {parseRoute,href,canonicalWatchPath,shareReference,creatorNoticeItems,DOOBTUBE_ORIGIN} from '../core/routes.js';
+import {createHash} from 'node:crypto';
 import {DoobTubeService,MediaService,safeMediaURL} from '../core/service.js';
 import {idempotencyKey,rememberRetry,retryState,resetAuthorityState} from '../core/state.js';
 
@@ -84,4 +85,28 @@ test('Media authority handshake rejects foreign chain, network and incompatible 
  for(const changed of [{chain_id:421},{chain_id:'420'},{network:'mainnet'},{minimum_client_major:2},{api_version:'v2'},{compatibility_major:2},{service_id:IDS.search}])assert.throws(()=>validateMediaAuthority({...compat,...changed},caps,network),/Media/);
  for(const changed of [{service_id:IDS.search},{api_version:'v2'},{compatibility_major:2}])assert.throws(()=>validateMediaAuthority(compat,{...caps,...changed},network),/Media/);
  assert.throws(()=>validateMediaAuthority(compat,caps,{chainId:null,network:'testnet'}),/unresolved/);
+});
+
+test('DT-R15 canonical share links are root-relative, current and privacy bounded',()=>{
+ const id='dt-'+'a'.repeat(64),v={id,status:'PUBLISHED',visibility:'PUBLIC',mime_type:'video/mp4'};
+ assert.equal(canonicalWatchPath(id),'/#/watch/'+id);
+ assert.equal(shareReference(v,id,DOOBTUBE_ORIGIN),DOOBTUBE_ORIGIN+'/#/watch/'+id);
+ assert.equal(parseRoute(new URL(shareReference(v,id,DOOBTUBE_ORIGIN)).hash).param,id);
+ assert.equal(shareReference({...v,visibility:'UNLISTED'},id,DOOBTUBE_ORIGIN),DOOBTUBE_ORIGIN+'/#/watch/'+id);
+ for(const x of [{...v,visibility:'PRIVATE'},{...v,status:'UNAVAILABLE'},{...v,mime_type:'image/jpeg'},{...v,id:'dt-'+'b'.repeat(64)}])assert.throws(()=>shareReference(x,id,DOOBTUBE_ORIGIN),/not shareable/);
+ assert.throws(()=>shareReference(v,id,'https://other.example'),/unavailable/);
+ for(const bad of ['legacy-asset','../private','dt-'+'A'.repeat(64),id+'/extra'])assert.throws(()=>canonicalWatchPath(bad),/Invalid/);
+ assert.equal(parseRoute('#/watch/%ZZ').name,'home');
+ assert.equal(parseRoute('#/watch/'+id+'/extra').name,'home');
+});
+test('DT-R15 notice references bind wallet, creator, asset and consent revision',async()=>{
+ const wallet='0x'+'a'.repeat(40),creator='0x'+'b'.repeat(40),asset='dt-'+'c'.repeat(64),sid='dt-sub-'+'d'.repeat(64);
+ const consent={id:sid,user_ref:wallet,creator_ref:creator,active:true,revision:2,channel:'in_app',promotional_consent:false};
+ const n={id:'dt-notice-'+createHash('sha256').update(JSON.stringify(['420/NOTIFICATIONS/DOOBTUBE/NOTICE/V1',sid,2,asset,7])).digest('hex'),asset_id:asset,creator_ref:creator,version:7,updated_at:'2026-12-30T00:00:00Z'};
+ const page={items:[n],more:false,delivery_status:'available_in_app'};
+ const items=await creatorNoticeItems(page,consent,wallet);assert.deepEqual(items,[{id:asset,owner_ref:creator,title:'Creator video update',status:'PUBLIC'}]);
+ for(const bad of [{...n,asset_id:'dt-'+'e'.repeat(64)},{...n,creator_ref:wallet},{...n,version:8},{...n,url:'https://other.example'},{...n,updated_at:'bad'}])await assert.rejects(()=>creatorNoticeItems({...page,items:[bad]},consent,wallet),/Notice/);
+ await assert.rejects(()=>creatorNoticeItems({...page,items:[n,n]},consent,wallet),/Notice/);
+ for(const changed of [{...consent,revision:3},{...consent,active:false},{...consent,promotional_consent:true}])await assert.rejects(()=>creatorNoticeItems(page,changed,wallet),/Notice/);
+ await assert.rejects(()=>creatorNoticeItems(page,consent,creator),/Notice/);
 });

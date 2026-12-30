@@ -20,8 +20,11 @@ TTL=120
 MAX_ITEMS=2000
 MAX_PAGES=32
 MAX_SNAPSHOTS=128
+def scoped_publication_id(asset_id):return isinstance(asset_id,str) and re.fullmatch(r"dt-[0-9a-f]{64}",asset_id) is not None
 def public(asset):
-    return isinstance(asset,dict) and asset.get("status")=="READY" and asset.get("visibility")=="PUBLIC" and asset.get("rights_authorized",True) is True and asset.get("revoked",False) is False
+    if not isinstance(asset,dict):return False
+    required="PUBLISHED" if scoped_publication_id(asset.get("id")) else "READY"
+    return asset.get("status")==required and asset.get("visibility")=="PUBLIC" and asset.get("rights_authorized",True) is True and asset.get("revoked",False) is False
 def valid_id(v):return isinstance(v,str) and bool(ID.fullmatch(v)) and v not in (".","..")
 def _unavailable():raise APIError(UNAVAILABLE,"canonical Media feed unavailable",503)
 def _conflict():raise APIError(CONFLICT,"feed snapshot changed; restart pagination",409)
@@ -32,13 +35,24 @@ class OwnerFeed:
         self.store,self.native,self.now=store,native,now
         self.source="Media:"+str(chain)+":"+network
     def _enumerate(self,client):
-        cursor="";seen=set();ids={};all_ids=set()
+        ids={};all_ids=set()
+        # DT-R10 publications are enumerated through their owner endpoint,
+        # never through a stale legacy projection. Legacy clients remain compatible.
+        caps=client.capabilities() if hasattr(client,"capabilities") else {}
+        scoped=caps.get("features",{}).get("media.video_publication_v1") is True
+        self._enumerate_pages(client.assets,100,ids,all_ids,False,scoped)
+        if scoped:self._enumerate_pages(client.published,24,ids,all_ids,True,True)
+        return ids
+    def _enumerate_pages(self,fetch,limit,ids,all_ids,only_scoped,scoped):
+        cursor="";seen=set()
         for _ in range(MAX_PAGES):
             checkpoint()
-            page=client.assets(cursor,100)
+            page=fetch(cursor,limit)
             for asset in page["items"]:
                 asset_id=asset.get("id")
-                if not valid_id(asset_id) or asset_id in all_ids:_unavailable()
+                if not valid_id(asset_id):_unavailable()
+                if scoped and scoped_publication_id(asset_id)!=only_scoped:continue
+                if asset_id in all_ids:_unavailable()
                 all_ids.add(asset_id)
                 if len(all_ids)>MAX_ITEMS:_unavailable()
                 if public(asset):
@@ -50,7 +64,7 @@ class OwnerFeed:
                     if type(height) is not int or not 0<=height<2**63:_unavailable()
                     ids[asset_id]=(height,asset.get("version"),asset.get("updated_at"))
             nxt=page.get("next_cursor","")
-            if not nxt:return ids
+            if not nxt:return
             if nxt==cursor or nxt in seen or len(nxt)>512:_unavailable()
             seen.add(nxt);cursor=nxt
         _unavailable()

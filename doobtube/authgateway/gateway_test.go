@@ -254,3 +254,28 @@ func TestDoobTubeOptionalIdentityPresentation(t *testing.T){
  g.identityReader=identityFixture{foreign:true};want(t,b.call("GET",path,nil,"",nil),503)
  if _,e:=g.Verify(context.Background(),token);e!=nil{t.Fatal("optional Identity blocked wallet session",e)}
 }
+
+func TestDT10PublicationGatewayRoute(t *testing.T){
+ id:="dt-"+strings.Repeat("a",64);base:="/native/media/v1/publications/"+id
+ play:="/native/media/v1/playback/"+id+"/"+strings.Repeat("b",80)+"."+strings.Repeat("c",43)
+ for _,p:=range []string{base,base+"/locator",play}{
+  if !optionalMediaRoute("GET",p)||!mediaRoute("GET",p){t.Fatal("read not routed",p)}
+ }
+ if !mediaRoute("HEAD",play)||!mediaRoute("POST",base)||mediaRoute("POST",base+"/locator")||mediaRoute("POST",play)||mediaRoute("GET",play+"x"){t.Fatal("route scope drift")}
+ var assertionCount int
+ backend:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  if r.Header.Get("Authorization")!=""||r.Header.Get("Cookie")!=""{t.Error("browser credentials forwarded")}
+  if r.Header.Get("X-DoobTube-Assertion")!=""{assertionCount++}
+  w.Header().Set("Content-Type","video/mp4");w.Header().Set("Content-Range","bytes 0-2/10");w.WriteHeader(206);_,_=w.Write([]byte{1,2,3})
+ }));defer backend.Close()
+ g,_:=fixture(t,backend.URL)
+ b:=newBrowser(g)
+ want(t,b.call("GET",play,nil,"",map[string]string{"Range":"bytes=0-2"}),206)
+ if assertionCount!=0{t.Fatal("anonymous read received actor assertion")}
+ want(t,b.call("POST",base,map[string]string{"action":"publish"},Origin,nil),401)
+ want(t,b.call("GET",play,nil,"",map[string]string{"Sec-Fetch-Site":"cross-site"}),403)
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("A",43)}
+ login(t,b,key(t,7))
+ w:=b.call("GET",play,nil,"",map[string]string{"Range":"bytes=0-2"})
+ want(t,w,206);if assertionCount!=1||w.Header().Get("Cache-Control")!="no-store"{t.Fatal("verified playback relay failed")}
+}

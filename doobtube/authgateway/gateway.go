@@ -181,10 +181,14 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
   subject,e:=g.account.Current(ctx,request);if e!=nil||subject!=s.subject{return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
  }
  g.mu.Lock();defer g.mu.Unlock();current,ok:=g.sessions[k];if !ok||current.id!=s.id||!g.now().Before(s.expires){return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
- return mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.livestream":true,"media.notifications":true,"media.sign":true,"media.report":true,"media.appeal":true}},nil
+ return mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"media.sign":true,"media.report":true,"media.appeal":true}},nil
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
+var dt10Publication=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}(/locator)?$")
+var dt10Playback=regexp.MustCompile("^/native/media/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}$")
+func optionalMediaRoute(method,path string)bool{return (method=="GET"||method=="HEAD")&&(dt10Publication.MatchString(path)||dt10Playback.MatchString(path))}
 func mediaRoute(method,path string)bool{
+ if optionalMediaRoute(method,path)||method=="POST"&&dt10Publication.MatchString(path)&&!strings.HasSuffix(path,"/locator"){return true}
  switch{case method=="POST"&&(path=="/native/media/v1/uploads/admit"||path=="/native/media/v1/livestreams"||path=="/native/media/v1/notifications/subscriptions"||path=="/native/media/v1/signing/intents"||path=="/native/media/v1/moderation/reports"):return true}
  parts:=strings.Split(strings.TrimPrefix(path,"/native/media/v1/"),"/")
  if !strings.HasPrefix(path,"/native/media/v1/"){return false}
@@ -213,10 +217,12 @@ func (g *Gateway) forward(w http.ResponseWriter,r *http.Request,subject string,s
  prefs:=r.URL.Path=="/v1/preferences"&&(r.Method=="GET"||r.Method=="PUT")
  media:=mediaRoute(r.Method,r.URL.Path)
  if prefs||media{
-  if !privateRead(r)||(r.Method!="GET"&&!sameOrigin(r)){fail(w,403);return}
+  read:=r.Method=="GET"||r.Method=="HEAD"
+  if !privateRead(r)||(!read&&!sameOrigin(r)){fail(w,403);return}
+  if optionalMediaRoute(r.Method,r.URL.Path)&&!verified{g.proxy.ServeHTTP(w,r);return}
   if media&&!verified||prefs&&subject==""&&!verified{fail(w,401);return}
   body,e:=io.ReadAll(io.LimitReader(r.Body,MaxBody+1));if e!=nil||len(body)>MaxBody{fail(w,400);return}
-  if r.Method!="GET"&&r.Method!="DELETE"&&(r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""){fail(w,400);return}
+  if r.Method!="GET"&&r.Method!="HEAD"&&r.Method!="DELETE"&&(r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""){fail(w,400);return}
   r.Body=io.NopCloser(bytes.NewReader(body));r.ContentLength=int64(len(body))
   nonce,e:=random();if e!=nil{fail(w,503);return};sum:=sha256.Sum256(body)
   a:=assertion{Method:r.Method,Target:r.URL.RequestURI(),BodyHash:hex.EncodeToString(sum[:]),Key:r.Header.Get("Idempotency-Key"),Subject:subject,Chain:g.chain,Network:g.network,Expires:g.now().Add(10*time.Second).Unix(),Nonce:nonce}
@@ -238,7 +244,7 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  auth:=strings.HasPrefix(r.URL.Path,"/doobtube-auth/")
  protected:=auth||r.URL.Path=="/v1/preferences"||mediaRoute(r.Method,r.URL.Path)
  if !protected{g.forward(w,r,"",session{},false);return}
- if !privateRead(r)||r.Method!="GET"&&!sameOrigin(r){fail(w,403);return}
+ if !privateRead(r)||r.Method!="GET"&&r.Method!="HEAD"&&!sameOrigin(r){fail(w,403);return}
  subject,central,e:=g.identity(r);if e!=nil{fail(w,503);return}
  if auth{
   if r.Method=="GET"&&r.URL.Path=="/doobtube-auth/profile"{g.profile(w,r,subject,central);return}

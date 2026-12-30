@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from doobtube.api import AuthContext, Backend, ProjectionEvent, Request, RuntimeConfig
+from doobtube.api.schema import SCHEMA_VERSION, TABLES
 
 
 class Clock:
@@ -190,9 +191,12 @@ class DoobTubeBackendTests(unittest.TestCase):
 
     def test_migration_version_is_durable(self):
         row = self.backend.store.db.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
-        self.assertEqual(row["v"], "4")
+        self.assertEqual(row["v"], str(SCHEMA_VERSION))
+        self.assertEqual(self.backend.store.require_schema(), SCHEMA_VERSION)
         tables = {r["name"] for r in self.backend.store.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        self.assertTrue(set(TABLES).issubset(tables))
         self.assertIn("media_sessions", tables)
+        self.assertIn("relay_abuse_windows", tables)
 
     def test_unknown_preference_and_bad_cursor_fail_stably(self):
         out = self.backend.handle(self.req(

@@ -110,11 +110,13 @@ class SQLiteProjectionTests(Checks,unittest.TestCase):
         path=str(Path(self.tmp.name)/"legacy.db")
         legacy=Store(path);legacy.db.execute("INSERT INTO projection_blocks VALUES(0,'h0','',1,'now')")
         legacy.db.execute("INSERT INTO feed_items VALUES('old',0,'h0','old','creator','now')")
-        for t in ("projection_events","projection_state","feed_snapshots"):legacy.db.execute("DROP TABLE "+t)
-        legacy.db.execute("UPDATE meta SET v='3'");legacy.close()
+        # Reconstruct the v3 schema: remove every table introduced by v4/v5.
+        for t in ("projection_events","projection_state","feed_snapshots","relay_abuse_windows"):legacy.db.execute("DROP TABLE "+t)
+        legacy.db.execute("UPDATE meta SET v='3' WHERE k='schema_version'");legacy.close()
         s=Store(path)
         try:
             self.assertEqual(s.require_schema(),SCHEMA_VERSION)
+            self.assertEqual(s.db.execute("SELECT count(*) AS n FROM relay_abuse_windows").fetchone()["n"],0)
             self.assertEqual(s.finalized_height(),0)
             self.assertEqual(s.db.execute("SELECT count(*) AS n FROM feed_items").fetchone()["n"],0)
             self.assertEqual(Projection(s).state()["needs_rebuild"],1)

@@ -2,7 +2,7 @@
   "schema": "doobtube-dt-r16-qualification-evidence-v1",
   "status": "QUALIFICATION_IN_PROGRESS",
   "milestone": "DT-R16",
-  "source": "adb3fc87668f1e4c16746630f4d839d2a40ab4ce",
+  "source": "0258e3d7140b550419568db04549799587a25ad5",
   "artifacts": [
     {
       "artifact_id": 18264031436,
@@ -135,11 +135,35 @@
       "result": "CANCELLED: OS dependency installation exceeded runner job timeout; no test ran",
       "path": "qualification/doobtube-dt-r16/dt-r16-18265446372.zip",
       "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18265847267,
+      "name": "dt16-data-webkit",
+      "run_id": 52811186800,
+      "source": "adb3fc87668f1e4c16746630f4d839d2a40ab4ce",
+      "bytes": 2070,
+      "sha256": "23bc8c97c0d5eeb61698f3465222c2dd8dd5072795b07fe1324087754abf4725",
+      "git_blob": "f1ac3bfad5ea17938c2a7d122b27795ea8c6fbfe",
+      "result": "DIAGNOSTIC: valid/invalid status reached; WebKit export actionability timeout",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265847267.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    },
+    {
+      "artifact_id": 18267235365,
+      "name": "dt16-data-webkit",
+      "run_id": 52811686528,
+      "source": "0258e3d7140b550419568db04549799587a25ad5",
+      "bytes": 2110,
+      "sha256": "6be8429f69ae89d103db906eb404c4acec3e67e0d2eec961be105c32ee4a844d",
+      "git_blob": "249aaac90a127b7be1b57253c698edb90905d090",
+      "result": "DIAGNOSTIC: intermittent WebKit locator visibility/stability stalls",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18267235365.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
     }
   ],
   "initial_workflow_validation_failure": 52804870014,
-  "remaining": "WebKit data and remaining owner workflow, integration and formal closure",
-  "current_run": 52807941301,
+  "remaining": "WebKit native owner-workflow interactions; integration and closure",
+  "current_run": null,
   "limitations": [
     "Owner API/browser scenarios use controlled fixtures; earlier actual owner qualifications are retained.",
     "Progressive native playback and local WebVTT are supported; no canonical publisher/live captions or transcript interface. No live deployment claim."

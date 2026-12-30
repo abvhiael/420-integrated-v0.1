@@ -2,6 +2,10 @@ package livestream
 
 import (
 	"context"
+ "crypto/sha256"
+ "fmt"
+ "strconv"
+ "time"
 	"encoding/hex"
 	"errors"
 	"strings"
@@ -15,6 +19,9 @@ type EthereumStreamAuthority struct {
 	rpc      ethadapter.RPC
 	registry string
 	selector string
+ chainID uint64
+ genesisHash string
+ codeHash [32]byte
 }
 
 func NewEthereumStreamAuthority(rpc ethadapter.RPC, registry, streamsSelector string) (*EthereumStreamAuthority, error) {
@@ -26,15 +33,36 @@ func NewEthereumStreamAuthority(rpc ethadapter.RPC, registry, streamsSelector st
 	}, nil
 }
 
+// NewPinnedStreamAuthority binds browser broadcasting to the operator's
+// configured canonical network, genesis, and exact deployed registry code.
+func NewPinnedStreamAuthority(rpc ethadapter.RPC, registry, selector string, chain uint64, genesis string, codeHash [32]byte)(*EthereumStreamAuthority,error){
+ a,e:=NewEthereumStreamAuthority(rpc,registry,selector);if e!=nil||chain==0||!validHex(genesis,32)||codeHash==([32]byte{}){return nil,ErrInvalidRequest}
+ a.chainID=chain;a.genesisHash=strings.ToLower(genesis);a.codeHash=codeHash;return a,nil
+}
 func (a *EthereumStreamAuthority) Snapshot(ctx context.Context, streamID [32]byte) (StreamSnapshot, error) {
 	if streamID == ([32]byte{}) {
 		return StreamSnapshot{}, ErrInvalidRequest
 	}
-	data := a.selector + hex.EncodeToString(streamID[:])
+	var block any="latest"
+ if a.chainID!=0{
+  var chain string
+  if e:=a.rpc.Call(ctx,"eth_chainId",[]any{},&chain);e!=nil||chain!=fmt.Sprintf("0x%x",a.chainID){return StreamSnapshot{},ErrMalformedStreamState}
+  var genesis struct{Hash string}
+  if e:=a.rpc.Call(ctx,"eth_getBlockByNumber",[]any{"0x0",false},&genesis);e!=nil||!strings.EqualFold(genesis.Hash,a.genesisHash){return StreamSnapshot{},ErrMalformedStreamState}
+  var head struct{Hash,Number,Timestamp string}
+  if e:=a.rpc.Call(ctx,"eth_getBlockByNumber",[]any{"latest",false},&head);e!=nil||!validHex(head.Hash,32)||head.Number==""{return StreamSnapshot{},ErrMalformedStreamState}
+  stamp,e:=strconv.ParseUint(strings.TrimPrefix(head.Timestamp,"0x"),16,64);now:=time.Now().Unix()
+  if e!=nil||stamp>uint64(now+60)||stamp<uint64(now-300){return StreamSnapshot{},ErrMalformedStreamState}
+  block=map[string]any{"blockHash":head.Hash,"requireCanonical":true}
+  var code string
+  if e:=a.rpc.Call(ctx,"eth_getCode",[]any{a.registry,block},&code);e!=nil||!strings.HasPrefix(code,"0x"){return StreamSnapshot{},ErrMalformedStreamState}
+  raw,e:=hex.DecodeString(code[2:]);if e!=nil||len(raw)==0||sha256.Sum256(raw)!=a.codeHash{return StreamSnapshot{},ErrMalformedStreamState}
+ }
+ data := a.selector + hex.EncodeToString(streamID[:])
 	var raw string
 	if err := a.rpc.Call(ctx, "eth_call", []any{
 		map[string]any{"to": a.registry, "data": data},
-		"latest",
+		block,
 	}, &raw); err != nil {
 		return StreamSnapshot{}, err
 	}
@@ -54,7 +82,7 @@ func (a *EthereumStreamAuthority) Snapshot(ctx context.Context, streamID [32]byt
 	if controller == "0x0000000000000000000000000000000000000000" {
 		return StreamSnapshot{}, ErrMalformedStreamState
 	}
-	return StreamSnapshot{Controller: controller, Retired: state == 4}, nil
+	return StreamSnapshot{Controller: controller, Retired: state == 4, Live: state == 2}, nil
 }
 
 func validHex(v string, bytes int) bool {

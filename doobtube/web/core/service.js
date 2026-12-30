@@ -18,7 +18,7 @@ async function json(response,label){
 function idem(key){key=bounded(key,128);if(!key)throw Error('idempotency key required');return {'content-type':'application/json','Idempotency-Key':key};}
 class Client{
   constructor(url,label,fetchImpl=(...args)=>globalThis.fetch(...args),auth=null){this.base=baseURL(url,label);this.label=label;this.fetch=fetchImpl;this.auth=auth;if(auth&&new URL(this.base).origin!==globalThis.location?.origin)throw Error('Authenticated services must use same origin');}
-  async req(path,options={}){const auth=this.auth,epoch=auth?.epoch;const privateCall=options.method&&options.method!=='GET'||path==='/v1/preferences'||path.startsWith('/v1/livestreams/')||path.startsWith('/v1/uploads/')||path.startsWith('/v1/publications/');const response=await json(await this.fetch(this.base+path,{...options,cache:'no-store',credentials:auth?'same-origin':'omit',redirect:'error',headers:{accept:'application/json',...(options.headers||{})}}),this.label);if(auth&&privateCall&&epoch!==auth.epoch)throw Error('Authority changed during request');return response;}
+  async req(path,options={}){const auth=this.auth,epoch=auth?.epoch;const privateCall=options.method&&options.method!=='GET'||path==='/v1/preferences'||path.startsWith('/v1/livestreams/')||path.startsWith('/v1/uploads/')||path.startsWith('/v1/publications/')||path==='/v1/broadcasts'||path.startsWith('/v1/broadcasts/');const response=await json(await this.fetch(this.base+path,{...options,cache:'no-store',credentials:auth?'same-origin':'omit',redirect:'error',headers:{accept:'application/json',...(options.headers||{})}}),this.label);if(auth&&privateCall&&epoch!==auth.epoch)throw Error('Authority changed during request');return response;}
 }
 export class DoobTubeService extends Client{
   constructor(args={}){super(args.baseUrl,'DoobTube',args.fetchImpl,args.auth);}
@@ -43,6 +43,11 @@ export class MediaService extends Client{
   abandonUpload(id,key){return this.req('/v1/uploads/'+encodeURIComponent(bounded(id,64))+'/abandon',{method:'POST',headers:idem(key),body:'{}'});}
   prepareUpload(payload,key){return this.req('/v1/uploads/prepare',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   async uploadBytes(){throw Error('Direct browser provider transport retired; use scoped Media uploads');}
+  broadcasts(){return this.req('/v1/broadcasts');}
+  publicBroadcasts(){return this.req('/v1/broadcast-viewers');}
+  createBroadcast(payload,key){return this.req('/v1/broadcasts',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
+  broadcast(id){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))throw Error('Invalid broadcast ID');return this.req('/v1/broadcasts/'+id);}
+  broadcastAction(id,action,payload,key){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)||!['grant','clip','stop'].includes(action))throw Error('Invalid broadcast action');return this.req('/v1/broadcasts/'+id+'/'+action,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   createLive(payload,key){return this.req('/v1/livestreams',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   live(id,controller){return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'?controller='+encodeURIComponent(bounded(controller)));}
   liveAction(id,action,payload,key){if(!['start','stop'].includes(action))throw Error('invalid live action');return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'/'+action,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}

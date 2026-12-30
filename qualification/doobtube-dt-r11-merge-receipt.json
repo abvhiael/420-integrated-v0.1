@@ -1,0 +1,60 @@
+{
+  "schema": "doobtube-dt-r11-merge-receipt-v1",
+  "milestone": "DT-R11",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+  "merge": "dfd4fe13e97da533d4287843c3bdc34886a1c45f",
+  "tree": "51cac77fecb6b6b6e5c060928b053b6d9e7d0010",
+  "prior_main": "af8dc08bd8e41f1cfdeea34b9efd70cf7fb22536",
+  "qualified_branch": "e3a35211b1001cc56e42e7ebfa9cacdabef62a56",
+  "qualified_code": "688b03e1b792c10d47cc65492a9c0e52659c8a6d",
+  "backend_qualified_code": "8f511cf965abfa06a6acbadd0b919204008420da",
+  "integration": {
+    "paths": 29,
+    "exact_path_blobs_verified": 29,
+    "intervening_paths_preserved": 9,
+    "overlap": 0,
+    "excluded": [
+      ".github/workflows/dt-r11-broadcast-only.yml",
+      "dt-r11-broadcast.request"
+    ],
+    "non_force": true,
+    "two_parent": true,
+    "protection_changed": false,
+    "merge_triggered_runs_observed": 0
+  },
+  "evidence": "qualification/doobtube-dt-r11/RECEIPT.json",
+  "original_zip_count": 4,
+  "qualification": {
+    "owner": "PASS",
+    "application": "PASS",
+    "browser_initial": "FAIL MP4 metadata timeout",
+    "browser_chrome_recheck": "PASS",
+    "actual_local_registry": true,
+    "actual_clamd": true,
+    "actual_codec": true,
+    "actual_browser_capture": true,
+    "owner_and_relay_results_reused": true
+  },
+  "ci": {
+    "automatic_scoped_runs": [
+      52685086466,
+      52685440690
+    ],
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "unnecessary_cancelled": 0
+  },
+  "conditional": {
+    "external_encoder": "No configured external encoder provider; not advertised or qualified",
+    "recording_archival": "Not adopted; bounded transient clips only",
+    "streaming": "webm-clip-v1 delayed independent clips, not continuous low-latency transport"
+  },
+  "live_ready": false,
+  "next": "DT-R12",
+  "limitations": [
+    "Canonical registration and LIVE state remain explicit wallet-controlled registry actions.",
+    "Trusted owner runtime configuration, actual live records, production scanner, credentials and ingress remain release gates.",
+    "Actual Chrome capture used synthetic media devices; viewer used local delivery fixture, not production endpoint."
+  ],
+  "eligible_for_full_milestone": true
+}

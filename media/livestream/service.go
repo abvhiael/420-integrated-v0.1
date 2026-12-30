@@ -42,6 +42,7 @@ func (g FixedFeatureGate) Enabled(_ context.Context, key string) (bool, error) {
 type StreamSnapshot struct {
 	Controller string
 	Retired    bool
+	Live bool
 }
 
 type StreamAuthority interface {

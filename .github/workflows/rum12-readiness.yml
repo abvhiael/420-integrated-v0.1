@@ -18,7 +18,7 @@ jobs:
       GOFLAGS: -mod=readonly
       GH_TOKEN: ${{ github.token }}
       RUM11_EVIDENCE: ${{ github.workspace }}/rum12-evidence
-      PINNED_MAIN: af8dc08bd8e41f1cfdeea34b9efd70cf7fb22536
+      PINNED_MAIN: f6d3e7de2b621f759a7fe889ddc6f44f5549d09b
       UX_ARCHIVE: 19c8aff7155bf509ee302ca6b965e7e76c572d95
       UX_SOURCE: 1907d3ac83a821c637f5e1d7796f8ed09fb024b2
     steps:
@@ -66,7 +66,11 @@ jobs:
           req=json.loads(pathlib.Path('qualification/rum12/request.json').read_text())
           assert git('rev-parse','HEAD^')==req['candidate']
           assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum12/request.json'
-          assert git('rev-parse','origin/main')==p
+          current=git('rev-parse','origin/main')
+          drift=git('diff','--name-only',p,current).splitlines()
+          relevant=('packages/rummy/','cmd/bong-goggles-social/','services/bong-goggles-account-social/','deployments/bong-goggles-rummy/','bong-goggles/web/','docs/games/classics/rummy/v1/')
+          assert not any(n.startswith(relevant) or n in ('go.mod','go.sum') for n in drift),drift
+          pathlib.Path(os.environ['RUM11_EVIDENCE'],'MAIN-RECONCILIATION.json').write_text(json.dumps({'pinnedBase':p,'observedMain':current,'unrelatedDrift':drift},indent=2)+'\n')
           paths=set(git('diff','--name-only',p,'HEAD').splitlines())
           expected={'cmd/bong-goggles-social/main.go','cmd/bong-goggles-social/rummy_activation.go','cmd/bong-goggles-social/rummy_activation_test.go','bong-goggles/web/core/rummy-release.js','bong-goggles/web/core/classics.js','bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/scripts/rummy-local-publish.mjs','bong-goggles/web/test/rummy-online-release.test.js','packages/rummy/tabletop/online-entry.mjs','packages/rummy/tabletop/online.html','.github/workflows/rum12-readiness.yml','qualification/rum12/request.json'}
           assert paths==expected,paths

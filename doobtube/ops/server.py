@@ -22,6 +22,8 @@ from doobtube.api import Backend, Request, RuntimeConfig
 from doobtube.ops.config import NonProductionConfig
 from doobtube.integrations.discovery import Discovery
 from doobtube.integrations.native import NativeRuntime
+from doobtube.api.owner_feed import public
+from doobtube.api.errors import APIError
 from doobtube.integrations.transport import NativeError, strict_json
 from doobtube.security.edge import EdgeAuthority
 
@@ -87,12 +89,11 @@ class Handler(BaseHTTPRequestHandler):
                 client=native.media()
                 data=client.compatibility() if path.endswith("compatibility") else client.capabilities()
             elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
-                data=native.media().assets(q.get("cursor",""),int(q.get("limit","24")))
-                data={"items":[x for x in data["items"] if x.get("status")=="READY" and x.get("visibility")=="PUBLIC"],"next_cursor":data.get("next_cursor","")}
+                data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True)
             elif path.startswith("/v1/assets/") and not q:
                 from urllib.parse import unquote
                 data=native.media().asset(unquote(path.removeprefix("/v1/assets/")))
-                if data.get("status")!="READY" or data.get("visibility")!="PUBLIC": raise NativeError("NOT_FOUND",404)
+                if not public(data): raise NativeError("NOT_FOUND",404)
             elif path=="/v1/search" and set(q)<= {"q","cursor","limit"}:
                 client=native.media()
                 data=client.search(q.get("q",""),q.get("cursor",""),int(q.get("limit","24")))
@@ -106,12 +107,13 @@ class Handler(BaseHTTPRequestHandler):
                         canonical=urlsplit(item.get("canonical_url",""))
                         asset_id=unquote(canonical.path.removeprefix("/media/")) if not canonical.netloc and not canonical.scheme and canonical.path.startswith("/media/") and not canonical.query and not canonical.fragment else item.get("id","")
                         asset=client.asset(asset_id)
-                        if asset.get("status")=="READY" and asset.get("visibility")=="PUBLIC": items.append({**item,"id":asset_id})
+                        if public(asset): items.append({**item,"id":asset_id})
                     except NativeError as exc:
                         if exc.status not in (400,404): raise
                 data={"items":items,"next_cursor":data.get("next_cursor","")}
             else: raise NativeError("NOT_FOUND",404)
             return self._json(200,{"version":"v1","data":data})
+        except APIError as exc: return self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":exc.message}})
         except (ValueError,TypeError): return self._json(400,{"version":"v1","error":{"code":"INVALID_QUERY","message":"invalid request"}})
         except NativeError as exc: return self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":"native service request unavailable"}})
 

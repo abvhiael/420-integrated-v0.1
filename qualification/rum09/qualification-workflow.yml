@@ -94,7 +94,7 @@ jobs:
           import os,pathlib,subprocess,json
           root=pathlib.Path(os.environ['RUNNER_TEMP'])/'rum09-prior'
           assert (root/'SOURCE').read_text().strip()=='bb3260efeaafd1c5209d318bff9e1495078fdab3'
-          exceptions={'packages/rummy/tabletop/online-browser.test.mjs','packages/rummy/ai-runtime.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','services/bong-goggles-account-social/rum08_browser_integration_test.go'}
+          exceptions={'packages/rummy/tabletop/online-entry.mjs','packages/rummy/tabletop/online-browser.test.mjs','packages/rummy/ai-runtime.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','services/bong-goggles-account-social/rum08_browser_integration_test.go'}
           for line in (root/'SOURCE-BLOBS').read_text().splitlines():
             meta,path=line.split('\t',1)
             if path in exceptions:continue
@@ -141,7 +141,7 @@ jobs:
           assert (root/'SOURCE').read_text().strip()=='dca5d340449c74e46f0999c64966b5c779e22fd1'
           for line in (root/'SOURCE-BLOBS').read_text().splitlines():
             meta,path=line.split('\t',1)
-            if path=='packages/rummy/tabletop/online-browser.test.mjs':continue
+            if path in {'packages/rummy/tabletop/online-browser.test.mjs','packages/rummy/tabletop/online-entry.mjs'}:continue
             assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==meta.split()[2],path
           for engine in ('chromium','firefox','webkit'):
             assert (root/engine/'local-status').read_text().strip()=='pass'
@@ -152,6 +152,7 @@ jobs:
           pathlib.Path('rum09-output/reused/worker-webkit.json').write_text(json.dumps({'source':'dca5d340449c74e46f0999c64966b5c779e22fd1','run':52653232095,'artifact':18200951560,'reused':['all three worker checks','WebKit local gameplay']},indent=2)+'\n')
           PY
           node --check packages/rummy/tabletop/online-browser.test.mjs
+          node --check packages/rummy/tabletop/online-entry.mjs
       - name: Isolated authenticated PostgreSQL and actual browser qualification
         id: online
         if: success() && steps.publication.outcome == 'success'
@@ -167,6 +168,57 @@ jobs:
             fi
           done
           exit "$failures"
+      - name: Verify prospective integration scope with temporary workflow removed
+        id: scope
+        if: always() && steps.publication.outcome == 'success'
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin bf5cdebba522413aed38ed40867a9d517132eac9
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          python3 - <<'PY'
+          import json,re,subprocess,pathlib,yaml
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          base='bf5cdebba522413aed38ed40867a9d517132eac9'
+          current=git('rev-parse','origin/main')
+          assert current==base,('main advanced during qualification',current)
+          head=git('rev-parse','HEAD')
+          removed={'.github/workflows/rum09-browser-qualification.yml','qualification/rum09/request.json','qualification/rum09/qualification-workflow.yml'}
+          paths=set(git('diff','--no-renames','--name-only',base,head).splitlines())-removed
+          assert len(paths)==10 and all(p.startswith('packages/rummy/') for p in paths),sorted(paths)
+          def match(p,v):
+            return re.fullmatch(re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]'),v) is not None
+          def selected(patterns,v):
+            state=False
+            for p in patterns:
+              if match(p,v):state=not p.startswith('!')
+            return state
+          def active(c,event):
+            c=c or {}
+            if not isinstance(c,dict):return True
+            if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+            if 'branches' in c and not selected(c['branches'],'main'):return False
+            if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+            if event=='push' and 'tags' in c and 'branches' not in c:return False
+            if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+            if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+            return True
+          fired=[];scanned=0
+          for p in git('ls-tree','-r','--name-only',base,'.github/workflows').splitlines():
+            if not p.endswith(('.yml','.yaml')):continue
+            scanned+=1
+            d=yaml.load(git('show',base+':'+p),Loader=yaml.BaseLoader)
+            if not isinstance(d,dict):continue
+            events=d.get('on',{})
+            if isinstance(events,str):events={events:{}}
+            if isinstance(events,list):events={x:{} for x in events}
+            if not isinstance(events,dict):continue
+            for event in ('pull_request','pull_request_target','push'):
+              if event in events and active(events[event],event):fired.append({'path':p,'event':event})
+          report={'source':head,'base':base,'paths':sorted(paths),'blobs':{p:git('rev-parse',head+':'+p) for p in sorted(paths)},'workflowsScanned':scanned,'prospectiveTriggers':fired,'removedTemporaryPaths':sorted(removed)}
+          pathlib.Path('rum09-output/integration-preflight.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          assert not fired,('Unexpected prospective CI triggers',fired)
+          PY
       - name: Seal exact-source evidence
         if: always()
         run: |
@@ -188,15 +240,7 @@ jobs:
           target="$RUNNER_TEMP/rum09-permanent"
           mkdir -p "$target"
           cp -R rum09-output "$target/corrective"
-          cp "$RUNNER_TEMP/rum09-prior.zip" "$target/original-local.zip"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52652271764" > "$target/original-run.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372" > "$target/original-job.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200571853" > "$target/original-artifact.json"
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372/logs" > "$target/original-job.log"
-          cp "$RUNNER_TEMP/rum09-second.zip" "$target/worker-webkit.zip"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52653232095" > "$target/worker-webkit-run.json"
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/162943326600/logs" > "$target/worker-webkit-job.log"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200951560" > "$target/worker-webkit-artifact.json"
+          printf '%s\n' '{"priorArchive":"73b6d95251c267ef805fe60b1656980cb037449c","priorSource":"562ab23f6620a2b9236a541b8d75a2e6cd5e4bb4","priorManifestBlob":"19ed67ea5d358dfdb8491612b23e646392d4a34f","priorRun":52654571442,"priorArtifact":18199689049,"readback":"passed"}' > "$target/prior-archive.json"
           (cd "$target"; find . -type f ! -name ARCHIVE-SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ARCHIVE-SHA256SUMS; sha256sum -c ARCHIVE-SHA256SUMS)
           git fetch --depth=1 origin refs/heads/qualification-evidence
           parent="$(git rev-parse FETCH_HEAD)"

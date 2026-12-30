@@ -1,0 +1,19 @@
+{
+  "id": 18199684998,
+  "name": "dt-r07-owner",
+  "size_in_bytes": 504,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18199684998",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18199684998/zip",
+  "expired": false,
+  "created_at": "2026-12-30T01:20:54Z",
+  "expires_at": "2027-01-06T01:20:09Z",
+  "updated_at": "2026-12-30T01:20:54Z",
+  "digest": "sha256:67c8e77601ff8d8b1f033d75e5c226255ab0532834cbbf29ee952ccad41392cd",
+  "workflow_run": {
+    "id": 52653613289,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "dt-r07-indexing-only",
+    "head_sha": "0c8f68685acfd97bbba7cbb79926ee4a17caefd0"
+  }
+}

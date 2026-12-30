@@ -80,6 +80,12 @@ class Store:
                             check=re.sub(r"\b"+col+r"\b","NEW."+col,check)
                         for op in ("INSERT","UPDATE"):
                             db.execute("CREATE TRIGGER jobs_valid_"+op.lower()+" BEFORE "+op+" ON jobs WHEN NOT ("+check+") BEGIN SELECT RAISE(ABORT,'invalid job state'); END")
+                if v==4:
+                    # v3 has no complete event journal. Preserve block anchors,
+                    # withdraw unprovable feed entries, require owner rebuild.
+                    if db.execute("SELECT 1 FROM projection_blocks LIMIT 1").fetchone():
+                        db.execute("DELETE FROM feed_items")
+                        db.execute("INSERT INTO projection_state VALUES('main',?,1)",(uuid.uuid4().hex,))
                 db.execute("INSERT INTO meta(k,v) VALUES('schema_version',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",(str(v),))
 
     def lease_now(self,now):
@@ -253,22 +259,6 @@ class Store:
     def finalized_height(self) -> int:
         row = self.db.execute("SELECT COALESCE(MAX(height),-1) AS h FROM projection_blocks WHERE finalized=1").fetchone()
         return int(row["h"])
-
-    def put_projection_event(self, event, observed_at: str) -> None:
-        finalized = 1 if event.block_height <= event.finalized_height else 0
-        self.db.execute(
-            "INSERT INTO projection_blocks(height,block_hash,parent_hash,finalized,observed_at) VALUES(?,?,?,?,?)",
-            (event.block_height, event.block_hash, event.parent_hash, finalized, observed_at),
-        )
-        if event.media_state == "READY" and event.visibility == "PUBLIC" and event.rights_authorized:
-            self.db.execute(
-                "INSERT INTO feed_items(media_asset_id,block_height,block_hash,title,creator_ref,updated_at) VALUES(?,?,?,?,?,?) "
-                "ON CONFLICT(media_asset_id) DO UPDATE SET block_height=excluded.block_height,block_hash=excluded.block_hash,"
-                "title=excluded.title,creator_ref=excluded.creator_ref,updated_at=excluded.updated_at",
-                (event.media_asset_id, event.block_height, event.block_hash, event.title, event.creator_ref, observed_at),
-            )
-        else:
-            self.db.execute("DELETE FROM feed_items WHERE media_asset_id=?", (event.media_asset_id,))
 
     def mark_finalized_through(self, height: int) -> None:
         self.db.execute("UPDATE projection_blocks SET finalized=1 WHERE height<=?", (height,))

@@ -3,7 +3,7 @@
   "sourceTreeCommit": "2e3e9a2c2d6bf45f0689b899c1cf3f4c3e6241ba",
   "assetRoot": "assets/games/45s/",
   "checksumAlgorithm": "Git blob SHA-1 (blob header + exact bytes); publication computes SHA-256 for each runtime asset",
-  "status": "implementation-candidate; quarantine retained pending corrective qualification",
+  "status": "owner-accepted corrective candidate; publication and browser qualification pending",
   "assets": [
     {
       "path": "a",
@@ -636,10 +636,52 @@
       "role": "runtime"
     },
     {
+      "path": "ui/buttons/button-005-disabled.png",
+      "blob": "d79baccfc2b217d585e6c65086ea80019719c085",
+      "bytes": 14614,
+      "sha256": "f6b591658bd5046c524268997d734515a2f4ab9e8e5ce636f473bca3cee5b9b0",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-005-hover.png",
+      "blob": "becf6756340d274208319092efe54db64219fb3b",
+      "bytes": 15021,
+      "sha256": "bac21fae8d91f3eb6fb90d5489ee68f282967d849847b418f57675187eec725f",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-005-normal.png",
+      "blob": "8edab6bab0857487d958a03afa24921fe6e8f37c",
+      "bytes": 15866,
+      "sha256": "1df2c5057b10c8a13daacdc017c4536a5b153705c07e8a2849ed51b05cbca9c2",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-005-pressed.png",
+      "blob": "f0c270a6ee6a54436f2d83826a639762486868ae",
+      "bytes": 13958,
+      "sha256": "a3be4e62cf2356d99db9ad87e9391ba14ee5c49cc0d0a965e86dd9439e28d44d",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
       "path": "ui/buttons/button-005.png",
       "blob": "2b2bcd5d55a381835c06e5dc3f7f904130fe0180",
       "bytes": 69718,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/buttons/button-005-normal.png",
+        "ui/buttons/button-005-hover.png",
+        "ui/buttons/button-005-pressed.png",
+        "ui/buttons/button-005-disabled.png"
+      ]
     },
     {
       "path": "ui/buttons/button-006.png",
@@ -666,10 +708,52 @@
       "role": "runtime"
     },
     {
+      "path": "ui/buttons/button-010-disabled.png",
+      "blob": "50a6d51070efa8d355bdf4e2bdff15639fa0cd1d",
+      "bytes": 14465,
+      "sha256": "9fd0000a4125a31655bed39ca19225be8edd77eebaa139fb06b3b53d7aa29c8f",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-010-hover.png",
+      "blob": "d53d538386993d6612ae332d65c39c79efc28930",
+      "bytes": 14386,
+      "sha256": "79361701a86c2756f6d307a0b0fef5b593c1ceda4aa5cfc8b3c2b2ca6a54f44b",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-010-normal.png",
+      "blob": "2fc1afc21cc387a11d1f0036e6fa43838695a41e",
+      "bytes": 15431,
+      "sha256": "34f3e24b378a0ff7a029dcf65af5f4552fafec484eb433ca74aa7364a7e5f482",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-010-pressed.png",
+      "blob": "917df759a8716d812a9afdc374e1b63cf3ae95df",
+      "bytes": 13617,
+      "sha256": "771c29a4892c56a9030e02ea08b1612bafd715ee1e6aebe2a842c5f00187d28c",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
       "path": "ui/buttons/button-010.png",
       "blob": "8000ba5bd6016437844d1720483f66ba0aab3563",
       "bytes": 67807,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/buttons/button-010-normal.png",
+        "ui/buttons/button-010-hover.png",
+        "ui/buttons/button-010-pressed.png",
+        "ui/buttons/button-010-disabled.png"
+      ]
     },
     {
       "path": "ui/buttons/button-011.png",
@@ -696,10 +780,52 @@
       "role": "runtime"
     },
     {
+      "path": "ui/buttons/button-015-disabled.png",
+      "blob": "207f76b5be8b449ad4c0e30a98793060c3b5d261",
+      "bytes": 14760,
+      "sha256": "dde5192b310b6c9ad3aa0c12e54e1910fd663e54360735e419f43ea7f549bd5f",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-015-hover.png",
+      "blob": "baf544ade1ec774d1604df37be69be731ceacea6",
+      "bytes": 14411,
+      "sha256": "0f5197f16618d65e287d101a7715bccc432e8e39c8e9c9285a7e43ccdac7e471",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-015-normal.png",
+      "blob": "81c04951a1cb79ed05bc10c30e433c3959003a06",
+      "bytes": 15432,
+      "sha256": "04c6177081cb6b11561babd938993e0e8d1c14da75614e9e10d866c29cf7e8a4",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-015-pressed.png",
+      "blob": "dc5f3e13b8cfb689cfced8d55b1964f2162dce0e",
+      "bytes": 14153,
+      "sha256": "5b4978193b0c8d7bb5a6fe33d5094dc198415acb0d07aa5592885a5213fb419e",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
       "path": "ui/buttons/button-015.png",
       "blob": "78556de4706f350edfd08e5c7d99890b98624023",
       "bytes": 67703,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/buttons/button-015-normal.png",
+        "ui/buttons/button-015-hover.png",
+        "ui/buttons/button-015-pressed.png",
+        "ui/buttons/button-015-disabled.png"
+      ]
     },
     {
       "path": "ui/buttons/button-016.png",
@@ -720,10 +846,52 @@
       "role": "runtime"
     },
     {
+      "path": "ui/buttons/button-019-disabled.png",
+      "blob": "12358c19107e11eda535672511f7d2256b45cfb4",
+      "bytes": 14879,
+      "sha256": "2e266c2b1c3e4ca656d1af09190e81d7de2f5737a49084ea2b641d5b2d2fbecb",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-019-hover.png",
+      "blob": "953e9719f464d3b5cd5724a4a9adc5044d3147f1",
+      "bytes": 14593,
+      "sha256": "3ad61468431f5708f2bd77efe88fbd8279b207443447fafe7d9d0318da1639d6",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-019-normal.png",
+      "blob": "8843a75220460aa2ddbf7441afbd60b9e4b69168",
+      "bytes": 15760,
+      "sha256": "9cfddba1285df6d64d46780ce1a469ae849f18a36901bf4652cb581c11a80ec4",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-019-pressed.png",
+      "blob": "f1ef3f19fc52b0916ef77a1471f238c03e1149ff",
+      "bytes": 14353,
+      "sha256": "a2c180610387f960d49e4004f621e104082dca4f23ddf63f8dc737eb6ab4b5a9",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
       "path": "ui/buttons/button-019.png",
       "blob": "62f870f90bc40087cc4f043dd1e8352120a4804a",
       "bytes": 68620,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/buttons/button-019-normal.png",
+        "ui/buttons/button-019-hover.png",
+        "ui/buttons/button-019-pressed.png",
+        "ui/buttons/button-019-disabled.png"
+      ]
     },
     {
       "path": "ui/buttons/button-020.png",
@@ -732,10 +900,52 @@
       "role": "runtime"
     },
     {
+      "path": "ui/buttons/button-021-disabled.png",
+      "blob": "dba327d0a36b2be9e07f6a6764333a0ca11a481c",
+      "bytes": 15535,
+      "sha256": "4424013977e349a3e60465de3fc7f9a356e01a6fb47c8c66dd5d885b75ff5f14",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-021-hover.png",
+      "blob": "f98b7ae82e8282dfd79bd747eb79db1fa0357887",
+      "bytes": 15479,
+      "sha256": "48c68798eb85ed97cd1be96875ff095051c4604cc7511940fe481ea7b69f3872",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-021-normal.png",
+      "blob": "f28c20ce9e9959c5e37a4162bac2beed28446077",
+      "bytes": 16493,
+      "sha256": "155e23ae192b00ec50c2441c6f5a830122ab4b178cefaee43d8fca5ff706ea68",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/buttons/button-021-pressed.png",
+      "blob": "b0ee9ef78b3d47ec490b63b98561ac8a2df2ea17",
+      "bytes": 15310,
+      "sha256": "d83d77384cd59450927cbc9f31760469156246d500ceffa08588797d159d99a2",
+      "width": 108,
+      "height": 108,
+      "role": "runtime"
+    },
+    {
       "path": "ui/buttons/button-021.png",
       "blob": "3f4e98c2f76dd732bf5e153b94a23b3822959871",
       "bytes": 72823,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/buttons/button-021-normal.png",
+        "ui/buttons/button-021-hover.png",
+        "ui/buttons/button-021-pressed.png",
+        "ui/buttons/button-021-disabled.png"
+      ]
     },
     {
       "path": "ui/buttons/button-022.png",
@@ -1284,10 +1494,32 @@
       "role": "runtime"
     },
     {
+      "path": "ui/elements/element-024-part-01.png",
+      "blob": "ff7b1af51df2a67cd26efb22807eb7fd1a29377d",
+      "bytes": 65050,
+      "sha256": "aa7b6e4408cbb7accd005594ee6c70ad97288da634001080c31521ad188ccfd4",
+      "width": 516,
+      "height": 77,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-024-part-02.png",
+      "blob": "d03a83663506eba9f932c10e8e3ea581542344f4",
+      "bytes": 111805,
+      "sha256": "8ef8cb7929c1a68222e09af698b948f92f236d3ec6acecaadbf3e9028819682e",
+      "width": 507,
+      "height": 131,
+      "role": "runtime"
+    },
+    {
       "path": "ui/elements/element-024.png",
       "blob": "7052e3abc6cd0acba0980379a22f5454878c468f",
       "bytes": 190282,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/elements/element-024-part-01.png",
+        "ui/elements/element-024-part-02.png"
+      ]
     },
     {
       "path": "ui/elements/element-025.png",
@@ -1585,15 +1817,40 @@
     },
     {
       "path": "ui/elements/element-074.png",
-      "blob": "c6975edae86eac5ba21b00b7583d4fde41582437",
-      "bytes": 16267,
-      "role": "quarantined"
+      "blob": "c3c12975451b7b593548434388e973ac9455875a",
+      "bytes": 9946,
+      "sha256": "8d184f92bb72786c3de5536d010e9c9395c55eb0c90a441dc4235f60ce1bf14e",
+      "width": 177,
+      "height": 47,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-075-part-01.png",
+      "blob": "9d5b9827914e323adfef93748dd068e23b512f20",
+      "bytes": 7078,
+      "sha256": "65f49e696b2895fef2c5328d69fc7d04c15a26365a3b502ee87c266c19edd640",
+      "width": 116,
+      "height": 62,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/elements/element-075-part-02.png",
+      "blob": "eaa34f03d5ad9c11ea874b5fd3eb5d744c082d1e",
+      "bytes": 8429,
+      "sha256": "d65acf65fea3925fe7b14af5b91b658da1bd3c9cf733f3cb039221db8e190b47",
+      "width": 151,
+      "height": 46,
+      "role": "runtime"
     },
     {
       "path": "ui/elements/element-075.png",
       "blob": "f6966b9947f18e10181372a9e62d2a041509a691",
       "bytes": 26981,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/elements/element-075-part-01.png",
+        "ui/elements/element-075-part-02.png"
+      ]
     },
     {
       "path": "ui/elements/element-076.png",
@@ -1728,10 +1985,32 @@
       "role": "runtime"
     },
     {
+      "path": "ui/frames/frame-detail-005-part-01.png",
+      "blob": "0eb194480d2d3bd48e4dbec0a19446f9d59ff279",
+      "bytes": 39510,
+      "sha256": "8bed15756337b7f83125302b4427208ca8088a6f5474243a6ab17e254c725756",
+      "width": 144,
+      "height": 143,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/frames/frame-detail-005-part-02.png",
+      "blob": "facc3ba91defc0c258d8dcf18135fbd908a2a456",
+      "bytes": 40721,
+      "sha256": "c484803d99c5686c42d9c0884118a880579fb82915cabdf3842c251c302c99ed",
+      "width": 145,
+      "height": 143,
+      "role": "runtime"
+    },
+    {
       "path": "ui/frames/frame-detail-005.png",
       "blob": "448393184a8a79b96580eb82bd8ce7ecb3c2e27c",
       "bytes": 97706,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/frames/frame-detail-005-part-01.png",
+        "ui/frames/frame-detail-005-part-02.png"
+      ]
     },
     {
       "path": "ui/frames/frame-detail-006.png",
@@ -1788,10 +2067,42 @@
       "role": "runtime"
     },
     {
+      "path": "ui/icons/status-icon-014-part-01.png",
+      "blob": "487276d0030d4fbe55e4984a6922d17689f861bb",
+      "bytes": 13648,
+      "sha256": "5139a2796d9ee24f7136621f1d26904716202090d3d1ae93de12b869b75292dd",
+      "width": 95,
+      "height": 94,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-014-part-02.png",
+      "blob": "482c2de376366c6518dadee784ba7781a42a0326",
+      "bytes": 14009,
+      "sha256": "be3fddc5e623ea37d69f303e0883f2de88536c4edc9c44bdc8f3f992f3410a93",
+      "width": 95,
+      "height": 94,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/icons/status-icon-014-part-03.png",
+      "blob": "f25ca6a0a70805670abcd17c8fcba3f3baee45a4",
+      "bytes": 13923,
+      "sha256": "9157889f838d781ce3937c9d778662ccf72b603ff426e21788cce2d50ca51cb9",
+      "width": 95,
+      "height": 94,
+      "role": "runtime"
+    },
+    {
       "path": "ui/icons/status-icon-014.png",
       "blob": "a6e6ece3a72d7fcb6e1b1841a86be52ed3adee8f",
       "bytes": 49457,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/icons/status-icon-014-part-01.png",
+        "ui/icons/status-icon-014-part-02.png",
+        "ui/icons/status-icon-014-part-03.png"
+      ]
     },
     {
       "path": "ui/icons/status-icon-015.png",
@@ -1848,10 +2159,32 @@
       "role": "marker"
     },
     {
+      "path": "ui/panels/panel-a-001-part-01.png",
+      "blob": "efc3d25462b5c7eb6dddaa0aa837b7f4283b302f",
+      "bytes": 93387,
+      "sha256": "53c71b4033a4239c67f9024ac6e96b6ade44d8b31d75c68ba19b0e86cbeba30d",
+      "width": 474,
+      "height": 118,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-001-part-02.png",
+      "blob": "91e0e1724697b35abed1b93fa066be789c918317",
+      "bytes": 33653,
+      "sha256": "8b1faa04b02ee0950ab9f3a429f6f641742c4ac3819b6cc6acd42ac01e45e822",
+      "width": 360,
+      "height": 76,
+      "role": "runtime"
+    },
+    {
       "path": "ui/panels/panel-a-001.png",
       "blob": "0fbcd0c7d681bf3931ff87c9d48b345008664445",
       "bytes": 149725,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-001-part-01.png",
+        "ui/panels/panel-a-001-part-02.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-002.png",
@@ -1896,10 +2229,132 @@
       "role": "runtime"
     },
     {
+      "path": "ui/panels/panel-a-009-part-01.png",
+      "blob": "d6d399a178f77b0150c39b7e475d6e100c073a84",
+      "bytes": 197034,
+      "sha256": "bc381e171d72dec48cd8bbd09d744b0807e0c8c4396eb4a40e571b41728cc3d5",
+      "width": 308,
+      "height": 322,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-02.png",
+      "blob": "d33d303ee3e41fae4a982ed06aaed141a8885b86",
+      "bytes": 284702,
+      "sha256": "9f4ddc77297453fb39739dea83f1deddcc554ab59711059137b91d650a1efd88",
+      "width": 426,
+      "height": 341,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-03.png",
+      "blob": "8332747d99f96236938b985f7cd15f7504a0263b",
+      "bytes": 176090,
+      "sha256": "0a6ccf8df9b3c92831bee349740620582dc55dabffd0a7cf9f56dfae2cfe8162",
+      "width": 290,
+      "height": 321,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-04.png",
+      "blob": "488233c4d8ccfe7ee3de68c43976099a5dd4bc7e",
+      "bytes": 96200,
+      "sha256": "78f13c9d27130aced7d24d5af20afc170aa950a1d628446679f24a4ef7bdaf06",
+      "width": 204,
+      "height": 239,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-05.png",
+      "blob": "c0c45dca773f6d26daa21a5eafdb362406ae2629",
+      "bytes": 38547,
+      "sha256": "b092048845d85f10ceba24655e520a16e98259c15a82d00dec33dc12f193bb3c",
+      "width": 152,
+      "height": 150,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-06.png",
+      "blob": "2e4f20b33a36a8db7b58782af03ff696706cd5bc",
+      "bytes": 28746,
+      "sha256": "90382cfcbfdbaeb03a93f4c761726bbbcb0228b13a1cec35387c048675eb0dbb",
+      "width": 273,
+      "height": 79,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-07.png",
+      "blob": "1697731a531ac13eade81149b3316afbed48abf9",
+      "bytes": 15844,
+      "sha256": "4c19a3b67eea72931ccb3a1b8444d09d10f64e4d6db578178501ead13aab9613",
+      "width": 90,
+      "height": 107,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-08.png",
+      "blob": "aca908c82812dee237bf600e69d09902c7a31550",
+      "bytes": 16051,
+      "sha256": "0fa10da0d64d20e37d9f5ca43d7d0060dfbb8d30c1b7a41a6475feb8897cda39",
+      "width": 91,
+      "height": 105,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-09.png",
+      "blob": "2ce3bbfa3bbedcbd597571a18762c1f3d6d9a99b",
+      "bytes": 15865,
+      "sha256": "24e9dcb3789fc3c905f81a31aee921ea5025eae35e684344c65318ffcbf3e9ad",
+      "width": 91,
+      "height": 105,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-10.png",
+      "blob": "9f8304d0a009e13abdab217705f3610e18ee79eb",
+      "bytes": 15718,
+      "sha256": "b8634ac32b6dd434592b909bc66daf9614a2466087efb7ebe1fe3291e3bdb488",
+      "width": 91,
+      "height": 105,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-11.png",
+      "blob": "f7070cece5d6c46b11d767c6f71f8ea979b810c8",
+      "bytes": 14582,
+      "sha256": "e5af0754b6c376ab5bbbc2e9239588c8457d5c96d1ab7960eec2a1d04f573ac4",
+      "width": 100,
+      "height": 93,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-12.png",
+      "blob": "67f16cf725f192826c995fe76daac59dad06cac2",
+      "bytes": 143357,
+      "sha256": "8d625a3fa7be6d2e82522a13143ca9276b37d546a42693e56d8252ed151bb76b",
+      "width": 319,
+      "height": 239,
+      "role": "runtime"
+    },
+    {
       "path": "ui/panels/panel-a-009.png",
       "blob": "98e868eeb7c95d8b8161a2a3795eca2beba0654b",
       "bytes": 1092945,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-009-part-01.png",
+        "ui/panels/panel-a-009-part-02.png",
+        "ui/panels/panel-a-009-part-03.png",
+        "ui/panels/panel-a-009-part-04.png",
+        "ui/panels/panel-a-009-part-05.png",
+        "ui/panels/panel-a-009-part-06.png",
+        "ui/panels/panel-a-009-part-07.png",
+        "ui/panels/panel-a-009-part-08.png",
+        "ui/panels/panel-a-009-part-09.png",
+        "ui/panels/panel-a-009-part-10.png",
+        "ui/panels/panel-a-009-part-11.png",
+        "ui/panels/panel-a-009-part-12.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-010.png",
@@ -1908,16 +2363,41 @@
       "role": "runtime"
     },
     {
+      "path": "ui/panels/panel-a-011-part-01.png",
+      "blob": "6fb4665ccacb92609cec4dd5786d2bbce0d91c4d",
+      "bytes": 149288,
+      "sha256": "6a2833bebf9461bebb6d0650535cc4b3283b5f110265fc8454e738325a4ae84b",
+      "width": 332,
+      "height": 235,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-011-part-02.png",
+      "blob": "fc4db5bac42a1de09f79e8ed5a31a249298e0565",
+      "bytes": 124003,
+      "sha256": "72796060e8f2408a3c2bf978222dacdfed1792216788a11ae3e40f1074e3583c",
+      "width": 326,
+      "height": 203,
+      "role": "runtime"
+    },
+    {
       "path": "ui/panels/panel-a-011.png",
       "blob": "6dd96daa9e6162ab63fbc5020dd0893d88a6bc2b",
       "bytes": 255272,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-011-part-01.png",
+        "ui/panels/panel-a-011-part-02.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-012.png",
       "blob": "e9c11eef7a546b3e128cc4389dd689a10bb0a4c8",
       "bytes": 43831,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-009-part-05.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-013.png",
@@ -1932,16 +2412,44 @@
       "role": "runtime"
     },
     {
+      "path": "ui/panels/panel-a-015-part-01.png",
+      "blob": "cda95b260107cad8d2e47221d2b657d155ec953d",
+      "bytes": 113729,
+      "sha256": "8ba498b7d828e97035168eef28967294d8cdd0f7d2a97948d61936d65731d32e",
+      "width": 247,
+      "height": 247,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/panels/panel-a-015-part-02.png",
+      "blob": "1c12a5ac729ca2b05caf607ba8e18754f0519b2b",
+      "bytes": 115919,
+      "sha256": "641e5c1e0357b2eeaa30db908768ef08af6e3c49af96010f73a56a12a4dc5ca7",
+      "width": 301,
+      "height": 203,
+      "role": "runtime"
+    },
+    {
       "path": "ui/panels/panel-a-015.png",
       "blob": "9e1f09d122188c9bed6dc8376f902de03a47eea8",
       "bytes": 236977,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-015-part-01.png",
+        "ui/panels/panel-a-015-part-02.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-016.png",
       "blob": "fdb2bbe134085a51090cc9b683db0195a506dabe",
       "bytes": 68374,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/panels/panel-a-009-part-07.png",
+        "ui/panels/panel-a-009-part-08.png",
+        "ui/panels/panel-a-009-part-09.png",
+        "ui/panels/panel-a-009-part-10.png"
+      ]
     },
     {
       "path": "ui/panels/panel-a-017.png",
@@ -2083,15 +2591,21 @@
     },
     {
       "path": "ui/props/avatar-prop-023.png",
-      "blob": "22f771212861d14948d52f4bd6b3c4d04d4aa4f2",
-      "bytes": 31871,
-      "role": "quarantined"
+      "blob": "3cdeff17e1127ef5f047297c02ded208c73da617",
+      "bytes": 25429,
+      "sha256": "2e40fede315861e6c832d50b9d1879804190c28ded33e4d753c740fe13f461a2",
+      "width": 135,
+      "height": 106,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-024.png",
-      "blob": "730d33cbe235e16faa41e08089a5a62b34276cbe",
-      "bytes": 30978,
-      "role": "quarantined"
+      "blob": "ac50e47e566c000a9e08718965b5830e2d3228bb",
+      "bytes": 25342,
+      "sha256": "03e60ab300396ef1a93d1400871d3d38c1b51a21fb2d3c6aa9bd2d202c918cc4",
+      "width": 120,
+      "height": 114,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-025.png",
@@ -2101,21 +2615,30 @@
     },
     {
       "path": "ui/props/avatar-prop-026.png",
-      "blob": "dfc60d14a1d056417403ad31383635ec580dd805",
-      "bytes": 32174,
-      "role": "quarantined"
+      "blob": "48956a8d29237782be284d3d7577a07df5b2f897",
+      "bytes": 23588,
+      "sha256": "bc467b85dfe5b05a29232df23714ff224c2161a9c721e686cccac185f02872d3",
+      "width": 121,
+      "height": 124,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-027.png",
-      "blob": "0cf5f3cc61e5d46ddc81dc50bbaaf97871b60e21",
-      "bytes": 25758,
-      "role": "quarantined"
+      "blob": "f48e48e601ce25a4da223ba0c499126526606ea7",
+      "bytes": 13100,
+      "sha256": "b83639b48f62b12b2f5f1eb51dd08040b2328e4cd6940ab39d5812d82f8cb819",
+      "width": 116,
+      "height": 108,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-028.png",
-      "blob": "1a44a60530bbca2261201e53c95f6be6b4afd499",
-      "bytes": 28894,
-      "role": "quarantined"
+      "blob": "0526b5632444bf8baca61876ed8edd3abb4b7c45",
+      "bytes": 19387,
+      "sha256": "30aa21d211cc8daa1c646954b92efa0f6979662848ed82e440de1827012f5b2a",
+      "width": 106,
+      "height": 131,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-029.png",
@@ -2136,22 +2659,50 @@
       "role": "runtime"
     },
     {
+      "path": "ui/props/avatar-prop-032-part-01.png",
+      "blob": "42dcd4790992585fe949fcbd40a365822d3433c0",
+      "bytes": 15295,
+      "sha256": "438fccfc15230dcf096e1f17d6b57653b5f861697c0a8f92a0b9895d86b5b957",
+      "width": 95,
+      "height": 116,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/avatar-prop-032-part-02.png",
+      "blob": "3d147c1a43e1c95cf65f9b62a48cc0cb89b0a9e3",
+      "bytes": 18541,
+      "sha256": "dac58d5005a953301d7dac54f2cc1e2335a34d63fb305d3f5a835cf1d1b48692",
+      "width": 112,
+      "height": 124,
+      "role": "runtime"
+    },
+    {
       "path": "ui/props/avatar-prop-032.png",
       "blob": "a03c29eb32203fe2955733b7bf8ba7cf096bb320",
       "bytes": 52796,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/avatar-prop-032-part-01.png",
+        "ui/props/avatar-prop-032-part-02.png"
+      ]
     },
     {
       "path": "ui/props/avatar-prop-033.png",
-      "blob": "233c87ed3ebfebf54d2bc66070efe5513d5425eb",
-      "bytes": 22944,
-      "role": "quarantined"
+      "blob": "c6a411fdecfe662a1fe16ae3d7947f95bc478f6d",
+      "bytes": 16657,
+      "sha256": "2ffcceddd9b06c8b5a96930a27f7c0ac4360d98a9fca1768c24faec54ed08008",
+      "width": 73,
+      "height": 142,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-034.png",
-      "blob": "de8fb371870fbbd3787a2fec0d15864abbabed21",
-      "bytes": 49580,
-      "role": "quarantined"
+      "blob": "1baa22154022557052768b8bdf76cd7a68c79725",
+      "bytes": 40934,
+      "sha256": "4d2d042c977f1644c34cf24ea696f11a8d0c5d57bb9b514887c101f57c763e2b",
+      "width": 172,
+      "height": 116,
+      "role": "runtime"
     },
     {
       "path": "ui/props/avatar-prop-035.png",
@@ -2179,9 +2730,12 @@
     },
     {
       "path": "ui/props/prop-003.png",
-      "blob": "d65da5e6b1dc43745aa4ce0d3e677c43cd1a8c35",
-      "bytes": 103652,
-      "role": "quarantined"
+      "blob": "5ce582eac53e7ebcd805042a7c6cd9435a088d3d",
+      "bytes": 78130,
+      "sha256": "41f0fedfd03668c2c2157f78650ca20e1aee8ff2b3597b453aa28b2fe7e70724",
+      "width": 431,
+      "height": 123,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-004.png",
@@ -2196,10 +2750,32 @@
       "role": "runtime"
     },
     {
+      "path": "ui/props/prop-006-part-01.png",
+      "blob": "241f32c7b8add82234ddec7015ea3e55ec417cbc",
+      "bytes": 64924,
+      "sha256": "54f5546def24ac55ba22bafb23d2f4ad9c8c3f49278f50e453115508b3afebc0",
+      "width": 298,
+      "height": 123,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-006-part-02.png",
+      "blob": "3b4d50e981cebccbde0c9453b1659a67156e3926",
+      "bytes": 75621,
+      "sha256": "db07fa10a4ec712516d93934b14fc9f7086ff22352190928f0ab7edb6138f773",
+      "width": 330,
+      "height": 137,
+      "role": "runtime"
+    },
+    {
       "path": "ui/props/prop-006.png",
       "blob": "785db1ef73d1ae00c8f3b1ebd075de627877ab0e",
       "bytes": 161261,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-006-part-01.png",
+        "ui/props/prop-006-part-02.png"
+      ]
     },
     {
       "path": "ui/props/prop-007.png",
@@ -2233,33 +2809,125 @@
     },
     {
       "path": "ui/props/prop-012.png",
-      "blob": "5eaa7718b9cf5b1aaae24fb4d9ed939b34dad9b9",
-      "bytes": 65334,
-      "role": "quarantined"
+      "blob": "c835adc344ca3ec75eca83f84aa92e7c4c229fc2",
+      "bytes": 50634,
+      "sha256": "da0111a014d13597e3b44311c8a6fdbb322ccf4c1c7b7c539854a60244413a0f",
+      "width": 166,
+      "height": 166,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-013-part-01.png",
+      "blob": "ae129c5b3888a5c659cfa328a5e41da4650ee73b",
+      "bytes": 33538,
+      "sha256": "60bbbebd09a0010507201dfab0813cc17f9e97d557d1faa1e1cac506f9903122",
+      "width": 163,
+      "height": 166,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-013-part-02.png",
+      "blob": "9430146d98f16c1a3ddec1b4fcdd708a364aafd5",
+      "bytes": 21936,
+      "sha256": "f19392397817686ff04682eb56770da16c4ed16fef8070fe7f7b7704aa685bb3",
+      "width": 112,
+      "height": 127,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-013.png",
       "blob": "db38e37331a7b6203f671bd7f3013b619840652e",
       "bytes": 64735,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-013-part-01.png",
+        "ui/props/prop-013-part-02.png"
+      ]
+    },
+    {
+      "path": "ui/props/prop-014-part-01.png",
+      "blob": "8a0052005aaf29980968932dcebe0b8d58ab2021",
+      "bytes": 31207,
+      "sha256": "fff43e526e77f269322cb1fc7001ee222380a85356506be8580e765e4928e307",
+      "width": 167,
+      "height": 168,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-014-part-02.png",
+      "blob": "e5ca85a2402789942b8045009b1d721511f4bdab",
+      "bytes": 12214,
+      "sha256": "2c7d220068a30f49421dc62fe3ec5d6a93632231ea8baae1c6aad77734d71f48",
+      "width": 99,
+      "height": 100,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-014.png",
       "blob": "5570b0a7287ba586aa7f82572f07f8c67cf7f238",
       "bytes": 60347,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-014-part-01.png",
+        "ui/props/prop-014-part-02.png"
+      ]
     },
     {
       "path": "ui/props/prop-015.png",
-      "blob": "124a0ace9b55f317fa26e4b47597536948821919",
-      "bytes": 47786,
-      "role": "quarantined"
+      "blob": "7468d4ddc16c6ee3fa04f8b03ac1bb69fec7147d",
+      "bytes": 19692,
+      "sha256": "55d746717683c013ca562915aeecdc10ec5a629c2f271bf03ddd1dd435915cf1",
+      "width": 456,
+      "height": 61,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-016-divider.png",
+      "blob": "fb4bddf3d231bbb3aecd91ad6bcd1a2a1d6a58e5",
+      "bytes": 24782,
+      "sha256": "0b1424029c7c0c813d05355220726a91ec686795dc268bc3861a78daa25a1365",
+      "width": 427,
+      "height": 69,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-016-leaf.png",
+      "blob": "216522bc9bf2f5dc45b045a91c059b19b8acff99",
+      "bytes": 13653,
+      "sha256": "9f6107278973114ebc34d1fc24bee20b35c32c7b1c2f762007704bd1ed7ed060",
+      "width": 109,
+      "height": 95,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-016-part-02.png",
+      "blob": "e7bbe4898e2d7aa423743093894fe9ac96b76472",
+      "bytes": 13514,
+      "sha256": "c8d7a4b20f0b29260bbeeae35da9c03e85d31544d230b7162f62bc6d8e1505fa",
+      "width": 168,
+      "height": 56,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-016-part-03.png",
+      "blob": "f4c1b1637ea18b1ec69ac6e335ea2e94ad7cebd5",
+      "bytes": 13579,
+      "sha256": "a7f4b45d904a4d4be75ccd9178c58d4652916f09bd2bd7011ab859a7a80ddc92",
+      "width": 169,
+      "height": 56,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-016.png",
       "blob": "af58e5a6e91a9583e11de04d737e512e4f78c0a3",
       "bytes": 138891,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-016-divider.png",
+        "ui/props/prop-016-leaf.png",
+        "ui/props/prop-016-part-02.png",
+        "ui/props/prop-016-part-03.png"
+      ]
     },
     {
       "path": "ui/props/prop-017.png",
@@ -2271,19 +2939,57 @@
       "path": "ui/props/prop-018.png",
       "blob": "3491802ce929745e8f7a4ac9480d6ae96a409d05",
       "bytes": 33006,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-013-part-02.png"
+      ]
     },
     {
       "path": "ui/props/prop-019.png",
       "blob": "6f5e2174370924f08388dbf1a6309ae3a69f81d9",
       "bytes": 20126,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-014-part-02.png"
+      ]
+    },
+    {
+      "path": "ui/props/prop-020-part-01.png",
+      "blob": "f9eb2bfa68c30a7ef94db341eaef552826bdd90f",
+      "bytes": 45397,
+      "sha256": "e0d5649bda98c53dc98ab42b939bcb0e78fdd693d65c971fa980bbc7c3dedfd3",
+      "width": 230,
+      "height": 126,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-020-part-02.png",
+      "blob": "e8e3bbb0288f2e264ecb7286e32c74d41151bc80",
+      "bytes": 12951,
+      "sha256": "6e5e229afac6027a6482cee444251eebe632d1546fdc512d78d205d32213a1a2",
+      "width": 97,
+      "height": 88,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-020-part-03.png",
+      "blob": "dbafa2edf74584082a67103615395116fc885a77",
+      "bytes": 20881,
+      "sha256": "2146053f6b49dab1af5d5c46fa9083545c27467b0c9ac3db51311f986e96a1ca",
+      "width": 107,
+      "height": 102,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-020.png",
       "blob": "832c2f2a6ec5cbbddd75ed9c8e2dca33320db65a",
       "bytes": 101603,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-020-part-01.png",
+        "ui/props/prop-020-part-02.png",
+        "ui/props/prop-020-part-03.png"
+      ]
     },
     {
       "path": "ui/props/prop-021.png",
@@ -2292,10 +2998,42 @@
       "role": "runtime"
     },
     {
+      "path": "ui/props/prop-022-part-01.png",
+      "blob": "9a3212e426adedf8159f4f4176024359a1680b8b",
+      "bytes": 54863,
+      "sha256": "686b9983a302da3d91734391aceaf72fbeeb4df5e77822ae03c5d12d236f8133",
+      "width": 285,
+      "height": 127,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-022-part-02.png",
+      "blob": "2720fe5195c2ae2d7ee05745621af3a3fc7979bd",
+      "bytes": 15116,
+      "sha256": "979fca7ea463182e1699dd548578ac36685ba0c751f58f927e41577abff2d2ac",
+      "width": 109,
+      "height": 96,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-022-part-03.png",
+      "blob": "c48156b41b6c3132368cc94dfe68902ae5d5e43c",
+      "bytes": 18577,
+      "sha256": "9c4704ac7b315175d698624eef62b37c2e4d239e8aa8048f245ef19f6052dbbc",
+      "width": 120,
+      "height": 109,
+      "role": "runtime"
+    },
+    {
       "path": "ui/props/prop-022.png",
       "blob": "db38cf4d6315f1d04bf7279ab0fce545f247dd2f",
       "bytes": 148189,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-022-part-01.png",
+        "ui/props/prop-022-part-02.png",
+        "ui/props/prop-022-part-03.png"
+      ]
     },
     {
       "path": "ui/props/prop-023.png",
@@ -2311,9 +3049,12 @@
     },
     {
       "path": "ui/props/prop-025.png",
-      "blob": "34a57c9ff2e8685b7a071cac2514e53ec1603fce",
-      "bytes": 95035,
-      "role": "quarantined"
+      "blob": "9980fb656569295d34424dabb9cfa37054420116",
+      "bytes": 63492,
+      "sha256": "b10d9fc49ed7aede982c1b33ff8695e16477d688cee259b31ffffbe10cef4c14",
+      "width": 300,
+      "height": 141,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-026.png",
@@ -2425,15 +3166,21 @@
     },
     {
       "path": "ui/props/prop-044.png",
-      "blob": "a3c3dd6e855cd6b73f6fe86d4fe4293138d07e37",
-      "bytes": 42265,
-      "role": "quarantined"
+      "blob": "474d4bf0b5d3aba0081c0a7378217881a1901750",
+      "bytes": 24047,
+      "sha256": "86e37d2ed4ca939dfc8d78128b33764eb7619b1d34650681cb24215385413590",
+      "width": 170,
+      "height": 114,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-045.png",
-      "blob": "6ca1f9ff8e42e4313b9f5c71fdb4fc7a0a5a6ce1",
-      "bytes": 58567,
-      "role": "quarantined"
+      "blob": "cc72baf2e23610d768bea0c3cd1acacf4e78a863",
+      "bytes": 28430,
+      "sha256": "48b2ef7a02572c88e3837766fe35d64e1b21382286949eafb9213aeadb97a541",
+      "width": 147,
+      "height": 182,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-046.png",
@@ -2448,10 +3195,32 @@
       "role": "runtime"
     },
     {
+      "path": "ui/props/prop-048-part-01.png",
+      "blob": "a7c28c1cbcd35bc13cace47d658f2591b5b26f74",
+      "bytes": 29735,
+      "sha256": "ed5d36ac12bf3ba0c5918efb4b59746e4f656156d74d90e81b8397ac9d0b6084",
+      "width": 118,
+      "height": 125,
+      "role": "runtime"
+    },
+    {
+      "path": "ui/props/prop-048-part-02.png",
+      "blob": "d857a8ac426fbf2c9e98dcf044f8754015a87aab",
+      "bytes": 29213,
+      "sha256": "a0fac5b3114336600cf122bef4b37d10ebe353921a89b0911b25f3caf0cf109d",
+      "width": 119,
+      "height": 121,
+      "role": "runtime"
+    },
+    {
       "path": "ui/props/prop-048.png",
       "blob": "a75b00afceffd39c44031678eac37ba696a4ab35",
       "bytes": 67506,
-      "role": "quarantined"
+      "role": "superseded",
+      "replacements": [
+        "ui/props/prop-048-part-01.png",
+        "ui/props/prop-048-part-02.png"
+      ]
     },
     {
       "path": "ui/props/prop-049.png",
@@ -2503,39 +3272,57 @@
     },
     {
       "path": "ui/props/prop-057.png",
-      "blob": "8e2dcc2578195427b01af3a7a58e0f2740ca8086",
-      "bytes": 40816,
-      "role": "quarantined"
+      "blob": "8af115c855afec7408b26edb909b5dcddcb1e01a",
+      "bytes": 32135,
+      "sha256": "db13ccb573511d2db125975c893141a57ff091bfa431a3fb7b76c5dd37913d47",
+      "width": 147,
+      "height": 133,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-058.png",
-      "blob": "c5672e53e0c6a0c93cd900e8c53fa38c62266b13",
-      "bytes": 70814,
-      "role": "quarantined"
+      "blob": "1092e8be78a99cec5fee94a2d298182a25bbd424",
+      "bytes": 60196,
+      "sha256": "7c101ed776d978a83a3463d3714b5218a392555f93b8a4f98913e53e4f6b0d20",
+      "width": 228,
+      "height": 141,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-059.png",
-      "blob": "f090978981dd968f341dd290baac672eda3d48ff",
-      "bytes": 39832,
-      "role": "quarantined"
+      "blob": "14e9f28296641d6ee1f1aace8ab64883f853acfa",
+      "bytes": 24203,
+      "sha256": "13b24daead0ae53e31637d92975df672e728e3263e476de4ceffee894e213efc",
+      "width": 121,
+      "height": 143,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-060.png",
-      "blob": "822876487872bee8adf95ab2bfbdfec446295d7d",
-      "bytes": 34386,
-      "role": "quarantined"
+      "blob": "5d73733441fb4c68615eaa85415656d227ea2685",
+      "bytes": 24328,
+      "sha256": "fece64a7cf4382f283b37784bb1e300daff6b9c3e913acffcac48c4b5253c106",
+      "width": 100,
+      "height": 150,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-061.png",
-      "blob": "5d710aae7bd9d8a462623632b85b9ddd85959223",
-      "bytes": 44584,
-      "role": "quarantined"
+      "blob": "8b696ead081f447162ed22e172d4610fee120e4c",
+      "bytes": 33093,
+      "sha256": "00843d870bbc9846c5b7c548f0631ef9bda4f57bad4279bfc5e66ee4eee93535",
+      "width": 130,
+      "height": 151,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-062.png",
-      "blob": "2c0060fe2a3c27129f9adb5b5f03a2ba21a34b59",
-      "bytes": 37837,
-      "role": "quarantined"
+      "blob": "f0179cce0d701efdddb06bc473c8346bd2a4f3fa",
+      "bytes": 22084,
+      "sha256": "db633f8d1acd6b1081795923fb7a35910dc2b00b9e115c313fe1b2ae8b02e485",
+      "width": 111,
+      "height": 172,
+      "role": "runtime"
     },
     {
       "path": "ui/props/prop-063.png",
@@ -2557,9 +3344,12 @@
     },
     {
       "path": "ui/props/prop-066.png",
-      "blob": "800da3e3569b0077b91feb0818d68e822c629611",
-      "bytes": 182023,
-      "role": "quarantined"
+      "blob": "7eca418f7fd23fb6d502084ede782ccc01ad7fa5",
+      "bytes": 159329,
+      "sha256": "6935e206d715c26631343093d91719ae6b43b0817f97c941c9e1eb3c37557a3c",
+      "width": 517,
+      "height": 146,
+      "role": "runtime"
     },
     {
       "path": "ui/qualified/avatar-disc.png",
@@ -2617,10 +3407,10 @@
     }
   ],
   "counts": {
-    "runtime": 365,
+    "runtime": 453,
     "reference": 8,
-    "superseded": 0,
-    "quarantined": 46,
+    "superseded": 25,
+    "quarantined": 0,
     "marker": 16
   },
   "required": {
@@ -2651,5 +3441,102 @@
     19,
     20,
     18
-  ]
+  ],
+  "correctiveOverlay": {
+    "legacyGroups": 46,
+    "uniqueReplacementAssets": 88,
+    "sourceArchiveSha256": "2c3cf9d1a22ffa75fe0d6edd9d28de0d4b3d619c36c20e2705d28fdfcde7334d",
+    "sourceArchiveIndex": "qualification/ff02/master-artwork/transfer-index.json",
+    "sourceMap": "qualification/ff02/corrective-overlay-manifest.json",
+    "paths": [
+      "ui/buttons/button-005-disabled.png",
+      "ui/buttons/button-005-hover.png",
+      "ui/buttons/button-005-normal.png",
+      "ui/buttons/button-005-pressed.png",
+      "ui/buttons/button-010-disabled.png",
+      "ui/buttons/button-010-hover.png",
+      "ui/buttons/button-010-normal.png",
+      "ui/buttons/button-010-pressed.png",
+      "ui/buttons/button-015-disabled.png",
+      "ui/buttons/button-015-hover.png",
+      "ui/buttons/button-015-normal.png",
+      "ui/buttons/button-015-pressed.png",
+      "ui/buttons/button-019-disabled.png",
+      "ui/buttons/button-019-hover.png",
+      "ui/buttons/button-019-normal.png",
+      "ui/buttons/button-019-pressed.png",
+      "ui/buttons/button-021-disabled.png",
+      "ui/buttons/button-021-hover.png",
+      "ui/buttons/button-021-normal.png",
+      "ui/buttons/button-021-pressed.png",
+      "ui/elements/element-024-part-01.png",
+      "ui/elements/element-024-part-02.png",
+      "ui/elements/element-074.png",
+      "ui/elements/element-075-part-01.png",
+      "ui/elements/element-075-part-02.png",
+      "ui/frames/frame-detail-005-part-01.png",
+      "ui/frames/frame-detail-005-part-02.png",
+      "ui/icons/status-icon-014-part-01.png",
+      "ui/icons/status-icon-014-part-02.png",
+      "ui/icons/status-icon-014-part-03.png",
+      "ui/panels/panel-a-001-part-01.png",
+      "ui/panels/panel-a-001-part-02.png",
+      "ui/panels/panel-a-009-part-01.png",
+      "ui/panels/panel-a-009-part-02.png",
+      "ui/panels/panel-a-009-part-03.png",
+      "ui/panels/panel-a-009-part-04.png",
+      "ui/panels/panel-a-009-part-05.png",
+      "ui/panels/panel-a-009-part-06.png",
+      "ui/panels/panel-a-009-part-07.png",
+      "ui/panels/panel-a-009-part-08.png",
+      "ui/panels/panel-a-009-part-09.png",
+      "ui/panels/panel-a-009-part-10.png",
+      "ui/panels/panel-a-009-part-11.png",
+      "ui/panels/panel-a-009-part-12.png",
+      "ui/panels/panel-a-011-part-01.png",
+      "ui/panels/panel-a-011-part-02.png",
+      "ui/panels/panel-a-015-part-01.png",
+      "ui/panels/panel-a-015-part-02.png",
+      "ui/props/avatar-prop-023.png",
+      "ui/props/avatar-prop-024.png",
+      "ui/props/avatar-prop-026.png",
+      "ui/props/avatar-prop-027.png",
+      "ui/props/avatar-prop-028.png",
+      "ui/props/avatar-prop-032-part-01.png",
+      "ui/props/avatar-prop-032-part-02.png",
+      "ui/props/avatar-prop-033.png",
+      "ui/props/avatar-prop-034.png",
+      "ui/props/prop-003.png",
+      "ui/props/prop-006-part-01.png",
+      "ui/props/prop-006-part-02.png",
+      "ui/props/prop-012.png",
+      "ui/props/prop-013-part-01.png",
+      "ui/props/prop-013-part-02.png",
+      "ui/props/prop-014-part-01.png",
+      "ui/props/prop-014-part-02.png",
+      "ui/props/prop-015.png",
+      "ui/props/prop-016-divider.png",
+      "ui/props/prop-016-leaf.png",
+      "ui/props/prop-016-part-02.png",
+      "ui/props/prop-016-part-03.png",
+      "ui/props/prop-020-part-01.png",
+      "ui/props/prop-020-part-02.png",
+      "ui/props/prop-020-part-03.png",
+      "ui/props/prop-022-part-01.png",
+      "ui/props/prop-022-part-02.png",
+      "ui/props/prop-022-part-03.png",
+      "ui/props/prop-025.png",
+      "ui/props/prop-044.png",
+      "ui/props/prop-045.png",
+      "ui/props/prop-048-part-01.png",
+      "ui/props/prop-048-part-02.png",
+      "ui/props/prop-057.png",
+      "ui/props/prop-058.png",
+      "ui/props/prop-059.png",
+      "ui/props/prop-060.png",
+      "ui/props/prop-061.png",
+      "ui/props/prop-062.png",
+      "ui/props/prop-066.png"
+    ]
+  }
 }

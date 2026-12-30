@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "screenshots": [
+    "local-resumed-2p",
+    "local-resumed-3p",
+    "local-resumed-4p",
+    "local-history",
+    "local-print-rules",
+    "local-corrupt-recovery"
+  ],
+  "checks": [
+    "2/3/4 player single-player setup",
+    "easy/medium/hard opponents",
+    "actual tab closure and resume",
+    "private handoff and exact restored hand",
+    "autosave and practice hints",
+    "saved cosmetics",
+    "AI pause/reload/resume and cancellation",
+    "completed match resume and deduplicated history",
+    "rematch",
+    "print rules",
+    "corrupted slot recovery",
+    "no external requests"
+  ],
+  "pageErrors": []
+}

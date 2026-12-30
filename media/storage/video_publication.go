@@ -38,7 +38,7 @@ func ConfigureVideoPublication(s *api.Server,u *ScopedVideoUploads,r *CanonicalD
  if _,ok:=r.chain.(interface{ObserveResult(context.Context,[32]byte,[32]byte)(bool,error)});!ok{return nil,unavailable()}
  v:=&VideoPublication{uploads:u,processing:r,key:key,now:time.Now}
  if s.Security.Moderation!=nil{v.moderator=s.Security.Moderation.Auth}
- if e:=s.ConfigureVideoPublications(v);e!=nil{return nil,e};return v,nil
+ if e:=s.ConfigureVideoPublications(v);e!=nil{return nil,e};u.publication=v;return v,nil
 }
 func pubVisibility(r scopedRecord)string{if r.Publication.Visibility!=""{return r.Publication.Visibility};return r.Admission.Visibility}
 func pubRevision(r scopedRecord)uint64{if r.Publication.Revision==0{return 1};return r.Publication.Revision}

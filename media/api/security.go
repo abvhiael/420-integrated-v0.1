@@ -70,6 +70,7 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
 }
 
 func protectedCapability(method, path string) (string, bool) {
+ if strings.HasPrefix(path,"/v1/publications/") {if method=="GET"&&strings.HasSuffix(path,"/export"){return "media.upload",true};if (method=="GET"||method=="POST")&&strings.HasSuffix(path,"/deletion"){return "media.retire",true};if method=="POST"&&strings.HasSuffix(path,"/hold"){return "media.moderate",true}}
  if method=="GET"&&path=="/v1/moderation/queue"{return "media.moderate",true}
  if strings.HasPrefix(path,"/v1/moderation/cases/")&&(method=="GET"||method=="POST"){if strings.HasSuffix(path,"/review"){return "media.moderate",true};return "media.report",true}
  if method=="GET"&&path=="/v1/library"{return "media.upload",true}

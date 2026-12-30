@@ -44,6 +44,7 @@ type ScopedVideoUploads struct{
  Provider provider.MediaProvider
  Guard authority.Guard
  RetirementRuntime *provider.Runtime
+ publication *VideoPublication
 }
 type scopedRecord struct{
  View api.UploadView
@@ -54,11 +55,12 @@ type scopedRecord struct{
  Plan provider.DeveloperUploadPlan
  Publication videoPublicationRecord
  Cases []api.CaseEvent `json:",omitempty"`
+ Deletion deletionRecord `json:",omitempty"`
 }
 func NewScopedVideoUploads(root string,chain uint64,network string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
  if !filepath.IsAbs(root)||chain==0||network==""||g.Rights==nil{return nil,unavailable()}
  st,e:=os.Lstat(root);if e!=nil||!st.IsDir()||st.Mode().Perm()&0077!=0{return nil,unavailable()}
- return &ScopedVideoUploads{root,chain,network,p,g,retire},nil
+ return &ScopedVideoUploads{Root:root,ChainID:chain,Network:network,Provider:p,Guard:g,RetirementRuntime:retire},nil
 }
 // Explicit server composition: no insecure default, no browser provisioning.
 func ConfigureScopedVideoUploads(s *api.Server,root string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
@@ -274,6 +276,7 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
   if !strings.HasSuffix(v.Name(),".json"){continue}
   id:=strings.TrimSuffix(v.Name(),".json");r,e:=u.load(id);if e!=nil{return count,e}
   if r.Chain!=u.ChainID||r.Network!=u.Network{return count,unavailable()}
+  if !r.Deletion.RequestedAt.IsZero(){if u.publication!=nil{if e=u.publication.reconcileDeletion(ctx,&r,now);e!=nil{return count,e}};continue}
   if (r.View.State=="RECEIVING"||r.View.State=="INGESTING"||r.View.State=="STORED_PENDING_CONFIRM")&&now.After(r.View.ExpiresAt.Add(24*time.Hour)){
    if r.View.State=="RECEIVING"{r.View.State="ABANDONED"}else{r.View.State="RETIRE_PENDING"};if e=u.save(r);e!=nil{return count,e};count++
   }
@@ -314,6 +317,8 @@ func(u *ScopedVideoUploads) Retire(ctx context.Context,id string)(api.UploadView
  var zero api.UploadView
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.retire");if e!=nil{return zero,e}
+ if u.publication!=nil{if e=u.publication.requestDeletion(ctx,&r,pubRevision(r));e!=nil{return zero,e};return r.View,nil}
+ if r.Publication.Job!=([32]byte{})||r.Deletion.Hold{return zero,conflict()}
  if r.View.State=="RETIRED"{return r.View,nil}
  if r.View.State!="STORED"&&r.View.State!="RETIRE_PENDING"&&r.View.State!="ABANDONED"{return zero,conflict()}
  r.View.State="RETIRE_PENDING";if e=u.save(r);e!=nil{return zero,e}

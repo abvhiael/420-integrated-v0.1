@@ -45,6 +45,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
 	mux.HandleFunc("GET /v1/publications", s.handlePublicationList)
  mux.HandleFunc("GET /v1/library", s.handleOwnerLibrary)
+ mux.HandleFunc("GET /v1/publications/{id}/deletion",s.handleDeletion)
+ mux.HandleFunc("POST /v1/publications/{id}/deletion",s.handleDeletion)
+ mux.HandleFunc("GET /v1/publications/{id}/export",s.handleDeletion)
+ mux.HandleFunc("POST /v1/publications/{id}/hold",s.handleDeletion)
  mux.HandleFunc("GET /v1/moderation/queue",s.handleCaseQueue)
  mux.HandleFunc("GET /v1/moderation/policy",s.handleCasePolicy)
  mux.HandleFunc("GET /v1/moderation/cases/{asset}",s.handleCases)
@@ -132,6 +136,7 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
  if caps.Features==nil{caps.Features=map[string]bool{}}
  caps.Features["media.browser_broadcast_v1"]=s.browserBroadcasts!=nil&&s.Security!=nil
  _,caseReady:=s.videoPublications.(PublicationCases);caps.Features["media.publication_cases_v1"]=caseReady&&s.Security!=nil
+ _,deletionReady:=s.videoPublications.(PublicationDeletion);caps.Features["media.publication_deletion_v1"]=deletionReady&&s.Security!=nil
  s.write(w, http.StatusOK, caps)
 }
 

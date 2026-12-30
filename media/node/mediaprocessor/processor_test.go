@@ -21,9 +21,17 @@ type fakeSink struct {
 	allocErr    error
 	commitErr   error
 	aborted     bool
+	allocated   bool
+	commits     int
 }
-func (f *fakeSink) Allocate(context.Context, medianode.Job, Profile) (string, error) { return f.destination, f.allocErr }
-func (f *fakeSink) Commit(context.Context, string) ([32]byte, error) { return f.ref, f.commitErr }
+func (f *fakeSink) Allocate(context.Context, medianode.Job, Profile) (string, error) {
+	f.allocated = true
+	return f.destination, f.allocErr
+}
+func (f *fakeSink) Commit(context.Context, string) ([32]byte, error) {
+	f.commits++
+	return f.ref, f.commitErr
+}
 func (f *fakeSink) Abort(context.Context, string) error { f.aborted = true; return nil }
 
 type fakeExec struct {
@@ -87,7 +95,7 @@ func TestExpiredJobRejectedBeforeExecution(t *testing.T) {
 	_, err = p.Process(context.Background(), medianode.Job{CapabilityID: cap, InputRef: id(3), Deadline: time.Unix(999, 0)})
 	if !errors.Is(err, medianode.ErrDeadlineExceeded) { t.Fatalf("err=%v", err) }
 	if executor.binary != "" { t.Fatal("executor called for expired job") }
-	if !sink.aborted { t.Fatal("allocated destination not aborted") }
+	if sink.allocated || sink.aborted || sink.commits != 0 { t.Fatal("expired job touched destination") }
 }
 
 func TestInvalidProfileRejected(t *testing.T) {
@@ -122,4 +130,39 @@ func TestEmptyCommittedReferenceFailsClosed(t *testing.T) {
 	_, err = p.Process(context.Background(), medianode.Job{CapabilityID: cap, InputRef: id(3)})
 	if !errors.Is(err, ErrInvalidOutput) { t.Fatalf("err=%v", err) }
 	if !sink.aborted { t.Fatal("uncommitted artifact not aborted") }
+}
+
+type cancelExec struct { cancel context.CancelFunc }
+
+func (e cancelExec) Run(context.Context, string, []string) error {
+	e.cancel()
+	return nil // A faulty executor must not turn cancellation into success.
+}
+
+func TestCanceledExecutionCannotCommitOutput(t *testing.T) {
+	cap := id(1)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	sink := &fakeSink{destination: "/tmp/out.mp4", ref: id(9)}
+	p, err := New(Config{Profiles: map[[32]byte]Profile{cap: profile(cap)}}, fakeResolver{uri: "file:///tmp/in.mov"}, sink, cancelExec{cancel})
+	if err != nil { t.Fatal(err) }
+	result, err := p.Process(ctx, medianode.Job{ID: id(2), InputRef: id(3), CapabilityID: cap})
+	if !errors.Is(err, context.Canceled) || result.OutputRef != ([32]byte{}) || sink.commits != 0 || !sink.aborted {
+		t.Fatalf("canceled result admitted: result=%+v err=%v commits=%d aborted=%v", result, err, sink.commits, sink.aborted)
+	}
+}
+
+func TestProfileConfigurationIsImmutableAndRuntimeBounded(t *testing.T) {
+	cap := id(1)
+	profiles := map[[32]byte]Profile{cap: profile(cap)}
+	sink := &fakeSink{destination: "/tmp/out.mp4", ref: id(9)}
+	executor := &fakeExec{}
+	p, err := New(Config{Profiles: profiles}, fakeResolver{uri: "file:///tmp/in.mov"}, sink, executor)
+	if err != nil { t.Fatal(err) }
+	delete(profiles, cap)
+	if _, err := p.Process(context.Background(), medianode.Job{CapabilityID: cap, InputRef: id(3)}); err != nil {
+		t.Fatal(err)
+	}
+	_, err = New(Config{Profiles: map[[32]byte]Profile{cap: profile(cap)}, MaxRuntime: 6*time.Hour+time.Second}, fakeResolver{}, sink, executor)
+	if !errors.Is(err, ErrUnsupportedProfile) { t.Fatalf("unbounded runtime accepted: %v", err) }
 }

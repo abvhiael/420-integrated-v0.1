@@ -1,0 +1,168 @@
+{
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+  "archives": [
+    {
+      "name": "dt-r09-processing-initial.zip",
+      "git_blob": "82a7c30772c59fb047a26c8259c71caa961c75b5",
+      "sha256": "11145dc3c0da23840c568e75a71ba059c02ebbaa1e168ec4dd245dff9296e2ca",
+      "artifact_id": 18206051918,
+      "run_id": 52666140318,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-processing-correction-1.zip",
+      "git_blob": "84608835ab694f8bf3436b298167f5e55d878652",
+      "sha256": "6ee90f343a85873f4638d48263bbffececccf94bb355f22d259c0b8b52ae9054",
+      "artifact_id": 18205976907,
+      "run_id": 52666487913,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivatives-codecs.zip",
+      "git_blob": "19920f2881db34398ffae194ed59bfe1a039778a",
+      "sha256": "d479e4b0ac37374a4d68aa0c4b2e91a708e687738a2d5d84c27069b48b0be741",
+      "artifact_id": 18205763259,
+      "run_id": 52667660151,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-real-scanner.zip",
+      "git_blob": "f217474c22bfccd617dbaee7a76b2bf55d379a63",
+      "sha256": "65a46f981a6c035bb2290596f9b1d67511a1964d0895572cfddfb80206fd21d0",
+      "artifact_id": 18205289322,
+      "run_id": 52667660151,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-compute-binding.zip",
+      "git_blob": "3bc7d1ae46226d6ef17f1e34823a477c5141dd7f",
+      "sha256": "f826ea17e33d346911ad2b8185879243686e4bf5db0b726358fd6a4297313b20",
+      "artifact_id": 18208165014,
+      "run_id": 52670191720,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-leases.zip",
+      "git_blob": "3e8e6824557a42d63d3f03a58cff41380a90a1b1",
+      "sha256": "2a6065cf9f0b0fa6abae2eb2db565cd4d9c1f9149c32f089f9f71d827d509f44",
+      "artifact_id": 18205907912,
+      "run_id": 52668439494,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-compute-custody.zip",
+      "git_blob": "51e0376c4d0f0a17b880622c19fd44ea41c8ce3d",
+      "sha256": "78ac8f69fe28560a2753651726b638a7850762927410b842826e8906fa8376b9",
+      "artifact_id": 18207486824,
+      "run_id": 52670191720,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-resource-bounds.zip",
+      "git_blob": "68f774738b80820504c006b97f514a9bc8f3d68f",
+      "sha256": "c8c912e3987c227734948fb07c6145e61bcd84146f8cd73c148b4cafc8119ffd",
+      "artifact_id": 18206124873,
+      "run_id": 52670410391,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-canonical-custody.zip",
+      "git_blob": "5da6b874acd1b04dd53c07ad3ccc71ae3270041e",
+      "sha256": "5239590da3d53ea61dfbd34be4068ecc5bde5c409122ade67132de9b1123981e",
+      "artifact_id": 18206724730,
+      "run_id": 52669777497,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction-2.zip",
+      "git_blob": "a7ca3b401a6bbbb8ad043577ca6bd14c1e6a3b03",
+      "sha256": "829874334f150efdf7ca2a487ca96fce8872a32794734e4a1168785578aabc5f",
+      "artifact_id": 18206841649,
+      "run_id": 52668439494,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction-3.zip",
+      "git_blob": "c0ca13874443fb04a09c29fda1bb15f99b77f63c",
+      "sha256": "0c9de3b7569b22f459b340bd598ba2174c52774a9594101fa86bca3d09741560",
+      "artifact_id": 18207396736,
+      "run_id": 52669167454,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction.zip",
+      "git_blob": "84b1fb638efc87bd45a68ac4cc8a469657f54fd0",
+      "sha256": "4d1c84f2ed0521382d5d754dbb296c68c27f86497692805d962d21c9d3c897f9",
+      "artifact_id": 18207355716,
+      "run_id": 52668136408,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-canonical-contracts.zip",
+      "git_blob": "ada0208ad7737757313ab4287dc96a8846c359be",
+      "sha256": "bd46493c5beddbd2a7d0598e835c2f8ae5ea47e83a027e1ad773ed39775b79d0",
+      "artifact_id": 18210155432,
+      "run_id": 52675688465,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-owner-executable.zip",
+      "git_blob": "afc0479b2b122ce7bfa1a97d3f8b3af5ae62c20e",
+      "sha256": "e443b980ad984e2b37accaaa6cb5bc1ecfb7998de9a8a2a02fa5980a4c4c6065",
+      "artifact_id": 18210276120,
+      "run_id": 52675688465,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-canonical-funding-composition.zip",
+      "git_blob": "b137e8934e5550f4fbe623fa2979f27705ede97a",
+      "sha256": "ff69dda6ac0fb8a942b4672b5151acbad37befe5769feae47f91cce54109fa8c",
+      "artifact_id": 18209906664,
+      "run_id": 52676049916,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "retained": [
+    "initial worker and security qualification",
+    "corrected processor",
+    "13 remaining codec profiles",
+    "actual ClamAV deterministic signature test",
+    "14 node/lease tests",
+    "actual derivative generation",
+    "actual provider fixture custody and Rights verification",
+    "Compute adapter ABI fixture and custody funding gate",
+    "actual resource-bounded execution",
+    "owner executable build and configuration checks",
+    "actual provider custody with durable lost-acknowledgement reconciliation",
+    "Anvil deployed Media market finalized exact result confirmation",
+    "17 Solidity tests including actual Compute Vault funding and priced acceptance composed with Media"
+  ],
+  "note": "All 15 original qualification ZIPs retained, including failed attempts. Repository-level scope passed; no public-testnet deployment or terminal Compute settlement asserted.",
+  "candidates": {
+    "initial": "ad8afd2a51336cb72daadc92c96591446c665545",
+    "processor": "5c692fc99a36bf420ee8ae04abb8235cb447cbdc",
+    "codecs_scanner": "588980ea47cd2e37c61dceb2ae0c61f496088e71",
+    "leases": "565bc805f83f7dbad29b6a4764a8af736b64f4c6",
+    "derivatives": "de898538542cf6019502e46965eed7ce70f08ad2",
+    "compute_custody": "f3fe04a1183430dbd05a5022dde245fcf076bf3a",
+    "resource": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7",
+    "owner_executable": "f44ac0fee12357a1e74881c66f6570f7c1595eca",
+    "canonical_contracts": "f5e417fe6df6a7f17b3973b82e25d578b5f06a49"
+  },
+  "integration_receipt": "qualification/doobtube-dt-r09-merge-receipt.json"
+}

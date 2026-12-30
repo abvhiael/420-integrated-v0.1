@@ -108,3 +108,23 @@ Final source `03801b8b3dc68901669e4c925336cd504d3f53c8`. 38 distinct passing tes
 - Next active milestone: DT-R09 — Media processing and Compute integration.
 
 Permanent integration receipt: `qualification/doobtube-dt-r08-merge-receipt.json`.
+
+## DT-R09 scoped qualification checkpoint — 2026-12-29
+
+- Source: `8f88e228dde248b1f77263cc3c7b894b20fc6fc7`; retained archive checkpoint: `62f01f119170d4062cc834696181d857a697303c`.
+- All 15 codec profiles, real ClamAV deterministic signature check, 14 node/lease tests, actual derivative encoding and six resource-bound subcases passed. Actual Storage provider custody/restart/duplicate ingestion and Rights/funding rejection exercised with canonical RPC/Rights fixtures. Compute binding ABI fixture and affected custody qualification passed.
+- Twelve original ZIPs (including failed attempts) archived and independently verified by SHA-256, CRC and Git blob identity in `qualification/doobtube-dt-r09/`. Successful unaffected results retained; ten branch runs confined to the DT-R09 workflow, no manual dispatch or unrelated runs observed.
+- Exact final code matches final resource qualification; later evidence-only changes do not alter runtime. Current main has ten intervening changed paths and zero overlap. Temporary qualification workflow/request must not be integrated.
+- DT-R09 remains OPEN: executable Media owner worker dispatch/result composition and actual canonical contract interaction/confirmation/reconciliation qualification are not yet demonstrated. Live owner configuration and authentic jobs/placements/rights, provider credentials and production scanner signatures remain release gates. No merge or formal closure asserted. See `DT-R09-ACCEPTANCE.json`.
+
+## DT-R09 final repository closure — 2026-12-29
+
+- Merge: `172cbde9ed17f116138b4abb671a3a97b92e964a`; prior main `616d11bd77b7bc22d05f8c4cd7b42568f2034d93`; qualified parent `4be38666b846e25c6fe886dd276dc9ff87135da0`; final qualified source `f5e417fe6df6a7f17b3973b82e25d578b5f06a49`.
+- Independently verified 47 integration paths, including 25 exact qualified source blobs; all 52 intervening paths across 11 commits preserved, zero overlap. Temporary workflow and request marker absent from main. No force update or protection changes.
+- Fifteen original qualification ZIPs retained, SHA-256, ZIP CRC and Git blob identities verified. All 15 codec profiles, actual ClamAV with deterministic test definitions, 14 node/lease tests, six resource-bound cases, actual derivative encoding, Compute ABI fixture and provider custody passes retained. Owner executable build and input qualification, lost-acknowledgement custody recovery, actual local Anvil finalized result and 17 Solidity tests (zero failures/skips) passed. The new Solidity test combines actual signed Compute request, Vault funding, priced match and router with Media contracts; terminal settlement is outside this new test.
+- Owner executable exposes explicit generate and commit phases for a pre-existing running Compute-funded job. Private staging and canonical placement/Rights verification precede result submission. Durable intent, exact finalized result reconciliation and no blind duplicate submission qualified. A permanently unresolved intent requires operator reconciliation; no automatic scheduler, new job creation, or live activation claimed.
+- Twelve scoped branch runs; failed compile attempt corrected in isolated import graph. Three repository-configured push workflows automatically triggered after integration (420Docs Qualification, 420 Genesis Contract Hardening, 420Docs Pages); no manual broad dispatch, cancellation capability unavailable, not relied on for DT-R09 qualification.
+- DT-R09 CLOSED at repository scope. DT-F31 repository implementation/qualification resolved; live owner configuration, authentic canonical records, provider/signer credentials, discovery, production scanner and actual deployment remain open release prerequisites. No live readiness claim.
+- Next active milestone: DT-R10 — Publication and playback.
+
+Permanent integration receipt: `qualification/doobtube-dt-r09-merge-receipt.json`.

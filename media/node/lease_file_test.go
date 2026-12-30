@@ -91,3 +91,32 @@ func TestReleaseDoesNotDeleteNewOwnerLease(t *testing.T) {
 	if err != nil { t.Fatal(err) }
 	if ok { t.Fatal("stale release deleted current owner lease") }
 }
+
+func TestDT09StaleSameOwnerCannotAlterReplacementLease(t *testing.T) {
+ path:=filepath.Join(t.TempDir(),"leases.json")
+ base:=time.Unix(400,0)
+ first,_:=NewFileLeaseStore(path,"same-owner",time.Second)
+ first.now=func()time.Time{return base}
+ old,ok,err:=first.Acquire(context.Background(),leaseJob(6))
+ if err!=nil||!ok{t.Fatal(ok,err)}
+ second,_:=NewFileLeaseStore(path,"same-owner",time.Minute)
+ second.now=func()time.Time{return base.Add(2*time.Second)}
+ fresh,ok,err:=second.Acquire(context.Background(),leaseJob(6))
+ if err!=nil||!ok{t.Fatal(ok,err)}
+ first.now=second.now
+ if err=old.Renew(context.Background());!errors.Is(err,ErrLeaseLost){t.Fatalf("stale renew: %v",err)}
+ if err=old.Release();err!=nil{t.Fatal(err)}
+ if err=fresh.Renew(context.Background());err!=nil{t.Fatal("replacement lost",err)}
+ if _,ok,err=first.Acquire(context.Background(),leaseJob(6));ok||err!=nil{t.Fatal("duplicate lease",ok,err)}
+}
+
+func TestDT09FileLeaseIndependentStoresSerialize(t *testing.T){
+ path:=filepath.Join(t.TempDir(),"leases.json")
+ a,_:=NewFileLeaseStore(path,"a",time.Minute)
+ b,_:=NewFileLeaseStore(path,"b",time.Minute)
+ unlock,err:=a.lock();if err!=nil{t.Fatal(err)}
+ _,ok,err:=b.Acquire(context.Background(),leaseJob(7))
+ unlock()
+ if ok||err==nil{t.Fatal("concurrent mutation admitted",ok,err)}
+ if _,ok,err=b.Acquire(context.Background(),leaseJob(7));err!=nil||!ok{t.Fatal(ok,err)}
+}

@@ -92,14 +92,20 @@ func New(cfg Config, resolver Resolver, sink Sink, executor Executor) (*Processo
 	if cfg.MaxRuntime <= 0 {
 		cfg.MaxRuntime = 6 * time.Hour
 	}
+	if cfg.MaxRuntime > 6*time.Hour {
+		return nil, ErrUnsupportedProfile
+	}
 	if len(cfg.Profiles) == 0 {
 		return nil, ErrUnsupportedProfile
 	}
+	profiles := make(map[[32]byte]Profile, len(cfg.Profiles))
 	for id, profile := range cfg.Profiles {
 		if id == ([32]byte{}) || profile.CapabilityID != id || !validProfile(profile) {
 			return nil, ErrUnsupportedProfile
 		}
+		profiles[id] = profile
 	}
+	cfg.Profiles = profiles
 	return &Processor{cfg: cfg, resolver: resolver, sink: sink, exec: executor, now: time.Now}, nil
 }
 
@@ -108,21 +114,9 @@ func (p *Processor) Process(ctx context.Context, job medianode.Job) (medianode.R
 	if !ok {
 		return medianode.Result{}, medianode.ErrUnsupportedCapability
 	}
-	source, err := p.resolver.ResolveInput(ctx, job.InputRef)
-	if err != nil || source == "" {
-		return medianode.Result{}, fmt.Errorf("%w: %v", ErrInvalidInput, err)
-	}
-	destination, err := p.sink.Allocate(ctx, job, profile)
-	if err != nil || destination == "" {
-		return medianode.Result{}, fmt.Errorf("%w: %v", ErrInvalidOutput, err)
-	}
-	committed := false
-	defer func() {
-		if !committed {
-			_ = p.sink.Abort(context.Background(), destination)
-		}
-	}()
-
+	// The same deadline and cancellation apply to input resolution, allocation,
+	// execution and artifact commitment. A dependency may return nil despite
+	// cancellation; explicitly recheck before every subsequent side effect.
 	runFor := p.cfg.MaxRuntime
 	if !job.Deadline.IsZero() {
 		remaining := job.Deadline.Sub(p.now())
@@ -135,22 +129,70 @@ func (p *Processor) Process(ctx context.Context, job medianode.Job) (medianode.R
 	}
 	runCtx, cancel := context.WithTimeout(ctx, runFor)
 	defer cancel()
+	if err := runCtx.Err(); err != nil {
+		return medianode.Result{}, err
+	}
+	source, err := p.resolver.ResolveInput(runCtx, job.InputRef)
+	if err != nil || source == "" {
+		return medianode.Result{}, fmt.Errorf("%w: %v", ErrInvalidInput, err)
+	}
+	if err := runCtx.Err(); err != nil {
+		return medianode.Result{}, err
+	}
+	destination, err := p.sink.Allocate(runCtx, job, profile)
+	if err != nil || destination == "" {
+		return medianode.Result{}, fmt.Errorf("%w: %v", ErrInvalidOutput, err)
+	}
+	committed := false
+	defer func() {
+		if !committed {
+			cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 30*time.Second)
+			defer cleanupCancel()
+			_ = p.sink.Abort(cleanupCtx, destination)
+		}
+	}()
+	if err := runCtx.Err(); err != nil {
+		return medianode.Result{}, err
+	}
 
 	engine, args, err := command(profile, source, destination)
 	if err != nil {
 		return medianode.Result{}, err
 	}
 	started := p.now()
-	if err := p.exec.Run(runCtx, binaryFor(p.cfg, engine), args); err != nil {
+	var executionEvidence [32]byte
+	if verified, ok := p.exec.(interface {
+		RunVerified(context.Context, string, []string) ([32]byte, error)
+	}); ok {
+		executionEvidence, err = verified.RunVerified(runCtx, binaryFor(p.cfg, engine), args)
+		if err == nil && executionEvidence == ([32]byte{}) {
+			err = ErrInvalidOutput
+		}
+	} else {
+		err = p.exec.Run(runCtx, binaryFor(p.cfg, engine), args)
+	}
+	if err != nil {
 		return medianode.Result{}, fmt.Errorf("%w: %v", ErrExecutionFailed, err)
 	}
-	finished := p.now()
-	outputRef, err := p.sink.Commit(ctx, destination)
+	if err := runCtx.Err(); err != nil {
+		return medianode.Result{}, err
+	}
+	if !job.Deadline.IsZero() && !p.now().Before(job.Deadline) {
+		return medianode.Result{}, medianode.ErrDeadlineExceeded
+	}
+	outputRef, err := p.sink.Commit(runCtx, destination)
 	if err != nil || outputRef == ([32]byte{}) {
 		return medianode.Result{}, fmt.Errorf("%w: %v", ErrInvalidOutput, err)
 	}
 	committed = true
-	return medianode.Result{OutputRef: outputRef, StartedAt: started, FinishedAt: finished}, nil
+	if err := runCtx.Err(); err != nil {
+		return medianode.Result{}, err
+	}
+	finished := p.now()
+	if !job.Deadline.IsZero() && !finished.Before(job.Deadline) {
+		return medianode.Result{}, medianode.ErrDeadlineExceeded
+	}
+	return medianode.Result{OutputRef: outputRef, EvidenceHash: executionEvidence, StartedAt: started, FinishedAt: finished}, nil
 }
 
 func binaryFor(cfg Config, engine Engine) string {

@@ -1,0 +1,51 @@
+{
+  "schema": "doobtube-dt-r17-evidence-v1",
+  "status": "QUALIFICATION_IN_PROGRESS",
+  "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
+  "artifacts": [
+    {
+      "artifact_id": 18269146623,
+      "name": "dt17-browser-webkit",
+      "run_id": 52818953904,
+      "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
+      "bytes": 540,
+      "sha256": "c513d692540debdc2ee2b5ce7833cc83b40903e3c8d73a4cad00c30e8a8089c7",
+      "git_blob": "e204ed149f92e84807c50886da0b7e892757d864",
+      "result": "PASS: 3 browser owner scenarios",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269146623.zip",
+      "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, pinned source and Git blob."
+    },
+    {
+      "artifact_id": 18268777437,
+      "name": "dt17-browser-chromium",
+      "run_id": 52818953904,
+      "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
+      "bytes": 543,
+      "sha256": "693b9dad154f31c6861fff3f017d5c2e07aae5e890c368ab64fd658da6d62753",
+      "git_blob": "6852613e18d481a86a3f8218395c18aadb10729c",
+      "result": "PASS: 3 browser owner scenarios",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268777437.zip",
+      "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, pinned source and Git blob."
+    },
+    {
+      "artifact_id": 18268858660,
+      "name": "dt17-browser-firefox",
+      "run_id": 52818953904,
+      "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
+      "bytes": 1545,
+      "sha256": "b5c89731245a23620c53b20fa177f8e4d425658a77d9cecd8401d17d19bfcc84",
+      "git_blob": "86453e66302e00365e6df2ca2be98ffaa087a1b5",
+      "result": "DIAGNOSTIC: host container sandbox launch denied; no browser test executed",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268858660.zip",
+      "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, pinned source and Git blob."
+    }
+  ],
+  "unarchived_verified_artifact": {
+    "artifact_id": 18268893609,
+    "name": "dt17-app",
+    "bytes": 4028,
+    "sha256": "51d42fe3950c6be8364340c06ca405b0b4647125813a7e3ab950fd643f0a14da",
+    "git_blob": "2c5d3e4507f6a89caa069787522ec9f32c571b5c",
+    "result": "Persistence: seven tests PASS; Node and Python fixture failures retained; original downloaded and independently verified, blob archival outstanding."
+  }
+}

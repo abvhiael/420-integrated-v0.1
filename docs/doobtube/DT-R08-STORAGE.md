@@ -11,3 +11,7 @@ STORED means verified canonical storage custody, NOT public READY, codec process
 Owner integration: configure the existing secure Media server with media/storage.ConfigureScopedVideoUploads and its already-pinned canonical RPC/Resource discovery/Rights/provider credentials and durable 0700 local journal directory. Call the trusted Reconcile operation on the owner scheduler. The feature is advertised only when the scoped adapter is configured; the app requires authenticated gateway and owner capability. No live owner infrastructure or wallet-signed agreements are provisioned by this repository implementation.
 
 The owner also checks the configured RPC chain identity via `eth_chainId` before admission, custody confirmation, retrieval and retirement reconciliation. The trusted scheduler entry point `RunReconciliation` performs bounded periodic reconciliation under the owner process lifetime. MP4 and WebM probes inspect framed container structures and video tracks, with real encoded sample files included in the affected qualification; they are not a codec decoder or content scanner.
+
+## Qualification
+
+Runs 52658520333, 52659343165: 38 distinct passing tests, web build passed; five independently verified original evidence archives in `qualification/doobtube-dt-r08/RECEIPT.json`. Initial failures retained and corrected on the targeted source. Actual canonical provider transport and durable runtime exercised using explicit ABI/Rights fixtures, not live blockchain data. No production deployment.

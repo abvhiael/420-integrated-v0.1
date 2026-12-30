@@ -1,0 +1,134 @@
+{
+  "schema": "doobtube-dt-r08-acceptance-v1",
+  "milestone": "DT-R08",
+  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "baseline": "bf5cdebba522413aed38ed40867a9d517132eac9",
+  "qualified_final": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+  "tests": {
+    "python": 16,
+    "go_top_level": 8,
+    "node": 14,
+    "distinct_pass": 38,
+    "failed_current": 0,
+    "web_build": "PASS",
+    "go_race": true
+  },
+  "criteria": [
+    {
+      "id": "canonical_storage_resource",
+      "status": "PASS_EXISTING_EFFECTIVE_AGREEMENT_ACTIVE_RESERVATION_LIVE_COMMITMENT_SEALED_MANIFEST_RIGHTS_AND_RUNNING_PROVIDER; LIVE_WALLET_PLACEMENTS_NOT_PROVISIONED"
+    },
+    {
+      "id": "canonical_identity",
+      "status": "PASS_VERIFIED_WALLET_CHAIN_NETWORK_AND_CANONICAL_PLACEMENT_OWNER_CORRELATION_IDENTITIES"
+    },
+    {
+      "id": "identical_content",
+      "status": "PASS_DISTINCT_CREATORS_SAME_BYTES_SEPARATE_PLACEMENTS_AND_CUSTODY"
+    },
+    {
+      "id": "scoped_expiring_authorization",
+      "status": "PASS_VERIFIED_SESSION_EXACT_OWNER_AND_15_MINUTE_MAX_CANONICAL_LEASE"
+    },
+    {
+      "id": "multipart",
+      "status": "PASS_48_KIB_EXACT_OFFSETS_PART_DIGEST_REPLAY_AND_BOUNDED_16_MIB_OBJECT"
+    },
+    {
+      "id": "bounded_integrity",
+      "status": "PASS_64_KIB_STREAMING_OWNER_SHA256_AND_BOUNDED_BROWSER_PARTS; EXISTING_PROVIDER_USES_BOUNDED_WHOLE_OBJECT_BUFFERS"
+    },
+    {
+      "id": "media_type_and_manifest",
+      "status": "PASS_REAL_MP4_WEBM_VIDEO_TRACK_CONTAINER_PROBES_SIZE_DIGEST_EXACT_CANONICAL_MANIFEST"
+    },
+    {
+      "id": "interrupted_recovery",
+      "status": "PASS_FSYNC_ATOMIC_JOURNAL_COLD_REOPEN_UNACKNOWLEDGED_BYTES_AND_LOST_PROVIDER_ACKNOWLEDGEMENT_STABLE_REPLAY"
+    },
+    {
+      "id": "capacity_and_orphans",
+      "status": "PASS_EXPIRED_STAGE_ORPHAN_CLEANUP_AND_CANONICAL_PROVIDER_RECONCILIATION_WITHOUT_EARLY_CAPACITY_RELEASE"
+    },
+    {
+      "id": "private_retrieval",
+      "status": "PASS_EXACT_OWNER_CURRENT_RIGHTS_AND_PLACEMENT_PRIVATE_BYTES_CROSS_ACCOUNT_DENIAL"
+    },
+    {
+      "id": "retention",
+      "status": "PASS_STORED_ABANDON_DENIAL_OWNER_WITHDRAWAL_AND_PHYSICAL_RETIREMENT_ONLY_AFTER_CANONICAL_RELEASE"
+    }
+  ],
+  "ci": {
+    "runs": [
+      52658520333,
+      52659343165
+    ],
+    "manual_dispatches": 0,
+    "unrelated_workflows_observed": false,
+    "corrective_reason": "Initial synthetic MP4 fixture failed actual content probe; old gateway owner fixture lacked GetAsset after DT-R07. Corrected using real video samples, stricter probes, exact RPC chain check, durable lost-ack test and actual scoped relay regression.",
+    "retained_results": "14 Node, 16 Python and four Media API tests retained; only affected Storage and gateway tests repeated."
+  },
+  "archive": {
+    "path": "qualification/doobtube-dt-r08",
+    "artifacts": [
+      {
+        "name": "storage",
+        "artifact_id": 18202771080,
+        "run": 52658520333,
+        "job": 162960735568,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "5dfccd435e5d0382acf227d392c336d40537d032d58d6b37c926f316fa36689d",
+        "git_blob": "36e1a487702d1fdb9e1058f1eb771528a0ded2b2",
+        "disposition": "FAIL: synthetic container fixture rejected; corrected with real encoded media and stricter video track validation"
+      },
+      {
+        "name": "boundary",
+        "artifact_id": 18203090390,
+        "run": 52658520333,
+        "job": 162960735811,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "ca5938b23dc2eb1781e2495aa0c5181406f07a9771f1e9c438c8d29a5ffd21c8",
+        "git_blob": "c3a2ad172d7a4304490cfa51a5931578c8ae45a1",
+        "disposition": "Four Media authorization tests PASS; gateway fixture missing GetAsset implementation, corrected subsequently"
+      },
+      {
+        "name": "app",
+        "artifact_id": 18201853461,
+        "run": 52658520333,
+        "job": 162960735825,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "6268170b7539f8842e0657d615ccd93d152aea2aa44a2a9baf758abbb5005306",
+        "git_blob": "eefba9c5de5af39ef153c6ae89cfde04c0bf14f4",
+        "disposition": "PASS: 14 Node tests, 16 Python tests, syntax/structural checks and web build"
+      },
+      {
+        "name": "storage-corrective",
+        "artifact_id": 18202284408,
+        "run": 52659343165,
+        "job": 162963455594,
+        "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+        "sha256": "183a78b2bc8bba6c7f6c0be8b7ab763f23fc5468f434111f132cf1a4b5b311f4",
+        "git_blob": "1caa8f8668a696baa5ec90b7dfd3e86b2914732d",
+        "disposition": "PASS: three targeted race-qualified Go Storage tests; canonical ABI and Rights fixtures, actual TLS provider, durable FileStore/Runtime, real MP4/WebM"
+      },
+      {
+        "name": "gateway-corrective",
+        "artifact_id": 18201508926,
+        "run": 52659343165,
+        "job": 162963455948,
+        "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+        "sha256": "8af365e1c826089b1e74c36c7fc5812f4fb02debe62220293a0cb4133fd72f17",
+        "git_blob": "47a9cca5a7b2308fc6e0fb3e58d20a0effd69202",
+        "disposition": "PASS: actual Go gateway, signed Registry, Python relay and secure Go Media HTTP boundary; scoped owner response fixture"
+      }
+    ],
+    "independent_download_sha256_and_git_blob_verified": true
+  },
+  "live": {
+    "ready": false,
+    "reason": "Repository implements explicit secure Media owner composition and scheduler, but owner deployment configuration, canonical wallet-created agreements/reservations/commitments and Rights records, provider credentials and live ingress are not provisioned. Qualification uses canonical ABI/Rights fixtures and actual TLS provider/FileStore/Runtime. User supplies existing confirmed canonical references; no wallet signing/funding or automatic reservation creation. Owner-side asset IDs are scoped correlation identities, not new on-chain IDs. Single owner-local Linux journal, one operation at a time, 16 MiB max object, 256 MiB staged quota, 4096 records, 48 KiB parts; existing provider uses bounded whole-object buffers. Browser reselects file/placement after reload. Container/track probe is not codec decode or malware scanning. STORED is custody, not publication READY. Private read and retire are owner APIs, not browser playback/deletion. Actual live activation and owner scheduling remain release gates."
+  },
+  "integration_pending": true,
+  "next": "DT-R09 after formal integration"
+}

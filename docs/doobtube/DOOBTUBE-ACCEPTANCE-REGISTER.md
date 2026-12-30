@@ -93,3 +93,7 @@ Final source `8b8d6b08a62f912e2b71081d1346020be6834111`. 80 distinct passing tes
 - Next active milestone: DT-R08 — Storage and uploads.
 
 Permanent integration receipt: `qualification/doobtube-dt-r07-merge-receipt.json`.
+
+## DT-R08 repository qualification — 2026-12-29
+
+Final source `03801b8b3dc68901669e4c925336cd504d3f53c8`. 38 distinct passing tests (16 Python, 8 Go top-level with race, 14 Node), web structural check and build passed. Initial synthetic container fixture rejected and older gateway fixture lacked GetAsset; corrected with actual encoded MP4/WebM video-track inspection, exact RPC chain guard, scoped relay qualification, and lost provider acknowledgement recovery. Initial app and four Media API tests retained, only affected Storage and gateway jobs repeated. Five original ZIPs independently SHA-256, ZIP CRC and Git blob checked. Canonical ABI/Rights fixtures exercise actual TLS provider, durable FileStore and Runtime; identical bytes by independent creators, exact wallet scope, 15-minute authorization, 48 KiB resumable parts, 16 MiB bound, 64 KiB streaming digest, manifest checks, restart/duplicate delivery, orphan cleanup, private retrieval and canonical retention/release verified. No wallet signing, live owner provisioning, public publication or production deployment claimed. DT-F30 live gate retained. Integration pending. See `qualification/doobtube-dt-r08/RECEIPT.json` and `DT-R08-ACCEPTANCE.json`.

@@ -85,6 +85,15 @@ class MediaClient:
             return all(term in " ".join(x for x in parts if isinstance(x,str)).casefold() for term in terms)
         return {"items":[x for x in data["items"] if matches(x)],"next_cursor":data.get("next_cursor","")}
 
+    def scoped_upload(self,method,path,payload,session,key):
+        if not session or not ((method=="POST" and (path=="uploads/admit" or re.fullmatch(r"uploads/[0-9a-f]{64}/(chunk|finish|abandon)",path))) or (method=="GET" and re.fullmatch(r"uploads/[0-9a-f]{64}",path))):
+            raise NativeError("INVALID_UPLOAD_OPERATION",400)
+        value=self._call(method,"/v1/"+path,payload=payload,session=session,key=key)
+        if not re.fullmatch(r"[0-9a-f]{64}",str(value.get("upload_id",""))) or not isinstance(value.get("asset_id"),str) or type(value.get("offset")) is not int or type(value.get("size_bytes")) is not int or not 0<=value["offset"]<=value["size_bytes"]<=16<<20 or value.get("chunk_bytes")!=48<<10:
+            raise NativeError("UPLOAD_RESPONSE_MISMATCH",502)
+        if path!="uploads/admit" and value["upload_id"]!=path.split("/")[1]:raise NativeError("UPLOAD_RESPONSE_SUBSTITUTION",502)
+        return value
+
     def prepare_upload(self,payload,session,key):
         data=self._call("POST","/v1/uploads/prepare",payload=payload,session=session,key=key)
         asset=obj(data.get("asset"))
@@ -241,7 +250,7 @@ class NativeRuntime:
             "media_search":media_ready and "search" in resources,
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
-            "upload":False,"livestream":False,"subscriptions":False,
+            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":False,"subscriptions":False,
             "moderation":False,"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,

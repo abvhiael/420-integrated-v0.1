@@ -43,9 +43,10 @@ export function decodeSave(raw){
  // It resumes at a stable boundary rather than repeating an animation.
  if(data?.version===0){
   require(fields(data,['version','replay','difficulty','botSeed','preferences']),'Invalid legacy save');
-  const {state}=restoreReplay(data.replay);
+  let {state}=restoreReplay(data.replay);
   require(state.handNo>0,'No dealt match');
-  const stage=state.phase==='complete'?'game-summary':state.phase==='hand-settlement'?'hand-summary':state.phase==='deal'?'dealing':state.active===0?'human':'bot';
+  if(state.phase==='deal')state=E.dispatch(state,E.legalActions(state)[0]);
+  const stage=state.phase==='complete'?'game-summary':state.phase==='hand-settlement'?'hand-summary':state.events.some(e=>e.type==='dealt')?'dealing':state.active===0?'human':'bot';
   data=JSON.parse(encodeSave({...data,state,stage}));
  }
  require(fields(data,['version','profile','replay','stage','difficulty','botSeed','preferences','checksum'])&&data.version===1&&data.profile==='45s-atlantic-v1','Unsupported save schema');

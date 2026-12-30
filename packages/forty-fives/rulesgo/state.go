@@ -3,6 +3,7 @@ package rules
 import (
  "encoding/json"
  "fmt"
+ "io"
  "slices"
  "strings"
 )
@@ -170,7 +171,9 @@ func Replay(r ReplayRecord)(*State,error){
 }
 // Decode strict canonical JSON. Imported state is always reconstructed by replay.
 func DecodeReplay(data []byte)(*State,error){
- var r ReplayRecord;d:=json.NewDecoder(strings.NewReader(string(data)));d.DisallowUnknownFields();if e:=d.Decode(&r);e!=nil{return nil,e}
- var extra any;if e:=d.Decode(&extra);e==nil{return nil,fmt.Errorf("trailing JSON")}
+ var raw map[string]json.RawMessage;if e:=json.Unmarshal(data,&raw);e!=nil{return nil,e};if !exactFields(raw,[]string{"version","config","actions"}){return nil,fmt.Errorf("invalid replay fields")};var cfg map[string]json.RawMessage;if e:=json.Unmarshal(raw["config"],&cfg);e!=nil||!exactFields(cfg,[]string{"seed","seats","preset","options"}){return nil,fmt.Errorf("invalid config fields")};var opts map[string]json.RawMessage;if e:=json.Unmarshal(cfg["options"],&opts);e!=nil||!exactFields(opts,[]string{"scoring","finish","robbing","renege","voluntaryTrump","aceHigh","doubleSweep","dealPackets"}){return nil,fmt.Errorf("invalid option fields")};var actions []map[string]json.RawMessage;if e:=json.Unmarshal(raw["actions"],&actions);e!=nil||actions==nil{return nil,fmt.Errorf("invalid actions")};for _,a:=range actions{var kind string;if e:=json.Unmarshal(a["type"],&kind);e!=nil{return nil,e};keys:=[]string{"type","seat","revision"};if kind=="play"||kind=="rob"{keys=append(keys,"card")};if !exactFields(a,keys){return nil,fmt.Errorf("invalid action fields")}};var r ReplayRecord;d:=json.NewDecoder(strings.NewReader(string(data)));d.DisallowUnknownFields();if e:=d.Decode(&r);e!=nil{return nil,e}
+ var extra any;if e:=d.Decode(&extra);e!=io.EOF{return nil,fmt.Errorf("trailing JSON")}
  return Replay(r)
 }
+
+func exactFields(record map[string]json.RawMessage,keys []string)bool{if len(record)!=len(keys){return false};for _,k:=range keys{v,ok:=record[k];if !ok||string(v)=="null"{return false}};return true}

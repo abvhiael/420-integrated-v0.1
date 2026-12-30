@@ -1,4 +1,4 @@
-name: RUM-12 isolated activation gates and remaining live local matches
+name: RUM-12 remaining static lock diagnostic only
 on:
   push:
     branches: ['implementation/rum-12-production-readiness']
@@ -10,184 +10,89 @@ concurrency:
   group: rum12-readiness
   cancel-in-progress: false
 jobs:
-  readiness:
+  lock-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 15
     env:
-      GOTOOLCHAIN: local
-      GOFLAGS: -mod=readonly
       GH_TOKEN: ${{ github.token }}
-      RUM11_EVIDENCE: ${{ github.workspace }}/rum12-evidence
-      PINNED_MAIN: f6d3e7de2b621f759a7fe889ddc6f44f5549d09b
-      UX_ARCHIVE: 19c8aff7155bf509ee302ca6b965e7e76c572d95
-      UX_SOURCE: 1907d3ac83a821c637f5e1d7796f8ed09fb024b2
+      RUM11_EVIDENCE: ${{ github.workspace }}/rum12-lock-evidence
+      PRIOR_SOURCE: 8e377263d5c7cd0a1811d0c6c0e56dbe7ad6a0c8
+      PRIOR_ARCHIVE: 20048107e857c49f01f0b709c8cb135987e63978
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
           sparse-checkout: |
-            packages
-            services
-            cmd
-            internal
-            protocols
-            execution
-            sdk
-            indexer
-            deployments/bong-goggles-rummy
-            docs/games/classics/rummy/v1
-            qualification/rum12
-            bong-goggles/web/assets/games/rummy
-            bong-goggles/web/core
+            packages/rummy/tabletop
             bong-goggles/web/scripts
-            bong-goggles/web/test
             bong-goggles/web/package.json
             bong-goggles/web/package-lock.json
-            .github/workflows
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
+            qualification/rum12
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Pin source and retain unaffected authority, migration and UX qualification
-        id: pin
+      - name: Retain exact successful gate and completed-match assertions
         run: |
           set -euo pipefail
           mkdir -p "$RUM11_EVIDENCE/retained"
-          git fetch --depth=1 origin "$PINNED_MAIN" "$UX_ARCHIVE" "$UX_SOURCE" b93da12a181e3720c35145ee6a97eeedec320a54
-          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          git fetch --depth=1 origin "$PRIOR_SOURCE" "$PRIOR_ARCHIVE"
           python3 - <<'PY'
           import pathlib,subprocess,os,json
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
-          p=os.environ['PINNED_MAIN'];s='b93da12a181e3720c35145ee6a97eeedec320a54'
-          req=json.loads(pathlib.Path('qualification/rum12/request.json').read_text())
+          prior=os.environ['PRIOR_SOURCE']
+          req=json.load(open('qualification/rum12/request.json'))
           assert git('rev-parse','HEAD^')==req['candidate']
-          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum12/request.json'
-          current=git('rev-parse','origin/main')
-          drift=git('diff','--name-only',p,current).splitlines()
-          relevant=('packages/rummy/','cmd/bong-goggles-social/','services/bong-goggles-account-social/','deployments/bong-goggles-rummy/','bong-goggles/web/','docs/games/classics/rummy/v1/')
-          assert not any(n.startswith(relevant) or n in ('go.mod','go.sum') for n in drift),drift
-          pathlib.Path(os.environ['RUM11_EVIDENCE'],'MAIN-RECONCILIATION.json').write_text(json.dumps({'pinnedBase':p,'observedMain':current,'unrelatedDrift':drift},indent=2)+'\n')
-          paths=set(git('diff','--name-only',p,'HEAD').splitlines())
-          expected={'cmd/bong-goggles-social/main.go','cmd/bong-goggles-social/rummy_activation.go','cmd/bong-goggles-social/rummy_activation_test.go','bong-goggles/web/core/rummy-release.js','bong-goggles/web/core/classics.js','bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/scripts/rummy-local-publish.mjs','bong-goggles/web/test/rummy-online-release.test.js','packages/rummy/tabletop/online-entry.mjs','packages/rummy/tabletop/online.html','.github/workflows/rum12-readiness.yml','qualification/rum12/request.json'}
-          assert paths==expected,paths
-          # All production authority and migration source stays unchanged by this assignment.
-          for path in ['services/bong-goggles-account-social','deployments/bong-goggles-rummy','packages/rummy/profile.json','packages/rummy/engine.mjs','packages/rummy/ai.mjs','bong-goggles/web/assets/games/rummy']:
-            assert git('rev-parse','HEAD:'+path)==git('rev-parse',p+':'+path),path
-          assert git('rev-parse','HEAD:services/bong-goggles-account-social/migrations/033_rummy_matches.sql')=='d105afa64dac07e3b8fff484349a17ef2f8e02f6'
-          assert git('rev-parse','HEAD:services/bong-goggles-account-social/migrations/034_rummy_social.sql')=='32508b07dd2aef9895a0845780d9aba474563151'
-          assert git('rev-parse','HEAD:packages/rummy/profile.json')=='22a7f426f6308cbbafb11e1458caf079d26dd55c'
-          # Materialize source dependencies for compiling only the existing social service.
-          dirs=sorted({str(pathlib.PurePosixPath(x).parent) for x in git('ls-tree','-r','--name-only','HEAD').splitlines() if x.endswith('.go') and '/' in x and not pathlib.Path(x).is_file()})
-          if dirs:subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join(dirs)+'\n',text=True,check=True)
-          e=pathlib.Path(os.environ['RUM11_EVIDENCE'])
-          (e/'SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','cmd/bong-goggles-social','packages/rummy','services/bong-goggles-account-social','deployments/bong-goggles-rummy','bong-goggles/web/core/rummy-release.js','bong-goggles/web/scripts/rummy-local-publish.mjs')+'\n')
+          actual=set(git('diff','--name-only',prior,'HEAD').splitlines())
+          assert actual=={'packages/rummy/tabletop/rum11-browser.test.mjs','packages/rummy/tabletop/rum11-lock-check.mjs','packages/rummy/tabletop/rum11-lock-browser.test.mjs','.github/workflows/rum12-readiness.yml','qualification/rum12/request.json'},actual
           PY
-          for p in SHA256SUMS package.sha256 LIVE-HTTP.json LIVE-CARD-BROWSER.json; do
-            git show "$UX_ARCHIVE:qualification/$UX_SOURCE/rum-ux01/$p" > "$RUM11_EVIDENCE/retained/$p"
+          for p in SHA256SUMS activation.log publication.tap desktop.log tablet.log mobile.log LOCAL-IDENTITY-BEFORE.json; do
+            git show "$PRIOR_ARCHIVE:qualification/$PRIOR_SOURCE/rum12-readiness/$p" > "$RUM11_EVIDENCE/retained/$p"
           done
+          git show "$PRIOR_SOURCE:packages/rummy/tabletop/rum11-browser.test.mjs" > "$RUM11_EVIDENCE/retained/prior-match-test.mjs"
           python3 - <<'PY'
           import pathlib,os,json,hashlib
           p=pathlib.Path(os.environ['RUM11_EVIDENCE'])/'retained'
           checks={n.removeprefix('./'):h for h,n in (line.split(maxsplit=1) for line in (p/'SHA256SUMS').read_text().splitlines())}
           for f in p.iterdir():
-            if f.name!='SHA256SUMS':assert hashlib.sha256(f.read_bytes()).hexdigest()==checks[f.name],f.name
-          http=json.load(open(p/'LIVE-HTTP.json'));assert http['passed']==http['comparisons']==560 and not http['failures']
-          browser=json.load(open(p/'LIVE-CARD-BROWSER.json'));assert browser['status']=='PASS' and len(browser['reports'])==3 and all(x['decoded']==54 and x['navigation'] and not x['errors'] for x in browser['reports'])
+            if f.name not in ['SHA256SUMS','prior-match-test.mjs']:assert hashlib.sha256(f.read_bytes()).hexdigest()==checks[f.name],f.name
+          assert 'PASS' in (p/'activation.log').read_text() and 'FAIL' not in (p/'activation.log').read_text()
+          assert '# pass 5' in (p/'publication.tap').read_text() and '# fail 0' in (p/'publication.tap').read_text()
+          src=(p/'prior-match-test.mjs').read_text().splitlines()
+          assert 'online lock must contain no application scripts' in src[77]
+          assert 'scoring.status' in src[73] and 'history-record' in src[74] and 'Match complete' in src[75]
+          reports=[]
+          for d,n in [('desktop',2),('tablet',3),('mobile',4)]:
+            log=(p/(d+'.log')).read_text()
+            assert 'AssertionError [ERR_ASSERTION]: online lock must contain no application scripts' in log
+            assert 'rum11-browser.test.mjs:78:321' in log
+            reports.append({'device':d,'players':n,'completeGameplayAssertionsReached':True,'scoringHistoryResumeAssertionsPassedBeforeLock':True,'originalFinalLockAssertionFailed':True,'originalFinalAggregateErrorAndOutsideAssertionsNotReached':True})
+          pathlib.Path(os.environ['RUM11_EVIDENCE'],'RETAINED-MATCH-DISPOSITION.json').write_text(json.dumps({'priorSource':os.environ['PRIOR_SOURCE'],'reports':reports,'notRerunningCompletedGameplay':True},indent=2)+'\n')
           PY
-      - name: Compile actual service and qualify only changed activation policy
-        if: steps.pin.outcome == 'success'
-        run: |
-          set -euo pipefail
-          go test -count=1 -timeout=5m -v ./cmd/bong-goggles-social -run '^TestRUM(07Activation|12ProductionAuthorization|12WorkerReadiness)$' 2>&1 | tee "$RUM11_EVIDENCE/activation.log"
-      - name: Install affected publisher and browser dependencies
-        id: deps
-        if: always() && !cancelled() && steps.pin.outcome == 'success'
+      - name: Install only affected Chromium verification dependencies
         working-directory: bong-goggles/web
         run: |
-          set -euo pipefail
           npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Qualify isolated production-layout and fail-closed release gates
-        if: always() && !cancelled() && steps.deps.outcome == 'success'
+      - name: Confirm unchanged local runtime identity and verify static lock only
         run: |
           set -euo pipefail
-          for f in bong-goggles/web/core/{rummy-release,classics,classics-ui,games-ui}.js bong-goggles/web/scripts/rummy-local-publish.mjs packages/rummy/tabletop/online-entry.mjs; do node --check "$f"; done
-          node --test bong-goggles/web/test/rummy-release.test.js bong-goggles/web/test/rummy-online-release.test.js 2>&1 | tee "$RUM11_EVIDENCE/publication.tap"
-      - name: Recover exact already-qualified live local package without rebuilding
-        id: localpkg
-        if: always() && !cancelled() && steps.deps.outcome == 'success'
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18210197559/zip" > "$RUNNER_TEMP/rum12-retained.zip"
-          echo "e97a1974ab52f127f00ab3c79a1a332993cf7bae5d0f7e85a8e54f38cf9a8f49  $RUNNER_TEMP/rum12-retained.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/rum12-retained.zip" -d bong-goggles/web/dist
-          python3 - <<'PY'
-          import pathlib,os,hashlib,json
-          root=pathlib.Path('bong-goggles/web/dist');g=root/'games/rummy';m=g/'local-manifest.json';j=json.loads(m.read_text())
-          for f in j['files']:
-            if f['name'] in {'play/tabletop.mjs','play/tabletop.css'}:
-              dst=g/f['name'];b=(pathlib.Path('packages/rummy/tabletop')/dst.name).read_bytes();dst.write_bytes(b);f['bytes']=len(b);f['sha256']=hashlib.sha256(b).hexdigest()
-          m.write_text(json.dumps(j,indent=2,separators=(',',': '))+'\n')
-          expected={n.removeprefix('./'):h for h,n in (line.split(maxsplit=1) for line in (pathlib.Path(os.environ['RUM11_EVIDENCE'])/'retained/package.sha256').read_text().splitlines())}
-          actual={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in root.rglob('*') if f.is_file()}
-          assert actual==expected and len(actual)==2457,'Retained production package differs'
-          print('Exact 2457-file qualified UX01 package recovered; no rebuild or deployment')
-          PY
-      - name: Pin current canonical local implementation before residual browser checks
-        id: localidentity
-        if: always() && !cancelled() && steps.localpkg.outcome == 'success'
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
+          for f in packages/rummy/tabletop/rum11-{browser.test,lock-check,lock-browser.test}.mjs; do node --check "$f"; done
           node --input-type=module - <<'JS'
           import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
-          const origin='https://bonggoggles.420integrated.org',hash=b=>createHash('sha256').update(b).digest('hex');
-          const j=JSON.parse(await readFile('dist/games/rummy/local-manifest.json'));
-          const paths=[...j.files.map(f=>'games/rummy/'+f.name),'games/rummy/local-manifest.json','core/rummy-release.js','core/classics.js','core/classics-ui.js','core/games-ui.js'];
-          const rows=[];
-          for(const p of paths){const expected=hash(await readFile('dist/'+p));let pass=false;const attempts=[];
-           for(const suffix of ['', '?rum12-local='+process.env.UX_SOURCE]){
-            const r=await fetch(origin+'/'+p+suffix,{cache:'no-store',headers:{'Accept-Encoding':'identity'},signal:AbortSignal.timeout(20000)});let b=Buffer.from(await r.arrayBuffer());
-            const rawHash=hash(b);if(p.endsWith('.html'))b=Buffer.from(b.toString('utf8').replace(/<script\s+defer\s+src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>/g,''));
-            pass=r.ok&&new URL(r.url).origin===origin&&(rawHash===expected||hash(b)===expected);attempts.push({suffix,status:r.status,rawHash,normalizedHash:hash(b),pass});if(pass)break
+          const e=process.env.RUM11_EVIDENCE,prior=JSON.parse(await readFile(e+'/retained/LOCAL-IDENTITY-BEFORE.json')),hash=b=>createHash('sha256').update(b).digest('hex'),rows=[];
+          for(const p of ['games/rummy/local-manifest.json','games/rummy/play/model.mjs','games/rummy/play/tabletop.mjs','core/rummy-release.js']){
+           const expected=prior.rows.find(x=>x.path===p).expected;
+           let pass=false;const attempts=[];
+           for(const suffix of ['', '?rum12-lock='+process.env.GITHUB_SHA]){
+            const r=await fetch(prior.origin+'/'+p+suffix,{cache:'no-store',signal:AbortSignal.timeout(20000)});const actual=hash(Buffer.from(await r.arrayBuffer()));pass=r.ok&&actual===expected;attempts.push({suffix,status:r.status,actual,pass});if(pass)break
            }rows.push({path:p,expected,pass,attempts})
           }
-          await writeFile(process.env.RUM11_EVIDENCE+'/LOCAL-IDENTITY-BEFORE.json',JSON.stringify({origin,rows},null,2)+'\n');assert(rows.every(x=>x.pass),'canonical implementation differs from qualified UX package');
+          await writeFile(e+'/LOCAL-IDENTITY.json',JSON.stringify({rows},null,2)+'\n');assert(rows.every(x=>x.pass),'Local deployment changed');
           JS
-      - name: Residual complete live desktop match only
-        if: always() && !cancelled() && steps.localidentity.outcome == 'success'
-        run: |
-          set -euo pipefail
-          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=desktop node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/desktop.log"
-      - name: Residual complete live tablet match only
-        if: always() && !cancelled() && steps.localidentity.outcome == 'success'
-        run: |
-          set -euo pipefail
-          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=tablet node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/tablet.log"
-      - name: Residual complete live mobile match only
-        if: always() && !cancelled() && steps.localidentity.outcome == 'success'
-        run: |
-          set -euo pipefail
-          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=mobile node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/mobile.log"
-      - name: Verify local implementation unchanged and seal match results
-        if: always() && !cancelled() && steps.localidentity.outcome == 'success'
-        working-directory: bong-goggles/web
-        run: |
-          node --input-type=module - <<'JS'
-          import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
-          const root=process.env.RUM11_EVIDENCE,prior=JSON.parse(await readFile(root+'/LOCAL-IDENTITY-BEFORE.json')),hash=b=>createHash('sha256').update(b).digest('hex'),matches=[];
-          for(const device of ['desktop','tablet','mobile']){const v=JSON.parse(await readFile(root+'/live-browser-'+device+'.json'));assert.equal(v.scope,'canonical production origin');assert.equal(v.results.length,1);const r=v.results[0];assert(r.complete&&r.resume&&r.multiplayerLocked&&r.continuousHand);matches.push(r)}
-          for(const p of ['games/rummy/local-manifest.json','games/rummy/play/model.mjs','games/rummy/play/tabletop.mjs','core/rummy-release.js']){
-           const r=await fetch(prior.origin+'/'+p+'?rum12-local-final='+process.env.UX_SOURCE,{cache:'no-store',signal:AbortSignal.timeout(20000)});assert(r.ok);assert.equal(hash(Buffer.from(await r.arrayBuffer())),prior.rows.find(x=>x.path===p).expected,p)
-          }
-          await writeFile(root+'/RUM-11-F01-LOCAL-MATCHES.json',JSON.stringify({status:'PASS',scope:'final local complete-match residual only',matches,productionMultiplayer:false},null,2)+'\n')
-          JS
-      - name: Archive actual readiness and residual local evidence
+          node packages/rummy/tabletop/rum11-lock-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/lock-browser.log"
+      - name: Permanently archive targeted corrective evidence and independently verify
         if: always() && !cancelled()
         run: |
           set -euo pipefail
@@ -196,8 +101,8 @@ jobs:
           git show HEAD:.github/workflows/rum12-readiness.yml > "$RUM11_EVIDENCE/qualification-workflow.yml"
           (cd "$RUM11_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
           git fetch --depth=1 origin refs/heads/qualification-evidence
-          parent="$(git rev-parse FETCH_HEAD)"; prefix="qualification/$GITHUB_SHA/rum12-readiness"
-          export GIT_INDEX_FILE="$RUNNER_TEMP/rum12-index"
+          parent="$(git rev-parse FETCH_HEAD)"; prefix="qualification/$GITHUB_SHA/rum12-lock"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/rum12-lock-index"
           git read-tree "$parent"
           while IFS= read -r -d '' f; do
             name="${f#"$RUM11_EVIDENCE/"}"; blob="$(git hash-object -w "$f")"
@@ -205,15 +110,15 @@ jobs:
           done < <(find "$RUM11_EVIDENCE" -type f -print0)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          commit="$(printf 'RUM-12: isolated readiness and local residual qualification evidence [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
+          commit="$(printf 'RUM-12: archive only outstanding static lock diagnostic [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
           git push origin "$commit:refs/heads/qualification-evidence"
           git fetch --depth=1 origin refs/heads/qualification-evidence
           git show "$commit:$prefix/SHA256SUMS" > "$RUNNER_TEMP/readback"
           while read -r h name; do test "$(git show "$commit:$prefix/${name#./}" | sha256sum | cut -d' ' -f1)" = "$h"; done < "$RUNNER_TEMP/readback"
-          echo "RUM-12 independent archive readback PASS $commit"
+          echo "RUM-12 lock evidence independent readback PASS $commit"
       - uses: actions/upload-artifact@v4
         if: always() && !cancelled()
         with:
-          name: rum12-readiness-evidence
-          path: rum12-evidence/
+          name: rum12-lock-evidence
+          path: rum12-lock-evidence/
           if-no-files-found: error

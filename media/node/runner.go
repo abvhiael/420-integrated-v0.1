@@ -138,6 +138,9 @@ func (r *Runner) handle(ctx context.Context, job Job) error {
 	if err != nil {
 		return err
 	}
+	if err := procCtx.Err(); err != nil {
+		return err
+	}
 	if result.OutputRef == ([32]byte{}) {
 		return ErrInvalidResult
 	}
@@ -146,6 +149,9 @@ func (r *Runner) handle(ctx context.Context, job Job) error {
 	}
 	if leaseLost(leaseErr) {
 		return ErrLeaseLost
+	}
+	if err := procCtx.Err(); err != nil {
+		return err
 	}
 	if err := r.chain.CommitResult(procCtx, job.ID, result.OutputRef); err != nil {
 		if leaseLost(leaseErr) || errors.Is(procCtx.Err(), context.Canceled) && ctx.Err() == nil {

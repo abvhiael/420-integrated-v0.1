@@ -205,8 +205,8 @@ func(v *VideoPublication) listPublications(ctx context.Context,creator,cursor st
  // Library enumerates the owner's actual durable upload/publication records,
  // including drafts and private items. A cursor is signed and scoped to the
  // current wallet and network; it is never a public-feed cursor.
- func(v *VideoPublication) Library(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){
-  page:=api.Page[api.PublicationView]{Items:[]api.PublicationView{}}
+ func(v *VideoPublication) Library(ctx context.Context,cursor string,limit int)(api.Page[api.LibraryItem],error){
+  page:=api.Page[api.LibraryItem]{Items:[]api.LibraryItem{}}
   c,ok:=api.AuthenticatedActor(ctx)
   if !ok||!c.Capabilities["media.upload"]||c.SessionID==""||!c.ExpiresAt.After(time.Now())||c.ChainID!=v.uploads.ChainID||c.Network!=v.uploads.Network{return page,denied()}
   if limit<1||limit>24{return page,invalid()}
@@ -229,9 +229,9 @@ func(v *VideoPublication) listPublications(ctx context.Context,creator,cursor st
   }
   sort.Slice(candidates,func(i,j int)bool{return candidates[i].View.AssetID<candidates[j].View.AssetID})
   for _,rec:=range candidates{
-   if e=ctx.Err();e!=nil{return api.Page[api.PublicationView]{},e}
+   if e=ctx.Err();e!=nil{return api.Page[api.LibraryItem]{},e}
    if len(page.Items)==limit{page.NextCursor=token(page.Items[len(page.Items)-1].ID);break}
-   page.Items=append(page.Items,v.view(ctx,rec))
+   page.Items=append(page.Items,api.LibraryItem{PublicationView:v.view(ctx,rec),Upload:rec.View})
   }
   return page,nil
  }

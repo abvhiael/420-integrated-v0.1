@@ -81,7 +81,8 @@ func(s *Server) handleVideoPublication(w http.ResponseWriter,r *http.Request){
 }
 
  // OwnerLibrary is an optional owner-only extension, not a public projection.
- type OwnerLibrary interface{ Library(context.Context,string,int)(Page[PublicationView],error) }
+ type LibraryItem struct { PublicationView; Upload UploadView `json:"upload"` }
+ type OwnerLibrary interface{ Library(context.Context,string,int)(Page[LibraryItem],error) }
  func(s *Server) handleOwnerLibrary(w http.ResponseWriter,r *http.Request){
   w.Header().Set("Cache-Control","private, no-store")
   if s.Security==nil{s.fail(w,503,CodeUnavailable,"library unavailable");return}

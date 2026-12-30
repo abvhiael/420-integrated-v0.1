@@ -90,7 +90,7 @@ func (v CreatorSubscription) validate(chain uint64,network string)bool{
 }
 func creatorDeliveryState(active bool)string{if active{return "not_checked"};return "cancelled"}
 func OpenCreatorSubscriptions(root string,chain uint64,network string,sessions mediasecurity.SessionVerifier,source CreatorNoticeReader)(*CreatorSubscriptions,error){
- if !filepath.IsAbs(root)||filepath.Clean(root)!=root||chain==0||network==""||len(network)>128||sessions==nil||source==nil{return nil,errCreatorSubscriptions}
+ if !filepath.IsAbs(root)||filepath.Clean(root)!=root||chain==0||!regexp.MustCompile("^[A-Za-z0-9._:-]{1,128}$").MatchString(network)||sessions==nil||source==nil{return nil,errCreatorSubscriptions}
  st,e:=os.Lstat(root);resolved,re:=filepath.EvalSymlinks(root)
  if e!=nil||re!=nil||resolved!=root||!st.IsDir()||st.Mode().Perm()&0077!=0{return nil,errCreatorSubscriptions}
  lock,e:=os.OpenFile(filepath.Join(root,".doobtube-subscriptions.lock"),os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW,0600);if e!=nil{return nil,errCreatorSubscriptions}

@@ -130,7 +130,7 @@ async function loadFeed({append=false}={}){
     if(epoch!==feedEpoch)return;
     const items=Array.isArray(p.items)?p.items:[];
     state.feed=append?[...state.feed,...items]:items;state.feedCursor=p.next_cursor||'';
-    renderItems('#feed-grid',state.feed);show('#feed-empty',state.feed.length===0);show('#feed-more',!!state.feedCursor);
+    renderPreferredFeed();show('#feed-more',!!state.feedCursor);
   }catch(e){if(epoch!==feedEpoch)return;show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',true);}
   finally{if(epoch===feedEpoch)show('#feed-loading',false);}
 }
@@ -212,21 +212,24 @@ async function changePublication(event){
 }
 async function share(){
   if(!state.selected)return status('#global-status','Select an eligible media item first.','error');
-  if(state.selected.status!=='PUBLISHED'||state.selected.visibility==='PRIVATE')return status('#global-status','PRIVATE media cannot be shared as an access grant.','error');
-  const value=location.origin+location.pathname+href('watch',state.selected.id);
-  try{await navigator.clipboard?.writeText(value);status('#global-status','Canonical DoobTube application reference copied.','success');}
-  catch{status('#global-status','Share reference: '+value,'pending');}
+  const id=state.selected.id,epoch=state.authorityEpoch;
+  try{const current=await state.media.publication(id);if(epoch!==state.authorityEpoch||state.selected?.id!==id)return;
+   if(current.id!==id||current.status!=='PUBLISHED'||!['PUBLIC','UNLISTED'].includes(current.visibility))throw Error('Publication is not shareable.');
+   const value=location.origin+location.pathname+href('watch',id);
+   if(!navigator.clipboard?.writeText){status('#global-status','Share reference: '+value,'pending');return;}
+   await navigator.clipboard.writeText(value);status('#global-status',current.visibility==='PUBLIC'?'Public DoobTube reference copied.':'Unlisted direct reference copied; not a public ecosystem preview.','success');
+  }catch(e){status('#global-status',e.message||String(e),'error');}
 }
 let creatorEpoch=0,creatorCursor='',creatorItems=[],creatorRef='',libraryEpoch=0,preferencesEpoch=0,savedPreferences={};
 async function renderCreator(ref,{append=false}={}){
  const epoch=++creatorEpoch;
  if(!append||creatorRef!==ref){creatorRef=ref;creatorCursor='';creatorItems=[];renderItems('#creator-items',[]);}
- text('#creator-name',ref||'Creator reference unavailable');show('#creator-more',false);
+ text('#creator-name',ref?'Wallet-controlled channel: '+ref:'Creator reference unavailable');show('#creator-more',false);
  status('#creator-state','Loading canonical creator videos…');
  if(!state.media||!ref){status('#creator-state','Creator unavailable.','error');return;}
  try{
   const p=await state.media.creator(ref,{cursor:append?creatorCursor:'',limit:24});
-  if(epoch!==creatorEpoch||parseRoute(location.hash).param!==ref)return;
+  if(epoch!==creatorEpoch||parseRoute(location.hash).name!=='creator'||parseRoute(location.hash).param!==ref)return;
   if(p.creator_ref!==ref||!Array.isArray(p.items)||p.items.some(x=>x.owner_ref!==ref))throw Error('Creator response scope mismatch');
   creatorItems=append?[...creatorItems,...p.items]:p.items;creatorCursor=p.next_cursor||'';
   renderItems('#creator-items',creatorItems);show('#creator-more',!!creatorCursor);
@@ -315,7 +318,11 @@ async function loadLibrary({append=false}={}){
    const d=document.createElement('div');d.className='card';const a=card(v),info=document.createElement('small'),manage=document.createElement('button');
    info.textContent=v.status+' · '+v.visibility+' · revision '+v.version;manage.textContent='Manage publication';manage.type='button';
    manage.onclick=()=>{location.hash=href('upload');$('#publication-id').value=v.id;$('#publication-version').value='';void refreshPublication();};
-   d.append(a,info,manage);return d;
+   d.append(a,info,manage);
+   if(v.upload&&/^[0-9a-f]{64}$/.test(v.upload.upload_id)){
+    const progress=document.createElement('small');progress.textContent='Upload '+v.upload.state+' · '+v.upload.offset+' / '+v.upload.size_bytes+' bytes';d.append(progress);
+    if(v.upload.state==='RECEIVING'){const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Abandon staging';cancel.onclick=async()=>{if(!confirm('Abandon this staged upload?'))return;const epoch=state.authorityEpoch;try{requireWallet('upload');await state.media.abandonUpload(v.upload.upload_id,idempotencyKey('abandon'));if(epoch===state.authorityEpoch)await loadLibrary();}catch(e){if(epoch===state.authorityEpoch){show('#library-error',true);text('#library-error',e.message||String(e));}}};d.append(cancel);}
+   }return d;
   }));
   show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);
  }catch(e){if(epoch!==libraryEpoch||authority!==state.authorityEpoch)return;state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);show('#library-error',true);text('#library-error',e.message||String(e));}
@@ -444,8 +451,9 @@ async function refreshPublicLive(){
 function scheduleLivePoll(){
  clearTimeout(livePoll);livePoll=setTimeout(async()=>{if(parseRoute(location.hash).name==='live'){await refreshPublicLive();scheduleLivePoll();}},2500);
 }
+function renderPreferredFeed(){const muted=new Set(Array.isArray(savedPreferences.muted_creators)?savedPreferences.muted_creators:[]);const items=state.feed.filter(v=>!muted.has(v.creator_ref||v.owner_ref));renderItems('#feed-grid',items);show('#feed-empty',items.length===0);}
 function applyPreferences(p){
- savedPreferences=p;
+ savedPreferences=p;renderPreferredFeed();
  $('#pref-autoplay').checked=p.autoplay===true;$('#pref-reduced').checked=p.reduced_motion===true;
  document.documentElement.classList.toggle('reduce-motion',p.reduced_motion===true);
 }

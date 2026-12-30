@@ -43,8 +43,8 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
             "notifications":{"serviceId":"420/service/notifications/v1","baseUrl":None},
         },
         "features":{
-            "feed":True,"search":bool(status and status["workflows"]["ecosystem_search"] and media_url),"playback":bool(media_url),"library":bool(auth_edge and media_url and status.get("media_features",{}).get("media.owner_library_v1") is True),
-            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":bool(auth_edge and status and status["workflows"]["subscriptions"]),
+            "feed":True,"search":bool(status and status["workflows"].get("ecosystem_search",False) and media_url),"playback":bool(media_url),"library":bool(auth_edge and media_url and status.get("media_features",{}).get("media.owner_library_v1") is True),
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":bool(auth_edge and status and status["workflows"].get("subscriptions",False)),
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{

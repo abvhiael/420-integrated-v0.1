@@ -3,6 +3,7 @@ import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
 import {DoobTubeService,MediaService,safeMediaURL} from './core/service.js';
+import {transferScopedUpload,admissionFromForm} from './core/upload.js';
 import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
 import {mountAppSession} from './420id-client.mjs';
 
@@ -180,32 +181,32 @@ async function loadLibrary({append=false}={}){
   try{const p=await state.media.assets({cursor:append?state.assetCursor:'',limit:24});const items=p.items||[];state.assets=append?[...state.assets,...items]:items;state.assetCursor=p.next_cursor||'';renderItems('#library-grid',state.assets);show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);}
   catch(e){show('#library-error',true);text('#library-error',e.message||String(e));}finally{show('#library-loading',false);}
 }
-async function digest(file){const b=await file.arrayBuffer();const h=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(h)].map(v=>v.toString(16).padStart(2,'0')).join('');}
-function uploadPayload(form,file,hash,wallet){
-  const commitment='sha256:'+hash,id='doobtube-'+hash.slice(0,24);
-  return {id,owner_ref:wallet.account,mime_type:file.type,visibility:String(form.get('visibility')),provenance_ref:commitment,object_id:'media-object-'+hash,manifest_id:'media-manifest-'+hash,shard_index:0,shard_root:hash,size_bytes:file.size,commitment_id:commitment,preconditions:{agreement_id:String(form.get('agreementId')).trim(),capacity_reservation_id:String(form.get('capacityReservationId')).trim(),commitment_id:commitment}};
-}
-async function pollReady(id){
-  for(let i=0;i<5;i++){const asset=await state.media.asset(id);if((asset.status||asset.state)==='READY'){clearRetry('upload');status('#upload-state','Canonical Media/Storage state is READY.','success');return asset;}await new Promise(r=>setTimeout(r,500*(i+1)));}
-  status('#upload-state','Transport may be complete, but canonical READY is still pending. Retry/revalidate safely.','pending');return null;
-}
-async function doTransport(plan,file){
-  if(!plan.endpoint)throw Error('Prepared plan has no qualified upload transport endpoint.');
-  await state.media.uploadBytes(plan.endpoint,file);status('#upload-state','Transport accepted bytes. Waiting for canonical READY…','pending');await pollReady(plan.asset?.id);
+async function doTransport(retry){
+  const epoch=state.authorityEpoch;
+  const guard=()=>{if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');requireWallet('upload');};
+  const out=await transferScopedUpload(state.media,retry.payload.payload,retry.payload.file,guard,(v)=>status('#upload-state','Verified staging: '+v.offset+' / '+v.size_bytes+' bytes','pending'));
+  guard();clearRetry('upload');show('#retry-upload',false);
+  status('#upload-state','Canonical Storage custody verified: '+out.asset_id+'. Media processing/publication is separate.','success');
 }
 async function prepareUpload(event){
   event.preventDefault();
   try{
-    const w=requireWallet('upload');const file=$('#upload-file').files?.[0];if(!file?.type?.startsWith('video/'))throw Error('Choose a video/* file.');
-    const epoch=state.authorityEpoch;const form=new FormData(event.currentTarget);const hash=await digest(file);if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');requireWallet('upload');const payload=uploadPayload(form,file,hash,w);const key=idempotencyKey('upload');
-    const retry=rememberRetry('upload',key,{payload,file,plan:null});status('#upload-state','Preparing idempotent upload…','pending');
-    retry.payload.plan=await state.media.prepareUpload(payload,key);show('#retry-upload',true);await doTransport(retry.payload.plan,file);
+    requireWallet('upload');const file=$('#upload-file').files?.[0];const payload=admissionFromForm(new FormData(event.currentTarget),file);
+    const retry=rememberRetry('upload',idempotencyKey('upload'),{payload,file});
+    show('#retry-upload',true);await doTransport(retry);
   }catch(e){status('#upload-state','Upload paused safely: '+(e.message||String(e)),'error');show('#retry-upload',!!retryState('upload'));}
 }
 async function retryUpload(){
-  const r=retryState('upload');if(!r)return status('#upload-state','No in-memory upload retry exists.','error');
-  try{requireWallet('upload');if(!r.payload.plan)r.payload.plan=await state.media.prepareUpload(r.payload.payload,r.key);await doTransport(r.payload.plan,r.payload.file);}
-  catch(e){status('#upload-state','Retry paused: '+(e.message||String(e)),'error');}
+  const r=retryState('upload');if(!r)return status('#upload-state','Reselect the same file and canonical placement to recover the durable upload.','error');
+  try{requireWallet('upload');await doTransport(r);}catch(e){status('#upload-state','Retry paused: '+(e.message||String(e)),'error');}
+}
+async function abandonUpload(){
+  const r=retryState('upload');if(!r)return status('#upload-state','No selected upload. Reselect the canonical placement first.','error');
+  try{requireWallet('upload');const epoch=state.authorityEpoch;const v=await state.media.admitUpload(r.payload.payload,idempotencyKey('admit'));
+    if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
+    const out=await state.media.abandonUpload(v.upload_id,idempotencyKey('abandon'));if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
+    clearRetry('upload');show('#retry-upload',false);status('#upload-state','Staging abandoned ('+out.state+'). Canonical capacity is not cancelled.','success');
+  }catch(e){status('#upload-state','Abandon paused: '+(e.message||String(e)),'error');}
 }
 async function createLive(event){
   event.preventDefault();
@@ -246,7 +247,7 @@ $('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSen
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
 $('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));
-$('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);
+$('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);$('#abandon-upload').addEventListener('click',abandonUpload);
 $('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',refreshLive);$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));
 $('#preferences-form').addEventListener('submit',savePreferences);$('#report-form').addEventListener('submit',report);$('#appeal-form').addEventListener('submit',appeal);
 $('#player').addEventListener('error',()=>status('#playback-state','Playback failed; canonical media state is unchanged.','error'));

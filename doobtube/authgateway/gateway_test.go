@@ -120,8 +120,25 @@ type ownerBackend struct{mediaapi.Backend}
 func(ownerBackend) Compatibility(context.Context)(mediaapi.Compatibility,error){return mediaapi.Compatibility{ServiceID:mediaapi.ServiceID,APIVersion:mediaapi.Version,CompatibilityMajor:1,MinimumClientMajor:1,ChainID:420,Network:"testnet"},nil}
 func(ownerBackend) Capabilities(context.Context)(mediaapi.Capabilities,error){return mediaapi.Capabilities{ServiceID:mediaapi.ServiceID,APIVersion:mediaapi.Version,Compatibility:1,Features:map[string]bool{},Resources:[]string{"assets","search","notifications"}},nil}
 func(ownerBackend) ListAssets(context.Context,string,int)(mediaapi.Page[mediaapi.Asset],error){return mediaapi.Page[mediaapi.Asset]{Items:[]mediaapi.Asset{{ID:"public",Visibility:"PUBLIC",State:"READY"},{ID:"private",Visibility:"PRIVATE",State:"READY"}}},nil}
+func(ownerBackend) GetAsset(_ context.Context,id string)(mediaapi.Asset,error){visibility:="PRIVATE";if id=="public"{visibility="PUBLIC"};return mediaapi.Asset{ID:id,Visibility:visibility,State:"READY"},nil}
 func(ownerBackend) CreateSubscription(_ context.Context,q mediaapi.CreateSubscriptionRequest,_ string)(mediaapi.Subscription,error){return mediaapi.Subscription{ID:q.ID,UserRef:q.UserRef,Topic:q.Topic,Channel:q.Channel,PromotionalOptIn:q.PromotionalOptIn},nil}
 func(ownerBackend) GetLivestream(_ context.Context,id,controller string)(mediaapi.Livestream,error){return mediaapi.Livestream{ID:id,Controller:controller,Status:"active"},nil}
+
+// A boundary fixture deliberately returns no storage authority. It verifies
+// exact wallet scoping and response binding across the actual Go/Python relay.
+type scopedRelayFixture struct{}
+func relayView(ctx context.Context,id string)(mediaapi.UploadView,error){
+ c,ok:=mediaapi.AuthenticatedActor(ctx);if !ok{return mediaapi.UploadView{},fmt.Errorf("no verified actor")}
+ return mediaapi.UploadView{ID:id,AssetID:c.Wallet,Size:1,Offset:0,State:"RECEIVING",ChunkBytes:mediaapi.UploadChunkBytes,ExpiresAt:time.Now().Add(time.Minute)},nil
+}
+func(scopedRelayFixture)Admit(ctx context.Context,_ mediaapi.UploadAdmission)(mediaapi.UploadView,error){return relayView(ctx,strings.Repeat("a",64))}
+func(scopedRelayFixture)Status(ctx context.Context,id string)(mediaapi.UploadView,error){return relayView(ctx,id)}
+func(scopedRelayFixture)Append(ctx context.Context,id string,_ mediaapi.UploadChunk)(mediaapi.UploadView,error){return relayView(ctx,id)}
+func(scopedRelayFixture)Finish(ctx context.Context,id string)(mediaapi.UploadView,error){return relayView(ctx,id)}
+func(scopedRelayFixture)Abandon(ctx context.Context,id string)(mediaapi.UploadView,error){return relayView(ctx,id)}
+func(scopedRelayFixture)Retire(ctx context.Context,id string)(mediaapi.UploadView,error){return relayView(ctx,id)}
+func(scopedRelayFixture)ReadPrivate(context.Context,string)([]byte,error){return nil,fmt.Errorf("private owner transport only")}
+
 type denyModerator struct{}
 func(denyModerator)CanModerate(context.Context,string)(bool,error){return false,nil}
 func writeJSON(t *testing.T,path string,v any){t.Helper();b,e:=json.Marshal(v);if e!=nil{t.Fatal(e)};if e=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}}
@@ -135,6 +152,7 @@ func TestDoobTubeActualPythonAndMedia(t *testing.T){
  limiter,e:=mediasecurity.NewRateLimiter(50,time.Minute);if e!=nil{t.Fatal(e)}
  mod,e:=mediasecurity.NewModerationService(denyModerator{},limiter);if e!=nil{t.Fatal(e)}
  owner,e:=mediaapi.NewSecureServer(ownerBackend{},mediaapi.SecurityConfig{Sessions:remote,Moderation:mod,ExpectedChainID:420,ExpectedNetwork:"testnet"});if e!=nil{t.Fatal(e)}
+ if e=owner.ConfigureScopedUploads(scopedRelayFixture{});e!=nil{t.Fatal(e)}
  media:=httptest.NewServer(owner.Handler());defer media.Close()
  // Externally signed test Registry observation using the real verifier.
  rsaKey,e:=rsa.GenerateKey(rand.Reader,2048);if e!=nil{t.Fatal(e)}
@@ -168,6 +186,13 @@ func TestDoobTubeActualPythonAndMedia(t *testing.T){
  path:="/native/media/v1/notifications/subscriptions"
  want(t,b.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),401)
  login(t,b,k);login(t,other,k2);token:=sessionToken(t,g,b)
+ admit:="/native/media/v1/uploads/admit";uploadPath:="/native/media/v1/uploads/"+strings.Repeat("a",64)
+ w=b.call("POST",admit,map[string]any{},Origin,map[string]string{"Idempotency-Key":"admit"});want(t,w,200);if !strings.Contains(strings.ToLower(w.Body.String()),strings.ToLower(k.Address())){t.Fatal("wallet was not bound to scoped relay")}
+ want(t,b.call("GET",uploadPath,nil,"",nil),200)
+ want(t,b.call("POST",uploadPath+"/chunk",map[string]any{"offset":0,"data":"eA==","sha256":strings.Repeat("a",64)},Origin,map[string]string{"Idempotency-Key":"chunk"}),200)
+ want(t,b.call("POST","/native/media/v1/uploads/prepare",map[string]any{},Origin,nil),404)
+ want(t,b.call("GET",uploadPath+"/content",nil,"",nil),404)
+ want(t,b.call("POST",uploadPath+"/retire",map[string]any{},Origin,nil),404)
  want(t,b.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),200)
  want(t,other.call("POST",path,payloadSub,Origin,map[string]string{"Idempotency-Key":"sub"}),403)
  want(t,b.call("POST",path,payloadSub,"https://other.example",map[string]string{"Idempotency-Key":"sub"}),403)

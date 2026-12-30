@@ -1,0 +1,77 @@
+{
+  "schema": "doobtube-dt-r08-evidence-v1",
+  "qualified_final": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+  "artifacts": [
+    {
+      "name": "storage",
+      "artifact_id": 18202771080,
+      "run": 52658520333,
+      "job": 162960735568,
+      "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+      "sha256": "5dfccd435e5d0382acf227d392c336d40537d032d58d6b37c926f316fa36689d",
+      "git_blob": "36e1a487702d1fdb9e1058f1eb771528a0ded2b2",
+      "disposition": "FAIL: synthetic container fixture rejected; corrected with real encoded media and stricter video track validation"
+    },
+    {
+      "name": "boundary",
+      "artifact_id": 18203090390,
+      "run": 52658520333,
+      "job": 162960735811,
+      "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+      "sha256": "ca5938b23dc2eb1781e2495aa0c5181406f07a9771f1e9c438c8d29a5ffd21c8",
+      "git_blob": "c3a2ad172d7a4304490cfa51a5931578c8ae45a1",
+      "disposition": "Four Media authorization tests PASS; gateway fixture missing GetAsset implementation, corrected subsequently"
+    },
+    {
+      "name": "app",
+      "artifact_id": 18201853461,
+      "run": 52658520333,
+      "job": 162960735825,
+      "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+      "sha256": "6268170b7539f8842e0657d615ccd93d152aea2aa44a2a9baf758abbb5005306",
+      "git_blob": "eefba9c5de5af39ef153c6ae89cfde04c0bf14f4",
+      "disposition": "PASS: 14 Node tests, 16 Python tests, syntax/structural checks and web build"
+    },
+    {
+      "name": "storage-corrective",
+      "artifact_id": 18202284408,
+      "run": 52659343165,
+      "job": 162963455594,
+      "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+      "sha256": "183a78b2bc8bba6c7f6c0be8b7ab763f23fc5468f434111f132cf1a4b5b311f4",
+      "git_blob": "1caa8f8668a696baa5ec90b7dfd3e86b2914732d",
+      "disposition": "PASS: three targeted race-qualified Go Storage tests; canonical ABI and Rights fixtures, actual TLS provider, durable FileStore/Runtime, real MP4/WebM"
+    },
+    {
+      "name": "gateway-corrective",
+      "artifact_id": 18201508926,
+      "run": 52659343165,
+      "job": 162963455948,
+      "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+      "sha256": "8af365e1c826089b1e74c36c7fc5812f4fb02debe62220293a0cb4133fd72f17",
+      "git_blob": "47a9cca5a7b2308fc6e0fb3e58d20a0effd69202",
+      "disposition": "PASS: actual Go gateway, signed Registry, Python relay and secure Go Media HTTP boundary; scoped owner response fixture"
+    }
+  ],
+  "independent_download_sha256_and_git_blob_verified": true,
+  "tests": {
+    "python": 16,
+    "go_top_level": 8,
+    "node": 14,
+    "distinct_pass": 38,
+    "failed_current": 0,
+    "web_build": "PASS",
+    "go_race": true
+  },
+  "qualification_scope": "Initial app and four Media API results retained; corrective source changes limited to new storage owner adapter/probes, read-only RPC chain guard, real media fixtures and gateway test fixture; final storage and gateway jobs passed.",
+  "go_test_names": [
+    "TestSecureServerRejectsMissingSessionAndActorSubstitution",
+    "TestSecureServerAllowsScopedUploadAndModerationAppealTrail",
+    "TestCapabilitiesAndPaginationContract",
+    "TestStrictJSONAndStableErrorEnvelope",
+    "TestDT08ScopedUploadCanonicalProviderRecovery",
+    "TestDT08ProbeRejectsWrongTypeAndDigest",
+    "TestDT08RealWebMVideoAndContainerConfusion",
+    "TestDoobTubeActualPythonAndMedia"
+  ]
+}

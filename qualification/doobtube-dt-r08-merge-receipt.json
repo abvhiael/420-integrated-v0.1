@@ -1,0 +1,125 @@
+{
+  "schema": "doobtube-dt-r08-merge-receipt-v1",
+  "date": "2026-12-29",
+  "milestone": "DT-R08",
+  "status": "CLOSED_REPOSITORY_SCOPE",
+  "merge": "ce2e4385321f5061fede9dd7a9aa9887f90e831e",
+  "merge_tree": "6a286c8428277aa0dde411d4fe93f0537c1346b4",
+  "prior_main": "b0d1e153e817bd48db77a9eda9af2ca67ddd657f",
+  "qualified_branch_parent": "a79271fad07921b7e80aead1a74b451b20437427",
+  "merge_base": "bf5cdebba522413aed38ed40867a9d517132eac9",
+  "qualified_source": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+  "integration": {
+    "method": "non-force two-parent merge with expected prior head",
+    "main_readback_verified": true,
+    "main_protected": false,
+    "ruleset_enforcement": "disabled",
+    "protections_changed": false,
+    "paths_verified": 47,
+    "intervening_paths_preserved": 34,
+    "intervening_commits": 24,
+    "overlap": 0,
+    "dependency_drift": false,
+    "qualified_subtrees": {
+      "doobtube": "c45faf46f6569df8d67d9a5a83e086bf4bdeaac2",
+      "media/api": "b2b7d8dd12510674c027c163886f6833cae62d23",
+      "media/storage": "520e74f791483b0b598aff59ab32ab95cfd52893",
+      "execution/storage": "68e757b37f3008917f1db09ac6c3feb56d1143e7",
+      "docs/doobtube": "8afd31c95e2a6693c0828bf0a108e915e1accf0e",
+      "qualification/doobtube-dt-r08": "e357b04148cd0efb9bf9de0a549b71affb3cd399"
+    },
+    "merge_delta_file_status_and_blob_sha_match": true,
+    "qualified_ancestor_verified": true,
+    "exact_qualified_runtime_trees": true,
+    "unrelated_root_and_sibling_entries_unchanged": true
+  },
+  "qualification": {
+    "tests": {
+      "python": 16,
+      "go_top_level": 8,
+      "node": 14,
+      "distinct_pass": 38,
+      "failed_current": 0,
+      "web_build": "PASS",
+      "go_race": true
+    },
+    "runs": [
+      52658520333,
+      52659343165
+    ],
+    "scope": "Initial app and four Media API results retained; corrective source changes limited to new storage owner adapter/probes, read-only RPC chain guard, real media fixtures and gateway test fixture; final storage and gateway jobs passed."
+  },
+  "evidence": {
+    "original_zip_count": 5,
+    "archive_file_count": 22,
+    "independently_recomputed_sha256_git_blob_and_zip_crc_verified": true,
+    "merged_git_blob_identities_verified": true,
+    "artifacts": [
+      {
+        "name": "storage",
+        "artifact_id": 18202771080,
+        "run": 52658520333,
+        "job": 162960735568,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "5dfccd435e5d0382acf227d392c336d40537d032d58d6b37c926f316fa36689d",
+        "git_blob": "36e1a487702d1fdb9e1058f1eb771528a0ded2b2",
+        "disposition": "FAIL: synthetic container fixture rejected; corrected with real encoded media and stricter video track validation"
+      },
+      {
+        "name": "boundary",
+        "artifact_id": 18203090390,
+        "run": 52658520333,
+        "job": 162960735811,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "ca5938b23dc2eb1781e2495aa0c5181406f07a9771f1e9c438c8d29a5ffd21c8",
+        "git_blob": "c3a2ad172d7a4304490cfa51a5931578c8ae45a1",
+        "disposition": "Four Media authorization tests PASS; gateway fixture missing GetAsset implementation, corrected subsequently"
+      },
+      {
+        "name": "app",
+        "artifact_id": 18201853461,
+        "run": 52658520333,
+        "job": 162960735825,
+        "source_sha": "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c",
+        "sha256": "6268170b7539f8842e0657d615ccd93d152aea2aa44a2a9baf758abbb5005306",
+        "git_blob": "eefba9c5de5af39ef153c6ae89cfde04c0bf14f4",
+        "disposition": "PASS: 14 Node tests, 16 Python tests, syntax/structural checks and web build"
+      },
+      {
+        "name": "storage-corrective",
+        "artifact_id": 18202284408,
+        "run": 52659343165,
+        "job": 162963455594,
+        "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+        "sha256": "183a78b2bc8bba6c7f6c0be8b7ab763f23fc5468f434111f132cf1a4b5b311f4",
+        "git_blob": "1caa8f8668a696baa5ec90b7dfd3e86b2914732d",
+        "disposition": "PASS: three targeted race-qualified Go Storage tests; canonical ABI and Rights fixtures, actual TLS provider, durable FileStore/Runtime, real MP4/WebM"
+      },
+      {
+        "name": "gateway-corrective",
+        "artifact_id": 18201508926,
+        "run": 52659343165,
+        "job": 162963455948,
+        "source_sha": "03801b8b3dc68901669e4c925336cd504d3f53c8",
+        "sha256": "8af365e1c826089b1e74c36c7fc5812f4fb02debe62220293a0cb4133fd72f17",
+        "git_blob": "47a9cca5a7b2308fc6e0fb3e58d20a0effd69202",
+        "disposition": "PASS: actual Go gateway, signed Registry, Python relay and secure Go Media HTTP boundary; scoped owner response fixture"
+      }
+    ]
+  },
+  "ci": {
+    "new_integration_qualification_runs": 0,
+    "manual_dispatches": 0,
+    "merge_push_workflows_observed": [],
+    "pull_request_opened": false,
+    "prior_tests_reused": true
+  },
+  "live": {
+    "ready": false,
+    "reason": "Repository implements explicit secure Media owner composition and scheduler, but owner deployment configuration, canonical wallet-created agreements/reservations/commitments and Rights records, provider credentials and live ingress are not provisioned. Qualification uses canonical ABI/Rights fixtures and actual TLS provider/FileStore/Runtime. User supplies existing confirmed canonical references; no wallet signing/funding or automatic reservation creation. Owner-side asset IDs are scoped correlation identities, not new on-chain IDs. Single owner-local Linux journal, one operation at a time, 16 MiB max object, 256 MiB staged quota, 4096 records, 48 KiB parts; existing provider uses bounded whole-object buffers. Browser reselects file/placement after reload. Container/track probe is not codec decode or malware scanning. STORED is custody, not publication READY. Private read and retire are owner APIs, not browser playback/deletion. Actual live activation and owner scheduling remain release gates."
+  },
+  "live_open_findings": [
+    "DT-F30"
+  ],
+  "next": "DT-R09"
+}

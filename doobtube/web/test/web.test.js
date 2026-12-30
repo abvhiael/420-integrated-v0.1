@@ -58,8 +58,8 @@ test('fixture browser flow composes DoobTube feed and exact Media API routes',as
 
 test('upload transport and mutation idempotency remain safe',async()=>{
  let method='';const media=new MediaService({baseUrl:'https://media.example',fetchImpl:async(_u,o={})=>{method=o.method;return {ok:true,status:200,async text(){return JSON.stringify({version:'v1',data:{}});}};}});
- await assert.rejects(()=>media.uploadBytes('http://evil.example/upload',new Blob(['x'],{type:'video/mp4'})),/unsafe upload endpoint/);
- await media.uploadBytes('https://storage.example/upload',new Blob(['x'],{type:'video/mp4'}));assert.equal(method,'PUT');
+ await assert.rejects(()=>media.uploadBytes('http://evil.example/upload',new Blob(['x'],{type:'video/mp4'})),/retired/);
+ await assert.rejects(()=>media.uploadBytes('https://storage.example/upload',new Blob(['x'],{type:'video/mp4'})),/retired/);assert.equal(method,'');
 });
 
 test('retry state is memory-only and resets on authority invalidation',()=>{

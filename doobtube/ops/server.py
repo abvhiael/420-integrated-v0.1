@@ -44,7 +44,7 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
         },
         "features":{
             "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
-            "upload":False,"livestreaming":False,"subscriptions":False,
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":False,"subscriptions":False,
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
@@ -121,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
         parsed=urlparse(self.path)
         path=parsed.path
         prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
-        media=path.startswith("/native/media/v1/") and (self.command!="GET" or re.fullmatch(r"/native/media/v1/livestreams/[A-Za-z0-9._:-]{1,160}",path))
+        media=path.startswith("/native/media/v1/") and (self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if not prefs and not media:return False
         if not self.server.edge:
             if self.command=="GET":
@@ -159,7 +159,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
                 payload[field]=wallet
             if self.command=="POST" and not q:
-                if p=="uploads/prepare":bind("owner_ref");data=client.prepare_upload(payload,token,key)
+                if p=="uploads/prepare":raise NativeError("LEGACY_UPLOAD_DISABLED",404)
+                elif p=="uploads/admit" or re.fullmatch(r"uploads/[0-9a-f]{64}/(chunk|finish|abandon)",p):data=client.scoped_upload("POST",p,payload,token,key)
                 elif p=="livestreams":bind("controller");data=client.livestream_create(payload,token,key)
                 elif p=="notifications/subscriptions":bind("user_ref");data=client.subscribe(payload,token,key)
                 elif p=="signing/intents":bind("wallet");data=client.signing_intent(payload,token,key)
@@ -171,6 +172,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:raise NativeError("NOT_FOUND",404)
             elif self.command=="DELETE" and re.fullmatch(r"notifications/subscriptions/[A-Za-z0-9._:-]{1,160}",p) and q=={"user_ref":wallet}:
                 data=client.unsubscribe(p.split("/")[2],wallet,token,key)
+            elif self.command=="GET" and not q and re.fullmatch(r"uploads/[0-9a-f]{64}",p):data=client.scoped_upload("GET",p,None,token,None)
             elif self.command=="GET" and re.fullmatch(r"livestreams/[A-Za-z0-9._:-]{1,160}",p) and q=={"controller":wallet}:
                 data=client.livestream(p.split("/")[1],wallet,token)
             else:raise NativeError("NOT_FOUND",404)

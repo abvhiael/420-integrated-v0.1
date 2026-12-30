@@ -114,11 +114,13 @@ class ServiceTests(unittest.TestCase):
         for suffix,status in [(b"Content-Length: 200000\r\n\r\n",b"413"),(b"Content-Length: 0\r\nContent-Length: 0\r\n\r\n",b"400"),(b"Transfer-Encoding: chunked\r\n\r\n",b"400")]:
             self.assertIn(status,raw(prefix+suffix).split(b"\r\n")[0])
     def test_protected_media_actor_and_no_ambient_authority(self):
-        path="/native/media/v1/uploads/prepare";body=json.dumps({"id":"asset-1","owner_ref":WALLET}).encode()
+        legacy="/native/media/v1/uploads/prepare";body=json.dumps({"id":"asset-1","owner_ref":WALLET}).encode()
+        self.assertEqual(self.req("POST",legacy,body,self.auth("POST",legacy,body,"u"))[0],401)
+        self.assertEqual(self.req("POST",legacy,body,self.auth("POST",legacy,body,"u",wallet=WALLET,token="t"*43))[0],404)
+        path="/native/media/v1/uploads/admit";body=b"{}"
         self.assertEqual(self.req("POST",path,body,self.auth("POST",path,body,"u"))[0],401)
-        other=json.dumps({"id":"asset-1","owner_ref":"0x"+"b"*40}).encode()
-        self.assertEqual(self.req("POST",path,other,self.auth("POST",path,other,"u",wallet=WALLET,token="t"*43))[0],403)
-        # Owner fixture rejects the bearer, proving the request traversed its actual HTTP boundary.
+        # The actual HTTP owner fixture rejects the scoped bearer, proving the
+        # relay cannot substitute a browser wallet or ambient service identity.
         self.assertEqual(self.req("POST",path,body,self.auth("POST",path,body,"u",wallet=WALLET,token="t"*43))[0],401)
         self.assertEqual(self.native.media.calls[-1][2],"Bearer "+"t"*43)
         self.req("GET","/v1/feed");self.assertIsNone(self.native.media.calls[-1][2])

@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile,stat} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {createRequire} from 'node:module';
+import {isCloudflareBeacon,verifyLockedRummyPage} from './rum11-lock-check.mjs';
 import {buildRestrictedRummyCandidate,verifyLocalFiles} from '../../../bong-goggles/web/scripts/rummy-local-publish.mjs';
 const req=createRequire(new URL('../../../bong-goggles/web/package.json',import.meta.url));
 const {chromium}=req('playwright');
@@ -44,7 +45,7 @@ try{
  for(const [device,n,w,h,variant] of [['desktop',2,1280,800,'classic'],['tablet',3,820,1100,'joker'],['mobile',4,390,844,'classic']]){
   if(process.env.RUM11_DEVICE&&process.env.RUM11_DEVICE!==device)continue;
   const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:device!=='desktop'});
-  await ctx.route('**/*',r=>{if(!r.request().url().startsWith(origin+'/')){const u=new URL(r.request().url());if(live&&u.origin==='https://static.cloudflareinsights.com'&&u.pathname==='/beacon.min.js'){analytics.push(u.origin+u.pathname);return r.abort()}outside.push(r.request().url());return r.abort()}return r.continue()});
+  await ctx.route('**/*',r=>{if(!r.request().url().startsWith(origin+'/')){const u=new URL(r.request().url());if(live&&isCloudflareBeacon(u.href,origin)){analytics.push(u.origin+u.pathname);return r.abort()}outside.push(r.request().url());return r.abort()}return r.continue()});
   const attach=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});};
   let p=await ctx.newPage();attach(p);await p.goto(origin+'/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();
   await click(p,'Single player');await p.getByLabel('Players',{exact:true}).selectOption(String(n));await p.getByLabel('Variant',{exact:true}).selectOption(variant);await p.getByLabel('Match length',{exact:true}).selectOption('1');
@@ -75,7 +76,11 @@ try{
   await click(p,'History & statistics');assert.equal(await p.locator('.history-record').count(),1);await b(p.getByRole('dialog'),'Close').click();
   await p.reload();await click(p,'Resume saved game');assert.ok(await p.getByRole('heading',{name:'Match complete'}).isVisible());
   const completed=await latest(p);assert.equal(completed.game.transcript.records.length,final.game.transcript.records.length);
-  const lock=await ctx.newPage();attach(lock);await lock.goto(origin+'/games/rummy/online/');assert.match(await lock.getByRole('status').textContent(),/multiplayer is deferred/);const scripts=await lock.locator('script').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),inline:n.textContent.trim()})));assert.ok(scripts.every(s=>live&&s.src&&new URL(s.src,origin).origin==='https://static.cloudflareinsights.com'&&new URL(s.src,origin).pathname==='/beacon.min.js'&&!s.inline),'online lock must contain no application scripts');assert.equal(await lock.locator('form').count(),0);
+  // Persist completed gameplay evidence before the independent lock check.
+  const matchReceipt={device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},continuousHand:true,computerTurns,scoring,errors:[...errors],outside:[...outside]};
+  await writeFile(resolve(evidence,'match-before-lock-'+device+'.json'),JSON.stringify(matchReceipt,null,2)+'\n');
+  const lock=await ctx.newPage();attach(lock);
+  await verifyLockedRummyPage(lock,{origin,sourceHtml:await readFile(resolve(web,'scripts/rummy-online-locked.html')),report:x=>console.log('RUM11_LOCK_DIAGNOSTIC',JSON.stringify(x))});
   results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true,continuousHand:true,computerTurns,scoring});await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);

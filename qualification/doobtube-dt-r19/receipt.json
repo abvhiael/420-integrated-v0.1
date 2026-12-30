@@ -55,7 +55,7 @@
   },
   "live": {
     "backend": "not provisioned",
-    "database": "not provisioned",
+    "database": "Dedicated Neon PostgreSQL 16 provisioned; schema v5 and least-privilege table grant readback passed; deployed process connectivity and backup/recovery not yet qualified",
     "gateway": "isolated only",
     "dns_tls": "unverified",
     "media": "no authenticated live bindings"
@@ -68,5 +68,6 @@
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
     "status": "HOLD_MAIN_MERGE",
     "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge."
-  }
+  },
+  "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json"
 }

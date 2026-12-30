@@ -1,3 +1,4 @@
+import {boundedJSON} from './core/bounded-json.js';
 import {validateRuntimeConfig,readiness,feature,IDS,validateMediaAuthority} from './core/config.js';
 import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href,shareReference,creatorNoticeItems} from './core/routes.js';
@@ -89,9 +90,9 @@ function renderStatus(){
 }
 async function boot(){
   try{
-    const res=await fetch('./runtime-config.json',{cache:'no-store'});
+    const res=await fetch('./runtime-config.json',{cache:'no-store',credentials:'same-origin',redirect:'error'});
     if(!res.ok)throw Error('DoobTube runtime configuration unavailable');
-    state.config=validateRuntimeConfig(await res.json());renderRuntime();
+    state.config=validateRuntimeConfig(await boundedJSON(res,65536,'Runtime configuration'),location.origin);renderRuntime();
     if(state.config.execution?.accountGateway===true&&location.origin===AUTH_ORIGIN){
       state.auth=new SessionClient({expected:state.config.network,onChange:acceptSession});
       state.accountPanel=mountAppSession({root:document.querySelector('[data-420id-app]'),app:'doobtube',enabled:true,onSessionChange:account=>{

@@ -43,7 +43,7 @@ test('fixture browser flow composes DoobTube feed and exact Media API routes',as
    else if(url.endsWith('/v1/notifications/subscriptions'))data={id:'sub-1',promotional_opt_in:false};
    else if(url.endsWith('/v1/moderation/reports'))data={id:'report-1',target_id:'asset-1'};
    else if(url.includes('/v1/moderation/decisions/decision-1/appeals'))data={id:'appeal-1',decision_id:'decision-1'};
-   return {ok:true,status:200,async text(){return JSON.stringify({version:'v1',data});}};
+   return new Response(JSON.stringify({version:'v1',data}),{headers:{'content-type':'application/json'}});
  };
  const dt=new DoobTubeService({baseUrl:'https://doobtube.example',fetchImpl});const media=new MediaService({baseUrl:'https://media.example',fetchImpl});
  assert.equal((await dt.feed()).items[0].media_asset_id,'asset-1');
@@ -58,7 +58,7 @@ test('fixture browser flow composes DoobTube feed and exact Media API routes',as
 });
 
 test('upload transport and mutation idempotency remain safe',async()=>{
- let method='';const media=new MediaService({baseUrl:'https://media.example',fetchImpl:async(_u,o={})=>{method=o.method;return {ok:true,status:200,async text(){return JSON.stringify({version:'v1',data:{}});}};}});
+ let method='';const media=new MediaService({baseUrl:'https://media.example',fetchImpl:async(_u,o={})=>{method=o.method;return new Response(JSON.stringify({version:'v1',data:{}}),{headers:{'content-type':'application/json'}});}});
  await assert.rejects(()=>media.uploadBytes('http://evil.example/upload',new Blob(['x'],{type:'video/mp4'})),/retired/);
  await assert.rejects(()=>media.uploadBytes('https://storage.example/upload',new Blob(['x'],{type:'video/mp4'})),/retired/);assert.equal(method,'');
 });

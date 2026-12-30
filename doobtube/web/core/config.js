@@ -12,7 +12,7 @@ function nullableURL(value){
     return u.protocol==='https:'||(u.protocol==='http:'&&['localhost','127.0.0.1','::1'].includes(u.hostname));
   }catch{return false;}
 }
-export function validateRuntimeConfig(config){
+export function validateRuntimeConfig(config,origin=globalThis.location?.origin){
   if(!config||config.schema!=='doobtube-web-runtime-v1')throw Error('invalid DoobTube runtime schema');
   if(config.site?.productionOrigin!==null)throw Error('production origin must remain unresolved before deployment');
   const chain=config.network?.chainId;
@@ -23,7 +23,8 @@ export function validateRuntimeConfig(config){
     if(config.services?.[name]?.serviceId!==id)throw Error(name+' service id mismatch');
   }
   for(const key of ['doobtube','media','search','notifications']){
-    if(!nullableURL(config.services?.[key]?.baseUrl))throw Error('invalid '+key+' service URL');
+    const value=config.services?.[key]?.baseUrl;
+    if(!nullableURL(value)||value!==null&&(!origin||new URL(value).origin!==origin||new URL(value).search))throw Error('invalid '+key+' service URL');
   }
   if(config.execution?.accountGateway===true){
     const origin='https://doobtube.420integrated.org';

@@ -134,7 +134,8 @@ class ServiceHandler(DevelopmentHandler):
         self.send_header("X-DoobTube-API-Version","v1")
         self.send_header("Referrer-Policy","no-referrer")
         self.send_header("X-Frame-Options","DENY")
-        self.send_header("Content-Security-Policy","default-src 'self'; connect-src 'self' https:; media-src 'self' https: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
+        self.send_header("Permissions-Policy","camera=(self), microphone=(self), geolocation=()")
+        self.send_header("Content-Security-Policy","default-src 'self'; connect-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
         super().end_headers()
     def _json(self,status,body):
         data=json.dumps(body,separators=(",",":"),allow_nan=False).encode()

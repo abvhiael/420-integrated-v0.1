@@ -7,10 +7,13 @@ import (
  "fmt"
  "net/http"
  "net/http/httptest"
+ "os/exec"
+ "os"
  "strings"
  "testing"
 
  "github.com/420integrated/420-integrated/indexer/model"
+ "github.com/420integrated/420-integrated/indexer/store"
 )
 type historyIndexer struct{ blocks map[uint64]model.BlockRecord; logs map[uint64][]model.LogRecord; cp model.ChainCheckpoint }
 func(i *historyIndexer) Checkpoint()(model.ChainCheckpoint,bool,error){return i.cp,true,nil}
@@ -31,7 +34,9 @@ func TestDT07OwnerJournalHTTP(t *testing.T){
  if e=j.RecordCompleteBlock(ctx,b1,logs,changed);e==nil{t.Fatal("rewrite accepted")}
  if _,e=j.MediaEvents(ctx,b1,logs[:1]);e==nil{t.Fatal("incomplete logs admitted")}
  j,e=NewMediaHistoryJournal(j.root,420,"testnet");if e!=nil{t.Fatal(e)}
- ix:=&historyIndexer{map[uint64]model.BlockRecord{0:b0,1:b1},map[uint64][]model.LogRecord{1:logs},model.ChainCheckpoint{ChainID:420,IndexedHeight:1,IndexedHash:b1.Hash,SafeHeight:1,FinalizedHeight:0,FinalizedHash:b0.Hash}}
+ ix,e:=store.NewFileStore(t.TempDir()+"/index.json");if e!=nil{t.Fatal(e)};defer ix.Close()
+ if e=ix.PutBlock(b0);e!=nil{t.Fatal(e)};if e=ix.PutBundle(b1,nil,nil,logs);e!=nil{t.Fatal(e)}
+ cp:=model.ChainCheckpoint{ChainID:420,IndexedHeight:1,IndexedHash:b1.Hash,SafeHeight:1,FinalizedHeight:0,FinalizedHash:b0.Hash};if e=ix.SaveCheckpoint(cp);e!=nil{t.Fatal(e)}
  srv,e:=NewServer(&testBackend{});if e!=nil{t.Fatal(e)}
  token:=base64.RawURLEncoding.EncodeToString([]byte(strings.Repeat("x",32)))
  if e=srv.ConfigureJournalProjection(ix,j,token);e!=nil{t.Fatal(e)}
@@ -42,6 +47,11 @@ func TestDT07OwnerJournalHTTP(t *testing.T){
  w:=get(path,token);if w.Code!=200{t.Fatal(w.Code,w.Body.String())}
  var env Envelope[MediaProjectionBatch];if e=json.Unmarshal(w.Body.Bytes(),&env);e!=nil{t.Fatal(e)}
  if len(env.Data.Blocks)!=2||len(env.Data.Blocks[1].Events)!=2||env.Data.Blocks[1].Events[1].Title!=""{t.Fatal(env.Data)}
- fork:=b1;fork.Hash=hx(9);ix.blocks[1]=fork;ix.cp.IndexedHash=fork.Hash
+ // Real Python consumer over the actual Go HTTP handler and persisted Indexer.
+ hs:=httptest.NewServer(srv.Handler());defer hs.Close()
+ if os.Getenv("DT_R07_PYTHON_INTEGRATION")=="1"{
+  cmd:=exec.Command("python3","-c","import sys\nfrom doobtube.integrations.transport import Endpoint,Transport\nfrom doobtube.integrations.native import MediaClient\nfrom doobtube.integrations.history import MediaHistory\nfrom doobtube.api import Backend,RuntimeConfig\nfrom doobtube.api.synchronizer import Synchronizer\ns=MediaHistory(MediaClient(Transport(Endpoint(sys.argv[1],\"127.0.0.1\",True)),420,\"testnet\"),sys.argv[2])\nb=Backend(RuntimeConfig(420,\"testnet\",\":memory:\"))\nassert Synchronizer(b,s).sync()==2\nassert [x[\"media_asset_id\"] for x in b.projection.local_page(\"\",20)[\"items\"]]==[\"asset-a\"]\nb.close()\nprint(\"Go Media journal to Python projection PASS\")",hs.URL,token);cmd.Dir="../..";out,e:=cmd.CombinedOutput();if e!=nil{t.Fatal(e,string(out))};t.Log(string(out))
+ }
+ fork:=b1;fork.Hash=hx(9);if e=ix.DeleteBlocksAbove(0);e!=nil{t.Fatal(e)};if e=ix.PutBlock(fork);e!=nil{t.Fatal(e)};cp.IndexedHash=fork.Hash;if e=ix.SaveCheckpoint(cp);e!=nil{t.Fatal(e)}
  if w=get(path,token);w.Code!=409{t.Fatal(w.Code)}
 }

@@ -39,12 +39,7 @@ export class MediaService extends Client{
   finishUpload(id,key){return this.req('/v1/uploads/'+encodeURIComponent(bounded(id,64))+'/finish',{method:'POST',headers:idem(key),body:'{}'});}
   abandonUpload(id,key){return this.req('/v1/uploads/'+encodeURIComponent(bounded(id,64))+'/abandon',{method:'POST',headers:idem(key),body:'{}'});}
   prepareUpload(payload,key){return this.req('/v1/uploads/prepare',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
-  async uploadBytes(endpoint,file){
-    if(!(file instanceof Blob))throw Error('video file required');
-    const u=new URL(endpoint);if(u.protocol!=='https:'||u.username||u.password)throw Error('unsafe upload endpoint');
-    const r=await this.fetch(u.toString(),{method:'PUT',body:file,credentials:'omit',redirect:'error',headers:{'content-type':file.type||'application/octet-stream'}});
-    if(!r.ok)throw Error('upload transport '+r.status);return true;
-  }
+  async uploadBytes(){throw Error('Direct browser provider transport retired; use scoped Media uploads');}
   createLive(payload,key){return this.req('/v1/livestreams',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   live(id,controller){return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'?controller='+encodeURIComponent(bounded(controller)));}
   liveAction(id,action,payload,key){if(!['start','stop'].includes(action))throw Error('invalid live action');return this.req('/v1/livestreams/'+encodeURIComponent(bounded(id))+'/'+action,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}

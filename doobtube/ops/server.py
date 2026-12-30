@@ -159,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
                 payload[field]=wallet
             if self.command=="POST" and not q:
-                if p=="uploads/prepare":bind("owner_ref");data=client.prepare_upload(payload,token,key)
+                if p=="uploads/prepare":raise NativeError("LEGACY_UPLOAD_DISABLED",404)
                 elif p=="uploads/admit" or re.fullmatch(r"uploads/[0-9a-f]{64}/(chunk|finish|abandon)",p):data=client.scoped_upload("POST",p,payload,token,key)
                 elif p=="livestreams":bind("controller");data=client.livestream_create(payload,token,key)
                 elif p=="notifications/subscriptions":bind("user_ref");data=client.subscribe(payload,token,key)

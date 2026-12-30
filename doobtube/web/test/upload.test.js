@@ -9,6 +9,6 @@ test('DT08 canonical references, bounded parts and cold resume without browser i
  let offset=48*1024,calls=0;const v=()=>({upload_id:'1'.repeat(64),asset_id:'asset',size_bytes:file.size,offset,state:'RECEIVING',expires_at:new Date(Date.now()+60000).toISOString(),chunk_bytes:48*1024});
  const owner={async admitUpload(p){assert.deepEqual(p,a);return v();},async appendUpload(id,p){assert.equal(id,v().upload_id);assert.equal(p.offset,offset);const b=Buffer.from(p.data,'base64');assert.ok(b.length<=48*1024);assert.equal(p.sha256,createHash('sha256').update(b).digest('hex'));offset+=b.length;calls++;return v();},async finishUpload(){return {...v(),state:'STORED'};}};
  const out=await transferScopedUpload(owner,a,file,()=>{});assert.equal(out.offset,file.size);assert.equal(calls,2);
- assert.rejects(async()=>transferScopedUpload({...owner,async admitUpload(){return {...v(),size_bytes:1};}},a,file,()=>{}),/Invalid scoped/);
+ await assert.rejects(async()=>transferScopedUpload({...owner,async admitUpload(){return {...v(),size_bytes:1};}},a,file,()=>{}),/Invalid scoped/);
  assert.throws(()=>admissionFromForm({get:k=>k==='manifestId'?'invented':fields[k]},file),/canonical/);
 });

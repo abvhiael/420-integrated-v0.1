@@ -105,7 +105,7 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  tls:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){h:=handlers[strings.TrimPrefix(r.URL.Path,"/v1/shards/")];if h==nil{http.NotFound(w,r);return};h.ServeHTTP(w,r)}));defer tls.Close()
  p:=provider.MediaProvider{Reader:reader,Origin:tls.URL,ServiceID:"storage-fixture",ReadToken:"read-only",WriteToken:"write-only",Client:tls.Client(),Discovery:dt08Discovery{provider.ResourceEndpoint{ProviderID:dt08hex(dt08word(901)),NodeID:a.admission.NodeID,ServiceID:"storage-fixture",Capability:provider.ResourceCapabilityStore,State:provider.ResourceServiceRunning,Endpoint:tls.URL}}}
  root:=t.TempDir();if e:=os.Chmod(root,0700);e!=nil{t.Fatal(e)}
- mk:=func()*ScopedVideoUploads{u,e:=NewScopedVideoUploads(root,p,authority.Guard{Rights:rights},runtimes[a.wallet]);if e!=nil{t.Fatal(e)};return u}
+ mk:=func()*ScopedVideoUploads{u,e:=NewScopedVideoUploads(root,420,"testnet",p,authority.Guard{Rights:rights},runtimes[a.wallet]);if e!=nil{t.Fatal(e)};return u}
  u:=mk()
  call:=func(token,method,path string,body any)(int,[]byte){
   var raw []byte;if body!=nil{raw,_=json.Marshal(body)}

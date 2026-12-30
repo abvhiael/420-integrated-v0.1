@@ -185,7 +185,7 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
 func mediaRoute(method,path string)bool{
- switch{case method=="POST"&&(path=="/native/media/v1/uploads/prepare"||path=="/native/media/v1/uploads/admit"||path=="/native/media/v1/livestreams"||path=="/native/media/v1/notifications/subscriptions"||path=="/native/media/v1/signing/intents"||path=="/native/media/v1/moderation/reports"):return true}
+ switch{case method=="POST"&&(path=="/native/media/v1/uploads/admit"||path=="/native/media/v1/livestreams"||path=="/native/media/v1/notifications/subscriptions"||path=="/native/media/v1/signing/intents"||path=="/native/media/v1/moderation/reports"):return true}
  parts:=strings.Split(strings.TrimPrefix(path,"/native/media/v1/"),"/")
  if !strings.HasPrefix(path,"/native/media/v1/"){return false}
  if len(parts)==2&&parts[0]=="uploads"&&regexp.MustCompile("^[0-9a-f]{64}$").MatchString(parts[1])&&method=="GET"{return true}

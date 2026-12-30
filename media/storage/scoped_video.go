@@ -39,6 +39,8 @@ func unavailable()error{return scopedError{api.CodeUnavailable}}
 // No local capacity ledger or synthesized agreement is accepted as authority.
 type ScopedVideoUploads struct{
  Root string
+ ChainID uint64
+ Network string
  Provider provider.MediaProvider
  Guard authority.Guard
  RetirementRuntime *provider.Runtime
@@ -51,14 +53,15 @@ type scopedRecord struct{
  Network string
  Plan provider.DeveloperUploadPlan
 }
-func NewScopedVideoUploads(root string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
- if !filepath.IsAbs(root)||g.Rights==nil{return nil,unavailable()}
+func NewScopedVideoUploads(root string,chain uint64,network string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
+ if !filepath.IsAbs(root)||chain==0||network==""||g.Rights==nil{return nil,unavailable()}
  st,e:=os.Lstat(root);if e!=nil||!st.IsDir()||st.Mode().Perm()&0077!=0{return nil,unavailable()}
- return &ScopedVideoUploads{root,p,g,retire},nil
+ return &ScopedVideoUploads{root,chain,network,p,g,retire},nil
 }
 // Explicit server composition: no insecure default, no browser provisioning.
 func ConfigureScopedVideoUploads(s *api.Server,root string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
- u,e:=NewScopedVideoUploads(root,p,g,retire);if e!=nil{return nil,e}
+ if s==nil||s.Security==nil{return nil,unavailable()}
+ u,e:=NewScopedVideoUploads(root,s.Security.ExpectedChainID,s.Security.ExpectedNetwork,p,g,retire);if e!=nil{return nil,e}
  if e=s.ConfigureScopedUploads(u);e!=nil{return nil,e};return u,nil
 }
 func (u *ScopedVideoUploads) lock(ctx context.Context)(func(),error){
@@ -120,7 +123,7 @@ func claims(ctx context.Context,cap string)(string,uint64,string,error){
 func (u *ScopedVideoUploads) owned(ctx context.Context,id,cap string)(scopedRecord,error){
  w,c,n,e:=claims(ctx,cap);if e!=nil{return scopedRecord{},e}
  r,e:=u.load(id);if e!=nil{return scopedRecord{},e}
- if r.Wallet!=w||r.Chain!=c||r.Network!=n{return scopedRecord{},denied()}
+ if c!=u.ChainID||n!=u.Network||r.Wallet!=w||r.Chain!=c||r.Network!=n{return scopedRecord{},denied()}
  return r,nil
 }
 func (u *ScopedVideoUploads) budget(size uint64)error{
@@ -137,6 +140,7 @@ func (u *ScopedVideoUploads) budget(size uint64)error{
 func (u *ScopedVideoUploads) Admit(ctx context.Context,a api.UploadAdmission)(api.UploadView,error){
  var zero api.UploadView
  w,c,n,e:=claims(ctx,"media.upload");if e!=nil{return zero,e}
+ if c!=u.ChainID||n!=u.Network{return zero,denied()}
  if !validAdmission(a){return zero,invalid()}
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  // Transport identity is scoped to the authenticated creator and exact

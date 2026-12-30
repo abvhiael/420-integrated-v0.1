@@ -1,0 +1,121 @@
+name: DT-R07 isolated indexing and finality qualification
+on:
+  push:
+    branches: [dt-r07-indexing-only]
+    paths: [dt-r07-qualification.request]
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: doobtube_test
+          POSTGRES_USER: dt_r06_admin
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U dt_r06_admin -d doobtube_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DT_R06_TEST_ADMIN_DSN: postgresql://dt_r06_admin:disposable_ci_only@127.0.0.1:5432/doobtube_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6b53d807115457a6dfeb67a7d984311cec00cb4c
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify affected schema, projection, feed and worker paths
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "6b53d807115457a6dfeb67a7d984311cec00cb4c"
+          mkdir -p "$RUNNER_TEMP/dt-r07-projection"
+          python -m pip install --only-binary=:all: -r doobtube/deploy/requirements-postgres.txt
+          python -m compileall -q doobtube
+          npm --prefix doobtube/web run check
+          npm --prefix doobtube/web run build
+          python -m unittest -v doobtube.tests.test_doobtube_projection doobtube.tests.test_doobtube_persistence doobtube.tests.test_doobtube_backend doobtube.tests.test_doobtube_service.ServiceTests.test_supported_routes_and_actual_native_dependency_status doobtube.tests.test_doobtube_native.NativeTests.test_actual_launcher_public_feed_proxy_and_mutation_denial doobtube.tests.test_doobtube_ops.DoobTubeOpsTests.test_loopback_server_serves_health_readiness_web_and_rejects_writes 2>&1 | tee "$RUNNER_TEMP/dt-r07-projection/tests.log"
+          if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/dt-r07-projection/tests.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r07-projection
+          path: ${{ runner.temp }}/dt-r07-projection/
+          if-no-files-found: error
+          retention-days: 7
+  media-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6b53d807115457a6dfeb67a7d984311cec00cb4c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /media/
+            /indexer/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual Media API and Indexer journal to Python HTTP regression
+        env:
+          DT_R07_PYTHON_INTEGRATION: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "6b53d807115457a6dfeb67a7d984311cec00cb4c"
+          mkdir -p "$RUNNER_TEMP/dt-r07-media"
+          go test -race -count=1 -v ./media/api 2>&1 | tee "$RUNNER_TEMP/dt-r07-media/tests.log"
+          grep -F 'Go Media journal to Python projection PASS' "$RUNNER_TEMP/dt-r07-media/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r07-media
+          path: ${{ runner.temp }}/dt-r07-media/
+          if-no-files-found: error
+          retention-days: 7
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6b53d807115457a6dfeb67a7d984311cec00cb4c
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube/web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Affected DoobTube browser client regressions
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dt-r07-web"
+          npm --prefix doobtube/web test 2>&1 | tee "$RUNNER_TEMP/dt-r07-web/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r07-web
+          path: ${{ runner.temp }}/dt-r07-web/
+          if-no-files-found: error
+          retention-days: 7

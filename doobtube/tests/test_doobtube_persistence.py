@@ -7,6 +7,7 @@ from doobtube.api.schema import SCHEMA_VERSION, TABLES, statements
 from doobtube.api.jobs import Worker, ExternalHandler
 from doobtube.api.backup import export_snapshot,restore_snapshot
 from doobtube.api.types import rfc3339
+from doobtube.security import SharedAbuseGuard, AbusePolicy
 
 def now():return datetime.now(timezone.utc)
 def enqueue(s,name,attempts=3):
@@ -50,6 +51,18 @@ class Shared:
             results=list(pool.map(lambda i:(a if i%2 else b).handle(r),range(16)))
         self.assertTrue(all(x.status==202 and x.body==results[0].body for x in results))
         self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM jobs").fetchone()["n"],1)
+    def test_shared_application_abuse_and_idempotency(self):
+        policies={"preferences.write":AbusePolicy(2,3600)}
+        a=Backend(RuntimeConfig(420,"testnet","unused"),store=self.s,abuse_guard=SharedAbuseGuard(self.s,policies,now=now))
+        b=Backend(RuntimeConfig(420,"testnet","unused"),store=self.other,abuse_guard=SharedAbuseGuard(self.other,policies,now=now))
+        auth=AuthContext("0xabc",420,"testnet",frozenset({"doobtube.preferences"}))
+        def req(key):return Request("PUT","/v1/preferences",{},{"Idempotency-Key":key},{"autoplay":True},auth)
+        self.assertEqual(a.handle(req("one")).status,200)
+        self.assertEqual(b.handle(req("one")).status,200)
+        self.assertEqual(b.handle(req("two")).status,200)
+        self.assertEqual(a.handle(req("three")).status,429)
+        self.assertEqual(b.handle(req("one")).status,200)
+        self.assertEqual(self.s.db.execute("SELECT count(*) AS n FROM idempotency").fetchone()["n"],2)
     def test_local_handler_rollback_and_dead_letter(self):
         enqueue(self.s,"local",1)
         def fail(payload):
@@ -143,6 +156,20 @@ class Shared:
         key="doobtube-job:one"
         self.s.confirm_effect(j,now(),{"effect_key":key,"confirmed":True})
         self.assertEqual(row(self.s,"one")["state"],"DONE")
+    def test_shared_relay_abuse_ledger(self):
+        stamp=now()
+        def attempt(i):
+            return (self.s if i%2==0 else self.other).consume_relay_budget("wallet-a","test.owner",stamp,4,8,3600)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            self.assertEqual(sum(pool.map(attempt,range(24))),4)
+        self.assertFalse(self.other.consume_relay_budget("wallet-a","test.owner",stamp,4,8,3600))
+        for _ in range(4):self.assertTrue(self.other.consume_relay_budget("wallet-b","test.owner",stamp,4,8,3600))
+        self.assertFalse(self.s.consume_relay_budget("wallet-c","test.owner",stamp,4,8,3600))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.other",stamp,4,8,3600))
+        rows=self.other.db.execute("SELECT bucket,used FROM relay_abuse_windows WHERE scope=?",("test.owner",)).fetchall()
+        self.assertEqual(sorted(row["used"] for row in rows),[4,4,8])
+        self.assertTrue(all(row["bucket"]=="global" or len(row["bucket"])==64 for row in rows))
+
     def test_shared_edge_nonce_ledger(self):
         import hashlib
         from doobtube.security.edge import EdgeAuthority
@@ -269,7 +296,7 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
     def test_v3_projection_migration_preserves_finalized_anchor(self):
         self.owner.db.execute("INSERT INTO projection_blocks VALUES(0,'h0','',1,'now')")
         self.owner.db.execute("INSERT INTO feed_items VALUES('old',0,'h0','old','creator','now')")
-        for t in ("projection_events","projection_state","feed_snapshots"):self.owner.db.execute("DROP TABLE "+t)
+        for t in ("projection_events","projection_state","feed_snapshots","relay_abuse_windows"):self.owner.db.execute("DROP TABLE "+t)
         self.owner.db.execute("UPDATE meta SET v='3'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
@@ -278,7 +305,7 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
             self.assertEqual(self.owner.db.execute("SELECT count(*) AS n FROM feed_items").fetchone()["n"],0)
             self.assertEqual(self.owner.db.execute("SELECT needs_rebuild FROM projection_state").fetchone()["needs_rebuild"],1)
         finally:
-            # Restore owner grants for new v4 tables; the next test resets them.
+            # Restore owner grants for recreated schema tables; the next test resets them.
             sql=pathlib.Path("doobtube/deploy/postgres-roles.sql").read_text()
             sql="\n".join(x for x in sql.splitlines() if not x.startswith("--"))
             with self.owner.tx():
@@ -291,14 +318,17 @@ class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
         with self.assertRaises(Exception):self.backup_store.db.execute("INSERT INTO preferences VALUES('bad','{}','now')")
         enqueue(self.s,"pg-backup")
         self.s.put_preferences("a",{"autoplay":False},rfc3339(now()))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
         f=self.root/"pg.json";sha=export_snapshot(self.backup_store,f)
         reset(self.owner)
         self.assertEqual(restore_snapshot(self.owner,f),sha)
         self.assertEqual(self.other.get_preferences("a"),{"autoplay":False})
         self.assertEqual(row(self.other,"pg-backup")["state"],"PENDING")
+        self.assertTrue(self.other.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
+        self.assertFalse(self.s.consume_relay_budget("wallet-a","test.backup",now(),2,4,3600))
         self.owner.db.execute("UPDATE meta SET v='99'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
-        finally:self.owner.db.execute("UPDATE meta SET v='4'")
+        finally:self.owner.db.execute("UPDATE meta SET v=?",(str(SCHEMA_VERSION),))
 
 if __name__=="__main__":unittest.main()

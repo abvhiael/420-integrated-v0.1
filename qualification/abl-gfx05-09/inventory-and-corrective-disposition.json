@@ -1,0 +1,1091 @@
+{
+  "milestone": "GFX-05.09",
+  "status": "qualified-native-art-candidate-pending-integration",
+  "sourceInventoryCommit": "5cbbd21243080f620a54a70cec033302cd080b6a",
+  "qualifiedArtworkCommit": "fb29a0fc1ebd2fc5e8f8b83e89f253dd7ef23580",
+  "originalArchiveMatches": 42,
+  "originalOrCorrectedPoseBlobsVerified": 48,
+  "correctedSprites": 14,
+  "retainedExpressive": 28,
+  "canonicalNeutralsRetained": 6,
+  "sourceOnlyMasters": 6,
+  "pixelExactMasterCells": 48,
+  "repoReview": {
+    "path": "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
+    "bytes": 6819262,
+    "sha256": "241fde59ddb74c2cbcbf7177e18b97d48787b9ad30cc6f4bd30e707d58b9fbfd",
+    "gitBlob": "f18d6607c53c1cf65900e2196e3dc706b789aeb9",
+    "dimensions": [
+      2975,
+      2588
+    ],
+    "cells": [
+      {
+        "stage": "germination",
+        "pose": "neutral",
+        "origin": [
+          199,
+          78
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "celebrating",
+        "origin": [
+          561,
+          78
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          336,
+          486
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "disappointed",
+        "origin": [
+          913,
+          78
+        ],
+        "dimensions": [
+          274,
+          402
+        ],
+        "sourceDimensions": [
+          330,
+          485
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "working",
+        "origin": [
+          1239,
+          78
+        ],
+        "dimensions": [
+          321,
+          402
+        ],
+        "sourceDimensions": [
+          388,
+          486
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          213
+        ],
+        "dimensions": [
+          330,
+          267
+        ],
+        "sourceDimensions": [
+          490,
+          396
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "surprised",
+        "origin": [
+          1951,
+          78
+        ],
+        "dimensions": [
+          297,
+          402
+        ],
+        "sourceDimensions": [
+          329,
+          446
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "contemplating",
+        "origin": [
+          2321,
+          78
+        ],
+        "dimensions": [
+          257,
+          402
+        ],
+        "sourceDimensions": [
+          285,
+          445
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          151
+        ],
+        "dimensions": [
+          330,
+          329
+        ],
+        "sourceDimensions": [
+          447,
+          446
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "neutral",
+        "origin": [
+          199,
+          498
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "celebrating",
+        "origin": [
+          545,
+          498
+        ],
+        "dimensions": [
+          309,
+          402
+        ],
+        "sourceDimensions": [
+          332,
+          432
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "disappointed",
+        "origin": [
+          917,
+          498
+        ],
+        "dimensions": [
+          265,
+          402
+        ],
+        "sourceDimensions": [
+          281,
+          426
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "working",
+        "origin": [
+          1235,
+          539
+        ],
+        "dimensions": [
+          330,
+          361
+        ],
+        "sourceDimensions": [
+          390,
+          427
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          585
+        ],
+        "dimensions": [
+          330,
+          315
+        ],
+        "sourceDimensions": [
+          407,
+          388
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "surprised",
+        "origin": [
+          1972,
+          498
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          301,
+          472
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "contemplating",
+        "origin": [
+          2346,
+          498
+        ],
+        "dimensions": [
+          208,
+          402
+        ],
+        "sourceDimensions": [
+          253,
+          489
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "affectionate",
+        "origin": [
+          2687,
+          498
+        ],
+        "dimensions": [
+          226,
+          402
+        ],
+        "sourceDimensions": [
+          271,
+          483
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "neutral",
+        "origin": [
+          199,
+          918
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "celebrating",
+        "origin": [
+          559,
+          918
+        ],
+        "dimensions": [
+          282,
+          402
+        ],
+        "sourceDimensions": [
+          340,
+          484
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "disappointed",
+        "origin": [
+          912,
+          918
+        ],
+        "dimensions": [
+          276,
+          402
+        ],
+        "sourceDimensions": [
+          332,
+          483
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "working",
+        "origin": [
+          1235,
+          926
+        ],
+        "dimensions": [
+          330,
+          394
+        ],
+        "sourceDimensions": [
+          406,
+          485
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1050
+        ],
+        "dimensions": [
+          330,
+          270
+        ],
+        "sourceDimensions": [
+          487,
+          399
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "surprised",
+        "origin": [
+          1948,
+          918
+        ],
+        "dimensions": [
+          304,
+          402
+        ],
+        "sourceDimensions": [
+          335,
+          443
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "contemplating",
+        "origin": [
+          2322,
+          918
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          282,
+          443
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          989
+        ],
+        "dimensions": [
+          330,
+          331
+        ],
+        "sourceDimensions": [
+          443,
+          444
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1338
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "celebrating",
+        "origin": [
+          568,
+          1338
+        ],
+        "dimensions": [
+          264,
+          402
+        ],
+        "sourceDimensions": [
+          342,
+          520
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "disappointed",
+        "origin": [
+          916,
+          1338
+        ],
+        "dimensions": [
+          268,
+          402
+        ],
+        "sourceDimensions": [
+          349,
+          524
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "working",
+        "origin": [
+          1246,
+          1338
+        ],
+        "dimensions": [
+          308,
+          402
+        ],
+        "sourceDimensions": [
+          396,
+          517
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1443
+        ],
+        "dimensions": [
+          330,
+          297
+        ],
+        "sourceDimensions": [
+          476,
+          428
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "surprised",
+        "origin": [
+          1969,
+          1338
+        ],
+        "dimensions": [
+          262,
+          402
+        ],
+        "sourceDimensions": [
+          335,
+          514
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "contemplating",
+        "origin": [
+          2327,
+          1338
+        ],
+        "dimensions": [
+          245,
+          402
+        ],
+        "sourceDimensions": [
+          313,
+          514
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          1385
+        ],
+        "dimensions": [
+          330,
+          355
+        ],
+        "sourceDimensions": [
+          469,
+          504
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1758
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "celebrating",
+        "origin": [
+          570,
+          1758
+        ],
+        "dimensions": [
+          260,
+          402
+        ],
+        "sourceDimensions": [
+          346,
+          534
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "disappointed",
+        "origin": [
+          912,
+          1758
+        ],
+        "dimensions": [
+          276,
+          402
+        ],
+        "sourceDimensions": [
+          367,
+          535
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "working",
+        "origin": [
+          1246,
+          1758
+        ],
+        "dimensions": [
+          307,
+          402
+        ],
+        "sourceDimensions": [
+          408,
+          535
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1858
+        ],
+        "dimensions": [
+          330,
+          302
+        ],
+        "sourceDimensions": [
+          484,
+          443
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "surprised",
+        "origin": [
+          1964,
+          1758
+        ],
+        "dimensions": [
+          271,
+          402
+        ],
+        "sourceDimensions": [
+          349,
+          518
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "contemplating",
+        "origin": [
+          2325,
+          1758
+        ],
+        "dimensions": [
+          250,
+          402
+        ],
+        "sourceDimensions": [
+          324,
+          522
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          1806
+        ],
+        "dimensions": [
+          330,
+          354
+        ],
+        "sourceDimensions": [
+          481,
+          516
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "neutral",
+        "origin": [
+          199,
+          2178
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "celebrating",
+        "origin": [
+          567,
+          2178
+        ],
+        "dimensions": [
+          265,
+          402
+        ],
+        "sourceDimensions": [
+          351,
+          532
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "disappointed",
+        "origin": [
+          911,
+          2178
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          369,
+          534
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "working",
+        "origin": [
+          1245,
+          2178
+        ],
+        "dimensions": [
+          310,
+          402
+        ],
+        "sourceDimensions": [
+          412,
+          534
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          2279
+        ],
+        "dimensions": [
+          330,
+          301
+        ],
+        "sourceDimensions": [
+          485,
+          443
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "surprised",
+        "origin": [
+          1964,
+          2178
+        ],
+        "dimensions": [
+          271,
+          402
+        ],
+        "sourceDimensions": [
+          350,
+          520
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "contemplating",
+        "origin": [
+          2322,
+          2178
+        ],
+        "dimensions": [
+          255,
+          402
+        ],
+        "sourceDimensions": [
+          329,
+          519
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          2235
+        ],
+        "dimensions": [
+          330,
+          345
+        ],
+        "sourceDimensions": [
+          487,
+          509
+        ]
+      }
+    ],
+    "method": "48 exact-source PNGs rendered as review-only proportional LANCZOS proxies, source masters unscaled"
+  },
+  "corrections": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-celebrating.png",
+      "bytes": 303185,
+      "sha256": "6e8546f89e617adb177dabbd4acea10b86e468b78d4973503ea32864ca788549",
+      "gitBlob": "b772624512697a37a82e5889f9881aa39d1a0787",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "previousGitBlob": "36e5c518e933d2029c71bb894d0950d76ae306f2",
+      "dimensions": [
+        342,
+        520
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        318,
+        496
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-disappointed.png",
+      "bytes": 268115,
+      "sha256": "d1f7616abac5fa764192504fb732d5eaed0f646926090b7b30f45a00003dcd01",
+      "gitBlob": "fb1d5554a904c288d16ca31b33e8688f3ba61279",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "previousGitBlob": "50698ec48b341c93d6feaf6ceca1858d14844d00",
+      "dimensions": [
+        349,
+        524
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        325,
+        500
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-working.png",
+      "bytes": 288710,
+      "sha256": "b883efac761905ee63c8701f2c2da1031bc957e32c68ae93999d9313641bd9d9",
+      "gitBlob": "6c9b21ddf3414050ed137fbecc7013bc6367c575",
+      "stage": "flowering",
+      "pose": "working",
+      "previousGitBlob": "c902a6640e808fa3c562070139b34b8cdd77d13a",
+      "dimensions": [
+        396,
+        517
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        372,
+        493
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-relaxing.png",
+      "bytes": 313433,
+      "sha256": "acf983121d36423ac1ce824f5d987891adf05d88664e940b339a6a49a5c03588",
+      "gitBlob": "7fec3405531d6c049f3d358d2bef731f24d937fa",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "previousGitBlob": "0615fb7e9ab11ff4da13b4326ba3349325cd04ec",
+      "dimensions": [
+        476,
+        428
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        452,
+        404
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-surprised.png",
+      "bytes": 282412,
+      "sha256": "88cdac7644a55185b193d83f56b89c21b1376fb806db5c674eee9ed25843fd97",
+      "gitBlob": "920ec3a8b53f61c6afa5110ad5042bc65c483562",
+      "stage": "flowering",
+      "pose": "surprised",
+      "previousGitBlob": "831916074385d25e556f86ed6ed8e8f1f3e98667",
+      "dimensions": [
+        335,
+        514
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        311,
+        490
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-contemplating.png",
+      "bytes": 255162,
+      "sha256": "f08d8fa67f6fdfa6844a067727e3e02b5bc24b8360ba3cda31a34b27b195a572",
+      "gitBlob": "2713b0af9c601fee480bdfa8f1d4d00ca2a04984",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "previousGitBlob": "85d02fd688481f597eabb0330d75d83b93a8454b",
+      "dimensions": [
+        313,
+        514
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        289,
+        490
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-affectionate.png",
+      "bytes": 326892,
+      "sha256": "aecfc7426f82e33bc303d285ea2ddce648396fab0d390fa72d00c053cf421800",
+      "gitBlob": "905baf2c5bf90ca1cc8e5b9516442ffb502a2b28",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "previousGitBlob": "e4f54f5a7ae5e9eb868565f5a3fc37e1774fa6b3",
+      "dimensions": [
+        469,
+        504
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        445,
+        480
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-celebrating.png",
+      "bytes": 344248,
+      "sha256": "be0201f691e8c7c35f0a96be40c069a22af4a8d9af5d2223ac37e4adba4bfd0e",
+      "gitBlob": "2915ddaa1c592b7e049c7d25b6e669e8119d1b47",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "previousGitBlob": "908f554ed7016617c646a8148cd9037acf921002",
+      "dimensions": [
+        351,
+        532
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        327,
+        508
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-disappointed.png",
+      "bytes": 305374,
+      "sha256": "9e9db1f49831c80f77ba1bd7ba067f92eb543918710a41095f1882d008491023",
+      "gitBlob": "3d5dc129bfd095d710e6b6ce69cb6d3a033e2e42",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "previousGitBlob": "1d1f656712430d10fd479654d1307b61ca8ae43c",
+      "dimensions": [
+        369,
+        534
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        345,
+        510
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-working.png",
+      "bytes": 331695,
+      "sha256": "8fa10a9eb99faae529b2cc75850521ad3e468ea88b84f09faebdc2f1ee749ac7",
+      "gitBlob": "7288c16aed1df4c66c6cf8b0544450becce2ff4b",
+      "stage": "harvest",
+      "pose": "working",
+      "previousGitBlob": "0b21c358a23df906dd47be4bd022e47b595ff083",
+      "dimensions": [
+        412,
+        534
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        388,
+        510
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-relaxing.png",
+      "bytes": 345270,
+      "sha256": "c10dd0c529f09cf4a5a5c57f918593cec191627ce4fd930063105335955e3c42",
+      "gitBlob": "1c98ca7c6924bef167e77f238f4b12b07ec43e65",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "previousGitBlob": "7296e229558fa7c1dea8c60856bdfbc67723312f",
+      "dimensions": [
+        485,
+        443
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        461,
+        419
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-surprised.png",
+      "bytes": 320646,
+      "sha256": "e6b6024426ade5d32abb126edb5033a0aedacef171c9946dd7b161cadbbd9181",
+      "gitBlob": "1cd6b8d3d8f7a95dd229bd0914983b20ed6dfe97",
+      "stage": "harvest",
+      "pose": "surprised",
+      "previousGitBlob": "8fbf2fef5e8e5106c6ccdfcde08f2a2045f5bad0",
+      "dimensions": [
+        350,
+        520
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        326,
+        496
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-contemplating.png",
+      "bytes": 286931,
+      "sha256": "e4b8e6cb8187e112f8aaeb4ac214a8b4e4b2ee20b9637d0c4b4a2a0db33ea43f",
+      "gitBlob": "69d84b7958992932fbb711d7ce2ee0f3a938c4ab",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "previousGitBlob": "30458c16a1e2438d14878f781c4877bbe37d62be",
+      "dimensions": [
+        329,
+        519
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        305,
+        495
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-affectionate.png",
+      "bytes": 370764,
+      "sha256": "3060ac0aa26f261d7ee458e0e3c4bcf40d8e7afa8ff58d3a41791698d3860367",
+      "gitBlob": "88bbd4115b1d0e81e01f8d263431b4cee14566c3",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "previousGitBlob": "f9ba46fd9feb15ac0d4167e2680cf827164d4c9d",
+      "dimensions": [
+        487,
+        509
+      ],
+      "sourceBounds": [
+        0,
+        0,
+        463,
+        485
+      ],
+      "method": "Native alpha cleanup, normalize 254 ceiling to 255, preserve near-edge antialiasing, explicit sRGB profile and 12px transparent border. No RGB repaint or resampling."
+    }
+  ],
+  "retainedDisposition": "All artwork is retained from supplied sources, with Flowering and Harvest alpha/padding/profile corrections only. The identified visible variations are accepted as static art candidates to avoid regenerating usable art; not pixel-identical canonical wardrobe or runtime standard-pose approval.",
+  "limitations": [
+    "Germination visible investigator cards show a green leaf rather than the neutral UFO icon; Taking Root visible cards are generic IDs. These are retained alternate badge art, not exact wardrobe identity matches.",
+    "Germination has distressed knees absent from the neutral; the generated older standing poses often place the single tear on the viewer-left rather than viewer-right. Garment wear treated as illustrated candidate variation.",
+    "Taking Root affectionate is a closed self-embrace, not the standard open-arm companion pose; static art variant only, no open-arm or paired-scene eligibility.",
+    "Flowering and Harvest seated sprite source reaches the original sheet edge; the existing source is retained with a transparent border, without invented missing pixels.",
+    "Neutral satchel and papers intentionally omitted from expressive candidates; no baked props. Minor ageing/ink/trim differences retained."
+  ],
+  "workflow": {
+    "runId": 52818897489,
+    "result": "success",
+    "job": "native-artwork-only"
+  },
+  "readbackRef": "qualification/abl-gfx05-09/independent-readback.json",
+  "calibrationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json"
+}

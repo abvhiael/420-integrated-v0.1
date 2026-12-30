@@ -1,0 +1,235 @@
+{
+  "schema": "doobtube-dt-r16-qualification-evidence-v1",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+  "milestone": "DT-R16",
+  "source": "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7",
+  "artifacts": [
+    {
+      "artifact_id": 18264031436,
+      "name": "dt16-node",
+      "run_id": 52804975295,
+      "source": "68f717fef7004c66aa03d58481f816162b36ec32",
+      "bytes": 1462,
+      "sha256": "05bef76b526481b41c01edf84ca5c8600675fadf65afff9a18d3f43febb4fb9c",
+      "git_blob": "a9eb43a9879cfe9446bcce4d49a20e51c4c26343",
+      "result": "PASS: structural check, 12 targeted Node tests, build",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264031436.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18261544671,
+      "name": "dt16-firefox",
+      "run_id": 52804975295,
+      "source": "68f717fef7004c66aa03d58481f816162b36ec32",
+      "bytes": 1727,
+      "sha256": "78da761bc99a766ee27039c3149d41377a93c5b031fc404e6462865a372f9838",
+      "git_blob": "48becb0970aec1a1e03672aaedbe2e95b3817e5b",
+      "result": "DIAGNOSTIC: CSP-incompatible automation polling and missing FFmpeg",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261544671.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18262717750,
+      "name": "dt16-webkit",
+      "run_id": 52804975295,
+      "source": "68f717fef7004c66aa03d58481f816162b36ec32",
+      "bytes": 1706,
+      "sha256": "8a58b4cc8c586932c7b25fb601ffa3dda6e3622b0f61609adb89ac0b6b55aeaf",
+      "git_blob": "48bcbb21e292c40a86e1b1d89295404bcbcb8636",
+      "result": "DIAGNOSTIC: CSP-incompatible automation polling and missing FFmpeg",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262717750.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18261943996,
+      "name": "dt16-chromium",
+      "run_id": 52804975295,
+      "source": "68f717fef7004c66aa03d58481f816162b36ec32",
+      "bytes": 3584,
+      "sha256": "e36b8ee6461d46a03ebe976df72a902712517d2ef01b279f70a645f2f120b88a",
+      "git_blob": "b24c88bcdcfa65fbe87ede041f98aa171b7c7753",
+      "result": "DIAGNOSTIC: navigation selector defect, CSP polling and missing FFmpeg",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261943996.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18264406371,
+      "name": "dt16-firefox",
+      "run_id": 52805780387,
+      "source": "8c3c1b1105081f6fb4d81ee8915196facecc3031",
+      "bytes": 961,
+      "sha256": "1d83c643c2ca64c707c365d22016d10f19791df79963e8c238f9385ccd92d213",
+      "git_blob": "0374dda29032cab86bcffb521db780ec74564385",
+      "result": "PASS: responsive/axe/owner workflows and playback/captions",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264406371.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18262404546,
+      "name": "dt16-chromium",
+      "run_id": 52805780387,
+      "source": "8c3c1b1105081f6fb4d81ee8915196facecc3031",
+      "bytes": 1647,
+      "sha256": "f7bd0769077b998d0c08f3567a2e648b805a519891107e37d81632c8b80dc23b",
+      "git_blob": "72f8cce57c71621ad2de6bdb531d07ecbdd2298e",
+      "result": "PASS: responsive/axe/owner workflows, playback/captions, 4 owner regressions, camera/live viewing",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262404546.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18264370447,
+      "name": "dt16-webkit",
+      "run_id": 52805780387,
+      "source": "8c3c1b1105081f6fb4d81ee8915196facecc3031",
+      "bytes": 1621,
+      "sha256": "aa27879fb2eb3d9b667b57c624cffdce795f7a739ead4c523352b095c155d473",
+      "git_blob": "21b7d2759c5849778fe2fd61d123a2df61e3b75b",
+      "result": "PARTIAL: real playback/captions PASS; responsive/layout completed to data status interaction",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264370447.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18264386193,
+      "name": "dt16-data-webkit",
+      "run_id": 52806533406,
+      "source": "eafba52ebe7458e16315a6484a2f9e22cbaa2226",
+      "bytes": 932,
+      "sha256": "04b68935f43f0547920ef345acd6e4e04ab02132653a1e94116ad1d85c5cd338",
+      "git_blob": "69562cae589b20b9c4537047ee35092b20b4905c",
+      "result": "DIAGNOSTIC: first Data status button click timed out",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264386193.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18263662029,
+      "name": "dt16-data-firefox",
+      "run_id": 52806533406,
+      "source": "eafba52ebe7458e16315a6484a2f9e22cbaa2226",
+      "bytes": 384,
+      "sha256": "a9ed964c7cccf69318e58c66ba8d078e7fefe1de256123d32ef34dd2f871539d",
+      "git_blob": "37c5f393bf768a2c5833cbc22fdd629ed7a3cb57",
+      "result": "PASS: final Data form and invalid-input regression",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263662029.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18263507825,
+      "name": "dt16-data-chromium",
+      "run_id": 52806533406,
+      "source": "eafba52ebe7458e16315a6484a2f9e22cbaa2226",
+      "bytes": 384,
+      "sha256": "5e9e07726038cdc3565a7af2a1a395fba165ff904583b04bab9d52bad1d7d71c",
+      "git_blob": "c08ebcb97565a24d15e59e048fd08177505ad477",
+      "result": "PASS: final Data form and invalid-input regression",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263507825.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18265446372,
+      "name": "dt16-data-webkit",
+      "run_id": 52807941301,
+      "source": "adb3fc87668f1e4c16746630f4d839d2a40ab4ce",
+      "bytes": 176,
+      "sha256": "4b186b4417a56f8aeafd9e2b78b4d17983b2858151ef81ea2449456bb2a41292",
+      "git_blob": "f1b8f45d42ce11521ae9449605b2955adb742fb7",
+      "result": "CANCELLED: OS dependency installation exceeded runner job timeout; no test ran",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265446372.zip",
+      "verification": "downloaded original ZIP; SHA-256 equals GitHub digest; ZIP CRC passed; source.txt matched pinned source; locally calculated Git blob SHA-1 matches created blob"
+    },
+    {
+      "artifact_id": 18265847267,
+      "name": "dt16-data-webkit",
+      "run_id": 52811186800,
+      "source": "adb3fc87668f1e4c16746630f4d839d2a40ab4ce",
+      "bytes": 2070,
+      "sha256": "23bc8c97c0d5eeb61698f3465222c2dd8dd5072795b07fe1324087754abf4725",
+      "git_blob": "f1ac3bfad5ea17938c2a7d122b27795ea8c6fbfe",
+      "result": "DIAGNOSTIC: valid/invalid status reached; WebKit export actionability timeout",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265847267.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    },
+    {
+      "artifact_id": 18267235365,
+      "name": "dt16-data-webkit",
+      "run_id": 52811686528,
+      "source": "0258e3d7140b550419568db04549799587a25ad5",
+      "bytes": 2110,
+      "sha256": "6be8429f69ae89d103db906eb404c4acec3e67e0d2eec961be105c32ee4a844d",
+      "git_blob": "249aaac90a127b7be1b57253c698edb90905d090",
+      "result": "DIAGNOSTIC: intermittent WebKit locator visibility/stability stalls",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18267235365.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    },
+    {
+      "artifact_id": 18265678030,
+      "name": "dt16-data-webkit",
+      "run_id": 52812577136,
+      "source": "c0a2976e79d83edecd81d79f6a95d42a35baef35",
+      "bytes": 1818,
+      "sha256": "455719561c86182075fb6938146734cbbee24e70ee75391dcd624ca044ea679c",
+      "git_blob": "7fb5158e6676ac0baba0c430cc1bd325a9b864e3",
+      "result": "DIAGNOSTIC: WebKit 1.51 browser/page closed unexpectedly during both Data scenarios (TargetClosedError)",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265678030.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    },
+    {
+      "artifact_id": 18265374560,
+      "name": "dt16-webkit-isolated",
+      "run_id": 52813299691,
+      "source": "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7",
+      "bytes": 2307,
+      "sha256": "4e05f0fc1c8bac56b0a541817c94a069da897bb6f275eda80324e08931e2ab3c",
+      "git_blob": "c22c17ce91b63d42584434e9997e3e778adfc307",
+      "result": "PASS: WebKit 1.57.0 independent Data, responsive/accessibility/library/Identity, and publication/upload/live owner workflows (3 tests).",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265374560.zip",
+      "verification": "Original ZIP downloaded; SHA-256 matches GitHub; ZIP CRC passes; source.txt matches; locally calculated Git blob SHA-1 equals committed blob."
+    }
+  ],
+  "initial_workflow_validation_failure": 52804870014,
+  "remaining": null,
+  "current_run": null,
+  "limitations": [
+    "Owner API/browser scenarios use controlled fixtures; earlier actual owner qualifications are retained.",
+    "Progressive native playback and local WebVTT are supported; no canonical publisher/live captions or transcript interface. No live deployment claim."
+  ],
+  "final_webkit": {
+    "run": 52813299691,
+    "playwright": "1.57.0",
+    "source": "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7",
+    "tests": 3,
+    "passed": 3,
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        640
+      ]
+    ],
+    "library": {
+      "logical_records": 1200,
+      "pages": 13,
+      "rendered_per_page": 24,
+      "elapsed_seconds": 0.552
+    }
+  },
+  "merge": "96d02232c5ee3be4a94a657e06773955b9db9b88",
+  "integration_candidate": "9b60327c2a1cac3312da58786e05f6c95467e15a",
+  "merge_receipt": "qualification/doobtube-dt-r16-merge-receipt.json",
+  "next": "DT-R17",
+  "ci_setup_failures_without_zip": [
+    52804870014,
+    52810759711,
+    52810993591
+  ]
+}

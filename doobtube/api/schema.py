@@ -1,5 +1,5 @@
 """Ordered, transactional migrations. PostgreSQL DDL uses a separate owner."""
-SCHEMA_VERSION=4
+SCHEMA_VERSION=5
 MIGRATIONS={
 1: """
                 CREATE TABLE IF NOT EXISTS idempotency (
@@ -102,9 +102,17 @@ CREATE TABLE feed_snapshots (
  payload_json TEXT NOT NULL
 );
 CREATE INDEX feed_snapshot_expiry_idx ON feed_snapshots(expires_at);
+""",
+5: """
+CREATE TABLE relay_abuse_windows (
+ scope TEXT NOT NULL, bucket TEXT NOT NULL, expires_at BIGINT NOT NULL CHECK(expires_at>0),
+ used INTEGER NOT NULL CHECK(used>0),
+ PRIMARY KEY(scope,bucket)
+);
+CREATE INDEX relay_abuse_expiry_idx ON relay_abuse_windows(expires_at);
 """
 }
-TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters","edge_nonces","projection_events","projection_state","feed_snapshots")
+TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters","edge_nonces","projection_events","projection_state","feed_snapshots","relay_abuse_windows")
 COLUMNS={
 "meta":("k","v"),
 "idempotency":("k","actor","operation","request_hash","response_json","created_at"),
@@ -118,7 +126,8 @@ COLUMNS={
 "edge_nonces":("nonce_hash","expires_at"),
 "projection_events":("height","log_index","tx_hash","asset_id","payload_json"),
 "projection_state":("k","generation","needs_rebuild"),
-"feed_snapshots":("snapshot_id","expires_at","source","payload_json")
+"feed_snapshots":("snapshot_id","expires_at","source","payload_json"),
+"relay_abuse_windows":("scope","bucket","expires_at","used")
 }
 JOB_CHECK="""state IN ('PENDING','RETRY','RUNNING','DONE','FAILED','RECONCILE')
  AND attempts>=0 AND max_attempts BETWEEN 1 AND 10 AND attempts<=max_attempts

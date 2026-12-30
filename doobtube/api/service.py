@@ -19,7 +19,7 @@ from doobtube.api.database import DBError
 from doobtube.api.jobs import Worker
 from doobtube.api.projection import Projection
 from doobtube.api.owner_feed import OwnerFeed
-from doobtube.security import AbuseGuard, SecurityDenied, redact_sensitive_text
+from doobtube.security import AbuseGuard, SharedAbuseGuard, SecurityDenied, redact_sensitive_text
 from doobtube.api.types import (
     API_VERSION, MAX_IDEMPOTENCY_KEY, MAX_PAGE_LIMIT, AuthContext, ProjectionEvent,
     Request, Response, decode_cursor, encode_cursor, rfc3339, utc_now,
@@ -73,7 +73,7 @@ class Backend:
         dependency_probe: Callable[[], Mapping[str, bool]] | None = None,
         native_runtime=None,
         now: Callable[[], datetime] = utc_now,
-        abuse_guard: AbuseGuard | None = None,
+        abuse_guard: AbuseGuard | SharedAbuseGuard | None = None,
     ):
         config.validate()
         self.config = config
@@ -84,7 +84,7 @@ class Backend:
         self.dependency_probe = dependency_probe or (lambda: {})
         self.now = now
         self.metrics = Metrics()
-        self.abuse = abuse_guard or AbuseGuard(now=now)
+        self.abuse = abuse_guard if abuse_guard is not None else SharedAbuseGuard(self.store, now=now)
         self.started_at = self.now()
 
     def close(self) -> None:

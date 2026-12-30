@@ -1,3 +1,4 @@
+import {boundedJSON} from './bounded-json.js';
 import {validNetwork} from './wallet.js';
 export const AUTH_ORIGIN='https://doobtube.420integrated.org';
 const ADDRESS=/^0x[0-9a-f]{40}$/;
@@ -20,8 +21,7 @@ export class SessionClient{
   if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
   const res=await this.fetch('/doobtube-auth/'+path,options);
   if(!res.ok||!String(res.headers?.get('content-type')||'').startsWith('application/json'))throw Error('DoobTube session unavailable');
-  const text=await res.text();if(text.length>8192)throw Error('Oversized session response');
-  return JSON.parse(text);
+  return boundedJSON(res,8192,'Session');
  }
  async refresh(){
   if(this.proving)throw Error('Wallet proof in progress');

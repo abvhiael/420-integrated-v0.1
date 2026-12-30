@@ -192,6 +192,32 @@ class Store:
             self.db.execute("INSERT INTO edge_nonces(nonce_hash,expires_at) VALUES(?,?)",(nonce,expires))
             return "OK"
 
+    def consume_relay_budget(self, actor, operation, now, actor_limit, global_limit, window=60):
+        # All instances serialize admission in the same database. Store only
+        # digests, fixed-window counts, and expiries; never bearer credentials.
+        if not isinstance(actor,str) or not actor or len(actor)>160 or not isinstance(operation,str) or not operation or len(operation)>64:
+            raise ValueError("bounded relay scope required")
+        if any(type(x) is not int for x in (actor_limit,global_limit,window)) or not 1<=actor_limit<=global_limit<=100000 or not 1<=window<=3600:
+            raise ValueError("bounded relay policy required")
+        with self.tx():
+            self.lock_scope("doobtube:relay-abuse")
+            epoch=self.lease_now(now)//1000000
+            expires=(epoch//window+1)*window
+            self.db.execute("DELETE FROM relay_abuse_windows WHERE expires_at<=?",(epoch,))
+            actor_hash=hashlib.sha256(("doobtube:relay:v1:"+actor.lower()).encode()).hexdigest()
+            buckets=(("global",global_limit),(actor_hash,actor_limit))
+            rows=[]
+            for bucket,limit in buckets:
+                row=self.db.execute("SELECT used,expires_at FROM relay_abuse_windows WHERE scope=? AND bucket=?",(operation,bucket)).fetchone()
+                if row and (row["expires_at"]!=expires or row["used"]>=limit):return False
+                rows.append((bucket,row))
+            missing=sum(row is None for _,row in rows)
+            if self.db.execute("SELECT count(*) AS n FROM relay_abuse_windows").fetchone()["n"]+missing>8192:return False
+            for bucket,row in rows:
+                if row:self.db.execute("UPDATE relay_abuse_windows SET used=used+1 WHERE scope=? AND bucket=?",(operation,bucket))
+                else:self.db.execute("INSERT INTO relay_abuse_windows(scope,bucket,expires_at,used) VALUES(?,?,?,1)",(operation,bucket,expires))
+            return True
+
     @staticmethod
     def request_hash(payload: Any) -> str:
         encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()

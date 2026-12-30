@@ -121,13 +121,25 @@ class ResponsiveTests(unittest.TestCase):
         page.locator('[data-view="data"]').wait_for(state="visible")
         page.locator("#data-id").fill("invalid")
         before=fixture.deletion_calls
-        page.locator("#data-check").click()
-        wait(page,"document.querySelector('#data-id').getAttribute('aria-invalid')==='true'")
+        control=page.locator("#data-check")
+        def data_diagnostics():
+            return page.evaluate("""()=>{const b=document.querySelector('#data-check'),i=document.querySelector('#data-id'),r=b?.getBoundingClientRect();return {href:location.href,visibility:document.visibilityState,active:document.activeElement?.id,view:document.querySelector('.view.active')?.dataset.view,wallet:document.querySelector('#wallet-state')?.textContent,status:document.querySelector('#data-state')?.textContent,id:i?.value,disabled:b?.disabled,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null,display:b?getComputedStyle(b).display:null,viewport:[innerWidth,innerHeight],hit:r?document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id:null}}""")
+        print("DATA BEFORE INVALID",ENGINE,data_diagnostics(),flush=True)
+        try:
+            control.scroll_into_view_if_needed()
+            control.click()
+            wait(page,"document.querySelector('#data-id').getAttribute('aria-invalid')==='true'")
+        except Exception:
+            print("DATA INVALID FAILURE",ENGINE,data_diagnostics(),fixture.deletion_calls,flush=True)
+            raise
         self.assertEqual(fixture.deletion_calls,before)
         page.locator("#data-id").fill(ID)
         self.assertEqual(page.locator("#data-id").input_value(),ID)
-        page.locator("#data-check").click()
-        try:page.get_by_text("NOT_REQUESTED · immutable records retained").wait_for()
+        print("DATA BEFORE VALID",ENGINE,data_diagnostics(),flush=True)
+        control.scroll_into_view_if_needed()
+        try:
+            control.click()
+            page.get_by_text("NOT_REQUESTED · immutable records retained").wait_for()
         except Exception:
             print("DATA DIAGNOSTICS",ENGINE,page.locator("#data-state").text_content(),page.locator("#data-id").input_value(),page.locator("#data-check").is_disabled(),fixture.deletion_calls,page.url,flush=True)
             raise

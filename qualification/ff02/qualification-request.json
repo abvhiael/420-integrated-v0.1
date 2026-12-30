@@ -3,6 +3,6 @@
   "candidate": "3cce6d91925801b29803e6557e35fd312446b752",
   "scope": "FF-02 artwork, shared publication output, Chromium/Firefox/WebKit browser rendering and original archive verification only",
   "gameplayActivation": false,
-  "attempt": 2,
-  "correction": "Initialize evidence directory using GITHUB_ENV after runner allocation"
+  "attempt": 3,
+  "correction": "Include shared publication dependency packages/rummy; no additional test suites"
 }

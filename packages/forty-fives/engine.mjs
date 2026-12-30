@@ -10,6 +10,16 @@ function buildEngine(profile){
   const trumpOK=t=>fail(suits.includes(t),"invalid trump");
   const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  // The public command/config boundary accepts plain JSON records, not inherited
+  // or accessor-backed fields. Every mandatory field must be an own data property.
+  function record(x,allowed,required=[]){
+    fail(x&&typeof x==="object"&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null),"invalid record");
+    const keys=Reflect.ownKeys(x);
+    fail(keys.every(k=>{
+      const d=Object.getOwnPropertyDescriptor(x,k);
+      return typeof k==="string"&&allowed.includes(k)&&d.enumerable&&Object.hasOwn(d,"value");
+    })&&required.every(k=>Object.hasOwn(x,k)),"invalid record fields");
+  }
   const distinctCards=cards=>{fail(Array.isArray(cards)&&cards.every(c=>cardSet.has(c))&&new Set(cards).size===cards.length,"invalid or duplicate cards");};
   function seating(seats){
     const c=profile.configurations.find(c=>c.seats===seats);
@@ -18,8 +28,7 @@ function buildEngine(profile){
   function optionsFor(seats,overrides={},preset="atlantic"){
     const teams=seating(seats), base=profile.presets[preset];
     fail(Object.hasOwn(profile.presets,preset)&&base,"invalid preset");
-    fail(overrides&&typeof overrides==="object"&&!Array.isArray(overrides),"invalid options");
-    fail(Object.keys(overrides).every(k=>Object.hasOwn(profile.defaults,k)),"unknown option");
+    record(overrides,Object.keys(profile.defaults));
     const o={...copy(base),...copy(overrides)};
     fail(profile.options.scoring.includes(o.scoring)&&profile.options.finish.includes(o.finish),"invalid scoring or finish");
     fail(profile.options.dealPackets.some(p=>same(p,o.dealPackets)),"invalid packet order");
@@ -105,7 +114,7 @@ function buildEngine(profile){
     return {scores,winners};
   }
   function createGame(config={}){
-    fail(config&&typeof config==="object"&&!Array.isArray(config)&&Object.keys(config).every(k=>["seed","seats","preset","options"].includes(k)),"invalid config");
+    record(config,["seed","seats","preset","options"],["seed"]);
     const {seed,seats=4,preset="atlantic",options={}}=config;
     fail(integer(seed,0,0xffffffff),"explicit uint32 seed required");
     const teams=seating(seats),o=optionsFor(seats,options,preset),r=randomBelow(seed,seats);
@@ -134,13 +143,35 @@ function buildEngine(profile){
     if(s.phase==="complete")fail(s.active===null&&s.current.length===0&&s.hands.every(h=>h.length===0)&&s.winners.length>0,"invalid terminal state");
     else fail(s.winners.length===0,"nonterminal winners");
     const sideCount=new Set(teams).size, sums=Array(sideCount).fill(0), keys=new Set();
-    for(const e of s.ledger){
-      fail(integer(e.hand,1,s.handNo)&&!keys.has(e.key)&&e.award.length===sideCount&&e.credited.length===sideCount,"duplicate or malformed scoring event");keys.add(e.key);
+    fail(Array.isArray(s.ledger)&&Array.isArray(s.history),"invalid ledger or history");
+    const predeal=s.phase==="setup"||s.phase==="deal";
+    fail((s.phase==="setup")=== (s.handNo===0),"invalid hand number");
+    if(predeal)fail(s.trump===null&&s.turned===null&&s.dead.length===0&&s.current.length===0&&s.robbingSeat===null&&!s.robResolved,"invalid cleared hand");
+    const handClosed=s.phase==="hand-settlement"||s.phase==="complete"||s.phase==="deal";
+    const expectedEntries=o.finish==="immediate"
+      ? (predeal?s.handNo*5:(s.handNo-1)*5+s.tricks.length)
+      : (handClosed?s.handNo:Math.max(0,s.handNo-1));
+    fail(s.ledger.length===expectedEntries,"missing or repeated score event");
+    for(let index=0;index<s.ledger.length;index++){
+      const e=s.ledger[index];
+      const h=o.finish==="immediate"?Math.floor(index/5)+1:index+1;
+      const t=o.finish==="immediate"?index%5+1:null;
+      const key=t===null?h+":hand":h+":trick:"+t;
+      fail(e.hand===h&&e.hand<=s.handNo&&e.key===key&&!keys.has(e.key)&&Array.isArray(e.award)&&Array.isArray(e.credited)&&e.award.length===sideCount&&e.credited.length===sideCount,"duplicate or malformed scoring event");keys.add(e.key);
+      fail(Math.max(...sums)<45,"score applied after completion");
+      if(t!==null){
+        fail(e.award.filter(v=>v===5).length===1&&e.award.every(v=>v===0||v===5),"invalid immediate award");
+        if(h===s.handNo&&!predeal)fail(e.award[teams[s.tricks[t-1].winner]]===5,"incorrect immediate winner award");
+      }else if(h===s.handNo&&!predeal){
+        const counts=Array(sideCount).fill(0);s.tricks.forEach(tr=>counts[teams[tr.winner]]++);
+        const best=o.scoring==="trick-bonus"?highestTrump(s.tricks,s.trump,teams):null;
+        fail(same(e.award,handAwards(o.scoring,counts,best?.side??null,o.doubleSweep)),"incorrect hand award");
+      }
       const actual=settleScores(o.finish,sums,e.award).scores;
       fail(e.credited.every((v,i)=>Number.isInteger(v)&&v>=0&&v===actual[i]-sums[i]),"invalid scoring credit");
       sums.splice(0,sums.length,...actual);
     }
-    fail(same(s.scores,sums)&&s.revision===s.history.length,"score or revision mismatch");
+    fail(same(s.scores,sums)&&s.revision===s.history.length&&s.history.every((a,i)=>a.revision===i),"score or revision mismatch");
     const max=Math.max(...s.scores);
     fail(same(s.winners,s.phase==="complete"?s.scores.flatMap((v,i)=>v===max&&max>=45?[i]:[]):[]),"invalid winners");
     fail(s.phase==="complete"||max<45,"unsettled terminal score");
@@ -169,9 +200,11 @@ function buildEngine(profile){
   }
   function dispatch(state,action){
     fail(trusted.has(state),"state must originate from createGame or replay");
-    fail(action&&typeof action==="object"&&!Array.isArray(action),"invalid command");
+    record(action,["type","revision","seat","card","seed"],["type","revision","seat"]);
     const types={deal:[],rob:["card"],decline:[],play:["card"],"next-hand":[],rematch:["seed"]};
-    fail(Object.hasOwn(types,action.type)&&Object.keys(action).every(k=>["type","revision","seat",...types[action.type]].includes(k)),"invalid command");
+    fail(Object.hasOwn(types,action.type),"invalid command");
+    const fields=["type","revision","seat",...types[action.type]];
+    record(action,fields,fields);
     fail(action.revision===state.revision,"stale revision");
     fail(integer(action.seat,0,state.config.seats-1),"invalid seat");
     if(action.type==="rematch"){
@@ -224,9 +257,11 @@ function buildEngine(profile){
   }
   function exportReplay(s){fail(trusted.has(s),"untrusted state");return copy({version:1,config:s.config,actions:s.history});}
   function replay(record){
-    fail(record&&record.version===1&&Array.isArray(record.actions)&&Object.keys(record).every(k=>["version","config","actions"].includes(k)),"invalid replay");
-    let s=createGame(record.config);
-    for(const a of record.actions){fail(a.type!=="rematch","rematch starts a separate replay");s=dispatch(s,a);}
+    const envelope=record;
+    // Validate own JSON fields before passing commands to the normal authority.
+    fail(envelope&&typeof envelope==="object"&&Object.getPrototypeOf(envelope)===Object.prototype&&Object.keys(envelope).length===3&&["version","config","actions"].every(k=>Object.hasOwn(envelope,k))&&envelope.version===1&&Array.isArray(envelope.actions),"invalid replay");
+    let s=createGame(envelope.config);
+    for(const a of envelope.actions){fail(a&&a.type!=="rematch","rematch starts a separate replay");s=dispatch(s,a);}
     return s;
   }
   return {deck,seating,optionsFor,effectiveSuit,rankOrder,legalCards,trickWinner,robber,randomBelow,shuffle,dealOrdered,highestTrump,handAwards,settleScores,createGame,assertState,dispatch,legalActions,exportReplay,replay};

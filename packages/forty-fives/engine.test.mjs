@@ -65,3 +65,52 @@ function qualify(E,P,F){
   return {checks,games,actions,tricks,robs,declines,early,rotations,bonus,noBonus,vectors};
 }
 test('canonical profile and full deterministic qualification',()=>{assert.deepEqual(P,read('../../docs/games/classics/45s/v1/profile.json'));const q=qualify(E,P,F);assert.deepEqual(q.vectors,read('./replay-vectors.json').vectors);console.log(JSON.stringify({...q,vectors:q.vectors.length}));});
+
+test('explicit cross-runtime replay records and checkpoints',()=>{
+  const {traces}=read('./replay-traces.json');
+  assert.equal(traces.length,7);
+  for(const trace of traces){
+    let s=E.createGame(trace.record.config),index=0;
+    assert.equal(s.dealer,trace.firstDealer);
+    assert.deepEqual(E.shuffle(s.rng).cards,trace.firstShuffle);
+    for(const action of trace.record.actions){
+      s=E.dispatch(s,action);
+      if(s.events.some(x=>x.type==='dealt'||x.type==='score'||x.type==='complete')){
+        const {revision,phase,handNo,dealer,active,trump,turned,scores,events}=s;
+        assert.deepEqual({revision,phase,handNo,dealer,active,trump,turned,scores,events},trace.checkpoints[index++]);
+      }
+    }
+    assert.equal(index,trace.checkpoints.length);
+    const {history,config,...actual}=s;
+    assert.deepEqual(actual,trace.expected);
+    assert.deepEqual(E.replay(trace.record),s);
+  }
+});
+test('authoritative boundary, immutable profile, and scoring invariants',()=>{
+  const s=E.createGame({seed:123,seats:4});
+  const action=E.legalActions(s)[0];
+  assert.ok(Object.isFrozen(P)&&Object.isFrozen(P.defaults)&&Object.isFrozen(P.trumpOrder.D));
+  assert.throws(()=>{P.defaults.robbing=false;},TypeError);
+  assert.throws(()=>E.dispatch(s,Object.create(action)));
+  assert.throws(()=>E.dispatch(s,{...action,card:'AC'}));
+  assert.throws(()=>E.dispatch(s,{type:'deal',seat:action.seat}));
+  assert.throws(()=>E.dispatch(s,{...action,get revision(){return s.revision;}}));
+  assert.throws(()=>E.dispatch(s,{...action,type:'next-hand'}));
+  const dealt=E.dispatch(s,action);
+  assert.throws(()=>E.dispatch(dealt,{...action,revision:dealt.revision,seat:dealt.active}));
+  const duplicate=JSON.parse(JSON.stringify(dealt));
+  duplicate.stock[0]=duplicate.hands[0][0];
+  assert.throws(()=>E.assertState(duplicate));
+  assert.throws(()=>E.dispatch(duplicate,E.legalActions(dealt)[0]));
+  const tr=read('./replay-traces.json').traces[0];
+  const complete=E.replay(tr.record);
+  const repeated=JSON.parse(JSON.stringify(complete));repeated.ledger.push(repeated.ledger[0]);
+  assert.throws(()=>E.assertState(repeated));
+  const wrong=JSON.parse(JSON.stringify(complete));wrong.ledger.at(-1).key+=':again';
+  assert.throws(()=>E.assertState(wrong));
+  const tampered=JSON.parse(JSON.stringify(tr.record));tampered.actions[1].revision=0;
+  assert.throws(()=>E.replay(tampered));
+  const old=JSON.stringify(complete);
+  const next=E.dispatch(complete,{type:'rematch',seat:0,revision:complete.revision,seed:tr.record.config.seed+1});
+  assert.equal(next.phase,'setup');assert.equal(JSON.stringify(complete),old);
+});

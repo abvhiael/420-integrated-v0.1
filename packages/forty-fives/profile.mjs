@@ -1,5 +1,5 @@
 /* Exact canonical FF-01 profile, verified against docs fixture in test. */
-export const profile = {
+const rawProfile = {
   "id": "45s-atlantic-v1",
   "version": "1.0.0",
   "cardId": "rank followed by uppercase physical suit",
@@ -371,3 +371,9 @@ export const profile = {
     "no auction, kitty, or jokers"
   ]
 };
+
+function freezeProfile(value) {
+  if (value && typeof value === 'object') { Object.values(value).forEach(freezeProfile); Object.freeze(value); }
+  return value;
+}
+export const profile = freezeProfile(rawProfile);

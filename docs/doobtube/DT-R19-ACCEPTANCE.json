@@ -1,7 +1,7 @@
 {
   "schema": "dt-r19-acceptance-v1",
   "milestone": "DT-R19",
-  "status": "REPOSITORY_QUALIFIED_TESTNET_DEPLOYMENT_DEFERRED_PENDING_INTEGRATION",
+  "status": "CLOSED_REPOSITORY_QUALIFIED_ARCHIVED_MERGED_LIVE_TESTNET_DEFERRED",
   "qualified_source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
   "archive_commit": "ca7a88b6049321bcc7dceb2834608de421efe519",
   "qualification_runs": [
@@ -36,12 +36,21 @@
   },
   "integration": {
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
-    "status": "ELIGIBLE_FOR_REPOSITORY_SCOPE_INTEGRATION",
-    "reason": "Cloudflare upload-only settings independently verified. Owner explicitly deferred live hosting and subscription-dependent work until testnet; no live admission authorized. Preserve all release gates.",
+    "status": "MERGED_VERIFIED",
+    "reason": "Exact qualified runtime unchanged; merged tree matches reviewed head. Owner-directed live deployment deferral retains release gates.",
     "reconciled_main": "e228308490ee61162f9224dc48974bace9c89948",
-    "synchronization_commit": "cd3d6b42707d6309cf1c46f5b01ed314fa7637e2"
+    "synchronization_commit": "cd3d6b42707d6309cf1c46f5b01ed314fa7637e2",
+    "merge_commit": "c73c03326b31188503094eb5895665e7a3deeec9",
+    "pr": 1931,
+    "verification": {
+      "merged_tree": "5768b7c9084c37f89daf0e170366dd9ecce382a9",
+      "reviewed_head": "4f8cb82a0b806f0d4e7941197772403173ad0fc4",
+      "tree_match": true,
+      "runtime_delta_from_qualified_source": [],
+      "pr_closed_merged": true
+    }
   },
-  "next": "Complete repository integration receipt, then DT-R20 final pre-testnet freeze; live gates remain DOOBTUBE-12/13.",
+  "next": "DT-R20 active: final pre-testnet freeze",
   "evidence": "qualification/doobtube-dt-r19/receipt.json",
   "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
   "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json",

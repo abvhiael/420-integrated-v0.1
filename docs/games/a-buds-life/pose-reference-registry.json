@@ -46619,11 +46619,13 @@
     "closureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
   },
   "skunkyBrewsterQualification": {
-    "status": "qualified-pending-merge; native artwork and art-only calibration",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
     "calibrationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
     "projectionExceptions": 37,
-    "independentReadback": "qualification/abl-gfx05-07/independent-readback.json"
+    "independentReadback": "qualification/abl-gfx05-07/independent-readback.json",
+    "mergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
+    "closureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
   }
 }

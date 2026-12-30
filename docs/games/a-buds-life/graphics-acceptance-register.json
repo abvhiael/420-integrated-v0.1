@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.03–06 closed; GFX-05.07 art-only qualification complete, integration pending. Remaining 294 other-character standard expressive poses, expression studies, applicable specialized poses/props and later composition qualification."
+        "GFX-05.07 closed; 294 additional expressive native combinations remain across seven characters. Runtime binding remains outside art-only qualification."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1551,7 +1551,7 @@
         {
           "id": "GFX-05.07",
           "title": "Skunky Brewster — 42 additional standard poses",
-          "status": "qualified-pending-merge",
+          "status": "closed",
           "predecessor": "GFX-05.06",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1569,7 +1569,8 @@
             "qualification/abl-gfx05-07/final-native-qualification.json",
             "qualification/abl-gfx05-07/final-anchor-calibration.json",
             "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
-            "qualification/abl-gfx05-07/independent-readback.json"
+            "qualification/abl-gfx05-07/independent-readback.json",
+            "qualification/abl-gfx05-07/merge-and-closure.json"
           ],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json",
@@ -1577,7 +1578,21 @@
           "nativeArtworkQualified": true,
           "artScaleQualified": true,
           "interactionAnchorsQualifiedArtOnly": true,
-          "acceptedProjectionExceptions": 37
+          "acceptedProjectionExceptions": 37,
+          "pullRequest": 1919,
+          "closedAt": "2026-12-30",
+          "mergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
+          "closureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.08",
+          "title": "Possum Malone — 42 additional standard poses",
+          "status": "planned-ready",
+          "predecessor": "GFX-05.07",
+          "deliverableRefs": [],
+          "evidenceRefs": [],
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
         }
       ]
     },
@@ -5455,7 +5470,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–06 closed; GFX-05.07 qualified pending merge. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–07 closed; GFX-05.08 Possum Malone ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

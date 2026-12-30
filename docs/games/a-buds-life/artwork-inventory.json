@@ -57,7 +57,9 @@
     "gfx05SkunkyCalibration": "qualification/abl-gfx05-07/final-anchor-calibration.json",
     "gfx05SkunkyConsolidatedReview": "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
     "gfx05SkunkyIndependentReadback": "qualification/abl-gfx05-07/independent-readback.json",
-    "gfx05SkunkyStatus": "qualified-pending-merge; static art only"
+    "gfx05SkunkyStatus": "closed",
+    "gfx05SkunkyMergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
+    "gfx05SkunkyClosureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -38105,7 +38107,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 282,
-        "notes": "72 canonical neutral age sprites; 210 of 504 additional non-neutral native combinations qualified across five characters (Skunky integration pending); no runtime approval."
+        "notes": "72 canonical neutral age sprites; 210 of 504 additional non-neutral native combinations qualified and integrated across five characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",

@@ -9,7 +9,7 @@ const evidence=resolve(process.env.FF02_EVIDENCE||'ff02-browser-evidence');
 const engine=process.env.FF02_ENGINE||'chromium';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.json':'application/json'};
 await mkdir(evidence,{recursive:true});
-const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://127.0.0.1');let p=resolve(dist,'.'+decodeURIComponent(url.pathname));if(p!==dist&&!p.startsWith(dist+sep))throw Error('outside dist');if((await stat(p)).isDirectory())p=resolve(p,'index.html');const b=await readFile(p);res.writeHead(200,{'content-type':types[extname(p)]||'application/octet-stream','cache-control':'no-store'});res.end(b)}catch{res.writeHead(404);res.end('not found')}});
+const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://127.0.0.1');if(url.pathname==='/favicon.ico'){res.writeHead(204);res.end();return}let p=resolve(dist,'.'+decodeURIComponent(url.pathname));if(p!==dist&&!p.startsWith(dist+sep))throw Error('outside dist');if((await stat(p)).isDirectory())p=resolve(p,'index.html');const b=await readFile(p);res.writeHead(200,{'content-type':types[extname(p)]||'application/octet-stream','cache-control':'no-store'});res.end(b)}catch{res.writeHead(404);res.end('not found')}});
 await new Promise((r,j)=>{server.once('error',j);server.listen(0,'127.0.0.1',r)});
 const origin='http://127.0.0.1:'+server.address().port;
 const report={engine,views:[],runtime:FF_RUNTIME_ASSETS.length,corrective:FF_ART.correctedUi.length};
@@ -26,7 +26,7 @@ try{
   assert.equal(await page.locator('#button-samples button').count(),5);
   assert.ok((await page.locator('main').innerText()).includes('Gameplay remains locked'));
   const decoded=await page.locator('main img').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));return images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight}))});
-  assert.equal(decoded.length,144);assert.ok(decoded.every(i=>i.width>0&&i.height>0));
+  assert.equal(decoded.length,145);assert.ok(decoded.every(i=>i.width>0&&i.height>0));
   const selection={backs:0,tables:0,avatars:0,frames:0};
   for(const b of FF_ART.backs){await page.locator('#back-choice').selectOption(b.id);assert.ok((await page.locator('#back').getAttribute('src')).endsWith(b.path));await page.locator('#back').evaluate(i=>i.decode());selection.backs++}
   const tableColors=new Set();for(const t of FF_ART.tables){await page.locator('#table-choice').selectOption(t.id);assert.equal(await page.locator('#stage').getAttribute('data-table'),t.id);const style=await page.locator('.ff-felt').evaluate(e=>({color:getComputedStyle(e).backgroundColor,mask:getComputedStyle(e).maskImage}));assert.ok(style.mask.includes('felt-mask.png'));tableColors.add(style.color);selection.tables++}assert.equal(tableColors.size,4);

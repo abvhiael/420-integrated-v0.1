@@ -17,6 +17,8 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "processing":
+		if err := processing(os.Args[2:]); err != nil { fmt.Fprintln(os.Stderr, "Media processing operation not confirmed"); os.Exit(1) }
 	case "projection-history":
 		if err := projectionHistory(os.Args[2:]); err != nil { fmt.Fprintln(os.Stderr, "Media history operation unavailable"); os.Exit(1) }
 	case "version":
@@ -46,5 +48,5 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: 420media-node <version|validate-config|show-config|projection-history> [flags]")
+	fmt.Fprintln(os.Stderr, "usage: 420media-node <version|validate-config|show-config|projection-history|processing> [flags]")
 }

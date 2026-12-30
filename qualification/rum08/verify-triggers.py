@@ -48,7 +48,7 @@ for p in git('ls-tree','-r','--name-only',head,'.github/workflows').decode().spl
   report.append([p,fired,'existing Resource exact-source receipt route']);continue
  jobs=d.get('jobs',{})
  gate=jobs.get('rum08-scope',{})
- predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer')))"
+ predicate="((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08:')))"
  if gate.get('uses')!='./.github/workflows/rum08-closeout-scope.yml' or gate.get('if')!='${{ '+predicate+' }}' or any(not j.get('if','').startswith('${{ !'+predicate) for k,j in jobs.items() if k!='rum08-scope'):
   unexpected.append(p)
  else:

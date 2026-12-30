@@ -1,0 +1,66 @@
+name: DT-R16 isolated WebKit owner qualification
+on:
+  push:
+    branches: [dt-r16-web-only]
+    paths: [dt-r16-web.request]
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      DT16_BROWSER: webkit
+      DEBUG: pw:browser
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned source and match browser image
+        id: setup
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt16-webkit"; mkdir -p "$d"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7"
+          git rev-parse HEAD > "$d/source.txt"
+          node --check doobtube/web/app.js
+          node doobtube/web/scripts/build.mjs
+          python -m pip install playwright==1.57.0
+          python -m playwright install webkit
+          npm install --prefix "$RUNNER_TEMP/dt16-axe" --no-audit --no-fund axe-core@4.10.3
+      - name: Independent owner Data workflow
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_dt_r16_browser.ResponsiveTests.test_data_form 2>&1 | tee "$RUNNER_TEMP/dt16-webkit/data.log"
+      - name: Responsive accessibility, public navigation, bounded library and Identity
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          export DT16_AXE="$RUNNER_TEMP/dt16-axe/node_modules/axe-core/axe.min.js"
+          python -m unittest -v doobtube.tests.test_dt_r16_browser.ResponsiveTests.test_responsive_owner_and_navigation 2>&1 | tee "$RUNNER_TEMP/dt16-webkit/responsive.log"
+      - name: Independent publication, upload recovery and live owner controls
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_dt_r16_browser.ResponsiveTests.test_upload_and_live_workflows 2>&1 | tee "$RUNNER_TEMP/dt16-webkit/owner.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt16-webkit-isolated
+          path: ${{ runner.temp }}/dt16-webkit
+          if-no-files-found: error

@@ -2,6 +2,7 @@ package security
 
 import (
 	"context"
+	"encoding/hex"
 	"errors"
 	"net"
 	"net/url"
@@ -169,6 +170,8 @@ type QuarantineGate struct {
 }
 
 func (g QuarantineGate) Inspect(ctx context.Context, item Inspection) (ScanResult, error) {
+	if err := ctx.Err(); err != nil { return ScanResult{}, err }
+	if digest, err := hex.DecodeString(item.SHA256); err != nil || len(digest) != 32 { return ScanResult{}, ErrInvalidMedia }
 	if strings.TrimSpace(item.AssetID) == "" || strings.TrimSpace(item.SourceRef) == "" ||
 		len(strings.TrimSpace(item.SHA256)) != 64 || g.Policy.Validate(item.MimeType, item.SizeBytes) != nil {
 		return ScanResult{}, ErrInvalidMedia
@@ -180,6 +183,7 @@ func (g QuarantineGate) Inspect(ctx context.Context, item Inspection) (ScanResul
 	if err != nil {
 		return ScanResult{}, err
 	}
+	if err := ctx.Err(); err != nil { return ScanResult{}, err }
 	switch result.Verdict {
 	case ScanClean:
 		if strings.TrimSpace(result.ScannerID) == "" {

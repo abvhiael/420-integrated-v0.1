@@ -5,3 +5,32 @@
 #live-preview,#live-viewer{display:block;max-width:100%;width:min(100%,640px);background:#101010;aspect-ratio:16/9;margin:1rem 0;object-fit:contain}#live-preview[hidden],#live-viewer[hidden]{display:none}#live-session{max-width:100%;width:min(100%,640px)}
 
 .reduce-motion *, .reduce-motion *::before,.reduce-motion *::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}
+
+/* DT-R16: bounded reflow, readable controls and visible keyboard focus. */
+[hidden]{display:none!important}
+.shell{width:min(1220px,calc(100% - 2rem))}
+.topbar,.actions,.brand{min-width:0;flex-wrap:wrap}
+.app420id-panel{margin:0 auto 1rem}
+.app420id-panel>*{margin-inline-end:.6rem}
+.nav{flex-wrap:wrap;overflow:visible}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+button,input:not([type=checkbox]),select,textarea{min-height:44px;min-width:0;max-width:100%}
+input[type=checkbox]{width:1.25rem;height:1.25rem;flex:none;accent-color:var(--accent)}
+.form label.check-label,.check-label{display:flex;align-items:center;gap:.65rem}
+.form>*{min-width:0}
+.card,.card>*{min-width:0;overflow-wrap:anywhere}
+.card a{overflow-wrap:anywhere}
+.card strong{font-size:1.05rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.grid>.card{align-content:start}
+.detail>*{min-width:0}
+.detail video{min-height:0;aspect-ratio:16/9;object-fit:contain}
+.kv{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr)}
+.caption-tools{margin-top:1rem;border-top:1px solid var(--line);padding-top:.5rem}
+.caption-tools label{flex:1;min-width:0}
+progress{display:block;max-width:100%;width:100%;height:1.25rem;accent-color:var(--accent);margin:.35rem 0}
+:where(main,h2)[tabindex="-1"]:focus{outline:3px solid var(--accent);outline-offset:3px}
+#library-grid>.card{content-visibility:auto;contain-intrinsic-size:auto 240px}
+#library-grid>.card:focus-within{content-visibility:visible}
+.site-footer,.brand{overflow-wrap:anywhere}
+@media(max-width:420px){.shell{width:calc(100% - 1rem)}.panel{padding:.75rem}.kv{grid-template-columns:1fr;gap:.1rem}.nav{gap:.25rem}.nav a{padding:.45rem .65rem}.actions>*{min-width:0;flex:1 1 auto}.hero-brand{gap:.75rem}}

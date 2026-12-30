@@ -22,7 +22,7 @@ function checked(v,a,id){
 function key(){return crypto.randomUUID();}
 export async function transferScopedUpload(media,admission,file,guard,progress=()=>{}){
   if(!(file instanceof Blob)||file.size!==admission.size_bytes||file.type!==admission.mime_type||file.size>MAX)throw Error('File no longer matches admission');
-  guard();let v=checked(await media.admitUpload(admission,key()),admission);const id=v.upload_id;guard();
+  guard();let v=checked(await media.admitUpload(admission,key()),admission);const id=v.upload_id;guard();progress(v);
   // Lost acknowledgements are recovered from the persisted owner offset.
   // Reselecting the same canonical placement after browser restart resumes.
   if(v.state==='RECEIVING'){
@@ -38,5 +38,5 @@ export async function transferScopedUpload(media,admission,file,guard,progress=(
   }
   guard();v=checked(await media.finishUpload(id,key()),admission,id);guard();
   if(v.state!=='STORED'||v.offset!==file.size)throw Error('Canonical custody confirmation pending');
-  return v;
+  progress(v);return v;
 }

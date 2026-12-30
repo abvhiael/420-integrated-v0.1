@@ -49,6 +49,8 @@ type ScopedUploads interface {
  Append(context.Context,string,UploadChunk)(UploadView,error)
  Finish(context.Context,string)(UploadView,error)
  Abandon(context.Context,string)(UploadView,error)
+ ReadPrivate(context.Context,string)([]byte,error)
+ Retire(context.Context,string)(UploadView,error)
 }
 var uploadIDPattern=regexp.MustCompile("^[0-9a-f]{64}$")
 func (s *Server) ConfigureScopedUploads(u ScopedUploads)error{
@@ -68,6 +70,9 @@ func (s *Server) handleScopedUpload(w http.ResponseWriter,r *http.Request){
   id:=r.PathValue("id")
   if !uploadIDPattern.MatchString(id){s.fail(w,400,CodeInvalidRequest,"invalid upload ID");return}
   switch {
+  case r.Method=="GET"&&strings.HasSuffix(r.URL.Path,"/content"):
+   data,e:=s.scopedUploads.ReadPrivate(r.Context(),id);if e!=nil{s.backendError(w,e);return};if len(data)==0||len(data)>UploadMaxBytes{s.fail(w,503,CodeUnavailable,"private media exceeds delivery bound");return}
+   w.Header().Set("Content-Type","application/octet-stream");w.Header().Set("Content-Disposition","attachment");w.WriteHeader(200);_,_=w.Write(data);return
   case r.Method=="GET":v,err=s.scopedUploads.Status(r.Context(),id)
   case r.Method=="POST"&&strings.HasSuffix(r.URL.Path,"/chunk"):
    body,e:=readBody(r);var in UploadChunk
@@ -76,7 +81,7 @@ func (s *Server) handleScopedUpload(w http.ResponseWriter,r *http.Request){
   case r.Method=="POST":
    body,e:=readBody(r);var empty struct{}
    if e!=nil||decodeStrict(body,&empty)!=nil{s.fail(w,400,CodeInvalidRequest,"empty object required");return}
-   if strings.HasSuffix(r.URL.Path,"/finish"){v,err=s.scopedUploads.Finish(r.Context(),id)}else{v,err=s.scopedUploads.Abandon(r.Context(),id)}
+   if strings.HasSuffix(r.URL.Path,"/finish"){v,err=s.scopedUploads.Finish(r.Context(),id)}else if strings.HasSuffix(r.URL.Path,"/retire"){v,err=s.scopedUploads.Retire(r.Context(),id)}else{v,err=s.scopedUploads.Abandon(r.Context(),id)}
   default:s.fail(w,404,CodeNotFound,"unknown upload operation");return
   }
  }

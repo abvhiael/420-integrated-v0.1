@@ -108,7 +108,7 @@ func (u *ScopedVideoUploads) verify(ctx context.Context,r scopedRecord)(provider
  if e:=u.rights(ctx,r);e!=nil{return zero,e}
  p:=placement(r);v,e:=u.Provider.Reader.VerifyMediaPlacement(ctx,p,false)
  if e!=nil{return zero,unavailable()}
- if v.DataShards!=1||v.TotalShards!=1||v.ObjectSize!=r.Admission.Size||v.ObjectRoot!="0x"+r.Admission.Digest||!v.Assignment.EndTime.After(time.Now()){return zero,conflict()}
+ if v.DataShards!=1||v.TotalShards!=1||v.Assignment.StartTime.After(time.Now())||v.ObjectSize!=r.Admission.Size||v.ObjectRoot!="0x"+r.Admission.Digest||!v.Assignment.EndTime.After(time.Now()){return zero,conflict()}
  return v,nil
 }
 func lease(end time.Time)time.Time{v:=time.Now().UTC().Add(scopedLease);if end.Before(v){v=end.UTC()};return v}
@@ -147,6 +147,7 @@ func (u *ScopedVideoUploads) Admit(ctx context.Context,a api.UploadAdmission)(ap
   if r.Admission!=a||r.Wallet!=w||r.Chain!=c||r.Network!=n{return zero,conflict()}
   if r.View.State=="ABANDONED"||r.View.State=="RETIRE_PENDING"||r.View.State=="RETIRED"{return zero,conflict()}
   v,e:=u.verify(ctx,r);if e!=nil{return zero,e}
+  current,e:=u.Provider.Prepare(ctx,placement(r),id);if e!=nil||current!=r.Plan{return zero,unavailable()}
   r.View.ExpiresAt=lease(v.Assignment.EndTime)
   if e=u.save(r);e!=nil{return zero,e};return r.View,nil
  }
@@ -168,6 +169,7 @@ func (u *ScopedVideoUploads) Status(ctx context.Context,id string)(api.UploadVie
 }
 func (u *ScopedVideoUploads) openSpool(r scopedRecord)(*os.File,error){
  path:=u.path(r.View.ID,".part")
+ if st,e:=os.Lstat(path);e==nil&&(!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0){return nil,unavailable()}else if e!=nil&&!errors.Is(e,os.ErrNotExist){return nil,unavailable()}
  f,e:=os.OpenFile(path,os.O_CREATE|os.O_RDWR,0600);if e!=nil{return nil,unavailable()}
  st,e:=f.Stat()
  if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()<int64(r.View.Offset){f.Close();return nil,unavailable()}
@@ -256,6 +258,10 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
  es,e:=os.ReadDir(u.Root);if e!=nil{return 0,e};count:=0
  for _,v:=range es{
   if ctx.Err()!=nil{return count,ctx.Err()}
+  if strings.HasPrefix(v.Name(),".journal-"){if e=os.Remove(filepath.Join(u.Root,v.Name()));e!=nil{return count,e};continue}
+  if strings.HasSuffix(v.Name(),".part"){
+   id:=strings.TrimSuffix(v.Name(),".part");if !scopedID.MatchString(id){return count,unavailable()};if _,e=os.Lstat(u.path(id,".json"));errors.Is(e,os.ErrNotExist){if e=os.Remove(u.path(id,".part"));e!=nil{return count,e}}else if e!=nil{return count,e};continue
+  }
   if !strings.HasSuffix(v.Name(),".json"){continue}
   id:=strings.TrimSuffix(v.Name(),".json");r,e:=u.load(id);if e!=nil{return count,e}
   if (r.View.State=="RECEIVING"||r.View.State=="INGESTING"||r.View.State=="STORED_PENDING_CONFIRM")&&now.After(r.View.ExpiresAt.Add(24*time.Hour)){
@@ -288,3 +294,23 @@ func (u *ScopedVideoUploads) ReadPrivate(ctx context.Context,id string)([]byte,e
  if _,e=u.verify(ctx,r);e!=nil{return nil,e};return b,nil
 }
 var _ api.ScopedUploads=(*ScopedVideoUploads)(nil)
+
+
+// Explicit owner retirement request. Immediate withdrawal from this private
+// delivery endpoint is distinct from physical deletion. The existing provider
+// checks canonical release; if release has not occurred the durable pending
+// record remains, and reconciliation can retry without cancelling capacity.
+func(u *ScopedVideoUploads) Retire(ctx context.Context,id string)(api.UploadView,error){
+ var zero api.UploadView
+ unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
+ r,e:=u.owned(ctx,id,"media.retire");if e!=nil{return zero,e}
+ if r.View.State=="RETIRED"{return r.View,nil}
+ if r.View.State!="STORED"&&r.View.State!="RETIRE_PENDING"&&r.View.State!="ABANDONED"{return zero,conflict()}
+ r.View.State="RETIRE_PENDING";if e=u.save(r);e!=nil{return zero,e}
+ if u.RetirementRuntime!=nil{
+  if _,e=u.RetirementRuntime.RetireMediaPlacement(ctx,u.Provider.Reader,placement(r));e==nil{
+   r.View.State="RETIRED";if e=u.save(r);e!=nil{return zero,e}
+  }
+ }
+ return r.View,nil
+}

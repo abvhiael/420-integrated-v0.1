@@ -46,6 +46,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/uploads/prepare", s.handlePrepareUpload)
 	mux.HandleFunc("POST /v1/uploads/admit", s.handleScopedUpload)
 	mux.HandleFunc("GET /v1/uploads/{id}", s.handleScopedUpload)
+	mux.HandleFunc("GET /v1/uploads/{id}/content", s.handleScopedUpload)
+	mux.HandleFunc("POST /v1/uploads/{id}/retire", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/uploads/{id}/chunk", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/uploads/{id}/finish", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/uploads/{id}/abandon", s.handleScopedUpload)

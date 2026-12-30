@@ -1,103 +1,48 @@
-name: DT-R17 PostgreSQL fixture and Go vet corrective only
+name: DT-R17 original archive transfer only
 on:
   push:
     branches: [dt-r17-security-only]
     paths: [dt-r17-security.request]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  app:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Transfer independently verified original ZIPs to exact branch
         env:
-          POSTGRES_USER: doobtube_test
-          POSTGRES_PASSWORD: doobtube_test
-          POSTGRES_DB: doobtube_test
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U doobtube_test -d doobtube_test"
-          --health-interval 5s --health-timeout 5s --health-retries 12
-    env:
-      DT_R06_TEST_ADMIN_DSN: 'postgresql://doobtube_test:doobtube_test@127.0.0.1:5432/doobtube_test?sslmode=disable'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 01c42db2578ad582e9fca019a8d8d26e7922024e
-          persist-credentials: false
-          sparse-checkout: doobtube
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Prepare exact source and isolated persistence environment
-        id: setup
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          d="$RUNNER_TEMP/dt17-app"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "01c42db2578ad582e9fca019a8d8d26e7922024e"
-          git rev-parse HEAD > "$d/source.txt"
-          python -m pip install -r doobtube/deploy/requirements-postgres.txt
-      - name: Changed application limiter and signature verification regressions
-        if: steps.setup.outcome == 'success'
-        run: |
-          set -euo pipefail
-          python -m unittest -v doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_shared_application_abuse_and_idempotency doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_database_atomic_idempotency_concurrency 2>&1 | tee "$RUNNER_TEMP/dt17-app/application.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt17-app-postgres-corrective
-          path: ${{ runner.temp }}/dt17-app
-  analysis:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 01c42db2578ad582e9fca019a8d8d26e7922024e
-          persist-credentials: false
-          sparse-checkout: |
-            doobtube
-            media
-            services/420id
-            internal
-            contracts
-            config
-            execution
-            wallet
-            search
-            notifications
-            indexer
-            compute
-            pay
-            sdk
-            go.mod
-            go.sum
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Complete previously blocked scoped Go vet
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-analysis"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "01c42db2578ad582e9fca019a8d8d26e7922024e"
-          git rev-parse HEAD > "$d/source.txt"
-          go version > "$d/go-version.txt"
-          go vet ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage 2>&1 | tee "$d/go-vet.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt17-go-vet-corrective
-          path: ${{ runner.temp }}/dt17-analysis
+          test "$GITHUB_REPOSITORY" = "abvhiael/420-integrated-v0.1"
+          test "$GITHUB_REF" = "refs/heads/dt-r17-security-only"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          rows=json.loads(pathlib.Path("qualification/doobtube-dt-r17/ARCHIVE-TRANSFER.json").read_text())
+          for row in rows:
+              n=row["artifact_id"]
+              p=pathlib.Path(f"qualification/doobtube-dt-r17/dt-r17-{n}.zip")
+              if p.exists(): raise SystemExit("Original already present")
+              with p.open("xb") as f:
+                  subprocess.run(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{n}/zip"],stdout=f,check=True)
+              b=p.read_bytes()
+              assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+              assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()==row["git_blob"]
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None and z.read("source.txt").decode().strip()==row["source"]
+              print("Verified original artifact",n,row["sha256"])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/doobtube-dt-r17/dt-r17-18269531457.zip
+          git add qualification/doobtube-dt-r17/dt-r17-18270022510.zip
+          git add qualification/doobtube-dt-r17/dt-r17-18270671228.zip
+          git add qualification/doobtube-dt-r17/dt-r17-18269349205.zip
+          git commit -m "DT-R17 retain verified original analysis and corrective archives [skip ci]"
+          git push origin HEAD:refs/heads/dt-r17-security-only

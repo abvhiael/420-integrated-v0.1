@@ -1,0 +1,38 @@
+[
+  {
+    "artifact_id": 18269531457,
+    "run_id": 52820092334,
+    "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+    "bytes": 105918,
+    "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554",
+    "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
+    "verification": "Original downloaded, SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+  },
+  {
+    "artifact_id": 18270022510,
+    "run_id": 52821899784,
+    "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+    "bytes": 72652,
+    "sha256": "85fea6316c4b08f1d757f7d6e62e3d500c27ef786f4c9499ba6af68308d81322",
+    "git_blob": "00c5fe798920666ef56010e18096277a7bcbb55e",
+    "verification": "Original downloaded; SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+  },
+  {
+    "artifact_id": 18270671228,
+    "run_id": 52822438069,
+    "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+    "bytes": 486,
+    "sha256": "8d0bf9b3ef998b50e3ada57fd4c641c7ee2e657303b61c3307a380e100250177",
+    "git_blob": "1fe5118f5cacf158d9ddc5ed337f4cc55b3eed02",
+    "result": "PASS: scoped Go vet"
+  },
+  {
+    "artifact_id": 18269349205,
+    "run_id": 52822438069,
+    "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+    "bytes": 447,
+    "sha256": "ea111eb17cee8754b9bd9304291a50ab67e63462a2319f76ef7b2e3bdf0b561b",
+    "git_blob": "c07fb3077600df27952444672251207bfc15b9b5",
+    "result": "PASS: two PostgreSQL checks"
+  }
+]

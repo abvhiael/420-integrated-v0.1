@@ -21,8 +21,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R15 | Ecosystem interoperability | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R16 | Website and browser qualification | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R17 | Security and supply chain | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R18 | Resilience and performance | NEXT — ACTIVE MILESTONE |
-| DT-R19 | Deployment reconciliation | NOT STARTED |
+| DT-R18 | Resilience and performance | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R19 | Deployment reconciliation | NEXT — ACTIVE MILESTONE |
 | DT-R20 | Final pre-testnet freeze | NOT STARTED |
 
 DOOBTUBE-12 retains real public-testnet evidence. DOOBTUBE-13 remains Genesis/production acceptance. Do not promote local or simulated evidence to live readiness.
@@ -50,3 +50,5 @@ DT-R15 integrated at `a097cade63a3ab03b37b2a6d3864579345e57658` and formally clo
 DT-R16 integrated at `96d02232c5ee3be4a94a657e06773955b9db9b88` and formally closed at repository scope. Three real browser engines, responsive layouts, keyboard/automated accessibility, bounded owner library, upload recovery, owner data export/deletion and real playback/local captions qualified; final WebKit 1.57.0 isolated owner qualification passed run `52813299691`. Fifteen verified original ZIPs retained. Canonical publisher/live captions and full manual assistive-technology certification are not claimed; live owner provisioning remains a release gate. DT-R17 is active.
 
 DT-R17 integrated in PRs #1926 and #1927, final merge `949b3a97fffd607fd9e88e64eeb53822828f8c52`, and formally closed at repository scope. All 17 original evidence archives independently verified; three browser engines, gateway origin/CSRF and account transitions, shared abuse admission, owner metadata/thumbnail handling and non-adopted webhook inventory, scoped static and supply-chain analysis qualified. Live owner materialization, egress, scanner, image SBOM, patched deployed toolchain and operational evidence remain release gates. Permanent receipt `qualification/doobtube-dt-r17-merge-receipt.json`. DT-R18 is active; implementation not yet commenced.
+
+DT-R18 integrated in PR #1929 at `5bba9540b14205fa37b3c9707006c2244870250f` and formally closed at repository scope. Five verified original archives, bounded local concurrent relay and soak scenarios, owner staging quota and logical livestream endurance/reconnect, operational telemetry and alert evaluation, isolated recovery/worker retry, compatible rollback and emergency admission suspension qualified. SLOs and resource limits documented; actual live provider capacity, monetary budget, alert delivery, enforced runtime caps, scheduled backups and public operational objectives remain DT-R19/20 release obligations. Permanent receipt `qualification/doobtube-dt-r18-merge-receipt.json`. DT-R19 is active; implementation not yet commenced.

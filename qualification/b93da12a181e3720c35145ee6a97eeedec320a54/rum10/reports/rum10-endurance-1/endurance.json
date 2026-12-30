@@ -1,0 +1,211 @@
+{
+  "buckets": {
+    "classic/2/easy": {
+      "Matches": 56,
+      "Commands": 3555,
+      "Hands": 56,
+      "Blocked": 2,
+      "Rummy": 0,
+      "MaxCommands": 146,
+      "MaxLedger": 146,
+      "MaxStateBytes": 48168,
+      "MaxDecisionMicros": 445
+    },
+    "classic/2/hard": {
+      "Matches": 56,
+      "Commands": 5193,
+      "Hands": 56,
+      "Blocked": 6,
+      "Rummy": 0,
+      "MaxCommands": 408,
+      "MaxLedger": 408,
+      "MaxStateBytes": 129125,
+      "MaxDecisionMicros": 755
+    },
+    "classic/2/medium": {
+      "Matches": 55,
+      "Commands": 2953,
+      "Hands": 57,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 160,
+      "MaxLedger": 160,
+      "MaxStateBytes": 54805,
+      "MaxDecisionMicros": 485
+    },
+    "classic/3/easy": {
+      "Matches": 55,
+      "Commands": 3898,
+      "Hands": 55,
+      "Blocked": 7,
+      "Rummy": 0,
+      "MaxCommands": 145,
+      "MaxLedger": 145,
+      "MaxStateBytes": 47691,
+      "MaxDecisionMicros": 632
+    },
+    "classic/3/hard": {
+      "Matches": 56,
+      "Commands": 3311,
+      "Hands": 56,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 115,
+      "MaxLedger": 115,
+      "MaxStateBytes": 38386,
+      "MaxDecisionMicros": 514
+    },
+    "classic/3/medium": {
+      "Matches": 55,
+      "Commands": 7625,
+      "Hands": 121,
+      "Blocked": 10,
+      "Rummy": 0,
+      "MaxCommands": 4048,
+      "MaxLedger": 4048,
+      "MaxStateBytes": 1355464,
+      "MaxDecisionMicros": 1029
+    },
+    "classic/4/easy": {
+      "Matches": 55,
+      "Commands": 4500,
+      "Hands": 59,
+      "Blocked": 17,
+      "Rummy": 0,
+      "MaxCommands": 442,
+      "MaxLedger": 442,
+      "MaxStateBytes": 145282,
+      "MaxDecisionMicros": 522
+    },
+    "classic/4/hard": {
+      "Matches": 56,
+      "Commands": 3691,
+      "Hands": 56,
+      "Blocked": 2,
+      "Rummy": 0,
+      "MaxCommands": 146,
+      "MaxLedger": 146,
+      "MaxStateBytes": 48104,
+      "MaxDecisionMicros": 607
+    },
+    "classic/4/medium": {
+      "Matches": 56,
+      "Commands": 4773,
+      "Hands": 69,
+      "Blocked": 14,
+      "Rummy": 1,
+      "MaxCommands": 970,
+      "MaxLedger": 970,
+      "MaxStateBytes": 322066,
+      "MaxDecisionMicros": 729
+    },
+    "joker/2/easy": {
+      "Matches": 56,
+      "Commands": 2753,
+      "Hands": 56,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 84,
+      "MaxLedger": 84,
+      "MaxStateBytes": 28707,
+      "MaxDecisionMicros": 744
+    },
+    "joker/2/hard": {
+      "Matches": 56,
+      "Commands": 4238,
+      "Hands": 56,
+      "Blocked": 4,
+      "Rummy": 0,
+      "MaxCommands": 409,
+      "MaxLedger": 409,
+      "MaxStateBytes": 129210,
+      "MaxDecisionMicros": 499
+    },
+    "joker/2/medium": {
+      "Matches": 55,
+      "Commands": 2576,
+      "Hands": 55,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 75,
+      "MaxLedger": 75,
+      "MaxStateBytes": 26029,
+      "MaxDecisionMicros": 448
+    },
+    "joker/3/easy": {
+      "Matches": 55,
+      "Commands": 2699,
+      "Hands": 55,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 78,
+      "MaxLedger": 78,
+      "MaxStateBytes": 26839,
+      "MaxDecisionMicros": 520
+    },
+    "joker/3/hard": {
+      "Matches": 56,
+      "Commands": 3158,
+      "Hands": 56,
+      "Blocked": 1,
+      "Rummy": 2,
+      "MaxCommands": 413,
+      "MaxLedger": 413,
+      "MaxStateBytes": 130745,
+      "MaxDecisionMicros": 670
+    },
+    "joker/3/medium": {
+      "Matches": 55,
+      "Commands": 2660,
+      "Hands": 55,
+      "Blocked": 1,
+      "Rummy": 0,
+      "MaxCommands": 135,
+      "MaxLedger": 135,
+      "MaxStateBytes": 44161,
+      "MaxDecisionMicros": 386
+    },
+    "joker/4/easy": {
+      "Matches": 55,
+      "Commands": 3314,
+      "Hands": 55,
+      "Blocked": 3,
+      "Rummy": 1,
+      "MaxCommands": 126,
+      "MaxLedger": 126,
+      "MaxStateBytes": 41949,
+      "MaxDecisionMicros": 649
+    },
+    "joker/4/hard": {
+      "Matches": 56,
+      "Commands": 3109,
+      "Hands": 56,
+      "Blocked": 0,
+      "Rummy": 0,
+      "MaxCommands": 111,
+      "MaxLedger": 111,
+      "MaxStateBytes": 37352,
+      "MaxDecisionMicros": 510
+    },
+    "joker/4/medium": {
+      "Matches": 56,
+      "Commands": 2960,
+      "Hands": 56,
+      "Blocked": 1,
+      "Rummy": 1,
+      "MaxCommands": 117,
+      "MaxLedger": 117,
+      "MaxStateBytes": 39205,
+      "MaxDecisionMicros": 499
+    }
+  },
+  "completed": 1000,
+  "elapsedMs": 198733,
+  "endSeedExclusive": 2000,
+  "engine": "Go authoritative engine and server AI",
+  "invariantFailures": 0,
+  "scoringFailures": 0,
+  "seedOffset": 42010001,
+  "shard": 1,
+  "startSeed": 1000
+}

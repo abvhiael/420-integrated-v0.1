@@ -1,0 +1,14 @@
+=== RUN   TestRUM10AuthenticatedAdversarial
+    rum10_security_integration_test.go:76: RUM10 AUTHENTICATION ROOM SEAT PRIVATE STATE MALICIOUS PAYLOAD CHAT MODERATION PASS
+--- PASS: TestRUM10AuthenticatedAdversarial (0.61s)
+=== RUN   TestRUM10ConcurrencyAndTerminal
+    rum10_security_integration_test.go:126: RUM10 COMPETING COMMANDS TERMINAL SETTLEMENT COLD PROCESS CORRUPT JOURNAL FAIL-CLOSED PASS
+--- PASS: TestRUM10ConcurrencyAndTerminal (3.79s)
+=== RUN   TestRUM10BoundedCache
+    rum10_security_integration_test.go:132: RUM10 VERIFIED CACHE BOUND PASS
+--- PASS: TestRUM10BoundedCache (0.00s)
+=== RUN   TestRUM10WireBoundary
+    rum10_wire_test.go:17: RUM10 CANONICAL WIRE PASS
+--- PASS: TestRUM10WireBoundary (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	5.445s

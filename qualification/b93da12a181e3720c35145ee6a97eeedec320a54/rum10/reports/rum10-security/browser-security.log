@@ -1,0 +1,18 @@
+=== RUN   TestRUM10BrowserXSS
+2026/12/30 02:36:35 http: TLS handshake error from 127.0.0.1:52416: remote error: tls: unknown certificate
+2026/12/30 02:36:35 http: TLS handshake error from 127.0.0.1:52440: remote error: tls: unknown certificate
+2026/12/30 02:36:35 http: TLS handshake error from 127.0.0.1:52452: remote error: tls: unknown certificate
+2026/12/30 02:36:35 http: TLS handshake error from 127.0.0.1:52462: remote error: tls: unknown certificate
+2026/12/30 02:36:35 http: TLS handshake error from 127.0.0.1:52472: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52488: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52496: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52498: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52520: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52530: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52538: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52558: remote error: tls: unknown certificate
+2026/12/30 02:36:36 http: TLS handshake error from 127.0.0.1:52568: remote error: tls: unknown certificate
+    rum10_browser_integration_test.go:29: RUM10 BROWSER STORED REFLECTED XSS AND MODERATION PASS
+--- PASS: TestRUM10BrowserXSS (5.12s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	6.161s

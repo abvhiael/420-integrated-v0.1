@@ -1,0 +1,32 @@
+{
+  "source": "b93da12a181e3720c35145ee6a97eeedec320a54",
+  "completed": 10000,
+  "coverage": {
+    "classic/2/easy": 556,
+    "classic/2/hard": 555,
+    "classic/2/medium": 556,
+    "classic/3/easy": 556,
+    "classic/3/hard": 555,
+    "classic/3/medium": 556,
+    "classic/4/easy": 556,
+    "classic/4/hard": 555,
+    "classic/4/medium": 555,
+    "joker/2/easy": 556,
+    "joker/2/hard": 555,
+    "joker/2/medium": 556,
+    "joker/3/easy": 556,
+    "joker/3/hard": 555,
+    "joker/3/medium": 556,
+    "joker/4/easy": 556,
+    "joker/4/hard": 555,
+    "joker/4/medium": 555
+  },
+  "missingShards": [],
+  "jobResults": {
+    "SECURITY_RESULT": "success",
+    "ENDURANCE_RESULT": "success",
+    "DEPENDENCY_RESULT": "success"
+  },
+  "matchesRequired": 10000,
+  "production": false
+}

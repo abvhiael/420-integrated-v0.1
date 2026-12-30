@@ -1,0 +1,226 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestRUM10Endurance
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=100 elapsed=40.701214494s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=200 elapsed=45.742123236s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=300 elapsed=3m48.998639403s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=400 elapsed=3m52.904665814s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=500 elapsed=3m59.074692234s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=600 elapsed=4m4.252245399s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=700 elapsed=4m8.434501605s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=800 elapsed=4m16.74480545s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=900 elapsed=4m20.955692749s
+    rum10_endurance_test.go:104: RUM10 shard=4 completed=1000 elapsed=4m24.922581929s
+    rum10_endurance_test.go:109: RUM10 ENDURANCE PASS {
+          "buckets": {
+            "classic/2/easy": {
+              "Matches": 55,
+              "Commands": 3205,
+              "Hands": 57,
+              "Blocked": 1,
+              "Rummy": 0,
+              "MaxCommands": 147,
+              "MaxLedger": 147,
+              "MaxStateBytes": 48223,
+              "MaxDecisionMicros": 429
+            },
+            "classic/2/hard": {
+              "Matches": 56,
+              "Commands": 4407,
+              "Hands": 56,
+              "Blocked": 4,
+              "Rummy": 0,
+              "MaxCommands": 410,
+              "MaxLedger": 410,
+              "MaxStateBytes": 129309,
+              "MaxDecisionMicros": 534
+            },
+            "classic/2/medium": {
+              "Matches": 56,
+              "Commands": 2751,
+              "Hands": 56,
+              "Blocked": 1,
+              "Rummy": 0,
+              "MaxCommands": 141,
+              "MaxLedger": 141,
+              "MaxStateBytes": 46368,
+              "MaxDecisionMicros": 598
+            },
+            "classic/3/easy": {
+              "Matches": 55,
+              "Commands": 8877,
+              "Hands": 135,
+              "Blocked": 9,
+              "Rummy": 0,
+              "MaxCommands": 5615,
+              "MaxLedger": 5615,
+              "MaxStateBytes": 1867834,
+              "MaxDecisionMicros": 892
+            },
+            "classic/3/hard": {
+              "Matches": 55,
+              "Commands": 3776,
+              "Hands": 55,
+              "Blocked": 1,
+              "Rummy": 0,
+              "MaxCommands": 401,
+              "MaxLedger": 401,
+              "MaxStateBytes": 125869,
+              "MaxDecisionMicros": 567
+            },
+            "classic/3/medium": {
+              "Matches": 56,
+              "Commands": 3657,
+              "Hands": 56,
+              "Blocked": 4,
+              "Rummy": 0,
+              "MaxCommands": 141,
+              "MaxLedger": 141,
+              "MaxStateBytes": 46411,
+              "MaxDecisionMicros": 375
+            },
+            "classic/4/easy": {
+              "Matches": 56,
+              "Commands": 6366,
+              "Hands": 90,
+              "Blocked": 20,
+              "Rummy": 0,
+              "MaxCommands": 2534,
+              "MaxLedger": 2534,
+              "MaxStateBytes": 844108,
+              "MaxDecisionMicros": 603
+            },
+            "classic/4/hard": {
+              "Matches": 55,
+              "Commands": 3897,
+              "Hands": 59,
+              "Blocked": 2,
+              "Rummy": 0,
+              "MaxCommands": 504,
+              "MaxLedger": 504,
+              "MaxStateBytes": 164938,
+              "MaxDecisionMicros": 634
+            },
+            "classic/4/medium": {
+              "Matches": 56,
+              "Commands": 3976,
+              "Hands": 56,
+              "Blocked": 9,
+              "Rummy": 0,
+              "MaxCommands": 118,
+              "MaxLedger": 118,
+              "MaxStateBytes": 39555,
+              "MaxDecisionMicros": 639
+            },
+            "joker/2/easy": {
+              "Matches": 55,
+              "Commands": 2683,
+              "Hands": 55,
+              "Blocked": 1,
+              "Rummy": 0,
+              "MaxCommands": 149,
+              "MaxLedger": 149,
+              "MaxStateBytes": 48949,
+              "MaxDecisionMicros": 601
+            },
+            "joker/2/hard": {
+              "Matches": 56,
+              "Commands": 3345,
+              "Hands": 56,
+              "Blocked": 2,
+              "Rummy": 0,
+              "MaxCommands": 406,
+              "MaxLedger": 406,
+              "MaxStateBytes": 128039,
+              "MaxDecisionMicros": 478
+            },
+            "joker/2/medium": {
+              "Matches": 56,
+              "Commands": 2528,
+              "Hands": 56,
+              "Blocked": 0,
+              "Rummy": 0,
+              "MaxCommands": 115,
+              "MaxLedger": 115,
+              "MaxStateBytes": 38593,
+              "MaxDecisionMicros": 619
+            },
+            "joker/3/easy": {
+              "Matches": 55,
+              "Commands": 3045,
+              "Hands": 55,
+              "Blocked": 1,
+              "Rummy": 0,
+              "MaxCommands": 142,
+              "MaxLedger": 142,
+              "MaxStateBytes": 46829,
+              "MaxDecisionMicros": 632
+            },
+            "joker/3/hard": {
+              "Matches": 55,
+              "Commands": 2735,
+              "Hands": 55,
+              "Blocked": 0,
+              "Rummy": 0,
+              "MaxCommands": 91,
+              "MaxLedger": 91,
+              "MaxStateBytes": 30691,
+              "MaxDecisionMicros": 540
+            },
+            "joker/3/medium": {
+              "Matches": 56,
+              "Commands": 2681,
+              "Hands": 56,
+              "Blocked": 0,
+              "Rummy": 2,
+              "MaxCommands": 116,
+              "MaxLedger": 116,
+              "MaxStateBytes": 38823,
+              "MaxDecisionMicros": 590
+            },
+            "joker/4/easy": {
+              "Matches": 56,
+              "Commands": 3443,
+              "Hands": 56,
+              "Blocked": 4,
+              "Rummy": 1,
+              "MaxCommands": 115,
+              "MaxLedger": 115,
+              "MaxStateBytes": 38441,
+              "MaxDecisionMicros": 509
+            },
+            "joker/4/hard": {
+              "Matches": 55,
+              "Commands": 3297,
+              "Hands": 55,
+              "Blocked": 0,
+              "Rummy": 1,
+              "MaxCommands": 127,
+              "MaxLedger": 127,
+              "MaxStateBytes": 42633,
+              "MaxDecisionMicros": 524
+            },
+            "joker/4/medium": {
+              "Matches": 56,
+              "Commands": 2939,
+              "Hands": 56,
+              "Blocked": 3,
+              "Rummy": 1,
+              "MaxCommands": 117,
+              "MaxLedger": 117,
+              "MaxStateBytes": 39545,
+              "MaxDecisionMicros": 490
+            }
+          },
+          "completed": 1000,
+          "elapsedMs": 264922,
+          "endSeedExclusive": 5000,
+          "engine": "Go authoritative engine and server AI",
+          "invariantFailures": 0,
+          "scoringFailures": 0,
+          "seedOffset": 42010001,
+          "shard": 4,
+          "startSeed": 4000
+        }
+--- PASS: TestRUM10Endurance (264.92s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	264.929s

@@ -6,126 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  media-processing:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 25972043cb17cbea78010841855ad1775fc80d9d
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /media/
-            /execution/storage/
-            /sdk/storage420/
-            /cmd/420media-node/
-            /indexer/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Verify exact candidate and build local codec fixture
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "25972043cb17cbea78010841855ad1775fc80d9d"
-          mkdir -p "$RUNNER_TEMP/dt-r13"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r13/source.txt"
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          build="$(mktemp -d)"
-          mkdir -p "$build/rootfs"
-          for exe in "$(command -v ffmpeg)" "$(command -v ffprobe)"; do
-            cp -L --parents "$exe" "$build/rootfs"
-            ldd "$exe" > "$build/libs"
-            if grep -F 'not found' "$build/libs"; then exit 1; fi
-            awk '{for(i=1;i<=NF;i++)if($i~/^\//){print $i;break}}' "$build/libs" | while IFS= read -r lib; do
-              cp -L --parents "$lib" "$build/rootfs"
-            done
-          done
-          mkdir -p "$build/rootfs/tmp"
-          printf '%s\n' 'FROM scratch' 'COPY rootfs /' 'ENV PATH=/usr/bin:/bin' > "$build/Dockerfile"
-          docker build --network=none --pull=false -t dt-r13-codec-fixture "$build"
-          image="$(docker image inspect --format '{{.Id}}' dt-r13-codec-fixture)"
-          printf 'DT09_CODEC_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
-          printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r13/codec-image.txt"
-          ffmpeg -version > "$RUNNER_TEMP/dt-r13/ffmpeg-version.txt"
-          rm -rf "$build"
-      - name: Qualify affected provider-backed publication lifecycle and delivery
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -v ./media/storage -run '^TestDT12OwnerLibrary$' 2>&1 | tee "$RUNNER_TEMP/dt-r13/library.log"
-          go test -race -count=1 -v ./media/api -run '^TestSecureServer(RejectsMissingSessionAndActorSubstitution|AllowsScopedUploadAndModerationAppealTrail|ScopesIdempotencyReplayToVerifiedActor)$|^TestCapabilitiesAndPaginationContract$' 2>&1 | tee "$RUNNER_TEMP/dt-r13/api.log"
-          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$/^DT09CanonicalDerivatives$/^DT10Publication$' 2>&1 | tee "$RUNNER_TEMP/dt-r13/tests.log"
-          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives/DT10Publication/DT13Moderation' "$RUNNER_TEMP/dt-r13/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r13-media-publication-recheck
-          path: ${{ runner.temp }}/dt-r13/
-          if-no-files-found: error
-          retention-days: 7
-  application:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 25972043cb17cbea78010841855ad1775fc80d9d
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /doobtube/
-            /search/
-            /cmd/420id-app-gateway/
-            /services/420id/
-            /compute/worker/
-            /media/
-            /execution/storage/
-            /sdk/
-            /indexer/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Qualify exact relay and watch client
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "25972043cb17cbea78010841855ad1775fc80d9d"
-          mkdir -p "$RUNNER_TEMP/dt-r13-application"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r13-application/source.txt"
-          python3 -m unittest -v doobtube.tests.test_dt_r13_cases 2>&1 | tee "$RUNNER_TEMP/dt-r13-application/python.log"
-          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT13ModeratorGateway$' 2>&1 | tee "$RUNNER_TEMP/dt-r13-application/gateway.log"
-          grep -F -- '--- PASS: TestDT13ModeratorGateway' "$RUNNER_TEMP/dt-r13-application/gateway.log"
-          go build -o "$RUNNER_TEMP/dt-r13-gateway" ./cmd/420id-app-gateway
-          go test -race -count=1 -v ./search/runtime -run '^TestDT13MediaVisibility$' 2>&1 | tee "$RUNNER_TEMP/dt-r13-application/search.log"
-          grep -F -- '--- PASS: TestDT13MediaVisibility' "$RUNNER_TEMP/dt-r13-application/search.log"
-          go test -count=1 -v ./search/cmd/search420 -run '^TestLoadConfig(DefaultsAndOverrides|RejectsInvalidValues)$' 2>&1 | tee "$RUNNER_TEMP/dt-r13-application/search-config.log"
-          go build -o "$RUNNER_TEMP/dt-r13-search" ./search/cmd/search420
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r13-application-recheck
-          path: ${{ runner.temp }}/dt-r13-application/
-          if-no-files-found: error
-          retention-days: 7
-
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -136,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 25972043cb17cbea78010841855ad1775fc80d9d
+          ref: 7874eddb83b8fcad79a40a30670818b924e271fe
           persist-credentials: false
           sparse-checkout: doobtube
       - uses: actions/setup-node@v4
@@ -154,7 +34,7 @@ jobs:
           DT10_BROWSER: ${{ matrix.engine }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "25972043cb17cbea78010841855ad1775fc80d9d"
+          test "$(git rev-parse HEAD)" = "7874eddb83b8fcad79a40a30670818b924e271fe"
           mkdir -p "$RUNNER_TEMP/dt-r13-browser"
           git rev-parse HEAD > "$RUNNER_TEMP/dt-r13-browser/source.txt"
           node doobtube/web/scripts/build.mjs
@@ -165,53 +45,4 @@ jobs:
           name: dt-r13-browser-${{ matrix.engine }}
           path: ${{ runner.temp }}/dt-r13-browser/
           if-no-files-found: warn
-          retention-days: 7
-
-  canonical-rights:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 25972043cb17cbea78010841855ad1775fc80d9d
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /media/
-            /contracts/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - name: Qualify actual Rights ownership and exact licence scope on isolated local chain
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "25972043cb17cbea78010841855ad1775fc80d9d"
-          mkdir -p "$RUNNER_TEMP/dt-r13-rights"
-          git rev-parse HEAD > "$RUNNER_TEMP/dt-r13-rights/source.txt"
-          anvil --silent --host 127.0.0.1 --port 8545 > "$RUNNER_TEMP/dt-r13-rights/anvil.log" 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do if cast block-number --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 1; done
-          cd contracts
-          forge create test/DT13RightsFixture.sol:DT13RightsFixture --broadcast --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --rpc-url http://127.0.0.1:8545 | tee "$RUNNER_TEMP/dt-r13-rights/deploy.log"
-          export DT13_RIGHTS_FIXTURE="$(awk '/Deployed to:/ {print $3}' "$RUNNER_TEMP/dt-r13-rights/deploy.log")"
-          test -n "$DT13_RIGHTS_FIXTURE"
-          cd ..
-          go test -race -count=1 -v ./media/authority -run '^Test(DT13AnvilRights|PublicationRequiresExactCanonicalProvenanceEffectiveRightAndHolder|ReuseRequiresExactLicenseActorScopeAndLiveRight|EthereumRightsReaderChecksSubjectRightAndExactLicenseUse)$' 2>&1 | tee "$RUNNER_TEMP/dt-r13-rights/tests.log"
-          grep -F -- '--- PASS: TestDT13AnvilRights' "$RUNNER_TEMP/dt-r13-rights/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r13-canonical-rights
-          path: ${{ runner.temp }}/dt-r13-rights/
-          if-no-files-found: error
           retention-days: 7

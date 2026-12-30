@@ -51,7 +51,9 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  if r.GameID=="mahjong"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&mjRematch);e!=nil{return empty,e}}
  caRematch:=false
  if r.GameID=="canasta"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.canasta_rematches WHERE room_id=$1)",id).Scan(&caRematch);e!=nil{return empty,e}}
- if (goRematch||mjRematch||caRematch)&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
+ ruRematch:=false
+ if r.GameID=="rummy"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.rummy_rematches WHERE room_id=$1)",id).Scan(&ruRematch);e!=nil{return empty,e}}
+ if (goRematch||mjRematch||caRematch||ruRematch)&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
  set:=func(controller string,subject,diff any)error{
   _,err:=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_room_seats SET controller=$3,subject=$4,difficulty=$5
  WHERE room_id=$1 AND seat_index=$2`,id,x.Seat,controller,subject,diff)
@@ -122,6 +124,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
     if e!=nil{return empty,e}
    }
    if mjRematch{if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches m JOIN bg_account_social.mahjong_seats h ON h.match_id=m.source_match_id AND h.subject=$2 JOIN bg_account_social.mahjong_seats p ON p.match_id=m.source_match_id AND p.subject=$3 WHERE m.room_id=$1 AND m.actor=$2)`,id,r.Host,viewer).Scan(&priorHearts);e!=nil{return empty,e};if !priorHearts{return empty,ErrForbidden}}
+   if ruRematch{if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.rummy_rematches m JOIN bg_account_social.rummy_matches old ON old.id=m.source_match_id JOIN bg_account_social.rummy_seats h ON h.match_id=m.source_match_id AND h.subject=$2 JOIN bg_account_social.rummy_seats p ON p.match_id=m.source_match_id AND p.subject=$3 WHERE m.room_id=$1 AND m.actor=$2 AND old.status='complete')`,id,r.Host,viewer).Scan(&priorHearts);e!=nil{return empty,e};if !priorHearts{return empty,ErrForbidden}}
    if caRematch{if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.canasta_rematches m JOIN bg_account_social.canasta_matches old ON old.id=m.source_match_id JOIN bg_account_social.canasta_seats h ON h.match_id=m.source_match_id AND h.subject=$2 JOIN bg_account_social.canasta_seats p ON p.match_id=m.source_match_id AND p.subject=$3 WHERE m.room_id=$1 AND m.actor=$2 AND old.phase='match')`,id,r.Host,viewer).Scan(&priorHearts);e!=nil{return empty,e};if !priorHearts{return empty,ErrForbidden}}
    if e=checkPeers(viewer,!priorHearts);e!=nil{return empty,e}
    if e=set("human",viewer,nil);e!=nil{return empty,e}
@@ -165,9 +168,9 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
   if e!=nil{return empty,e}
  default:return empty,ErrInvalid
  }
- if (mjRematch||caRematch)&&x.Action=="decline"{if _,e=tx.ExecContext(ctx,"UPDATE bg_account_social.classic_room_invites SET status='cancelled',updated_at=clock_timestamp() WHERE room_id=$1 AND status='pending'",id);e!=nil{return empty,e}}
+ if (mjRematch||caRematch||ruRematch)&&x.Action=="decline"{if _,e=tx.ExecContext(ctx,"UPDATE bg_account_social.classic_room_invites SET status='cancelled',updated_at=clock_timestamp() WHERE room_id=$1 AND status='pending'",id);e!=nil{return empty,e}}
  status:="open"
- if x.Action=="cancel-room"||(goRematch||mjRematch||caRematch)&&x.Action=="decline"{status="cancelled"}else{
+ if x.Action=="cancel-room"||(goRematch||mjRematch||caRematch||ruRematch)&&x.Action=="decline"{status="cancelled"}else{
   var ready int
   e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.classic_room_seats
  WHERE room_id=$1 AND controller IN ('human','bot')`,id).Scan(&ready)

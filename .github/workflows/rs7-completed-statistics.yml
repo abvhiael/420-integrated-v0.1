@@ -11,11 +11,14 @@ on:
 permissions:
   contents: read
 jobs:
+  rum08-scope:
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08:'))) }}
+    uses: ./.github/workflows/rum08-closeout-scope.yml
   rum07-scope:
-    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08:'))) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:')))) }}
     uses: ./.github/workflows/rum07-closeout-scope.yml
   completed-statistics:
-    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && success()) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08:'))) && (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && success())) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     services:

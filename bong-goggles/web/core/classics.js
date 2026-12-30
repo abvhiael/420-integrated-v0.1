@@ -1,4 +1,4 @@
-import {RUMMY_LOCAL_ENABLED} from './rummy-release.js';
+import {RUMMY_LOCAL_ENABLED,RUMMY_ONLINE_ENABLED} from './rummy-release.js';
 import {TB_LOCAL_ENABLED,TB_LOCAL_ONLY} from './tarabish-release.js';
 const item=(id,title,players,status='planned',description='')=>Object.freeze({id,title,players,status,description});
 export const CLASSIC_COLLECTIONS=Object.freeze([
@@ -19,7 +19,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('mahjong','Four-Player Mahjong','4','playable','Three computer opponents (Easy, Medium, Hard) or four human seats; no wallet or account required.'),
   item('spades','Spades','4','playable','Play against three computer opponents (Easy, Medium, Hard). Wallet-free local matches are automatically saved.'),
   item('canasta','Canasta','2–4','local','Classic Canasta for two, three or four local seats; computer opponents, saved matches, no account or wallet.'),
-  item('rummy','Rummy','2–4',RUMMY_LOCAL_ENABLED?'local':'planned',RUMMY_LOCAL_ENABLED?'Classic and Joker Rummy for two to four players, computer opponents, saved matches; no account or wallet. Online multiplayer deferred.':''),
+  item('rummy','Rummy','2–4',RUMMY_LOCAL_ENABLED?'local':'planned',RUMMY_LOCAL_ENABLED?('Classic and Joker Rummy for two to four players, computer opponents, saved matches; no wallet.'+(RUMMY_ONLINE_ENABLED?' Authenticated online tables (420ID) available.':' Online multiplayer deferred.')):''),
   item('baccarat','Baccarat','2–8','planned','Traditional baccarat card comparison; zero-wager play.'),
   item('parcheesi','Parcheesi','2–4','planned','Race pawns around the board and return them home.'),
   item('battleship','Battleship','2','planned','Hidden fleets, grid coordinates and tactical deduction.'),

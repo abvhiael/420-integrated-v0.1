@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.10 native integrity passed; final visual and static interaction acceptance pending. No runtime binding."
+        "GFX-05.10 qualified; integration receipt pending. Remaining 168 additional expressive combinations across four characters. No runtime binding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1666,7 +1666,7 @@
         {
           "id": "GFX-05.10",
           "title": "Prairie Dawn — 42 additional standard poses",
-          "status": "in-progress",
+          "status": "qualified-pending-integration",
           "predecessor": "GFX-05.09",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1682,22 +1682,23 @@
           "evidenceRefs": [
             "qualification/abl-gfx05-10/upload-reconciliation.json",
             "qualification/abl-gfx05-10/final-native-qualification.json",
+            "qualification/abl-gfx05-10/final-anchor-calibration.json",
+            "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
             "qualification/abl-gfx05-10/independent-readback.json"
           ],
-          "openIssues": [
-            "Seven Vegetative Growth originals have incorrect flattened tails; local corrective sheet generated, replacement bytes not yet transferred.",
-            "Flowering originals have premature silver hair and baked guitar/rock.",
-            "Germination and Taking Root working poses have baked guitar; wardrobe variants and affectionate pose review pending.",
-            "Ripening affectionate self-embrace lacks open arms.",
-            "Harvest working/relaxing/affectionate have baked accessories; wardrobe differs.",
-            "Final matched facial/torso scale and contact/interaction anchors remain pending."
-          ],
+          "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json",
           "nativeArtworkQualified": true,
-          "artScaleQualified": false,
-          "interactionAnchorsQualifiedArtOnly": false,
-          "qualifiedSourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-          "pullRequest": 1932
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "qualifiedSourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+          "pullRequest": 1932,
+          "acceptedProjectionExceptions": 22,
+          "visualVariations": [
+            "Seven Vegetative Growth flattened-tail discrepancies corrected using localized matching Prairie Dawn furry-tail source composites; existing bodies and costumes retained.",
+            "Age/wardrobe variation, baked musical/gardening/seating accessories, decorative marks and closed-arm affectionate poses retained as static-art candidate variants only; no modular prop, paired-scene or runtime interaction eligibility.",
+            "Approximate visible facial, torso, hand and contact proxies; projection exceptions accepted for static layout only."
+          ]
         }
       ]
     },

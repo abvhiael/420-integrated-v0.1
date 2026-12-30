@@ -1,623 +1,400 @@
 {
   "milestone": "GFX-05.10",
-  "status": "pass-native-readback; visual acceptance pending",
-  "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-  "qualificationRun": 52846813190,
-  "originalEdgeDefectsCorrected": 21,
-  "normalizedExpressive": 42,
+  "status": "pass",
+  "qualifiedSourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+  "priorNativeRun": 52846813190,
+  "finalAffectedRun": 52852403314,
+  "verifiedAssets": 55,
+  "calibrationBlobMatches": 42,
+  "correctedSpeciesTails": 7,
   "exactMasterCells": 48,
-  "readbackCount": 55,
-  "allMatched": true,
+  "reviewCells": 48,
   "entries": [
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-celebrating.png",
-      "sha256": "272c08d965a7cba5390a5bbb163a01159875bdfdaa75f1bce9022423e8a7d4a7",
       "gitBlob": "1d433becb708b0747cbcdf895b304101b1bdb3f7",
+      "sha256": "272c08d965a7cba5390a5bbb163a01159875bdfdaa75f1bce9022423e8a7d4a7",
       "bytes": 2033382,
-      "dimensions": [
-        850,
-        1408
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-disappointed.png",
-      "sha256": "e983100b78a42f1847503c5e67d524647da4130a9fda9f9919d66e8ee720f693",
       "gitBlob": "56390fe51a6456c159b73cde989e1d64221b253f",
+      "sha256": "e983100b78a42f1847503c5e67d524647da4130a9fda9f9919d66e8ee720f693",
       "bytes": 1789751,
-      "dimensions": [
-        724,
-        1436
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-working.png",
-      "sha256": "da4de899130f5a9fa74aec82be318f0f3c7918f207a9c2956326d60c74326729",
       "gitBlob": "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
+      "sha256": "da4de899130f5a9fa74aec82be318f0f3c7918f207a9c2956326d60c74326729",
       "bytes": 1952271,
-      "dimensions": [
-        978,
-        1403
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-relaxing.png",
-      "sha256": "0c05401c68dc2568b1ff2157e8b5928161f80611d1a1c3f04a97ef3204b63048",
       "gitBlob": "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
+      "sha256": "0c05401c68dc2568b1ff2157e8b5928161f80611d1a1c3f04a97ef3204b63048",
       "bytes": 1949640,
-      "dimensions": [
-        1167,
-        1089
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-surprised.png",
-      "sha256": "d289a1a1e88eb7b72e48e9910903e15468cb45af33c1fdaf9ccc5f109fb095e5",
       "gitBlob": "73266519f5bed0d046bc9847fcc175993acf4070",
+      "sha256": "d289a1a1e88eb7b72e48e9910903e15468cb45af33c1fdaf9ccc5f109fb095e5",
       "bytes": 2058998,
-      "dimensions": [
-        903,
-        1415
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-contemplating.png",
-      "sha256": "5e744aaf0ff02056de50de1d2c9facddf7ce6e7544e78071c3ce90d7632722f0",
       "gitBlob": "f0ac95d44b90590848be60c8778f4920e5d011dd",
+      "sha256": "5e744aaf0ff02056de50de1d2c9facddf7ce6e7544e78071c3ce90d7632722f0",
       "bytes": 1791205,
-      "dimensions": [
-        672,
-        1421
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-affectionate.png",
-      "sha256": "b555ee86d2e42f8082873fd12f3e4bc3215fdc7c4ffe97742f8f6ae790644936",
       "gitBlob": "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
+      "sha256": "b555ee86d2e42f8082873fd12f3e4bc3215fdc7c4ffe97742f8f6ae790644936",
       "bytes": 1764028,
-      "dimensions": [
-        689,
-        1440
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-neutral.png",
-      "sha256": "7df6ff08fa0a19ac923018546dfd4bb81afff3a9c8355bdc0f60c383935204ad",
       "gitBlob": "5f3d09ef215226579dd18e14cd0e3ed6bbc6503c",
+      "sha256": "7df6ff08fa0a19ac923018546dfd4bb81afff3a9c8355bdc0f60c383935204ad",
       "bytes": 188010,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-celebrating.png",
-      "sha256": "6ba883beb49a6371b2d74c280135a9a473f50124ae6122858233592540221e3f",
       "gitBlob": "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
+      "sha256": "6ba883beb49a6371b2d74c280135a9a473f50124ae6122858233592540221e3f",
       "bytes": 302904,
-      "dimensions": [
-        373,
-        474
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-disappointed.png",
-      "sha256": "5e424f53cb71f45d01e918db5702f13b568cb23684eb120bf2715e48262213b1",
       "gitBlob": "21122de1c42db39ea3f87165dda0340f2015d3f7",
+      "sha256": "5e424f53cb71f45d01e918db5702f13b568cb23684eb120bf2715e48262213b1",
       "bytes": 245252,
-      "dimensions": [
-        308,
-        466
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-working.png",
-      "sha256": "9890d37fc5e256af4f505215cece54171c2f1cdf8f9ea50fe2a57d264f0f6655",
       "gitBlob": "053a15971887f32ac56a2e13de9469fc812bfccc",
+      "sha256": "9890d37fc5e256af4f505215cece54171c2f1cdf8f9ea50fe2a57d264f0f6655",
       "bytes": 306738,
-      "dimensions": [
-        420,
-        476
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-relaxing.png",
-      "sha256": "9d63176509dc3388f072c0bae98d01cb4b588b82e3a29b2ce233ceabf98ecba0",
       "gitBlob": "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
+      "sha256": "9d63176509dc3388f072c0bae98d01cb4b588b82e3a29b2ce233ceabf98ecba0",
       "bytes": 334650,
-      "dimensions": [
-        489,
-        433
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-surprised.png",
-      "sha256": "e53fab4d8e2bcf6411884832ca46f914bc91201d67e58656f111049566c6d04a",
       "gitBlob": "f592e3482cb5b78a0eda642f71fc3c663d91301b",
+      "sha256": "e53fab4d8e2bcf6411884832ca46f914bc91201d67e58656f111049566c6d04a",
       "bytes": 311637,
-      "dimensions": [
-        342,
-        478
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-contemplating.png",
-      "sha256": "a9cd1e7e04782a4c7836f01a61f7277f96d6deceec30ab447b0852736b704aae",
       "gitBlob": "8db54f1349344edd3e5326c87772c7961f2a0b8f",
+      "sha256": "a9cd1e7e04782a4c7836f01a61f7277f96d6deceec30ab447b0852736b704aae",
       "bytes": 270267,
-      "dimensions": [
-        306,
-        476
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-affectionate.png",
-      "sha256": "3fc8744acd39c18ef8384e211d0c1e6e5888d90b1dab1128ca94c75c8ed0f457",
       "gitBlob": "ee96eb62df88404da9b1e506fb0e76ca67393d36",
+      "sha256": "3fc8744acd39c18ef8384e211d0c1e6e5888d90b1dab1128ca94c75c8ed0f457",
       "bytes": 305020,
-      "dimensions": [
-        348,
-        473
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-neutral.png",
-      "sha256": "5d0dc12e5e9396d51829f7d9eaafb5decef425652aa6588b5035defb8fd11d55",
       "gitBlob": "73646469320b5da7e16fd86b792b657bd52b746f",
+      "sha256": "5d0dc12e5e9396d51829f7d9eaafb5decef425652aa6588b5035defb8fd11d55",
       "bytes": 250585,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
-      "sha256": "6cae9de9b11cdfe8f3e2055d813b0689db315199b8dc41a490fe62fffac858b1",
-      "gitBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
-      "bytes": 2073597,
-      "dimensions": [
-        872,
-        1422
-      ],
-      "matched": true
+      "gitBlob": "20accb046b3f03d99f3e831828f18caafaf16696",
+      "sha256": "25b89e6f38df9b179b34a064668642a018627f247d18eaed2a5b29188fb322d9",
+      "bytes": 2083115,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-disappointed.png",
-      "sha256": "ea6612e81e441f19e5b33ba24b4a0c21adf89072ff4c204a4b5a5b05801e4999",
-      "gitBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
-      "bytes": 1786779,
-      "dimensions": [
-        778,
-        1407
-      ],
-      "matched": true
+      "gitBlob": "47c2b6f9823e60f414695e8e749064047fcc9750",
+      "sha256": "929a535c16b3b6c9d45db99c3b36fd56c2025e47315efe46f7396c327a230674",
+      "bytes": 1775182,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-working.png",
-      "sha256": "e9bac86cb1623acdb27b9b4530fb6d235f55e7d510a0b7725c7de37785f4b993",
-      "gitBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
-      "bytes": 2078868,
-      "dimensions": [
-        1060,
-        1442
-      ],
-      "matched": true
+      "gitBlob": "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
+      "sha256": "ea304544c0b393340f57b1775cf1d1d536a93c072eca5ecdcab308739f67c024",
+      "bytes": 2073160,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-relaxing.png",
-      "sha256": "f9fd88f3590ec52a30bbc6868341dc7652149897fc945cbcf71c8fd816feeb0c",
-      "gitBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
-      "bytes": 1798757,
-      "dimensions": [
-        1036,
-        1050
-      ],
-      "matched": true
+      "gitBlob": "d38552fb043b1d50924334f70131353021a5d2c4",
+      "sha256": "fa313d48132094e3d24872015a4ea71b270416eeda10c5b848215cc8c516a8bf",
+      "bytes": 1805062,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-surprised.png",
-      "sha256": "ebbda7f94ae474afe17e5706a7125e37956de30b2ecff644f0799f1ba218faca",
-      "gitBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
-      "bytes": 2260884,
-      "dimensions": [
-        920,
-        1418
-      ],
-      "matched": true
+      "gitBlob": "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
+      "sha256": "dba47e6f6ef83f04d47b7d4dd6c25cc543064b18b61e9316d00849ac13824315",
+      "bytes": 2246016,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-contemplating.png",
-      "sha256": "51365c608e893d0532e069d9572638b1316ea2fc9d240083ee275c17e3f61d11",
-      "gitBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
-      "bytes": 2070828,
-      "dimensions": [
-        752,
-        1439
-      ],
-      "matched": true
+      "gitBlob": "95a30d7788533b88066b91bf733fbbd417b62fa8",
+      "sha256": "0238f2f356ec54867b07600eb5ed9da2ef32b4e3c8f85a6691f90ea9ee2a3f27",
+      "bytes": 2054475,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-affectionate.png",
-      "sha256": "e5171883eab33d58f6a469616acc263776b20fd6c7ddd3278d0c95541eee9be9",
-      "gitBlob": "cb18f1be082983532135623826f2e33045893308",
-      "bytes": 1850786,
-      "dimensions": [
-        697,
-        1440
-      ],
-      "matched": true
+      "gitBlob": "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
+      "sha256": "834375459acc759673d4c60319a9d9ee6df3e30698670f5b0613e640e82f9d4b",
+      "bytes": 1851664,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-neutral.png",
-      "sha256": "9c5343709e78e5936ebbc29c10c49d066b5c440365eb6e5c83bfb946a1971a65",
       "gitBlob": "ea88bb87a267e3c9bcccaf80cf500510ef876a5c",
+      "sha256": "9c5343709e78e5936ebbc29c10c49d066b5c440365eb6e5c83bfb946a1971a65",
       "bytes": 276054,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-celebrating.png",
-      "sha256": "69fbe4ef58fd44498c77e3b85fd296be8e112f9dc831990c7449b2a1a1488b6c",
       "gitBlob": "e072edae8d66ebdc5c29dfaf33996664c168a25c",
+      "sha256": "69fbe4ef58fd44498c77e3b85fd296be8e112f9dc831990c7449b2a1a1488b6c",
       "bytes": 403212,
-      "dimensions": [
-        443,
-        532
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-disappointed.png",
-      "sha256": "915f295fdb4d0e750eb2fce459a2f5a6e04a546fc157e90386da7e0e7416693c",
       "gitBlob": "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
+      "sha256": "915f295fdb4d0e750eb2fce459a2f5a6e04a546fc157e90386da7e0e7416693c",
       "bytes": 320524,
-      "dimensions": [
-        337,
-        512
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-working.png",
-      "sha256": "4e666cf6831a0f8dfe809ad8c654e5b87e47737f1c41d7b32283e3801a0659be",
       "gitBlob": "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
+      "sha256": "4e666cf6831a0f8dfe809ad8c654e5b87e47737f1c41d7b32283e3801a0659be",
       "bytes": 391687,
-      "dimensions": [
-        452,
-        487
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-relaxing.png",
-      "sha256": "ed11da55718eab49062751f3482699d35c4bd125e196d7934a1806a568860705",
       "gitBlob": "225ffd4c1617a58ff14269a21811cccc13b61acc",
+      "sha256": "ed11da55718eab49062751f3482699d35c4bd125e196d7934a1806a568860705",
       "bytes": 409068,
-      "dimensions": [
-        466,
-        503
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-surprised.png",
-      "sha256": "8cd334f878bc474b89f41aca3211a0d9339575d23f9df9e6d0f1d9eb4a97db98",
       "gitBlob": "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
+      "sha256": "8cd334f878bc474b89f41aca3211a0d9339575d23f9df9e6d0f1d9eb4a97db98",
       "bytes": 373137,
-      "dimensions": [
-        382,
-        544
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-contemplating.png",
-      "sha256": "766056553c5b730eb7c48c37f14244b4495eb06f8be464ddd5651b67b4be541c",
       "gitBlob": "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
+      "sha256": "766056553c5b730eb7c48c37f14244b4495eb06f8be464ddd5651b67b4be541c",
       "bytes": 361672,
-      "dimensions": [
-        366,
-        548
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-affectionate.png",
-      "sha256": "d72fb7649b21a8410cae6591aedce962857bc82604606dfd3abdccc7d2e797b7",
       "gitBlob": "bf8610ffbcc07849667ede975fa5a619e5936635",
+      "sha256": "d72fb7649b21a8410cae6591aedce962857bc82604606dfd3abdccc7d2e797b7",
       "bytes": 378209,
-      "dimensions": [
-        380,
-        544
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-neutral.png",
-      "sha256": "c2ebde36c5bc2b631d5f660d12ee469449c180cd340c8984df0a4113da896de0",
       "gitBlob": "a88c1b8c34cdd304fdf151b2817360ce7e6ad4d6",
+      "sha256": "c2ebde36c5bc2b631d5f660d12ee469449c180cd340c8984df0a4113da896de0",
       "bytes": 226286,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
-      "sha256": "5b740d3db665a27e51cd91028563bb032cd7443b1667ad68a24a5932ddd62eaf",
       "gitBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+      "sha256": "5b740d3db665a27e51cd91028563bb032cd7443b1667ad68a24a5932ddd62eaf",
       "bytes": 2305622,
-      "dimensions": [
-        902,
-        1430
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-disappointed.png",
-      "sha256": "243b759f6e5d53be2450d1126b06fcd453f88ef56e9fdbc14f0ed219fcd5be15",
       "gitBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+      "sha256": "243b759f6e5d53be2450d1126b06fcd453f88ef56e9fdbc14f0ed219fcd5be15",
       "bytes": 1933139,
-      "dimensions": [
-        776,
-        1446
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-working.png",
-      "sha256": "58aca2c9bb5c592a1d049a4e705e292f966fb381825f038b911aae3d7a52e5ca",
       "gitBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+      "sha256": "58aca2c9bb5c592a1d049a4e705e292f966fb381825f038b911aae3d7a52e5ca",
       "bytes": 2295798,
-      "dimensions": [
-        1025,
-        1443
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-relaxing.png",
-      "sha256": "3cbe798f0765e0eefab01d3031013b3f90709822538eb0dab86d70ecad7a4ced",
       "gitBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+      "sha256": "3cbe798f0765e0eefab01d3031013b3f90709822538eb0dab86d70ecad7a4ced",
       "bytes": 1976335,
-      "dimensions": [
-        1071,
-        1132
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-surprised.png",
-      "sha256": "39255bbfd5747c932048106b354989dc9ae37a5b494e982a34e8755761ab6dcd",
       "gitBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+      "sha256": "39255bbfd5747c932048106b354989dc9ae37a5b494e982a34e8755761ab6dcd",
       "bytes": 2174976,
-      "dimensions": [
-        854,
-        1451
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-contemplating.png",
-      "sha256": "677fe9c04cb736489e99a142fcb4e0c63469b4db7ee2d6304b8acbfed1fa723d",
       "gitBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
+      "sha256": "677fe9c04cb736489e99a142fcb4e0c63469b4db7ee2d6304b8acbfed1fa723d",
       "bytes": 1796801,
-      "dimensions": [
-        740,
-        1334
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-affectionate.png",
-      "sha256": "8f3f4a3a4a2e1a2e31c1885a86622a86c4e9d12fe636d62f9186be04dfe1f4de",
       "gitBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+      "sha256": "8f3f4a3a4a2e1a2e31c1885a86622a86c4e9d12fe636d62f9186be04dfe1f4de",
       "bytes": 1963918,
-      "dimensions": [
-        744,
-        1440
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-neutral.png",
-      "sha256": "8d972baa2e5ba67c3316aa385198e86cc3802431c9d4fa453f9cb5c9ed6ebb47",
       "gitBlob": "5ecb9b5b882f54e25e10ff77475b8863aa715363",
+      "sha256": "8d972baa2e5ba67c3316aa385198e86cc3802431c9d4fa453f9cb5c9ed6ebb47",
       "bytes": 245945,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-celebrating.png",
-      "sha256": "e5e4e0c75851e92f87c3a5988667c8d24a8c932d94c8751bed667da044e9f188",
       "gitBlob": "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
+      "sha256": "e5e4e0c75851e92f87c3a5988667c8d24a8c932d94c8751bed667da044e9f188",
       "bytes": 468131,
-      "dimensions": [
-        455,
-        541
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-disappointed.png",
-      "sha256": "8b046913efdf8862c4674415425765937e3b59eab122f9a620ed6410b7ad2abb",
       "gitBlob": "409544c8a51070684985f08822420f1b9b797416",
+      "sha256": "8b046913efdf8862c4674415425765937e3b59eab122f9a620ed6410b7ad2abb",
       "bytes": 354234,
-      "dimensions": [
-        346,
-        532
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-working.png",
-      "sha256": "23ddf9fcb6fa27e0baf731840679e463498c5a062b3989c2f1bf297f7d523105",
       "gitBlob": "7dc48cb0e60886c952a7475277822f7af5f83ce1",
+      "sha256": "23ddf9fcb6fa27e0baf731840679e463498c5a062b3989c2f1bf297f7d523105",
       "bytes": 500940,
-      "dimensions": [
-        504,
-        524
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-relaxing.png",
-      "sha256": "d2fe761fd4b493e6ec111fc7e5b652cf67b43daccd05222f15b99063c1d6223c",
       "gitBlob": "809e10600b60b9f66cc7dbd742c9857a94c15d21",
+      "sha256": "d2fe761fd4b493e6ec111fc7e5b652cf67b43daccd05222f15b99063c1d6223c",
       "bytes": 456782,
-      "dimensions": [
-        474,
-        527
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-surprised.png",
-      "sha256": "caa9b642fac819d187946bf841a15c9c5ffedb6feb0b0b30005bd1253772656e",
       "gitBlob": "ce4828b742135d71d944dd9a0c8442736c0d2389",
+      "sha256": "caa9b642fac819d187946bf841a15c9c5ffedb6feb0b0b30005bd1253772656e",
       "bytes": 403772,
-      "dimensions": [
-        396,
-        539
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-contemplating.png",
-      "sha256": "ba630608f5d01b9bd31fb865a7c0e368885f18ab62d428622f5f7677ed6341dc",
       "gitBlob": "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
+      "sha256": "ba630608f5d01b9bd31fb865a7c0e368885f18ab62d428622f5f7677ed6341dc",
       "bytes": 394558,
-      "dimensions": [
-        388,
-        541
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-affectionate.png",
-      "sha256": "8f38e0d25482fad19beda97c2aced53377d52eedfb2515f206fda489ea994724",
       "gitBlob": "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
+      "sha256": "8f38e0d25482fad19beda97c2aced53377d52eedfb2515f206fda489ea994724",
       "bytes": 454296,
-      "dimensions": [
-        420,
-        546
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-neutral.png",
-      "sha256": "9d6dcc14b8f8ff7a374d5900446b33516407da658fee61eb58c0ee9949549022",
       "gitBlob": "8d317d85461d2d873db1431b56a86f3e2d686243",
+      "sha256": "9d6dcc14b8f8ff7a374d5900446b33516407da658fee61eb58c0ee9949549022",
       "bytes": 267148,
-      "dimensions": [
-        432,
-        576
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-germination-poses.png",
-      "sha256": "8ca6dccaa79fde3386adc071afddb71e99ade69d769a91b80fc209f7f9be7fa3",
       "gitBlob": "314de4d8596f02a9fbd46160da4ab8c29b3eb849",
+      "sha256": "8ca6dccaa79fde3386adc071afddb71e99ade69d769a91b80fc209f7f9be7fa3",
       "bytes": 13662188,
-      "dimensions": [
-        4668,
-        2880
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-taking-root-poses.png",
-      "sha256": "31c0c9ba92e3e0f0943d9bc0aa608321ef433240a73def1c93bfc25ddc8a8dc8",
       "gitBlob": "39bcaddb52236c2451eb09c33a7137b7dc609ef6",
+      "sha256": "31c0c9ba92e3e0f0943d9bc0aa608321ef433240a73def1c93bfc25ddc8a8dc8",
       "bytes": 2334817,
-      "dimensions": [
-        1956,
-        1152
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-vegetative-growth-poses.png",
-      "sha256": "af3175de0955ae1677d684b328d45e602ede295a58a82ffc9fa8e7ab306d3635",
-      "gitBlob": "69cd9b5cf120b6e8f10abe11bfe805481f667f4d",
-      "bytes": 14303626,
-      "dimensions": [
-        4240,
-        2884
-      ],
-      "matched": true
+      "gitBlob": "02cec9d3d49c3ce15851f5d04c86ce19834b329b",
+      "sha256": "5f16d19fc180f1f77a78a0cd23e97af57315991d95f28ccf749267b88bf9e32b",
+      "bytes": 14270018,
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-flowering-poses.png",
-      "sha256": "ac89e60d6341757180b2aed12a2b2f5a59f399cd1a1878b017d3256444122abd",
       "gitBlob": "521bb34f2d04df3567d26c0edaffbbbb35b66d32",
+      "sha256": "ac89e60d6341757180b2aed12a2b2f5a59f399cd1a1878b017d3256444122abd",
       "bytes": 2868930,
-      "dimensions": [
-        1864,
-        1152
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-ripening-poses.png",
-      "sha256": "06d58638eb5f608f379aab54d66583dbe2d8032715593ec41c1551619c36e81b",
       "gitBlob": "70237044e1ff5317f380e139aa25d1eff998f57f",
+      "sha256": "06d58638eb5f608f379aab54d66583dbe2d8032715593ec41c1551619c36e81b",
       "bytes": 14805730,
-      "dimensions": [
-        4284,
-        2902
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-harvest-poses.png",
-      "sha256": "e10b7f7918b3f861f65c8745bbd64c3aeed3a6ee6475fc7da56866af7925e632",
       "gitBlob": "1413990ca3a646e60a53f9d7cb0ef362e29f7ae7",
+      "sha256": "e10b7f7918b3f861f65c8745bbd64c3aeed3a6ee6475fc7da56866af7925e632",
       "bytes": 3307675,
-      "dimensions": [
-        2016,
-        1152
-      ],
-      "matched": true
+      "verified": true
     },
     {
       "path": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
-      "sha256": "1a9ebbf6308e146d9725318c87f60145cc66f5d94c15caf3bab9bad67c4e2544",
-      "gitBlob": "b86b48ecbeae9fbf867d7b58ba53f276bca4b94a",
-      "bytes": 9435364,
-      "dimensions": [
-        2975,
-        2588
-      ],
-      "matched": true
+      "gitBlob": "ea5a1e89eb50d89f68008cb77af9db44d1ec751b",
+      "sha256": "98c39ef592816c3a388c7cce04a72275c82ab1c1e44811bec10ec133ab2b80b3",
+      "bytes": 9438796,
+      "verified": true
     }
   ],
-  "limitations": [
-    "Technical corrections only. Visual holds and anatomical/interaction acceptance are not waived.",
-    "Ground proxies are silhouette measurements, not qualified anatomical landmarks.",
-    "No runtime activation."
-  ]
+  "runtimeEligibility": false
 }

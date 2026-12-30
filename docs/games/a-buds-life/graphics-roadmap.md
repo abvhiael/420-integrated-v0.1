@@ -1,6 +1,6 @@
 # A Bud's Life — Canonical graphics roadmap
 **Programme:** ABL-GFX · **Deliverable:** GFX-01-D13 · **House style:** Little Critters Underground  
-**Revision:** 2.9 — GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 Racket Raccoon closed; GFX-05.04 Marigold Marten closed; GFX-05.05 Catastrophe Jack closed; GFX-05.06 Prickly Pete closed; GFX-05.07 Skunky Brewster closed; GFX-05.08 Possum Malone closed; GFX-05.09 Fox Mulderp closed; GFX-05.10 Prairie Dawn native integrity passed; visual and interaction acceptance pending.  
+**Revision:** 2.9 — GFX-01–04 closed; GFX-05.01–02 closed; GFX-05.03 Racket Raccoon closed; GFX-05.04 Marigold Marten closed; GFX-05.05 Catastrophe Jack closed; GFX-05.06 Prickly Pete closed; GFX-05.07 Skunky Brewster closed; GFX-05.08 Possum Malone closed; GFX-05.09 Fox Mulderp closed; GFX-05.10 Prairie Dawn qualified; integration pending.  
 **Scope:** Graphics production, content/visual design and isolated artwork qualification only. No gameplay implementation, runtime activation, unrelated application changes or automatic deployment.
 
 ## 1. Authority and sequencing
@@ -139,6 +139,7 @@ D14 establishes the acceptance register; subsequent milestones update both regis
 
 All 14 foundational deliverables are accepted for their defined scope. Global documentation publication is not a graphics production gate; the 45 unrelated warnings remain open outside this milestone. No gameplay or live A Bud's Life publication is authorized. Existing downstream qualification requirements remain in force.
 
-### GFX-05.10 interim native artwork qualification
 
-PR #1932 contains 42 normalized expressive sprites, six unchanged canonical neutral references, six exact-source masters and a 48-pose review. Native artwork qualification run 52846813190 passed; independent metadata readback matched 55/55 assets. Visual identity and anatomical/interaction acceptance remain open. No runtime activation or milestone closure is asserted.
+### GFX-05.10 final static-art qualification
+
+Seven Vegetative Growth furry-tail corrections, 42 expressive native candidates, six unchanged canonical neutrals, six exact-source master sheets, 48-pose review and 42 approximate static-art scale and contact registrations qualified. Affected-only run 52852403314 passed; 55/55 exact asset metadata readback and 42/42 calibration blob matches. Minor artistic variations retained as static artwork only; no runtime activation. PR #1932 awaits integration.

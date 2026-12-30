@@ -78,12 +78,13 @@
     "gfx05FoxStatus": "closed",
     "gfx05FoxMergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
     "gfx05FoxClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json",
-    "gfx05PrairieSourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+    "gfx05PrairieSourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
     "gfx05PrairieQualification": "qualification/abl-gfx05-10/final-native-qualification.json",
     "gfx05PrairieReconciliation": "qualification/abl-gfx05-10/upload-reconciliation.json",
     "gfx05PrairieConsolidatedReview": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
     "gfx05PrairieIndependentReadback": "qualification/abl-gfx05-10/independent-readback.json",
-    "gfx05PrairieStatus": "Native integrity passed; visual and anatomical acceptance pending."
+    "gfx05PrairieStatus": "Static native artwork, localized species correction and approximate layout registration qualified; integration pending.",
+    "gfx05PrairieCalibration": "qualification/abl-gfx05-10/final-anchor-calibration.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -48381,8 +48382,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 850,
       "height": 1408,
       "format": "PNG",
@@ -48394,7 +48395,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "1d433becb708b0747cbcdf895b304101b1bdb3f7",
         "origin": "Normalized exact uploaded source"
       },
@@ -48428,9 +48429,86 @@
           367,
           1388
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              422,
+              206
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              531,
+              233
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              282,
+              487
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              536,
+              774
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              103,
+              233
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              763,
+              206
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              217,
+              1343
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              709,
+              1338
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              367,
+              1388
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005859583513781136
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-disappointed",
@@ -48439,8 +48517,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 724,
       "height": 1436,
       "format": "PNG",
@@ -48452,7 +48530,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "56390fe51a6456c159b73cde989e1d64221b253f",
         "origin": "Normalized exact uploaded source"
       },
@@ -48486,9 +48564,86 @@
           287,
           1417
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              492,
+              353
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              613,
+              425
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              287,
+              552
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              437,
+              790
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              287,
+              950
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              514,
+              955
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              199,
+              1370
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              508,
+              1370
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              287,
+              1417
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0004673235786084969
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-working",
@@ -48497,8 +48652,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 978,
       "height": 1403,
       "format": "PNG",
@@ -48510,7 +48665,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
         "origin": "Normalized exact uploaded source"
       },
@@ -48544,9 +48699,86 @@
           330,
           1384
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              405,
+              189
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              524,
+              243
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              276,
+              480
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              562,
+              772
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              384,
+              718
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              767,
+              572
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              265,
+              1344
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              584,
+              1333
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              330,
+              1384
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005035220601751254
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-relaxing",
@@ -48555,8 +48787,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 1167,
       "height": 1089,
       "format": "PNG",
@@ -48568,7 +48800,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
         "origin": "Normalized exact uploaded source"
       },
@@ -48597,14 +48829,91 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          677,
-          1069
+          519,
+          990
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              493,
+              223
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              638,
+              244
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              363,
+              550
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              602,
+              825
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              985
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              913,
+              586
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              1063,
+              1006
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              519,
+              990
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              519,
+              990
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0004491058676118754
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-surprised",
@@ -48613,8 +48922,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 903,
       "height": 1415,
       "format": "PNG",
@@ -48626,7 +48935,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "73266519f5bed0d046bc9847fcc175993acf4070",
         "origin": "Normalized exact uploaded source"
       },
@@ -48660,9 +48969,86 @@
           369,
           1395
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              479,
+              234
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              598,
+              267
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              337,
+              506
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              582,
+              789
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              305,
+              593
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              778,
+              506
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              272,
+              1350
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              675,
+              1350
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              369,
+              1395
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005328308598987933
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-contemplating",
@@ -48671,8 +49057,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 672,
       "height": 1421,
       "format": "PNG",
@@ -48684,7 +49070,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "f0ac95d44b90590848be60c8778f4920e5d011dd",
         "origin": "Normalized exact uploaded source"
       },
@@ -48718,9 +49104,86 @@
           307,
           1401
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              393,
+              208
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              514,
+              230
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              268,
+              475
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              464,
+              787
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              382,
+              634
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              503,
+              443
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              186,
+              1361
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              541,
+              1355
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              307,
+              1401
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005350281098800453
     },
     {
       "assetId": "abl-character-prairie-dawn-germination-affectionate",
@@ -48729,8 +49192,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 689,
       "height": 1440,
       "format": "PNG",
@@ -48742,7 +49205,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
         "origin": "Normalized exact uploaded source"
       },
@@ -48776,9 +49239,86 @@
           314,
           1421
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              383,
+              227
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              495,
+              255
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              256,
+              504
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              478,
+              814
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              395,
+              510
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              550,
+              449
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              244,
+              1368
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              545,
+              1368
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              314,
+              1421
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005699566165372382
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-celebrating",
@@ -48787,8 +49327,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 373,
       "height": 474,
       "format": "PNG",
@@ -48800,7 +49340,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
         "origin": "Normalized exact uploaded source"
       },
@@ -48834,9 +49374,86 @@
           173,
           454
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              186,
+              73
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              233,
+              88
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              138,
+              170
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              247,
+              259
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              44,
+              104
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              326,
+              67
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              147,
+              438
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              275,
+              439
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              173,
+              454
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.001271579204623892
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-disappointed",
@@ -48845,8 +49462,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 308,
       "height": 466,
       "format": "PNG",
@@ -48858,7 +49475,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "21122de1c42db39ea3f87165dda0340f2015d3f7",
         "origin": "Normalized exact uploaded source"
       },
@@ -48892,9 +49509,86 @@
           149,
           446
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              220,
+              118
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              256,
+              140
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              152,
+              183
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              256
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              156,
+              326
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              218,
+              328
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              136,
+              430
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              233,
+              428
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              149,
+              446
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014869408838018455
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-working",
@@ -48903,8 +49597,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 420,
       "height": 476,
       "format": "PNG",
@@ -48916,7 +49610,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "053a15971887f32ac56a2e13de9469fc812bfccc",
         "origin": "Normalized exact uploaded source"
       },
@@ -48950,9 +49644,86 @@
           162,
           456
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              175,
+              77
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              222,
+              86
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              133,
+              172
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              248,
+              271
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              190,
+              241
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              329,
+              187
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              129,
+              441
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              271,
+              431
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              162,
+              456
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0013109495011608715
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-relaxing",
@@ -48961,8 +49732,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 489,
       "height": 433,
       "format": "PNG",
@@ -48974,7 +49745,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
         "origin": "Normalized exact uploaded source"
       },
@@ -49003,14 +49774,91 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          299,
-          415
+          241,
+          392
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              204,
+              81
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              261,
+              96
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              172,
+              205
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              259,
+              294
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              109,
+              379
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              380,
+              233
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              435,
+              381
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              241,
+              392
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              241,
+              392
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0010643606173578657
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-surprised",
@@ -49019,8 +49867,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 342,
       "height": 478,
       "format": "PNG",
@@ -49032,7 +49880,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "f592e3482cb5b78a0eda642f71fc3c663d91301b",
         "origin": "Normalized exact uploaded source"
       },
@@ -49066,9 +49914,86 @@
           162,
           460
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              167,
+              77
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              215,
+              86
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              165
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              226,
+              246
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              94,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              291,
+              143
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              121,
+              443
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              263,
+              443
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              162,
+              460
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001284575137427999
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-contemplating",
@@ -49077,8 +50002,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 306,
       "height": 476,
       "format": "PNG",
@@ -49090,7 +50015,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "8db54f1349344edd3e5326c87772c7961f2a0b8f",
         "origin": "Normalized exact uploaded source"
       },
@@ -49124,9 +50049,86 @@
           149,
           458
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              150,
+              79
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              200,
+              86
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              119,
+              167
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              216,
+              253
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              161,
+              207
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              209,
+              143
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              125,
+              441
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              249,
+              439
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              149,
+              458
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0012425640547737635
     },
     {
       "assetId": "abl-character-prairie-dawn-taking-root-affectionate",
@@ -49135,8 +50137,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 348,
       "height": 473,
       "format": "PNG",
@@ -49148,7 +50150,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "ee96eb62df88404da9b1e506fb0e76ca67393d36",
         "origin": "Normalized exact uploaded source"
       },
@@ -49182,9 +50184,86 @@
           186,
           454
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              80
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              248,
+              86
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              175
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              244,
+              253
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              199,
+              175
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              281,
+              160
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              168,
+              440
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              271,
+              435
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              186,
+              454
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0011761496087450709
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-celebrating",
@@ -49193,22 +50272,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 872,
       "height": 1422,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 2073597,
-      "sha256": "6cae9de9b11cdfe8f3e2055d813b0689db315199b8dc41a490fe62fffac858b1",
-      "gitBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
+      "byteLength": 2083115,
+      "sha256": "25b89e6f38df9b179b34a064668642a018627f247d18eaed2a5b29188fb322d9",
+      "gitBlob": "20accb046b3f03d99f3e831828f18caafaf16696",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "20accb046b3f03d99f3e831828f18caafaf16696",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49225,9 +50304,9 @@
         856,
         1406
       ],
-      "transparentPixels": 479188,
-      "opaquePixels": 1511,
-      "intermediatePixels": 759285,
+      "transparentPixels": 472632,
+      "opaquePixels": 7098,
+      "intermediatePixels": 760254,
       "productionBaseline": [
         1536,
         2048
@@ -49240,9 +50319,86 @@
           353,
           1403
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              450,
+              208
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              565,
+              235
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              324,
+              487
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              559,
+              788
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              213
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              779,
+              202
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              230,
+              1356
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              686,
+              1340
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              353,
+              1403
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.000543409953489689
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-disappointed",
@@ -49251,22 +50407,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 778,
       "height": 1407,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 1786779,
-      "sha256": "ea6612e81e441f19e5b33ba24b4a0c21adf89072ff4c204a4b5a5b05801e4999",
-      "gitBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
+      "byteLength": 1775182,
+      "sha256": "929a535c16b3b6c9d45db99c3b36fd56c2025e47315efe46f7396c327a230674",
+      "gitBlob": "47c2b6f9823e60f414695e8e749064047fcc9750",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "47c2b6f9823e60f414695e8e749064047fcc9750",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49278,14 +50434,14 @@
       "runtimeEligibility": false,
       "pose": "disappointed",
       "alphaBounds": [
-        16,
+        28,
         16,
         762,
         1391
       ],
-      "transparentPixels": 424507,
-      "opaquePixels": 1637,
-      "intermediatePixels": 668502,
+      "transparentPixels": 425475,
+      "opaquePixels": 11386,
+      "intermediatePixels": 657785,
       "productionBaseline": [
         1536,
         2048
@@ -49298,9 +50454,86 @@
           319,
           1388
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              556,
+              303
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              675,
+              368
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              330,
+              541
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              470,
+              763
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              330,
+              942
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              556,
+              942
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              249,
+              1347
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              540,
+              1326
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              319,
+              1388
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00047340552311476395
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-working",
@@ -49309,22 +50542,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 1060,
       "height": 1442,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 2078868,
-      "sha256": "e9bac86cb1623acdb27b9b4530fb6d235f55e7d510a0b7725c7de37785f4b993",
-      "gitBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
+      "byteLength": 2073160,
+      "sha256": "ea304544c0b393340f57b1775cf1d1d536a93c072eca5ecdcab308739f67c024",
+      "gitBlob": "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49341,9 +50574,9 @@
         1044,
         1426
       ],
-      "transparentPixels": 766214,
-      "opaquePixels": 441,
-      "intermediatePixels": 761865,
+      "transparentPixels": 764941,
+      "opaquePixels": 4176,
+      "intermediatePixels": 759403,
       "productionBaseline": [
         1536,
         2048
@@ -49356,9 +50589,86 @@
           317,
           1423
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              522,
+              250
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              649,
+              266
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              350,
+              538
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              588,
+              738
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              483,
+              749
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              960,
+              483
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              228,
+              1375
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              699,
+              1364
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              317,
+              1423
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005014801250282498
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-relaxing",
@@ -49367,22 +50677,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 1036,
       "height": 1050,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 1798757,
-      "sha256": "f9fd88f3590ec52a30bbc6868341dc7652149897fc945cbcf71c8fd816feeb0c",
-      "gitBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
+      "byteLength": 1805062,
+      "sha256": "fa313d48132094e3d24872015a4ea71b270416eeda10c5b848215cc8c516a8bf",
+      "gitBlob": "d38552fb043b1d50924334f70131353021a5d2c4",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "d38552fb043b1d50924334f70131353021a5d2c4",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49399,9 +50709,9 @@
         1020,
         1034
       ],
-      "transparentPixels": 424174,
-      "opaquePixels": 260,
-      "intermediatePixels": 663366,
+      "transparentPixels": 419651,
+      "opaquePixels": 12722,
+      "intermediatePixels": 655427,
       "productionBaseline": [
         1536,
         2048
@@ -49409,14 +50719,91 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          549,
-          1032
+          424,
+          986
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              493,
+              203
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              594,
+              221
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              350,
+              493
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              580,
+              718
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              161,
+              962
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              852,
+              543
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              907,
+              962
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              424,
+              986
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              424,
+              986
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0006256996269910325
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-surprised",
@@ -49425,22 +50812,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 920,
       "height": 1418,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 2260884,
-      "sha256": "ebbda7f94ae474afe17e5706a7125e37956de30b2ecff644f0799f1ba218faca",
-      "gitBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
+      "byteLength": 2246016,
+      "sha256": "dba47e6f6ef83f04d47b7d4dd6c25cc543064b18b61e9316d00849ac13824315",
+      "gitBlob": "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49452,14 +50839,14 @@
       "runtimeEligibility": false,
       "pose": "surprised",
       "alphaBounds": [
-        16,
+        21,
         16,
         904,
         1402
       ],
-      "transparentPixels": 486100,
-      "opaquePixels": 851,
-      "intermediatePixels": 817609,
+      "transparentPixels": 486845,
+      "opaquePixels": 10573,
+      "intermediatePixels": 807142,
       "productionBaseline": [
         1536,
         2048
@@ -49472,9 +50859,86 @@
           356,
           1398
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              517,
+              218
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              621,
+              262
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              359,
+              496
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              593,
+              780
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              299,
+              573
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              789,
+              474
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              289,
+              1358
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              751,
+              1342
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              356,
+              1398
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005684441433140671
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-contemplating",
@@ -49483,22 +50947,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 752,
       "height": 1439,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 2070828,
-      "sha256": "51365c608e893d0532e069d9572638b1316ea2fc9d240083ee275c17e3f61d11",
-      "gitBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
+      "byteLength": 2054475,
+      "sha256": "0238f2f356ec54867b07600eb5ed9da2ef32b4e3c8f85a6691f90ea9ee2a3f27",
+      "gitBlob": "95a30d7788533b88066b91bf733fbbd417b62fa8",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "95a30d7788533b88066b91bf733fbbd417b62fa8",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49510,14 +50974,14 @@
       "runtimeEligibility": false,
       "pose": "contemplating",
       "alphaBounds": [
-        16,
+        30,
         16,
         736,
         1423
       ],
-      "transparentPixels": 319679,
-      "opaquePixels": 642,
-      "intermediatePixels": 761807,
+      "transparentPixels": 319232,
+      "opaquePixels": 15766,
+      "intermediatePixels": 747130,
       "productionBaseline": [
         1536,
         2048
@@ -49530,9 +50994,86 @@
           321,
           1419
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              442,
+              232
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              575,
+              255
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              332,
+              498
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              525,
+              814
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              453,
+              686
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              564,
+              432
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              232,
+              1373
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              619,
+              1356
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              321,
+              1419
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0004755833037195601
     },
     {
       "assetId": "abl-character-prairie-dawn-vegetative-growth-affectionate",
@@ -49541,22 +51082,22 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 697,
       "height": 1440,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "transparent",
-      "byteLength": 1850786,
-      "sha256": "e5171883eab33d58f6a469616acc263776b20fd6c7ddd3278d0c95541eee9be9",
-      "gitBlob": "cb18f1be082983532135623826f2e33045893308",
+      "byteLength": 1851664,
+      "sha256": "834375459acc759673d4c60319a9d9ee6df3e30698670f5b0613e640e82f9d4b",
+      "gitBlob": "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "cb18f1be082983532135623826f2e33045893308",
-        "origin": "Normalized exact uploaded source"
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
+        "origin": "Localized furry-tail patch using matching Prairie Dawn Ripening source; other body and wardrobe artwork retained."
       },
       "technicalQualification": {
         "status": "pass-native-candidate",
@@ -49568,14 +51109,14 @@
       "runtimeEligibility": false,
       "pose": "affectionate",
       "alphaBounds": [
-        16,
+        34,
         16,
         681,
         1424
       ],
-      "transparentPixels": 319210,
-      "opaquePixels": 668,
-      "intermediatePixels": 683802,
+      "transparentPixels": 315579,
+      "opaquePixels": 12345,
+      "intermediatePixels": 675756,
       "productionBaseline": [
         1536,
         2048
@@ -49588,9 +51129,86 @@
           317,
           1421
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              387,
+              216
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              509,
+              244
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              277,
+              493
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              487,
+              792
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              376,
+              515
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              575,
+              493
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              243,
+              1374
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              570,
+              1357
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              317,
+              1421
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005128261550738209
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-celebrating",
@@ -49599,8 +51217,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 443,
       "height": 532,
       "format": "PNG",
@@ -49612,7 +51230,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "e072edae8d66ebdc5c29dfaf33996664c168a25c",
         "origin": "Normalized exact uploaded source"
       },
@@ -49646,9 +51264,86 @@
           231,
           514
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              223,
+              80
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              274,
+              92
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              174,
+              184
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              274,
+              286
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              55,
+              84
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              396,
+              76
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              180,
+              499
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              327,
+              497
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231,
+              514
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0011945169737949853
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-disappointed",
@@ -49657,8 +51352,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 337,
       "height": 512,
       "format": "PNG",
@@ -49670,7 +51365,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
         "origin": "Normalized exact uploaded source"
       },
@@ -49704,9 +51399,86 @@
           177,
           494
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              235,
+              116
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              276,
+              138
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              150,
+              205
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              225,
+              284
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              168,
+              356
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              250,
+              358
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              150,
+              480
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              288,
+              477
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              177,
+              494
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0013450379851394987
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-working",
@@ -49715,8 +51487,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 452,
       "height": 487,
       "format": "PNG",
@@ -49728,7 +51500,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
         "origin": "Normalized exact uploaded source"
       },
@@ -49757,14 +51529,99 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          271,
-          469
+          167,
+          435
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              207,
+              95
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              261,
+              107
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              135,
+              213
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              233,
+              318
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              205,
+              278
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              358,
+              237
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              237,
+              443
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              374,
+              439
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              167,
+              435
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              167,
+              435
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0011313651231102868
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-relaxing",
@@ -49773,8 +51630,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 466,
       "height": 503,
       "format": "PNG",
@@ -49786,7 +51643,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "225ffd4c1617a58ff14269a21811cccc13b61acc",
         "origin": "Normalized exact uploaded source"
       },
@@ -49815,14 +51672,99 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          242,
-          485
+          130,
+          426
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              174,
+              85
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              230,
+              95
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              104,
+              193
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              257,
+              300
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              93,
+              157
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              286,
+              124
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              313,
+              435
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              394,
+              453
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              130,
+              426
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              130,
+              426
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0011001685942097982
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-surprised",
@@ -49831,8 +51773,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 382,
       "height": 544,
       "format": "PNG",
@@ -49844,7 +51786,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
         "origin": "Normalized exact uploaded source"
       },
@@ -49878,9 +51820,86 @@
           226,
           526
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              186,
+              90
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              236,
+              100
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              138,
+              203
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              259,
+              289
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              159,
+              209
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              303,
+              190
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              161,
+              511
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              321,
+              504
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              526
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.001227373735927884
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-contemplating",
@@ -49889,8 +51908,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 366,
       "height": 548,
       "format": "PNG",
@@ -49902,7 +51921,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
         "origin": "Normalized exact uploaded source"
       },
@@ -49936,9 +51955,86 @@
           204.5,
           530
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              183,
+              93
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              242,
+              101
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              149,
+              202
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              269,
+              304
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              204,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              250,
+              167
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              143,
+              512
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              309,
+              508
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              204.5,
+              530
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0010511274553874274
     },
     {
       "assetId": "abl-character-prairie-dawn-flowering-affectionate",
@@ -49947,8 +52043,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 380,
       "height": 544,
       "format": "PNG",
@@ -49960,7 +52056,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "bf8610ffbcc07849667ede975fa5a619e5936635",
         "origin": "Normalized exact uploaded source"
       },
@@ -49994,9 +52090,86 @@
           202,
           526
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              175,
+              94
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              236,
+              103
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              199
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              248,
+              289
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              175,
+              192
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              278,
+              188
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              171,
+              508
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              319,
+              506
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              202,
+              526
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0010149799038026422
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-celebrating",
@@ -50005,8 +52178,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 902,
       "height": 1430,
       "format": "PNG",
@@ -50018,7 +52191,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
         "origin": "Normalized exact uploaded source"
       },
@@ -50052,9 +52225,86 @@
           357.5,
           1411
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              478,
+              204
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              605,
+              242
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              314,
+              478
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              572,
+              781
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              204
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              820,
+              198
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              231,
+              1358
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              732,
+              1358
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              357.5,
+              1411
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.00048111247854020156
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-disappointed",
@@ -50063,8 +52313,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 776,
       "height": 1446,
       "format": "PNG",
@@ -50076,7 +52326,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
         "origin": "Normalized exact uploaded source"
       },
@@ -50110,9 +52360,86 @@
           336,
           1426
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              532,
+              323
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              654,
+              395
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              327,
+              556
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              488,
+              795
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              360,
+              945
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              554,
+              962
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              249,
+              1379
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              560,
+              1368
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              336,
+              1426
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00045021248003678204
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-working",
@@ -50121,8 +52448,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 1025,
       "height": 1443,
       "format": "PNG",
@@ -50134,7 +52461,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
         "origin": "Normalized exact uploaded source"
       },
@@ -50168,9 +52495,86 @@
           326,
           1425
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              460,
+              200
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              598,
+              228
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              310,
+              522
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              626,
+              766
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              393,
+              716
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              936,
+              416
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              238,
+              1371
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              748,
+              1371
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              326,
+              1425
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0004529289918959748
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-relaxing",
@@ -50179,8 +52583,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 1071,
       "height": 1132,
       "format": "PNG",
@@ -50192,7 +52596,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
         "origin": "Normalized exact uploaded source"
       },
@@ -50221,14 +52625,91 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          545,
-          1114
+          490,
+          1056
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              557,
+              205
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              676,
+              224
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              352,
+              504
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              609,
+              790
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              181,
+              1008
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              719,
+              342
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              957,
+              1023
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              490,
+              1056
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              490,
+              1056
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005292445074719985
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-surprised",
@@ -50237,8 +52718,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 854,
       "height": 1451,
       "format": "PNG",
@@ -50250,7 +52731,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
         "origin": "Normalized exact uploaded source"
       },
@@ -50284,9 +52765,86 @@
           346,
           1432
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              463,
+              240
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              592,
+              279
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              340,
+              525
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              569,
+              798
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              363,
+              480
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              765,
+              441
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              257,
+              1384
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              653,
+              1384
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              346,
+              1432
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00047324685894168
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-contemplating",
@@ -50295,8 +52853,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 740,
       "height": 1334,
       "format": "PNG",
@@ -50308,7 +52866,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
         "origin": "Normalized exact uploaded source"
       },
@@ -50342,9 +52900,86 @@
           327,
           1314
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              416,
+              200
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              545,
+              226
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              293,
+              457
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              540,
+              734
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              360,
+              544
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              560,
+              354
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              262,
+              1267
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              596,
+              1267
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              327,
+              1314
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.00048465561352524115
     },
     {
       "assetId": "abl-character-prairie-dawn-ripening-affectionate",
@@ -50353,8 +52988,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 744,
       "height": 1440,
       "format": "PNG",
@@ -50366,7 +53001,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
         "origin": "Normalized exact uploaded source"
       },
@@ -50400,9 +53035,86 @@
           359,
           1421
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              372,
+              233
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              505,
+              249
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              283,
+              504
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              500,
+              792
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              350,
+              471
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              561,
+              515
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              272,
+              1374
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              600,
+              1368
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              359,
+              1421
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00047609963054356263
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-celebrating",
@@ -50411,8 +53123,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 455,
       "height": 541,
       "format": "PNG",
@@ -50424,7 +53136,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
         "origin": "Normalized exact uploaded source"
       },
@@ -50458,9 +53170,86 @@
           235,
           523
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              229,
+              77
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              283,
+              92
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              177,
+              185
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              314,
+              295
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              62,
+              83
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              405,
+              67
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              187,
+              508
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              355,
+              501
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235,
+              523
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0011125244691425416
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-disappointed",
@@ -50469,8 +53258,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 346,
       "height": 532,
       "format": "PNG",
@@ -50482,7 +53271,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "409544c8a51070684985f08822420f1b9b797416",
         "origin": "Normalized exact uploaded source"
       },
@@ -50516,9 +53305,86 @@
           194.5,
           513
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              250,
+              127
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              299,
+              153
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              211
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              233,
+              295
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              178,
+              395
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              262,
+              395
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              152,
+              495
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              291,
+              493
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194.5,
+              513
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0011240348897128564
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-working",
@@ -50527,8 +53393,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 504,
       "height": 524,
       "format": "PNG",
@@ -50540,7 +53406,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "7dc48cb0e60886c952a7475277822f7af5f83ce1",
         "origin": "Normalized exact uploaded source"
       },
@@ -50569,14 +53435,91 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          253,
-          505
+          177,
+          461
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              284,
+              119
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              338,
+              141
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              244
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              260,
+              365
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              291,
+              287
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              385,
+              278
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              258,
+              488
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              177,
+              461
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              177,
+              461
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0010693111156857358
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-relaxing",
@@ -50585,8 +53528,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 474,
       "height": 527,
       "format": "PNG",
@@ -50598,7 +53541,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "809e10600b60b9f66cc7dbd742c9857a94c15d21",
         "origin": "Normalized exact uploaded source"
       },
@@ -50627,14 +53570,99 @@
       "baselineMet": false,
       "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
       "anchor": {
-        "type": "ground-proxy",
+        "type": "seat-proxy",
         "pixel": [
-          197,
-          507
+          160,
+          358
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              173,
+              91
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              232,
+              103
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              105,
+              198
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              270,
+              291
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              91,
+              154
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              297,
+              126
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              320,
+              401
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              402,
+              476
+            ]
+          },
+          {
+            "id": "seat",
+            "type": "contact-proxy",
+            "pixel": [
+              160,
+              358
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              160,
+              358
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0010355940212715964
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-surprised",
@@ -50643,8 +53671,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 396,
       "height": 539,
       "format": "PNG",
@@ -50656,7 +53684,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "ce4828b742135d71d944dd9a0c8442736c0d2389",
         "origin": "Normalized exact uploaded source"
       },
@@ -50690,9 +53718,86 @@
           226,
           521
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              87
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              243,
+              100
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              195
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              276,
+              296
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              153,
+              209
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              313,
+              185
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              170,
+              506
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              330,
+              504
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              521
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0012538092853037132
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-contemplating",
@@ -50701,8 +53806,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 388,
       "height": 541,
       "format": "PNG",
@@ -50714,7 +53819,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
         "origin": "Normalized exact uploaded source"
       },
@@ -50748,9 +53853,86 @@
           226,
           523
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              196,
+              89
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              250,
+              102
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              206
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              290,
+              300
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              213,
+              250
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              269,
+              160
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              152,
+              506
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              317,
+              504
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              523
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0011225765240131423
     },
     {
       "assetId": "abl-character-prairie-dawn-harvest-affectionate",
@@ -50759,8 +53941,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only. Documented artistic variation; no runtime approval.",
       "width": 420,
       "height": 546,
       "format": "PNG",
@@ -50772,7 +53954,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
         "origin": "Normalized exact uploaded source"
       },
@@ -50806,9 +53988,86 @@
           245,
           527
         ],
-        "status": "provisional-silhouette-only"
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-lens",
+            "type": "body-proxy",
+            "pixel": [
+              193,
+              94
+            ]
+          },
+          {
+            "id": "nose",
+            "type": "body-proxy",
+            "pixel": [
+              252,
+              105
+            ]
+          },
+          {
+            "id": "shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              164,
+              216
+            ]
+          },
+          {
+            "id": "hip",
+            "type": "body-proxy",
+            "pixel": [
+              292,
+              292
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              284,
+              279
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              359,
+              244
+            ]
+          },
+          {
+            "id": "foot-1",
+            "type": "contact-proxy",
+            "pixel": [
+              187,
+              512
+            ]
+          },
+          {
+            "id": "foot-2",
+            "type": "contact-proxy",
+            "pixel": [
+              357,
+              508
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245,
+              527
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-10/final-anchor-calibration.json"
       },
-      "scaleDisposition": "pending-manual-landmark-cross-check"
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0010388950708034007
     },
     {
       "assetId": "abl-contact-gfx-05-prairie-dawn-germination-poses",
@@ -50817,8 +54076,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 4668,
       "height": 2880,
       "format": "PNG",
@@ -50830,7 +54089,7 @@
       "characterId": "prairie-dawn",
       "stage": "germination",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "314de4d8596f02a9fbd46160da4ab8c29b3eb849",
         "origin": "Pixel-exact native source assembly"
       },
@@ -50850,8 +54109,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 1956,
       "height": 1152,
       "format": "PNG",
@@ -50863,7 +54122,7 @@
       "characterId": "prairie-dawn",
       "stage": "taking-root",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "39bcaddb52236c2451eb09c33a7137b7dc609ef6",
         "origin": "Pixel-exact native source assembly"
       },
@@ -50883,21 +54142,21 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 4240,
       "height": 2884,
       "format": "PNG",
       "colourSpace": "explicit sRGB",
       "alphaRequirement": "preserve-original",
-      "byteLength": 14303626,
-      "sha256": "af3175de0955ae1677d684b328d45e602ede295a58a82ffc9fa8e7ab306d3635",
-      "gitBlob": "69cd9b5cf120b6e8f10abe11bfe805481f667f4d",
+      "byteLength": 14270018,
+      "sha256": "5f16d19fc180f1f77a78a0cd23e97af57315991d95f28ccf749267b88bf9e32b",
+      "gitBlob": "02cec9d3d49c3ce15851f5d04c86ce19834b329b",
       "characterId": "prairie-dawn",
       "stage": "vegetative-growth",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
-        "sourceBlob": "69cd9b5cf120b6e8f10abe11bfe805481f667f4d",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
+        "sourceBlob": "02cec9d3d49c3ce15851f5d04c86ce19834b329b",
         "origin": "Pixel-exact native source assembly"
       },
       "technicalQualification": {
@@ -50916,8 +54175,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 1864,
       "height": 1152,
       "format": "PNG",
@@ -50929,7 +54188,7 @@
       "characterId": "prairie-dawn",
       "stage": "flowering",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "521bb34f2d04df3567d26c0edaffbbbb35b66d32",
         "origin": "Pixel-exact native source assembly"
       },
@@ -50949,8 +54208,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 4284,
       "height": 2902,
       "format": "PNG",
@@ -50962,7 +54221,7 @@
       "characterId": "prairie-dawn",
       "stage": "ripening",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "70237044e1ff5317f380e139aa25d1eff998f57f",
         "origin": "Pixel-exact native source assembly"
       },
@@ -50982,8 +54241,8 @@
       "milestone": "GFX-05.10",
       "revision": 1,
       "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Native integrity verified; final visual and static interaction acceptance pending. No runtime approval.",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
       "width": 2016,
       "height": 1152,
       "format": "PNG",
@@ -50995,7 +54254,7 @@
       "characterId": "prairie-dawn",
       "stage": "harvest",
       "provenance": {
-        "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+        "sourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9",
         "sourceBlob": "1413990ca3a646e60a53f9d7cb0ef362e29f7ae7",
         "origin": "Pixel-exact native source assembly"
       },
@@ -51813,7 +55072,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 408,
-        "notes": "72 retained canonical neutrals; 336 of 504 additional expressive PNGs physically registered. Prairie Dawn 42 remain pending final visual and interaction acceptance."
+        "notes": "72 retained canonical neutrals; 336 of 504 additional non-neutral native combinations qualified across eight characters; no runtime approval. Prairie Dawn integration pending."
       },
       {
         "planId": "character-age-portraits",
@@ -52901,7 +56160,7 @@
     "sourceOnly": 99,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 574778902,
+    "totalArtworkBytes": 574713469,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -52954,7 +56213,8 @@
     "gfx05PrairieSourceMasters": 6,
     "gfx05PrairieRetainedNeutrals": 6,
     "gfx05PrairieRuntimeApproved": 0,
-    "gfx05PrairieArtScaleAccepted": 0
+    "gfx05PrairieArtScaleAccepted": 42,
+    "gfx05PrairieProjectionExceptions": 22
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

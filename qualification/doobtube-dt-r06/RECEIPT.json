@@ -1,0 +1,49 @@
+{
+  "schema": "doobtube-dt-r06-evidence-v1",
+  "qualified_final": "7dc733163a6380f00c16e1c23b9bb6c4482fb59e",
+  "artifacts": [
+    {
+      "name": "persistence",
+      "artifact_id": 18195840457,
+      "run": 52640762289,
+      "job": 162901685235,
+      "source_sha": "f5f62387d05b294a75f8b68b879a291a818d3bbf",
+      "sha256": "5f0a0ebc807f8104e6d57caa9c75141955bc226908c2ff87f04c1ba2caa733e5",
+      "git_blob": "8f4a910d30c73ce14e7e22d2b56d8ff435504049",
+      "disposition": "MIXED: 58 passing tests; one launcher fixture missing web build; corrected subsequently"
+    },
+    {
+      "name": "build",
+      "artifact_id": 18194919505,
+      "run": 52640762289,
+      "job": 162901684860,
+      "source_sha": "f5f62387d05b294a75f8b68b879a291a818d3bbf",
+      "sha256": "7531c20a04a40ec5fe4feb27af50e9bee6d8101df0a7372a4f1d8c794120e0bf",
+      "git_blob": "d66d6812c6b185a8b7c942fc23cc5ef8ef65da64",
+      "disposition": "PASS: pinned container build, PostgreSQL driver, nonroot schema smoke and Compose"
+    },
+    {
+      "name": "corrective",
+      "artifact_id": 18195996045,
+      "run": 52641266144,
+      "job": 162903387303,
+      "source_sha": "7dc733163a6380f00c16e1c23b9bb6c4482fb59e",
+      "sha256": "3a99da228c28c9b205f8329d55dfaa74da746de85b7397453a145e9fd00160af",
+      "git_blob": "e0fa666b825a37be1c46c19d5c749901cad8f376",
+      "disposition": "PASS: 28 affected tests; five new tests, six affected existing tests, one previously blocked launcher, sixteen affected persistence tests"
+    }
+  ],
+  "independent_download_sha256_and_git_blob_verified": true,
+  "build_source": "f5f62387d05b294a75f8b68b879a291a818d3bbf",
+  "build_scope": "Pinned Node/Python image build, PostgreSQL driver and non-root schema smoke and Compose on first candidate; Dockerfile, requirements and Compose unchanged in final candidate; final affected runtime code qualified separately, no claim of a newly built final-source image",
+  "tests": {
+    "distinct_pass": 64,
+    "initial": 59,
+    "initial_pass": 58,
+    "corrective": 28,
+    "corrective_pass": 28,
+    "new_persistence_tests": 21,
+    "failed_current": 0,
+    "skipped_current": 0
+  }
+}

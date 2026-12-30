@@ -11,6 +11,8 @@ ARG SOURCE_SHA
 LABEL org.opencontainers.image.revision=$SOURCE_SHA
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/* && groupadd -g 10001 doobtube && useradd -u 10001 -g 10001 -M -s /usr/sbin/nologin doobtube && mkdir -p /var/lib/doobtube && chown 10001:10001 /var/lib/doobtube
 WORKDIR /app
+COPY doobtube/deploy/requirements-postgres.txt /tmp/requirements-postgres.txt
+RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-postgres.txt && rm /tmp/requirements-postgres.txt
 COPY doobtube/ doobtube/
 COPY --from=web /src/doobtube/web/dist/ doobtube/web/dist/
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

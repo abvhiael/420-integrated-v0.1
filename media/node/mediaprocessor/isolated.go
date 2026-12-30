@@ -101,8 +101,8 @@ func (e *IsolatedExecutor) path(raw string,output bool)(string,error){
  parent,err:=filepath.EvalSymlinks(filepath.Dir(raw));if err!=nil||parent!=filepath.Dir(raw){return "",ErrUnsafeArtifact}
  st,err:=os.Lstat(raw)
  if output&&errors.Is(err,os.ErrNotExist){
-  f,err:=os.OpenFile(raw,os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600);if err!=nil{return "",ErrUnsafeArtifact}
-  if err=f.Close();err!=nil{return "",ErrUnsafeArtifact}
+  f,createErr:=os.OpenFile(raw,os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600);if createErr!=nil{return "",ErrUnsafeArtifact}
+  if closeErr:=f.Close();closeErr!=nil{return "",ErrUnsafeArtifact}
   st,err=os.Lstat(raw)
  }
  if err!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()<0{return "",ErrUnsafeArtifact}

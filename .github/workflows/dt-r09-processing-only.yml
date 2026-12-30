@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ad8afd2a51336cb72daadc92c96591446c665545
+          ref: 5c692fc99a36bf420ee8ae04abb8235cb447cbdc
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "ad8afd2a51336cb72daadc92c96591446c665545"
+          test "$(git rev-parse HEAD)" = "5c692fc99a36bf420ee8ae04abb8235cb447cbdc"
           mkdir -p "$RUNNER_TEMP/dt-r09"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09/source.txt"
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -54,17 +54,16 @@ jobs:
           printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r09/codec-image.txt"
           ffmpeg -version > "$RUNNER_TEMP/dt-r09/ffmpeg-version.txt"
           rm -rf "$build"
-      - name: Run only affected Media worker, processing and security regressions
+      - name: Requalify only the corrected processor package
         shell: bash
         run: |
           set -euo pipefail
-          go test -race -count=1 -v ./media/node ./media/node/mediaprocessor ./media/security 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
+          go test -race -count=1 -v ./media/node/mediaprocessor 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
           grep -F -- '--- PASS: TestDT09ActualIsolatedCodecs' "$RUNNER_TEMP/dt-r09/tests.log"
-          grep -F -- '--- PASS: TestDT09ClamdStreamsExactBytesAndFailsClosed' "$RUNNER_TEMP/dt-r09/tests.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r09-processing-initial
+          name: dt-r09-processing-correction-1
           path: ${{ runner.temp }}/dt-r09/
           if-no-files-found: error
           retention-days: 7

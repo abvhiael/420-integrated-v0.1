@@ -109,16 +109,19 @@ async function connect(){
   }catch(e){state.wallet=null;clearSensitive();state.auth?.invalidate();status('#global-status',e.message||String(e),'error');}
   renderRuntime();renderStatus();
 }
+let feedEpoch=0;
 async function loadFeed({append=false}={}){
+  const epoch=++feedEpoch;
   if(!state.dt){show('#feed-loading',false);show('#feed-empty',true);return;}
   show('#feed-loading',true);show('#feed-error',false);
   try{
     const p=await state.dt.feed({cursor:append?state.feedCursor:'',limit:24});
+    if(epoch!==feedEpoch)return;
     const items=Array.isArray(p.items)?p.items:[];
     state.feed=append?[...state.feed,...items]:items;state.feedCursor=p.next_cursor||'';
     renderItems('#feed-grid',state.feed);show('#feed-empty',state.feed.length===0);show('#feed-more',!!state.feedCursor);
-  }catch(e){show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',true);}
-  finally{show('#feed-loading',false);}
+  }catch(e){if(epoch!==feedEpoch)return;show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',true);}
+  finally{if(epoch===feedEpoch)show('#feed-loading',false);}
 }
 let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[];
 async function search(event,append=false){

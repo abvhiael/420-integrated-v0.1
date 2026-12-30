@@ -4,6 +4,7 @@ import (
  "context"
  "crypto/sha256"
  "crypto/subtle"
+ "encoding/base64"
  "errors"
  "net/http"
  "regexp"
@@ -109,6 +110,7 @@ func (s IndexedProjectionSource) Batch(ctx context.Context,start,limit,snapshot 
   if n==snapshot{break}
  }
  if !check(){return MediaProjectionBatch{},errProjectionUnavailable}
+ for _,b:=range result.Blocks { current,ok,e:=s.Indexer.Block(b.Height);if e!=nil||!ok||current.Hash!=b.Hash||current.ChainID!=s.ChainID{return MediaProjectionBatch{},errProjectionUnavailable} }
  return result,nil
 }
 
@@ -116,7 +118,8 @@ func (s IndexedProjectionSource) Batch(ctx context.Context,start,limit,snapshot 
 // This independent service credential has no Wallet/session/financial scope.
 // Do not put it in the browser-facing application or a Registry descriptor.
 func (s *Server) ConfigureProjectionSource(source IndexedProjectionSource, token string) error {
- if source.Indexer==nil||source.History==nil||source.ChainID==0||source.Network==""||!regexp.MustCompile("^[A-Za-z0-9_-]{43}$").MatchString(token){return errProjectionUnavailable}
+ decoded,decodeErr:=base64.RawURLEncoding.Strict().DecodeString(token)
+ if source.Indexer==nil||source.History==nil||source.ChainID==0||source.Network==""||decodeErr!=nil||len(decoded)!=32{return errProjectionUnavailable}
  s.projectionSource=&source
  s.projectionToken=sha256.Sum256([]byte("Bearer "+token))
  return nil

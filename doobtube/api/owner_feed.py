@@ -54,7 +54,7 @@ class OwnerFeed:
             if nxt==cursor or nxt in seen or len(nxt)>512:_unavailable()
             seen.add(nxt);cursor=nxt
         _unavailable()
-    def _new(self,client):
+    def _new(self,client,limit,raw):
         a=self._enumerate(client);b=self._enumerate(client)
         if a!=b:_conflict()
         ids=sorted(a,key=lambda x:(-a[x][0],x))
@@ -68,15 +68,15 @@ class OwnerFeed:
                 # Evict oldest snapshots rather than admit unbounded storage.
                 victim=self.store.db.execute("SELECT snapshot_id FROM feed_snapshots ORDER BY expires_at,snapshot_id LIMIT 1").fetchone()
                 self.store.db.execute("DELETE FROM feed_snapshots WHERE snapshot_id=?",(victim["snapshot_id"],))
-            self.store.db.execute("INSERT INTO feed_snapshots VALUES(?,?,?,?)",(snap,stamp+TTL,self.source,json.dumps(ids,separators=(",",":"))))
+            self.store.db.execute("INSERT INTO feed_snapshots VALUES(?,?,?,?)",(snap,stamp+TTL,self.source+":"+str(limit)+":"+str(int(raw)),json.dumps(ids,separators=(",",":"))))
         return snap,ids,0
-    def _load(self,cursor):
+    def _load(self,cursor,limit,raw):
         if not isinstance(cursor,str) or not (m:=CURSOR.fullmatch(cursor)):_invalid()
         snap,offset=m.group(1),int(m.group(2))
-        row=self.store.db.execute("SELECT * FROM feed_snapshots WHERE snapshot_id=? AND source=?",(snap,self.source)).fetchone()
+        row=self.store.db.execute("SELECT * FROM feed_snapshots WHERE snapshot_id=? AND source=?",(snap,self.source+":"+str(limit)+":"+str(int(raw)))).fetchone()
         if not row or row["expires_at"]<=int(self.now()):_conflict()
         ids=json.loads(row["payload_json"])
-        if not isinstance(ids,list) or len(ids)>MAX_ITEMS or any(not valid_id(x) for x in ids) or offset>=len(ids) or offset==0:_invalid()
+        if not isinstance(ids,list) or len(ids)>MAX_ITEMS or any(not valid_id(x) for x in ids) or offset>=len(ids) or offset==0 or offset%limit:_invalid()
         return snap,ids,offset
     def _current(self,client,asset_id):
         checkpoint()
@@ -84,13 +84,14 @@ class OwnerFeed:
         except NativeError as exc:
             if exc.status in (403,404,410):return None
             raise
+        if asset.get("id")!=asset_id:raise NativeError("MEDIA_ASSET_SUBSTITUTION",502)
         if not public(asset):return None
         return asset
     def page(self,cursor,limit,*,raw=False):
         if type(limit) is not int or not 1<=limit<=100:_invalid()
         try:
             client=self.native.media()
-            snap,ids,offset=self._load(cursor) if cursor else self._new(client)
+            snap,ids,offset=self._load(cursor,limit,raw) if cursor else self._new(client,limit,raw)
             # Do not silently skip a revoked item from an already issued page
             # while continuing an obsolete browser view. Restart the snapshot.
             for asset_id in ids[:offset]:

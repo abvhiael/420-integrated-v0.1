@@ -26,7 +26,8 @@ def bounded(v,n=256):return isinstance(v,str) and 0<len(v)<=n
 def event_payload(e):
     if not bounded(e.media_asset_id,160) or not bounded(e.media_state,32) or not bounded(e.visibility,32) or type(e.rights_authorized) is not bool or not isinstance(e.title,str) or len(e.title)>512 or not isinstance(e.creator_ref,str) or len(e.creator_ref)>160 or type(e.log_index) is not int or not 0<=e.log_index<2**63:
         bad("invalid Media event")
-    return {"asset":e.media_asset_id,"state":e.media_state,"visibility":e.visibility,"rights":e.rights_authorized,"title":e.title,"creator":e.creator_ref,"observed_at":rfc3339(e.observed_at)}
+    visible=e.media_state=="READY" and e.visibility=="PUBLIC" and e.rights_authorized
+    return {"asset":e.media_asset_id,"state":e.media_state,"visibility":e.visibility,"rights":e.rights_authorized,"title":e.title if visible else "","creator":e.creator_ref if visible else "","observed_at":rfc3339(e.observed_at)}
 def jsontext(v):return json.dumps(v,sort_keys=True,separators=(",",":"),allow_nan=False)
 
 class Projection:
@@ -62,7 +63,7 @@ class Projection:
             if complete and not re.fullmatch(r"0x[0-9a-f]{64}",tx):bad("transaction identity required")
             if not tx:tx="isolated:"+e.media_asset_id
             row=(tx,jsontext(d))
-            if e.log_index in events and events[e.log_index]!=row:conflict("duplicate log identity conflict")
+            if e.log_index in events and (complete or events[e.log_index]!=row):conflict("duplicate log identity conflict")
             events[e.log_index]=row
         if complete and list(events)!=sorted(events):bad("unordered block events")
         with self.s.tx():
@@ -119,6 +120,8 @@ class Projection:
         return Block(e.block_height,e.block_hash,e.parent_hash,e.finalized_height,(e,),rfc3339(e.observed_at))
     def local_page(self,cursor,limit):
         with self.s.tx(snapshot=True):
+            state=self.state()
+            if state and state["needs_rebuild"]:raise APIError(UNAVAILABLE,"canonical rebuild required",503)
             generation=self.generation()
             offset=0
             if cursor:

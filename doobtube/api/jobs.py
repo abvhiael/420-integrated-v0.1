@@ -17,6 +17,12 @@ class ExternalHandler:
     lookup: object
     dispatch: object
 
+@dataclass(frozen=True)
+class PreparedLocalHandler:
+    # Read-only bounded preparation outside the DB transaction. The returned
+    # callable performs only local transactional publication after fencing.
+    prepare: object
+
 class Worker:
     def __init__(self,store,handlers,*,worker_id,now=utc_now,lease_seconds=30,retry_base=2,metrics=None):
         if not 1<=lease_seconds<=300 or not 1<=retry_base<=300:raise ValueError("invalid worker policy")
@@ -50,10 +56,11 @@ class Worker:
                     self.store.confirm_effect(job,self.now(),receipt)
                 else:
                     if handler is None:raise PersistenceError("handler unavailable")
+                    publish=handler.prepare(payload) if isinstance(handler,PreparedLocalHandler) else lambda:handler(payload)
                     with self.store.tx():
                         self.store.fence(job,self.now())
                         if self.store.db.execute('SELECT 1 FROM job_effects WHERE job_id=?',(job['job_id'],)).fetchone():raise PersistenceError('external effect requires owner reconciliation')
-                        handler(payload)
+                        publish()
                         self.store.finish_job(job,self.now(),success=True)
                 self.count("jobs_completed_total")
             except Exception:

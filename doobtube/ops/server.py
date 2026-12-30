@@ -189,6 +189,8 @@ class Handler(BaseHTTPRequestHandler):
                     res=self.server.backend.handle(Request(self.command,path,{},{"Idempotency-Key":key},payload,self.server.edge.context(a)))
                 self._json(res.status,dict(res.body));return True
             if not a["wallet"] or not a["token"]:raise NativeError("WALLET_AUTH_REQUIRED",401)
+            suspension=getattr(self.server,"suspension",None)
+            if suspension and suspension.blocks(self.command,path,suspension.state()):raise NativeError("FEATURE_SUSPENDED",503)
             native=self.server.backend.native_runtime
             if not native:raise NativeError("DEPENDENCY_UNRESOLVED")
             token=a["token"];wallet=a["wallet"]

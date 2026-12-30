@@ -195,8 +195,6 @@ class ServiceHandler(DevelopmentHandler):
             parsed,q,n=self._validate();p=parsed.path
             self.operation=request_class(self.command,p)
             suspended=self.server.suspension.state()
-            if self.server.suspension.blocks(self.command,p,suspended):
-                return self.error(503,'FEATURE_SUSPENDED')
             if p=="/runtime-config.json" and self.command=="GET" and not q:
                 cfg=runtime_config(self.server.cfg,self.server.backend.native_runtime,True)
                 cfg["execution"]["status"]="SERVICE_CONFIGURED_LIVE_ACCEPTANCE_PENDING"
@@ -211,6 +209,7 @@ class ServiceHandler(DevelopmentHandler):
                 if p=="/v1/preferences":
                     return self._protected()
                 auth=self._operator(p) if p in OPERATIONS else None
+                if self.server.suspension.blocks(self.command,p,suspended):return self.error(503,'FEATURE_SUSPENDED')
                 data={}
                 if n:
                     raw=self.rfile.read(n)

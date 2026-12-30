@@ -58,6 +58,7 @@ class ServiceTests(unittest.TestCase):
         d=value["data"];self.assertEqual(d["schema_version"],1);self.assertEqual(d["database_schema_version"],SCHEMA_VERSION);self.assertTrue(d["workflows"]["ecosystem_search"]);self.assertFalse(d["live_qualified"]);self.assertFalse(d["workflows"]["upload"])
         code,value=self.req("GET","/v1/feed");self.assertEqual(code,200);self.assertEqual([x["media_asset_id"] for x in value["data"]["items"]],["asset-1"])
         self.assertEqual(self.req("GET","/native/media/v1/assets/secret")[0],404)
+        self.native.search.results=[{"schema":"420-search-result-v1","domain":"asset","sourceKey":"media:"+id,"id":"srch_"+hashlib.sha256(("420-search-result-v1|asset|420Indexer|media:"+id).encode()).hexdigest(),"presentation":{"category":"media_asset","canonicalUrl":"/media/"+id,"title":"Video"},"provenance":{"source":"420Indexer","chainId":420}} for id in ("asset-1","secret")]
         code,value=self.req("GET","/native/media/v1/search?q=video");self.assertEqual(code,200);self.assertEqual([x["id"] for x in value["data"]["items"]],["asset-1"])
         self.assertEqual(self.req("GET","/v1/nonexistent")[0],404)
         self.assertEqual(self.req("POST","/v1/feed",b"{}")[0],405)
@@ -124,6 +125,18 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.req("POST",path,body,self.auth("POST",path,body,"u",wallet=WALLET,token="t"*43))[0],401)
         self.assertEqual(self.native.media.calls[-1][2],"Bearer "+"t"*43)
         self.req("GET","/v1/feed");self.assertIsNone(self.native.media.calls[-1][2])
+    def test_relay_admission_limits_before_owner_calls(self):
+        from unittest.mock import patch
+        from doobtube.security.relay import POLICIES
+        path="/native/media/v1/uploads/admit";body=b"{}"
+        with patch.dict(POLICIES,{"upload.admission":(2,4,3600)}):
+            for i in range(2):
+                self.assertEqual(self.req("POST",path,body,self.auth("POST",path,body,"budget-"+str(i),wallet=WALLET,token="t"*43))[0],401)
+            calls=len(self.native.media.calls)
+            status,result=self.req("POST",path,body,self.auth("POST",path,body,"budget-3",wallet=WALLET,token="t"*43))
+            self.assertEqual(status,429)
+            self.assertEqual(result["error"]["code"],"RATE_LIMITED")
+            self.assertEqual(len(self.native.media.calls),calls)
     def test_deadline_disconnect_and_connection_capacity(self):
         tr=Transport(Endpoint(self.native.origin,"127.0.0.1",True),deadline=2,attempts=1)
         cancelled=threading.Event();b=Budget(2,cancelled.is_set);token=current.set(b)

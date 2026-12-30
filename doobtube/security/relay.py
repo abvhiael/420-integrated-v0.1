@@ -22,9 +22,9 @@ def relay_operation(method,path):
     if method in ("GET","HEAD"):return "owner.read"
     if path.startswith("uploads/"):
         return "upload.transfer" if path.endswith("/chunk") else "upload.admission"
-    if path.startswith("broadcasts"):
+    if path.startswith(("broadcasts","livestreams")):
         return "broadcast.clip" if path.endswith("/clip") else "broadcast.control"
-    if path.startswith("creator-subscriptions"):return "subscription.mutation"
+    if path.startswith(("creator-subscriptions","notifications/subscriptions")):return "subscription.mutation"
     if path.startswith("moderation/"):return "moderation.mutation"
     return "owner.mutation"
 

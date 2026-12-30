@@ -13,7 +13,7 @@ test('DT-R10 locator is exact same-origin, current, bounded and publication-scop
   assert.throws(()=>verifiedPlaybackLocator(grant,{...asset,status:'READY'},origin,now));
 });
 test('DT-R10 publication client uses owner endpoints and no-store',async()=>{
-  const calls=[];const client=new MediaService({baseUrl:origin+'/native/media',fetchImpl:async(url,options)=>{calls.push({url,options});return new Response(JSON.stringify({version:'v1',data:asset}),{status:200});}});
+  const calls=[];const client=new MediaService({baseUrl:origin+'/native/media',fetchImpl:async(url,options)=>{calls.push({url,options});return new Response(JSON.stringify({version:'v1',data:asset}),{status:200,headers:{'content-type':'application/json'}});}});
   await client.publication(id);await client.playbackLocator(id);await client.changePublication(id,{action:'visibility',version:3,visibility:'UNLISTED'},'test-key');
   assert.deepEqual(calls.map(x=>x.url),[origin+'/native/media/v1/publications/'+id,origin+'/native/media/v1/publications/'+id+'/locator',origin+'/native/media/v1/publications/'+id]);
   assert.ok(calls.every(x=>x.options.cache==='no-store'&&x.options.redirect==='error'));

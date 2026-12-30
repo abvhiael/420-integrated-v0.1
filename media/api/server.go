@@ -23,6 +23,7 @@ type Server struct {
 	Security *SecurityConfig
 	projectionSource *IndexedProjectionSource
 	projectionToken [32]byte
+	scopedUploads ScopedUploads
 }
 
 func NewServer(backend Backend) (*Server, error) {
@@ -43,6 +44,11 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/assets", s.handleListAssets)
 	mux.HandleFunc("GET /v1/assets/{id}", s.handleGetAsset)
 	mux.HandleFunc("POST /v1/uploads/prepare", s.handlePrepareUpload)
+	mux.HandleFunc("POST /v1/uploads/admit", s.handleScopedUpload)
+	mux.HandleFunc("GET /v1/uploads/{id}", s.handleScopedUpload)
+	mux.HandleFunc("POST /v1/uploads/{id}/chunk", s.handleScopedUpload)
+	mux.HandleFunc("POST /v1/uploads/{id}/finish", s.handleScopedUpload)
+	mux.HandleFunc("POST /v1/uploads/{id}/abandon", s.handleScopedUpload)
 	mux.HandleFunc("POST /v1/livestreams", s.handleCreateLivestream)
 	mux.HandleFunc("GET /v1/livestreams/{id}", s.handleGetLivestream)
 	mux.HandleFunc("POST /v1/livestreams/{id}/start", s.handleStartLivestream)
@@ -92,6 +98,10 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 	if caps.ServiceID != ServiceID || caps.APIVersion != Version || caps.Compatibility != CompatibilityMajor {
 		s.fail(w, http.StatusServiceUnavailable, CodeUnavailable, "backend capability contract mismatch")
 		return
+	}
+	if s.scopedUploads!=nil && s.Security!=nil {
+		if caps.Features==nil { caps.Features=map[string]bool{} }
+		caps.Features["media.scoped_upload_v1"]=true
 	}
 	s.write(w, http.StatusOK, caps)
 }

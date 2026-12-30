@@ -36,3 +36,5 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F29 | high | Unstable public enumeration and withdrawn media retained across pages | DT-R07 | CLOSED — repository qualified and merged — persistent bounded membership snapshots, current Media revalidation and stale feed reset |
 
 | DT-F30 | high | Live Media scoped-upload owner composition, canonical wallet placement and provider credentials not provisioned | DT-R08 / live release gate | OPEN — actual adapter, owner-only retrieval/retirement and scheduler repository-qualified; live owner configuration, canonical records, ingress and scheduler activation required |
+
+| DT-F31 | high | Media processing owner executable dispatch and canonical Compute/result confirmation | DT-R09 / live release gate | CLOSED at repository scope — executable build, owner input controls, actual provider recovery, local Anvil finalized result and real Compute/Media funding composition qualified and merged. Live owner provisioning, actual end-to-end deployment and scheduler activation remain OPEN. |

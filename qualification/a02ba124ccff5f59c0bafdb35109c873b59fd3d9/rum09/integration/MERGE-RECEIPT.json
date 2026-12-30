@@ -1,0 +1,87 @@
+{
+  "milestone": "RUM-09",
+  "status": "CLOSED",
+  "qualification": {
+    "source": "a02ba124ccff5f59c0bafdb35109c873b59fd3d9",
+    "runId": 52657350043,
+    "jobId": 162956903975,
+    "artifactId": 18202850570,
+    "artifactDigest": "sha256:b9283e194da81ff044f5a5b2f5fb6bb192b875096de2cd3ef2b102d50a7529b5",
+    "conclusion": "success",
+    "jobConclusion": "success",
+    "archive": "b41ad3d7b331588e6fe3237786a95f04926d403e",
+    "archiveManifestBlob": "920e824bbe089572be346ea5d93a3aa087be4032",
+    "archiveEntries": 19,
+    "independentReadback": "passed",
+    "authenticatedMoves": {
+      "chromium": 51,
+      "firefox": 28,
+      "webkit": 55
+    },
+    "modelTests": 14,
+    "localBrowserEngines": 3,
+    "workerRegressionEngines": 3,
+    "artworkAssets": 203
+  },
+  "integration": {
+    "base": "bf5cdebba522413aed38ed40867a9d517132eac9",
+    "cleanup": "8d88ce2d444ed4b8022c5c35e9c6d7943d759333",
+    "pr": 1913,
+    "merge": "394591a02e85f7da2dd021fd3b2a2463521b3525",
+    "tree": "2d6d9d7d26bdd1f9c12f5670351d5f3259ce4909",
+    "parents": [
+      "bf5cdebba522413aed38ed40867a9d517132eac9",
+      "8d88ce2d444ed4b8022c5c35e9c6d7943d759333"
+    ],
+    "mergedAt": "2026-12-30T02:09:32Z",
+    "mergeableStateBeforeMerge": "clean",
+    "implementationBlobs": {
+      "packages/rummy/ai-runtime.mjs": "305ac6d77aacbb1c986e412106fa6e4c6b7a35a4",
+      "packages/rummy/tabletop/accessibility.mjs": "313be4aabf7f9baf348dc74573b4fdd1befd92cd",
+      "packages/rummy/tabletop/browser-accessibility.test-helpers.mjs": "f14c3b0d7bd90085ac7c0ca4baa9c5a27bfef6a1",
+      "packages/rummy/tabletop/build-internal.mjs": "af885bfb866301b5bdbd25f76759ce51b1ba27be",
+      "packages/rummy/tabletop/local-browser.test.mjs": "2db988b7e9048b78527b55c23a65bdc013dfdd3b",
+      "packages/rummy/tabletop/online-browser.test.mjs": "6718ee8803e4a5f28f1f43e28b14ac348adeb460",
+      "packages/rummy/tabletop/online-entry.mjs": "0e7e9a23c3341a8f07782b53c312b7aa232d6aa0",
+      "packages/rummy/tabletop/online.css": "28713bec1aac68819a9fd85657353c4c2761649e",
+      "packages/rummy/tabletop/tabletop.css": "ded8cd2962eb0ea5e770fcd2367b4a1d87a1879f",
+      "packages/rummy/tabletop/tabletop.mjs": "241b260508aa410afa846ceb1e7d2ddb702b9b8d"
+    },
+    "matched": 10,
+    "mismatches": 0,
+    "temporaryPathsRemoved": [
+      ".github/workflows/rum09-browser-qualification.yml",
+      "qualification/rum09/qualification-workflow.yml",
+      "qualification/rum09/request.json"
+    ],
+    "workflowsScanned": 1144,
+    "prospectiveAutomaticTriggers": [],
+    "cleanupPushWorkflowRuns": 0,
+    "prWorkflowRuns": 0,
+    "mergePushWorkflowRuns": 0,
+    "cloudflareChecksSkipped": 5
+  },
+  "findings": {
+    "resolved": [
+      "WebKit worker module imports",
+      "focus and action activation loss during polling",
+      "host configuration draft loss during polling",
+      "stale test membership revision"
+    ],
+    "open": [
+      "RUM-01-F01 — inherited Backgammon static budget finding",
+      "Artwork likeness rights disposition",
+      "Production deployment and migrations remain gated",
+      "Inherited documentation warnings; global documentation qualification not rerun"
+    ],
+    "previouslyResolved": [
+      "RUM-05-F01 — protected-discard dead end, resolved RUM-07"
+    ]
+  },
+  "next": {
+    "milestone": "RUM-10",
+    "title": "Security, concurrency and endurance qualification",
+    "status": "ACTIVE",
+    "production": false
+  }
+}

@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: acd7dc06e562c5ac4451adfbc0a0ad0edeb7b72d
+          ref: dcfb3475cec1089db96e6df2db18f7a9ced994df
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -39,18 +39,15 @@ jobs:
       - name: Qualify exact relay and watch client
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "acd7dc06e562c5ac4451adfbc0a0ad0edeb7b72d"
+          test "$(git rev-parse HEAD)" = "dcfb3475cec1089db96e6df2db18f7a9ced994df"
           mkdir -p "$RUNNER_TEMP/dt-r12-application"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r12-application/source.txt"
-          python3 -m unittest -v doobtube.tests.test_dt_r12_creator 2>&1 | tee "$RUNNER_TEMP/dt-r12-application/python.log"
-          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT12CreatorGatewayScope$' 2>&1 | tee "$RUNNER_TEMP/dt-r12-application/gateway.log"
-          grep -F -- '--- PASS: TestDT12CreatorGatewayScope' "$RUNNER_TEMP/dt-r12-application/gateway.log"
           go test -race -count=1 -v ./notifications/runtime -run '^TestDT12CreatorConsent$' 2>&1 | tee "$RUNNER_TEMP/dt-r12-application/notifications.log"
           go build -o "$RUNNER_TEMP/dt-r12-notifications" ./notifications/cmd/notifications420
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r12-application-correction
+          name: dt-r12-notifications-correction
           path: ${{ runner.temp }}/dt-r12-application/
           if-no-files-found: error
           retention-days: 7

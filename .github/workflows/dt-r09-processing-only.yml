@@ -1,4 +1,4 @@
-name: DT-R09 Compute binding and affected canonical custody qualification
+name: DT-R09 actual resource bounds qualification
 on:
   push:
     branches: [dt-r09-processing-only]
@@ -12,16 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f3fe04a1183430dbd05a5022dde245fcf076bf3a
+          ref: 8f88e228dde248b1f77263cc3c7b894b20fc6fc7
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /media/
-            /execution/storage/
-            /sdk/storage420/
-            *.go
-            *.sql
-            *.json
+            /media/node/
+            /media/security/
+            /media/fixtures/
             /go.mod
             /go.sum
       - uses: actions/setup-go@v5
@@ -32,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f3fe04a1183430dbd05a5022dde245fcf076bf3a"
+          test "$(git rev-parse HEAD)" = "8f88e228dde248b1f77263cc3c7b894b20fc6fc7"
           mkdir -p "$RUNNER_TEMP/dt-r09"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09/source.txt"
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -57,47 +54,15 @@ jobs:
           printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r09/codec-image.txt"
           ffmpeg -version > "$RUNNER_TEMP/dt-r09/ffmpeg-version.txt"
           rm -rf "$build"
-      - name: Qualify canonical derivative custody with real provider fixture
+      - name: Qualify actual resource bounds only
         run: |
           set -euo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/canonical-custody.log"
-          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives' "$RUNNER_TEMP/dt-r09/canonical-custody.log"
+          go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09ActualResourceBounds$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
+          grep -F -- '--- PASS: TestDT09ActualResourceBounds' "$RUNNER_TEMP/dt-r09/tests.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r09-compute-custody
+          name: dt-r09-resource-bounds
           path: ${{ runner.temp }}/dt-r09/
-          if-no-files-found: error
-          retention-days: 7
-  compute-binding:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: f3fe04a1183430dbd05a5022dde245fcf076bf3a
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /media/node/
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Qualify the new Compute binding adapter only
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f3fe04a1183430dbd05a5022dde245fcf076bf3a"
-          mkdir -p "$RUNNER_TEMP/dt-r09-compute"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09-compute/source.txt"
-          go test -race -count=1 -v ./media/node/ethadapter -run '^TestDT09CanonicalComputeBinding$' 2>&1 | tee "$RUNNER_TEMP/dt-r09-compute/tests.log"
-          grep -F -- '--- PASS: TestDT09CanonicalComputeBinding' "$RUNNER_TEMP/dt-r09-compute/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r09-compute-binding
-          path: ${{ runner.temp }}/dt-r09-compute/
           if-no-files-found: error
           retention-days: 7

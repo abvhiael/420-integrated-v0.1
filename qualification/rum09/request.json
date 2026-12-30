@@ -1,6 +1,9 @@
 {
-  "candidate": "b6412f6d5a647326daa4f0c165131928ad360042",
-  "scope": "RUM-09 corrective WebKit local, all-browser worker parity, previously unexecuted authenticated browser matrix; retain original receipts",
-  "priorRun": 52652271764,
+  "candidate": "6aef65b185843644dd3ac3d8cdd30278ae497385",
+  "scope": "Authenticated Chromium Firefox WebKit only; preserve and independently archive completed local and worker receipts",
+  "priorRuns": [
+    52652271764,
+    52653232095
+  ],
   "production": false
 }

@@ -52,6 +52,7 @@ type scopedRecord struct{
  Chain uint64
  Network string
  Plan provider.DeveloperUploadPlan
+ Publication videoPublicationRecord
 }
 func NewScopedVideoUploads(root string,chain uint64,network string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
  if !filepath.IsAbs(root)||chain==0||network==""||g.Rights==nil{return nil,unavailable()}

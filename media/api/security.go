@@ -44,9 +44,12 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		capability, protected := protectedCapability(r.Method, r.URL.Path)
 		if !protected {
-			next.ServeHTTP(w, r)
-			return
-		}
+   // Public/unlisted access needs no wallet. A presented bearer must still
+   // be verified; never silently downgrade an invalid private session.
+   optional:=(r.Method=="GET"||r.Method=="HEAD")&&(strings.HasPrefix(r.URL.Path,"/v1/publications/")||strings.HasPrefix(r.URL.Path,"/v1/playback/"))
+   if !optional||r.Header.Get("Authorization")==""{next.ServeHTTP(w,r);return}
+   capability="media.read"
+  }
 		token := bearerToken(r.Header.Get("Authorization"))
 		now := time.Now().UTC()
 		if s.Security.Now != nil {
@@ -65,6 +68,7 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
 }
 
 func protectedCapability(method, path string) (string, bool) {
+ if method==http.MethodPost&&strings.HasPrefix(path,"/v1/publications/"){return "media.upload",true}
 	if method==http.MethodGet && strings.HasPrefix(path,"/v1/uploads/") && strings.HasSuffix(path,"/content") { return "media.read",true }
 	if method==http.MethodPost && strings.HasPrefix(path,"/v1/uploads/") && strings.HasSuffix(path,"/retire") { return "media.retire",true }
 	if (method == http.MethodPost || method == http.MethodGet) && strings.HasPrefix(path, "/v1/uploads/") {

@@ -24,6 +24,7 @@ type Server struct {
 	projectionSource *IndexedProjectionSource
 	projectionToken [32]byte
 	scopedUploads ScopedUploads
+ videoPublications VideoPublications
 }
 
 func NewServer(backend Backend) (*Server, error) {
@@ -41,6 +42,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/ecosystem-shares/{id}", s.handleEcosystemShare)
 	mux.HandleFunc("GET /v1/projection/checkpoint", s.handleProjection)
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
+	mux.HandleFunc("GET /v1/publications/{id}", s.handleVideoPublication)
+	mux.HandleFunc("POST /v1/publications/{id}", s.handleVideoPublication)
+	mux.HandleFunc("GET /v1/publications/{id}/locator", s.handleVideoPublication)
+	mux.HandleFunc("GET /v1/playback/{id}/{ticket}", s.handleVideoPublication)
 	mux.HandleFunc("GET /v1/assets", s.handleListAssets)
 	mux.HandleFunc("GET /v1/assets/{id}", s.handleGetAsset)
 	mux.HandleFunc("POST /v1/uploads/prepare", s.handlePrepareUpload)
@@ -104,6 +109,7 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 	if s.scopedUploads!=nil && s.Security!=nil {
 		if caps.Features==nil { caps.Features=map[string]bool{} }
 		caps.Features["media.scoped_upload_v1"]=true
+ if s.videoPublications!=nil { caps.Features["media.video_publication_v1"]=true }
 	}
 	s.write(w, http.StatusOK, caps)
 }

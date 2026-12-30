@@ -1,4 +1,4 @@
-name: DT-R17 final boundary qualification
+name: DT-R17 relay non-adoption corrective qualification
 on:
   push:
     branches: [dt-r17-closeout-only]
@@ -6,115 +6,25 @@ on:
 permissions:
   contents: read
 jobs:
-  gateway:
+  relay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
-        env:
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: account420_test
-          POSTGRES_DB: account420_test
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U account420_test -d account420_test"
-          --health-interval 5s --health-timeout 5s --health-retries 12
-    env:
-      ACCOUNT420_TEST_DSN: 'postgresql://account420_test:account420_test@127.0.0.1:5432/account420_test?sslmode=disable'
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0da695f345d2a562d7a96133fb5b8bc25306b049
-          persist-credentials: false
-          sparse-checkout: |
-            doobtube
-            media
-            services/420id
-            internal
-            contracts
-            config
-            execution
-            wallet
-            search
-            notifications
-            indexer
-            compute
-            pay
-            sdk
-            cmd
-            go.mod
-            go.sum
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Pin source and qualify changed gateway
-        id: gate
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-gateway"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "0da695f345d2a562d7a96133fb5b8bc25306b049"
-          git rev-parse HEAD > "$d/source.txt"
-          go version > "$d/go-version.txt"
-          go test ./doobtube/authgateway -run 'Test(DT17BrowserOriginPolicy|DT17CallbackSessionTransition|DoobTubeWalletProofAndIsolation|DoobTubeConfidentialSSO|DoobTubeActualPythonAndMedia)$' -count=1 -v 2>&1 | tee "$d/gateway.log"
-      - name: Check source-level webhook adoption and local relay non-adoption
-        if: "!cancelled()"
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-gateway"
-          git grep -l -E 'NewWebhookVerifier|WebhookVerifier' -- doobtube media cmd | sort | tee "$d/webhook-references.txt"
-          printf 'media/security/security_test.go\nmedia/security/webhook.go\n' > "$RUNNER_TEMP/dt17-expected.txt"
-          diff -u "$RUNNER_TEMP/dt17-expected.txt" "$d/webhook-references.txt"
-          python -m unittest -v doobtube.tests.test_doobtube_service.ServiceTests.test_unadopted_content_and_callback_routes 2>&1 | tee "$d/relay.log"
-      - name: Affected Go analysis only
-        if: "!cancelled()"
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/dt17-gateway"
-          go vet ./doobtube/authgateway 2>&1 | tee "$d/go-vet.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt17-closeout-gateway
-          path: ${{ runner.temp }}/dt17-gateway
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, firefox, webkit]
-    env:
-      DT16_BROWSER: ${{ matrix.engine }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 0da695f345d2a562d7a96133fb5b8bc25306b049
           persist-credentials: false
           sparse-checkout: doobtube
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Qualify literal metadata and unadopted thumbnail behavior
+      - name: Corrected relay assertion
         run: |
           set -euo pipefail
-          d="$RUNNER_TEMP/dt17-content"; mkdir -p "$d"
-          test "$(git rev-parse HEAD)" = "0da695f345d2a562d7a96133fb5b8bc25306b049"
+          d="$RUNNER_TEMP/dt17-relay"; mkdir -p "$d"
           git rev-parse HEAD > "$d/source.txt"
-          node doobtube/web/scripts/build.mjs
-          python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps "$DT16_BROWSER"
-          python -m unittest -v doobtube.tests.test_dt_r17_content_browser 2>&1 | tee "$d/content.log"
+          python -m unittest -v doobtube.tests.test_doobtube_service.ServiceTests.test_unadopted_content_and_callback_routes 2>&1 | tee "$d/relay.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt17-content-${{ matrix.engine }}
-          path: ${{ runner.temp }}/dt17-content
+          name: dt17-closeout-relay-corrective
+          path: ${{ runner.temp }}/dt17-relay

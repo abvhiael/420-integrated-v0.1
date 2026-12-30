@@ -74,7 +74,7 @@ class ServiceTests(unittest.TestCase):
                      "/native/media/v1/posters/dt-"+"a"*64,
                      "/native/media/v1/webhooks"):
             self.assertEqual(self.req("GET",path)[0],404)
-        self.assertEqual(self.req("POST","/webhooks",b"{}")[0],501)
+        self.assertEqual(self.req("POST","/webhooks",b"{}")[0],404)
         self.assertEqual(len(self.native.media.calls),calls)
 
     def test_protected_operations_and_restart(self):

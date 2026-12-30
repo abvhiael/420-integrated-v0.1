@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             bong-goggles/web
             packages/tarabish
+            packages/rummy
             services/bong-goggles-account-social
             qualification/ff02
           sparse-checkout-cone-mode: true

@@ -16,16 +16,19 @@ on:
 permissions:
   contents: read
 jobs:
+  rum08-scope:
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer'))) }}
+    uses: ./.github/workflows/rum08-closeout-scope.yml
   rum07-scope:
-    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer'))) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:')))) }}
     uses: ./.github/workflows/rum07-closeout-scope.yml
   tb07-scope:
-    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer'))) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer'))) && (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb07-closeout-scope.yml
   backend:
-    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer'))) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer'))) && (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -38,7 +41,7 @@ jobs:
       - run: go test -race -count=1 -run '^TestRS6' ./services/bong-goggles-account-social ./cmd/bong-goggles-social
       - run: go build ./cmd/bong-goggles-social
   integration:
-    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer'))) }}
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-08-multiplayer') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-08: merge qualified multiplayer'))) && (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-07-backend') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-07:'))) && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (!(github.event_name == 'pull_request' && github.head_ref == 'implementation/tb-07-multiplayer')))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     services:

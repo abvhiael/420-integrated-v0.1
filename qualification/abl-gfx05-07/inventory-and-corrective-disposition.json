@@ -1,0 +1,929 @@
+{
+  "milestone": "GFX-05.07",
+  "status": "qualified-native-art-candidate-pending-integration",
+  "sourceInventoryCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+  "originalOrExactCorrectedPoseBlobsVerified": 48,
+  "correctedSprites": 17,
+  "retainedExpressive": 25,
+  "canonicalNeutralsRetained": 6,
+  "previouslyQualifiedCorrectiveSpritesRetained": 24,
+  "sourceOnlyMasters": 6,
+  "pixelExactMasterCells": 48,
+  "repoReview": {
+    "path": "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
+    "bytes": 8425400,
+    "sha256": "96625476dc64edd9e854fbc055e47e9f3c22595823b409a66af8cd325b15474f",
+    "gitBlob": "f2bf8280261a3b47d7a6b3d7edc1dff6aa1d2cac",
+    "dimensions": [
+      2975,
+      2588
+    ],
+    "cells": [
+      {
+        "stage": "germination",
+        "pose": "neutral",
+        "origin": [
+          199,
+          78
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          91
+        ],
+        "dimensions": [
+          330,
+          389
+        ],
+        "sourceDimensions": [
+          418,
+          493
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "disappointed",
+        "origin": [
+          910,
+          78
+        ],
+        "dimensions": [
+          279,
+          402
+        ],
+        "sourceDimensions": [
+          341,
+          491
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "working",
+        "origin": [
+          1235,
+          115
+        ],
+        "dimensions": [
+          330,
+          365
+        ],
+        "sourceDimensions": [
+          533,
+          589
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          173
+        ],
+        "dimensions": [
+          330,
+          307
+        ],
+        "sourceDimensions": [
+          611,
+          569
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "surprised",
+        "origin": [
+          1946,
+          78
+        ],
+        "dimensions": [
+          308,
+          402
+        ],
+        "sourceDimensions": [
+          485,
+          633
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "contemplating",
+        "origin": [
+          2323,
+          78
+        ],
+        "dimensions": [
+          253,
+          402
+        ],
+        "sourceDimensions": [
+          331,
+          525
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          125
+        ],
+        "dimensions": [
+          330,
+          355
+        ],
+        "sourceDimensions": [
+          583,
+          627
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "neutral",
+        "origin": [
+          199,
+          498
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          519
+        ],
+        "dimensions": [
+          330,
+          381
+        ],
+        "sourceDimensions": [
+          434,
+          501
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "disappointed",
+        "origin": [
+          914,
+          498
+        ],
+        "dimensions": [
+          272,
+          402
+        ],
+        "sourceDimensions": [
+          340,
+          502
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "working",
+        "origin": [
+          1235,
+          566
+        ],
+        "dimensions": [
+          330,
+          334
+        ],
+        "sourceDimensions": [
+          558,
+          564
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          560
+        ],
+        "dimensions": [
+          330,
+          340
+        ],
+        "sourceDimensions": [
+          607,
+          625
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "surprised",
+        "origin": [
+          1942,
+          498
+        ],
+        "dimensions": [
+          316,
+          402
+        ],
+        "sourceDimensions": [
+          507,
+          646
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "contemplating",
+        "origin": [
+          2320,
+          498
+        ],
+        "dimensions": [
+          260,
+          402
+        ],
+        "sourceDimensions": [
+          340,
+          526
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          509
+        ],
+        "dimensions": [
+          330,
+          391
+        ],
+        "sourceDimensions": [
+          551,
+          653
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "neutral",
+        "origin": [
+          199,
+          918
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          936
+        ],
+        "dimensions": [
+          330,
+          384
+        ],
+        "sourceDimensions": [
+          450,
+          524
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "disappointed",
+        "origin": [
+          915,
+          918
+        ],
+        "dimensions": [
+          269,
+          402
+        ],
+        "sourceDimensions": [
+          349,
+          521
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "working",
+        "origin": [
+          1235,
+          944
+        ],
+        "dimensions": [
+          330,
+          376
+        ],
+        "sourceDimensions": [
+          512,
+          584
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          994
+        ],
+        "dimensions": [
+          330,
+          326
+        ],
+        "sourceDimensions": [
+          615,
+          607
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "surprised",
+        "origin": [
+          1961,
+          918
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          475,
+          686
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "contemplating",
+        "origin": [
+          2314,
+          918
+        ],
+        "dimensions": [
+          272,
+          402
+        ],
+        "sourceDimensions": [
+          352,
+          521
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "affectionate",
+        "origin": [
+          2645,
+          918
+        ],
+        "dimensions": [
+          309,
+          402
+        ],
+        "sourceDimensions": [
+          529,
+          688
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1338
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          1352
+        ],
+        "dimensions": [
+          330,
+          388
+        ],
+        "sourceDimensions": [
+          449,
+          528
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "disappointed",
+        "origin": [
+          913,
+          1338
+        ],
+        "dimensions": [
+          273,
+          402
+        ],
+        "sourceDimensions": [
+          359,
+          528
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "working",
+        "origin": [
+          1235,
+          1374
+        ],
+        "dimensions": [
+          330,
+          366
+        ],
+        "sourceDimensions": [
+          559,
+          620
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1414
+        ],
+        "dimensions": [
+          330,
+          326
+        ],
+        "sourceDimensions": [
+          631,
+          623
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "surprised",
+        "origin": [
+          1949,
+          1338
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          498,
+          665
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "contemplating",
+        "origin": [
+          2313,
+          1338
+        ],
+        "dimensions": [
+          274,
+          402
+        ],
+        "sourceDimensions": [
+          357,
+          523
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          1356
+        ],
+        "dimensions": [
+          330,
+          384
+        ],
+        "sourceDimensions": [
+          586,
+          682
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1758
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          1772
+        ],
+        "dimensions": [
+          330,
+          388
+        ],
+        "sourceDimensions": [
+          450,
+          529
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "disappointed",
+        "origin": [
+          913,
+          1758
+        ],
+        "dimensions": [
+          274,
+          402
+        ],
+        "sourceDimensions": [
+          359,
+          526
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "working",
+        "origin": [
+          1235,
+          1781
+        ],
+        "dimensions": [
+          330,
+          379
+        ],
+        "sourceDimensions": [
+          516,
+          593
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1834
+        ],
+        "dimensions": [
+          330,
+          326
+        ],
+        "sourceDimensions": [
+          620,
+          612
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "surprised",
+        "origin": [
+          1946,
+          1758
+        ],
+        "dimensions": [
+          307,
+          402
+        ],
+        "sourceDimensions": [
+          536,
+          703
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "contemplating",
+        "origin": [
+          2310,
+          1758
+        ],
+        "dimensions": [
+          279,
+          402
+        ],
+        "sourceDimensions": [
+          364,
+          524
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "affectionate",
+        "origin": [
+          2638,
+          1758
+        ],
+        "dimensions": [
+          323,
+          402
+        ],
+        "sourceDimensions": [
+          572,
+          712
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "neutral",
+        "origin": [
+          199,
+          2178
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          2211
+        ],
+        "dimensions": [
+          330,
+          369
+        ],
+        "sourceDimensions": [
+          475,
+          531
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "disappointed",
+        "origin": [
+          913,
+          2178
+        ],
+        "dimensions": [
+          273,
+          402
+        ],
+        "sourceDimensions": [
+          359,
+          528
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "working",
+        "origin": [
+          1235,
+          2181
+        ],
+        "dimensions": [
+          330,
+          399
+        ],
+        "sourceDimensions": [
+          509,
+          615
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          2260
+        ],
+        "dimensions": [
+          330,
+          320
+        ],
+        "sourceDimensions": [
+          625,
+          607
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "surprised",
+        "origin": [
+          1951,
+          2178
+        ],
+        "dimensions": [
+          298,
+          402
+        ],
+        "sourceDimensions": [
+          976,
+          1315
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "contemplating",
+        "origin": [
+          2311,
+          2178
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          362,
+          524
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          2197
+        ],
+        "dimensions": [
+          330,
+          383
+        ],
+        "sourceDimensions": [
+          556,
+          646
+        ]
+      }
+    ],
+    "method": "48 exact-source PNGs rendered as review-only proportional LANCZOS proxies, source masters unscaled"
+  },
+  "corrections": [
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-disappointed.png",
+      "gitBlob": "8a5828f5e55fb542c980f03b41421229c2167e25",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-contemplating.png",
+      "gitBlob": "3c23ada1ff5ffda3165775b3b72ee316c4a2ab7a",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-celebrating.png",
+      "gitBlob": "9cc5caad2073a37088329bfa1ba3a722d4876ca9",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-disappointed.png",
+      "gitBlob": "b1a79689bd881b2e9db0cbadcb02faf5ce72db88",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-contemplating.png",
+      "gitBlob": "b1619821fda0d62206b0aaa689dc18524d9cd68e",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-celebrating.png",
+      "gitBlob": "884ec3591780eb09406b2a86864ccfabb9da0d37",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-disappointed.png",
+      "gitBlob": "c46ba0dd1218ee3de418ea35d4efdafe678701fb",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-contemplating.png",
+      "gitBlob": "ea22ee287489e49b6c677796cb0037a6033e83d4",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-celebrating.png",
+      "gitBlob": "181e9b4c7fbe924fe933bc70f8d3277edc7ddff7",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-disappointed.png",
+      "gitBlob": "b16e6f19794ed0b3851db8e12e8a2702b1f84de3",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-contemplating.png",
+      "gitBlob": "9c5aaabe994c110255407f9fb43d07545f5db998",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-celebrating.png",
+      "gitBlob": "5d7c9a32473ded59c6843f732955b3b1169ee5db",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-disappointed.png",
+      "gitBlob": "fa310c9116a8e7d81a641ae2621a4abbaa0069d6",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-contemplating.png",
+      "gitBlob": "98d30804117ec3c6c1ad61e1101a266ea8014f3c",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-celebrating.png",
+      "gitBlob": "1b8ecdf1d5574881320a83e010cb145614fffc84",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-disappointed.png",
+      "gitBlob": "272dae1644d33e6c2b98e26376f2f77aa9158176",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-contemplating.png",
+      "gitBlob": "2d274ce81bc10fb30466c24553fbd0e0665baf65",
+      "method": "Canonical-neutral localized wardrobe patch; unchanged native dimensions and alpha, all changes confined to correction regions."
+    }
+  ],
+  "retainedDisposition": "Germination celebrating retained after visual review; 24 previous corrective PNGs reused. No new baked props or detached visual effects.",
+  "limitations": [
+    "Minor age-dependent garment wear and inked trim variations retained; static art candidate, not pixel-identical wardrobe in every pose.",
+    "Working kneeling and relaxing ground-seated; interaction proxies are art-only, not tested scene/prop bindings.",
+    "Native source resolution retained, no artificial upscale."
+  ],
+  "workflow": {
+    "runId": 52695483941,
+    "result": "success",
+    "job": "native-artwork-only",
+    "exactSource": "0f648e19c9317ed1a7db545c40e49238f0dabf6b"
+  },
+  "ciPolicy": "One focused artwork-only assembly run; no unrelated application tests or deployment.",
+  "readbackRef": "qualification/abl-gfx05-07/independent-readback.json",
+  "calibrationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+}

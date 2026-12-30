@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.03 Racket Raccoon and GFX-05.04 Marigold Marten closed. Remaining 420 other-character standard expressive poses, expression studies, applicable specialized poses/props and later composition qualification."
+        "GFX-05.03–06 closed; GFX-05.07 art-only qualification complete, integration pending. Remaining 294 other-character standard expressive poses, expression studies, applicable specialized poses/props and later composition qualification."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1551,12 +1551,33 @@
         {
           "id": "GFX-05.07",
           "title": "Skunky Brewster — 42 additional standard poses",
-          "status": "planned-ready",
+          "status": "qualified-pending-merge",
           "predecessor": "GFX-05.06",
-          "deliverableRefs": [],
-          "evidenceRefs": [],
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-harvest-poses.png",
+            "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+            "qualification/abl-gfx05-07/final-native-qualification.json",
+            "qualification/abl-gfx05-07/final-anchor-calibration.json",
+            "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
+            "qualification/abl-gfx05-07/independent-readback.json"
+          ],
           "openIssues": [],
-          "predecessorClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
+          "predecessorClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json",
+          "qualifiedSourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 37
         }
       ]
     },
@@ -5434,7 +5455,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–06 closed; GFX-05.07 Skunky Brewster ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–06 closed; GFX-05.07 qualified pending merge. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

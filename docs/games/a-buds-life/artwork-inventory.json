@@ -50,7 +50,14 @@
     "gfx05PeteIndependentReadback": "qualification/abl-gfx05-06/independent-readback.json",
     "gfx05PeteStatus": "closed",
     "gfx05PeteMergeCommit": "9d1e0fda3d36d6f54abffe1fde926baf1d997666",
-    "gfx05PeteClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
+    "gfx05PeteClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json",
+    "gfx05SkunkySourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+    "gfx05SkunkyQualification": "qualification/abl-gfx05-07/final-native-qualification.json",
+    "gfx05SkunkyReconciliation": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+    "gfx05SkunkyCalibration": "qualification/abl-gfx05-07/final-anchor-calibration.json",
+    "gfx05SkunkyConsolidatedReview": "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
+    "gfx05SkunkyIndependentReadback": "qualification/abl-gfx05-07/independent-readback.json",
+    "gfx05SkunkyStatus": "qualified-pending-merge; static art only"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -31422,6 +31429,5876 @@
         "independentSha256Match": true
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 418,
+      "height": 493,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 334751,
+      "sha256": "9b424542e0e1a3f317867423612d112fb00689e6d60a1f727c1eb4815d2376f2",
+      "gitBlob": "73f6e1d11077a01b9b5c8c5ce093310e134e9d92",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        410,
+        485
+      ],
+      "transparentPixels": 95432,
+      "opaquePixels": 108928,
+      "intermediatePixels": 1714,
+      "renderScalePerBuddyHeight": 0.0025155431,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          233.5,
+          484
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              233.5,
+              484
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              233.5,
+              484
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              164,
+              144
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              241,
+              280
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              202.5,
+              212
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              132,
+              484
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              335,
+              479
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              56,
+              40
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              366,
+              36
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "73f6e1d11077a01b9b5c8c5ce093310e134e9d92",
+        "origin": "Matching retained expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 341,
+      "height": 491,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 333576,
+      "sha256": "edfee1cd112d6f3ca9adae543308acc8fd77f57ef4d1de2ae3de393f64625698",
+      "gitBlob": "8a5828f5e55fb542c980f03b41421229c2167e25",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        333,
+        483
+      ],
+      "transparentPixels": 73460,
+      "opaquePixels": 92644,
+      "intermediatePixels": 1327,
+      "renderScalePerBuddyHeight": 0.0020127966,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          208,
+          483
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              208,
+              483
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              208,
+              483
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              186,
+              167
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              188,
+              292
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              187,
+              229.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              163,
+              483
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253,
+              475
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              198,
+              334
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              248,
+              330
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "8a5828f5e55fb542c980f03b41421229c2167e25",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 533,
+      "height": 589,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 527823,
+      "sha256": "d28a0a286aa6aad5025ba3c92afbdca6bc402ffcb528912705e4e6879bf2b1f9",
+      "gitBlob": "a276a2c6f3fb64427feee2921b1d56eab397d41b",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        521,
+        577
+      ],
+      "transparentPixels": 126512,
+      "opaquePixels": 262,
+      "intermediatePixels": 187163,
+      "renderScalePerBuddyHeight": 0.0017641674,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          223,
+          577
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223,
+              577
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              577
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              224,
+              226
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              392
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              211.5,
+              309
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              95,
+              569
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              360,
+              576
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              214,
+              577
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              328,
+              360
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              469,
+              337
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "a276a2c6f3fb64427feee2921b1d56eab397d41b",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 611,
+      "height": 569,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 516184,
+      "sha256": "5f343908e5bab43ffe130bdf6c38e41306987c363e2b123fb6becc29c4bba76e",
+      "gitBlob": "f4e2700af3284bb48da7de626b9d90ba10391119",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        599,
+        557
+      ],
+      "transparentPixels": 163411,
+      "opaquePixels": 322,
+      "intermediatePixels": 183926,
+      "renderScalePerBuddyHeight": 0.0014952163,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          260,
+          509
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              260,
+              509
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              260,
+              509
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              210,
+              223
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              261,
+              425
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              235.5,
+              324
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              546,
+              557
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              115,
+              494
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              453,
+              334
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "f4e2700af3284bb48da7de626b9d90ba10391119",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 485,
+      "height": 633,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 453102,
+      "sha256": "6d912e18cb03e81c858a3b75e48494124cd5e90ef3188f34065d0fa5fa73ce57",
+      "gitBlob": "482127ba7773113b3795517bfd555fc0ce6c5807",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        473,
+        621
+      ],
+      "transparentPixels": 149678,
+      "opaquePixels": 191,
+      "intermediatePixels": 157136,
+      "renderScalePerBuddyHeight": 0.0016142619,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          250.5,
+          621
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              250.5,
+              621
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              250.5,
+              621
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              221,
+              192
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              283,
+              347
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              252,
+              269.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              113,
+              621
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              388,
+              599
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              192,
+              255
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              416,
+              214
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "482127ba7773113b3795517bfd555fc0ce6c5807",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 331,
+      "height": 525,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 360131,
+      "sha256": "9e9a7564f945d6950853fbdabb7cd5e4cf73f3cdf8cee2380392a439a8a1ca4d",
+      "gitBlob": "3c23ada1ff5ffda3165775b3b72ee316c4a2ab7a",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        323,
+        517
+      ],
+      "transparentPixels": 72149,
+      "opaquePixels": 100119,
+      "intermediatePixels": 1507,
+      "renderScalePerBuddyHeight": 0.0020304154,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          203,
+          517
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              203,
+              517
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203,
+              517
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              165,
+              167
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              207,
+              291
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              186,
+              229
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              143,
+              517
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              263,
+              509
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              239,
+              135
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              230,
+              224
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "3c23ada1ff5ffda3165775b3b72ee316c4a2ab7a",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 583,
+      "height": 627,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 457962,
+      "sha256": "cd840cd8ba378ba68cb07ced06307322c0d3733517b932101f963350f5a374ba",
+      "gitBlob": "59c8cc4bc74a39561b50cec948e71bbe23cb4697",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        571,
+        615
+      ],
+      "transparentPixels": 204001,
+      "opaquePixels": 233,
+      "intermediatePixels": 161307,
+      "renderScalePerBuddyHeight": 0.001205703,
+      "scaleDisposition": "accepted-art-only; Static-art primary face scale and independent torso cross-check agree within 10%; not runtime binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          281,
+          614
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              281,
+              614
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              281,
+              614
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              240,
+              200
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              237,
+              353
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              238.5,
+              276.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              281,
+              614
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              192,
+              281
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              497,
+              255
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "59c8cc4bc74a39561b50cec948e71bbe23cb4697",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 434,
+      "height": 501,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 421355,
+      "sha256": "975865e8c424c96f70f3770927bf1d11eb89e3b0231c2bf7b910ebad8215aa23",
+      "gitBlob": "9cc5caad2073a37088329bfa1ba3a722d4876ca9",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        426,
+        493
+      ],
+      "transparentPixels": 97265,
+      "opaquePixels": 119629,
+      "intermediatePixels": 540,
+      "renderScalePerBuddyHeight": 0.0023324043,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          247,
+          493
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              247,
+              493
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              247,
+              493
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              172,
+              146
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              246,
+              282
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              209,
+              214
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              145,
+              493
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              349,
+              490
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              55,
+              42
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              383,
+              38
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "9cc5caad2073a37088329bfa1ba3a722d4876ca9",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 340,
+      "height": 502,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 343287,
+      "sha256": "918d5fd83493b20fe12cb849c7f236038d3e193dca18b94ad63517396450afa4",
+      "gitBlob": "b1a79689bd881b2e9db0cbadcb02faf5ce72db88",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        332,
+        494
+      ],
+      "transparentPixels": 71334,
+      "opaquePixels": 98887,
+      "intermediatePixels": 459,
+      "renderScalePerBuddyHeight": 0.0021691085,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          210.5,
+          494
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210.5,
+              494
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210.5,
+              494
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              188,
+              168
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              292
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              230
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              165,
+              494
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              256,
+              491
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              198,
+              342
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              247,
+              342
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "b1a79689bd881b2e9db0cbadcb02faf5ce72db88",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 558,
+      "height": 564,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 566888,
+      "sha256": "9effa1a777af57ac1d2671d8fb5967050f303ef650d9069549dcaf36cbe6b474",
+      "gitBlob": "e911130305fb889832dfc21c1e4ceb4e544a30b7",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        546,
+        552
+      ],
+      "transparentPixels": 115294,
+      "opaquePixels": 210,
+      "intermediatePixels": 199208,
+      "renderScalePerBuddyHeight": 0.0014831101,
+      "scaleDisposition": "accepted-art-only; Static-art primary face scale and independent torso cross-check agree within 10%; not runtime binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          243.7,
+          532
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              243.7,
+              532
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243.7,
+              532
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              225,
+              215
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              357
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              212,
+              286
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              82,
+              517
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              477,
+              532
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              172,
+              528
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              258,
+              516
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              368,
+              512
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "e911130305fb889832dfc21c1e4ceb4e544a30b7",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 607,
+      "height": 625,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 557467,
+      "sha256": "3b4b0f256ddfb6c4454ee36835c33cdf1757b6d67e4a6b368637f54aed54e997",
+      "gitBlob": "1132b8170d503561670b0330528df62db93a3488",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        595,
+        613
+      ],
+      "transparentPixels": 182534,
+      "opaquePixels": 140,
+      "intermediatePixels": 196701,
+      "renderScalePerBuddyHeight": 0.0013628531,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          268,
+          515
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              268,
+              515
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              268,
+              515
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              214,
+              214
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              277,
+              421
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              245.5,
+              317.5
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              539,
+              592
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              107,
+              480
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "1132b8170d503561670b0330528df62db93a3488",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 507,
+      "height": 646,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 494951,
+      "sha256": "52967594948e3904b08106187816a8332a763556a2e4edb9108b7315777cbebc",
+      "gitBlob": "ff095c3f33ce1b3c3392f90feff87623b14533d2",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        495,
+        634
+      ],
+      "transparentPixels": 157211,
+      "opaquePixels": 123,
+      "intermediatePixels": 170188,
+      "renderScalePerBuddyHeight": 0.0017545995,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          249.5,
+          634
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              249.5,
+              634
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              249.5,
+              634
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              192
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              276,
+              332
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              237.5,
+              262
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              110,
+              634
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              389,
+              620
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              229,
+              257
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              441,
+              216
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "ff095c3f33ce1b3c3392f90feff87623b14533d2",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 340,
+      "height": 526,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 370317,
+      "sha256": "5e5957543a85c130d17560c6bc2d5bc5bfaab0cd27680ab77b7f1c00d4da134d",
+      "gitBlob": "b1619821fda0d62206b0aaa689dc18524d9cd68e",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        332,
+        518
+      ],
+      "transparentPixels": 72011,
+      "opaquePixels": 106389,
+      "intermediatePixels": 440,
+      "renderScalePerBuddyHeight": 0.001984153,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          216.5,
+          518
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216.5,
+              518
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216.5,
+              518
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              211,
+              279
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              191,
+              224
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              159,
+              518
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              274,
+              509
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              255,
+              134
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              239,
+              220
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "b1619821fda0d62206b0aaa689dc18524d9cd68e",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 551,
+      "height": 653,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 471836,
+      "sha256": "9f4ad0fad8ca3cc09c700f169bd4a560ba0ff3f24edbe273ae66396bdbb28b0a",
+      "gitBlob": "9a39a25d1a6307579ac9747ae444e7860d676a63",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        539,
+        641
+      ],
+      "transparentPixels": 196969,
+      "opaquePixels": 90,
+      "intermediatePixels": 162744,
+      "renderScalePerBuddyHeight": 0.001411386,
+      "scaleDisposition": "accepted-art-only; Static-art primary face scale and independent torso cross-check agree within 10%; not runtime binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          254.5,
+          640
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              254.5,
+              640
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              254.5,
+              640
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              212,
+              192
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              272,
+              332
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              242,
+              262
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              148,
+              640
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              361,
+              635
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              90,
+              235
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              480,
+              215
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "9a39a25d1a6307579ac9747ae444e7860d676a63",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 450,
+      "height": 524,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 470600,
+      "sha256": "2750c5666da2e6209157963f7118ec338e3a53fff1aa458e88d10bb8288b5a40",
+      "gitBlob": "884ec3591780eb09406b2a86864ccfabb9da0d37",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        442,
+        516
+      ],
+      "transparentPixels": 98808,
+      "opaquePixels": 136397,
+      "intermediatePixels": 595,
+      "renderScalePerBuddyHeight": 0.0019937996,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          260.5,
+          516
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              260.5,
+              516
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              260.5,
+              516
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              184,
+              159
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              277,
+              304
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              230.5,
+              231.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              143,
+              516
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              378,
+              514
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              55,
+              41
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              398,
+              45
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "884ec3591780eb09406b2a86864ccfabb9da0d37",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 349,
+      "height": 521,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 371753,
+      "sha256": "4ec1d38970849b5d05409ffcc062fa633e4e49b06a9ebf97868343830ca843f7",
+      "gitBlob": "c46ba0dd1218ee3de418ea35d4efdafe678701fb",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        341,
+        513
+      ],
+      "transparentPixels": 71952,
+      "opaquePixels": 109388,
+      "intermediatePixels": 489,
+      "renderScalePerBuddyHeight": 0.0019436725,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          218.5,
+          512
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              218.5,
+              512
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              218.5,
+              512
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              191,
+              173
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              196,
+              310
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              193.5,
+              241.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              170,
+              512
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              267,
+              507
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              197,
+              352
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              256,
+              353
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "c46ba0dd1218ee3de418ea35d4efdafe678701fb",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 512,
+      "height": 584,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 572690,
+      "sha256": "42930b33cc73664ad11d5e85b2e3169e80a8b11ba83abeab9e0c44023e3efd19",
+      "gitBlob": "d6e7a167e8405bcf7d070b43a364e37fabd90eaa",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        500,
+        572
+      ],
+      "transparentPixels": 96932,
+      "opaquePixels": 212,
+      "intermediatePixels": 201864,
+      "renderScalePerBuddyHeight": 0.0016755693,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          212.3,
+          553
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              212.3,
+              553
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212.3,
+              553
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              224,
+              230
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              179,
+              387
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              201.5,
+              308.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              58,
+              539
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              423,
+              553
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              156,
+              551
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              278,
+              537
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              375,
+              341
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "d6e7a167e8405bcf7d070b43a364e37fabd90eaa",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 615,
+      "height": 607,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 568302,
+      "sha256": "207b4f534edc4f64a8f6ff578573e1c8c977608cd29096642682e3dc8962dec5",
+      "gitBlob": "066201cba294f31ad510cd443b9c51d9aaad123b",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        603,
+        595
+      ],
+      "transparentPixels": 173434,
+      "opaquePixels": 119,
+      "intermediatePixels": 199752,
+      "renderScalePerBuddyHeight": 0.001757808,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          273,
+          521
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              273,
+              521
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              273,
+              521
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              217,
+              217
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              271,
+              406
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              244,
+              311.5
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              542,
+              593
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              118,
+              491
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "066201cba294f31ad510cd443b9c51d9aaad123b",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 475,
+      "height": 686,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 500774,
+      "sha256": "b72492606687be84eb97765fe4358ca993196366b60c74a86cb4f694030ff4c7",
+      "gitBlob": "9ff2ef3145db0e43a562eacf619efec0da2fef86",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        463,
+        674
+      ],
+      "transparentPixels": 154413,
+      "opaquePixels": 86,
+      "intermediatePixels": 171351,
+      "renderScalePerBuddyHeight": 0.001739959,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          287.5,
+          674
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              287.5,
+              674
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              287.5,
+              674
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              204,
+              204
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              295,
+              350
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              249.5,
+              277
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              176,
+              674
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              399,
+              656
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              225,
+              287
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              403,
+              228
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "9ff2ef3145db0e43a562eacf619efec0da2fef86",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 352,
+      "height": 521,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 374960,
+      "sha256": "992447c5fd1a0ff3b35fcfc3f3af82eaa7d6a40416ce234d6d6294143af59ecd",
+      "gitBlob": "ea22ee287489e49b6c677796cb0037a6033e83d4",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        344,
+        513
+      ],
+      "transparentPixels": 73214,
+      "opaquePixels": 109785,
+      "intermediatePixels": 393,
+      "renderScalePerBuddyHeight": 0.0019733663,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          223,
+          513
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223,
+              513
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              513
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              175,
+              159
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              227,
+              275
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              201,
+              217
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              158,
+              513
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              288,
+              501
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              252,
+              125
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              246,
+              218
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "ea22ee287489e49b6c677796cb0037a6033e83d4",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 529,
+      "height": 688,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 497805,
+      "sha256": "85a13a164882c588078590d285809ffe1e1898cbd84d27e7539f40d5c4900e51",
+      "gitBlob": "2fafe00f7e3362781178d631fa1d97f3a81d49a0",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        517,
+        676
+      ],
+      "transparentPixels": 196456,
+      "opaquePixels": 113,
+      "intermediatePixels": 167383,
+      "renderScalePerBuddyHeight": 0.0018026905,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          246,
+          676
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              246,
+              676
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              246,
+              676
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              201,
+              192
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              281,
+              353
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              241,
+              272.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              156,
+              676
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              336,
+              669
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              86,
+              251
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              456,
+              216
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "2fafe00f7e3362781178d631fa1d97f3a81d49a0",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 449,
+      "height": 528,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 519607,
+      "sha256": "2d6b5ffac607b1f799e6d048d6364fab23142960dd12ab76cd2ac998ee3d987e",
+      "gitBlob": "181e9b4c7fbe924fe933bc70f8d3277edc7ddff7",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        5,
+        441,
+        520
+      ],
+      "transparentPixels": 93731,
+      "opaquePixels": 115423,
+      "intermediatePixels": 27918,
+      "renderScalePerBuddyHeight": 0.0021198691,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          252,
+          518
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              252,
+              518
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              252,
+              518
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              177,
+              150
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              259,
+              298
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              218,
+              224
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              138,
+              518
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              366,
+              516
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              56,
+              40
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              395,
+              43
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "181e9b4c7fbe924fe933bc70f8d3277edc7ddff7",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 359,
+      "height": 528,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 438549,
+      "sha256": "bcb5abc65b3fbd8e613ee437ba8c12402ab91fb5939bf8d0e49609b2c984ff06",
+      "gitBlob": "b16e6f19794ed0b3851db8e12e8a2702b1f84de3",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        4,
+        351,
+        520
+      ],
+      "transparentPixels": 67648,
+      "opaquePixels": 97443,
+      "intermediatePixels": 24461,
+      "renderScalePerBuddyHeight": 0.0020671083,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          223.5,
+          518
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              223.5,
+              518
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223.5,
+              518
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              174
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              307
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              240.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              169,
+              518
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              278,
+              516
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              215,
+              360
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              258,
+              358
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "b16e6f19794ed0b3851db8e12e8a2702b1f84de3",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 559,
+      "height": 620,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 623246,
+      "sha256": "e276ec0d844990aff87299ee50acce2fdde4a692b9655207c51e596714865962",
+      "gitBlob": "145b35ebb9284c5b45a3df497db0417ae9067f3f",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        547,
+        608
+      ],
+      "transparentPixels": 127440,
+      "opaquePixels": 147,
+      "intermediatePixels": 218993,
+      "renderScalePerBuddyHeight": 0.0015699028,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          245,
+          591
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              245,
+              591
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245,
+              591
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              239,
+              225
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              192,
+              389
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              215.5,
+              307
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              84,
+              563
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              471,
+              590
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              180,
+              591
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              308,
+              568
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              438,
+              312
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "145b35ebb9284c5b45a3df497db0417ae9067f3f",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 631,
+      "height": 623,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 574632,
+      "sha256": "1ce5cd6c0115402cae424e95904215b4aa78dddc79d652e253f229a4a2f879e8",
+      "gitBlob": "a8d7df99c063cffbb0eb2e51e850cfafea087592",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        619,
+        611
+      ],
+      "transparentPixels": 190942,
+      "opaquePixels": 119,
+      "intermediatePixels": 202052,
+      "renderScalePerBuddyHeight": 0.0012566153,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          300,
+          505
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              300,
+              505
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              300,
+              505
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              219,
+              221
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              291,
+              393
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              255,
+              307
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              554,
+              608
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              148,
+              475
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "a8d7df99c063cffbb0eb2e51e850cfafea087592",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 498,
+      "height": 665,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 504563,
+      "sha256": "194e4a1873e3d48fead7ae514035b3373b92833b79dfa60496bc2d1ca7a01f19",
+      "gitBlob": "e2681cadbc30dcb3249122dbfe3f2a8add31d4a2",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        486,
+        653
+      ],
+      "transparentPixels": 157179,
+      "opaquePixels": 53,
+      "intermediatePixels": 173938,
+      "renderScalePerBuddyHeight": 0.0018842891,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          268,
+          653
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              268,
+              653
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              268,
+              653
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              216,
+              191
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              288,
+              336
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              252,
+              263.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              133,
+              653
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              403,
+              639
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              219,
+              259
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              433,
+              205
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "e2681cadbc30dcb3249122dbfe3f2a8add31d4a2",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 357,
+      "height": 523,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 421559,
+      "sha256": "91a5c9dbebd9757ad5aa9e6954a05b7103714de6b89d1589c294678aa6a17c11",
+      "gitBlob": "9c5aaabe994c110255407f9fb43d07545f5db998",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        349,
+        517
+      ],
+      "transparentPixels": 69649,
+      "opaquePixels": 96875,
+      "intermediatePixels": 20187,
+      "renderScalePerBuddyHeight": 0.0023069011,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          226,
+          516
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              226,
+              516
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              516
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              174,
+              160
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              230,
+              278
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              202,
+              219
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              157,
+              516
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              295,
+              504
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              254,
+              127
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              250,
+              223
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "9c5aaabe994c110255407f9fb43d07545f5db998",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 586,
+      "height": 682,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 544957,
+      "sha256": "435828ffcf810c75eca3903658f18832fabcb70f862bbe56d3d8fc010e8222a1",
+      "gitBlob": "0187241a30957459db697a926678418fdd7c6a0d",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        574,
+        670
+      ],
+      "transparentPixels": 210578,
+      "opaquePixels": 79,
+      "intermediatePixels": 188995,
+      "renderScalePerBuddyHeight": 0.0014843028,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          283.5,
+          670
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              283.5,
+              670
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              283.5,
+              670
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              232,
+              188
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              322,
+              343
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              277,
+              265.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              190,
+              670
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              377,
+              666
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              131,
+              192
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              510,
+              186
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "0187241a30957459db697a926678418fdd7c6a0d",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 450,
+      "height": 529,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 536820,
+      "sha256": "8b545616185de6da1d53ea97aa2bac51ecb5e34a3e466af516eb9bd1e270a4af",
+      "gitBlob": "5d7c9a32473ded59c6843f732955b3b1169ee5db",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        4,
+        442,
+        521
+      ],
+      "transparentPixels": 92559,
+      "opaquePixels": 114011,
+      "intermediatePixels": 31480,
+      "renderScalePerBuddyHeight": 0.0019340166,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          257,
+          519
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              257,
+              519
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              257,
+              519
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              179,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              264,
+              299
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              221.5,
+              226.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              143,
+              519
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              371,
+              516
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              57,
+              43
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              41
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "5d7c9a32473ded59c6843f732955b3b1169ee5db",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 359,
+      "height": 526,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 441331,
+      "sha256": "46b176f787c49257afbae7a303a7633dd023994645c137ed8051e11f4a54d1e5",
+      "gitBlob": "fa310c9116a8e7d81a641ae2621a4abbaa0069d6",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        351,
+        518
+      ],
+      "transparentPixels": 68212,
+      "opaquePixels": 94699,
+      "intermediatePixels": 25923,
+      "renderScalePerBuddyHeight": 0.0018122141,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          222,
+          515
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              515
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              515
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              178
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              307
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              242.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              167,
+              515
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              277,
+              513
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              214,
+              378
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              255,
+              374
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "fa310c9116a8e7d81a641ae2621a4abbaa0069d6",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 516,
+      "height": 593,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 585362,
+      "sha256": "85445674903f9d3d8ed9dbdccdaa3e5b6414c8feadc46edacd2c6b39c5c60399",
+      "gitBlob": "8eea2c6ff1a8fc1a519edaed2533d192c986ef56",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        504,
+        581
+      ],
+      "transparentPixels": 102507,
+      "opaquePixels": 94,
+      "intermediatePixels": 203387,
+      "renderScalePerBuddyHeight": 0.001222025,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          231.3,
+          562
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              231.3,
+              562
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231.3,
+              562
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              231,
+              234
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              370
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              210,
+              302
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              101,
+              554
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              410,
+              555
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              183,
+              562
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              282,
+              547
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              420,
+              321
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "8eea2c6ff1a8fc1a519edaed2533d192c986ef56",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 620,
+      "height": 612,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 629080,
+      "sha256": "44234b0294b156f92d8124e5a092879bedfdb2bc9090929396b32d6d96e1bdb9",
+      "gitBlob": "8013651779c9dbadf57701bef49527481e4d7d57",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        608,
+        600
+      ],
+      "transparentPixels": 159807,
+      "opaquePixels": 93,
+      "intermediatePixels": 219540,
+      "renderScalePerBuddyHeight": 0.0014973754,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          277,
+          538
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              277,
+              538
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              277,
+              538
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              202,
+              228
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              274,
+              424
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              238,
+              326
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              540,
+              599
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              122,
+              510
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              425,
+              313
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "8013651779c9dbadf57701bef49527481e4d7d57",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 536,
+      "height": 703,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 588674,
+      "sha256": "6d52c7aed3f6d5df9e2e97c94006a868342ad52415ec4eb012e0b6d4429d2d5c",
+      "gitBlob": "dfff0d5893243d56b9bd916e29a941fd17bffce0",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        524,
+        691
+      ],
+      "transparentPixels": 176441,
+      "opaquePixels": 69,
+      "intermediatePixels": 200298,
+      "renderScalePerBuddyHeight": 0.001480691,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          291,
+          691
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              291,
+              691
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              291,
+              691
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              217,
+              203
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              304,
+              357
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              260.5,
+              280
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              128,
+              691
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              454,
+              671
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              213,
+              283
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              456,
+              207
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "dfff0d5893243d56b9bd916e29a941fd17bffce0",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 364,
+      "height": 524,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 434229,
+      "sha256": "1c26e27ae3bb760af6508383eb363f9ecc767b20a775e91580ad178ae6b0e31c",
+      "gitBlob": "98d30804117ec3c6c1ad61e1101a266ea8014f3c",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        356,
+        516
+      ],
+      "transparentPixels": 72445,
+      "opaquePixels": 96221,
+      "intermediatePixels": 22070,
+      "renderScalePerBuddyHeight": 0.0020136228,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          229,
+          515
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              229,
+              515
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              229,
+              515
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              173,
+              159
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              224,
+              286
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              198.5,
+              222.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              159,
+              515
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              299,
+              508
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              255,
+              113
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              252,
+              224
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "98d30804117ec3c6c1ad61e1101a266ea8014f3c",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 572,
+      "height": 712,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 552176,
+      "sha256": "fe38f0c5af8edd5d745d791dd937c2064b0d8d8192ad836098e3ec4395643c57",
+      "gitBlob": "442ff2a9a651152d5b4605e226a98edb5b5b4f36",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        560,
+        700
+      ],
+      "transparentPixels": 219353,
+      "opaquePixels": 89,
+      "intermediatePixels": 187822,
+      "renderScalePerBuddyHeight": 0.0011857753,
+      "scaleDisposition": "accepted-art-only; Static-art primary face scale and independent torso cross-check agree within 10%; not runtime binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          296.5,
+          700
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              296.5,
+              700
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              296.5,
+              700
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              200,
+              204
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              285,
+              371
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              242.5,
+              287.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              260,
+              700
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              333,
+              689
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              92,
+              229
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              491,
+              219
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "442ff2a9a651152d5b4605e226a98edb5b5b4f36",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-celebrating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 475,
+      "height": 531,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 574042,
+      "sha256": "3f8be9ee1bb664e112f50f7d90bfe0fa3f75e9a1e3146e2ffe1538d8d9783e70",
+      "gitBlob": "1b8ecdf1d5574881320a83e010cb145614fffc84",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        467,
+        523
+      ],
+      "transparentPixels": 97244,
+      "opaquePixels": 128830,
+      "intermediatePixels": 26151,
+      "renderScalePerBuddyHeight": 0.0018139634,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          275.5,
+          523
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              275.5,
+              523
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              275.5,
+              523
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              198,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              286,
+              313
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              242,
+              241
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              166,
+              523
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              385,
+              519
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              62,
+              49
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              420,
+              46
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "1b8ecdf1d5574881320a83e010cb145614fffc84",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-disappointed.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 359,
+      "height": 528,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 460252,
+      "sha256": "910e3b61366dbfb8fdbf42cde3ba81875e5fcabf08aeb3a0276463a56c1265ae",
+      "gitBlob": "272dae1644d33e6c2b98e26376f2f77aa9158176",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        351,
+        520
+      ],
+      "transparentPixels": 65270,
+      "opaquePixels": 101020,
+      "intermediatePixels": 23262,
+      "renderScalePerBuddyHeight": 0.0018514865,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          207,
+          518
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              207,
+              518
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              207,
+              518
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              175,
+              186
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              199,
+              311
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              187,
+              248.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              142,
+              518
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              272,
+              516
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              211,
+              404
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              248,
+              397
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "272dae1644d33e6c2b98e26376f2f77aa9158176",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-working.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 509,
+      "height": 615,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 593142,
+      "sha256": "8e698f42a0046170502a3884f4a1baba1750c40b141f036861d49972311e6b84",
+      "gitBlob": "ae4be0e2eda10aadc9de9336e9f3e7051c4e567e",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        497,
+        603
+      ],
+      "transparentPixels": 105968,
+      "opaquePixels": 157,
+      "intermediatePixels": 206910,
+      "renderScalePerBuddyHeight": 0.0015600965,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          199,
+          579
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              199,
+              579
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              199,
+              579
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              236,
+              229
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              381
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              203.5,
+              305
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              60,
+              557
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              387,
+              579
+            ]
+          },
+          {
+            "id": "knee-support",
+            "type": "ground",
+            "pixel": [
+              150,
+              575
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              254,
+              572
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              409,
+              339
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "ae4be0e2eda10aadc9de9336e9f3e7051c4e567e",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-relaxing.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 625,
+      "height": 607,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 586656,
+      "sha256": "c55a1717598e8b4ff8a0c4b53a8de08068715df3843da2eb107565ab632f1b95",
+      "gitBlob": "dd3614f793b6288039e369765161dea6fc58efdf",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        613,
+        595
+      ],
+      "transparentPixels": 174864,
+      "opaquePixels": 96,
+      "intermediatePixels": 204415,
+      "renderScalePerBuddyHeight": 0.0015446744,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          274,
+          503
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              274,
+              503
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              274,
+              503
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              215,
+              219
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              285,
+              392
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              250,
+              305.5
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              547,
+              592
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              138,
+              489
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "dd3614f793b6288039e369765161dea6fc58efdf",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-surprised.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 976,
+      "height": 1315,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 2085222,
+      "sha256": "8e9d4d9f54631ff5a2d5cd6377f1aae35a328e21d700b0fdd636fdea391f8cb5",
+      "gitBlob": "aee8a8686fc12ce9213a15585fe5c3bcaf3622d4",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        964,
+        1303
+      ],
+      "transparentPixels": 592333,
+      "opaquePixels": 230,
+      "intermediatePixels": 690877,
+      "renderScalePerBuddyHeight": 0.0008874843,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          584.5,
+          1303
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              584.5,
+              1303
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              584.5,
+              1303
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              458,
+              373
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              625,
+              693
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              541.5,
+              533
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              401,
+              1303
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              768,
+              1275
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              409
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              855,
+              338
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "aee8a8686fc12ce9213a15585fe5c3bcaf3622d4",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-contemplating.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 362,
+      "height": 524,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 456118,
+      "sha256": "f0bc9dc22521e9648b698595cf51d6378dfbadf4871b33bc01cf4180b70adb29",
+      "gitBlob": "2d274ce81bc10fb30466c24553fbd0e0665baf65",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        354,
+        516
+      ],
+      "transparentPixels": 65783,
+      "opaquePixels": 103993,
+      "intermediatePixels": 19912,
+      "renderScalePerBuddyHeight": 0.0020220933,
+      "scaleDisposition": "accepted-art-only-projection-exception; Static-art projection exception reviewed: near-eye-to-nose ratio retained as standard primary scale; expression, head angle and torso posture change the secondary projection. Not physical-anatomy equivalence or runtime prop binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          228,
+          516
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              228,
+              516
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              516
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              167,
+              159
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              226,
+              292
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              196.5,
+              225.5
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              156,
+              516
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              300,
+              508
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              256,
+              118
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              250,
+              222
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "2d274ce81bc10fb30466c24553fbd0e0665baf65",
+        "origin": "Localized canonical age wardrobe correction; original geometry and alpha preserved."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-skunky-brewster-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-affectionate.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and art-only layout scale/contacts; no runtime or prop-binding approval.",
+      "width": 556,
+      "height": 646,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 488502,
+      "sha256": "81d882dba6f37ce926caf187b3ec61020d67fcf8b5607fe45c73affa170a33f0",
+      "gitBlob": "f4bb034fa4756723100bc34eff3c4e1f8fde5f37",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        544,
+        634
+      ],
+      "transparentPixels": 190693,
+      "opaquePixels": 51,
+      "intermediatePixels": 168432,
+      "renderScalePerBuddyHeight": 0.0014378808,
+      "scaleDisposition": "accepted-art-only; Static-art primary face scale and independent torso cross-check agree within 10%; not runtime binding.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          222,
+          634
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              222,
+              634
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              634
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              243,
+              220
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              261,
+              358
+            ]
+          },
+          {
+            "id": "body-centre",
+            "type": "body-proxy",
+            "pixel": [
+              252,
+              289
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              257,
+              634
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              187,
+              610
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              210,
+              307
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              481,
+              255
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-07/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Asset-specific native candidate; original canvas and transparency preserved, no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b",
+        "sourceBlob": "f4bb034fa4756723100bc34eff3c4e1f8fde5f37",
+        "origin": "Previously integrated corrective candidate verified and reused."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-germination-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 2444,
+      "height": 1266,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3178549,
+      "sha256": "b3bfa6b5edc0201af831fb29e0d15522922f658d6ccf86005c07b1166497bacc",
+      "gitBlob": "891fc9e1b49ee943cdbc7d4c6501f5964568f738",
+      "characterId": "skunky-brewster",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "891fc9e1b49ee943cdbc7d4c6501f5964568f738",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-taking-root-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 2428,
+      "height": 1306,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3356982,
+      "sha256": "018ef5ccc8570723a39ad68af2f1c654a79ac7dcb10f2804e386ef9bbfad5370",
+      "gitBlob": "4b043a58ea1a6deaca3f7ae55c65a124f85270ef",
+      "characterId": "skunky-brewster",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "4b043a58ea1a6deaca3f7ae55c65a124f85270ef",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-vegetative-growth-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 2460,
+      "height": 1376,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3493582,
+      "sha256": "3d2f85864ebd0791521505ba9b527cf667b35e3ed5caf693021aa2bd09c5ec4e",
+      "gitBlob": "baec93e7b43118342a60c15fdbf4480a1441e6f9",
+      "characterId": "skunky-brewster",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "baec93e7b43118342a60c15fdbf4480a1441e6f9",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-flowering-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 2524,
+      "height": 1364,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3721625,
+      "sha256": "8603473f6cddf1a71d6c7ba70096091e34f046df13474f0df671a47fb8477611",
+      "gitBlob": "5245b9048310ad82149c4930ced40ad64c3e8b73",
+      "characterId": "skunky-brewster",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "5245b9048310ad82149c4930ced40ad64c3e8b73",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-ripening-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 2480,
+      "height": 1424,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3852374,
+      "sha256": "30b19b35d86bece44a104c2aeb24430eb491cb957ae075ca2f61cc3bbf493de3",
+      "gitBlob": "2f69b9610b3d2623ffaf424a14d42b64a3a0c56d",
+      "characterId": "skunky-brewster",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "2f69b9610b3d2623ffaf424a14d42b64a3a0c56d",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-skunky-brewster-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/reference/abl-contact-gfx-05-skunky-brewster-harvest-poses.png",
+      "milestone": "GFX-05.07",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Exact eight-cell source-only master; original neutral and expressive source rectangles preserved.",
+      "width": 3904,
+      "height": 2630,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 5425658,
+      "sha256": "c578ac2359ee2fad045ede2ec6a8878afa8e5ab69886da03f8dedf7b77a235dc",
+      "gitBlob": "7895c2e29a1c14d26c498295b141f2d12333ed07",
+      "characterId": "skunky-brewster",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "22a4192ac7df047d8d4dc02da1f6bb6194904bbd",
+        "sourceBlob": "7895c2e29a1c14d26c498295b141f2d12333ed07",
+        "origin": "Native source assembly; 8/8 source rectangle readback comparisons passed."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-07/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -31718,8 +37595,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 240,
-      "technicallyQualifiedCount": 240,
+      "registeredAssetCount": 282,
+      "technicallyQualifiedCount": 282,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -32115,8 +37992,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 36,
-      "technicallyQualifiedCount": 36,
+      "registeredAssetCount": 42,
+      "technicallyQualifiedCount": 42,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -32227,8 +38104,8 @@
           "character-pose"
         ],
         "status": "in-progress-native-candidates",
-        "registeredPhysicalAssets": 240,
-        "notes": "72 canonical neutral age sprites; 168 of 504 additional non-neutral native combinations qualified and integrated across four characters; no runtime approval."
+        "registeredPhysicalAssets": 282,
+        "notes": "72 canonical neutral age sprites; 210 of 504 additional non-neutral native combinations qualified across five characters (Skunky integration pending); no runtime approval."
       },
       {
         "planId": "character-age-portraits",
@@ -32568,7 +38445,7 @@
           "evidence-preview"
         ],
         "status": "in-progress-source-only",
-        "registeredPhysicalAssets": 36,
+        "registeredPhysicalAssets": 42,
         "notes": "Source-only; not runtime."
       },
       {
@@ -32590,7 +38467,7 @@
       "total": 576,
       "neutral": 72,
       "additionalNonNeutral": 504,
-      "registered": 0
+      "registered": 282
     },
     "board": {
       "uniqueSpaces": 840,
@@ -33311,12 +39188,12 @@
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 416,
-    "technicallyQualified": 416,
-    "sourceOnly": 75,
+    "physicalAssets": 464,
+    "technicallyQualified": 464,
+    "sourceOnly": 81,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 383727930,
+    "totalArtworkBytes": 428961933,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -33346,7 +39223,13 @@
     "gfx05PeteRetainedNeutrals": 6,
     "gfx05PeteRuntimeApproved": 0,
     "gfx05PeteArtScaleAccepted": 42,
-    "gfx05PeteProjectionExceptions": 19
+    "gfx05PeteProjectionExceptions": 19,
+    "gfx05SkunkyExpressiveNativeCandidates": 42,
+    "gfx05SkunkySourceMasters": 6,
+    "gfx05SkunkyRetainedNeutrals": 6,
+    "gfx05SkunkyRuntimeApproved": 0,
+    "gfx05SkunkyArtScaleAccepted": 42,
+    "gfx05SkunkyProjectionExceptions": 37
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

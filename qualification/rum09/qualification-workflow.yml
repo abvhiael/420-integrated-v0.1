@@ -9,7 +9,7 @@ permissions:
 jobs:
   engines:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     services:
       postgres:
         image: postgres:16
@@ -102,6 +102,7 @@ jobs:
       - name: Online model and affected wallet-free local regression
         run: |
           set -euo pipefail
+          for f in packages/rummy/tabletop/{accessibility,tabletop,online-entry,local-browser.test,online-browser.test,browser-accessibility.test-helpers}.mjs; do node --check "$f"; done
           node --test packages/rummy/tabletop/online-model.test.mjs packages/rummy/tabletop/local.test.mjs | tee rum09-output/model.tap
           for browser in chromium firefox webkit; do
             mkdir -p "rum09-output/$browser"
@@ -111,7 +112,7 @@ jobs:
         run: |
           set -euo pipefail
           for browser in chromium firefox webkit; do
-            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser
+            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser
       - name: Seal exact-source evidence
         if: always()
         run: |

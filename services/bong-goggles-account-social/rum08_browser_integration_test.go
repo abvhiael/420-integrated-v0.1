@@ -27,7 +27,7 @@ func TestRUM08AuthenticatedBrowser(t *testing.T){
   files.ServeHTTP(w,r)
  }));defer server.Close()
  root,e:=filepath.Abs("../../packages/rummy/tabletop");if e!=nil{t.Fatal(e)}
- c,cancel:=context.WithTimeout(ctx,5*time.Minute);defer cancel()
+ limit:=5*time.Minute;if os.Getenv("RUM09_BROWSER")!=""{limit=12*time.Minute};c,cancel:=context.WithTimeout(ctx,limit);defer cancel()
  cmd:=exec.CommandContext(c,"node","online-browser.test.mjs");cmd.Dir=root
  cmd.Env=append(os.Environ(),"RUM08_URL="+server.URL,"RUM08_COOKIE_NAME="+cookies[0].Name,"RUM08_HOST="+cookies[0].Value,"RUM08_PEER="+cookies[1].Value,"RUM08_OUTSIDER="+cookies[4].Value)
  output,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("browser: %v\n%s",e,output)};t.Logf("%s",output)

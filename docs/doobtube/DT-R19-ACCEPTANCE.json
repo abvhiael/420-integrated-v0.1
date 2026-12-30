@@ -1,0 +1,44 @@
+{
+  "schema": "dt-r19-acceptance-v1",
+  "milestone": "DT-R19",
+  "status": "REPOSITORY_QUALIFIED_EXTERNAL_HOSTING_BLOCKED",
+  "qualified_source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
+  "archive_commit": "ca7a88b6049321bcc7dceb2834608de421efe519",
+  "qualification_runs": [
+    52836491385,
+    52836918576
+  ],
+  "archive_run": 52837745842,
+  "source_qualification": {
+    "frontend_build": "PASS",
+    "wrangler_dry_run": "PASS",
+    "local_worker_browser": "PASS",
+    "private_backend": "PASS",
+    "container_and_compose": "PASS",
+    "gateway": "PASS",
+    "manifest_readback": "PASS",
+    "archive_sha256_git_blob_crc_and_source": "PASS"
+  },
+  "historical_builds": {
+    "failed": 3,
+    "skipped": 1,
+    "app_owned_gap": "No Wrangler configuration at the four historical revisions; exact Cloudflare root cause not accessible"
+  },
+  "external_gates": {
+    "cloudflare": "Authenticated list returned HTTP 200 with zero exact doobtube matches; named settings and all three historical build records returned HTTP 403; no change made",
+    "hosting": "Connected Render workspace has no dedicated DoobTube service; central 420ID is suspended; no dedicated live host or admitted ingress",
+    "persistence": "No DoobTube PostgreSQL project found; no authorized dedicated runtime DSN or credentials",
+    "worker": "Repository process and deployment unit qualified; no trusted live history source or runtime credential",
+    "gateway": "Compiled and verified locally; live 420ID registration and credentials absent",
+    "dns_tls": "No verified canonical ingress target, public TLS or hostname-scoped HTTPS redirect",
+    "media_registry": "No independently admitted current signed descriptor and endpoint pins",
+    "secrets": "Provisioning and rotation runbook implemented; live keys not available"
+  },
+  "integration": {
+    "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
+    "status": "HOLD_MAIN_MERGE",
+    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge."
+  },
+  "next": "DT-R19 remains active; DT-R20 remains not started",
+  "evidence": "qualification/doobtube-dt-r19/receipt.json"
+}

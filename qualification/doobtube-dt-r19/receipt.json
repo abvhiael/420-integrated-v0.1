@@ -44,7 +44,14 @@
     "settings_verified": false,
     "settings_changed": false,
     "traffic_activated": false,
-    "status": "BLOCKED_WORKER_IDENTITY"
+    "status": "BLOCKED_WORKER_IDENTITY",
+    "identity_recovery": {
+      "inventory_http_status": 200,
+      "exact_name_matches": 0,
+      "settings_http_status": 403,
+      "three_historical_build_records_http_status": 403,
+      "path": "qualification/doobtube-dt-r19/cloudflare-identity-recovery.json"
+    }
   },
   "live": {
     "backend": "not provisioned",
@@ -53,5 +60,13 @@
     "dns_tls": "unverified",
     "media": "no authenticated live bindings"
   },
-  "ci": "One affected qualification run, one browser-only corrective run, one archive and identity-read-only run. Prior successful jobs not repeated."
+  "ci": "One affected qualification run, one browser-only corrective run, one archive and identity-read-only run. Prior successful jobs not repeated.",
+  "archive_run": 52837745842,
+  "archive_commit": "ca7a88b6049321bcc7dceb2834608de421efe519",
+  "independent_readback": "All four original ZIPs independently downloaded, SHA-256 and Git blob SHA-1 checked, CRC and source.txt verified; repository file hashes matched.",
+  "integration": {
+    "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
+    "status": "HOLD_MAIN_MERGE",
+    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge."
+  }
 }

@@ -21,10 +21,14 @@ func(h *Handler)rummyHTTP(ctx context.Context,w http.ResponseWriter,r *http.Requ
  if len(p)==3&&p[0]=="rooms"&&uuid.MatchString(p[1]){
   if p[2]=="ready"&&r.Method=="GET"{v,e:=s.Lobby(ctx,viewer,p[1]);respond(v,e,200);return}
   if p[2]=="ready"&&r.Method=="POST"{var x struct{ExpectedRevision int64 `json:"expectedRevision"`;Ready *bool `json:"ready"`;Avatar string `json:"avatar"`};if strictJSON(r,&x)!=nil||x.Ready==nil{deny(w,400);return};v,e:=s.SetReady(ctx,viewer,p[1],x.ExpectedRevision,*x.Ready,x.Avatar);respond(v,e,200);return}
-  if p[2]=="config"&&r.Method=="POST"{var x struct{ExpectedRevision int64 `json:"expectedRevision"`;Config RummyConfig `json:"config"`};if strictJSON(r,&x)!=nil{deny(w,400);return};v,e:=s.Configure(ctx,viewer,p[1],x.ExpectedRevision,x.Config);respond(v,e,200);return}
+  if p[2]=="config"&&r.Method=="POST"{var x struct{ExpectedRevision int64 `json:"expectedRevision"`;Config json.RawMessage `json:"config"`};if strictJSON(r,&x)!=nil{deny(w,400);return};c,ok:=rummyWireConfig(x.Config);if !ok{deny(w,400);return};v,e:=s.Configure(ctx,viewer,p[1],x.ExpectedRevision,c);respond(v,e,200);return}
  }
  if len(p)==1&&uuid.MatchString(p[0])&&r.Method=="GET"{v,e:=s.Get(ctx,viewer,p[0]);respond(map[string]any{"match":v},e,200);return}
  if len(p)==2&&uuid.MatchString(p[0])&&p[1]=="rematch"&&r.Method=="POST"{var x struct{RequestID string `json:"requestId"`};if strictJSON(r,&x)!=nil{deny(w,400);return};v,e:=s.Rematch(ctx,viewer,p[0],x.RequestID);respond(map[string]any{"room":v},e,201);return}
  if len(p)==2&&uuid.MatchString(p[0])&&p[1]=="action"&&r.Method=="POST"{var raw map[string]json.RawMessage;var x RummyRequest;if strictJSON(r,&raw)!=nil||len(raw)!=5{deny(w,400);return};for _,k:=range []string{"version","requestId","expectedRevision","type","payload"}{if raw[k]==nil{deny(w,400);return}};if json.Unmarshal(rummyJSON(raw),&x)!=nil{deny(w,400);return};v,e:=s.Act(ctx,viewer,p[0],x);respond(map[string]any{"match":v},e,200);return}
  deny(w,404)
 }
+
+// Validate nested configuration keys before typed decoding; encoding/json otherwise
+// accepts duplicate or case-insensitive aliases within the authorization-sensitive object.
+func rummyWireConfig(raw json.RawMessage)(RummyConfig,bool){var c RummyConfig;var fields map[string]json.RawMessage;if !json.Valid(raw)||!noDuplicateJSON(raw)||json.Unmarshal(raw,&fields)!=nil||len(fields)!=3{return c,false};for _,k:=range []string{"variant","kind","target"}{if fields[k]==nil{return c,false}};if json.Unmarshal(raw,&c)!=nil||!rummyConfigOK(c){return c,false};return c,true}

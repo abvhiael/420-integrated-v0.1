@@ -86,6 +86,18 @@
       "result": "DIAGNOSTIC: incomplete sparse package closure",
       "path": "qualification/doobtube-dt-r17/dt-r17-18269201455.zip",
       "verification": "Original ZIP downloaded; SHA-256, CRC, exact source and Git blob independently matched."
+    },
+    {
+      "artifact_id": 18269383036,
+      "name": "dt17-app-shared",
+      "run_id": 52821899784,
+      "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+      "bytes": 1662,
+      "sha256": "9c85e761b0c29157a37b41640ef601544d35cf1bf00ec0f324ddb080152a103e",
+      "git_blob": "bcc11edd598ed4f7310691c5c9328ce53fc56079",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269383036.zip",
+      "result": "PASS: 33 executed checks, including shared policy SQLite and PostgreSQL; subsequent PostgreSQL class setup collided due to interleaved classes.",
+      "verification": "Original ZIP downloaded and SHA-256, CRC, exact source and Git blob matched."
     }
   ],
   "pending_originals": [
@@ -97,6 +109,15 @@
       "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554",
       "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
       "verification": "Original downloaded, SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+    },
+    {
+      "artifact_id": 18270022510,
+      "run_id": 52821899784,
+      "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+      "bytes": 72652,
+      "sha256": "85fea6316c4b08f1d757f7d6e62e3d500c27ef786f4c9499ba6af68308d81322",
+      "git_blob": "00c5fe798920666ef56010e18096277a7bcbb55e",
+      "verification": "Original downloaded; SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
     }
   ],
   "analysis": {
@@ -109,5 +130,20 @@
     "python_static": "review required; see DT-R17-STATIC-REVIEW.md",
     "go_advisory": "patch qualification required",
     "go_vet": "incomplete sparse test dependency closure"
+  },
+  "patched_analysis": {
+    "run_id": 52821899784,
+    "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+    "toolchain": "go1.26.12",
+    "reachable_advisories": 0,
+    "go_vet": "incomplete test dependency closure",
+    "python_static": {
+      "medium_reviewed": 6,
+      "low_reviewed": 4,
+      "high": 0,
+      "scan_errors": 0
+    },
+    "media_defensive_tests_passed": 7,
+    "corrective_run": 52822438069
   }
 }

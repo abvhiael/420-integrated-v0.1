@@ -1,0 +1,245 @@
+{
+  "base": "ad6d112569fdc9ee63026e28b4a11f3dc231a341",
+  "reconciledBase": "ad6d112569fdc9ee63026e28b4a11f3dc231a341",
+  "source": "a776633325c0081792bb3263a0621f7125f42421",
+  "pins": {
+    "bong-goggles/web/core/classics-ui.js": "35bea90e684ba3616dcb5246596943efa4e7db20",
+    "bong-goggles/web/core/classics.js": "1a01a2683a8c5c019af594f9a891db16f65483f7",
+    "bong-goggles/web/core/games-ui.js": "80e38e9542d7eac3d59ed7ec7542aedc79a32672",
+    "bong-goggles/web/core/rummy-release.js": "a464bf072548fe1c18acfa868aad5e1fa88a0006",
+    "bong-goggles/web/scripts/build.mjs": "a9fea2aa0a6882678a9bd301315eccda9fa2da56",
+    "bong-goggles/web/scripts/qualify-web.mjs": "bc6a0f4e6d198c0c755ea9ba1b3b036f2e5a8664",
+    "bong-goggles/web/scripts/rum11-pages.mjs": "a7e3af93a15e9ceb17abdff6af3c17f242b12335",
+    "bong-goggles/web/scripts/rummy-local-publish.mjs": "1a43259cee5f481583c703b61bcbd7bd666695ef",
+    "bong-goggles/web/scripts/rummy-online-locked.html": "20feace2c12a376c3d869a9adaf9b5ce849aaf5e",
+    "bong-goggles/web/test/rummy-release.test.js": "077eb49465501b905f3dbfe54e9e78a0e72f0c52",
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": "fb408c15dee4cfb78d6fbdc7162b8a1fae2f1cde",
+    "docs/BONG-GOGGLES-ROADMAP.md": "03c35e33982f740883ade81321110aa9aee4624f",
+    "docs/games/classics/RUM-01-ARTWORK.md": "9ffe51651b6a1097a7ff8d4ff7c538bf6fc5156b",
+    "docs/games/classics/RUM-11-OWNER-AUTHORIZATION.md": "b5ff2e0419f8014344ef26675a247986e7451cac",
+    "packages/rummy/tabletop/ai-browser.test.mjs": "4969bc6dbcc260847f00afa5088e81ee7f8e1c34",
+    "packages/rummy/tabletop/ai-model.test.mjs": "6c73db763ae21663e492cfc763a9a21ee08c515a",
+    "packages/rummy/tabletop/build-internal.mjs": "475df80fe0eb4c9f6ec24ce2253d50bfce5154b1",
+    "packages/rummy/tabletop/local-browser.test.mjs": "d2d71e49d82839b1df09d3363b3f19c0eb422cca",
+    "packages/rummy/tabletop/local.test.mjs": "28a904c1ee722233f3c1f79428401e7362868c05",
+    "packages/rummy/tabletop/model.mjs": "53258688022b2654a073f13aed8592ebfd5ec05b",
+    "packages/rummy/tabletop/rum11-browser.test.mjs": "c5bbf852473cae14c6abc63174a7ffe0026d9e8e",
+    "packages/rummy/tabletop/tabletop.mjs": "b247978cf622af074da171919200b19e7f32ef60"
+  },
+  "workflowsScanned": 1144,
+  "prospectiveTriggersWithoutSkipCI": [
+    {
+      "workflow": ".github/workflows/bong-goggles-games.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-7-cribbage-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ck-4-2-checkers-players.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bg-backgammon-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/rs4-bots.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/eu5-euchre-local.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-0-5-classic-rooms.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bong-goggles-media.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bong-goggles-media.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-3-7-chess-adversarial.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ce6-crazy-eights-release.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/auth-8-wallet-independent-social.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-2-cribbage-engine.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bong-goggles-web.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bong-goggles-web.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/gf2-visual.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-3-6-chess-history.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-4-4-2-browser.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bc-4-4-2-browser.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-2-1-labyrinth-cribbage-rules.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-3-4-chess-ui.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/dm-dominoes-ui-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/docs-pages.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bc-2-4-labyrinth-ui.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/dm-dominoes-art-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-2-6-labyrinth-social.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ck-4-1-checkers-board.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-1-cribbage-rules.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-5-cribbage-multiplayer.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/rs2-rollin-stoned-artwork.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-0-12-classics-qualification.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/bc-0-12-classics-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bg-cribbage-catalogue-logos.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/ck-5-1-checkers-creation.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/rs7-lifecycle.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-8-public-target.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/hr10-production.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-3-cribbage-bots.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/gf7-lifecycle.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-2-7-labyrinth-final.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-2-3-labyrinth-bots.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/rs10-production-authorization.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/docs-qualify.yml",
+      "event": "push"
+    },
+    {
+      "workflow": ".github/workflows/docs-qualify.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bonggoggles-memory-qualification.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/rs3-rules.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/go3-rules.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-4-2-word-salad.yml",
+      "event": "pull_request"
+    },
+    {
+      "workflow": ".github/workflows/bc-1-4-cribbage-frontend.yml",
+      "event": "pull_request"
+    }
+  ],
+  "pullRequestTargetTriggers": []
+}

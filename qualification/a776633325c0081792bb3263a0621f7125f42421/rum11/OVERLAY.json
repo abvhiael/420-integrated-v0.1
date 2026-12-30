@@ -1,0 +1,16 @@
+{
+  "originalFiles": 2457,
+  "changed": [
+    "games/rummy/local-manifest.json",
+    "games/rummy/play/model.mjs",
+    "games/rummy/play/tabletop.mjs"
+  ],
+  "unchanged": 2454,
+  "artworkChanges": 0,
+  "retainedQualification": "fff7f75856893df3d871716d78ffd5dc42cab0b7",
+  "newHashes": {
+    "games/rummy/local-manifest.json": "fc756a25343a0490964fc93b6019ae80bd1db6da282f1e84d707c661a882cff5",
+    "games/rummy/play/model.mjs": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+    "games/rummy/play/tabletop.mjs": "769cd7c60421003c5d939f89a70546a340bb457b51845f5e0de9791a77665dd3"
+  }
+}

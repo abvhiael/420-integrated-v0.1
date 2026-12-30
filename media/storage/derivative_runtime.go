@@ -50,6 +50,7 @@ type derivativeJournal struct {
  Set mediaprocessor.DerivativeSet
  OutputRef [32]byte
  Placements []DerivativePlacement
+ SubmissionAttempted bool
 }
 
 func NewCanonicalDerivativeRuntime(u *ScopedVideoUploads,chain medianode.ChainAdapter,operator [32]byte,cfg mediaprocessor.IsolatedConfig,scanner security.Scanner,funding ComputeBindingVerifier)(*CanonicalDerivativeRuntime,error){
@@ -268,5 +269,51 @@ func (r *CanonicalDerivativeRuntime) CommitResult(ctx context.Context,id [32]byt
  if err=r.chain.CommitResult(ctx,id,result.OutputRef);err!=nil{return medianode.Result{},err}
  // The chain adapter submits the transaction; confirmation remains
  // separate and must be observed from the canonical market.
+ return result,nil
+}
+
+// CommitConfirmed is the executable worker's result boundary. The immutable
+// result journal is written before the one permitted submission. Any lost
+// acknowledgement or process interruption thereafter requires observation,
+// not blind resubmission. Only finalized exact-output state counts as success.
+var ErrResultPending = errors.New("420media: result submission requires canonical reconciliation")
+
+func (r *CanonicalDerivativeRuntime) CommitConfirmed(ctx context.Context,id [32]byte,placements []DerivativePlacement)(medianode.Result,error){
+ var zero medianode.Result
+ observer,ok:=r.chain.(interface{ObserveResult(context.Context,[32]byte,[32]byte)(bool,error)})
+ if !ok{return zero,ErrResultPending}
+ // Reconcile an already-recorded intent before attempting any new custody.
+ reconcile:=func()(medianode.Result,bool,error){
+  unlock,err:=r.lock(id);if err!=nil{return zero,true,err};defer unlock()
+  j,err:=r.load(id);if errors.Is(err,os.ErrNotExist){return zero,false,nil};if err!=nil{return zero,true,err}
+  if !j.SubmissionAttempted{return zero,false,nil}
+  a,_:=json.Marshal(j.Placements);b,_:=json.Marshal(placements)
+  if !bytes.Equal(a,b)||j.OutputRef==([32]byte{}){return zero,true,ErrDependencyMismatch}
+  if err=r.uploads.Provider.Reader.Backend.VerifyMediaChain(ctx,r.uploads.ChainID);err!=nil{return zero,true,err}
+  confirmed,err:=observer.ObserveResult(ctx,id,j.OutputRef)
+  if err!=nil{return zero,true,err}
+  if !confirmed{return zero,true,ErrResultPending}
+  return medianode.Result{OutputRef:j.OutputRef,EvidenceHash:word(j.Set.EvidenceSHA256),FinishedAt:time.Now()},true,nil
+ }
+ if result,done,err:=reconcile();done{return result,err}
+ result,err:=r.CommitArtifacts(ctx,id,placements);if err!=nil{return zero,err}
+ unlock,err:=r.lock(id);if err!=nil{return zero,err};defer unlock()
+ saved,err:=r.load(id);if err!=nil{return zero,err}
+ a,_:=json.Marshal(saved.Placements);b,_:=json.Marshal(placements)
+ if !bytes.Equal(a,b)||saved.OutputRef!=result.OutputRef{return zero,ErrDependencyMismatch}
+ if saved.SubmissionAttempted{return zero,ErrResultPending}
+ j,err:=r.job(ctx,id);if err!=nil{return zero,err}
+ if j.InputRef!=saved.InputRef||!strings.EqualFold(j.Requester,saved.Requester){return zero,ErrDependencyMismatch}
+ if _,_,err=r.source(ctx,j,false);err!=nil{return zero,err}
+ for _,p:=range placements{if err=r.checkPlacement(ctx,j,p);err!=nil{return zero,err}}
+ if err=ctx.Err();err!=nil{return zero,err}
+ saved.SubmissionAttempted=true
+ if err=r.save(saved);err!=nil{return zero,err}
+ // Even if the signer returns an error, the transaction could have reached
+ // the network. Read the canonical result once, and retain the intent.
+ _ = r.chain.CommitResult(ctx,id,result.OutputRef)
+ confirmed,err:=observer.ObserveResult(ctx,id,result.OutputRef)
+ if err!=nil{return zero,err}
+ if !confirmed{return zero,ErrResultPending}
  return result,nil
 }

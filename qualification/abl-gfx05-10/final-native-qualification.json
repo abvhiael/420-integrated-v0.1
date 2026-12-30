@@ -1,0 +1,4643 @@
+{
+  "milestone": "GFX-05.10",
+  "status": "pass-native-integrity-and-exact-master-assembly; static-art identity correction",
+  "source": "eadaa0473757c6845fb4765276105da3e57d0c31",
+  "originalEdgeDefects": 21,
+  "corrections": [
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "previousGitBlob": "ecc586b1673a8d0086d2c5778ec5c0c8f20af6b9",
+      "gitBlob": "1d433becb708b0747cbcdf895b304101b1bdb3f7",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        118,
+        11,
+        936,
+        1387
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "previousGitBlob": "e4a4a6ff2d10d71145b881bdbe84c0a9197e5c61",
+      "gitBlob": "56390fe51a6456c159b73cde989e1d64221b253f",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        199,
+        12,
+        891,
+        1416
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "previousGitBlob": "149d4870329245bfa4fe6cc846357d67b20cadac",
+      "gitBlob": "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        129,
+        12,
+        1075,
+        1383
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "previousGitBlob": "8eba2179e792eb16a3d5a6fbffff55f8f90841f4",
+      "gitBlob": "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        160,
+        8,
+        1295,
+        1065
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "previousGitBlob": "4ab4653358894b502b019c36c0bb9259d87974ce",
+      "gitBlob": "73266519f5bed0d046bc9847fcc175993acf4070",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        104,
+        9,
+        975,
+        1392
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "previousGitBlob": "a40203ab223779f17544c741f263809984a312cc",
+      "gitBlob": "f0ac95d44b90590848be60c8778f4920e5d011dd",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        222,
+        12,
+        862,
+        1401
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "previousGitBlob": "e51f7fb76e79c4dd54b38a107ceb3309cf493cdb",
+      "gitBlob": "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        196,
+        16,
+        853,
+        1424
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "previousGitBlob": "6d48bc80b10d8c2eca7316bdcf2091b7c27263c6",
+      "gitBlob": "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        18,
+        16,
+        359,
+        458
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "previousGitBlob": "48163cd35d8592d66cb058ec20d43bde8eb5d1ef",
+      "gitBlob": "21122de1c42db39ea3f87165dda0340f2015d3f7",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        17,
+        19,
+        293,
+        453
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "previousGitBlob": "87f130e58f7626e5a99338909073a5b4c6cc1ffd",
+      "gitBlob": "053a15971887f32ac56a2e13de9469fc812bfccc",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        18,
+        17,
+        406,
+        461
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "previousGitBlob": "2df609fd1b27084aeaaf772811a0c90ac633d4a0",
+      "gitBlob": "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        18,
+        19,
+        475,
+        420
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "previousGitBlob": "9316aba6a2868ac91fc295cbe720853d2b4db321",
+      "gitBlob": "f592e3482cb5b78a0eda642f71fc3c663d91301b",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        19,
+        18,
+        329,
+        464
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "previousGitBlob": "596e2a851e1d6ead26d53967f9721cad2acc1ace",
+      "gitBlob": "8db54f1349344edd3e5326c87772c7961f2a0b8f",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        18,
+        17,
+        292,
+        461
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "previousGitBlob": "9f847d2e9cdcb9472e6fdd5acfdff4d05e35bf28",
+      "gitBlob": "ee96eb62df88404da9b1e506fb0e76ca67393d36",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        19,
+        20,
+        335,
+        461
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "previousGitBlob": "483a881ed9d3cb78bbb4dfe4ed89c1fb9ef12b9e",
+      "gitBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        125,
+        10,
+        965,
+        1400
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "previousGitBlob": "594cdd6aac97fa1ae73a3f53aa87cb837c2c5a27",
+      "gitBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        162,
+        29,
+        908,
+        1404
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "previousGitBlob": "0686f9f85aca75b96f1ffff6d5703103f5c30009",
+      "gitBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        51,
+        7,
+        1079,
+        1417
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "previousGitBlob": "9f4f2ee308a7f3490544b57f0024609fcd85adf3",
+      "gitBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        33,
+        299,
+        1037,
+        1317
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "previousGitBlob": "9981d376a8a7109185bdc3c6ffdeadcb9e78c49b",
+      "gitBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        101,
+        14,
+        989,
+        1400
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "previousGitBlob": "8a4886f17e05e3be8dcf3b4530dadf77df424f5e",
+      "gitBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        177,
+        8,
+        897,
+        1415
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "previousGitBlob": "ff7e2ccb4407be7bb083fb258c0b9c1fa19baed0",
+      "gitBlob": "cb18f1be082983532135623826f2e33045893308",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        196,
+        11,
+        861,
+        1419
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "previousGitBlob": "c9cd7ad55792e895faf10458c09a8f675e4b3098",
+      "gitBlob": "e072edae8d66ebdc5c29dfaf33996664c168a25c",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        14,
+        13,
+        425,
+        513
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "previousGitBlob": "28cc137397bac44736757ab7eed37c68bc15f86a",
+      "gitBlob": "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        14,
+        13,
+        319,
+        493
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "working",
+      "previousGitBlob": "fabf4f871ed9fe759f4be7e64f42c8e02bc6864a",
+      "gitBlob": "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        14,
+        15,
+        434,
+        470
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "relaxing",
+      "previousGitBlob": "ca8694dc87305843b33c26d0d99c1a4088983286",
+      "gitBlob": "225ffd4c1617a58ff14269a21811cccc13b61acc",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        15,
+        13,
+        449,
+        484
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "surprised",
+      "previousGitBlob": "730ce4fffd51d0ad30e848df5e632d72e8accc71",
+      "gitBlob": "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        14,
+        14,
+        364,
+        526
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "previousGitBlob": "6051db29c368e73d22db9995a32a322bf0379c3f",
+      "gitBlob": "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        14,
+        13,
+        348,
+        529
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "flowering",
+      "pose": "affectionate",
+      "previousGitBlob": "a4a8b6395dd6373697aef01912db18a848b304a7",
+      "gitBlob": "bf8610ffbcc07849667ede975fa5a619e5936635",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        13,
+        14,
+        361,
+        526
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "previousGitBlob": "9d7cf528cce79f5c51b0162c1345f0805dab1925",
+      "gitBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        107,
+        9,
+        977,
+        1407
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "previousGitBlob": "c852516ad1efe38e2fb341efdd01b158291066a3",
+      "gitBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        166,
+        9,
+        910,
+        1423
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "working",
+      "previousGitBlob": "245f040851f38b9f8b00c708d818e5880262dc4a",
+      "gitBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+      "sourceEdgeAlpha": 3,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        69,
+        3,
+        1062,
+        1414
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "relaxing",
+      "previousGitBlob": "bc64cc6297220edfbda8502a02d5bb8c9fe3b4a1",
+      "gitBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        20,
+        192,
+        1059,
+        1292
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "surprised",
+      "previousGitBlob": "fc7932f0e040c2248c4c9e419f14ba5e1081ca58",
+      "gitBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+      "sourceEdgeAlpha": 2,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        132,
+        5,
+        954,
+        1424
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "previousGitBlob": "e2d6f3b2bd0668fb4111eae4dc2af03df37e679f",
+      "gitBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
+      "sourceEdgeAlpha": 1,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        177,
+        83,
+        885,
+        1385
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "ripening",
+      "pose": "affectionate",
+      "previousGitBlob": "6f9706c70af7d24e246285f50978d08e52ff478b",
+      "gitBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+      "sourceEdgeAlpha": 2,
+      "sourceAlphaMaximum": 255,
+      "sourceBounds": [
+        163,
+        6,
+        875,
+        1414
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "previousGitBlob": "0b4f43d38cbb04813ebac6600b20c0ca0e5acb9a",
+      "gitBlob": "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        14,
+        12,
+        437,
+        521
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "previousGitBlob": "37116609d0a48873a03c66f7636db21510b7af11",
+      "gitBlob": "409544c8a51070684985f08822420f1b9b797416",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        13,
+        14,
+        327,
+        514
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "previousGitBlob": "5d9797f876795071819c626c7bed9f6dab895c40",
+      "gitBlob": "7dc48cb0e60886c952a7475277822f7af5f83ce1",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        14,
+        12,
+        486,
+        504
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "previousGitBlob": "36a2f832b5ab255e9ba67c0f412875c38964140e",
+      "gitBlob": "809e10600b60b9f66cc7dbd742c9857a94c15d21",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 254,
+      "sourceBounds": [
+        12,
+        13,
+        454,
+        508
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "previousGitBlob": "e3f9ea6f62c61e67247f8abfc08b5b7d1d817def",
+      "gitBlob": "ce4828b742135d71d944dd9a0c8442736c0d2389",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        13,
+        14,
+        377,
+        521
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "previousGitBlob": "fc08066b8577936fe91831048e540f668f990272",
+      "gitBlob": "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        13,
+        14,
+        369,
+        523
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "previousGitBlob": "0f58e491a03ad5aa24075d329ea3c474db7aaa05",
+      "gitBlob": "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
+      "sourceEdgeAlpha": 0,
+      "sourceAlphaMaximum": 253,
+      "sourceBounds": [
+        13,
+        14,
+        401,
+        528
+      ],
+      "padding": 16,
+      "method": "Native alpha cleanup and sRGB metadata; no art repaint or resampling; significant detached components retained."
+    }
+  ],
+  "records": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-celebrating.png",
+      "bytes": 2033382,
+      "sha256": "272c08d965a7cba5390a5bbb163a01159875bdfdaa75f1bce9022423e8a7d4a7",
+      "gitBlob": "1d433becb708b0747cbcdf895b304101b1bdb3f7",
+      "stage": "germination",
+      "pose": "celebrating",
+      "dimensions": [
+        850,
+        1408
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        834,
+        1392
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 435846,
+      "opaquePixels": 554,
+      "groundProxy": [
+        367.0,
+        1388
+      ],
+      "solidBounds": [
+        18,
+        17,
+        831,
+        1389
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        158,
+        32
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-disappointed.png",
+      "bytes": 1789751,
+      "sha256": "e983100b78a42f1847503c5e67d524647da4130a9fda9f9919d66e8ee720f693",
+      "gitBlob": "56390fe51a6456c159b73cde989e1d64221b253f",
+      "stage": "germination",
+      "pose": "disappointed",
+      "dimensions": [
+        724,
+        1436
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        708,
+        1420
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 382640,
+      "opaquePixels": 665,
+      "groundProxy": [
+        287.0,
+        1417
+      ],
+      "solidBounds": [
+        19,
+        17,
+        707,
+        1418
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        1388,
+        4
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-working.png",
+      "bytes": 1952271,
+      "sha256": "da4de899130f5a9fa74aec82be318f0f3c7918f207a9c2956326d60c74326729",
+      "gitBlob": "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
+      "stage": "germination",
+      "pose": "working",
+      "dimensions": [
+        978,
+        1403
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        962,
+        1387
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 651810,
+      "opaquePixels": 392,
+      "groundProxy": [
+        330.0,
+        1384
+      ],
+      "solidBounds": [
+        18,
+        17,
+        961,
+        1385
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        2428,
+        37
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-relaxing.png",
+      "bytes": 1949640,
+      "sha256": "0c05401c68dc2568b1ff2157e8b5928161f80611d1a1c3f04a97ef3204b63048",
+      "gitBlob": "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
+      "stage": "germination",
+      "pose": "relaxing",
+      "dimensions": [
+        1167,
+        1089
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        1151,
+        1073
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 526573,
+      "opaquePixels": 554,
+      "groundProxy": [
+        677.0,
+        1069
+      ],
+      "solidBounds": [
+        17,
+        17,
+        1149,
+        1070
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        3501,
+        351
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-surprised.png",
+      "bytes": 2058998,
+      "sha256": "d289a1a1e88eb7b72e48e9910903e15468cb45af33c1fdaf9ccc5f109fb095e5",
+      "gitBlob": "73266519f5bed0d046bc9847fcc175993acf4070",
+      "stage": "germination",
+      "pose": "surprised",
+      "dimensions": [
+        903,
+        1415
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        887,
+        1399
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 515087,
+      "opaquePixels": 570,
+      "groundProxy": [
+        369.0,
+        1395
+      ],
+      "solidBounds": [
+        19,
+        17,
+        885,
+        1396
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        132,
+        1465
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-contemplating.png",
+      "bytes": 1791205,
+      "sha256": "5e744aaf0ff02056de50de1d2c9facddf7ce6e7544e78071c3ce90d7632722f0",
+      "gitBlob": "f0ac95d44b90590848be60c8778f4920e5d011dd",
+      "stage": "germination",
+      "pose": "contemplating",
+      "dimensions": [
+        672,
+        1421
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        656,
+        1405
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 283135,
+      "opaquePixels": 584,
+      "groundProxy": [
+        307.0,
+        1401
+      ],
+      "solidBounds": [
+        17,
+        17,
+        655,
+        1402
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        1414,
+        1459
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-affectionate.png",
+      "bytes": 1764028,
+      "sha256": "b555ee86d2e42f8082873fd12f3e4bc3215fdc7c4ffe97742f8f6ae790644936",
+      "gitBlob": "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
+      "stage": "germination",
+      "pose": "affectionate",
+      "dimensions": [
+        689,
+        1440
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        673,
+        1424
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 317933,
+      "opaquePixels": 448,
+      "groundProxy": [
+        314.0,
+        1421
+      ],
+      "solidBounds": [
+        18,
+        17,
+        672,
+        1422
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        2573,
+        1440
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-neutral.png",
+      "bytes": 188010,
+      "sha256": "7df6ff08fa0a19ac923018546dfd4bb81afff3a9c8355bdc0f60c383935204ad",
+      "gitBlob": "5f3d09ef215226579dd18e14cd0e3ed6bbc6503c",
+      "stage": "germination",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        115,
+        134,
+        316,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 186960,
+      "opaquePixels": 60078,
+      "groundProxy": [
+        207.0,
+        551
+      ],
+      "solidBounds": [
+        115,
+        134,
+        316,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        3868,
+        2304
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-celebrating.png",
+      "bytes": 302904,
+      "sha256": "6ba883beb49a6371b2d74c280135a9a473f50124ae6122858233592540221e3f",
+      "gitBlob": "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "dimensions": [
+        373,
+        474
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        357,
+        458
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 77100,
+      "opaquePixels": 81,
+      "groundProxy": [
+        173.0,
+        454
+      ],
+      "solidBounds": [
+        17,
+        19,
+        354,
+        455
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        58,
+        102
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-disappointed.png",
+      "bytes": 245252,
+      "sha256": "5e424f53cb71f45d01e918db5702f13b568cb23684eb120bf2715e48262213b1",
+      "gitBlob": "21122de1c42db39ea3f87165dda0340f2015d3f7",
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "dimensions": [
+        308,
+        466
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        292,
+        450
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 60829,
+      "opaquePixels": 89,
+      "groundProxy": [
+        149.0,
+        446
+      ],
+      "solidBounds": [
+        18,
+        18,
+        291,
+        447
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        579,
+        110
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-working.png",
+      "bytes": 306738,
+      "sha256": "9890d37fc5e256af4f505215cece54171c2f1cdf8f9ea50fe2a57d264f0f6655",
+      "gitBlob": "053a15971887f32ac56a2e13de9469fc812bfccc",
+      "stage": "taking-root",
+      "pose": "working",
+      "dimensions": [
+        420,
+        476
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        404,
+        460
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 98697,
+      "opaquePixels": 110,
+      "groundProxy": [
+        162.0,
+        456
+      ],
+      "solidBounds": [
+        17,
+        19,
+        401,
+        457
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        1012,
+        100
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-relaxing.png",
+      "bytes": 334650,
+      "sha256": "9d63176509dc3388f072c0bae98d01cb4b588b82e3a29b2ce233ceabf98ecba0",
+      "gitBlob": "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "dimensions": [
+        489,
+        433
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        473,
+        417
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 98010,
+      "opaquePixels": 133,
+      "groundProxy": [
+        299.0,
+        415
+      ],
+      "solidBounds": [
+        17,
+        19,
+        470,
+        416
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1467,
+        143
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-surprised.png",
+      "bytes": 311637,
+      "sha256": "e53fab4d8e2bcf6411884832ca46f914bc91201d67e58656f111049566c6d04a",
+      "gitBlob": "f592e3482cb5b78a0eda642f71fc3c663d91301b",
+      "stage": "taking-root",
+      "pose": "surprised",
+      "dimensions": [
+        342,
+        478
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        326,
+        462
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 60510,
+      "opaquePixels": 45,
+      "groundProxy": [
+        162.0,
+        460
+      ],
+      "solidBounds": [
+        17,
+        19,
+        325,
+        461
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        73,
+        674
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-contemplating.png",
+      "bytes": 270267,
+      "sha256": "a9cd1e7e04782a4c7836f01a61f7277f96d6deceec30ab447b0852736b704aae",
+      "gitBlob": "8db54f1349344edd3e5326c87772c7961f2a0b8f",
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "dimensions": [
+        306,
+        476
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        290,
+        460
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 55086,
+      "opaquePixels": 38,
+      "groundProxy": [
+        149.0,
+        458
+      ],
+      "solidBounds": [
+        17,
+        19,
+        289,
+        459
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        580,
+        676
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-affectionate.png",
+      "bytes": 305020,
+      "sha256": "3fc8744acd39c18ef8384e211d0c1e6e5888d90b1dab1128ca94c75c8ed0f457",
+      "gitBlob": "ee96eb62df88404da9b1e506fb0e76ca67393d36",
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "dimensions": [
+        348,
+        473
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        332,
+        457
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 62335,
+      "opaquePixels": 42,
+      "groundProxy": [
+        186.0,
+        454
+      ],
+      "solidBounds": [
+        17,
+        17,
+        331,
+        455
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        1048,
+        679
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-neutral.png",
+      "bytes": 250585,
+      "sha256": "5d0dc12e5e9396d51829f7d9eaafb5decef425652aa6588b5035defb8fd11d55",
+      "gitBlob": "73646469320b5da7e16fd86b792b657bd52b746f",
+      "stage": "taking-root",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        107,
+        135,
+        325,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 183113,
+      "opaquePixels": 65719,
+      "groundProxy": [
+        207.0,
+        551
+      ],
+      "solidBounds": [
+        107,
+        135,
+        325,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1495,
+        576
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
+      "bytes": 2083115,
+      "sha256": "25b89e6f38df9b179b34a064668642a018627f247d18eaed2a5b29188fb322d9",
+      "gitBlob": "20accb046b3f03d99f3e831828f18caafaf16696",
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "dimensions": [
+        872,
+        1422
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        856,
+        1406
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 472632,
+      "opaquePixels": 7098,
+      "groundProxy": [
+        353.0,
+        1403
+      ],
+      "solidBounds": [
+        17,
+        17,
+        853,
+        1404
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        94,
+        20
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-disappointed.png",
+      "bytes": 1775182,
+      "sha256": "929a535c16b3b6c9d45db99c3b36fd56c2025e47315efe46f7396c327a230674",
+      "gitBlob": "47c2b6f9823e60f414695e8e749064047fcc9750",
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "dimensions": [
+        778,
+        1407
+      ],
+      "alphaBounds": [
+        28,
+        16,
+        762,
+        1391
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 425475,
+      "opaquePixels": 11386,
+      "groundProxy": [
+        319.0,
+        1388
+      ],
+      "solidBounds": [
+        31,
+        17,
+        761,
+        1389
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        1201,
+        35
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-working.png",
+      "bytes": 2073160,
+      "sha256": "ea304544c0b393340f57b1775cf1d1d536a93c072eca5ecdcab308739f67c024",
+      "gitBlob": "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "dimensions": [
+        1060,
+        1442
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        1044,
+        1426
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 764941,
+      "opaquePixels": 4176,
+      "groundProxy": [
+        317.0,
+        1423
+      ],
+      "solidBounds": [
+        18,
+        17,
+        1043,
+        1424
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        2120,
+        0
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-relaxing.png",
+      "bytes": 1805062,
+      "sha256": "fa313d48132094e3d24872015a4ea71b270416eeda10c5b848215cc8c516a8bf",
+      "gitBlob": "d38552fb043b1d50924334f70131353021a5d2c4",
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "dimensions": [
+        1036,
+        1050
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        1020,
+        1034
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 419651,
+      "opaquePixels": 12722,
+      "groundProxy": [
+        549.0,
+        1032
+      ],
+      "solidBounds": [
+        18,
+        17,
+        1018,
+        1033
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        3192,
+        392
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-surprised.png",
+      "bytes": 2246016,
+      "sha256": "dba47e6f6ef83f04d47b7d4dd6c25cc543064b18b61e9316d00849ac13824315",
+      "gitBlob": "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "dimensions": [
+        920,
+        1418
+      ],
+      "alphaBounds": [
+        21,
+        16,
+        904,
+        1402
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 486845,
+      "opaquePixels": 10573,
+      "groundProxy": [
+        356.0,
+        1398
+      ],
+      "solidBounds": [
+        24,
+        17,
+        902,
+        1399
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        70,
+        1466
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-contemplating.png",
+      "bytes": 2054475,
+      "sha256": "0238f2f356ec54867b07600eb5ed9da2ef32b4e3c8f85a6691f90ea9ee2a3f27",
+      "gitBlob": "95a30d7788533b88066b91bf733fbbd417b62fa8",
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "dimensions": [
+        752,
+        1439
+      ],
+      "alphaBounds": [
+        30,
+        16,
+        736,
+        1423
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 319232,
+      "opaquePixels": 15766,
+      "groundProxy": [
+        321.0,
+        1419
+      ],
+      "solidBounds": [
+        32,
+        17,
+        735,
+        1420
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        1214,
+        1445
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-affectionate.png",
+      "bytes": 1851664,
+      "sha256": "834375459acc759673d4c60319a9d9ee6df3e30698670f5b0613e640e82f9d4b",
+      "gitBlob": "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "dimensions": [
+        697,
+        1440
+      ],
+      "alphaBounds": [
+        34,
+        16,
+        681,
+        1424
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 315579,
+      "opaquePixels": 12345,
+      "groundProxy": [
+        317.0,
+        1421
+      ],
+      "solidBounds": [
+        36,
+        17,
+        680,
+        1422
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        2301,
+        1444
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-neutral.png",
+      "bytes": 276054,
+      "sha256": "9c5343709e78e5936ebbc29c10c49d066b5c440365eb6e5c83bfb946a1971a65",
+      "gitBlob": "ea88bb87a267e3c9bcccaf80cf500510ef876a5c",
+      "stage": "vegetative-growth",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        96,
+        134,
+        336,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 177045,
+      "opaquePixels": 71787,
+      "groundProxy": [
+        206.0,
+        551
+      ],
+      "solidBounds": [
+        96,
+        134,
+        336,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        3494,
+        2308
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-celebrating.png",
+      "bytes": 403212,
+      "sha256": "69fbe4ef58fd44498c77e3b85fd296be8e112f9dc831990c7449b2a1a1488b6c",
+      "gitBlob": "e072edae8d66ebdc5c29dfaf33996664c168a25c",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "dimensions": [
+        443,
+        532
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        427,
+        516
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 99730,
+      "opaquePixels": 15,
+      "groundProxy": [
+        231.0,
+        514
+      ],
+      "solidBounds": [
+        17,
+        19,
+        426,
+        515
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        11,
+        44
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-disappointed.png",
+      "bytes": 320524,
+      "sha256": "915f295fdb4d0e750eb2fce459a2f5a6e04a546fc157e90386da7e0e7416693c",
+      "gitBlob": "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "dimensions": [
+        337,
+        512
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        321,
+        496
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 63660,
+      "opaquePixels": 4,
+      "groundProxy": [
+        177.0,
+        494
+      ],
+      "solidBounds": [
+        17,
+        19,
+        319,
+        495
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        530,
+        64
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-working.png",
+      "bytes": 391687,
+      "sha256": "4e666cf6831a0f8dfe809ad8c654e5b87e47737f1c41d7b32283e3801a0659be",
+      "gitBlob": "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
+      "stage": "flowering",
+      "pose": "working",
+      "dimensions": [
+        452,
+        487
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        436,
+        471
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 87752,
+      "opaquePixels": 10,
+      "groundProxy": [
+        271.0,
+        469
+      ],
+      "solidBounds": [
+        17,
+        17,
+        434,
+        470
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        939,
+        89
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-relaxing.png",
+      "bytes": 409068,
+      "sha256": "ed11da55718eab49062751f3482699d35c4bd125e196d7934a1806a568860705",
+      "gitBlob": "225ffd4c1617a58ff14269a21811cccc13b61acc",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "dimensions": [
+        466,
+        503
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        450,
+        487
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 93686,
+      "opaquePixels": 8,
+      "groundProxy": [
+        242.0,
+        485
+      ],
+      "solidBounds": [
+        17,
+        18,
+        447,
+        486
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1398,
+        73
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-surprised.png",
+      "bytes": 373137,
+      "sha256": "8cd334f878bc474b89f41aca3211a0d9339575d23f9df9e6d0f1d9eb4a97db98",
+      "gitBlob": "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
+      "stage": "flowering",
+      "pose": "surprised",
+      "dimensions": [
+        382,
+        544
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        366,
+        528
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 81370,
+      "opaquePixels": 58,
+      "groundProxy": [
+        226.0,
+        526
+      ],
+      "solidBounds": [
+        17,
+        18,
+        365,
+        527
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        42,
+        608
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-contemplating.png",
+      "bytes": 361672,
+      "sha256": "766056553c5b730eb7c48c37f14244b4495eb06f8be464ddd5651b67b4be541c",
+      "gitBlob": "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "dimensions": [
+        366,
+        548
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        350,
+        532
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 76815,
+      "opaquePixels": 9,
+      "groundProxy": [
+        204.5,
+        530
+      ],
+      "solidBounds": [
+        18,
+        19,
+        349,
+        531
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        516,
+        604
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-affectionate.png",
+      "bytes": 378209,
+      "sha256": "d72fb7649b21a8410cae6591aedce962857bc82604606dfd3abdccc7d2e797b7",
+      "gitBlob": "bf8610ffbcc07849667ede975fa5a619e5936635",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "dimensions": [
+        380,
+        544
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        364,
+        528
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 76506,
+      "opaquePixels": 92,
+      "groundProxy": [
+        202.0,
+        526
+      ],
+      "solidBounds": [
+        19,
+        17,
+        363,
+        527
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        975,
+        608
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-neutral.png",
+      "bytes": 226286,
+      "sha256": "c2ebde36c5bc2b631d5f660d12ee469449c180cd340c8984df0a4113da896de0",
+      "gitBlob": "a88c1b8c34cdd304fdf151b2817360ce7e6ad4d6",
+      "stage": "flowering",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        95,
+        134,
+        336,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 176085,
+      "opaquePixels": 67731,
+      "groundProxy": [
+        219.0,
+        551
+      ],
+      "solidBounds": [
+        95,
+        134,
+        336,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1415,
+        576
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
+      "bytes": 2305622,
+      "sha256": "5b740d3db665a27e51cd91028563bb032cd7443b1667ad68a24a5932ddd62eaf",
+      "gitBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+      "stage": "ripening",
+      "pose": "celebrating",
+      "dimensions": [
+        902,
+        1430
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        886,
+        1414
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 452835,
+      "opaquePixels": 579,
+      "groundProxy": [
+        357.5,
+        1411
+      ],
+      "solidBounds": [
+        19,
+        17,
+        883,
+        1412
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        84,
+        21
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-disappointed.png",
+      "bytes": 1933139,
+      "sha256": "243b759f6e5d53be2450d1126b06fcd453f88ef56e9fdbc14f0ed219fcd5be15",
+      "gitBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+      "stage": "ripening",
+      "pose": "disappointed",
+      "dimensions": [
+        776,
+        1446
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        760,
+        1430
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 400454,
+      "opaquePixels": 335,
+      "groundProxy": [
+        336.0,
+        1426
+      ],
+      "solidBounds": [
+        18,
+        17,
+        757,
+        1427
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        1218,
+        5
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-working.png",
+      "bytes": 2295798,
+      "sha256": "58aca2c9bb5c592a1d049a4e705e292f966fb381825f038b911aae3d7a52e5ca",
+      "gitBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+      "stage": "ripening",
+      "pose": "working",
+      "dimensions": [
+        1025,
+        1443
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        1009,
+        1427
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 633124,
+      "opaquePixels": 491,
+      "groundProxy": [
+        326.0,
+        1425
+      ],
+      "solidBounds": [
+        18,
+        19,
+        1007,
+        1426
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        2165,
+        8
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-relaxing.png",
+      "bytes": 1976335,
+      "sha256": "3cbe798f0765e0eefab01d3031013b3f90709822538eb0dab86d70ecad7a4ced",
+      "gitBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+      "stage": "ripening",
+      "pose": "relaxing",
+      "dimensions": [
+        1071,
+        1132
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        1055,
+        1116
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 475565,
+      "opaquePixels": 191,
+      "groundProxy": [
+        545.0,
+        1114
+      ],
+      "solidBounds": [
+        18,
+        17,
+        1054,
+        1115
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        3213,
+        319
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-surprised.png",
+      "bytes": 2174976,
+      "sha256": "39255bbfd5747c932048106b354989dc9ae37a5b494e982a34e8755761ab6dcd",
+      "gitBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+      "stage": "ripening",
+      "pose": "surprised",
+      "dimensions": [
+        854,
+        1451
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        838,
+        1435
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 438327,
+      "opaquePixels": 665,
+      "groundProxy": [
+        346.0,
+        1432
+      ],
+      "solidBounds": [
+        17,
+        19,
+        837,
+        1433
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        108,
+        1451
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-contemplating.png",
+      "bytes": 1796801,
+      "sha256": "677fe9c04cb736489e99a142fcb4e0c63469b4db7ee2d6304b8acbfed1fa723d",
+      "gitBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
+      "stage": "ripening",
+      "pose": "contemplating",
+      "dimensions": [
+        740,
+        1334
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        724,
+        1318
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 326084,
+      "opaquePixels": 567,
+      "groundProxy": [
+        327.0,
+        1314
+      ],
+      "solidBounds": [
+        19,
+        18,
+        723,
+        1315
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        1236,
+        1568
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-affectionate.png",
+      "bytes": 1963918,
+      "sha256": "8f3f4a3a4a2e1a2e31c1885a86622a86c4e9d12fe636d62f9186be04dfe1f4de",
+      "gitBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+      "stage": "ripening",
+      "pose": "affectionate",
+      "dimensions": [
+        744,
+        1440
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        728,
+        1424
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 354229,
+      "opaquePixels": 528,
+      "groundProxy": [
+        359.0,
+        1421
+      ],
+      "solidBounds": [
+        17,
+        19,
+        727,
+        1422
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        2305,
+        1462
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-neutral.png",
+      "bytes": 245945,
+      "sha256": "8d972baa2e5ba67c3316aa385198e86cc3802431c9d4fa453f9cb5c9ed6ebb47",
+      "gitBlob": "5ecb9b5b882f54e25e10ff77475b8863aa715363",
+      "stage": "ripening",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        93,
+        134,
+        339,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 170142,
+      "opaquePixels": 73704,
+      "groundProxy": [
+        220.0,
+        551
+      ],
+      "solidBounds": [
+        93,
+        134,
+        339,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        3532,
+        2326
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-celebrating.png",
+      "bytes": 468131,
+      "sha256": "e5e4e0c75851e92f87c3a5988667c8d24a8c932d94c8751bed667da044e9f188",
+      "gitBlob": "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "dimensions": [
+        455,
+        541
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        439,
+        525
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 90240,
+      "opaquePixels": 8430,
+      "groundProxy": [
+        235.0,
+        523
+      ],
+      "solidBounds": [
+        17,
+        20,
+        438,
+        524
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 0,
+      "masterCellOrigin": [
+        24,
+        35
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-disappointed.png",
+      "bytes": 354234,
+      "sha256": "8b046913efdf8862c4674415425765937e3b59eab122f9a620ed6410b7ad2abb",
+      "gitBlob": "409544c8a51070684985f08822420f1b9b797416",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "dimensions": [
+        346,
+        532
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        330,
+        516
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 64481,
+      "opaquePixels": 9218,
+      "groundProxy": [
+        194.5,
+        513
+      ],
+      "solidBounds": [
+        18,
+        17,
+        330,
+        514
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 1,
+      "masterCellOrigin": [
+        583,
+        44
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-working.png",
+      "bytes": 500940,
+      "sha256": "23ddf9fcb6fa27e0baf731840679e463498c5a062b3989c2f1bf297f7d523105",
+      "gitBlob": "7dc48cb0e60886c952a7475277822f7af5f83ce1",
+      "stage": "harvest",
+      "pose": "working",
+      "dimensions": [
+        504,
+        524
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        488,
+        508
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 95949,
+      "opaquePixels": 7128,
+      "groundProxy": [
+        253.0,
+        505
+      ],
+      "solidBounds": [
+        18,
+        19,
+        486,
+        506
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 2,
+      "masterCellOrigin": [
+        1008,
+        52
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-relaxing.png",
+      "bytes": 456782,
+      "sha256": "d2fe761fd4b493e6ec111fc7e5b652cf67b43daccd05222f15b99063c1d6223c",
+      "gitBlob": "809e10600b60b9f66cc7dbd742c9857a94c15d21",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "dimensions": [
+        474,
+        527
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        458,
+        511
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 93069,
+      "opaquePixels": 1,
+      "groundProxy": [
+        197.0,
+        507
+      ],
+      "solidBounds": [
+        19,
+        18,
+        455,
+        508
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1527,
+        49
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-surprised.png",
+      "bytes": 403772,
+      "sha256": "caa9b642fac819d187946bf841a15c9c5ffedb6feb0b0b30005bd1253772656e",
+      "gitBlob": "ce4828b742135d71d944dd9a0c8442736c0d2389",
+      "stage": "harvest",
+      "pose": "surprised",
+      "dimensions": [
+        396,
+        539
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        380,
+        523
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 79102,
+      "opaquePixels": 13702,
+      "groundProxy": [
+        226.0,
+        521
+      ],
+      "solidBounds": [
+        18,
+        17,
+        379,
+        522
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 4,
+      "masterCellOrigin": [
+        54,
+        613
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-contemplating.png",
+      "bytes": 394558,
+      "sha256": "ba630608f5d01b9bd31fb865a7c0e368885f18ab62d428622f5f7677ed6341dc",
+      "gitBlob": "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "dimensions": [
+        388,
+        541
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        372,
+        525
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 76338,
+      "opaquePixels": 10890,
+      "groundProxy": [
+        226.0,
+        523
+      ],
+      "solidBounds": [
+        18,
+        17,
+        371,
+        524
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 5,
+      "masterCellOrigin": [
+        562,
+        611
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-affectionate.png",
+      "bytes": 454296,
+      "sha256": "8f38e0d25482fad19beda97c2aced53377d52eedfb2515f206fda489ea994724",
+      "gitBlob": "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "dimensions": [
+        420,
+        546
+      ],
+      "alphaBounds": [
+        16,
+        16,
+        404,
+        530
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 75499,
+      "opaquePixels": 7440,
+      "groundProxy": [
+        245.0,
+        527
+      ],
+      "solidBounds": [
+        18,
+        17,
+        403,
+        528
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "accepted-static-art-candidate; documented variation; no runtime eligibility",
+      "masterCell": 6,
+      "masterCellOrigin": [
+        1050,
+        606
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-neutral.png",
+      "bytes": 267148,
+      "sha256": "9d6dcc14b8f8ff7a374d5900446b33516407da658fee61eb58c0ee9949549022",
+      "gitBlob": "8d317d85461d2d873db1431b56a86f3e2d686243",
+      "stage": "harvest",
+      "pose": "neutral",
+      "dimensions": [
+        432,
+        576
+      ],
+      "alphaBounds": [
+        80,
+        134,
+        351,
+        552
+      ],
+      "edgeAlpha": 0,
+      "transparentPixels": 163634,
+      "opaquePixels": 80155,
+      "groundProxy": [
+        219.0,
+        551
+      ],
+      "solidBounds": [
+        80,
+        134,
+        351,
+        552
+      ],
+      "status": "pass-native-integrity",
+      "visualStatus": "canonical-reference",
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1548,
+        576
+      ]
+    }
+  ],
+  "masters": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-germination-poses.png",
+      "bytes": 13662188,
+      "sha256": "8ca6dccaa79fde3386adc071afddb71e99ade69d769a91b80fc209f7f9be7fa3",
+      "gitBlob": "314de4d8596f02a9fbd46160da4ab8c29b3eb849",
+      "stage": "germination",
+      "dimensions": [
+        4668,
+        2880
+      ],
+      "cellDimensions": [
+        1167,
+        1440
+      ],
+      "inputBlobs": [
+        "1d433becb708b0747cbcdf895b304101b1bdb3f7",
+        "56390fe51a6456c159b73cde989e1d64221b253f",
+        "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
+        "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
+        "73266519f5bed0d046bc9847fcc175993acf4070",
+        "f0ac95d44b90590848be60c8778f4920e5d011dd",
+        "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
+        "5f3d09ef215226579dd18e14cd0e3ed6bbc6503c"
+      ],
+      "pixelExactCells": 8
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-taking-root-poses.png",
+      "bytes": 2334817,
+      "sha256": "31c0c9ba92e3e0f0943d9bc0aa608321ef433240a73def1c93bfc25ddc8a8dc8",
+      "gitBlob": "39bcaddb52236c2451eb09c33a7137b7dc609ef6",
+      "stage": "taking-root",
+      "dimensions": [
+        1956,
+        1152
+      ],
+      "cellDimensions": [
+        489,
+        576
+      ],
+      "inputBlobs": [
+        "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
+        "21122de1c42db39ea3f87165dda0340f2015d3f7",
+        "053a15971887f32ac56a2e13de9469fc812bfccc",
+        "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
+        "f592e3482cb5b78a0eda642f71fc3c663d91301b",
+        "8db54f1349344edd3e5326c87772c7961f2a0b8f",
+        "ee96eb62df88404da9b1e506fb0e76ca67393d36",
+        "73646469320b5da7e16fd86b792b657bd52b746f"
+      ],
+      "pixelExactCells": 8
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-vegetative-growth-poses.png",
+      "bytes": 14270018,
+      "sha256": "5f16d19fc180f1f77a78a0cd23e97af57315991d95f28ccf749267b88bf9e32b",
+      "gitBlob": "02cec9d3d49c3ce15851f5d04c86ce19834b329b",
+      "stage": "vegetative-growth",
+      "dimensions": [
+        4240,
+        2884
+      ],
+      "cellDimensions": [
+        1060,
+        1442
+      ],
+      "inputBlobs": [
+        "20accb046b3f03d99f3e831828f18caafaf16696",
+        "47c2b6f9823e60f414695e8e749064047fcc9750",
+        "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
+        "d38552fb043b1d50924334f70131353021a5d2c4",
+        "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
+        "95a30d7788533b88066b91bf733fbbd417b62fa8",
+        "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
+        "ea88bb87a267e3c9bcccaf80cf500510ef876a5c"
+      ],
+      "pixelExactCells": 8
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-flowering-poses.png",
+      "bytes": 2868930,
+      "sha256": "ac89e60d6341757180b2aed12a2b2f5a59f399cd1a1878b017d3256444122abd",
+      "gitBlob": "521bb34f2d04df3567d26c0edaffbbbb35b66d32",
+      "stage": "flowering",
+      "dimensions": [
+        1864,
+        1152
+      ],
+      "cellDimensions": [
+        466,
+        576
+      ],
+      "inputBlobs": [
+        "e072edae8d66ebdc5c29dfaf33996664c168a25c",
+        "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
+        "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
+        "225ffd4c1617a58ff14269a21811cccc13b61acc",
+        "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
+        "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
+        "bf8610ffbcc07849667ede975fa5a619e5936635",
+        "a88c1b8c34cdd304fdf151b2817360ce7e6ad4d6"
+      ],
+      "pixelExactCells": 8
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-ripening-poses.png",
+      "bytes": 14805730,
+      "sha256": "06d58638eb5f608f379aab54d66583dbe2d8032715593ec41c1551619c36e81b",
+      "gitBlob": "70237044e1ff5317f380e139aa25d1eff998f57f",
+      "stage": "ripening",
+      "dimensions": [
+        4284,
+        2902
+      ],
+      "cellDimensions": [
+        1071,
+        1451
+      ],
+      "inputBlobs": [
+        "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+        "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+        "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+        "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+        "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+        "705add033d3275baffc1e496e2f6e84feb7694a7",
+        "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+        "5ecb9b5b882f54e25e10ff77475b8863aa715363"
+      ],
+      "pixelExactCells": 8
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-harvest-poses.png",
+      "bytes": 3307675,
+      "sha256": "e10b7f7918b3f861f65c8745bbd64c3aeed3a6ee6475fc7da56866af7925e632",
+      "gitBlob": "1413990ca3a646e60a53f9d7cb0ef362e29f7ae7",
+      "stage": "harvest",
+      "dimensions": [
+        2016,
+        1152
+      ],
+      "cellDimensions": [
+        504,
+        576
+      ],
+      "inputBlobs": [
+        "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
+        "409544c8a51070684985f08822420f1b9b797416",
+        "7dc48cb0e60886c952a7475277822f7af5f83ce1",
+        "809e10600b60b9f66cc7dbd742c9857a94c15d21",
+        "ce4828b742135d71d944dd9a0c8442736c0d2389",
+        "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
+        "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
+        "8d317d85461d2d873db1431b56a86f3e2d686243"
+      ],
+      "pixelExactCells": 8
+    }
+  ],
+  "review": {
+    "path": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
+    "bytes": 9438796,
+    "sha256": "98c39ef592816c3a388c7cce04a72275c82ab1c1e44811bec10ec133ab2b80b3",
+    "gitBlob": "ea5a1e89eb50d89f68008cb77af9db44d1ec751b",
+    "dimensions": [
+      2975,
+      2588
+    ],
+    "cells": [
+      {
+        "stage": "germination",
+        "pose": "neutral",
+        "origin": [
+          253,
+          78
+        ],
+        "dimensions": [
+          193,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          115,
+          134,
+          316,
+          552
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "celebrating",
+        "origin": [
+          580,
+          78
+        ],
+        "dimensions": [
+          239,
+          402
+        ],
+        "sourceDimensions": [
+          850,
+          1408
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          834,
+          1392
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "disappointed",
+        "origin": [
+          951,
+          78
+        ],
+        "dimensions": [
+          198,
+          402
+        ],
+        "sourceDimensions": [
+          724,
+          1436
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          708,
+          1420
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "working",
+        "origin": [
+          1261,
+          78
+        ],
+        "dimensions": [
+          277,
+          402
+        ],
+        "sourceDimensions": [
+          978,
+          1403
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          962,
+          1387
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          173
+        ],
+        "dimensions": [
+          330,
+          307
+        ],
+        "sourceDimensions": [
+          1167,
+          1089
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          1151,
+          1073
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "surprised",
+        "origin": [
+          1973,
+          78
+        ],
+        "dimensions": [
+          253,
+          402
+        ],
+        "sourceDimensions": [
+          903,
+          1415
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          887,
+          1399
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "contemplating",
+        "origin": [
+          2357,
+          78
+        ],
+        "dimensions": [
+          185,
+          402
+        ],
+        "sourceDimensions": [
+          672,
+          1421
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          656,
+          1405
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "affectionate",
+        "origin": [
+          2706,
+          78
+        ],
+        "dimensions": [
+          188,
+          402
+        ],
+        "sourceDimensions": [
+          689,
+          1440
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          673,
+          1424
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "neutral",
+        "origin": [
+          245,
+          498
+        ],
+        "dimensions": [
+          210,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          107,
+          135,
+          325,
+          552
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "celebrating",
+        "origin": [
+          545,
+          498
+        ],
+        "dimensions": [
+          310,
+          402
+        ],
+        "sourceDimensions": [
+          373,
+          474
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          357,
+          458
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "disappointed",
+        "origin": [
+          922,
+          498
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          308,
+          466
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          292,
+          450
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "working",
+        "origin": [
+          1235,
+          522
+        ],
+        "dimensions": [
+          330,
+          378
+        ],
+        "sourceDimensions": [
+          420,
+          476
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          404,
+          460
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          610
+        ],
+        "dimensions": [
+          330,
+          290
+        ],
+        "sourceDimensions": [
+          489,
+          433
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          473,
+          417
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "surprised",
+        "origin": [
+          1960,
+          498
+        ],
+        "dimensions": [
+          279,
+          402
+        ],
+        "sourceDimensions": [
+          342,
+          478
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          326,
+          462
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "contemplating",
+        "origin": [
+          2326,
+          498
+        ],
+        "dimensions": [
+          248,
+          402
+        ],
+        "sourceDimensions": [
+          306,
+          476
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          290,
+          460
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "affectionate",
+        "origin": [
+          2656,
+          498
+        ],
+        "dimensions": [
+          288,
+          402
+        ],
+        "sourceDimensions": [
+          348,
+          473
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          332,
+          457
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "neutral",
+        "origin": [
+          234,
+          918
+        ],
+        "dimensions": [
+          231,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          96,
+          134,
+          336,
+          552
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "celebrating",
+        "origin": [
+          578,
+          918
+        ],
+        "dimensions": [
+          243,
+          402
+        ],
+        "sourceDimensions": [
+          872,
+          1422
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          856,
+          1406
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "disappointed",
+        "origin": [
+          942,
+          918
+        ],
+        "dimensions": [
+          215,
+          402
+        ],
+        "sourceDimensions": [
+          778,
+          1407
+        ],
+        "sourceCrop": [
+          28,
+          16,
+          762,
+          1391
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "working",
+        "origin": [
+          1253,
+          918
+        ],
+        "dimensions": [
+          293,
+          402
+        ],
+        "sourceDimensions": [
+          1060,
+          1442
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          1044,
+          1426
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          985
+        ],
+        "dimensions": [
+          330,
+          335
+        ],
+        "sourceDimensions": [
+          1036,
+          1050
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          1020,
+          1034
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "surprised",
+        "origin": [
+          1972,
+          918
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          920,
+          1418
+        ],
+        "sourceCrop": [
+          21,
+          16,
+          904,
+          1402
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "contemplating",
+        "origin": [
+          2349,
+          918
+        ],
+        "dimensions": [
+          202,
+          402
+        ],
+        "sourceDimensions": [
+          752,
+          1439
+        ],
+        "sourceCrop": [
+          30,
+          16,
+          736,
+          1423
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "affectionate",
+        "origin": [
+          2707,
+          918
+        ],
+        "dimensions": [
+          185,
+          402
+        ],
+        "sourceDimensions": [
+          697,
+          1440
+        ],
+        "sourceCrop": [
+          34,
+          16,
+          681,
+          1424
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "neutral",
+        "origin": [
+          234,
+          1338
+        ],
+        "dimensions": [
+          232,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          95,
+          134,
+          336,
+          552
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          1339
+        ],
+        "dimensions": [
+          330,
+          401
+        ],
+        "sourceDimensions": [
+          443,
+          532
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          427,
+          516
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "disappointed",
+        "origin": [
+          922,
+          1338
+        ],
+        "dimensions": [
+          255,
+          402
+        ],
+        "sourceDimensions": [
+          337,
+          512
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          321,
+          496
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "working",
+        "origin": [
+          1235,
+          1382
+        ],
+        "dimensions": [
+          330,
+          358
+        ],
+        "sourceDimensions": [
+          452,
+          487
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          436,
+          471
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1382
+        ],
+        "dimensions": [
+          330,
+          358
+        ],
+        "sourceDimensions": [
+          466,
+          503
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          450,
+          487
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "surprised",
+        "origin": [
+          1962,
+          1338
+        ],
+        "dimensions": [
+          275,
+          402
+        ],
+        "sourceDimensions": [
+          382,
+          544
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          366,
+          528
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "contemplating",
+        "origin": [
+          2320,
+          1338
+        ],
+        "dimensions": [
+          260,
+          402
+        ],
+        "sourceDimensions": [
+          366,
+          548
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          350,
+          532
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "affectionate",
+        "origin": [
+          2663,
+          1338
+        ],
+        "dimensions": [
+          273,
+          402
+        ],
+        "sourceDimensions": [
+          380,
+          544
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          364,
+          528
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "neutral",
+        "origin": [
+          231,
+          1758
+        ],
+        "dimensions": [
+          237,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          93,
+          134,
+          339,
+          552
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "celebrating",
+        "origin": [
+          575,
+          1758
+        ],
+        "dimensions": [
+          250,
+          402
+        ],
+        "sourceDimensions": [
+          902,
+          1430
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          886,
+          1414
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "disappointed",
+        "origin": [
+          944,
+          1758
+        ],
+        "dimensions": [
+          212,
+          402
+        ],
+        "sourceDimensions": [
+          776,
+          1446
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          760,
+          1430
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "working",
+        "origin": [
+          1258,
+          1758
+        ],
+        "dimensions": [
+          283,
+          402
+        ],
+        "sourceDimensions": [
+          1025,
+          1443
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          1009,
+          1427
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1811
+        ],
+        "dimensions": [
+          330,
+          349
+        ],
+        "sourceDimensions": [
+          1071,
+          1132
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          1055,
+          1116
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "surprised",
+        "origin": [
+          1983,
+          1758
+        ],
+        "dimensions": [
+          233,
+          402
+        ],
+        "sourceDimensions": [
+          854,
+          1451
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          838,
+          1435
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "contemplating",
+        "origin": [
+          2340,
+          1758
+        ],
+        "dimensions": [
+          219,
+          402
+        ],
+        "sourceDimensions": [
+          740,
+          1334
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          724,
+          1318
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "affectionate",
+        "origin": [
+          2698,
+          1758
+        ],
+        "dimensions": [
+          203,
+          402
+        ],
+        "sourceDimensions": [
+          744,
+          1440
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          728,
+          1424
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "neutral",
+        "origin": [
+          219,
+          2178
+        ],
+        "dimensions": [
+          261,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ],
+        "sourceCrop": [
+          80,
+          134,
+          351,
+          552
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "celebrating",
+        "origin": [
+          535,
+          2183
+        ],
+        "dimensions": [
+          330,
+          397
+        ],
+        "sourceDimensions": [
+          455,
+          541
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          439,
+          525
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "disappointed",
+        "origin": [
+          924,
+          2178
+        ],
+        "dimensions": [
+          252,
+          402
+        ],
+        "sourceDimensions": [
+          346,
+          532
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          330,
+          516
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "working",
+        "origin": [
+          1235,
+          2236
+        ],
+        "dimensions": [
+          330,
+          344
+        ],
+        "sourceDimensions": [
+          504,
+          524
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          488,
+          508
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          2210
+        ],
+        "dimensions": [
+          330,
+          370
+        ],
+        "sourceDimensions": [
+          474,
+          527
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          458,
+          511
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "surprised",
+        "origin": [
+          1955,
+          2178
+        ],
+        "dimensions": [
+          289,
+          402
+        ],
+        "sourceDimensions": [
+          396,
+          539
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          380,
+          523
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "contemplating",
+        "origin": [
+          2309,
+          2178
+        ],
+        "dimensions": [
+          281,
+          402
+        ],
+        "sourceDimensions": [
+          388,
+          541
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          372,
+          525
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "affectionate",
+        "origin": [
+          2648,
+          2178
+        ],
+        "dimensions": [
+          303,
+          402
+        ],
+        "sourceDimensions": [
+          420,
+          546
+        ],
+        "sourceCrop": [
+          16,
+          16,
+          404,
+          530
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Static artwork only; costume, age shading, self-embrace, decorative marks and embedded props are recorded candidate variations. No runtime activation or paired-scene/prop-binding approval.",
+    "Five master sheets and 35 expressive originals reused without modification; only seven native source-tail patches and affected review/master revised."
+  ],
+  "priorNativeRun": 52846813190,
+  "finalAffectedRun": "52852403314",
+  "tailCorrections": [
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
+      "oldGitBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
+      "newGitBlob": "20accb046b3f03d99f3e831828f18caafaf16696",
+      "donorGitBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
+      "targetPolygon": [
+        [
+          0,
+          842
+        ],
+        [
+          200,
+          842
+        ],
+        [
+          233,
+          864
+        ],
+        [
+          229,
+          886
+        ],
+        [
+          229,
+          907
+        ],
+        [
+          241,
+          927
+        ],
+        [
+          257,
+          943
+        ],
+        [
+          275,
+          951
+        ],
+        [
+          272,
+          991
+        ],
+        [
+          257,
+          1023
+        ],
+        [
+          234,
+          1047
+        ],
+        [
+          210,
+          1073
+        ],
+        [
+          0,
+          1107
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          881
+        ],
+        [
+          209,
+          881
+        ],
+        [
+          224,
+          899
+        ],
+        [
+          217,
+          925
+        ],
+        [
+          222,
+          953
+        ],
+        [
+          243,
+          975
+        ],
+        [
+          267,
+          998
+        ],
+        [
+          288,
+          1001
+        ],
+        [
+          266,
+          1039
+        ],
+        [
+          236,
+          1063
+        ],
+        [
+          191,
+          1093
+        ],
+        [
+          0,
+          1134
+        ]
+      ],
+      "donorCrop": [
+        55,
+        881,
+        289,
+        1112
+      ],
+      "donorSize": [
+        277,
+        274
+      ],
+      "placement": [
+        50,
+        806
+      ],
+      "changedPixels": 49820,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-disappointed.png",
+      "oldGitBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
+      "newGitBlob": "47c2b6f9823e60f414695e8e749064047fcc9750",
+      "donorGitBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-disappointed.png",
+      "targetPolygon": [
+        [
+          0,
+          876
+        ],
+        [
+          135,
+          876
+        ],
+        [
+          150,
+          904
+        ],
+        [
+          197,
+          923
+        ],
+        [
+          214,
+          951
+        ],
+        [
+          212,
+          987
+        ],
+        [
+          196,
+          1033
+        ],
+        [
+          167,
+          1094
+        ],
+        [
+          147,
+          1142
+        ],
+        [
+          118,
+          1182
+        ],
+        [
+          94,
+          1210
+        ],
+        [
+          0,
+          1223
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          922
+        ],
+        [
+          132,
+          922
+        ],
+        [
+          156,
+          949
+        ],
+        [
+          161,
+          981
+        ],
+        [
+          178,
+          1003
+        ],
+        [
+          203,
+          1025
+        ],
+        [
+          217,
+          1030
+        ],
+        [
+          215,
+          1066
+        ],
+        [
+          186,
+          1108
+        ],
+        [
+          151,
+          1151
+        ],
+        [
+          127,
+          1181
+        ],
+        [
+          0,
+          1205
+        ]
+      ],
+      "donorCrop": [
+        16,
+        935,
+        218,
+        1189
+      ],
+      "donorSize": [
+        239,
+        300
+      ],
+      "placement": [
+        28,
+        875
+      ],
+      "changedPixels": 51892,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-working.png",
+      "oldGitBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
+      "newGitBlob": "94e1e373fb5f5f1eeea789ecbb3ce3c11c0a1e7b",
+      "donorGitBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-working.png",
+      "targetPolygon": [
+        [
+          0,
+          830
+        ],
+        [
+          184,
+          830
+        ],
+        [
+          230,
+          853
+        ],
+        [
+          221,
+          882
+        ],
+        [
+          213,
+          915
+        ],
+        [
+          207,
+          954
+        ],
+        [
+          207,
+          989
+        ],
+        [
+          218,
+          1025
+        ],
+        [
+          230,
+          1043
+        ],
+        [
+          225,
+          1064
+        ],
+        [
+          202,
+          1084
+        ],
+        [
+          0,
+          1113
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          887
+        ],
+        [
+          181,
+          887
+        ],
+        [
+          210,
+          900
+        ],
+        [
+          208,
+          931
+        ],
+        [
+          216,
+          958
+        ],
+        [
+          238,
+          971
+        ],
+        [
+          279,
+          973
+        ],
+        [
+          260,
+          1012
+        ],
+        [
+          233,
+          1047
+        ],
+        [
+          206,
+          1083
+        ],
+        [
+          179,
+          1108
+        ],
+        [
+          0,
+          1155
+        ]
+      ],
+      "donorCrop": [
+        52,
+        897,
+        280,
+        1131
+      ],
+      "donorSize": [
+        258,
+        265
+      ],
+      "placement": [
+        16,
+        817
+      ],
+      "changedPixels": 47209,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-relaxing.png",
+      "oldGitBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
+      "newGitBlob": "d38552fb043b1d50924334f70131353021a5d2c4",
+      "donorGitBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-relaxing.png",
+      "targetPolygon": [
+        [
+          0,
+          674
+        ],
+        [
+          153,
+          674
+        ],
+        [
+          178,
+          699
+        ],
+        [
+          185,
+          731
+        ],
+        [
+          201,
+          759
+        ],
+        [
+          216,
+          782
+        ],
+        [
+          238,
+          798
+        ],
+        [
+          230,
+          828
+        ],
+        [
+          216,
+          849
+        ],
+        [
+          199,
+          871
+        ],
+        [
+          185,
+          901
+        ],
+        [
+          170,
+          918
+        ],
+        [
+          124,
+          927
+        ],
+        [
+          70,
+          922
+        ],
+        [
+          0,
+          901
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          753
+        ],
+        [
+          127,
+          753
+        ],
+        [
+          161,
+          773
+        ],
+        [
+          187,
+          795
+        ],
+        [
+          215,
+          822
+        ],
+        [
+          242,
+          843
+        ],
+        [
+          237,
+          879
+        ],
+        [
+          222,
+          913
+        ],
+        [
+          204,
+          938
+        ],
+        [
+          191,
+          970
+        ],
+        [
+          160,
+          990
+        ],
+        [
+          116,
+          1001
+        ],
+        [
+          61,
+          992
+        ],
+        [
+          0,
+          981
+        ]
+      ],
+      "donorCrop": [
+        16,
+        763,
+        243,
+        1002
+      ],
+      "donorSize": [
+        268,
+        282
+      ],
+      "placement": [
+        16,
+        655
+      ],
+      "changedPixels": 54561,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-surprised.png",
+      "oldGitBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
+      "newGitBlob": "5c2678bbb3996b58dde59e99ca71119f7b37fa78",
+      "donorGitBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-surprised.png",
+      "targetPolygon": [
+        [
+          0,
+          914
+        ],
+        [
+          211,
+          914
+        ],
+        [
+          249,
+          919
+        ],
+        [
+          249,
+          948
+        ],
+        [
+          262,
+          978
+        ],
+        [
+          287,
+          988
+        ],
+        [
+          305,
+          987
+        ],
+        [
+          300,
+          1023
+        ],
+        [
+          282,
+          1056
+        ],
+        [
+          256,
+          1092
+        ],
+        [
+          213,
+          1134
+        ],
+        [
+          182,
+          1159
+        ],
+        [
+          0,
+          1196
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          905
+        ],
+        [
+          184,
+          905
+        ],
+        [
+          218,
+          929
+        ],
+        [
+          236,
+          967
+        ],
+        [
+          269,
+          993
+        ],
+        [
+          280,
+          1001
+        ],
+        [
+          267,
+          1036
+        ],
+        [
+          238,
+          1076
+        ],
+        [
+          196,
+          1111
+        ],
+        [
+          162,
+          1152
+        ],
+        [
+          0,
+          1178
+        ]
+      ],
+      "donorCrop": [
+        55,
+        909,
+        281,
+        1158
+      ],
+      "donorSize": [
+        285,
+        314
+      ],
+      "placement": [
+        64,
+        879
+      ],
+      "changedPixels": 65132,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-contemplating.png",
+      "oldGitBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
+      "newGitBlob": "95a30d7788533b88066b91bf733fbbd417b62fa8",
+      "donorGitBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-contemplating.png",
+      "targetPolygon": [
+        [
+          0,
+          915
+        ],
+        [
+          154,
+          915
+        ],
+        [
+          207,
+          941
+        ],
+        [
+          234,
+          958
+        ],
+        [
+          255,
+          987
+        ],
+        [
+          257,
+          1010
+        ],
+        [
+          232,
+          1059
+        ],
+        [
+          200,
+          1109
+        ],
+        [
+          160,
+          1168
+        ],
+        [
+          124,
+          1219
+        ],
+        [
+          101,
+          1262
+        ],
+        [
+          91,
+          1295
+        ],
+        [
+          0,
+          1295
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          850
+        ],
+        [
+          152,
+          850
+        ],
+        [
+          197,
+          867
+        ],
+        [
+          207,
+          900
+        ],
+        [
+          231,
+          920
+        ],
+        [
+          265,
+          929
+        ],
+        [
+          265,
+          956
+        ],
+        [
+          238,
+          997
+        ],
+        [
+          197,
+          1035
+        ],
+        [
+          169,
+          1061
+        ],
+        [
+          137,
+          1086
+        ],
+        [
+          0,
+          1105
+        ]
+      ],
+      "donorCrop": [
+        69,
+        852,
+        266,
+        1085
+      ],
+      "donorSize": [
+        290,
+        343
+      ],
+      "placement": [
+        31,
+        908
+      ],
+      "changedPixels": 67919,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-affectionate.png",
+      "oldGitBlob": "cb18f1be082983532135623826f2e33045893308",
+      "newGitBlob": "6cabc2abd3fdc063e1b6d5d2916e1f0f424d36da",
+      "donorGitBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+      "donorPath": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-affectionate.png",
+      "targetPolygon": [
+        [
+          0,
+          928
+        ],
+        [
+          160,
+          928
+        ],
+        [
+          222,
+          939
+        ],
+        [
+          232,
+          962
+        ],
+        [
+          251,
+          991
+        ],
+        [
+          251,
+          1027
+        ],
+        [
+          239,
+          1065
+        ],
+        [
+          215,
+          1107
+        ],
+        [
+          195,
+          1143
+        ],
+        [
+          174,
+          1179
+        ],
+        [
+          155,
+          1203
+        ],
+        [
+          0,
+          1228
+        ]
+      ],
+      "donorPolygon": [
+        [
+          0,
+          907
+        ],
+        [
+          163,
+          907
+        ],
+        [
+          188,
+          928
+        ],
+        [
+          222,
+          953
+        ],
+        [
+          252,
+          971
+        ],
+        [
+          271,
+          981
+        ],
+        [
+          278,
+          1013
+        ],
+        [
+          271,
+          1049
+        ],
+        [
+          250,
+          1090
+        ],
+        [
+          218,
+          1127
+        ],
+        [
+          186,
+          1159
+        ],
+        [
+          0,
+          1187
+        ]
+      ],
+      "donorCrop": [
+        66,
+        907,
+        279,
+        1160
+      ],
+      "donorSize": [
+        275,
+        327
+      ],
+      "placement": [
+        34,
+        882
+      ],
+      "changedPixels": 62771,
+      "method": "Localized matching Prairie Dawn furry-tail source composite. No regenerated body or costume; donor proportionally resized only within tail patch."
+    }
+  ]
+}

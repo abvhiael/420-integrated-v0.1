@@ -193,6 +193,11 @@ class Handler(BaseHTTPRequestHandler):
             if not native:raise NativeError("DEPENDENCY_UNRESOLVED")
             token=a["token"];wallet=a["wallet"]
             p=path.removeprefix("/native/media/v1/")
+            from doobtube.security.relay import admit_relay
+            from doobtube.security.policy import SecurityDenied
+            try:admit_relay(self.server.backend.store,wallet,self.command,p)
+            except SecurityDenied:raise NativeError("RATE_LIMITED",429) from None
+            except Exception:raise NativeError("ABUSE_STORE_UNAVAILABLE",503) from None
             query=parse_qs(parsed.query,keep_blank_values=True)
             if any(len(v)!=1 for v in query.values()):raise NativeError("INVALID_QUERY",400)
             q={k:v[0] for k,v in query.items()}

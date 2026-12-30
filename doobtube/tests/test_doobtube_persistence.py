@@ -143,6 +143,17 @@ class Shared:
         key="doobtube-job:one"
         self.s.confirm_effect(j,now(),{"effect_key":key,"confirmed":True})
         self.assertEqual(row(self.s,"one")["state"],"DONE")
+    def test_shared_relay_abuse_ledger(self):
+        from datetime import datetime,timezone
+        now=datetime.now(timezone.utc)
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
+        self.assertTrue(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
+        self.assertFalse(self.s.consume_relay_budget("wallet-a","test.owner",now,4,8,60))
+        for _ in range(4):self.assertTrue(self.s.consume_relay_budget("wallet-b","test.owner",now,4,8,60))
+        self.assertFalse(self.s.consume_relay_budget("wallet-c","test.owner",now,4,8,60))
+
     def test_shared_edge_nonce_ledger(self):
         import hashlib
         from doobtube.security.edge import EdgeAuthority

@@ -5,7 +5,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | ID | Priority | Finding | Owner | Disposition |
 |---|---|---|---|---|
 | DT-F01 | critical | Loopback-only launcher and incomplete HTTP surface | DT-R05 | CLOSED — repository qualified and merged — private deployable service, complete supported v1 routes, verified authenticated edge and owner handler |
-| DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 | OPEN |
+| DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 / DOOBTUBE-12 | CLOSED at repository scope — exact-source frontend/backend manifests, private service and upload-only Worker configuration qualified; actual canonical endpoints and deployed source identity remain live gates DT-R19-L05/L06. |
 | DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | CLOSED — repository qualified and merged — confidential account binding, separate Wallet proof, actual protected API path |
 | DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | CLOSED — native workflow readiness corrected, qualified and merged. Schema version 1 remains the public API schema, not SQLite migration version. |
 | DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
@@ -19,7 +19,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | CLOSED — repository qualified, archived and merged — bounded streaming JSON, same-origin CSP and service admission, three-engine literal metadata and image non-adoption checks, exact browser authority and CSRF gateway qualification; PR #1927. |
 | DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | CLOSED — repository qualified and merged — explicit opt-in composition and browser invalidation; live provisioning remains default-off |
 | DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
-| DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 | OPEN |
+| DT-F16 | high | Historical Cloudflare build failures and unverified live deployment | DT-R19 / DOOBTUBE-12 | CLOSED at repository configuration scope — Worker identity and upload-only settings independently verified; historical log root cause not established, actual hosted build and deployed ingress remain DT-R19-L05/L06. |
 | DT-F17 | high | Historical Genesis exclusion not reconciled with authorized Decision 2 | DT-R01 | CLOSED — baseline and architecture reconciliation integrated; release remains disabled |
 | DT-F18 | critical | Registry dependency-key substitution and malformed snapshot types | DT-R02 | CLOSED — corrected, 24 adapter/integration tests passed, merged |
 | DT-F19 | high | Wallet unsafe chain comparison and Media browser compatibility not bound to expected chain/network | DT-R02 | CLOSED — corrected, Wallet and browser handshake regressions passed, merged |
@@ -56,3 +56,7 @@ DT-R17 final reconciliation: initial shared limits, CSP, transport and response 
 DT-R17 closure: DT-F13 formally CLOSED at repository scope at `949b3a97fffd607fd9e88e64eeb53822828f8c52`. No live deployment gates are closed by this disposition.
 
 DT-R18 operational reconciliation: repository health/readiness and protected telemetry, shared admission and playback backpressure, staging budget, outage/reconnect, backup/restore and compatible exact-source rollback qualified and integrated via PR #1929. No unrelated finding or deployment gate is closed by this milestone. Live resource capacity, monitoring, scheduled backups, actual ingress/owner configuration and measured operational SLOs remain release obligations; see `DT-R18-OPERATIONS.md` and `qualification/doobtube-dt-r18-merge-receipt.json`.
+
+## DT-R20 final disposition reconciliation
+
+DT-F01–F36 retain their recorded repository dispositions. The historical OPEN notes in prior checkpoint paragraphs do not supersede later closures. DT-F02/F16 are reconciled above against DT-R19-ACCEPTANCE.json. DT-F20/F23/F28/F30/F31/F32/F33/F34/F35/F36 retain actual live-only owner, authority, record, transport, provider, scheduler, retirement and delivery obligations. No optional capability is newly adopted; age-restricted delivery, external recording, unadmitted webhook receivers, canonical captions and forensic erasure are not certified by repository evidence. All applicable live gates transfer to DOOBTUBE-12, including the six owner-directed deferred deployment gates. Do not declare any such gate passed from local fixtures. DT-R20 qualification and integration remain separately evidenced.

@@ -125,5 +125,40 @@
       "status": "CLOSED_REPOSITORY_SCOPE",
       "live": false
     }
+  },
+  "dt_r20": {
+    "status": "REPOSITORY_DEPENDENCY_RECONCILIATION",
+    "historical_inventory_retained": true,
+    "live_bindings_admitted": false,
+    "dispositions": {
+      "420Registry": "DT-R02/R03 signed descriptor, freshness and pin validation; DT-R19 deployment preflight; authentic live descriptor required",
+      "420Wallet": "DT-R04 actual account/Wallet separation, scoped proof and gateway; live wallet/chain bindings required",
+      "420SmartAccounts": "DT-R02 ABI and authority qualification; DT-R04 contract wallet proof boundary; actual deployed code/chain required",
+      "420Media": "DT-R03 native transport; DT-R07–R14 actual local owner lifecycle and canonical processing/authority composition; live service, records and credentials required",
+      "420Identity": "DT-R04 optional presentation only, DT-R15 ecosystem scope; live optional binding not required for unsupported features",
+      "420Rights": "DT-R10/R13 canonical owner publication, rights and case enforcement; live authority/records required",
+      "420Storage": "DT-R08/R10/R14 canonical provider custody, read and retirement; live placements/provider credentials required",
+      "420Search": "DT-R03 native checkpoint, DT-R12 canonical discovery/creator query and revalidation; live owner admission required",
+      "420Notifications": "DT-R12 canonical consent/subscriptions and DT-R15 ecosystem integration; in-app only; live owner admission required",
+      "420Pay": "DT-R09 actual local canonical Media-owned funding composition; no direct DoobTube financial authority",
+      "420Compute": "DT-R09 actual local canonical Media-owned funding/processing; no independent DoobTube execution authority",
+      "420ID": "DT-R04/R17 gateway and protected authority qualified, default-off until live issuer/registration/credentials are admitted",
+      "420Indexer": "DT-R07 trusted Media historical importer and ordered finalized projection qualified; no independently adopted public indexer authority; authentic live producer/history needed"
+    },
+    "evidence": [
+      "docs/doobtube/DT-R02-ACCEPTANCE.json",
+      "docs/doobtube/DT-R03-ACCEPTANCE.json",
+      "docs/doobtube/DT-R04-ACCEPTANCE.json",
+      "docs/doobtube/DT-R07-ACCEPTANCE.json",
+      "docs/doobtube/DT-R08-ACCEPTANCE.json",
+      "docs/doobtube/DT-R09-ACCEPTANCE.json",
+      "docs/doobtube/DT-R10-ACCEPTANCE.json",
+      "docs/doobtube/DT-R12-ACCEPTANCE.json",
+      "docs/doobtube/DT-R13-ACCEPTANCE.json",
+      "docs/doobtube/DT-R14-ACCEPTANCE.json",
+      "docs/doobtube/DT-R15-ACCEPTANCE.json",
+      "docs/doobtube/DT-R17-ACCEPTANCE.json",
+      "docs/doobtube/DT-R19-ACCEPTANCE.json"
+    ]
   }
 }

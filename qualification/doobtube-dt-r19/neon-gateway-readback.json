@@ -1,0 +1,73 @@
+{
+  "schema": "dt-r19-neon-gateway-readback-v1",
+  "date": "2026-12-30",
+  "source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
+  "project": "doobtube-testnet",
+  "database": "doobtube_gateway",
+  "owner": "doobtube_gateway_owner",
+  "runtime": "doobtube_gateway_runtime",
+  "migration": {
+    "source_file": "services/420id/app-gateway/schema.sql",
+    "method": "Exact SQL migration applied as dedicated database owner via provider transaction; Go migrate command not invoked",
+    "statements": 6,
+    "success": 6,
+    "table_count": 3,
+    "flows": 0,
+    "sessions": 0
+  },
+  "role_provisioning": {
+    "initial_scoped_creation": "Rejected by provider: permission denied to create role; no changes",
+    "corrective_path": "Created non-admin read-only role through dedicated project's initial operator on empty public schema, removed bootstrap grants/default grants/connect, granted exact gateway permissions under dedicated gateway owner; revoked public connect on both app databases",
+    "backend_isolation_statements": 6,
+    "gateway_grant_statements": 7
+  },
+  "readback": {
+    "runtime_login_verified": true,
+    "superuser": false,
+    "createdb": false,
+    "createrole": false,
+    "bypassrls": false,
+    "schema_create": false,
+    "flows": [
+      "SELECT",
+      "INSERT",
+      "DELETE"
+    ],
+    "sessions": [
+      "SELECT",
+      "INSERT",
+      "DELETE"
+    ],
+    "rate_buckets": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+    ],
+    "flows_update_or_truncate": false,
+    "sessions_update_or_truncate": false,
+    "buckets_truncate": false,
+    "gateway_runtime_backend_connect": false,
+    "backend_runtime_gateway_connect": false,
+    "backend_backup_gateway_connect": false,
+    "backend_schema_version_after_isolation": 5,
+    "backend_runtime_login_verified": true,
+    "backend_backup_login_verified": true
+  },
+  "integration": {
+    "reconciled_main": "40d465d9c7d00b3fc42a0261fa544530e0661614",
+    "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d",
+    "prior_qualified_app_tree_preserved": true,
+    "merge_hold": "Cloudflare upload-only settings unverified; do not merge main"
+  },
+  "remaining": [
+    "Provision and inject verify-full application DSNs; run actual service and gateway readiness checks",
+    "Live central issuer registration and secret provisioning",
+    "Dedicated host, projection worker, canonical ingress and authenticated Media/Registry",
+    "Live backup/recovery qualification"
+  ],
+  "ci": {
+    "new_workflows_dispatched": 0,
+    "existing_source_evidence_reused": true
+  }
+}

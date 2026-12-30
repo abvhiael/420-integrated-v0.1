@@ -38,5 +38,19 @@
     }
   ],
   "owner": "DT-R19",
-  "note": "No DoobTube check on pinned baseline. Skipped is not passed. No Cloudflare project configuration or build log access established."
+  "note": "Historical GitHub checks verified; exact remote log root cause remains unavailable. Current exact named Worker and upload-only build settings independently verified; existing traffic allocation unchanged.",
+  "repo_configuration_gap_verified": true,
+  "historical_checkout_observation": "All four historical revisions contain doobtube/web/package.json and no Wrangler project at the repository root or doobtube/web.",
+  "qualification_source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
+  "local_wrangler_qualification": "PASS",
+  "current_access": {
+    "status": "UPLOAD_ONLY_CONFIGURATION_VERIFIED",
+    "inventory_http_status": 200,
+    "exact_name_matches": 1,
+    "settings_http_status": 200,
+    "historical_metadata_http_status": 200,
+    "settings_changed": true,
+    "traffic_activated": false,
+    "evidence": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json"
+  }
 }

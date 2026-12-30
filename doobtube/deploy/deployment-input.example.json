@@ -1,0 +1,8 @@
+{
+  "schema": "doobtube-deployment-input-v1",
+  "chainId": 420,
+  "network": "testnet",
+  "registryPublicKeySha256": "REQUIRED_OPERATOR_PIN",
+  "pins": {},
+  "revisionFloors": {}
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "dt-r19-neon-persistence-readback-v1",
+  "date": "2026-12-30",
+  "source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
+  "project": {
+    "name": "doobtube-testnet",
+    "provider": "Neon",
+    "organization_plan": "free",
+    "region": "aws-us-east-2",
+    "postgres_version": 16,
+    "database": "doobtube",
+    "branch": "main",
+    "state": "ready"
+  },
+  "migration": {
+    "method": "Applied PostgreSQL DDL derived from exact-source doobtube/api/schema.py and fresh-empty-schema steps of Store.migrate via Neon transaction; Python CLI itself not invoked",
+    "initial_tables": 0,
+    "versions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "statements": 34,
+    "successful_results": 34,
+    "empty_data_condition": "Fresh database; no historical job rows or projection blocks to convert",
+    "readback": {
+      "schema_version": 5,
+      "table_count": 14,
+      "jobs": 0,
+      "projection_blocks": 0
+    }
+  },
+  "roles": {
+    "method": "Provider-created read-only roles followed by exact-source postgres-roles.sql grants and removal of the runtime default future-table SELECT grant",
+    "grant_statements": 14,
+    "runtime": {
+      "name": "doobtube_runtime",
+      "login_verified": true,
+      "superuser": false,
+      "createdb": false,
+      "createrole": false,
+      "bypassrls": false,
+      "schema_create": false,
+      "meta_update": false,
+      "jobs_insert": true,
+      "jobs_delete": false
+    },
+    "backup": {
+      "name": "doobtube_backup",
+      "login_verified": true,
+      "superuser": false,
+      "createdb": false,
+      "createrole": false,
+      "bypassrls": false,
+      "schema_create": false,
+      "jobs_select": true,
+      "jobs_insert": false
+    },
+    "table_permission_comparison": {
+      "tables": 14,
+      "mismatches": 0
+    },
+    "runtime_default_table_select": false
+  },
+  "remaining": [
+    "Application runtime DSN injection and TLS verify-full connection using actual deployed processes",
+    "Gateway database and live registration",
+    "Scheduled backup, restore, and application persistence qualification",
+    "Live backend, projection worker, ingress and Media/Registry bindings"
+  ],
+  "ci": {
+    "new_workflows_dispatched": 0,
+    "existing_source_evidence_reused": true
+  }
+}

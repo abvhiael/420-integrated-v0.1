@@ -44,6 +44,8 @@ type ScopedVideoUploads struct{
  Provider provider.MediaProvider
  Guard authority.Guard
  RetirementRuntime *provider.Runtime
+ publication *VideoPublication
+ placementRetirer PlacementRetirer
 }
 type scopedRecord struct{
  View api.UploadView
@@ -54,11 +56,12 @@ type scopedRecord struct{
  Plan provider.DeveloperUploadPlan
  Publication videoPublicationRecord
  Cases []api.CaseEvent `json:",omitempty"`
+ Deletion deletionRecord `json:",omitempty"`
 }
 func NewScopedVideoUploads(root string,chain uint64,network string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
  if !filepath.IsAbs(root)||chain==0||network==""||g.Rights==nil{return nil,unavailable()}
  st,e:=os.Lstat(root);if e!=nil||!st.IsDir()||st.Mode().Perm()&0077!=0{return nil,unavailable()}
- return &ScopedVideoUploads{root,chain,network,p,g,retire},nil
+ return &ScopedVideoUploads{Root:root,ChainID:chain,Network:network,Provider:p,Guard:g,RetirementRuntime:retire},nil
 }
 // Explicit server composition: no insecure default, no browser provisioning.
 func ConfigureScopedVideoUploads(s *api.Server,root string,p provider.MediaProvider,g authority.Guard,retire *provider.Runtime)(*ScopedVideoUploads,error){
@@ -91,7 +94,7 @@ func (u *ScopedVideoUploads) load(id string)(scopedRecord,error){
  f,e:=os.Open(path);if e!=nil{return r,unavailable()};defer f.Close()
  d:=json.NewDecoder(io.LimitReader(f,131073));d.DisallowUnknownFields()
  if e=d.Decode(&r);e!=nil||r.View.ID!=id||r.View.Offset>r.View.Size||r.View.Size!=r.Admission.Size||r.View.ChunkBytes!=api.UploadChunkBytes{return scopedRecord{},unavailable()}
- var extra any;if d.Decode(&extra)!=io.EOF||!validCaseJournal(r.Cases){return scopedRecord{},unavailable()}
+ var extra any;if d.Decode(&extra)!=io.EOF||!validCaseJournal(r.Cases)||!validDeletionRecord(r){return scopedRecord{},unavailable()}
  return r,nil
 }
 func validAdmission(a api.UploadAdmission)bool{
@@ -247,6 +250,7 @@ func (u *ScopedVideoUploads) Abandon(ctx context.Context,id string)(api.UploadVi
  var zero api.UploadView
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.upload");if e!=nil{return zero,e}
+ if r.Deletion.Hold||caseRetentionHold(r.Cases)||!r.Deletion.RequestedAt.IsZero(){return zero,conflict()}
  switch r.View.State{
  case "RECEIVING","ABANDONED":r.View.State="ABANDONED"
  case "INGESTING","STORED_PENDING_CONFIRM","RETIRE_PENDING":r.View.State="RETIRE_PENDING"
@@ -274,6 +278,9 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
   if !strings.HasSuffix(v.Name(),".json"){continue}
   id:=strings.TrimSuffix(v.Name(),".json");r,e:=u.load(id);if e!=nil{return count,e}
   if r.Chain!=u.ChainID||r.Network!=u.Network{return count,unavailable()}
+  if !r.Deletion.RequestedAt.IsZero(){if u.publication!=nil{if e=u.publication.reconcileDeletion(ctx,&r,now);e!=nil{return count,e}};continue}
+  if r.Deletion.Hold||caseRetentionHold(r.Cases){continue}
+  if r.Publication.Job!=([32]byte{})&&(r.View.State=="RETIRE_PENDING"||r.View.State=="ABANDONED"){if u.publication!=nil{if e=u.publication.requestDeletion(ctx,&r,pubRevision(r));e!=nil{return count,e}};continue}
   if (r.View.State=="RECEIVING"||r.View.State=="INGESTING"||r.View.State=="STORED_PENDING_CONFIRM")&&now.After(r.View.ExpiresAt.Add(24*time.Hour)){
    if r.View.State=="RECEIVING"{r.View.State="ABANDONED"}else{r.View.State="RETIRE_PENDING"};if e=u.save(r);e!=nil{return count,e};count++
   }
@@ -314,6 +321,9 @@ func(u *ScopedVideoUploads) Retire(ctx context.Context,id string)(api.UploadView
  var zero api.UploadView
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.retire");if e!=nil{return zero,e}
+ if u.publication!=nil{if e=u.publication.requestDeletion(ctx,&r,pubRevision(r));e!=nil{return zero,e};return r.View,nil}
+ if !r.Deletion.RequestedAt.IsZero(){return zero,unavailable()}
+ if r.Publication.Job!=([32]byte{})||r.Deletion.Hold||caseRetentionHold(r.Cases){return zero,conflict()}
  if r.View.State=="RETIRED"{return r.View,nil}
  if r.View.State!="STORED"&&r.View.State!="RETIRE_PENDING"&&r.View.State!="ABANDONED"{return zero,conflict()}
  r.View.State="RETIRE_PENDING";if e=u.save(r);e!=nil{return zero,e}

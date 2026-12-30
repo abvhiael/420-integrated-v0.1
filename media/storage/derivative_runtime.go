@@ -81,7 +81,7 @@ func (r *CanonicalDerivativeRuntime) source(ctx context.Context,j medianode.Job,
  if err!=nil{return scopedRecord{},nil,err};defer unlock()
  rec,err:=u.load(hex.EncodeToString(j.InputRef[:]))
  if err!=nil{return rec,nil,err}
- if rec.View.State!="STORED"||!strings.EqualFold(rec.Wallet,j.Requester){return rec,nil,ErrAccessDenied}
+ if rec.View.State!="STORED"||!rec.Deletion.RequestedAt.IsZero()||caseRestricted(rec.Cases)||!strings.EqualFold(rec.Wallet,j.Requester){return rec,nil,ErrAccessDenied}
  if _,err=u.verify(ctx,rec);err!=nil{return rec,nil,err}
  if !read{return rec,nil,nil}
  data,ev,err:=u.Provider.ReadStored(ctx,placement(rec))

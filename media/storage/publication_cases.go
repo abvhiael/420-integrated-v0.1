@@ -101,7 +101,7 @@ func(v *VideoPublication) ApplyCase(ctx context.Context,id string,in api.CaseCom
    // Re-evaluate current Rights and finalized source/derivative availability.
    // Ignore only the moderation history for this readiness evaluation, not
    // for subsequent delivery; other active cases remain independently binding.
-   check:=r;check.Cases=nil;if e=v.ready(ctx,check,true);e!=nil{return zero,e}
+   if r.Deletion.RequestedAt.IsZero(){check:=r;check.Cases=nil;if e=v.ready(ctx,check,true);e!=nil{return zero,e}}
   }
  default:return zero,invalid()
  }

@@ -327,3 +327,11 @@ func TestDT13ModeratorGateway(t *testing.T){
  login(t,b,moderator);c,e=g.Verify(context.Background(),sessionToken(t,g,b));if e!=nil||!c.Capabilities["media.moderate"]||c.Capabilities["pay.spend"]{t.Fatal("moderator scope",e)}
  want(t,b.call("GET",queue,nil,"",nil),200);want(t,b.call("GET",base+"/review",nil,"",nil),200);want(t,b.call("POST",base+"/review",map[string]any{},Origin,nil),200);want(t,b.call("POST",base+"/review",map[string]any{},"https://other.example",nil),403)
 }
+
+func TestDT14DeletionGateway(t *testing.T){
+ upstream:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if r.Header.Get("X-DoobTube-Assertion")==""{t.Error("missing gateway assertion")};reply(w,200,map[string]bool{"ok":true})}));defer upstream.Close()
+ g,_:=fixture(t,upstream.URL);b:=newBrowser(g);base:="/native/media/v1/publications/dt-"+strings.Repeat("a",64)
+ want(t,b.call("GET",base+"/export",nil,"",nil),401);want(t,b.call("POST",base+"/deletion",map[string]any{"version":1},Origin,nil),401)
+ login(t,b,key(t,0x71));c,e:=g.Verify(context.Background(),sessionToken(t,g,b));if e!=nil||!c.Capabilities["media.retire"]||c.Capabilities["media.moderate"]{t.Fatal("deletion scope",e)}
+ want(t,b.call("GET",base+"/export",nil,"",nil),200);want(t,b.call("GET",base+"/deletion",nil,"",nil),200);want(t,b.call("POST",base+"/deletion",map[string]any{"version":1},Origin,nil),200);want(t,b.call("POST",base+"/deletion",map[string]any{"version":1},"https://other.example",nil),403);want(t,b.call("GET",base+"/hold",nil,"",nil),403)
+}

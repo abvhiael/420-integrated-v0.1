@@ -34,6 +34,8 @@ export class MediaService extends Client{
   library({cursor='',limit=24}={}){const q=new URLSearchParams({limit:String(limit)});if(cursor)q.set('cursor',bounded(cursor));return this.req('/v1/library?'+q);}
   creator(ref,{cursor='',limit=24}={}){if(!/^[A-Za-z0-9._:-]{1,160}$/.test(ref)||['.','..'].includes(ref))throw Error('Invalid creator reference');const q=new URLSearchParams({limit:String(limit)});if(cursor)q.set('cursor',bounded(cursor));return this.req('/v1/creators/'+encodeURIComponent(ref)+'?'+q);}
   asset(id){id=bounded(id);if(!id)throw Error('asset id required');return this.req('/v1/assets/'+encodeURIComponent(id));}
+  deletion(id,version,key){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id+'/deletion',version===undefined?{}:{method:'POST',headers:idem(key),body:JSON.stringify({version})});}
+  exportPublication(id){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id+'/export');}
   publication(id){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id);}
   playbackLocator(id){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id+'/locator');}
   changePublication(id,payload,key){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}

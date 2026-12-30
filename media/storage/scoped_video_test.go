@@ -162,6 +162,9 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
     h,_,e:=provider.SS07FixtureTransport(ev.Assignment,t.TempDir(),"read-only","write-only");if e!=nil{t.Fatal(e)}
     handlers[p.admission.CommitmentID]=h
    },rights)
+   // The original DT08 fixture below deliberately exercises the legacy
+   // upload-only composition, independently of the publication service.
+   u.publication=nil
   })
  }
  other:="/v1/uploads/"+second.ID
@@ -181,6 +184,12 @@ func TestDT08ScopedUploadCanonicalProviderRecovery(t *testing.T){
  if code,_:=call("wallet-0","GET",path+"/content",nil);code!=403{t.Fatal("withdrawn private bytes",code)}
  a.retired.Store(true);if _,e=u.Reconcile(ctx,time.Now());e!=nil{t.Fatal(e)}
  v=view("wallet-0","GET",path,nil);if v.State!="RETIRED"||runtimes[a.wallet].Capacity().UsedBytes!=0||runtimes[b.wallet].Capacity().UsedBytes!=uint64(len(data)){t.Fatal("canonical release or isolation",v)}
+ if os.Getenv("DT14_QUALIFY")=="1"{t.Run("DT14Deletion",func(t *testing.T){
+  qualifyDT14Deletion(t,u,second.ID,b,runtimes[b.wallet],sessions,func(p *dt08Placement)*provider.Runtime{
+   placements=append(placements,p);ev,e:=reader.VerifyMediaPlacement(ctx,placement(scopedRecord{Admission:p.admission,Wallet:p.wallet}),false);if e!=nil{t.Fatal(e)}
+   h,rt,e:=provider.SS07FixtureTransport(ev.Assignment,t.TempDir(),"read-only","write-only");if e!=nil{t.Fatal(e)};handlers[p.admission.CommitmentID]=h;return rt
+  })
+ })}
 }
 func TestDT08ProbeRejectsWrongTypeAndDigest(t *testing.T){
  data:=dt08media(t);h:=sha256.Sum256(data);p:=api.UploadAdmission{Mime:"video/mp4",Size:uint64(len(data)),Digest:hex.EncodeToString(h[:])}

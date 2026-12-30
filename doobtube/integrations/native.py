@@ -110,6 +110,23 @@ class MediaClient:
     def published(self,cursor="",limit=24):
         return media_page(self._call("GET","/v1/publications?"+page_query(cursor,limit,max_cursor=512)))
 
+    def deletion(self,method,path,*,payload=None,session=None,key=None,wallet=None):
+        m=re.fullmatch(r"publications/(dt-[0-9a-f]{64})/(deletion|export|hold)",path)
+        if not m or not session or method not in ("GET","POST") or method=="POST" and (not key or m[2]=="export"):raise NativeError("INVALID_DELETION_REQUEST",400)
+        asset,action=m.groups()
+        data=self._call(method,"/v1/"+path,payload=payload,session=session,key=key)
+        view=data
+        if action=="export":
+            if data.get("schema")!="420/media/publication-export/v1" or data.get("chain_id")!=self.chain_id or data.get("network")!=self.network or data.get("provenance_status")!="OWNER_RECORDED_CANONICAL_REFERENCES" or not isinstance(data.get("derivatives"),list):raise NativeError("EXPORT_SCHEMA",502)
+            pub=obj(data.get("publication"))
+            if pub.get("id")!=asset or pub.get("owner_ref")!=wallet:raise NativeError("EXPORT_SCOPE",502)
+            view=obj(data.get("deletion"))
+        if view.get("asset_id")!=asset or action!="hold" and view.get("owner_ref")!=wallet or view.get("state") not in ("NOT_REQUESTED","RETENTION_PENDING","LEGAL_OR_CASE_HOLD","PENDING_CANONICAL_RETIREMENT","RETIRED") or view.get("immutable_records_retained") is not True:raise NativeError("DELETION_SCOPE",502)
+        for field in ("legal_hold","original_retired","derivatives_retired","local_artifacts_removed"):
+            if type(view.get(field)) is not bool:raise NativeError("DELETION_SCHEMA",502)
+        if view["state"]=="RETIRED" and not all(view[x] for x in ("original_retired","derivatives_retired","local_artifacts_removed")):raise NativeError("DELETION_INCOMPLETE",502)
+        return data
+
     def publication(self,method,path,*,payload=None,session=None,key=None):
         if not re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",path) or method not in ("GET","POST") or method=="POST" and path.endswith("/locator"):
             raise NativeError("INVALID_PUBLICATION",400)

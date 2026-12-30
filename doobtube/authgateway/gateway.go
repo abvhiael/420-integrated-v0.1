@@ -113,8 +113,27 @@ func setCookie(w http.ResponseWriter,name,value string,age int){http.SetCookie(w
 func reply(w http.ResponseWriter,status int,v any){w.Header().Set("Content-Type","application/json");w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff");w.WriteHeader(status);_ =json.NewEncoder(w).Encode(v)}
 func fail(w http.ResponseWriter,status int){reply(w,status,map[string]string{"error":http.StatusText(status)})}
 func (g *Gateway) secure(r *http.Request)bool{return r.Host==Host&&(r.TLS!=nil||g.trustedProxy&&len(r.Header.Values("X-Forwarded-Proto"))==1&&r.Header.Get("X-Forwarded-Proto")=="https")&&r.URL.RawPath==""&&!r.URL.ForceQuery}
-func sameOrigin(r *http.Request)bool{return len(r.Header.Values("Origin"))==1&&r.Header.Get("Origin")==Origin&&(r.Header.Get("Sec-Fetch-Site")==""||r.Header.Get("Sec-Fetch-Site")=="same-origin")}
-func privateRead(r *http.Request)bool{return r.Header.Get("Sec-Fetch-Site")==""||r.Header.Get("Sec-Fetch-Site")=="same-origin"}
+// Accept omitted Fetch Metadata for compatible clients, but never ambiguous or
+// non-same-origin metadata for an authority-bearing request.
+func privateRead(r *http.Request)bool{
+ site:=r.Header.Values("Sec-Fetch-Site")
+ origins:=r.Header.Values("Origin")
+ return (len(site)==0||len(site)==1&&site[0]=="same-origin")&&(len(origins)==0||len(origins)==1&&origins[0]==Origin)
+}
+func sameOrigin(r *http.Request)bool{return len(r.Header.Values("Origin"))==1&&privateRead(r)}
+// A central login callback changes the local wallet context only after the
+// central gateway confirms a new browser session. Failed callbacks are inert.
+type accountCallbackWriter struct{http.ResponseWriter; onSuccess func(); written bool}
+func (w *accountCallbackWriter) WriteHeader(code int){
+ if w.written{return};w.written=true
+ if code==http.StatusSeeOther{
+  for _,c:=range (&http.Response{Header:w.Header()}).Cookies(){
+   if c.Name==appgateway.CookieSession&&tokenPattern.MatchString(c.Value)&&c.MaxAge>0{w.onSuccess();break}
+  }
+ }
+ w.ResponseWriter.WriteHeader(code)
+}
+func (w *accountCallbackWriter) Write(b []byte)(int,error){if !w.written{w.WriteHeader(http.StatusOK)};return w.ResponseWriter.Write(b)}
 func (g *Gateway) identity(r *http.Request)(string,string,error){
  central:=cookie(r,appgateway.CookieSession)
  if central==""{return "","",nil}
@@ -256,7 +275,9 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  r.Header.Del("X-DoobTube-Assertion")
  if strings.HasPrefix(r.URL.Path,appgateway.APIPath){
   if r.URL.Path==appgateway.APIPath+"auth/logout"{if r.Method!="POST"||!sameOrigin(r){fail(w,403);return};g.clearBrowser(w,r)}
-  if r.Method=="GET"&&r.URL.Path==appgateway.APIPath+"auth/callback"{g.clearBrowser(w,r)}
+  if r.Method=="GET"&&r.URL.Path==appgateway.APIPath+"auth/callback"{
+   g.account.ServeHTTP(&accountCallbackWriter{ResponseWriter:w,onSuccess:func(){g.clearBrowser(w,r)}},r);return
+  }
   g.account.ServeHTTP(w,r);return
  }
  auth:=strings.HasPrefix(r.URL.Path,"/doobtube-auth/")

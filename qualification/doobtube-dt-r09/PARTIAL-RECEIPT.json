@@ -1,5 +1,5 @@
 {
-  "status": "SCOPED_QUALIFICATION_PASSED_INTEGRATION_PENDING",
+  "status": "REPOSITORY_QUALIFICATION_PASSED_INTEGRATION_PENDING",
   "archives": [
     {
       "name": "dt-r09-processing-initial.zip",
@@ -108,6 +108,33 @@
       "run_id": 52668136408,
       "download_sha256_verified": true,
       "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-canonical-contracts.zip",
+      "git_blob": "ada0208ad7737757313ab4287dc96a8846c359be",
+      "sha256": "bd46493c5beddbd2a7d0598e835c2f8ae5ea47e83a027e1ad773ed39775b79d0",
+      "artifact_id": 18210155432,
+      "run_id": 52675688465,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-owner-executable.zip",
+      "git_blob": "afc0479b2b122ce7bfa1a97d3f8b3af5ae62c20e",
+      "sha256": "e443b980ad984e2b37accaaa6cb5bc1ecfb7998de9a8a2a02fa5980a4c4c6065",
+      "artifact_id": 18210276120,
+      "run_id": 52675688465,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-canonical-funding-composition.zip",
+      "git_blob": "b137e8934e5550f4fbe623fa2979f27705ede97a",
+      "sha256": "ff69dda6ac0fb8a942b4672b5151acbad37befe5769feae47f91cce54109fa8c",
+      "artifact_id": 18209906664,
+      "run_id": 52676049916,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
     }
   ],
   "retained": [
@@ -119,9 +146,13 @@
     "actual derivative generation",
     "actual provider fixture custody and Rights verification",
     "Compute adapter ABI fixture and custody funding gate",
-    "actual resource-bounded execution"
+    "actual resource-bounded execution",
+    "owner executable build and configuration checks",
+    "actual provider custody with durable lost-acknowledgement reconciliation",
+    "Anvil deployed Media market finalized exact result confirmation",
+    "17 Solidity tests including actual Compute Vault funding and priced acceptance composed with Media"
   ],
-  "note": "All twelve original artifact ZIPs retained, including failed attempts. Repository-level targeted tests passed. Live operator composition and canonical network records are not asserted.",
+  "note": "All 15 original qualification ZIPs retained, including failed attempts. Repository-level scope passed; no public-testnet deployment or terminal Compute settlement asserted.",
   "candidates": {
     "initial": "ad8afd2a51336cb72daadc92c96591446c665545",
     "processor": "5c692fc99a36bf420ee8ae04abb8235cb447cbdc",
@@ -129,6 +160,8 @@
     "leases": "565bc805f83f7dbad29b6a4764a8af736b64f4c6",
     "derivatives": "de898538542cf6019502e46965eed7ce70f08ad2",
     "compute_custody": "f3fe04a1183430dbd05a5022dde245fcf076bf3a",
-    "resource": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7"
+    "resource": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7",
+    "owner_executable": "f44ac0fee12357a1e74881c66f6570f7c1595eca",
+    "canonical_contracts": "f5e417fe6df6a7f17b3973b82e25d578b5f06a49"
   }
 }

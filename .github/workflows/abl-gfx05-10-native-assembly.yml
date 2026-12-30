@@ -1,0 +1,34 @@
+name: GFX-05.10 Native Artwork Qualification
+on:
+  push:
+    branches:
+      - art/abl-gfx05-10-prairie-dawn-final
+    paths:
+      - '.github/workflows/abl-gfx05-10-native-assembly.yml'
+permissions:
+  contents: write
+jobs:
+  native-artwork-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn
+            qualification/abl-gfx05-10
+      - name: Normalize native artwork and verify exact master cells
+        run: |
+          python3 -c 'import PIL,numpy,scipy' || python3 -m pip install --disable-pip-version-check Pillow numpy scipy
+          python3 qualification/abl-gfx05-10/assemble-exact-masters.py
+      - name: Archive verified native artwork and qualification
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-*.png bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-*-poses.png qualification/abl-gfx05-10/final-native-qualification.json qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png
+          test "$(git diff --cached --name-only | wc -l)" -eq 50
+          git commit -m 'GFX-05.10: archive verified native sprites and six masters [skip ci] [CF-Pages-Skip]'
+          git push origin HEAD:refs/heads/art/abl-gfx05-10-prairie-dawn-final

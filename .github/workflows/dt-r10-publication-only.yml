@@ -1,4 +1,4 @@
-name: DT-R10 publication and delivery qualification
+name: DT-R10 discovery and browser qualification
 on:
   push:
     branches: [dt-r10-publication-only]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 656c089a7ebf956d70766161885a6c937e6b5c67
+          ref: b6749291b0f1254e5393399fe2e76b537b36e3aa
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "656c089a7ebf956d70766161885a6c937e6b5c67"
+          test "$(git rev-parse HEAD)" = "b6749291b0f1254e5393399fe2e76b537b36e3aa"
           mkdir -p "$RUNNER_TEMP/dt-r10"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r10/source.txt"
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -67,7 +67,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r10-media-publication
+          name: dt-r10-media-publication-recheck
           path: ${{ runner.temp }}/dt-r10/
           if-no-files-found: error
           retention-days: 7
@@ -77,7 +77,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 656c089a7ebf956d70766161885a6c937e6b5c67
+          ref: b6749291b0f1254e5393399fe2e76b537b36e3aa
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -103,18 +103,58 @@ jobs:
       - name: Qualify exact relay and watch client
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "656c089a7ebf956d70766161885a6c937e6b5c67"
+          test "$(git rev-parse HEAD)" = "b6749291b0f1254e5393399fe2e76b537b36e3aa"
           mkdir -p "$RUNNER_TEMP/dt-r10-application"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r10-application/source.txt"
           python3 -m unittest -v doobtube.tests.test_dt_r10_playback 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/python.log"
-          node --check doobtube/web/app.js
-          node --test doobtube/web/test/playback.test.js 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/node.log"
           go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT10PublicationGatewayRoute$' 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/gateway.log"
           grep -F -- '--- PASS: TestDT10PublicationGatewayRoute' "$RUNNER_TEMP/dt-r10-application/gateway.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r10-application
+          name: dt-r10-application-recheck
           path: ${{ runner.temp }}/dt-r10-application/
           if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b6749291b0f1254e5393399fe2e76b537b36e3aa
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped browser dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Run built watch client under constrained delivery
+        env:
+          DT10_BROWSER: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+          mkdir -p "$RUNNER_TEMP/dt-r10-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/dt-r10-browser/source.txt"
+          node doobtube/web/scripts/build.mjs
+          python -m unittest -v doobtube.tests.test_dt_r10_browser 2>&1 | tee "$RUNNER_TEMP/dt-r10-browser/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r10-browser-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt-r10-browser/
+          if-no-files-found: warn
           retention-days: 7

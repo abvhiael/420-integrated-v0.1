@@ -1,0 +1,49 @@
+{
+  "schema": "doobtube-dt-r18-evidence-v1",
+  "status": "QUALIFICATION_IN_PROGRESS",
+  "artifacts": [
+    {
+      "artifact_id": 18274200719,
+      "name": "dt18-storage-budget",
+      "run_id": 52830178130,
+      "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+      "bytes": 410,
+      "sha256": "5862627cb78cede33871ead453b4ae347d4f72dff5725de992d68242f479e42d",
+      "git_blob": "bed9b8b02734f6401cca83cc1d2e0bada9e81587",
+      "result": "PASS actual persisted staging quota and restart/release",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274200719.zip",
+      "verification": "Original ZIP SHA-256 matched GitHub; CRC, pinned source, independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273498971,
+      "name": "dt18-operations",
+      "run_id": 52830178130,
+      "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+      "bytes": 952,
+      "sha256": "ef7db170b363613ac11a4dc805dd107f3c8bcd0dd10c8bc89f62d7cee260da98",
+      "git_blob": "90de565b8c42130cb471835e7303ad9cb0b39fdd",
+      "result": "PASS nine actual service and relay tests, bounded concurrent fixture and suspension",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273498971.zip",
+      "verification": "Original ZIP SHA-256 matched GitHub; CRC, pinned source, independently computed Git blob matched."
+    }
+  ],
+  "initial": {
+    "run": 52830178130,
+    "source": "af874d5823354177e8bd8ac7a65e430517a03725",
+    "python_tests": 9,
+    "go_tests": 1,
+    "soak": {
+      "requests": 96,
+      "concurrency": 4,
+      "elapsed_seconds": 2.478
+    },
+    "mixed": {
+      "upload_transactions": 2,
+      "playback_requests": 13,
+      "live_clips": 12,
+      "reconnects": 1,
+      "elapsed_seconds": 0.117
+    },
+    "storage": "256 MiB persisted staging admission budget refused and recovered"
+  }
+}

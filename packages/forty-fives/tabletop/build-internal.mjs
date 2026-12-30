@@ -23,7 +23,7 @@ export async function buildRestrictedFortyFives(out,{env=process.env}={}){
   await copy(source,prefix+'/'+a.path);
  }
  for(const n of ['engine.mjs','profile.mjs','bot.mjs','bot-observation.mjs','bot-policy.mjs','trick-bot-tools.mjs'])await copy(resolve(pkg,n),'games/45s/'+n);
- for(const n of ['index.html','table.css','entry.mjs','controller.mjs'])await copy(resolve(pkg,'tabletop',n),'games/45s/play/'+n);
+ for(const n of ['index.html','table.css','entry.mjs','controller.mjs','persistence.mjs'])await copy(resolve(pkg,'tabletop',n),'games/45s/play/'+n);
  await copy(resolve(web,'core/forty-fives-art.js'),'games/45s/play/art.mjs');
  const result={restricted:true,publicActivation:false,entry:'games/45s/play/index.html',assets:approved.length,files:records};
  await writeFile(resolve(out,'ff06-manifest.json'),JSON.stringify(result,null,2)+'\n');return result;

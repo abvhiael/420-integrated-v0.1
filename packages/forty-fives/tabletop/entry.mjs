@@ -3,6 +3,7 @@ import {profile} from '../profile.mjs';
 import {difficulties} from '../bot.mjs';
 import {FF_ART,ffAsset,ffCard,ffArtworkSelection} from './art.mjs';
 import {createTable} from './controller.mjs';
+import {readSave,writeSave,clearSave,SAVE_KEY} from './persistence.mjs';
 const el=id=>document.getElementById(id),form=el('settings'),field=name=>form.elements.namedItem(name);
 const symbols={C:'♣',D:'♦',H:'♥',S:'♠'},suitNames={C:'clubs',D:'diamonds',H:'hearts',S:'spades'};
 const defaults={seats:4,difficulty:'standard',preset:'atlantic',finish:'hand-threshold',packets:'3,2',back:FF_ART.backs[0].id,table:FF_ART.tables[0].id,avatar:0,frame:0,highlight:true,robbing:true,renege:true,voluntaryTrump:true,aceHigh:false,doubleSweep:false,remember:false};
@@ -105,20 +106,20 @@ function render(v){
  if(!panel.hidden){panel.append(node('h2','',v.stage==='hand-summary'?'Hand '+v.handNo+' complete':'Match complete'),summaryContent(v.summary,v.teams));
   const b=node('button','primary',v.stage==='hand-summary'?'Next hand':v.stage==='game-summary'?'Acknowledge result':'Rematch');b.id='summary-action';b.addEventListener('click',()=>{if(v.stage==='finished')start(preferences);else session.acknowledge();});panel.append(b);}
 }
-function start(p){
+function start(p,restored=null){
  try{
   const art=ffArtworkSelection(p);preferences={...p,...art};
   const options={finish:p.finish,dealPackets:p.packets.split(',').map(Number),robbing:p.robbing,renege:p.renege,voluntaryTrump:p.voluntaryTrump,aceHigh:p.aceHigh,doubleSweep:p.doubleSweep};
   const config={seed:randomSeed(),seats:p.seats,preset:p.preset,options};E.optionsFor(p.seats,options,p.preset);
   if(p.remember)try{localStorage.setItem(key,JSON.stringify(preferences));}catch{}else try{localStorage.removeItem(key);}catch{}
   session?.dispose();discard=null;el('setup').hidden=true;el('game').hidden=false;el('setup-error').textContent='';el('game-error').textContent='';
-  session=createTable({config,difficulty:p.difficulty,botSeed:randomSeed(),notify:render});session.start();
+  session=createTable({config,difficulty:restored?.difficulty??p.difficulty,botSeed:restored?.botSeed??randomSeed(),restored,notify:render,checkpoint:v=>{try{writeSave(localStorage,{...v,preferences});}catch(e){el('game-error').textContent='Match could not be saved: '+e.message;}}});session.start();
  }catch(e){el('setup-error').textContent=e.message;el('game-error').textContent=e.message;}
 }
 form.addEventListener('submit',e=>{e.preventDefault();start(read());});
 el('confirm-rob').addEventListener('click',()=>{if(discard)session.human('rob',discard);});
 el('decline-rob').addEventListener('click',()=>session.human('decline'));
-el('setup-return').addEventListener('click',()=>{if(!['finished','game-summary'].includes(latest?.stage)&&!confirm('End this match and return to setup?'))return;session?.dispose();session=null;latest=null;el('game').hidden=true;el('setup').hidden=false;write(preferences??defaults);});
+el('setup-return').addEventListener('click',()=>{if(!['finished','game-summary'].includes(latest?.stage)&&!confirm('End this match and return to setup?'))return;session?.dispose();session=null;latest=null;try{clearSave(localStorage);}catch(e){el('setup-error').textContent=e.message;}el('game').hidden=true;el('setup').hidden=false;write(preferences??defaults);});
 function openDialog(dialog){session?.pause();dialog.showModal();}
 for(const id of ['rules','history'])el(id).addEventListener('close',()=>session?.resume());
 el('rules-open').addEventListener('click',()=>{
@@ -132,3 +133,15 @@ el('rules-open').addEventListener('click',()=>{
 });
 el('history-open').addEventListener('click',()=>{const content=el('history-content');content.replaceChildren();if(!latest.history.length)content.append(node('p','','No completed hands yet.'));for(const s of latest.history){content.append(node('h3','','Hand '+s.hand),summaryContent(s,latest.teams));}openDialog(el('history'));});
 window.addEventListener('pagehide',()=>session?.dispose());
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+window.addEventListener('storage',e=>{if(e.key===SAVE_KEY&&session){session.dispose();el('game-error').textContent='This match was changed in another tab. Reload to recover the latest save.';}});
+try{
+ const restored=readSave(localStorage);
+ if(restored){
+  const p={...defaults,...restored.preferences,seats:restored.state.config.seats,preset:restored.state.config.preset,difficulty:restored.difficulty,...restored.state.config.options,packets:restored.state.config.options.dealPackets.join(',')};
+  write(p);start(p,restored);
+ }
+}catch(e){
+ const error=el('setup-error');error.textContent='Saved match could not be recovered: '+e.message+'. Your save is retained.';
+ const discardButton=node('button','','Discard invalid save');discardButton.type='button';discardButton.addEventListener('click',()=>{try{clearSave(localStorage);error.textContent='';discardButton.remove();form.querySelector('[type=submit]').disabled=false;}catch(err){error.textContent=err.message;}});error.after(discardButton);form.querySelector('[type=submit]').disabled=true;
+}

@@ -1,14 +1,15 @@
 import * as E from '../engine.mjs';
 import {playBotTurn} from '../bot.mjs';
+import {summarize} from './persistence.mjs';
 export const timing=Object.freeze({bot:500,trick:1000,deal:650});
-export function createTable({config,difficulty,botSeed=0,notify,clock={set:(f,t)=>setTimeout(f,t),clear:id=>clearTimeout(id)}}){
- let state=E.createGame(config),stage='idle',paused=false,disposed=false,timer=null,epoch=0,visible=[],announcement='',history=[],handEvents=[],summary=null;
+export function createTable({config,difficulty,botSeed=0,notify,checkpoint=()=>{},restored=null,clock={set:(f,t)=>setTimeout(f,t),clear:id=>clearTimeout(id)}}){
+ let state=restored?.state??E.createGame(config),stage='idle',paused=false,disposed=false,timer=null,epoch=0,visible=[],announcement='',history=[],handEvents=[],summary=null;
  function cancel(){epoch++;if(timer!==null)clock.clear(timer);timer=null;}
  function view(){
   const legal=stage==='human'?E.legalActions(state):[];
   return {stage,paused,seatCount:state.config.seats,teams:[...state.teams],scores:[...state.scores],dealer:state.dealer,active:state.active,handNo:state.handNo,trump:state.trump,turned:state.turned,own:[...state.hands[0]],counts:state.hands.map(h=>h.length),trick:visible.map(p=>({...p})),tricks:state.tricks.length,legal,options:state.config.options,announcement,history:[...history],summary,winners:[...state.winners]};
  }
- const emit=()=>{if(!disposed)notify(view());};
+ const emit=()=>{if(!disposed){checkpoint({state,stage,difficulty,botSeed});notify(view());}};
  function later(ms,fn){cancel();if(paused||disposed)return;const id=epoch;timer=clock.set(()=>{if(disposed||paused||id!==epoch)return;timer=null;fn();},ms);}
  function deal(){state=E.dispatch(state,E.legalActions(state)[0]);visible=[];handEvents=[];summary=null;stage='dealing';announcement='Dealing five cards to each player';emit();schedule();}
  function transition(next){
@@ -23,12 +24,8 @@ export function createTable({config,difficulty,botSeed=0,notify,clock={set:(f,t)
  function route(){
   cancel();
   if(state.phase==='hand-settlement'||state.phase==='complete'){
-   const counts=state.scores.map(()=>0);state.tricks.forEach(t=>counts[state.teams[t.winner]]++);
-   const credits=state.scores.map(()=>0),awards=state.scores.map(()=>0);
-   for(const e of state.ledger.filter(e=>e.hand===state.handNo))e.credited.forEach((v,i)=>{credits[i]+=v;awards[i]+=e.award[i]});
-   const bonus=handEvents.find(e=>e.type==='highest-trump')??null;
-   summary={hand:state.handNo,counts,credits,awards,bonus:bonus?{card:bonus.card,side:bonus.side}:null,scores:[...state.scores],winners:[...state.winners]};
-   history.push(summary);stage=state.phase==='complete'?'game-summary':'hand-summary';
+   summary=summarize(state);
+   if(history.at(-1)?.hand!==summary.hand)history.push(summary);stage=state.phase==='complete'?'game-summary':'hand-summary';
    announcement=stage==='game-summary'?'Match complete':'Hand complete';emit();return;
   }
   stage=state.active===0?'human':'bot';
@@ -51,5 +48,5 @@ export function createTable({config,difficulty,botSeed=0,notify,clock={set:(f,t)
   if(stage==='hand-summary'){state=E.dispatch(state,E.legalActions(state)[0]);deal();return true;}
   if(stage==='game-summary'){stage='finished';emit();return true;}return false;
  }
- return Object.freeze({start(){if(stage!=='idle'||disposed)return;deal();},view,human,acknowledge,pause(){if(disposed||paused)return;paused=true;cancel();},resume(){if(disposed||!paused)return;paused=false;schedule();},dispose(){disposed=true;cancel();}});
+ return Object.freeze({start(){if(stage!=='idle'||disposed)return;if(!restored){deal();return;}history=[...restored.history];stage=restored.stage;if(stage==='hold'&&['hand-settlement','complete'].includes(state.phase)&&history.at(-1)?.hand===state.handNo)history.pop();visible=stage==='hold'?state.tricks.at(-1).plays.map(p=>({...p})):state.current.map(p=>({...p}));if(stage==='hold'){const tr=state.events.find(e=>e.type==='trick');const bonus=state.events.find(e=>e.type==='highest-trump');announcement=(tr.winner===0?'You win':'Computer '+tr.winner+' wins')+' trick '+tr.number+(bonus?' • Highest trump: '+bonus.card+' — side '+(bonus.side+1):'');emit();schedule();}else if(stage==='dealing'){announcement='Dealing five cards to each player';emit();schedule();}else if(stage==='finished'){summary=summarize(state);announcement='Match complete';emit();}else route();},view,human,acknowledge,pause(){if(disposed||paused)return;paused=true;cancel();},resume(){if(disposed||!paused)return;paused=false;schedule();},dispose(){disposed=true;cancel();}});
 }

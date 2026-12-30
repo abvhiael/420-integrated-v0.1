@@ -1,0 +1,24 @@
+TAP version 13
+# {"checks":9787,"commands":7161,"checkpoints":178,"rotations":192}
+# {"recoveryChecks":82,"stages":["dealing","bot","human","hold","hand-summary","game-summary","finished"],"migration":true}
+# Subtest: sixteen canonical JSON fixture families and all full-state replay fingerprints
+ok 1 - sixteen canonical JSON fixture families and all full-state replay fingerprints
+  ---
+  duration_ms: 3276.53708
+  type: 'test'
+  ...
+# Subtest: save every committed action; recovery of all presentation stages and legacy migration
+ok 2 - save every committed action; recovery of all presentation stages and legacy migration
+  ---
+  duration_ms: 284.494966
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3661.046657

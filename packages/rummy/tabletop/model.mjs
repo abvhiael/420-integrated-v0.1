@@ -51,14 +51,15 @@ export class LocalTable {
  #id(){return 'table-'+(++this.#serial)}
 #resetHistory(){const p=this.public();this.#history=p.discardTop?[{kind:'reveal',seat:p.dealer,cards:[p.discardTop]}]:[]}
  get players(){return metadata(this.#players)}
- get viewer(){return this.#viewer}
+ get singleHumanSeat(){const seats=this.#players.map((s,i)=>s.level==='human'?i:-1).filter(i=>i>=0);return seats.length===1?seats[0]:null}
+ get viewer(){return this.public().status==='active'?(this.singleHumanSeat??this.#viewer):null}
  public(){return this.#authority.publicState()}
  handoff(){this.#viewer=null}
  reveal(seat){const p=this.public();if(p.status!=='active'||seat!==p.turn||this.#players[seat].level!=='human')throw Error('Only the active player may reveal their hand');this.#viewer=seat;return this.view()}
- view(){if(this.#viewer===null)return null;const v=this.#authority.seatState(this.#viewer);return {...v,legalActions:viableActions(v)}}
+ view(){const viewer=this.viewer;if(viewer===null)return null;const v=this.#authority.seatState(viewer);return {...v,legalActions:v.turn===viewer?viableActions(v):[]}}
  computerObservation(){const p=this.public();if(p.status!=='active'||this.#players[p.turn].level==='human')return null;return observation(this.#authority.seatState(p.turn),this.#history)}
  computerCommand(action,revision){const p=this.public(),o=this.computerObservation();if(!o||p.revision!==revision||!legalChoice(viableActions(o),action))throw Error('Stale or illegal computer move');return this.#apply(p.turn,action)}
- command(action){const p=this.public();if(this.#viewer===null||p.turn!==this.#viewer)throw Error('Reveal the active hand first');if(!legalChoice(this.view().legalActions,action))throw Error('ILLEGAL_ACTION');return this.#apply(this.#viewer,action)}
+ command(action){const p=this.public(),viewer=this.viewer;if(viewer===null||p.turn!==viewer||p.status!=='active')throw Error('Not your turn');if(!legalChoice(this.view().legalActions,action))throw Error('ILLEGAL_ACTION');return this.#apply(viewer,action)}
  #apply(actor,action){const p=this.public();const {type,...payload}=action;if(!['DRAW_STOCK','DRAW_DISCARD','MELD','LAY_OFF','DISCARD'].includes(type))throw Error('Invalid tabletop command');const r=this.#authority.apply(actor,{version:VERSION,matchId:p.matchId,commandId:this.#id(),expectedRevision:p.revision,type,payload});this.#observe(p,actor,type,payload);const next=this.public();if(next.turn!==this.#viewer||next.status!=='active')this.handoff();return r}
  #observe(p,actor,type,payload){const next=this.public();if(next.recycles>p.recycles)this.#history.push({kind:'recycle',seat:actor,cards:[]});if(type==='DRAW_DISCARD')this.#history.push({kind:'take',seat:actor,cards:[p.discardTop]});if(type==='DISCARD')this.#history.push({kind:'discard',seat:actor,cards:[payload.cardId]});if(type==='MELD'||type==='LAY_OFF')this.#history.push({kind:'meld',seat:actor,cards:payload.cards.map(c=>c.id)});}
  next(){if(this.public().status!=='hand_complete')throw Error('Hand not complete');this.#authority.nextHand(this.#id());this.#resetHistory();this.handoff()}

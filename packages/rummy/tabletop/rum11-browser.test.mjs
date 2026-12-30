@@ -25,8 +25,8 @@ const browser=await chromium.launch({headless:true});const results=[],errors=[],
 const b=(p,name)=>p.getByRole('button',{name,exact:true});
 const click=async(p,name)=>b(p,name).click();
 const latest=async p=>p.evaluate(()=>[0,1].map(i=>{try{return JSON.parse(JSON.parse(localStorage.getItem('bonggoggles.rummy.local.v1:'+i)).payload)}catch{return null}}).filter(Boolean).sort((a,b)=>b.generation-a.generation)[0]);
-async function waitTurn(p){await p.waitForFunction(()=>document.querySelector('button[data-focus="reveal"]')||document.querySelector('.hand-zone')||document.querySelector('.summary'),{},{timeout:60000})}
-async function openHand(p){if(await b(p,'Reveal hand').isVisible())await click(p,'Reveal hand')}
+async function waitTurn(p){await p.waitForFunction(()=>document.querySelector('.hand-zone')&&!document.querySelector('.ai-turn')||document.querySelector('.summary'),{},{timeout:60000})}
+async function openHand(p){assert.equal(await b(p,'Reveal hand').count(),0)}
 async function selectAction(p){
  return p.evaluate(async()=>{const {LocalTable}=await import('/games/rummy/play/model.mjs'),{practiceHint}=await import('/games/rummy/play/local.mjs');const save=[0,1].map(i=>{try{return JSON.parse(JSON.parse(localStorage.getItem('bonggoggles.rummy.local.v1:'+i)).payload)}catch{return null}}).filter(Boolean).sort((a,b)=>b.generation-a.generation)[0];const t=LocalTable.restore(save.game),state=t.public();if(state.status!=='active')return null;const v=t.reveal(state.turn),h=practiceHint(v);return h?.action??v.legalActions[0]})
 }
@@ -34,7 +34,7 @@ async function playAction(p,a){
  if(a.type==='DRAW_STOCK'){await click(p,'Draw');return}
  if(a.type==='DRAW_DISCARD'){await click(p,'Draw discard');return}
  const ids=a.cards?.map(c=>c.id)??[a.cardId];for(const id of ids)await p.locator('[data-card="'+id+'"]').click();
- if(a.type==='DISCARD')await click(p,'Discard');else if(a.type==='MELD')await click(p,'Meld');else await click(p,'Lay off on '+a.meldId);
+ if(a.type==='DISCARD')await click(p,'Discard');else if(a.type==='MELD')await click(p,'Meld');else {const target=b(p,'Lay off on '+a.meldId);if(!await target.isVisible())await p.getByRole('button',{name:/Show melds/}).click();await target.click();}
  const dialog=p.getByRole('dialog');if(await dialog.isVisible()){
   // Any offered assignment matches the same selected physical cards and is legal.
   await dialog.getByRole('button').filter({hasText:/ — /}).first().click();
@@ -60,15 +60,15 @@ try{
   // Reopen actual page on the same candidate origin with browser-local storage.
   const before=await latest(p),hand=await p.locator('.hand-card').evaluateAll(a=>a.map(x=>x.dataset.card));
   assert.ok(hand.length>0);await click(p,'Save game');await p.close();p=await ctx.newPage();attach(p);await p.goto(origin+'/games/rummy/play/');
-  await click(p,'Resume saved game');assert.equal(await p.locator('.hand-card').count(),0);await waitTurn(p);await openHand(p);
+  await click(p,'Resume saved game');assert.ok(await p.locator('.hand-card').count()>0);await waitTurn(p);await openHand(p);
   assert.deepEqual(await p.locator('.hand-card').evaluateAll(a=>a.map(x=>x.dataset.card)),hand);
   assert.equal((await latest(p)).game.transcript.records.length,before.game.transcript.records.length);
   assert.equal(await p.locator('.board').getAttribute('data-table'),'orange');
   assert.ok((await p.locator('.pile img').first().getAttribute('src')).endsWith('card-back-option-05.png'));
   await p.waitForFunction(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0));
-  let turns=0;while(!(await p.getByRole('heading',{name:'Match complete'}).isVisible())){
+  let turns=0,computerTurns=0;while(!(await p.getByRole('heading',{name:'Match complete'}).isVisible())){
    assert.ok(++turns<=700,device+' command limit');await waitTurn(p);if(await p.getByRole('heading',{name:'Match complete'}).isVisible())break;
-   await openHand(p);const a=await selectAction(p);assert.ok(a);await playAction(p,a);
+   await openHand(p);const a=await selectAction(p);assert.ok(a);await playAction(p,a);if(await p.locator('.ai-turn').isVisible()){computerTurns++;assert.ok(await p.locator('.hand-card').count()>0);assert(await b(p,'Draw').isDisabled());assert(await b(p,'Discard').isDisabled());assert.equal(await b(p,'Reveal hand').count(),0)}
   }
   const final=await latest(p);assert.ok(final.game.transcript.records.length>1);
   const scoring=await p.evaluate(async()=>{const {LocalTable}=await import('/games/rummy/play/model.mjs');const s=[0,1].map(i=>{try{return JSON.parse(JSON.parse(localStorage.getItem('bonggoggles.rummy.local.v1:'+i)).payload)}catch{return null}}).filter(Boolean).sort((a,b)=>b.generation-a.generation)[0];const t=LocalTable.restore(s.game),v=t.public();return {status:v.status,scores:v.scores,settlement:v.settlement,players:t.players.map(p=>p.level)}});assert.equal(scoring.status,'complete');assert.equal(scoring.scores.length,n);assert.deepEqual(scoring.scores,scoring.settlement.awards);
@@ -76,7 +76,7 @@ try{
   await p.reload();await click(p,'Resume saved game');assert.ok(await p.getByRole('heading',{name:'Match complete'}).isVisible());
   const completed=await latest(p);assert.equal(completed.game.transcript.records.length,final.game.transcript.records.length);
   const lock=await ctx.newPage();attach(lock);await lock.goto(origin+'/games/rummy/online/');assert.match(await lock.getByRole('status').textContent(),/multiplayer is deferred/);assert.equal(await lock.locator('script').count(),0);
-  results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true,scoring});await ctx.close();
+  results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true,continuousHand:true,computerTurns,scoring});await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  await writeFile(resolve(evidence,process.env.RUM11_DEVICE?'live-browser-'+process.env.RUM11_DEVICE+'.json':'candidate-browser.json'),JSON.stringify({scope:live?'canonical production origin':'isolated loopback candidate',artCount:candidate.art.length,results,errors,outside,analytics,files:candidate.files},null,2)+'\n');

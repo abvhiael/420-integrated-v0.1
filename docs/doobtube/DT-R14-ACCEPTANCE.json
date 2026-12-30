@@ -56,5 +56,16 @@
     "Immutable on-chain events, manifests, commitments, Rights/Compute records and local tombstone, audit and provenance references retained. Export is owner-recorded canonical references, not live chain attestation or media bytes."
   ],
   "live_ready": false,
-  "next": "DT-R15"
+  "next": "DT-R15",
+  "supplemental_owner_lifecycle": {
+    "merge": "919d68ce2b6445d80db8646b4696134f12d01829",
+    "pr": 1920,
+    "qualified_source": "dab52764dbdf3ca6b52aaac1342010a70f94714d",
+    "run": 52789068736,
+    "result": "PASS",
+    "evidence": "qualification/doobtube-dt-r14/OWNER-LIFECYCLE-RECEIPT.json",
+    "merge_receipt": "qualification/doobtube-dt-r14-owner-lifecycle-merge-receipt.json",
+    "original_zip_count_including_supplement": 5,
+    "live_ready": false
+  }
 }

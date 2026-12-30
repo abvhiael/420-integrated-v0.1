@@ -14,7 +14,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | CLOSED — repository qualified and merged — owner-scoped canonical placement IDs, bounded integrity and durable resumable journal |
 | DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
 | DT-F10 | high | Required deletion and export disabled; upstream API gap | DT-R14 | OPEN |
-| DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | OPEN |
+| DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | CLOSED at repository scope — durable owner session list, canonical controller, creator camera studio, scoped grants, recovery and public playback qualified. Canonical wallet registration/LIVE state and trusted deployment remain prerequisites. |
 | DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | OPEN |
 | DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | OPEN |
 | DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | CLOSED — repository qualified and merged — explicit opt-in composition and browser invalidation; live provisioning remains default-off |
@@ -40,3 +40,5 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F31 | high | Media processing owner executable dispatch and canonical Compute/result confirmation | DT-R09 / live release gate | CLOSED at repository scope — executable build, owner input controls, actual provider recovery, local Anvil finalized result and real Compute/Media funding composition qualified and merged. Live owner provisioning, actual end-to-end deployment and scheduler activation remain OPEN. |
 
 | DT-F32 | high | Live Media publication owner composition and optional delivery capabilities | DT-R10 / live release gate | CLOSED at repository scope — exact finalized result, Rights/Storage and visibility/expiry, bounded relay, revocation/retire denial, feed and three-browser qualification merged. Live owner activation, actual records and ingress remain OPEN; no owner adaptive or caption/transcript interface exposed. Physical deletion/export remains DT-R14. |
+
+| DT-F33 | high | Live broadcast owner composition and optional transport/recording capability | DT-R11 / live release gate | OPEN — local repository runtime and delayed segmented protocol qualified; live owner configuration, canonical records, production scanner and ingress required. External encoders and permanent recording not adopted or advertised. |

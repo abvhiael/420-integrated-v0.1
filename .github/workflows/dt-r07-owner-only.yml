@@ -1,0 +1,53 @@
+name: DT-R07 trusted owner import and private history listener
+on:
+  push:
+    branches: [dt-r07-indexing-only]
+    paths: [dt-r07-owner.request]
+permissions:
+  contents: read
+jobs:
+  owner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b8d6b08a62f912e2b71081d1346020be6834111
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /cmd/420media-node/
+            /media/
+            /indexer/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify only changed owner import and serving composition
+        env:
+          DT_R07_PYTHON_INTEGRATION: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8b8d6b08a62f912e2b71081d1346020be6834111"
+          mkdir -p "$RUNNER_TEMP/dt-r07-owner"
+          go test -race -count=1 -v ./media/api ./cmd/420media-node -run '^TestDT07' 2>&1 | tee "$RUNNER_TEMP/dt-r07-owner/tests.log"
+          grep -F 'Go Media journal to Python projection PASS' "$RUNNER_TEMP/dt-r07-owner/tests.log"
+          grep -F -- '--- PASS: TestDT07OwnerImportAndPrivateHistoryService' "$RUNNER_TEMP/dt-r07-owner/tests.log"
+          go build -o "$RUNNER_TEMP/420media-node" ./cmd/420media-node
+          "$RUNNER_TEMP/420media-node" version | tee "$RUNNER_TEMP/dt-r07-owner/build.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r07-owner
+          path: ${{ runner.temp }}/dt-r07-owner/
+          if-no-files-found: error
+          retention-days: 7

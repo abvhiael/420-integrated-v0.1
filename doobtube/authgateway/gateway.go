@@ -184,7 +184,7 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
   subject,e:=g.account.Current(ctx,request);if e!=nil||subject!=s.subject{return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
  }
  g.mu.Lock();defer g.mu.Unlock();current,ok:=g.sessions[k];if !ok||current.id!=s.id||!g.now().Before(s.expires){return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
- out:=mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"notifications.doobtube":true,"media.sign":true,"media.report":true,"media.appeal":true}};if g.moderators.Contains(s.wallet){out.Capabilities["media.moderate"]=true};return out,nil
+ out:=mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.retire":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"notifications.doobtube":true,"media.sign":true,"media.report":true,"media.appeal":true}};if g.moderators.Contains(s.wallet){out.Capabilities["media.moderate"]=true};return out,nil
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
 var dt10Publication=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}(/locator)?$")
@@ -197,7 +197,9 @@ var dt12Notices=regexp.MustCompile("^/native/media/v1/creator-subscriptions/dt-s
 var dt13Review=regexp.MustCompile("^/native/media/v1/moderation/cases/dt-[0-9a-f]{64}/review$")
 func moderatorRoute(method,path string)bool{return method=="GET"&&path=="/native/media/v1/moderation/queue"||(method=="GET"||method=="POST")&&dt13Review.MatchString(path)}
 var dt13CaseRoute=regexp.MustCompile("^/native/media/v1/moderation/cases/dt-[0-9a-f]{64}$")
+var dt14DeletionRoute=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}/(deletion|export|hold)$")
 func mediaRoute(method,path string)bool{
+ if dt14DeletionRoute.MatchString(path)&&(method=="GET"||method=="POST"&&!strings.HasSuffix(path,"/export")){return true}
  if moderatorRoute(method,path){return true}
  if (method=="GET"||method=="POST")&&dt13CaseRoute.MatchString(path){return true}
  if (method=="GET"||method=="POST")&&path=="/native/media/v1/creator-subscriptions"||method=="DELETE"&&dt12Subscription.MatchString(path)||method=="GET"&&dt12Notices.MatchString(path){return true}
@@ -236,7 +238,7 @@ func (g *Gateway) forward(w http.ResponseWriter,r *http.Request,subject string,s
   if !privateRead(r)||(!read&&!sameOrigin(r)){fail(w,403);return}
   if optionalMediaRoute(r.Method,r.URL.Path)&&!verified{g.proxy.ServeHTTP(w,r);return}
   if media&&!verified||prefs&&subject==""&&!verified{fail(w,401);return}
-  if moderatorRoute(r.Method,r.URL.Path)&&!g.moderators.Contains(s.wallet){fail(w,403);return}
+  if (moderatorRoute(r.Method,r.URL.Path)||dt14DeletionRoute.MatchString(r.URL.Path)&&strings.HasSuffix(r.URL.Path,"/hold"))&&!g.moderators.Contains(s.wallet){fail(w,403);return}
   body,e:=io.ReadAll(io.LimitReader(r.Body,MaxBody+1));if e!=nil||len(body)>MaxBody{fail(w,400);return}
   if r.Method!="GET"&&r.Method!="HEAD"&&r.Method!="DELETE"&&(r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""){fail(w,400);return}
   r.Body=io.NopCloser(bytes.NewReader(body));r.ContentLength=int64(len(body))

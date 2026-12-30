@@ -11,6 +11,7 @@ type DeletionView struct {
  UpdatedAt time.Time `json:"updated_at"`
  RetainUntil time.Time `json:"retain_until"`
  LegalHold bool `json:"legal_hold"`
+ HoldRevision uint64 `json:"hold_revision"`
  OriginalRetired bool `json:"original_retired"`
  DerivativesRetired bool `json:"derivatives_retired"`
  LocalArtifactsRemoved bool `json:"local_artifacts_removed"`
@@ -31,6 +32,7 @@ type ExportDerivative struct {
 }
 type PublicationExport struct {
  Schema string `json:"schema"`
+ ProvenanceStatus string `json:"provenance_status"`
  ChainID uint64 `json:"chain_id"`
  Network string `json:"network"`
  Publication PublicationView `json:"publication"`
@@ -46,6 +48,7 @@ type PublicationDeletion interface {
  DeletionStatus(context.Context,string)(DeletionView,error)
  ExportPublication(context.Context,string)(PublicationExport,error)
  SetRetentionHold(context.Context,string,RetentionCommand)(DeletionView,error)
+ RetentionStatus(context.Context,string)(DeletionView,error)
 }
 func(s *Server) handleDeletion(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Cache-Control","private, no-store")
@@ -56,7 +59,7 @@ func(s *Server) handleDeletion(w http.ResponseWriter,r *http.Request){
  id:=r.PathValue("id");if !publicationID.MatchString(id)||r.URL.RawQuery!=""{s.fail(w,400,CodeInvalidRequest,"invalid publication");return}
  if r.URL.Path=="/v1/publications/"+id+"/export"{out,e:=v.ExportPublication(r.Context(),id);if e!=nil{s.backendError(w,e);return};s.write(w,200,out);return}
  var out DeletionView;var e error
- if r.Method=="GET"{out,e=v.DeletionStatus(r.Context(),id)}else{
+ if r.Method=="GET"{if r.URL.Path=="/v1/publications/"+id+"/hold"{out,e=v.RetentionStatus(r.Context(),id)}else{out,e=v.DeletionStatus(r.Context(),id)}}else{
   raw,x:=readBody(r);if x!=nil{s.fail(w,400,CodeInvalidRequest,"invalid request");return}
   if r.URL.Path=="/v1/publications/"+id+"/hold"{var in RetentionCommand;if decodeStrict(raw,&in)!=nil{s.fail(w,400,CodeInvalidRequest,"invalid hold");return};out,e=v.SetRetentionHold(r.Context(),id,in)
   }else{var in DeletionCommand;if decodeStrict(raw,&in)!=nil||in.Version==0{s.fail(w,400,CodeInvalidRequest,"invalid deletion");return};out,e=v.DeletePublication(r.Context(),id,in)}

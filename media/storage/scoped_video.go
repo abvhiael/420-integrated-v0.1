@@ -45,6 +45,7 @@ type ScopedVideoUploads struct{
  Guard authority.Guard
  RetirementRuntime *provider.Runtime
  publication *VideoPublication
+ placementRetirer PlacementRetirer
 }
 type scopedRecord struct{
  View api.UploadView
@@ -249,6 +250,7 @@ func (u *ScopedVideoUploads) Abandon(ctx context.Context,id string)(api.UploadVi
  var zero api.UploadView
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.upload");if e!=nil{return zero,e}
+ if r.Deletion.Hold||caseRetentionHold(r.Cases)||!r.Deletion.RequestedAt.IsZero(){return zero,conflict()}
  switch r.View.State{
  case "RECEIVING","ABANDONED":r.View.State="ABANDONED"
  case "INGESTING","STORED_PENDING_CONFIRM","RETIRE_PENDING":r.View.State="RETIRE_PENDING"
@@ -277,6 +279,8 @@ func (u *ScopedVideoUploads) Reconcile(ctx context.Context,now time.Time)(int,er
   id:=strings.TrimSuffix(v.Name(),".json");r,e:=u.load(id);if e!=nil{return count,e}
   if r.Chain!=u.ChainID||r.Network!=u.Network{return count,unavailable()}
   if !r.Deletion.RequestedAt.IsZero(){if u.publication!=nil{if e=u.publication.reconcileDeletion(ctx,&r,now);e!=nil{return count,e}};continue}
+  if r.Deletion.Hold||caseRetentionHold(r.Cases){continue}
+  if r.Publication.Job!=([32]byte{})&&(r.View.State=="RETIRE_PENDING"||r.View.State=="ABANDONED"){if u.publication!=nil{if e=u.publication.requestDeletion(ctx,&r,pubRevision(r));e!=nil{return count,e}};continue}
   if (r.View.State=="RECEIVING"||r.View.State=="INGESTING"||r.View.State=="STORED_PENDING_CONFIRM")&&now.After(r.View.ExpiresAt.Add(24*time.Hour)){
    if r.View.State=="RECEIVING"{r.View.State="ABANDONED"}else{r.View.State="RETIRE_PENDING"};if e=u.save(r);e!=nil{return count,e};count++
   }

@@ -48,6 +48,7 @@ func (s *Server) Handler() http.Handler {
  mux.HandleFunc("GET /v1/publications/{id}/deletion",s.handleDeletion)
  mux.HandleFunc("POST /v1/publications/{id}/deletion",s.handleDeletion)
  mux.HandleFunc("GET /v1/publications/{id}/export",s.handleDeletion)
+ mux.HandleFunc("GET /v1/publications/{id}/hold",s.handleDeletion)
  mux.HandleFunc("POST /v1/publications/{id}/hold",s.handleDeletion)
  mux.HandleFunc("GET /v1/moderation/queue",s.handleCaseQueue)
  mux.HandleFunc("GET /v1/moderation/policy",s.handleCasePolicy)

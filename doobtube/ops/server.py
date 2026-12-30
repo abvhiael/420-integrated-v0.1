@@ -160,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         if optional and not self.headers.get("X-DoobTube-Assertion"):return False
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",path):media=True
-        if self.command=="GET" and path=="/native/media/v1/library":media=True
+        if self.command=="GET" and (path=="/native/media/v1/library" or re.fullmatch(r"/native/media/v1/publications/dt-[0-9a-f]{64}/(?:deletion|export|hold)",path)):media=True
         if self.command=="GET" and (path=="/native/media/v1/moderation/queue" or re.fullmatch(r"/native/media/v1/moderation/cases/dt-[0-9a-f]{64}(?:/review)?",path)):media=True
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/creator-subscriptions(?:/dt-sub-[0-9a-f]{64}/notices)?",path):media=True
         if not prefs and not media:return False
@@ -201,6 +201,10 @@ class Handler(BaseHTTPRequestHandler):
                 data=native.notifications().subscriptions(self.command,p,wallet=wallet,session=token,key=key,payload=payload,revision=q.get("revision"))
                 self._json(200,{"version":"v1","data":data});return True
             client=native.media()
+            if re.fullmatch(r"publications/dt-[0-9a-f]{64}/(?:deletion|export|hold)",p):
+                if q:raise NativeError("INVALID_QUERY",400)
+                data=client.deletion(self.command,p,payload=payload if self.command=="POST" else None,session=token,key=key if self.command=="POST" else None,wallet=wallet)
+                self._json(200,{"version":"v1","data":data});return True
             if self.command=="GET" and p=="moderation/queue" and set(q)<= {"cursor","limit"}:
                 data=client.moderation_queue(q.get("cursor",""),int(q.get("limit","24")),token)
                 self._json(200,{"version":"v1","data":data});return True

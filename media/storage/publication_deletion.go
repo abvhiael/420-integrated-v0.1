@@ -9,6 +9,7 @@ import(
  "strings"
  "time"
  "github.com/420integrated/420-integrated/media/api"
+ provider "github.com/420integrated/420-integrated/execution/storage"
 )
 
 // Durable withdrawal precedes all destructive work. The receipt is retained
@@ -23,11 +24,20 @@ type deletionRecord struct {
 }
 type retentionEvent struct {Revision uint64; Hold bool; Actor, Reason string; At time.Time}
 const deletionGrace = 24*time.Hour
+// PlacementRetirer is a trusted owner-side Storage composition. Each call
+// must validate canonical release and confirm the exact provider store.
+// No request supplies a provider endpoint or retirement implementation.
+type PlacementRetirer interface{RetireMediaPlacement(context.Context,provider.RPCStorageReader,provider.MediaPlacement)(provider.MediaPlacementEvidence,error)}
+func(u *ScopedVideoUploads) ConfigurePlacementRetirer(r PlacementRetirer)error{if r==nil||u.placementRetirer!=nil{return invalid()};u.placementRetirer=r;return nil}
+func(u *ScopedVideoUploads) retirement()PlacementRetirer{if u.placementRetirer!=nil{return u.placementRetirer};if u.RetirementRuntime!=nil{return u.RetirementRuntime};return nil}
+// Preserve evidence while a report or appeal awaits adjudication. Explicit
+// legal holds are independent of the publication's delivery restriction.
+func caseRetentionHold(events []api.CaseEvent)bool{last:=map[string]string{};for _,e:=range events{last[e.CaseID]=e.Action};for _,a:=range last{if a=="REPORT"||a=="APPEAL"{return true}};return false}
 func deletionView(r scopedRecord,now time.Time)api.DeletionView{
  d:=r.Deletion;state:="NOT_REQUESTED"
- hold:=d.Hold||caseRestricted(r.Cases)
+ hold:=d.Hold||caseRetentionHold(r.Cases)
  if !d.RequestedAt.IsZero(){state="PENDING_CANONICAL_RETIREMENT";if hold{state="LEGAL_OR_CASE_HOLD"}else if now.Before(d.RetainUntil){state="RETENTION_PENDING"}else if d.OriginalRetired&&d.DerivativesRetired&&d.LocalArtifactsRemoved{state="RETIRED"}}
- return api.DeletionView{AssetID:r.View.AssetID,OwnerRef:r.Wallet,State:state,RequestedAt:d.RequestedAt,UpdatedAt:d.UpdatedAt,RetainUntil:d.RetainUntil,LegalHold:hold,OriginalRetired:d.OriginalRetired,DerivativesRetired:d.DerivativesRetired,LocalArtifactsRemoved:d.LocalArtifactsRemoved,ImmutableRecordsRetained:true}
+ return api.DeletionView{AssetID:r.View.AssetID,OwnerRef:r.Wallet,State:state,RequestedAt:d.RequestedAt,UpdatedAt:d.UpdatedAt,RetainUntil:d.RetainUntil,LegalHold:hold,HoldRevision:d.HoldRevision,OriginalRetired:d.OriginalRetired,DerivativesRetired:d.DerivativesRetired,LocalArtifactsRemoved:d.LocalArtifactsRemoved,ImmutableRecordsRetained:true}
 }
 func(v *VideoPublication) DeletionStatus(ctx context.Context,id string)(api.DeletionView,error){
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return api.DeletionView{},e};defer unlock()
@@ -80,7 +90,8 @@ func(v *VideoPublication) deletionJobs(r scopedRecord)([]derivativeJournal,func(
   j,e:=p.load(id);if e!=nil{unlock();release();return nil,func(){},unavailable()}
   if j.InputRef!=word(r.View.ID){unlock();continue}
   locks=append(locks,unlock)
-  if !strings.EqualFold(j.Requester,r.Wallet)||j.Set.SourceSHA256!=r.Admission.Digest||len(j.Placements)>3||len(j.Set.Items)>3{release();return nil,func(){},unavailable()}
+  if !strings.EqualFold(j.Requester,r.Wallet)||j.Set.SourceSHA256!=r.Admission.Digest||(len(j.Placements)!=0&&len(j.Placements)!=3)||len(j.Set.Items)!=3{release();return nil,func(){},unavailable()}
+  for i,d:=range j.Placements{item:=j.Set.Items[i];if d.Kind!=item.Kind||!strings.EqualFold(d.Placement.Consumer,r.Wallet)||d.Placement.Object.ShardRoot!=item.SHA256||d.Placement.Object.SizeBytes!=item.Size||d.Placement.Object.CommitmentID==r.Admission.CommitmentID{release();return nil,func(){},unavailable()}}
   jobs=append(jobs,j)
  }
  if r.Publication.Job!=([32]byte{}){found:=false;for _,j:=range jobs{if j.JobID==r.Publication.Job{found=true}};if !found{release();return nil,func(){},unavailable()}}
@@ -92,6 +103,7 @@ func removeLocalDerivative(root string,j derivativeJournal)error{
  // Only the three fixed outputs of the verified codec are eligible.
  if st,e:=os.Lstat(dir);errors.Is(e,os.ErrNotExist){return nil}else if e!=nil||!st.IsDir()||st.Mode().Perm()&0077!=0{return unavailable()}
  names:=map[string]bool{"thumbnail.jpg":true,"poster.jpg":true,"preview.mp4":true}
+ for _,item:=range j.Set.Items{if filepath.Dir(item.Path)!=dir||!names[filepath.Base(item.Path)]{return unavailable()}}
  files,e:=os.ReadDir(dir);if e!=nil{return e}
  for _,f:=range files{if !names[f.Name()]||!f.Type().IsRegular(){return unavailable()}}
  for _,f:=range files{if e=os.Remove(filepath.Join(dir,f.Name()));e!=nil&&!errors.Is(e,os.ErrNotExist){return e}}
@@ -99,17 +111,17 @@ func removeLocalDerivative(root string,j derivativeJournal)error{
 }
 func(v *VideoPublication) reconcileDeletion(ctx context.Context,r *scopedRecord,now time.Time)error{
  d:=&r.Deletion;u:=v.uploads
- if d.RequestedAt.IsZero()||d.Hold||caseRestricted(r.Cases)||now.Before(d.RetainUntil)||r.View.State=="RETIRED"{return nil}
+ if d.RequestedAt.IsZero()||d.Hold||caseRetentionHold(r.Cases)||now.Before(d.RetainUntil)||r.View.State=="RETIRED"{return nil}
  jobs,release,e:=v.deletionJobs(*r);if e!=nil{return e};defer release()
- if u.RetirementRuntime==nil{return nil}
+ retirer:=u.retirement();if retirer==nil{return nil}
  // The canonical provider verifies completed agreements, released capacity
  // and exact placement before physical erasure. An absent shard is replay-safe.
  if !d.OriginalRetired{
-  if _,e=u.RetirementRuntime.RetireMediaPlacement(ctx,u.Provider.Reader,placement(*r));e!=nil{return nil}
+  if _,e=retirer.RetireMediaPlacement(ctx,u.Provider.Reader,placement(*r));e!=nil{return nil}
   d.OriginalRetired=true;d.UpdatedAt=now;if e=u.save(*r);e!=nil{return e}
  }
  if !d.DerivativesRetired{
-  for _,j:=range jobs{for _,p:=range j.Placements{if !strings.EqualFold(p.Placement.Consumer,r.Wallet){return unavailable()};if _,e=u.RetirementRuntime.RetireMediaPlacement(ctx,u.Provider.Reader,p.Placement);e!=nil{return nil}}}
+  for _,j:=range jobs{for _,p:=range j.Placements{if !strings.EqualFold(p.Placement.Consumer,r.Wallet){return unavailable()};if _,e=retirer.RetireMediaPlacement(ctx,u.Provider.Reader,p.Placement);e!=nil{return nil}}}
   d.DerivativesRetired=true;d.UpdatedAt=now;if e=u.save(*r);e!=nil{return e}
  }
  if !d.LocalArtifactsRemoved{
@@ -123,12 +135,19 @@ func(v *VideoPublication) ExportPublication(ctx context.Context,id string)(api.P
  var zero api.PublicationExport
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=v.find(id);if e!=nil{return zero,e};if !owner(ctx,r,"media.upload"){return zero,denied()}
+ publication:=v.view(ctx,r)
  jobs,release,e:=v.deletionJobs(r);if e!=nil{return zero,e};defer release()
  // Export owner-recorded canonical references, not credentials, filesystem
  // paths, complaint text, third-party identity data or provider tokens.
- out:=api.PublicationExport{Schema:"420/media/publication-export/v1",ChainID:r.Chain,Network:r.Network,Publication:v.view(ctx,r),Upload:r.View,Provenance:r.Admission,Derivatives:[]api.ExportDerivative{},Deletion:deletionView(r,v.now())}
+ out:=api.PublicationExport{Schema:"420/media/publication-export/v1",ProvenanceStatus:"OWNER_RECORDED_CANONICAL_REFERENCES",ChainID:r.Chain,Network:r.Network,Publication:publication,Upload:r.View,Provenance:r.Admission,Derivatives:[]api.ExportDerivative{},Deletion:deletionView(r,v.now())}
  hexword:=func(b [32]byte)string{return "0x"+hex.EncodeToString(b[:])}
  for _,j:=range jobs{for _,p:=range j.Placements{out.Derivatives=append(out.Derivatives,api.ExportDerivative{JobID:hexword(j.JobID),Kind:p.Kind,SHA256:p.Placement.Object.ShardRoot,ObjectID:p.Placement.Object.ObjectID,ManifestID:p.Placement.Object.ManifestID,CommitmentID:p.Placement.Object.CommitmentID,RightsSubject:hexword(p.Rights.SubjectID),RightID:hexword(p.Rights.RightID),LicenseID:hexword(p.Rights.LicenseID),EvidenceSHA256:j.Set.EvidenceSHA256,ResultRef:hexword(j.OutputRef)})}}
  return out,nil
 }
 var _ api.PublicationDeletion=(*VideoPublication)(nil)
+
+func(v *VideoPublication) RetentionStatus(ctx context.Context,id string)(api.DeletionView,error){
+ unlock,e:=v.uploads.lock(ctx);if e!=nil{return api.DeletionView{},e};defer unlock()
+ w,e:=v.caseActor(ctx,"media.moderate");if e!=nil||!v.moderatorAllowed(ctx,w){return api.DeletionView{},denied()}
+ r,e:=v.find(id);if e!=nil{return api.DeletionView{},e};return deletionView(r,v.now()),nil
+}

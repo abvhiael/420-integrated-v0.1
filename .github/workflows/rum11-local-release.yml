@@ -1,0 +1,64 @@
+name: RUM-11 restricted local release candidate
+on:
+  push:
+    branches: ['implementation/rum-11-local-release']
+    paths: ['qualification/rum11/request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages/rummy
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            bong-goggles/web/test
+            bong-goggles/web/assets/games/rummy
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+            docs/games/classics/rummy/v1
+            qualification/rum11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned publisher and Chromium harness
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Exact source and affected publication checks only
+        run: |
+          set -euo pipefail
+          mkdir -p rum11-evidence
+          git rev-parse HEAD > rum11-evidence/SOURCE
+          git diff --name-only HEAD^ HEAD | grep -Fx qualification/rum11/request.json
+          git ls-tree -r HEAD packages/rummy bong-goggles/web/core/rummy-art.json bong-goggles/web/core/rummy-release.js bong-goggles/web/core/rummy-release-rights.json bong-goggles/web/core/classics.js bong-goggles/web/core/classics-ui.js bong-goggles/web/core/games-ui.js bong-goggles/web/scripts/rummy-local-publish.mjs bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/rummy-online-locked.html bong-goggles/web/test/rummy-release.test.js > rum11-evidence/SOURCE-BLOBS
+          for f in packages/rummy/tabletop/build-internal.mjs packages/rummy/tabletop/rum11-browser.test.mjs bong-goggles/web/scripts/{rummy-local-publish,build,qualify-web}.mjs bong-goggles/web/core/{classics,classics-ui,games-ui,rummy-release}.js; do node --check "$f"; done
+          node --test bong-goggles/web/test/rummy-release.test.js 2>&1 | tee rum11-evidence/publication.tap
+      - name: Restricted loopback browser qualification (no production deploy)
+        run: |
+          set -euo pipefail
+          export RUM11_CANDIDATE="$RUNNER_TEMP/rum11-restricted"
+          export RUM11_EVIDENCE="$PWD/rum11-evidence"
+          node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee rum11-evidence/browser.log
+      - name: Seal receipts only (no restricted artwork bundle)
+        if: always() && !cancelled()
+        run: |
+          mkdir -p rum11-evidence; cd rum11-evidence
+          printf '%s\n' "$GITHUB_SHA" > SOURCE
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: rum11-restricted-qualification
+          path: rum11-evidence/
+          if-no-files-found: error

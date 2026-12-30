@@ -45,6 +45,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
 	mux.HandleFunc("GET /v1/publications", s.handlePublicationList)
  mux.HandleFunc("GET /v1/library", s.handleOwnerLibrary)
+ mux.HandleFunc("GET /v1/moderation/cases/{asset}",s.handleCases)
+ mux.HandleFunc("POST /v1/moderation/cases/{asset}",s.handleCases)
+ mux.HandleFunc("GET /v1/moderation/cases/{asset}/review",s.handleCases)
+ mux.HandleFunc("POST /v1/moderation/cases/{asset}/review",s.handleCases)
  mux.HandleFunc("GET /v1/channel-publications/{creator}", s.handleChannelPublications)
 	mux.HandleFunc("GET /v1/publications/{id}", s.handleVideoPublication)
 	mux.HandleFunc("POST /v1/publications/{id}", s.handleVideoPublication)
@@ -125,6 +129,7 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 	}
  if caps.Features==nil{caps.Features=map[string]bool{}}
  caps.Features["media.browser_broadcast_v1"]=s.browserBroadcasts!=nil&&s.Security!=nil
+ _,caseReady:=s.videoPublications.(PublicationCases);caps.Features["media.publication_cases_v1"]=caseReady&&s.Security!=nil
  s.write(w, http.StatusOK, caps)
 }
 

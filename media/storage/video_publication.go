@@ -30,11 +30,13 @@ type VideoPublication struct{
  processing *CanonicalDerivativeRuntime
  key [32]byte
  now func()time.Time
+ moderator apiModerator
 }
 func ConfigureVideoPublication(s *api.Server,u *ScopedVideoUploads,r *CanonicalDerivativeRuntime,key [32]byte)(*VideoPublication,error){
  if s==nil||s.Security==nil||u==nil||r==nil||r.uploads!=u||key==([32]byte{})||s.Security.ExpectedChainID!=u.ChainID||s.Security.ExpectedNetwork!=u.Network{return nil,unavailable()}
  if _,ok:=r.chain.(interface{ObserveResult(context.Context,[32]byte,[32]byte)(bool,error)});!ok{return nil,unavailable()}
  v:=&VideoPublication{uploads:u,processing:r,key:key,now:time.Now}
+ if s.Security.Moderation!=nil{v.moderator=s.Security.Moderation.Auth}
  if e:=s.ConfigureVideoPublications(v);e!=nil{return nil,e};return v,nil
 }
 func pubVisibility(r scopedRecord)string{if r.Publication.Visibility!=""{return r.Publication.Visibility};return r.Admission.Visibility}
@@ -59,6 +61,7 @@ func(v *VideoPublication) find(id string)(scopedRecord,error){
 // and finalized result, plus retrievable output placements. A journal flag
 // or a local upload receipt never substitutes for these checks.
 func(v *VideoPublication) ready(ctx context.Context,r scopedRecord,readback bool)error{
+ if caseRestricted(r.Cases){return denied()}
  if r.View.State!="STORED"||r.Publication.Job==([32]byte{})||r.Publication.Withdrawn{return conflict()}
  u,p:=v.uploads,v.processing
  if _,e:=u.verify(ctx,r);e!=nil{return e}
@@ -129,10 +132,10 @@ func(v *VideoPublication) Change(ctx context.Context,id string,in api.Publicatio
  if e=v.uploads.save(r);e!=nil{return zero,e}
  return v.view(ctx,r),nil
 }
-type videoGrant struct{ ID string; Version uint64; Expires int64; Session string }
+type videoGrant struct{ ID string; Version uint64; Expires int64; Session string; CaseRevision uint64 `json:",omitempty"` }
 func(v *VideoPublication) sign(b []byte)[]byte{m:=hmac.New(sha256.New,v.key[:]);m.Write([]byte("420/MEDIA/PLAYBACK/V1\x00"));m.Write(b);return m.Sum(nil)}
 func(v *VideoPublication) audience(ctx context.Context,r scopedRecord)(string,error){
- if !r.Publication.Published||r.Publication.Withdrawn||r.View.State!="STORED"{return "",denied()}
+ if !r.Publication.Published||r.Publication.Withdrawn||r.View.State!="STORED"||caseRestricted(r.Cases){return "",denied()}
  switch pubVisibility(r){
  case "PUBLIC","UNLISTED":return "",nil
  case "PRIVATE":
@@ -150,7 +153,7 @@ func(v *VideoPublication) Issue(ctx context.Context,id string)(api.PlaybackGrant
  if e=v.ready(ctx,r,true);e!=nil{return zero,e}
  expires:=v.now().Add(playbackLifetime)
  if session!=""{c,_:=api.AuthenticatedActor(ctx);if c.ExpiresAt.Before(expires){expires=c.ExpiresAt}}
- grant:=videoGrant{id,pubRevision(r),expires.Unix(),session}
+ grant:=videoGrant{ID:id,Version:pubRevision(r),Expires:expires.Unix(),Session:session,CaseRevision:uint64(len(r.Cases))}
  b,e:=json.Marshal(grant);if e!=nil{return zero,e}
  ticket:=base64.RawURLEncoding.EncodeToString(b)+"."+base64.RawURLEncoding.EncodeToString(v.sign(b))
  return api.PlaybackGrant{Path:"/v1/playback/"+id+"/"+ticket,ExpiresAt:expires.UTC(),Version:grant.Version,MimeType:r.Admission.Mime},nil
@@ -162,7 +165,7 @@ func(v *VideoPublication) Read(ctx context.Context,id,ticket string)([]byte,stri
  sig,e:=base64.RawURLEncoding.DecodeString(parts[1]);if e!=nil||!hmac.Equal(sig,v.sign(b))||json.Unmarshal(b,&grant)!=nil||grant.ID!=id||grant.Expires<=v.now().Unix(){return nil,"",denied()}
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return nil,"",e};defer unlock()
  r,e:=v.find(id);if e!=nil{return nil,"",e}
- session,e:=v.audience(ctx,r);if e!=nil||session!=grant.Session||grant.Version!=pubRevision(r){return nil,"",denied()}
+ session,e:=v.audience(ctx,r);if e!=nil||session!=grant.Session||grant.Version!=pubRevision(r)||grant.CaseRevision!=uint64(len(r.Cases)){return nil,"",denied()}
  if e=v.ready(ctx,r,false);e!=nil{return nil,"",e}
  data,ev,e:=v.uploads.Provider.ReadStored(ctx,placement(r));if e!=nil||uint64(len(data))!=r.View.Size||ev.ObjectRoot!="0x"+r.Admission.Digest{return nil,"",unavailable()}
  if e=v.ready(ctx,r,false);e!=nil{return nil,"",e}

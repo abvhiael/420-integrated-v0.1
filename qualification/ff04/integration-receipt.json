@@ -1,0 +1,61 @@
+{
+  "milestone": "FF-04",
+  "status": "closed",
+  "nextMilestone": "FF-05",
+  "nextStatus": "active",
+  "pr": 1933,
+  "mergeCommit": "5ef5ca1a290ed2ddb066a1cd600742c08fb2c9e9",
+  "integrationHead": "eb094de58abd42e3319c48991f950d61195c1a66",
+  "reconciledMain": "08efd520ecd6bc389f83efeb895f7e2132ed6e99",
+  "mergeTree": "e33d22dbf3edb2e1ee542e5b854acda181e613d3",
+  "qualifiedSource": "d8e45b8f67e08cadb3f0843975f7fbb1273119c5",
+  "qualifiedPackageTree": "2569bc7f749d8e715cb9d68130cac96f23f54b23",
+  "evidenceTree": "4b7763164b0298383123206fa3e60891e72a38b9",
+  "qualification": {
+    "run": 52834738697,
+    "job": 163553102811,
+    "conclusion": "success",
+    "node": "2/2 passed",
+    "go": "2/2 passed",
+    "browser": {
+      "engine": "Chromium",
+      "version": "141.0.7390.37",
+      "errors": 0
+    },
+    "matrixCases": 1256924,
+    "matrices": 9,
+    "robCases": 84,
+    "exchanges": 280,
+    "houseRuleInteractions": 272,
+    "illegalActionRejections": 3795,
+    "bonusExclusions": 3
+  },
+  "evidence": {
+    "path": "qualification/ff04/evidence/ff04-rule-evidence.zip",
+    "artifactId": 18274013903,
+    "bytes": 4483,
+    "sha256": "d60f033cb2cc9425b517f4ada53763a8b6ffdc7dcdd1006ca015f2d25056283f",
+    "gitBlob": "502f17a78a57b4aea173633de6b24ae270c867dc",
+    "verifiedInternalChecksums": 7,
+    "originalEvidenceBlobMatches": 9,
+    "restoredLog": "qualification/ff04/evidence/go-tests.log",
+    "restoredLogBlob": "394bd596664dc36591e87a11eed83ae41beebb61",
+    "recoveryCommit": "78411c93a144a663257826d51b61de89e827f4a9"
+  },
+  "cleanup": {
+    "branch": "qualification/ff04-rules-only",
+    "commit": "cfe0af607504b16929cba1d509da06a2247c6908",
+    "temporaryTriggersRemoved": true
+  },
+  "independentMergeVerification": {
+    "prMerged": true,
+    "mainAtMerge": true,
+    "mergeTreeMatchesReconciled": true,
+    "packageTreeMatchesQualified": true,
+    "archiveBlobMatchesDownloadedOriginal": true,
+    "goLogBlobMatchesOriginal": true,
+    "unrelatedArtworkCommitsPreserved": 2
+  },
+  "scope": "FF-04 rule-level JS/Chromium/Go parity, not full Go state authority. No live deployment or gameplay activation.",
+  "gameplayActivation": false
+}

@@ -11,7 +11,7 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
 | DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
 | DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | CLOSED — repository qualified and merged — bounded SQLite transactions, dedicated PostgreSQL connection ownership, durable leased claims, recovery and dead letters |
-| DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | REPOSITORY QUALIFIED — owner-scoped canonical placement IDs, bounded integrity and durable resumable journal; integration pending |
+| DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | CLOSED — repository qualified and merged — owner-scoped canonical placement IDs, bounded integrity and durable resumable journal |
 | DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
 | DT-F10 | high | Required deletion and export disabled; upstream API gap | DT-R14 | OPEN |
 | DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | OPEN |

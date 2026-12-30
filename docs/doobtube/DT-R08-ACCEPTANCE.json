@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r08-acceptance-v1",
   "milestone": "DT-R08",
-  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "baseline": "bf5cdebba522413aed38ed40867a9d517132eac9",
   "qualified_final": "03801b8b3dc68901669e4c925336cd504d3f53c8",
   "tests": {
@@ -129,6 +129,11 @@
     "ready": false,
     "reason": "Repository implements explicit secure Media owner composition and scheduler, but owner deployment configuration, canonical wallet-created agreements/reservations/commitments and Rights records, provider credentials and live ingress are not provisioned. Qualification uses canonical ABI/Rights fixtures and actual TLS provider/FileStore/Runtime. User supplies existing confirmed canonical references; no wallet signing/funding or automatic reservation creation. Owner-side asset IDs are scoped correlation identities, not new on-chain IDs. Single owner-local Linux journal, one operation at a time, 16 MiB max object, 256 MiB staged quota, 4096 records, 48 KiB parts; existing provider uses bounded whole-object buffers. Browser reselects file/placement after reload. Container/track probe is not codec decode or malware scanning. STORED is custody, not publication READY. Private read and retire are owner APIs, not browser playback/deletion. Actual live activation and owner scheduling remain release gates."
   },
-  "integration_pending": true,
-  "next": "DT-R09 after formal integration"
+  "integration_pending": false,
+  "next": "DT-R09",
+  "integration": {
+    "merge": "ce2e4385321f5061fede9dd7a9aa9887f90e831e",
+    "receipt": "qualification/doobtube-dt-r08-merge-receipt.json",
+    "verified": true
+  }
 }

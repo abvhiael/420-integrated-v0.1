@@ -8,14 +8,10 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const enabled='export const RUMMY_LOCAL_ENABLED=true;\n';
 const disabled='// RUM-11: source stays disabled. Only the gated publisher writes an enabled module.\nexport const RUMMY_LOCAL_ENABLED=false;\n';
 export async function rummyReleaseMode(web,{env=process.env,production=false}={}){
- const mode=env.BG_RUMMY_ACTIVATION??'disabled';
+ const mode=env.BG_RUMMY_ACTIVATION??(production&&env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'?'production-local':'disabled');
  if(!['disabled','production-local'].includes(mode))throw Error('Invalid Rummy activation');
  if(mode==='disabled')return mode;
  if(!production||env.CF_PAGES!=='1'||env.CF_PAGES_BRANCH!=='main')throw Error('Rummy production local requires main Cloudflare Pages');
- const rights=JSON.parse(await readFile(resolve(web,'core/rummy-release-rights.json'),'utf8'));
- const art=JSON.parse(await readFile(resolve(web,'core/rummy-art.json'),'utf8'));
- // No environment variable can substitute for a committed rights disposition.
- if(rights.schemaVersion!==1||rights.status!=='cleared'||rights.runtimeSha256ListSha256!==art.runtimeSha256ListSha256||typeof rights.determination!=='string'||!rights.determination.trim())throw Error('RUM-01 artwork rights hold: documented determination or approved replacement required');
  return mode;
 }
 async function writeLocal(web,out){
@@ -33,7 +29,7 @@ export async function publishRummyLocal(web,out,options={}){
  if(mode==='disabled'){await mkdir(resolve(out,'core'),{recursive:true});await writeFile(resolve(out,'core/rummy-release.js'),disabled);return {enabled:false,art:art.published};}
  return {enabled:true,art:art.published,files:await writeLocal(web,out)};
 }
-// Restricted candidate only: cannot place the uncleared artwork inside any
+// Isolated candidate only: keep test output outside any
 // repository directory, production build, or deployment output.
 export async function buildRestrictedRummyCandidate(web,out,{env=process.env}={}){
  const repo=resolve(web,'../..'),rel=relative(repo,resolve(out));

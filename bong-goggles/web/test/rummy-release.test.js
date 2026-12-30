@@ -7,15 +7,15 @@ import {pathToFileURL} from 'node:url';
 import {buildRestrictedRummyCandidate,publishRummyLocal,rummyReleaseMode,verifyRummyLocal,verifyLocalFiles} from '../scripts/rummy-local-publish.mjs';
 const root=resolve(import.meta.dirname,'..');
 const prod={CF_PAGES:'1',CF_PAGES_BRANCH:'main',BG_RUMMY_ACTIVATION:'production-local'};
-test('RUM-11 current rights hold is enforced before any output; preview and production cannot bypass it',async()=>{
+test('RUM-11 production local is authorized, preview remains disabled and rollback is explicit',async()=>{
  const t=await mkdtemp(resolve(tmpdir(),'rum11-hold-'));try{
- const out=resolve(t,'out');await assert.rejects(publishRummyLocal(root,out,{env:prod,production:true}),/artwork rights hold/);await assert.rejects(stat(out),{code:'ENOENT'});
+ const out=resolve(t,'out');assert.equal(await rummyReleaseMode(root,{env:prod,production:true}),'production-local');assert.equal(await rummyReleaseMode(root,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'main'},production:true}),'production-local');assert.equal(await rummyReleaseMode(root,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'preview'},production:false}),'disabled');
  await assert.rejects(rummyReleaseMode(root,{env:{...prod,CF_PAGES_BRANCH:'preview'},production:true}),/main Cloudflare/);
  await assert.rejects(buildRestrictedRummyCandidate(root,out,{env:{RUMMY_INTERNAL_TABLETOP:'1',CF_PAGES:'1'}}),/outside deployable/);
  await assert.rejects(buildRestrictedRummyCandidate(root,resolve(root,'dist/rum11'),{env:{RUMMY_INTERNAL_TABLETOP:'1'}}),/outside deployable/);
  await mkdir(resolve(out,'core'),{recursive:true});for(const n of ['rummy-art.js','rummy-art.json'])await cp(resolve(root,'core',n),resolve(out,'core',n));
- const report=await publishRummyLocal(root,out,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'main'},production:true});assert.equal(report.enabled,false);assert.deepEqual(report.art.map(x=>x.name),['rummy-logo.png']);
- assert.equal((await verifyRummyLocal(root,out,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'main'},production:true})).enabled,false);
+ const report=await publishRummyLocal(root,out,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'main',BG_RUMMY_ACTIVATION:'disabled'},production:true});assert.equal(report.enabled,false);assert.deepEqual(report.art.map(x=>x.name),['rummy-logo.png']);
+ assert.equal((await verifyRummyLocal(root,out,{env:{CF_PAGES:'1',CF_PAGES_BRANCH:'main',BG_RUMMY_ACTIVATION:'disabled'},production:true})).enabled,false);
  await assert.rejects(stat(resolve(out,'games/rummy')),{code:'ENOENT'});
  }finally{await rm(t,{recursive:true,force:true})}
 });

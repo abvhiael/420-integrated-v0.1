@@ -18,7 +18,7 @@ function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...node
 function clearSensitive(){
   stopCapture();pendingLiveCreate=null;liveSessions=[];setChildren('#live-session',[new Option('Select a session','')]);
   clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
-  caseEpoch++;caseSnapshot=null;setChildren('#case-history',[]);state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
+  caseEpoch++;caseSnapshot=null;reviewEpoch++;reviewSnapshot=null;reviewCursor='';setChildren('#case-history',[]);setChildren('#moderator-list',[]);setChildren('#moderator-history',[]);show('#moderator-panel',false);state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   libraryEpoch++;preferencesEpoch++;subscriptionsEpoch++;subscriptionItems=[];setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);savedPreferences={};applyPreferences({});
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
@@ -66,6 +66,7 @@ function route(){
   else{stopCapture();clearLiveViewer();clearTimeout(livePoll);}
 }
 function renderRuntime(){
+  show('#moderator-panel',state.session?.moderator===true&&feature(state.config,'moderation'));
   const ready=state.config?readiness(state.config):{ready:false,missing:['config']};
   text('#runtime-state',ready.ready?'Runtime resolved':'Runtime unresolved');
   text('#wallet-state',state.session?.walletVerified?'Wallet verified '+state.session.wallet.slice(0,8)+'…':state.wallet?'Wallet connected; API proof required':'Wallet disconnected');
@@ -477,7 +478,7 @@ async function savePreferences(event){
   applyPreferences(v.preferences);status('#preferences-state','Preferences saved.','success');
  }catch(e){if(ticket===preferencesEpoch)status('#preferences-state',e.message||String(e),'error');}
 }
-let caseEpoch=0,caseSnapshot=null;
+let caseEpoch=0,caseSnapshot=null,reviewEpoch=0,reviewSnapshot=null,reviewCursor='';
 function caseTarget(){const id=$('#case-target').value.trim();if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Enter the exact publication ID.');return id;}
 function renderCases(data,id){
  if(data.asset_id!==id||!Array.isArray(data.events)||!Number.isSafeInteger(data.revision)||typeof data.restricted!=='boolean')throw Error('Case response unavailable');
@@ -506,8 +507,35 @@ async function appeal(event){
  const out=await state.media.caseCommand(id,payload,idempotencyKey('case-appeal'));if(ticket===caseEpoch&&epoch===state.authorityEpoch&&caseTarget()===id)renderCases(out,id);}
  catch(e){if(ticket===caseEpoch&&epoch===state.authorityEpoch)status('#moderation-state',e.message||String(e),'error');}
 }
+function requireModerator(){requireWallet('moderation');if(state.session?.moderator!==true)throw Error('Moderator authorization required');}
+async function queueCases(append=false){
+ const ticket=++reviewEpoch,epoch=state.authorityEpoch;try{
+  requireModerator();if(!append){reviewCursor='';setChildren('#moderator-list',[]);}
+  const p=await state.media.moderationQueue(reviewCursor);
+  if(ticket!==reviewEpoch||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='moderation')return;
+  const nodes=p.items.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.asset_id+(x.restricted?' · restricted':'');b.onclick=()=>{$('#case-target').value=x.asset_id;void reviewCases();};return b;});
+  $('#moderator-list').append(...nodes);reviewCursor=p.next_cursor||'';show('#moderator-more',!!reviewCursor);
+ }catch(e){if(ticket===reviewEpoch&&epoch===state.authorityEpoch){setChildren('#moderator-list',[]);show('#moderator-more',false);status('#moderation-state',e.message||String(e),'error');}}
+}
+function renderReview(data,id){if(data.asset_id!==id||!Array.isArray(data.events)||!Number.isSafeInteger(data.revision))throw Error('Invalid review response');reviewSnapshot=data;setChildren('#moderator-history',data.events.map(e=>{const d=document.createElement('div');d.className='card';const title=document.createElement('strong'),detail=document.createElement('small');title.textContent=e.action+' · '+e.case_id;detail.textContent=[e.actor,e.reason,e.evidence_sha256,e.right_id,e.digest].filter(Boolean).join(' · ');d.append(title,detail);return d;}));status('#moderation-state','Review revision '+data.revision+(data.restricted?' · restricted':''),'success');}
+async function reviewCases(){
+ const ticket=++reviewEpoch,epoch=state.authorityEpoch;reviewSnapshot=null;setChildren('#moderator-history',[]);
+ try{requireModerator();const id=caseTarget(),out=await state.media.reviewCase(id);if(ticket===reviewEpoch&&epoch===state.authorityEpoch&&caseTarget()===id)renderReview(out,id);}
+ catch(e){if(ticket===reviewEpoch&&epoch===state.authorityEpoch)status('#moderation-state',e.message||String(e),'error');}
+}
+async function decideCase(event){
+ event.preventDefault();const ticket=++reviewEpoch,epoch=state.authorityEpoch;
+ try{requireModerator();const id=caseTarget(),f=new FormData(event.currentTarget);if(!reviewSnapshot||reviewSnapshot.asset_id!==id)throw Error('Load current moderator review first.');
+ const out=await state.media.reviewCase(id,{id:'decision-'+crypto.randomUUID(),action:String(f.get('action')),case_id:String(f.get('caseId')).trim(),expected_revision:reviewSnapshot.revision,reason:String(f.get('reason')).trim()},idempotencyKey('moderation-decision'));
+ if(ticket===reviewEpoch&&epoch===state.authorityEpoch&&caseTarget()===id)renderReview(out,id);
+ }catch(e){if(ticket===reviewEpoch&&epoch===state.authorityEpoch){reviewSnapshot=null;setChildren('#moderator-history',[]);status('#moderation-state','Decision not confirmed; reload review. '+(e.message||String(e)),'error');}}
+}
+$('#moderator-queue').addEventListener('click',()=>queueCases());
+$('#moderator-more').addEventListener('click',()=>queueCases(true));
+$('#moderator-review').addEventListener('click',reviewCases);
+$('#moderator-form').addEventListener('submit',decideCase);
 $('#case-refresh').addEventListener('click',refreshCases);
-$('#case-target').addEventListener('input',()=>{caseEpoch++;caseSnapshot=null;setChildren('#case-history',[]);});
+$('#case-target').addEventListener('input',()=>{caseEpoch++;caseSnapshot=null;reviewEpoch++;reviewSnapshot=null;setChildren('#case-history',[]);setChildren('#moderator-history',[]);});
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
 $('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault();try{requireWallet();const v=await state.auth.profile($('#identity-profile-id').value.trim().toLowerCase());text('#identity-profile-state','Verified active profile '+v.profileId+' (display only).');}catch{ text('#identity-profile-state','Identity presentation unavailable; wallet-only viewing remains available.');}});

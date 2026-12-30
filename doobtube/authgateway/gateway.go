@@ -65,6 +65,7 @@ type Config struct {
  ContractVerifier contractVerifier
  IdentityReader account.IdentityNamesReader
  TrustedTLSProxy bool
+ ModeratorWallets []string
 }
 type Gateway struct {
  account accountSource
@@ -75,6 +76,7 @@ type Gateway struct {
  trustedProxy bool
  verifyProof proofVerifier
  identityReader account.IdentityNamesReader
+ moderators *mediasecurity.ModeratorAllowlist
  now func()time.Time
  mu sync.Mutex
  flows map[[32]byte]flow
@@ -95,13 +97,14 @@ func New(c Config)(*Gateway,error){
 func newGateway(c Config,source accountSource)(*Gateway,error){
  u,e:=url.Parse(c.BackendURL)
  if e!=nil||u.Scheme!="http"||(u.Hostname()!="127.0.0.1"&&u.Hostname()!="::1")||u.Port()==""||u.Path!=""||u.RawQuery!=""||u.Fragment!=""||u.User!=nil||len(c.AssertionKey)!=32||c.ChainID<=0||!regexp.MustCompile("^[a-zA-Z0-9_-]{1,32}$").MatchString(c.Network)||source==nil{return nil,errors.New("unsafe DoobTube gateway configuration")}
+ mods,e:=mediasecurity.NewModeratorAllowlist(c.ModeratorWallets);if e!=nil{return nil,errors.New("invalid moderator configuration")}
  proxy:=httputil.NewSingleHostReverseProxy(u)
  original:=proxy.Director
  proxy.Director=func(r *http.Request){original(r);r.Host=u.Host;for _,k:=range []string{"Cookie","Authorization","Origin","Referer","X-Forwarded-Proto","X-Forwarded-Host","X-Forwarded-For","Forwarded"}{r.Header.Del(k)}}
  proxy.Transport=&http.Transport{Proxy:nil,ResponseHeaderTimeout:15*time.Second,MaxIdleConns:16,MaxConnsPerHost:16,DisableCompression:true}
  proxy.ModifyResponse=func(r *http.Response)error{r.Header.Del("Set-Cookie");r.Header.Del("Access-Control-Allow-Origin");r.Header.Set("Cache-Control","no-store");return nil}
  proxy.ErrorHandler=func(w http.ResponseWriter,r *http.Request,e error){reply(w,503,map[string]any{"error":"backend unavailable"})}
- return &Gateway{account:source,chain:c.ChainID,network:c.Network,key:append([]byte(nil),c.AssertionKey...),proxy:proxy,trustedProxy:c.TrustedTLSProxy,identityReader:c.IdentityReader,now:time.Now,flows:map[[32]byte]flow{},sessions:map[[32]byte]session{},media:map[[32]byte][32]byte{}},nil
+ return &Gateway{account:source,chain:c.ChainID,network:c.Network,key:append([]byte(nil),c.AssertionKey...),proxy:proxy,trustedProxy:c.TrustedTLSProxy,identityReader:c.IdentityReader,moderators:mods,now:time.Now,flows:map[[32]byte]flow{},sessions:map[[32]byte]session{},media:map[[32]byte][32]byte{}},nil
 }
 func digest(s string)[32]byte{return sha256.Sum256([]byte(s))}
 func random() (string,error){b:=make([]byte,32);_,e:=rand.Read(b);return base64.RawURLEncoding.EncodeToString(b),e}
@@ -168,7 +171,7 @@ func (g *Gateway) complete(w http.ResponseWriter,r *http.Request,subject,central
  g.mu.Lock();g.purgeLocked(g.now());current,ok:=g.flows[key];if !ok||!current.inFlight||current.message!=f.message{g.mu.Unlock();fail(w,401);return};delete(g.flows,key);if len(g.sessions)>=maxRecords{g.mu.Unlock();fail(w,429);return};g.sessions[digest(raw)]=s;g.media[digest(media)]=digest(raw);g.mu.Unlock()
  setCookie(w,SessionCookie,raw,900);g.status(w,subject,s,true)
 }
-func (g *Gateway) status(w http.ResponseWriter,subject string,s session,ok bool){data:=map[string]any{"account":subject,"wallet":nil,"walletVerified":false,"chainId":g.chain,"network":g.network,"financialAuthority":false};if ok{data["wallet"]=s.wallet;data["walletVerified"]=true;data["expiresAt"]=s.expires.Unix()};reply(w,200,data)}
+func (g *Gateway) status(w http.ResponseWriter,subject string,s session,ok bool){data:=map[string]any{"account":subject,"wallet":nil,"walletVerified":false,"chainId":g.chain,"network":g.network,"financialAuthority":false};if ok{data["wallet"]=s.wallet;data["walletVerified"]=true;data["expiresAt"]=s.expires.Unix();data["moderator"]=g.moderators.Contains(s.wallet)};reply(w,200,data)}
 func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.SessionClaims,error){
  if !tokenPattern.MatchString(token){return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
  g.mu.Lock();g.purgeLocked(g.now());k,ok:=g.media[digest(token)];s,exists:=g.sessions[k];g.mu.Unlock()
@@ -181,7 +184,7 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
   subject,e:=g.account.Current(ctx,request);if e!=nil||subject!=s.subject{return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
  }
  g.mu.Lock();defer g.mu.Unlock();current,ok:=g.sessions[k];if !ok||current.id!=s.id||!g.now().Before(s.expires){return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
- return mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"notifications.doobtube":true,"media.sign":true,"media.report":true,"media.appeal":true}},nil
+ out:=mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"notifications.doobtube":true,"media.sign":true,"media.report":true,"media.appeal":true}};if g.moderators.Contains(s.wallet){out.Capabilities["media.moderate"]=true};return out,nil
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
 var dt10Publication=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}(/locator)?$")
@@ -191,8 +194,11 @@ var dt11Broadcast=regexp.MustCompile("^/native/media/v1/broadcasts(/[0-9a-f]{8}-
 var dt11BroadcastMutation=regexp.MustCompile("^/native/media/v1/broadcasts/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/(grant|clip|stop)$")
 var dt12Subscription=regexp.MustCompile("^/native/media/v1/creator-subscriptions/dt-sub-[0-9a-f]{64}$")
 var dt12Notices=regexp.MustCompile("^/native/media/v1/creator-subscriptions/dt-sub-[0-9a-f]{64}/notices$")
+var dt13Review=regexp.MustCompile("^/native/media/v1/moderation/cases/dt-[0-9a-f]{64}/review$")
+func moderatorRoute(method,path string)bool{return method=="GET"&&path=="/native/media/v1/moderation/queue"||(method=="GET"||method=="POST")&&dt13Review.MatchString(path)}
 var dt13CaseRoute=regexp.MustCompile("^/native/media/v1/moderation/cases/dt-[0-9a-f]{64}$")
 func mediaRoute(method,path string)bool{
+ if moderatorRoute(method,path){return true}
  if (method=="GET"||method=="POST")&&dt13CaseRoute.MatchString(path){return true}
  if (method=="GET"||method=="POST")&&path=="/native/media/v1/creator-subscriptions"||method=="DELETE"&&dt12Subscription.MatchString(path)||method=="GET"&&dt12Notices.MatchString(path){return true}
  if method=="GET"&&path=="/native/media/v1/library"{return true}
@@ -230,6 +236,7 @@ func (g *Gateway) forward(w http.ResponseWriter,r *http.Request,subject string,s
   if !privateRead(r)||(!read&&!sameOrigin(r)){fail(w,403);return}
   if optionalMediaRoute(r.Method,r.URL.Path)&&!verified{g.proxy.ServeHTTP(w,r);return}
   if media&&!verified||prefs&&subject==""&&!verified{fail(w,401);return}
+  if moderatorRoute(r.Method,r.URL.Path)&&!g.moderators.Contains(s.wallet){fail(w,403);return}
   body,e:=io.ReadAll(io.LimitReader(r.Body,MaxBody+1));if e!=nil||len(body)>MaxBody{fail(w,400);return}
   if r.Method!="GET"&&r.Method!="HEAD"&&r.Method!="DELETE"&&(r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""){fail(w,400);return}
   r.Body=io.NopCloser(bytes.NewReader(body));r.ContentLength=int64(len(body))

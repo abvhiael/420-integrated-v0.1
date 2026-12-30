@@ -1,0 +1,19 @@
+# 45s implementation roadmap
+
+Canadian Classics, game ID 45s. Free, ad-free, wallet-free single-player first; multiplayer only after independent qualification.
+
+| Milestone | Scope | Status |
+|---|---|---|
+| FF-01 | Canonical rules, presets and deterministic fixtures | Specification candidate; integration pending |
+| FF-02 | Artwork reconciliation, complete 52 faces, avatars, frames, four backs and four table options, UI registry | Open |
+| FF-03 | Deterministic deck, seating, game state, tricks, score, replay and invariants | Open |
+| FF-04 | Effective suits, rank, robbing, reneging, legal actions and scoring scenarios | Open |
+| FF-05 | Three bot difficulties, public-information-only inference | Open |
+| FF-06 | Single-player setup, avatar/frame/back/table choice, gameplay, rules, 500 ms bot pace, 1000 ms trick retention, return navigation | Open |
+| FF-07 | Save/recover, JSON parity, Go runtime, single-player qualification | Open |
+| FF-08 | Authoritative multiplayer, rooms, hidden state, transactional persistence, reconnect | Open |
+| FF-09 | Multiplayer UI, invitations, social, stats and achievements | Open |
+| FF-10 | Responsive, accessibility, affected regression and endurance | Open |
+| FF-11 | Integration, Cloudflare publication, live assets/gameplay, evidence and closure | Open |
+
+Only affected qualification. Preserve passing evidence. No production availability claim before live verification. FF-02 must correct missing threes and pip counts; artwork is not a deck authority. Single-player publication requires applicable responsive and live checks before enablement, independent of later multiplayer.

@@ -1,0 +1,31 @@
+{
+  "milestone": "FF-01",
+  "status": "specification-qualified-strict-documentation-recheck-pending",
+  "baseline": "3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d",
+  "checks": 62,
+  "method": "Independent JavaScript expressions evaluated against explicit fixtures in the connected tool runtime before creating the Git tree. No production runtime or CI executed.",
+  "counts": {
+    "rankPartitions": 4,
+    "seating": 7,
+    "legal": 17,
+    "tricks": 10,
+    "robbing": 5,
+    "scoring": 12,
+    "endings": 7
+  },
+  "scope": "FF-01.01–11 specification and fixtures; FF-01.12 integration pending",
+  "ci": "No workflow dispatch, branch update or pull request performed by candidate creation. Git object creation only.",
+  "independentReadback": {
+    "source": "2b679b82329deb339cff845932b5825bd63772d2",
+    "assertions": 62,
+    "passed": 62
+  },
+  "supplementaryEvidence": "supplementary-simulation-evidence.json",
+  "documentationRecovery": {
+    "failedRun": 52804692236,
+    "warningLinks": 54,
+    "baselineCorrection": "c14523f1fd36953573ee5ba53e0b6e044be7e8df",
+    "repairRecord": "documentation-blocker-repair.json",
+    "strictQualification": "pending"
+  }
+}

@@ -1,0 +1,17 @@
+TAP version 13
+# {"games":7,"humanActions":123,"botActions":502,"tricks":120,"handSummaries":17,"gameSummaries":7,"robPrompts":3,"pauses":502}
+# Subtest: exact deal, bot, trick hold, summary and disposal boundaries for every table size
+ok 1 - exact deal, bot, trick hold, summary and disposal boundaries for every table size
+  ---
+  duration_ms: 115.719662
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.533502

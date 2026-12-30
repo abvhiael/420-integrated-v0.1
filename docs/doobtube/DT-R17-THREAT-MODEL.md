@@ -20,4 +20,5 @@ Baseline: DT-R16 formal closure `1d9e90a5918df0eebf9d93bfdcf2782eee616dde`. Doob
 
 The application uses a same-origin browser relay; native service endpoints are independently configured and pinned server-side. Provider, codec and scanner execution belongs to canonical Media, not a new DoobTube-owned implementation. Validate applicable dependencies only. Do not launch unrelated protocol, game, auth or infrastructure suites. Existing passing evidence must be reused when the covered source is unchanged. A static analysis result does not by itself certify a runtime boundary. No live target testing, raw credentials, or offensive reproduction is part of this milestone.
 
-Current status: implementation in progress; no DT-R17 closure or deployment asserted.
+Current status: repository remediations qualified; DT-R17 remains active. The detailed verified evidence and outstanding acceptance boundaries are recorded in DT-R17-PROGRESS.json and qualification/doobtube-dt-r17/RECEIPT.json. No deployment or full milestone closure asserted.
+

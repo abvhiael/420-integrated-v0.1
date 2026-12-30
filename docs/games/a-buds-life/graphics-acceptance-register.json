@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.08 closed; 252 additional expressive native combinations remain across six characters. Runtime binding remains outside art-only qualification."
+        "GFX-05.09 closed; 210 additional expressive native combinations remain across five characters. Runtime binding remains outside art-only qualification."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1623,12 +1623,55 @@
         {
           "id": "GFX-05.09",
           "title": "Fox Mulderp — 42 additional standard poses",
-          "status": "planned-ready",
+          "status": "closed",
           "predecessor": "GFX-05.08",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/reference/abl-contact-gfx-05-fox-mulderp-harvest-poses.png",
+            "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-09/inventory-and-corrective-disposition.json",
+            "qualification/abl-gfx05-09/final-native-qualification.json",
+            "qualification/abl-gfx05-09/final-anchor-calibration.json",
+            "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
+            "qualification/abl-gfx05-09/independent-readback.json",
+            "qualification/abl-gfx05-09/merge-and-closure.json"
+          ],
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json",
+          "qualifiedSourceCommit": "fb29a0fc1ebd2fc5e8f8b83e89f253dd7ef23580",
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 33,
+          "visualVariations": [
+            "Germination visible investigator cards show a green leaf rather than the neutral UFO icon; Taking Root visible cards are generic IDs. These are retained alternate badge art, not exact wardrobe identity matches.",
+            "Germination has distressed knees absent from the neutral; the generated older standing poses often place the single tear on the viewer-left rather than viewer-right. Garment wear treated as illustrated candidate variation.",
+            "Taking Root affectionate is a closed self-embrace, not the standard open-arm companion pose; static art variant only, no open-arm or paired-scene eligibility.",
+            "Flowering and Harvest seated sprite source reaches the original sheet edge; the existing source is retained with a transparent border, without invented missing pixels.",
+            "Neutral satchel and papers intentionally omitted from expressive candidates; no baked props. Minor ageing/ink/trim differences retained."
+          ],
+          "pullRequest": 1925,
+          "closedAt": "2026-12-30",
+          "mergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
+          "closureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.10",
+          "title": "Prairie Dawn — 42 additional standard poses",
+          "status": "planned-ready",
+          "predecessor": "GFX-05.09",
           "deliverableRefs": [],
           "evidenceRefs": [],
           "openIssues": [],
-          "predecessorClosureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
+          "predecessorClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
         }
       ]
     },
@@ -5506,7 +5549,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–08 closed; GFX-05.09 Fox Mulderp ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–09 closed; GFX-05.10 Prairie Dawn ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

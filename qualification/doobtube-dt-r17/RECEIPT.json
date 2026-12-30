@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r17-evidence-v1",
-  "status": "QUALIFICATION_IN_PROGRESS",
+  "status": "QUALIFIED_REMEDIATIONS_MILESTONE_OPEN",
   "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
   "artifacts": [
     {
@@ -98,9 +98,7 @@
       "path": "qualification/doobtube-dt-r17/dt-r17-18269383036.zip",
       "result": "PASS: 33 executed checks, including shared policy SQLite and PostgreSQL; subsequent PostgreSQL class setup collided due to interleaved classes.",
       "verification": "Original ZIP downloaded and SHA-256, CRC, exact source and Git blob matched."
-    }
-  ],
-  "pending_originals": [
+    },
     {
       "artifact_id": 18269531457,
       "run_id": 52820092334,
@@ -108,7 +106,9 @@
       "bytes": 105918,
       "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554",
       "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
-      "verification": "Original downloaded, SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+      "verification": "Downloaded original independently checked SHA-256, CRC, source and Git blob; archive transfer completed and repository blob/size verified.",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269531457.zip",
+      "result": "Original analysis evidence; see recorded scan dispositions."
     },
     {
       "artifact_id": 18270022510,
@@ -117,7 +117,31 @@
       "bytes": 72652,
       "sha256": "85fea6316c4b08f1d757f7d6e62e3d500c27ef786f4c9499ba6af68308d81322",
       "git_blob": "00c5fe798920666ef56010e18096277a7bcbb55e",
-      "verification": "Original downloaded; SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+      "verification": "Downloaded original independently checked SHA-256, CRC, source and Git blob; archive transfer completed and repository blob/size verified.",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270022510.zip",
+      "result": "Original analysis evidence; see recorded scan dispositions."
+    },
+    {
+      "artifact_id": 18270671228,
+      "run_id": 52822438069,
+      "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+      "bytes": 486,
+      "sha256": "8d0bf9b3ef998b50e3ada57fd4c641c7ee2e657303b61c3307a380e100250177",
+      "git_blob": "1fe5118f5cacf158d9ddc5ed337f4cc55b3eed02",
+      "result": "PASS: scoped Go vet",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270671228.zip",
+      "verification": "Downloaded original independently checked SHA-256, CRC, source and Git blob; archive transfer completed and repository blob/size verified."
+    },
+    {
+      "artifact_id": 18269349205,
+      "run_id": 52822438069,
+      "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+      "bytes": 447,
+      "sha256": "ea111eb17cee8754b9bd9304291a50ab67e63462a2319f76ef7b2e3bdf0b561b",
+      "git_blob": "c07fb3077600df27952444672251207bfc15b9b5",
+      "result": "PASS: two PostgreSQL checks",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269349205.zip",
+      "verification": "Downloaded original independently checked SHA-256, CRC, source and Git blob; archive transfer completed and repository blob/size verified."
     }
   ],
   "analysis": {
@@ -136,7 +160,7 @@
     "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
     "toolchain": "go1.26.12",
     "reachable_advisories": 0,
-    "go_vet": "incomplete test dependency closure",
+    "go_vet": "PASS",
     "python_static": {
       "medium_reviewed": 6,
       "low_reviewed": 4,
@@ -145,5 +169,16 @@
     },
     "media_defensive_tests_passed": 7,
     "corrective_run": 52822438069
-  }
+  },
+  "corrective": {
+    "run_id": 52822438069,
+    "postgresql": "PASS 2",
+    "go_vet": "PASS"
+  },
+  "archive_transfer": {
+    "run_id": 52823008151,
+    "status": "PASS",
+    "original_zip_count": 12
+  },
+  "latest_qualified_source": "01c42db2578ad582e9fca019a8d8d26e7922024e"
 }

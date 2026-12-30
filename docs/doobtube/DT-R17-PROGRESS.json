@@ -1,0 +1,26 @@
+{
+  "schema": "doobtube-dt-r17-progress-v1",
+  "status": "QUALIFIED_REMEDIATIONS_PENDING_INTEGRATION_MILESTONE_OPEN",
+  "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
+  "receipt": "qualification/doobtube-dt-r17/RECEIPT.json",
+  "original_zip_count": 12,
+  "qualification": {
+    "browser_owner_scenarios": "PASS Chromium Firefox WebKit; nine scenarios across retained runs",
+    "shared_application_and_relay_abuse": "PASS SQLite PostgreSQL and HTTP scoped relay; migration and restore",
+    "security_native_service": "PASS selected application security and native service cases",
+    "canonical_media": "PASS seven selected policy and isolation tests; DT-R09 actual codec/scanner and provider evidence retained",
+    "python_advisories": "PASS resolved runtime dependencies",
+    "javascript": "PASS scoped checks and regression",
+    "go": "PASS vet and module verification; Go 1.26.12 reachable advisory count zero",
+    "secret_scan": "PASS redacted application-scoped scan on initial source; subsequent changes reviewed",
+    "solidity": "No direct app-owned Solidity contracts; retain canonical dependency evidence, no unrelated contract execution",
+    "sbom": "Initial and patched CycloneDX app dependency inventory retained"
+  },
+  "remaining": [
+    "Complete explicit metadata/thumbnail content handling and browser output-encoding/CSRF acceptance traceability for all adopted surfaces.",
+    "Determine applicable actual webhook consumer and distributed replay persistence, if adopted; verifier regression alone is not deployment qualification.",
+    "Reconcile complete application-specific threat/acceptance register and verify any further actionable remediations.",
+    "Live owner endpoint, production egress and scanner configuration, runtime image SBOM and actual deployed toolchain remain release gates."
+  ],
+  "live_ready": false
+}

@@ -1,0 +1,7143 @@
+{
+  "milestone": "GFX-05.09",
+  "status": "accepted-native-art-only-review",
+  "sourceCommit": "fb29a0fc1ebd2fc5e8f8b83e89f253dd7ef23580",
+  "reviewSheet": {
+    "path": "qualification/abl-gfx05-09/abl-contact-gfx-05-fox-mulderp-all-poses.png",
+    "bytes": 6819262,
+    "sha256": "241fde59ddb74c2cbcbf7177e18b97d48787b9ad30cc6f4bd30e707d58b9fbfd",
+    "gitBlob": "f18d6607c53c1cf65900e2196e3dc706b789aeb9",
+    "dimensions": [
+      2975,
+      2588
+    ],
+    "cells": [
+      {
+        "stage": "germination",
+        "pose": "neutral",
+        "origin": [
+          199,
+          78
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "celebrating",
+        "origin": [
+          561,
+          78
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          336,
+          486
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "disappointed",
+        "origin": [
+          913,
+          78
+        ],
+        "dimensions": [
+          274,
+          402
+        ],
+        "sourceDimensions": [
+          330,
+          485
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "working",
+        "origin": [
+          1239,
+          78
+        ],
+        "dimensions": [
+          321,
+          402
+        ],
+        "sourceDimensions": [
+          388,
+          486
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          213
+        ],
+        "dimensions": [
+          330,
+          267
+        ],
+        "sourceDimensions": [
+          490,
+          396
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "surprised",
+        "origin": [
+          1951,
+          78
+        ],
+        "dimensions": [
+          297,
+          402
+        ],
+        "sourceDimensions": [
+          329,
+          446
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "contemplating",
+        "origin": [
+          2321,
+          78
+        ],
+        "dimensions": [
+          257,
+          402
+        ],
+        "sourceDimensions": [
+          285,
+          445
+        ]
+      },
+      {
+        "stage": "germination",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          151
+        ],
+        "dimensions": [
+          330,
+          329
+        ],
+        "sourceDimensions": [
+          447,
+          446
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "neutral",
+        "origin": [
+          199,
+          498
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "celebrating",
+        "origin": [
+          545,
+          498
+        ],
+        "dimensions": [
+          309,
+          402
+        ],
+        "sourceDimensions": [
+          332,
+          432
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "disappointed",
+        "origin": [
+          917,
+          498
+        ],
+        "dimensions": [
+          265,
+          402
+        ],
+        "sourceDimensions": [
+          281,
+          426
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "working",
+        "origin": [
+          1235,
+          539
+        ],
+        "dimensions": [
+          330,
+          361
+        ],
+        "sourceDimensions": [
+          390,
+          427
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          585
+        ],
+        "dimensions": [
+          330,
+          315
+        ],
+        "sourceDimensions": [
+          407,
+          388
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "surprised",
+        "origin": [
+          1972,
+          498
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          301,
+          472
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "contemplating",
+        "origin": [
+          2346,
+          498
+        ],
+        "dimensions": [
+          208,
+          402
+        ],
+        "sourceDimensions": [
+          253,
+          489
+        ]
+      },
+      {
+        "stage": "taking-root",
+        "pose": "affectionate",
+        "origin": [
+          2687,
+          498
+        ],
+        "dimensions": [
+          226,
+          402
+        ],
+        "sourceDimensions": [
+          271,
+          483
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "neutral",
+        "origin": [
+          199,
+          918
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "celebrating",
+        "origin": [
+          559,
+          918
+        ],
+        "dimensions": [
+          282,
+          402
+        ],
+        "sourceDimensions": [
+          340,
+          484
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "disappointed",
+        "origin": [
+          912,
+          918
+        ],
+        "dimensions": [
+          276,
+          402
+        ],
+        "sourceDimensions": [
+          332,
+          483
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "working",
+        "origin": [
+          1235,
+          926
+        ],
+        "dimensions": [
+          330,
+          394
+        ],
+        "sourceDimensions": [
+          406,
+          485
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1050
+        ],
+        "dimensions": [
+          330,
+          270
+        ],
+        "sourceDimensions": [
+          487,
+          399
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "surprised",
+        "origin": [
+          1948,
+          918
+        ],
+        "dimensions": [
+          304,
+          402
+        ],
+        "sourceDimensions": [
+          335,
+          443
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "contemplating",
+        "origin": [
+          2322,
+          918
+        ],
+        "dimensions": [
+          256,
+          402
+        ],
+        "sourceDimensions": [
+          282,
+          443
+        ]
+      },
+      {
+        "stage": "vegetative-growth",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          989
+        ],
+        "dimensions": [
+          330,
+          331
+        ],
+        "sourceDimensions": [
+          443,
+          444
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1338
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "celebrating",
+        "origin": [
+          568,
+          1338
+        ],
+        "dimensions": [
+          264,
+          402
+        ],
+        "sourceDimensions": [
+          342,
+          520
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "disappointed",
+        "origin": [
+          916,
+          1338
+        ],
+        "dimensions": [
+          268,
+          402
+        ],
+        "sourceDimensions": [
+          349,
+          524
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "working",
+        "origin": [
+          1246,
+          1338
+        ],
+        "dimensions": [
+          308,
+          402
+        ],
+        "sourceDimensions": [
+          396,
+          517
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1443
+        ],
+        "dimensions": [
+          330,
+          297
+        ],
+        "sourceDimensions": [
+          476,
+          428
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "surprised",
+        "origin": [
+          1969,
+          1338
+        ],
+        "dimensions": [
+          262,
+          402
+        ],
+        "sourceDimensions": [
+          335,
+          514
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "contemplating",
+        "origin": [
+          2327,
+          1338
+        ],
+        "dimensions": [
+          245,
+          402
+        ],
+        "sourceDimensions": [
+          313,
+          514
+        ]
+      },
+      {
+        "stage": "flowering",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          1385
+        ],
+        "dimensions": [
+          330,
+          355
+        ],
+        "sourceDimensions": [
+          469,
+          504
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "neutral",
+        "origin": [
+          199,
+          1758
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "celebrating",
+        "origin": [
+          570,
+          1758
+        ],
+        "dimensions": [
+          260,
+          402
+        ],
+        "sourceDimensions": [
+          346,
+          534
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "disappointed",
+        "origin": [
+          912,
+          1758
+        ],
+        "dimensions": [
+          276,
+          402
+        ],
+        "sourceDimensions": [
+          367,
+          535
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "working",
+        "origin": [
+          1246,
+          1758
+        ],
+        "dimensions": [
+          307,
+          402
+        ],
+        "sourceDimensions": [
+          408,
+          535
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          1858
+        ],
+        "dimensions": [
+          330,
+          302
+        ],
+        "sourceDimensions": [
+          484,
+          443
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "surprised",
+        "origin": [
+          1964,
+          1758
+        ],
+        "dimensions": [
+          271,
+          402
+        ],
+        "sourceDimensions": [
+          349,
+          518
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "contemplating",
+        "origin": [
+          2325,
+          1758
+        ],
+        "dimensions": [
+          250,
+          402
+        ],
+        "sourceDimensions": [
+          324,
+          522
+        ]
+      },
+      {
+        "stage": "ripening",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          1806
+        ],
+        "dimensions": [
+          330,
+          354
+        ],
+        "sourceDimensions": [
+          481,
+          516
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "neutral",
+        "origin": [
+          199,
+          2178
+        ],
+        "dimensions": [
+          301,
+          402
+        ],
+        "sourceDimensions": [
+          432,
+          576
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "celebrating",
+        "origin": [
+          567,
+          2178
+        ],
+        "dimensions": [
+          265,
+          402
+        ],
+        "sourceDimensions": [
+          351,
+          532
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "disappointed",
+        "origin": [
+          911,
+          2178
+        ],
+        "dimensions": [
+          278,
+          402
+        ],
+        "sourceDimensions": [
+          369,
+          534
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "working",
+        "origin": [
+          1245,
+          2178
+        ],
+        "dimensions": [
+          310,
+          402
+        ],
+        "sourceDimensions": [
+          412,
+          534
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "relaxing",
+        "origin": [
+          1585,
+          2279
+        ],
+        "dimensions": [
+          330,
+          301
+        ],
+        "sourceDimensions": [
+          485,
+          443
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "surprised",
+        "origin": [
+          1964,
+          2178
+        ],
+        "dimensions": [
+          271,
+          402
+        ],
+        "sourceDimensions": [
+          350,
+          520
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "contemplating",
+        "origin": [
+          2322,
+          2178
+        ],
+        "dimensions": [
+          255,
+          402
+        ],
+        "sourceDimensions": [
+          329,
+          519
+        ]
+      },
+      {
+        "stage": "harvest",
+        "pose": "affectionate",
+        "origin": [
+          2635,
+          2235
+        ],
+        "dimensions": [
+          330,
+          345
+        ],
+        "sourceDimensions": [
+          487,
+          509
+        ]
+      }
+    ],
+    "method": "48 exact-source PNGs rendered as review-only proportional LANCZOS proxies, source masters unscaled"
+  },
+  "reviewMethod": "Manual approximate facial, shoulder/hip, visible hand and boot/seat points selected on six native-geometry grid views. Bounds checked; no claim of independent anatomical or runtime attachment validation. Relative height 92; six canonical neutral references preserved.",
+  "counts": {
+    "expressive": 42,
+    "canonicalNeutralPreserved": 6,
+    "projectionExceptions": 33,
+    "withinThreshold": 9,
+    "ground": 36,
+    "seat": 6,
+    "depthSort": 42,
+    "handPoints": 79,
+    "outOfCanvasPoints": 0,
+    "acceptedProjectionExceptions": 33
+  },
+  "neutralRetained": [
+    {
+      "stage": "germination",
+      "gitBlob": "6910b972f6707ec75576d7b99de86d8ba030084c",
+      "scale": 0.0022009569,
+      "groundContact": [
+        196,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          207,
+          262
+        ],
+        [
+          253,
+          359
+        ]
+      ]
+    },
+    {
+      "stage": "taking-root",
+      "gitBlob": "81d0f950acc3987da9ad139ceca916685690f105",
+      "scale": 0.0022009569,
+      "groundContact": [
+        191.5,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          205,
+          262
+        ],
+        [
+          255,
+          358
+        ]
+      ]
+    },
+    {
+      "stage": "vegetative-growth",
+      "gitBlob": "06e2bc26d1a4a3b4a3a0cea30b1d5c08feb6b0c1",
+      "scale": 0.0022009569,
+      "groundContact": [
+        197.5,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          210,
+          263
+        ],
+        [
+          258,
+          363
+        ]
+      ]
+    },
+    {
+      "stage": "flowering",
+      "gitBlob": "bbd6a867617e25e0e51b82babb651d8685179499",
+      "scale": 0.0022009569,
+      "groundContact": [
+        201.5,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          214,
+          265
+        ],
+        [
+          260,
+          365
+        ]
+      ]
+    },
+    {
+      "stage": "ripening",
+      "gitBlob": "4e34f78b1a677a16cd0f617c7b4fa882753018f1",
+      "scale": 0.0022009569,
+      "groundContact": [
+        196.5,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          209,
+          267
+        ],
+        [
+          259,
+          365
+        ]
+      ]
+    },
+    {
+      "stage": "harvest",
+      "gitBlob": "48e9f38d0b6fcb5b78e835398b99778f171dc751",
+      "scale": 0.0022009569,
+      "groundContact": [
+        261,
+        552
+      ],
+      "relativeHeight": 92,
+      "torso": [
+        [
+          207,
+          271
+        ],
+        [
+          264,
+          367
+        ]
+      ]
+    }
+  ],
+  "records": [
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-celebrating.png",
+      "gitBlob": "d0155b9ba19365d4e0319789f71ac04513a5fdc2",
+      "sha256": "9bdacb26fd79d0379a10013b92d2b8045328a00e6d034095b9eb23e01b1b6c0d",
+      "dimensions": [
+        336,
+        486
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.002239729,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            181,
+            75
+          ],
+          [
+            232,
+            65
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            138,
+            170
+          ],
+          [
+            190,
+            281
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 51.971,
+          "neutralTorso": 107.355,
+          "poseTorso": 122.577
+        },
+        "ratios": [
+          1.01762,
+          0.87582
+        ],
+        "secondaryDeviation": 0.13934,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            201.5,
+            467
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              201.5,
+              467
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201.5,
+              467
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              138,
+              170
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              281
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              467
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              274,
+              465
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              78,
+              226
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              287,
+              60
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-disappointed.png",
+      "gitBlob": "f5a78b6afed0018e5e04f21bfaea9e3e774ab2f4",
+      "sha256": "db668d1c05e6d1659ce65a04ee4e6d7807237536787b1475f02f20cbad8243b9",
+      "dimensions": [
+        330,
+        485
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0016344369,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            227,
+            108
+          ],
+          [
+            271,
+            164
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            141,
+            157
+          ],
+          [
+            175,
+            289
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 71.218,
+          "neutralTorso": 107.355,
+          "poseTorso": 136.308
+        },
+        "ratios": [
+          0.7426,
+          0.78759
+        ],
+        "secondaryDeviation": 0.06057,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            182,
+            465
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              182,
+              465
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              182,
+              465
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              157
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              175,
+              289
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              124,
+              465
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              240,
+              462
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              164,
+              330
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              242,
+              326
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-working.png",
+      "gitBlob": "6782fa969da290d1570a1786b872be70d15a479d",
+      "sha256": "bffbee6bc795f556731c36bbb84663e8c12e6388b935c7adfab8879304c4111e",
+      "dimensions": [
+        388,
+        486
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0017767565,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            84
+          ],
+          [
+            293,
+            98
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            144,
+            164
+          ],
+          [
+            189,
+            287
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 65.513,
+          "neutralTorso": 107.355,
+          "poseTorso": 130.973
+        },
+        "ratios": [
+          0.80727,
+          0.81967
+        ],
+        "secondaryDeviation": 0.01536,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            190,
+            467
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              190,
+              467
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              467
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              144,
+              164
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              287
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125,
+              467
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              255,
+              465
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              218,
+              252
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              335,
+              234
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-relaxing.png",
+      "gitBlob": "798b505fe58414a29df72f7216f24f9793e7b672",
+      "sha256": "19c26e83c027a5d58000f83ebdd1d3bad3c7a564d62cdb619fdc80ddff50f806",
+      "dimensions": [
+        490,
+        396
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0017027853,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            214,
+            86
+          ],
+          [
+            282,
+            79
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            149,
+            169
+          ],
+          [
+            225,
+            302
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 68.359,
+          "neutralTorso": 107.355,
+          "poseTorso": 153.183
+        },
+        "ratios": [
+          0.77366,
+          0.70083
+        ],
+        "secondaryDeviation": 0.09414,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            231,
+            375
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              231,
+              375
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              231,
+              375
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              149,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              225,
+              302
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              430,
+              377
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              93,
+              355
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              355,
+              231
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-surprised.png",
+      "gitBlob": "35d52fe7f7bd560b0ec771af93122bb9a0343b9a",
+      "sha256": "f3e7cd1ed27c69ac4d2fdbcf24c205a73295ff731c9d5c7487ca066669228778",
+      "dimensions": [
+        329,
+        446
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0020042394,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            183,
+            69
+          ],
+          [
+            241,
+            66
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            131,
+            154
+          ],
+          [
+            176,
+            268
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 58.078,
+          "neutralTorso": 107.355,
+          "poseTorso": 122.56
+        },
+        "ratios": [
+          0.91062,
+          0.87593
+        ],
+        "secondaryDeviation": 0.03809,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            192.5,
+            430
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              192.5,
+              430
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              192.5,
+              430
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              131,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              176,
+              268
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              130,
+              430
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              255,
+              428
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              90,
+              154
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              276,
+              154
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-contemplating.png",
+      "gitBlob": "1244d979b906a902f0d87b215939981225a1a811",
+      "sha256": "4145160c217955e7dcd93ec38e795ffb7d651336e1e0d1f91b04ef2ddb4d5e09",
+      "dimensions": [
+        285,
+        445
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0017899419,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            151,
+            79
+          ],
+          [
+            216,
+            77
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            102,
+            151
+          ],
+          [
+            142,
+            255
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 65.031,
+          "neutralTorso": 107.355,
+          "poseTorso": 111.427
+        },
+        "ratios": [
+          0.81326,
+          0.96345
+        ],
+        "secondaryDeviation": 0.18468,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            165,
+            430
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              165,
+              430
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              165,
+              430
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              102,
+              151
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              255
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              111,
+              430
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              219,
+              428
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              189,
+              135
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-affectionate.png",
+      "gitBlob": "6ac85dcc96be1c24704eaefc3fa2787789647097",
+      "sha256": "b5bf49ee0274805760eb707950dbe10b5b5351a2721ab39be87910e0028c6570",
+      "dimensions": [
+        447,
+        446
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.001876464,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            196
+          ],
+          [
+            291,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            207,
+            67
+          ],
+          [
+            269,
+            65
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            262
+          ],
+          [
+            253,
+            359
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            151,
+            154
+          ],
+          [
+            214,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 52.887,
+          "poseFace": 62.032,
+          "neutralTorso": 107.355,
+          "poseTorso": 128.503
+        },
+        "ratios": [
+          0.85257,
+          0.83543
+        ],
+        "secondaryDeviation": 0.02011,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            216,
+            430
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216,
+              430
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              430
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              151,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              214,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              153,
+              430
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              279,
+              427
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              51,
+              178
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              387,
+              161
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-celebrating.png",
+      "gitBlob": "3d5c30710d4063a26bda34c26250774b51e5a333",
+      "sha256": "a0ae305844c0ec935f33956b0e431e9f1f7ddef8760a831f3a1e3e8b9640444b",
+      "dimensions": [
+        332,
+        432
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0031717288,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            182,
+            80
+          ],
+          [
+            219,
+            94
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            131,
+            143
+          ],
+          [
+            181,
+            252
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 39.56,
+          "neutralTorso": 108.24,
+          "poseTorso": 119.921
+        },
+        "ratios": [
+          1.44107,
+          0.9026
+        ],
+        "secondaryDeviation": 0.37366,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            188,
+            415
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              188,
+              415
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188,
+              415
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              131,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              181,
+              252
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              100,
+              415
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              276,
+              413
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              94,
+              35
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              280,
+              35
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-disappointed.png",
+      "gitBlob": "136bab494086e635e797c6d5c14491b31a11596e",
+      "sha256": "f6e33879d80d4b125192140dcf3295c19b94323b774428527a2af6a5894d198c",
+      "dimensions": [
+        281,
+        426
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0024990031,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            180,
+            95
+          ],
+          [
+            216,
+            130
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            112,
+            127
+          ],
+          [
+            140,
+            251
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 50.21,
+          "neutralTorso": 108.24,
+          "poseTorso": 127.122
+        },
+        "ratios": [
+          1.13542,
+          0.85147
+        ],
+        "secondaryDeviation": 0.25008,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            148,
+            410
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              148,
+              410
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              148,
+              410
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              112,
+              127
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              140,
+              251
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              115,
+              410
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              181,
+              407
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              112,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              179,
+              249
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-working.png",
+      "gitBlob": "468d34e843f71487982b64e9c86fe6e3d4a6d4ea",
+      "sha256": "4e95eb9a925de84d515fc12bc20ab0997c4df985231495111723022f5c5173c8",
+      "dimensions": [
+        390,
+        427
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0028800837,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            250,
+            112
+          ],
+          [
+            287,
+            135
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            169,
+            144
+          ],
+          [
+            186,
+            235
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 43.566,
+          "neutralTorso": 108.24,
+          "poseTorso": 92.574
+        },
+        "ratios": [
+          1.30856,
+          1.16923
+        ],
+        "secondaryDeviation": 0.10648,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            196.5,
+            411
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196.5,
+              411
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196.5,
+              411
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              169,
+              144
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              186,
+              235
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              111,
+              411
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              282,
+              408
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              202,
+              200
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              340,
+              144
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-relaxing.png",
+      "gitBlob": "5847855d97d67c88cd1417685f286b12d9f076a5",
+      "sha256": "437d4cc113117808ae11785fcf93c99e2c2f586beeaadf279afd7ed654d2caeb",
+      "dimensions": [
+        407,
+        388
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0031358664,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            174,
+            69
+          ],
+          [
+            214,
+            70
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            122,
+            143
+          ],
+          [
+            185,
+            257
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 40.012,
+          "neutralTorso": 108.24,
+          "poseTorso": 130.25
+        },
+        "ratios": [
+          1.42477,
+          0.83102
+        ],
+        "secondaryDeviation": 0.41673,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            180,
+            343
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              180,
+              343
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              180,
+              343
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              122,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              185,
+              257
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              295,
+              371
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              58,
+              314
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              354,
+              314
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-surprised.png",
+      "gitBlob": "84a2b89effa3c8da26840b38de86b66d08d69a52",
+      "sha256": "d1fd3c91ad55cc20db40d60bb64806e08a765277ae706dc0d0b4cb0af0dea1f3",
+      "dimensions": [
+        301,
+        472
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0033332531,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            136,
+            77
+          ],
+          [
+            172,
+            88
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            108,
+            145
+          ],
+          [
+            157,
+            255
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 37.643,
+          "neutralTorso": 108.24,
+          "poseTorso": 120.42
+        },
+        "ratios": [
+          1.51446,
+          0.89886
+        ],
+        "secondaryDeviation": 0.40648,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            157,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              157,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              157,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              108,
+              145
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              157,
+              255
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              85,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              229,
+              454
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              77,
+              194
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              254,
+              175
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-contemplating.png",
+      "gitBlob": "8f172139a3c83ca7491f071f6012c6ba750b8e38",
+      "sha256": "6638d0961a0ac86f8f7c354c9cd7042ba257996e5460851fd6df9eec2314515d",
+      "dimensions": [
+        253,
+        489
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0025866773,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            125,
+            80
+          ],
+          [
+            172,
+            68
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            100,
+            142
+          ],
+          [
+            132,
+            274
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 48.508,
+          "neutralTorso": 108.24,
+          "poseTorso": 135.823
+        },
+        "ratios": [
+          1.17525,
+          0.79692
+        ],
+        "secondaryDeviation": 0.32191,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            140,
+            474
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              140,
+              474
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              140,
+              474
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              100,
+              142
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              132,
+              274
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              90,
+              474
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              190,
+              472
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              146,
+              116
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              114,
+              210
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-affectionate.png",
+      "gitBlob": "8053711d1ec4db7d72cc795039db536954449718",
+      "sha256": "5979b6555e1bdc9aba2dff112a2be9658bf8ce1e635ab81c740d47a030e8195f",
+      "dimensions": [
+        271,
+        483
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0046696531,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            196
+          ],
+          [
+            297,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            109,
+            77
+          ],
+          [
+            128,
+            96
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            205,
+            262
+          ],
+          [
+            255,
+            358
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            93,
+            132
+          ],
+          [
+            126,
+            260
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 57.009,
+          "poseFace": 26.87,
+          "neutralTorso": 108.24,
+          "poseTorso": 132.185
+        },
+        "ratios": [
+          2.12165,
+          0.81885
+        ],
+        "secondaryDeviation": 0.61405,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            90,
+            466
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              90,
+              466
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              90,
+              466
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              93,
+              132
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              126,
+              260
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              65,
+              448
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              115,
+              466
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              96,
+              146
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              166,
+              140
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Self-embrace variant: hands rest against coat, not open companion anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-celebrating.png",
+      "gitBlob": "d9fca9e81972e74c8404dd1cf0fd588a22a4f943",
+      "sha256": "4238f64ca980109554c65ce6c6846e8f2a369d27935cb85cd985fdb820dcf836",
+      "dimensions": [
+        340,
+        484
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0024471681,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            181,
+            74
+          ],
+          [
+            237,
+            65
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            134,
+            167
+          ],
+          [
+            195,
+            281
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 56.719,
+          "neutralTorso": 110.923,
+          "poseTorso": 129.294
+        },
+        "ratios": [
+          1.11187,
+          0.85791
+        ],
+        "secondaryDeviation": 0.2284,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            202,
+            468
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              202,
+              468
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              202,
+              468
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              167
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              281
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              468
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              275,
+              465
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              81,
+              231
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              287,
+              64
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-disappointed.png",
+      "gitBlob": "d789208a072f75d1cc70501b052ac363c95f89e3",
+      "sha256": "e9dacb0fd2c5d76223b720637505b6a5ee7144ae2e56cf35511406c7f71341fb",
+      "dimensions": [
+        332,
+        483
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0019706283,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            226,
+            109
+          ],
+          [
+            270,
+            164
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            140,
+            158
+          ],
+          [
+            176,
+            287
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 70.434,
+          "neutralTorso": 110.923,
+          "poseTorso": 133.929
+        },
+        "ratios": [
+          0.89535,
+          0.82822
+        ],
+        "secondaryDeviation": 0.07497,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            182.5,
+            465
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              182.5,
+              465
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              182.5,
+              465
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              140,
+              158
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              176,
+              287
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              123,
+              465
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              242,
+              464
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              162,
+              331
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              242,
+              326
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-working.png",
+      "gitBlob": "ce3e22b3d0582fac4e36c780e51f75b0721b4633",
+      "sha256": "62855127a23c26a3efebf080d1a6315666cbb50f8edecf84a620d89dca5de35d",
+      "dimensions": [
+        406,
+        485
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0019869156,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            232,
+            83
+          ],
+          [
+            300,
+            99
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            146,
+            161
+          ],
+          [
+            190,
+            288
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 69.857,
+          "neutralTorso": 110.923,
+          "poseTorso": 134.406
+        },
+        "ratios": [
+          0.90275,
+          0.82529
+        ],
+        "secondaryDeviation": 0.08581,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            196,
+            468
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196,
+              468
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196,
+              468
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              146,
+              161
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              288
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              127,
+              468
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              265,
+              467
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              208,
+              255
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              347,
+              233
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-relaxing.png",
+      "gitBlob": "c89b4175ce79d9a004e29313405eab43ee784924",
+      "sha256": "19d2d85889594c6a79e7cbeded93d1eef1436436d2974619adad789f63b4e6d3",
+      "dimensions": [
+        487,
+        399
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0020063329,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            85
+          ],
+          [
+            284,
+            80
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            152,
+            169
+          ],
+          [
+            224,
+            310
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 69.181,
+          "neutralTorso": 110.923,
+          "poseTorso": 158.319
+        },
+        "ratios": [
+          0.91157,
+          0.70063
+        ],
+        "secondaryDeviation": 0.2314,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            235,
+            375
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              235,
+              375
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235,
+              375
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              152,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              224,
+              310
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              433,
+              381
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              95,
+              358
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              355,
+              230
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-surprised.png",
+      "gitBlob": "d152c98ce6dee5064634ce8105825827940a6b5c",
+      "sha256": "22b8d1b4963be4e82245700f9f552795ee52250a1afa9e53897b427d43a0bc2a",
+      "dimensions": [
+        335,
+        443
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0023916812,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            184,
+            68
+          ],
+          [
+            242,
+            66
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            132,
+            152
+          ],
+          [
+            178,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 58.034,
+          "neutralTorso": 110.923,
+          "poseTorso": 123.859
+        },
+        "ratios": [
+          1.08666,
+          0.89556
+        ],
+        "secondaryDeviation": 0.17585,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            193.5,
+            427
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193.5,
+              427
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193.5,
+              427
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              132,
+              152
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              178,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              427
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              258,
+              425
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              91,
+              153
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              278,
+              152
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-contemplating.png",
+      "gitBlob": "e8e5bc00330253045b9f2224972c44fbe1045c60",
+      "sha256": "187b0470490adbae35bf15202693b8976d65abd64c5b722a4b7f34136cccbc16",
+      "dimensions": [
+        282,
+        443
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0021676912,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            151,
+            79
+          ],
+          [
+            215,
+            77
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            102,
+            150
+          ],
+          [
+            143,
+            255
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 64.031,
+          "neutralTorso": 110.923,
+          "poseTorso": 112.721
+        },
+        "ratios": [
+          0.98489,
+          0.98405
+        ],
+        "secondaryDeviation": 0.00084,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            165.5,
+            428
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              165.5,
+              428
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              165.5,
+              428
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              102,
+              150
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              255
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              111,
+              428
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              220,
+              426
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              135
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-affectionate.png",
+      "gitBlob": "b726aac9934e07798258e52e8d4a7a3eb30b1cd0",
+      "sha256": "eb45e8a17de88de2cd4d878449eb60bb94df5cb57b469cd92cbaa069bacb82ae",
+      "dimensions": [
+        443,
+        444
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0022375451,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            239,
+            196
+          ],
+          [
+            300,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            207,
+            67
+          ],
+          [
+            269,
+            65
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            210,
+            263
+          ],
+          [
+            258,
+            363
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            151,
+            153
+          ],
+          [
+            214,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 63.063,
+          "poseFace": 62.032,
+          "neutralTorso": 110.923,
+          "poseTorso": 129.375
+        },
+        "ratios": [
+          1.01662,
+          0.85738
+        ],
+        "secondaryDeviation": 0.15664,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            216,
+            428
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216,
+              428
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              428
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              151,
+              153
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              214,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              153,
+              428
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              279,
+              426
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              50,
+              178
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              388,
+              160
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-celebrating.png",
+      "gitBlob": "b772624512697a37a82e5889f9881aa39d1a0787",
+      "sha256": "6e8546f89e617adb177dabbd4acea10b86e468b78d4973503ea32864ca788549",
+      "dimensions": [
+        342,
+        520
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0025408796,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            182,
+            78
+          ],
+          [
+            234,
+            68
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            130,
+            179
+          ],
+          [
+            190,
+            307
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 52.953,
+          "neutralTorso": 110.073,
+          "poseTorso": 141.365
+        },
+        "ratios": [
+          1.15444,
+          0.77864
+        ],
+        "secondaryDeviation": 0.32552,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            203,
+            505
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              203,
+              505
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203,
+              505
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              130,
+              179
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              307
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              136,
+              505
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270,
+              501
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              84,
+              222
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              286,
+              71
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-disappointed.png",
+      "gitBlob": "fb1d5554a904c288d16ca31b33e8688f3ba61279",
+      "sha256": "d1f7616abac5fa764192504fb732d5eaed0f646926090b7b30f45a00003dcd01",
+      "dimensions": [
+        349,
+        524
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0018933347,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            248,
+            112
+          ],
+          [
+            293,
+            167
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            154,
+            171
+          ],
+          [
+            184,
+            313
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 71.063,
+          "neutralTorso": 110.073,
+          "poseTorso": 145.134
+        },
+        "ratios": [
+          0.86023,
+          0.75842
+        ],
+        "secondaryDeviation": 0.11836,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            201.5,
+            510
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              201.5,
+              510
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201.5,
+              510
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              171
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              184,
+              313
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              140,
+              510
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              263,
+              506
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              171,
+              350
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              260,
+              350
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-working.png",
+      "gitBlob": "6c9b21ddf3414050ed137fbecc7013bc6367c575",
+      "sha256": "b883efac761905ee63c8701f2c2da1031bc957e32c68ae93999d9313641bd9d9",
+      "dimensions": [
+        396,
+        517
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0021418771,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            229,
+            88
+          ],
+          [
+            290,
+            103
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            139,
+            174
+          ],
+          [
+            195,
+            307
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 62.817,
+          "neutralTorso": 110.073,
+          "poseTorso": 144.309
+        },
+        "ratios": [
+          0.97316,
+          0.76276
+        ],
+        "secondaryDeviation": 0.2162,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            198,
+            503
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              198,
+              503
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198,
+              503
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              174
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              307
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137,
+              503
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              259,
+              501
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              194,
+              260
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              340,
+              238
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-relaxing.png",
+      "gitBlob": "7fec3405531d6c049f3d358d2bef731f24d937fa",
+      "sha256": "acf983121d36423ac1ce824f5d987891adf05d88664e940b339a6a49a5c03588",
+      "dimensions": [
+        476,
+        428
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0019784142,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            220,
+            83
+          ],
+          [
+            288,
+            82
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            152,
+            183
+          ],
+          [
+            229,
+            332
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 68.007,
+          "neutralTorso": 110.073,
+          "poseTorso": 167.72
+        },
+        "ratios": [
+          0.89889,
+          0.65629
+        ],
+        "secondaryDeviation": 0.26989,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            235,
+            404
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              235,
+              404
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235,
+              404
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              152,
+              183
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              229,
+              332
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              433,
+              410
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              96,
+              381
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              357,
+              245
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-surprised.png",
+      "gitBlob": "920ec3a8b53f61c6afa5110ad5042bc65c483562",
+      "sha256": "88cdac7644a55185b193d83f56b89c21b1376fb806db5c674eee9ed25843fd97",
+      "dimensions": [
+        335,
+        514
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0022421338,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            184,
+            74
+          ],
+          [
+            244,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            133,
+            176
+          ],
+          [
+            182,
+            304
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 60.008,
+          "neutralTorso": 110.073,
+          "poseTorso": 137.058
+        },
+        "ratios": [
+          1.01871,
+          0.80311
+        ],
+        "secondaryDeviation": 0.21164,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            195.5,
+            499
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              195.5,
+              499
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              195.5,
+              499
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              133,
+              176
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              182,
+              304
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              126,
+              499
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              265,
+              496
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              91,
+              174
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              280,
+              175
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-contemplating.png",
+      "gitBlob": "2713b0af9c601fee480bdfa8f1d4d00ca2a04984",
+      "sha256": "f08d8fa67f6fdfa6844a067727e3e02b5bc24b8360ba3cda31a34b27b195a572",
+      "dimensions": [
+        313,
+        514
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0021656059,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            166,
+            83
+          ],
+          [
+            228,
+            79
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            111,
+            170
+          ],
+          [
+            155,
+            292
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 62.129,
+          "neutralTorso": 110.073,
+          "poseTorso": 129.692
+        },
+        "ratios": [
+          0.98394,
+          0.84872
+        ],
+        "secondaryDeviation": 0.13742,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            184,
+            499
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              184,
+              499
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              184,
+              499
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              111,
+              170
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              155,
+              292
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125,
+              499
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              243,
+              496
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              210,
+              147
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "flowering",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-affectionate.png",
+      "gitBlob": "905baf2c5bf90ca1cc8e5b9516442ffb502a2b28",
+      "sha256": "aecfc7426f82e33bc303d285ea2ddce648396fab0d390fa72d00c053cf421800",
+      "dimensions": [
+        469,
+        504
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0018101182,
+      "scaleStatus": "accepted-art-only",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            195
+          ],
+          [
+            306,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            210,
+            74
+          ],
+          [
+            284,
+            67
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            214,
+            265
+          ],
+          [
+            260,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            153,
+            171
+          ],
+          [
+            225,
+            294
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.131,
+          "poseFace": 74.33,
+          "neutralTorso": 110.073,
+          "poseTorso": 142.524
+        },
+        "ratios": [
+          0.82242,
+          0.77231
+        ],
+        "secondaryDeviation": 0.06093,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            234.5,
+            488
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              234.5,
+              488
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234.5,
+              488
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              153,
+              171
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              225,
+              294
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              163,
+              488
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              306,
+              485
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              53,
+              187
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              415,
+              176
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Primary face and secondary torso projected scale agree within 10%; static art only."
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-celebrating.png",
+      "gitBlob": "cb433f24f800bd092e541ab312ab580219ffb94b",
+      "sha256": "c2779e55b45c9ee58665a63037ded3c68fc182137eaea528282781d0b643439c",
+      "dimensions": [
+        346,
+        534
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0026201389,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            186,
+            79
+          ],
+          [
+            242,
+            69
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            132,
+            181
+          ],
+          [
+            195,
+            308
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 56.886,
+          "neutralTorso": 110.018,
+          "poseTorso": 141.767
+        },
+        "ratios": [
+          1.19045,
+          0.77605
+        ],
+        "secondaryDeviation": 0.34811,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            211,
+            519
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              211,
+              519
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              211,
+              519
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              132,
+              181
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              195,
+              308
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              140,
+              519
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              282,
+              517
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              244
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              292,
+              70
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-disappointed.png",
+      "gitBlob": "17cd4571465591c3d17c84ba8efcc10f16a73248",
+      "sha256": "e81a6808af0fcf8747c7b8b31117f5587c407722b7d8ae8431e49a13b66c7b62",
+      "dimensions": [
+        367,
+        535
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0021204163,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            258,
+            119
+          ],
+          [
+            303,
+            173
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            159,
+            173
+          ],
+          [
+            198,
+            314
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 70.292,
+          "neutralTorso": 110.018,
+          "poseTorso": 146.294
+        },
+        "ratios": [
+          0.96341,
+          0.75203
+        ],
+        "secondaryDeviation": 0.2194,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            210,
+            521
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210,
+              521
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210,
+              521
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              173
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              198,
+              314
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              147,
+              521
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              273,
+              520
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              182,
+              356
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              271,
+              352
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-working.png",
+      "gitBlob": "818315e3b4dfb278e8a1941b2b49fe1b2b0df289",
+      "sha256": "88ff199c93de8e0081dd9b3f6eafd4aed59c40db0b2ad74a365b70b0e34f40a9",
+      "dimensions": [
+        408,
+        535
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0020279221,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            232,
+            94
+          ],
+          [
+            303,
+            113
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            145,
+            180
+          ],
+          [
+            194,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 73.498,
+          "neutralTorso": 110.018,
+          "poseTorso": 144.558
+        },
+        "ratios": [
+          0.92138,
+          0.76107
+        ],
+        "secondaryDeviation": 0.17399,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            210,
+            519
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210,
+              519
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210,
+              519
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              145,
+              180
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              316
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              143,
+              519
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              277,
+              517
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              205,
+              268
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              349,
+              245
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-relaxing.png",
+      "gitBlob": "7cc6550c808246c9fa0c93926f030be8d248f5c0",
+      "sha256": "8e0f073976f15580373738820ab9f6c44419263bc42054176fe8e1f1f0c52e2e",
+      "dimensions": [
+        484,
+        443
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.002069923,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            221,
+            87
+          ],
+          [
+            293,
+            88
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            160,
+            190
+          ],
+          [
+            236,
+            340
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 72.007,
+          "neutralTorso": 110.018,
+          "poseTorso": 168.155
+        },
+        "ratios": [
+          0.94047,
+          0.65427
+        ],
+        "secondaryDeviation": 0.30431,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            241,
+            416
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              241,
+              416
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              241,
+              416
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              190
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              236,
+              340
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              438,
+              425
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              104,
+              397
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              365,
+              247
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-surprised.png",
+      "gitBlob": "efcb1a75b13166358fc64777a53ae76fabf4ca9c",
+      "sha256": "69fdc3125637e2c457c7b9306a748241e72dec5d86a963b52fc3c8cea1223b6b",
+      "dimensions": [
+        349,
+        518
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.002401204,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            186,
+            74
+          ],
+          [
+            248,
+            77
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            132,
+            182
+          ],
+          [
+            184,
+            306
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 62.073,
+          "neutralTorso": 110.018,
+          "poseTorso": 134.462
+        },
+        "ratios": [
+          1.09098,
+          0.81821
+        ],
+        "secondaryDeviation": 0.25002,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            199.5,
+            503
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              199.5,
+              503
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              199.5,
+              503
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              132,
+              182
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              184,
+              306
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              130,
+              503
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              269,
+              500
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              92,
+              175
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              290,
+              177
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-contemplating.png",
+      "gitBlob": "2b739abf83d4c4b94d0ad7d37ac519d72c2695a4",
+      "sha256": "7dacbe5ce608c7f29b7172c7c47e3c9a9391751f68a2d33618655b49a56e5d56",
+      "dimensions": [
+        324,
+        522
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0025258885,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            173,
+            82
+          ],
+          [
+            232,
+            81
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            118,
+            174
+          ],
+          [
+            160,
+            300
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 59.008,
+          "neutralTorso": 110.018,
+          "poseTorso": 132.816
+        },
+        "ratios": [
+          1.14763,
+          0.82835
+        ],
+        "secondaryDeviation": 0.27821,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            192,
+            507
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              192,
+              507
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              192,
+              507
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              118,
+              174
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              300
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              131,
+              507
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253,
+              503
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              218,
+              150
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "ripening",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-affectionate.png",
+      "gitBlob": "2d2a507303bec9b704a8e278bc5450bd5a87874b",
+      "sha256": "9e43977ca2e073d905480b56b583c86c689bd9ef9b1bb470a35ec50a0328b167",
+      "dimensions": [
+        481,
+        516
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0019253355,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            242,
+            194
+          ],
+          [
+            307,
+            213
+          ]
+        ],
+        "poseFace": [
+          [
+            219,
+            75
+          ],
+          [
+            296,
+            67
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            209,
+            267
+          ],
+          [
+            259,
+            365
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            161,
+            177
+          ],
+          [
+            232,
+            301
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 67.72,
+          "poseFace": 77.414,
+          "neutralTorso": 110.018,
+          "poseTorso": 142.888
+        },
+        "ratios": [
+          0.87477,
+          0.76996
+        ],
+        "secondaryDeviation": 0.11982,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            244,
+            501
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              244,
+              501
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              244,
+              501
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              161,
+              177
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              232,
+              301
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              170,
+              501
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              318,
+              498
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              53,
+              190
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              427,
+              177
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-celebrating.png",
+      "gitBlob": "2915ddaa1c592b7e049c7d25b6e669e8119d1b47",
+      "sha256": "be0201f691e8c7c35f0a96be40c069a22af4a8d9af5d2223ac37e4adba4bfd0e",
+      "dimensions": [
+        351,
+        532
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0027338553,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            192,
+            84
+          ],
+          [
+            251,
+            74
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            132,
+            182
+          ],
+          [
+            197,
+            309
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 59.841,
+          "neutralTorso": 111.647,
+          "poseTorso": 142.667
+        },
+        "ratios": [
+          1.24212,
+          0.78257
+        ],
+        "secondaryDeviation": 0.36998,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            216,
+            518
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              216,
+              518
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              518
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              132,
+              182
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              197,
+              309
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              141,
+              518
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              291,
+              517
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              245
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              299,
+              77
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-disappointed.png",
+      "gitBlob": "3d5dc129bfd095d710e6b6ce69cb6d3a033e2e42",
+      "sha256": "9e9db1f49831c80f77ba1bd7ba067f92eb543918710a41095f1882d008491023",
+      "dimensions": [
+        369,
+        534
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0023530132,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            260,
+            120
+          ],
+          [
+            305,
+            173
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            159,
+            175
+          ],
+          [
+            198,
+            314
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 69.527,
+          "neutralTorso": 111.647,
+          "poseTorso": 144.368
+        },
+        "ratios": [
+          1.06909,
+          0.77335
+        ],
+        "secondaryDeviation": 0.27662,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            212.5,
+            520
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              212.5,
+              520
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212.5,
+              520
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              175
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              198,
+              314
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              150,
+              520
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              275,
+              519
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              183,
+              355
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              272,
+              352
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-working.png",
+      "gitBlob": "7288c16aed1df4c66c6cf8b0544450becce2ff4b",
+      "sha256": "8fa10a9eb99faae529b2cc75850521ad3e468ea88b84f09faebdc2f1ee749ac7",
+      "dimensions": [
+        412,
+        534
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0022544326,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            235,
+            99
+          ],
+          [
+            306,
+            114
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            146,
+            183
+          ],
+          [
+            198,
+            316
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 72.567,
+          "neutralTorso": 111.647,
+          "poseTorso": 142.804
+        },
+        "ratios": [
+          1.0243,
+          0.78182
+        ],
+        "secondaryDeviation": 0.23673,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            210.5,
+            519
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210.5,
+              519
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210.5,
+              519
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              146,
+              183
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              198,
+              316
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              143,
+              519
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              278,
+              518
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              208,
+              270
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              355,
+              245
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-relaxing.png",
+      "gitBlob": "1c98ca7c6924bef167e77f238f4b12b07ec43e65",
+      "sha256": "c10dd0c529f09cf4a5a5c57f918593cec191627ce4fd930063105335955e3c42",
+      "dimensions": [
+        485,
+        443
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0021811112,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            222,
+            87
+          ],
+          [
+            297,
+            88
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            160,
+            191
+          ],
+          [
+            237,
+            341
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 75.007,
+          "neutralTorso": 111.647,
+          "poseTorso": 168.609
+        },
+        "ratios": [
+          0.99098,
+          0.66216
+        ],
+        "secondaryDeviation": 0.33181,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            243,
+            416
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              243,
+              416
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              243,
+              416
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              191
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              237,
+              341
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              440,
+              425
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              105,
+              397
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              365,
+              247
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Ground-seated visual support and separate visible foot support; no furniture binding."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-surprised.png",
+      "gitBlob": "1cd6b8d3d8f7a95dd229bd0914983b20ed6dfe97",
+      "sha256": "e6b6024426ade5d32abb126edb5033a0aedacef171c9946dd7b161cadbbd9181",
+      "dimensions": [
+        350,
+        520
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0026815722,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            190,
+            76
+          ],
+          [
+            251,
+            77
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            134,
+            181
+          ],
+          [
+            187,
+            306
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 61.008,
+          "neutralTorso": 111.647,
+          "poseTorso": 135.772
+        },
+        "ratios": [
+          1.21837,
+          0.82231
+        ],
+        "secondaryDeviation": 0.32507,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            202,
+            505
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              202,
+              505
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              202,
+              505
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              181
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              187,
+              306
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              132,
+              505
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              272,
+              503
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              94,
+              176
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              291,
+              177
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-contemplating.png",
+      "gitBlob": "69d84b7958992932fbb711d7ce2ee0f3a938c4ab",
+      "sha256": "e4b8e6cb8187e112f8aaeb4ac214a8b4e4b2ee20b9637d0c4b4a2a0db33ea43f",
+      "dimensions": [
+        329,
+        519
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0027232295,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            175,
+            84
+          ],
+          [
+            235,
+            81
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            119,
+            174
+          ],
+          [
+            163,
+            300
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 60.075,
+          "neutralTorso": 111.647,
+          "poseTorso": 133.462
+        },
+        "ratios": [
+          1.23729,
+          0.83655
+        ],
+        "secondaryDeviation": 0.32389,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            194.5,
+            504
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              194.5,
+              504
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              194.5,
+              504
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              119,
+              174
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              163,
+              300
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              135,
+              504
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              254,
+              501
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              218,
+              150
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-affectionate.png",
+      "gitBlob": "88bbd4115b1d0e81e01f8d263431b4cee14566c3",
+      "sha256": "3060ac0aa26f261d7ee458e0e3c4bcf40d8e7afa8ff58d3a41791698d3860367",
+      "dimensions": [
+        487,
+        509
+      ],
+      "relativeHeight": 92,
+      "scalePerBuddyHeight": 0.0020864633,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "landmarks": {
+        "neutralFace": [
+          [
+            247,
+            190
+          ],
+          [
+            318,
+            212
+          ]
+        ],
+        "poseFace": [
+          [
+            221,
+            75
+          ],
+          [
+            299,
+            67
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            207,
+            271
+          ],
+          [
+            264,
+            367
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            163,
+            177
+          ],
+          [
+            235,
+            298
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 74.33,
+          "poseFace": 78.409,
+          "neutralTorso": 111.647,
+          "poseTorso": 140.801
+        },
+        "ratios": [
+          0.94798,
+          0.79294
+        ],
+        "secondaryDeviation": 0.16355,
+        "threshold": 0.1,
+        "precision": "Approximate manual visual native-grid projected landmark estimates, closed eyes and tilted heads included; not anatomical ground truth."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            245.5,
+            494
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              245.5,
+              494
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245.5,
+              494
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              163,
+              177
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              235,
+              298
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              171,
+              494
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              320,
+              491
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              54,
+              190
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              430,
+              177
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-09/final-anchor-calibration.json",
+        "note": "Approximate visible hand and boot contact proxies, not tested grip/scene anchors."
+      },
+      "disposition": "Art-only projected scale exception: tilted face/expression or body posture changes secondary projection; primary face scale retained provisionally for static layout."
+    }
+  ],
+  "limits": [
+    "Art-only approximate visual layout proxies. No physical anatomy, prop attachment, furniture, handedness or runtime approval.",
+    "Germination visible investigator cards show a green leaf rather than the neutral UFO icon; Taking Root visible cards are generic IDs. These are retained alternate badge art, not exact wardrobe identity matches.",
+    "Germination has distressed knees absent from the neutral; the generated older standing poses often place the single tear on the viewer-left rather than viewer-right. Garment wear treated as illustrated candidate variation.",
+    "Taking Root affectionate is a closed self-embrace, not the standard open-arm companion pose; static art variant only, no open-arm or paired-scene eligibility.",
+    "Flowering and Harvest seated sprite source reaches the original sheet edge; the existing source is retained with a transparent border, without invented missing pixels.",
+    "Neutral satchel and papers intentionally omitted from expressive candidates; no baked props. Minor ageing/ink/trim differences retained."
+  ]
+}

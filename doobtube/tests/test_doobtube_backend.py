@@ -125,8 +125,8 @@ class DoobTubeBackendTests(unittest.TestCase):
         self.assertIn("asset-1b", ids)
         self.assertNotIn("asset-1", ids)
         count = self.backend.rebuild_projection([
-            self.event(0, "r0", "", finalized=0, asset="rebuild-0"),
-            self.event(1, "r1", "r0", finalized=0, asset="rebuild-1"),
+            self.event(0, "h0", "", finalized=0),
+            self.event(1, "r1", "h0", finalized=0, asset="rebuild-1"),
         ])
         self.assertEqual(count, 2)
 
@@ -190,7 +190,7 @@ class DoobTubeBackendTests(unittest.TestCase):
 
     def test_migration_version_is_durable(self):
         row = self.backend.store.db.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
-        self.assertEqual(row["v"], "3")
+        self.assertEqual(row["v"], "4")
         tables = {r["name"] for r in self.backend.store.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         self.assertIn("media_sessions", tables)
 

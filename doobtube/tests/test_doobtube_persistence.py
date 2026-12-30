@@ -280,6 +280,6 @@ class PostgreSQLTests(Shared,unittest.TestCase):
         self.owner.db.execute("UPDATE meta SET v='99'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
-        finally:self.owner.db.execute("UPDATE meta SET v='3'")
+        finally:self.owner.db.execute("UPDATE meta SET v='4'")
 
 if __name__=="__main__":unittest.main()

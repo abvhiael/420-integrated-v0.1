@@ -1,0 +1,1629 @@
+{
+  "milestone": "GFX-05.06",
+  "status": "pass-native-file-integrity-and-master-assembly",
+  "source": "bf5cdebba522413aed38ed40867a9d517132eac9",
+  "records": [
+    {
+      "stage": "germination",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-celebrating.png",
+      "bytes": 254130,
+      "sha256": "3e3de867846f7f82a9f16be41f0523dda046c5219557ca562fdde7869d241fb4",
+      "gitBlob": "0bf89e7437ff48e5c6f81b071df16cefd2928293",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        61,
+        47,
+        371,
+        552
+      ],
+      "transparentPixels": 166572,
+      "opaquePixels": 63778,
+      "intermediatePixels": 18482,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "0bf89e7437ff48e5c6f81b071df16cefd2928293",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-disappointed.png",
+      "bytes": 232930,
+      "sha256": "acd6ad7230fe3fdb63ccb898183faf9b407e9beb464f255d074af13c014d129b",
+      "gitBlob": "8d15f60803ac97791f468e90529ca03162f1507b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        94,
+        51,
+        338,
+        552
+      ],
+      "transparentPixels": 173195,
+      "opaquePixels": 60480,
+      "intermediatePixels": 15157,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "8d15f60803ac97791f468e90529ca03162f1507b",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-working.png",
+      "bytes": 245864,
+      "sha256": "c6ad890b40aa903781f99f3ec6f715d93ef68d769c5fad9bd32caa68f7b19e70",
+      "gitBlob": "394cfb849a33510f1e1e751af002060a97b578c9",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        72,
+        52,
+        360,
+        552
+      ],
+      "transparentPixels": 170067,
+      "opaquePixels": 61577,
+      "intermediatePixels": 17188,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "394cfb849a33510f1e1e751af002060a97b578c9",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-relaxing.png",
+      "bytes": 222294,
+      "sha256": "026acfa8171b2bf123b947933960a9e451839fd963e8477f691a0cb8e5a90500",
+      "gitBlob": "c5358cf872f0b8101b7593ffcbf923b9337236d9",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        92,
+        47,
+        339,
+        552
+      ],
+      "transparentPixels": 176541,
+      "opaquePixels": 58665,
+      "intermediatePixels": 13626,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "c5358cf872f0b8101b7593ffcbf923b9337236d9",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-surprised.png",
+      "bytes": 248306,
+      "sha256": "2b20880cf186cd36049ae20fb3c211cdc4e82e73a0db5e19a7c9db50bf1d83e8",
+      "gitBlob": "a0dda4535e3b3e2d0e9d49670f75df32548da746",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        65,
+        50,
+        367,
+        552
+      ],
+      "transparentPixels": 169054,
+      "opaquePixels": 61343,
+      "intermediatePixels": 18435,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "a0dda4535e3b3e2d0e9d49670f75df32548da746",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-contemplating.png",
+      "bytes": 224604,
+      "sha256": "eeac57ade6b7b3ce9ada9f0db4cbc769b16df19ecdd2f0a771de9d7e9db64b94",
+      "gitBlob": "04be1f237ee995ec8140c9668253c9ccbac51fa5",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        91,
+        52,
+        341,
+        552
+      ],
+      "transparentPixels": 175972,
+      "opaquePixels": 57256,
+      "intermediatePixels": 15604,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "04be1f237ee995ec8140c9668253c9ccbac51fa5",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-affectionate.png",
+      "bytes": 245748,
+      "sha256": "3e6e93569d0a5f95e2a17bbde7f5be065a7c7d5fb05a361807f1d9785bac987e",
+      "gitBlob": "9616115f5267268a6b15b35cb3c26fd6de25b168",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        37,
+        50,
+        395,
+        552
+      ],
+      "transparentPixels": 169196,
+      "opaquePixels": 62394,
+      "intermediatePixels": 17242,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "9616115f5267268a6b15b35cb3c26fd6de25b168",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "germination",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-germination-neutral.png",
+      "bytes": 218005,
+      "sha256": "ed9abb164d13cd2f0126fc943bdad34d7ec078fb9913a2427d8935c48deca50e",
+      "gitBlob": "8a9031dec4232c368c3b69a2ac19eb86b8be4fc0",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        82,
+        134,
+        349,
+        552
+      ],
+      "transparentPixels": 178813,
+      "opaquePixels": 62799,
+      "intermediatePixels": 7220,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "8a9031dec4232c368c3b69a2ac19eb86b8be4fc0",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-celebrating.png",
+      "bytes": 267450,
+      "sha256": "9ffcf4188eb02df4dbebf6181f98c69031166e5c6de8085241945ba7ce622737",
+      "gitBlob": "9c1f5abb752131932718deac38b90ebb94e2462c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        54,
+        53,
+        377,
+        552
+      ],
+      "transparentPixels": 161336,
+      "opaquePixels": 70562,
+      "intermediatePixels": 16934,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "9c1f5abb752131932718deac38b90ebb94e2462c",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-disappointed.png",
+      "bytes": 248838,
+      "sha256": "5ff1a43a1408f14854a99a0db36ed1618de7805f36c8bb660f7296cc15214bc9",
+      "gitBlob": "0b4df023d422ea6bd1904f0ee399a987bf155f13",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        86,
+        53,
+        345,
+        552
+      ],
+      "transparentPixels": 167032,
+      "opaquePixels": 66602,
+      "intermediatePixels": 15198,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "0b4df023d422ea6bd1904f0ee399a987bf155f13",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-working.png",
+      "bytes": 271996,
+      "sha256": "b4679e6abde6dfd78ee476b42f970576d955cc97a5c74661a9ba8ab3ec2ffd26",
+      "gitBlob": "420132dd935d256ee66c23e61a0d9588aaa55f07",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        70,
+        57,
+        361,
+        552
+      ],
+      "transparentPixels": 161451,
+      "opaquePixels": 68530,
+      "intermediatePixels": 18851,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "420132dd935d256ee66c23e61a0d9588aaa55f07",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-relaxing.png",
+      "bytes": 244603,
+      "sha256": "abc8a662333e785ebd88de14ad98db603e958a76c2ae46f11a617c202df71e91",
+      "gitBlob": "d46332a6d45721bbf5e960f72246498b8918d5fe",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        83,
+        48,
+        348,
+        552
+      ],
+      "transparentPixels": 168247,
+      "opaquePixels": 67042,
+      "intermediatePixels": 13543,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "d46332a6d45721bbf5e960f72246498b8918d5fe",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-surprised.png",
+      "bytes": 262975,
+      "sha256": "bcf248c9af60e849d8ee575830dfc25054618905a8212b7d7cc47d99ba57ccae",
+      "gitBlob": "cacea4b362c38ef07739fe3e7ea2c1164d86d4f7",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        57,
+        50,
+        374,
+        552
+      ],
+      "transparentPixels": 163435,
+      "opaquePixels": 68203,
+      "intermediatePixels": 17194,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "cacea4b362c38ef07739fe3e7ea2c1164d86d4f7",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-contemplating.png",
+      "bytes": 241223,
+      "sha256": "d67da100c6c7ce8bd7239d0ac4725c0b28421b2eaaee443683e7270896c404b4",
+      "gitBlob": "a145a514eabdd00ba796db2c3157011671394db6",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        83,
+        50,
+        348,
+        552
+      ],
+      "transparentPixels": 169697,
+      "opaquePixels": 64119,
+      "intermediatePixels": 15016,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "a145a514eabdd00ba796db2c3157011671394db6",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-affectionate.png",
+      "bytes": 269349,
+      "sha256": "0ddbac549fd1abe9bb5afc5d0307e868250d28533fe85303fdcd52936c9e2a76",
+      "gitBlob": "6e18e98196443174d56278c0ff75a5e26f1fa003",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        30,
+        49,
+        402,
+        552
+      ],
+      "transparentPixels": 160356,
+      "opaquePixels": 72126,
+      "intermediatePixels": 16350,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "6e18e98196443174d56278c0ff75a5e26f1fa003",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "taking-root",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-neutral.png",
+      "bytes": 237773,
+      "sha256": "887038df73aa90ef437328b3c6209f7c4098e6d7b324972866dd216f5ebe6b47",
+      "gitBlob": "a4af31cb22940635e43a98258f456276ac447e04",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        72,
+        134,
+        359,
+        552
+      ],
+      "transparentPixels": 172157,
+      "opaquePixels": 69479,
+      "intermediatePixels": 7196,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "a4af31cb22940635e43a98258f456276ac447e04",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-celebrating.png",
+      "bytes": 298684,
+      "sha256": "ebab736901f113df068467872667db714c390b0b91a02feb15111079a23eda9d",
+      "gitBlob": "f60f54648617cbc3ed8bd54a635156a5ef9d6163",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        49,
+        52,
+        383,
+        552
+      ],
+      "transparentPixels": 152981,
+      "opaquePixels": 29818,
+      "intermediatePixels": 66033,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "f60f54648617cbc3ed8bd54a635156a5ef9d6163",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-disappointed.png",
+      "bytes": 284396,
+      "sha256": "37188ee30fec7e467a61d30a8641c4a250186c5e11da05dc6f9d78e0ebd41e9a",
+      "gitBlob": "6620fe9fe2321e793d8dde82389142ed411b3622",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        75,
+        50,
+        357,
+        552
+      ],
+      "transparentPixels": 157058,
+      "opaquePixels": 32950,
+      "intermediatePixels": 58824,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "6620fe9fe2321e793d8dde82389142ed411b3622",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-working.png",
+      "bytes": 308457,
+      "sha256": "4e716a7b797c1c082ac8293f5566074d7d726b7a1e707b3546e26cc891192f41",
+      "gitBlob": "aadd75fc082a34a0f5bc61866156c02baed89ffa",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        58,
+        49,
+        374,
+        552
+      ],
+      "transparentPixels": 151206,
+      "opaquePixels": 31115,
+      "intermediatePixels": 66511,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "aadd75fc082a34a0f5bc61866156c02baed89ffa",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-relaxing.png",
+      "bytes": 275395,
+      "sha256": "6b2eaf771f981cef8fd55e6fb132b6344554d1a73bd5121f5eac2cc4eb5988e0",
+      "gitBlob": "1cab893a51b8276484b2f8e2c19a830483ce6db4",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        73,
+        46,
+        358,
+        552
+      ],
+      "transparentPixels": 160343,
+      "opaquePixels": 30657,
+      "intermediatePixels": 57832,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "1cab893a51b8276484b2f8e2c19a830483ce6db4",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-surprised.png",
+      "bytes": 289102,
+      "sha256": "a390bd10625495c80749e48f9e5a754f7ade0af129c33fa5ace03c7ae1ea71d4",
+      "gitBlob": "b1398f299d0e85cd1f8f4c31b06bd6e5f2728dd8",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        51,
+        47,
+        380,
+        552
+      ],
+      "transparentPixels": 156983,
+      "opaquePixels": 28698,
+      "intermediatePixels": 63151,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "b1398f299d0e85cd1f8f4c31b06bd6e5f2728dd8",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-contemplating.png",
+      "bytes": 275338,
+      "sha256": "5c56ac3ec78adab1cc29d14fa161c678a36155d6fc63c90c0bddb502268aec21",
+      "gitBlob": "41d8c7c79b159020738d4aae8abc1391c0caa081",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        71,
+        45,
+        361,
+        552
+      ],
+      "transparentPixels": 160086,
+      "opaquePixels": 31951,
+      "intermediatePixels": 56795,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "41d8c7c79b159020738d4aae8abc1391c0caa081",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-affectionate.png",
+      "bytes": 301417,
+      "sha256": "450c364a1a5398f9e854bbb89fa62e3793b77b66763e148c3386d92b97c86325",
+      "gitBlob": "0d6518dd59c8746b6e09349d243e4143c135262f",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        21,
+        46,
+        410,
+        552
+      ],
+      "transparentPixels": 152126,
+      "opaquePixels": 31922,
+      "intermediatePixels": 64784,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "0d6518dd59c8746b6e09349d243e4143c135262f",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "vegetative-growth",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-neutral.png",
+      "bytes": 261959,
+      "sha256": "ce49e65840849b274248e8571033c23751529b58e659c930b5c17ece1bbcaf61",
+      "gitBlob": "43a210aad2a6c7fb08a364bdc4141308d1722394",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        67,
+        134,
+        365,
+        552
+      ],
+      "transparentPixels": 166290,
+      "opaquePixels": 74102,
+      "intermediatePixels": 8440,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "43a210aad2a6c7fb08a364bdc4141308d1722394",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-celebrating.png",
+      "bytes": 309995,
+      "sha256": "e9490ffa21d81585f7d82e6385d6fe59b0cc59301b2a9bd5ac1ec3dd594d7fbc",
+      "gitBlob": "e901875beef29be382d3817ace31a638cdd5b5a6",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        40,
+        50,
+        392,
+        552
+      ],
+      "transparentPixels": 147802,
+      "opaquePixels": 71945,
+      "intermediatePixels": 29085,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "e901875beef29be382d3817ace31a638cdd5b5a6",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-disappointed.png",
+      "bytes": 292322,
+      "sha256": "a4670692da3dd1d153c8bdc516cf62963b766f03769c4d48cba78ccb8f37cca9",
+      "gitBlob": "24a60ae82cafd86580561c37f66c18034872cfab",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        70,
+        52,
+        362,
+        552
+      ],
+      "transparentPixels": 153365,
+      "opaquePixels": 69275,
+      "intermediatePixels": 26192,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "24a60ae82cafd86580561c37f66c18034872cfab",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-working.png",
+      "bytes": 322937,
+      "sha256": "da1ba2f7db20f820242eac9c4d34152fd14e6fc126cdeb3ad1f9a2c3aaeb722e",
+      "gitBlob": "d7e363b0b64e2316086cc0bf4ce60c3a173cfa74",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        48,
+        51,
+        384,
+        552
+      ],
+      "transparentPixels": 144767,
+      "opaquePixels": 71284,
+      "intermediatePixels": 32781,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "d7e363b0b64e2316086cc0bf4ce60c3a173cfa74",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-relaxing.png",
+      "bytes": 294573,
+      "sha256": "a4de3c5f9c97ce4c3c5df52634ba02ea9569a1ff59d500d7f9b515e00c6fab39",
+      "gitBlob": "cc72fc7313e5d9ec75c5767d121228bb2bc5a8a1",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        63,
+        42,
+        369,
+        552
+      ],
+      "transparentPixels": 152270,
+      "opaquePixels": 70650,
+      "intermediatePixels": 25912,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "cc72fc7313e5d9ec75c5767d121228bb2bc5a8a1",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-surprised.png",
+      "bytes": 300563,
+      "sha256": "e78a52aa93e48c5805cf576a3bac8d9cc34927b89a6bdd0cfc6582caaa77bff0",
+      "gitBlob": "efe46aa83392f7cd6c5074562d9d0f4b44cd6d2b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        46,
+        46,
+        386,
+        552
+      ],
+      "transparentPixels": 151420,
+      "opaquePixels": 67640,
+      "intermediatePixels": 29772,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "efe46aa83392f7cd6c5074562d9d0f4b44cd6d2b",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-contemplating.png",
+      "bytes": 285764,
+      "sha256": "c0d3a0f8d0f52e853e42de9a2cd1b4cbb23a4fe27b3b3b029293d4608ea381ef",
+      "gitBlob": "4cda56aa336e03001c7e695421771ab44852969c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        65,
+        48,
+        367,
+        552
+      ],
+      "transparentPixels": 155775,
+      "opaquePixels": 67812,
+      "intermediatePixels": 25245,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "4cda56aa336e03001c7e695421771ab44852969c",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-affectionate.png",
+      "bytes": 308305,
+      "sha256": "0d466a953919f3d0b826feb34a92edf51a6d66d5d8114a5cf08a4ddce6476c7f",
+      "gitBlob": "eaadf5e8994fb0a68c4f29d592300df6f844b502",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        12,
+        48,
+        419,
+        552
+      ],
+      "transparentPixels": 148026,
+      "opaquePixels": 71417,
+      "intermediatePixels": 29389,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "eaadf5e8994fb0a68c4f29d592300df6f844b502",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "flowering",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-flowering-neutral.png",
+      "bytes": 260939,
+      "sha256": "1cda20533ac19c924bb52a61388f63f9f9a2de0e9d77dacd4a4835fcdc27c770",
+      "gitBlob": "70d226140acb38098ac18085bbcf2327c6184b6f",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        75,
+        134,
+        357,
+        552
+      ],
+      "transparentPixels": 167058,
+      "opaquePixels": 73778,
+      "intermediatePixels": 7996,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "70d226140acb38098ac18085bbcf2327c6184b6f",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-celebrating.png",
+      "bytes": 330664,
+      "sha256": "9286e6625560fbf8a01e2432083bf6b99a5e4fd3635d63e989503e7161eb4a7e",
+      "gitBlob": "08a72d24b6e9ac25357485f70f55f2968ce6eafa",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        39,
+        42,
+        393,
+        552
+      ],
+      "transparentPixels": 140016,
+      "opaquePixels": 100005,
+      "intermediatePixels": 8811,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "08a72d24b6e9ac25357485f70f55f2968ce6eafa",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-disappointed.png",
+      "bytes": 310418,
+      "sha256": "85a42404d2f1856415a9d9b33816706f9dd0d98ed8a030c0515eb8d441f74da6",
+      "gitBlob": "6caaa925e1240a224e5cc80651b84c8797f37abb",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        64,
+        42,
+        368,
+        552
+      ],
+      "transparentPixels": 146583,
+      "opaquePixels": 95933,
+      "intermediatePixels": 6316,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "6caaa925e1240a224e5cc80651b84c8797f37abb",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-working.png",
+      "bytes": 336008,
+      "sha256": "450d6f0bdebf37b8a8a0b0914b4870859e344dcddffd8ec34ed1f81c3c8d0046",
+      "gitBlob": "999ca4ff5dccddf93ddd8a4a9b8ebc9a89097aa7",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        45,
+        42,
+        387,
+        552
+      ],
+      "transparentPixels": 140059,
+      "opaquePixels": 99671,
+      "intermediatePixels": 9102,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "999ca4ff5dccddf93ddd8a4a9b8ebc9a89097aa7",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-relaxing.png",
+      "bytes": 309869,
+      "sha256": "cdc5e89a6531e28d0963c90779549c32db98e83fede565732e7a7c7e09713aa9",
+      "gitBlob": "c4d1c39cae9d70b46019dac7ab608a8151fe8aa5",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        54,
+        42,
+        377,
+        552
+      ],
+      "transparentPixels": 147236,
+      "opaquePixels": 94175,
+      "intermediatePixels": 7421,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "0c6d50fc655fc34ac4357fe1f125c9c32e89fdec",
+      "changed": true,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-surprised.png",
+      "bytes": 314238,
+      "sha256": "0168b6da7ca133f2ef68bf70137926ad7e5134e947e2150862f48bd81f02b9ec",
+      "gitBlob": "114183424739e236f46c6f957bd0dddcdd394b06",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        40,
+        42,
+        391,
+        552
+      ],
+      "transparentPixels": 146891,
+      "opaquePixels": 93144,
+      "intermediatePixels": 8797,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "114183424739e236f46c6f957bd0dddcdd394b06",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-contemplating.png",
+      "bytes": 306929,
+      "sha256": "b64ce14387aa2e65c48fc83994d1771e2de316393eaed41551c7dff52f95a5be",
+      "gitBlob": "ee15221492f8b14e73cb7c929d885aeaa7004026",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        61,
+        42,
+        370,
+        552
+      ],
+      "transparentPixels": 148523,
+      "opaquePixels": 92779,
+      "intermediatePixels": 7530,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "ee15221492f8b14e73cb7c929d885aeaa7004026",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-affectionate.png",
+      "bytes": 325309,
+      "sha256": "3b913e12879366ec226975d56531cae36be1a705622bc2188077af0bcf7fc168",
+      "gitBlob": "4266f9476339ad95b98f2e1ce6f0dc186608c181",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        12,
+        45,
+        420,
+        552
+      ],
+      "transparentPixels": 141326,
+      "opaquePixels": 100051,
+      "intermediatePixels": 7455,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "4266f9476339ad95b98f2e1ce6f0dc186608c181",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "ripening",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-ripening-neutral.png",
+      "bytes": 270971,
+      "sha256": "ab14b6ece46b761391b7f13f20b34de8bab678cbfb37f40fcf029d4bd4ae6ba6",
+      "gitBlob": "03a9c6a7f7feceae1dee92add8ff796a9a2a536c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        73,
+        134,
+        359,
+        552
+      ],
+      "transparentPixels": 164619,
+      "opaquePixels": 76292,
+      "intermediatePixels": 7921,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "03a9c6a7f7feceae1dee92add8ff796a9a2a536c",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "celebrating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-celebrating.png",
+      "bytes": 360551,
+      "sha256": "44b1d83ddefdd47b326669c7da57033fd9509d4f24e01d46e6368abc672d44f6",
+      "gitBlob": "984cf26b94ebe149e7bb7f60bc18a8d6e697232b",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        32,
+        42,
+        400,
+        552
+      ],
+      "transparentPixels": 133138,
+      "opaquePixels": 103795,
+      "intermediatePixels": 11899,
+      "masterCell": 0,
+      "masterCellOrigin": [
+        0,
+        0
+      ],
+      "previousGitBlob": "984cf26b94ebe149e7bb7f60bc18a8d6e697232b",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "disappointed",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-disappointed.png",
+      "bytes": 329350,
+      "sha256": "557795cb8fce88a2bb977b083f0148bf52395a3b05b4fa2fafe684edf4ae360a",
+      "gitBlob": "34b708b91300638254d918dd3e70a293844ed7c5",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        62,
+        42,
+        369,
+        552
+      ],
+      "transparentPixels": 142832,
+      "opaquePixels": 95212,
+      "intermediatePixels": 10788,
+      "masterCell": 1,
+      "masterCellOrigin": [
+        432,
+        0
+      ],
+      "previousGitBlob": "de7891466301d99856453ae509985b6c0c88fc06",
+      "changed": true,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "working",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-working.png",
+      "bytes": 366212,
+      "sha256": "ede302cb3203067a3fc399cd522d747fe4ea8e5fb36f0040a42e8dbb0ac2a91c",
+      "gitBlob": "b46c58bd9e232e94081465a080f31f51627ee76c",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        42,
+        42,
+        390,
+        552
+      ],
+      "transparentPixels": 132666,
+      "opaquePixels": 103181,
+      "intermediatePixels": 12985,
+      "masterCell": 2,
+      "masterCellOrigin": [
+        864,
+        0
+      ],
+      "previousGitBlob": "b46c58bd9e232e94081465a080f31f51627ee76c",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "relaxing",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-relaxing.png",
+      "bytes": 337991,
+      "sha256": "4a4cf6e87994a3b2f446027e03988138d351343524de8ede163b7e9ee1b6f1ab",
+      "gitBlob": "be7cdc4f474afc4558a174f622c84a2c69106fb6",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        51,
+        42,
+        381,
+        552
+      ],
+      "transparentPixels": 140355,
+      "opaquePixels": 98436,
+      "intermediatePixels": 10041,
+      "masterCell": 3,
+      "masterCellOrigin": [
+        1296,
+        0
+      ],
+      "previousGitBlob": "be7cdc4f474afc4558a174f622c84a2c69106fb6",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "surprised",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-surprised.png",
+      "bytes": 339741,
+      "sha256": "bcaf8ba5ebf9a8af4afa3f3dca22c547c6c3202197af19db1d840337922a3819",
+      "gitBlob": "2d56e411006ea8385635d58238dd60f352c61efc",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        35,
+        42,
+        396,
+        552
+      ],
+      "transparentPixels": 140663,
+      "opaquePixels": 96441,
+      "intermediatePixels": 11728,
+      "masterCell": 4,
+      "masterCellOrigin": [
+        0,
+        576
+      ],
+      "previousGitBlob": "2d56e411006ea8385635d58238dd60f352c61efc",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "contemplating",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-contemplating.png",
+      "bytes": 328814,
+      "sha256": "47f3f4f3efba9d40cbcb364c777ea5f93b2a2bd35854d96c80389b122bb03f6c",
+      "gitBlob": "c729b2e8eadae85ed43be0b2bdd971ecc2052909",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        55,
+        42,
+        377,
+        552
+      ],
+      "transparentPixels": 143488,
+      "opaquePixels": 94722,
+      "intermediatePixels": 10622,
+      "masterCell": 5,
+      "masterCellOrigin": [
+        432,
+        576
+      ],
+      "previousGitBlob": "c729b2e8eadae85ed43be0b2bdd971ecc2052909",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "affectionate",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-affectionate.png",
+      "bytes": 341914,
+      "sha256": "fa4d817c1133bd575d4d27293a7f3166ea67ae1594b7c753a47f5bbe5bacfba5",
+      "gitBlob": "99a7b8c16c72115fba9eae95b3a44ec195616c85",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        12,
+        54,
+        420,
+        552
+      ],
+      "transparentPixels": 139819,
+      "opaquePixels": 97520,
+      "intermediatePixels": 11493,
+      "masterCell": 6,
+      "masterCellOrigin": [
+        864,
+        576
+      ],
+      "previousGitBlob": "99a7b8c16c72115fba9eae95b3a44ec195616c85",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    },
+    {
+      "stage": "harvest",
+      "pose": "neutral",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/poses/abl-character-prickly-pete-harvest-neutral.png",
+      "bytes": 298577,
+      "sha256": "7d7ba114f19051dcac4a11034e706b3237d40954718e703d19b2b214a3ef4a8d",
+      "gitBlob": "40645c771e1b46c4d0b666db0d44cf63fa0be152",
+      "dimensions": [
+        432,
+        576
+      ],
+      "colourProfile": "embedded ICC sRGB",
+      "alphaBounds": [
+        65,
+        134,
+        367,
+        552
+      ],
+      "transparentPixels": 156788,
+      "opaquePixels": 83680,
+      "intermediatePixels": 8364,
+      "masterCell": 7,
+      "masterCellOrigin": [
+        1296,
+        576
+      ],
+      "previousGitBlob": "40645c771e1b46c4d0b666db0d44cf63fa0be152",
+      "changed": false,
+      "status": "pass-native-file-integrity"
+    }
+  ],
+  "masters": [
+    {
+      "stage": "germination",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-germination-poses.png",
+      "bytes": 1892359,
+      "sha256": "0ea73a02e08ffa8f7942d3c5026adfef8bc5bd26903ee3a2e858346d0caa7944",
+      "gitBlob": "962c06d736885ecdd5694bf1dc9dc4a6162fa3ac",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "0bf89e7437ff48e5c6f81b071df16cefd2928293",
+        "8d15f60803ac97791f468e90529ca03162f1507b",
+        "394cfb849a33510f1e1e751af002060a97b578c9",
+        "c5358cf872f0b8101b7593ffcbf923b9337236d9",
+        "a0dda4535e3b3e2d0e9d49670f75df32548da746",
+        "04be1f237ee995ec8140c9668253c9ccbac51fa5",
+        "9616115f5267268a6b15b35cb3c26fd6de25b168",
+        "8a9031dec4232c368c3b69a2ac19eb86b8be4fc0"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    },
+    {
+      "stage": "taking-root",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-taking-root-poses.png",
+      "bytes": 2045033,
+      "sha256": "35c8380da9118e59c1ce4b0a2440b198e0c80a3c7d89a7686070ed62b7c96be4",
+      "gitBlob": "29012501c90d862dd61b0c32085611fe69bee167",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "9c1f5abb752131932718deac38b90ebb94e2462c",
+        "0b4df023d422ea6bd1904f0ee399a987bf155f13",
+        "420132dd935d256ee66c23e61a0d9588aaa55f07",
+        "d46332a6d45721bbf5e960f72246498b8918d5fe",
+        "cacea4b362c38ef07739fe3e7ea2c1164d86d4f7",
+        "a145a514eabdd00ba796db2c3157011671394db6",
+        "6e18e98196443174d56278c0ff75a5e26f1fa003",
+        "a4af31cb22940635e43a98258f456276ac447e04"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    },
+    {
+      "stage": "vegetative-growth",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-vegetative-growth-poses.png",
+      "bytes": 2297241,
+      "sha256": "5a892f486347d1186f7442c91ec18fdb1e8e8ec493182d720fbe8784c5b4476c",
+      "gitBlob": "2e9d09ebaf58ba6acbb0d113fa7e4df3bd86e876",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "f60f54648617cbc3ed8bd54a635156a5ef9d6163",
+        "6620fe9fe2321e793d8dde82389142ed411b3622",
+        "aadd75fc082a34a0f5bc61866156c02baed89ffa",
+        "1cab893a51b8276484b2f8e2c19a830483ce6db4",
+        "b1398f299d0e85cd1f8f4c31b06bd6e5f2728dd8",
+        "41d8c7c79b159020738d4aae8abc1391c0caa081",
+        "0d6518dd59c8746b6e09349d243e4143c135262f",
+        "43a210aad2a6c7fb08a364bdc4141308d1722394"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    },
+    {
+      "stage": "flowering",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-flowering-poses.png",
+      "bytes": 2379046,
+      "sha256": "16372364e19fa62af7f33473961194551a101bda7231c52bd474ea6cb058617c",
+      "gitBlob": "8cf9765d2de37d6b088eda148c3b38c320b4b51b",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "e901875beef29be382d3817ace31a638cdd5b5a6",
+        "24a60ae82cafd86580561c37f66c18034872cfab",
+        "d7e363b0b64e2316086cc0bf4ce60c3a173cfa74",
+        "cc72fc7313e5d9ec75c5767d121228bb2bc5a8a1",
+        "efe46aa83392f7cd6c5074562d9d0f4b44cd6d2b",
+        "4cda56aa336e03001c7e695421771ab44852969c",
+        "eaadf5e8994fb0a68c4f29d592300df6f844b502",
+        "70d226140acb38098ac18085bbcf2327c6184b6f"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    },
+    {
+      "stage": "ripening",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-ripening-poses.png",
+      "bytes": 2505709,
+      "sha256": "aeeda29038e30c6238fe6c6086efa89a7ba2420ace1ae6bcba8476caed6fa0ec",
+      "gitBlob": "2a7fba30383b4347912438b5f860c3f796973985",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "08a72d24b6e9ac25357485f70f55f2968ce6eafa",
+        "6caaa925e1240a224e5cc80651b84c8797f37abb",
+        "999ca4ff5dccddf93ddd8a4a9b8ebc9a89097aa7",
+        "c4d1c39cae9d70b46019dac7ab608a8151fe8aa5",
+        "114183424739e236f46c6f957bd0dddcdd394b06",
+        "ee15221492f8b14e73cb7c929d885aeaa7004026",
+        "4266f9476339ad95b98f2e1ce6f0dc186608c181",
+        "03a9c6a7f7feceae1dee92add8ff796a9a2a536c"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    },
+    {
+      "stage": "harvest",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/prickly-pete/reference/abl-contact-gfx-05-prickly-pete-harvest-poses.png",
+      "bytes": 2704656,
+      "sha256": "64d952c819026f18ec154a29aacef37eb26fb9635384abaa2324725cc0c901de",
+      "gitBlob": "b25c1b2cbed33f163283eccaad56dd16b7dfc102",
+      "dimensions": [
+        1728,
+        1152
+      ],
+      "inputBlobs": [
+        "984cf26b94ebe149e7bb7f60bc18a8d6e697232b",
+        "34b708b91300638254d918dd3e70a293844ed7c5",
+        "b46c58bd9e232e94081465a080f31f51627ee76c",
+        "be7cdc4f474afc4558a174f622c84a2c69106fb6",
+        "2d56e411006ea8385635d58238dd60f352c61efc",
+        "c729b2e8eadae85ed43be0b2bdd971ecc2052909",
+        "99a7b8c16c72115fba9eae95b3a44ec195616c85",
+        "40645c771e1b46c4d0b666db0d44cf63fa0be152"
+      ],
+      "pixelExactCells": 8,
+      "classification": "source-only"
+    }
+  ],
+  "review": {
+    "path": "qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
+    "bytes": 1012399,
+    "sha256": "8d079279950c63399fdbca59ba4c512ba4c01a0b13ae1bb8f5041ef12c7f4023",
+    "gitBlob": "68ac7e6c38e638e84f27c6eeee902568e1948224",
+    "dimensions": [
+      1728,
+      1860
+    ],
+    "cells": 48,
+    "method": "Indexed-colour 256-colour derivative of the half-size labeled review, same dimensions; exact full-colour half-size and native review retained in permanent archive.",
+    "fullNativeReview": {
+      "name": "abl-contact-gfx-05-prickly-pete-all-poses-full.png",
+      "bytes": 11767433,
+      "sha256": "04f78e5169e2afc441fe805d32a493e36ed2bc6c06ac9c55bede744c451b8e38",
+      "gitBlob": "4f542991ce54ee00d6b58d7d996cd973790ca0ad",
+      "dimensions": [
+        3456,
+        3720
+      ]
+    },
+    "fullColourReview": {
+      "bytes": 3390842,
+      "sha256": "4807ae0f5d0ee2422e6e6029c4841325f30b2c7fb7d76f48f3cfb12516f1148c",
+      "gitBlob": "5125da06478790c5c109ce2a91c654f570945784",
+      "dimensions": [
+        1728,
+        1860
+      ]
+    }
+  },
+  "correctiveDisposition": {
+    "ripening-relaxing": "Stitched red knee patch composited from matching Harvest relaxing fabric; silhouette alpha preserved before isolated-speck cleanup.",
+    "harvest-disappointed": "Visible patch fabric underneath the overlapping hand recoloured; stitches and hand preserved.",
+    "alphaCleanup": "Only detached tiny components at distance greater than five pixels from principal sprite were removed; neutrals unchanged.",
+    "alphaRemovedPixels": {},
+    "remainingVisualLimitations": "Patch placement, lacing, clothing drape and partially obscured insignia are pose-dependent; no claim of pixel-identical garment geometry."
+  },
+  "limitations": [
+    "Native 432×576 candidate resolution; no artificial upscaling.",
+    "Static art-layout projections only; runtime grips, physical dimensions and publication not qualified."
+  ]
+}

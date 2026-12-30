@@ -89,7 +89,7 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
    "another":security.SessionClaims{SessionID:"another-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
   }
   moderator,reviewer:=dt08wallet(dt08word(991)),dt08wallet(dt08word(992))
-  for _,key:=range []string{"owner","other","another"}{sessions[key].Capabilities["media.report"]=true;sessions[key].Capabilities["media.appeal"]=true}
+  for _,key:=range []string{"owner","other","another"}{sessions[key].Capabilities["media.retire"]=true;sessions[key].Capabilities["media.report"]=true;sessions[key].Capabilities["media.appeal"]=true}
   for key,wallet:=range map[string]string{"moderator":moderator,"reviewer":reviewer,"unlisted-mod":dt08wallet(dt08word(993))}{sessions[key]=security.SessionClaims{SessionID:key,Actor:wallet,Wallet:wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.moderate":true,"media.report":true}}}
   allow,err:=security.NewModeratorAllowlist([]string{moderator,reviewer});if err!=nil{t.Fatal(err)}
   limiter,err:=security.NewRateLimiter(10,time.Minute);if err!=nil{t.Fatal(err)};mods,err:=security.NewModerationService(allow,limiter);if err!=nil{t.Fatal(err)}
@@ -207,6 +207,18 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   rights.rights[word(rec.Admission.RightID)]=old
   view(call("GET",path,"owner","",nil),"PUBLISHED")
   liveRecord,e:=u.load(sourceID);if e!=nil{t.Fatal(e)};retiring:=liveRecord;retiring.View.State="RETIRE_PENDING";if e=u.save(retiring);e!=nil{t.Fatal(e)};want(call("GET",private.Path,"owner","",nil),403);if e=u.save(liveRecord);e!=nil{t.Fatal(e)}
+  t.Run("DT14PlaybackWithdrawal",func(t *testing.T){
+   before,e:=u.load(sourceID);if e!=nil{t.Fatal(e)}
+   want(call("GET",path+"/export","other","",nil),403)
+   want(call("GET",path+"/export","owner","",nil),200)
+   want(call("POST",path+"/deletion","other","",api.DeletionCommand{Version:version}),403)
+   want(call("POST",path+"/deletion","owner","",api.DeletionCommand{Version:version}),200)
+   want(call("GET",private.Path,"owner","",nil),403)
+   want(call("GET",path+"/locator","owner","",nil),403)
+   want(call("GET","/v1/ecosystem-shares/"+asset,"","",nil),404)
+   w:=call("GET","/v1/publications","","",nil);want(w,200);if strings.Contains(w.Body.String(),asset){t.Fatal("deleted item listed")}
+   if e=u.save(before);e!=nil{t.Fatal(e)} // isolate subsequent pre-existing fixture
+  })
   version=view(change("withdraw","","",version,"owner"),"UNAVAILABLE").Version
   want(call("GET",private.Path,"owner","",nil),403)
   want(change("publish","PUBLIC","",version,"owner"),409)

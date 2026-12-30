@@ -29,6 +29,20 @@ const deletionGrace = 24*time.Hour
 // No request supplies a provider endpoint or retirement implementation.
 type PlacementRetirer interface{RetireMediaPlacement(context.Context,provider.RPCStorageReader,provider.MediaPlacement)(provider.MediaPlacementEvidence,error)}
 func(u *ScopedVideoUploads) ConfigurePlacementRetirer(r PlacementRetirer)error{if r==nil||u.placementRetirer!=nil{return invalid()};u.placementRetirer=r;return nil}
+// LocalRetirementRouter binds operator-selected commitments to their actual
+// owner-side provider Runtime. The Runtime checks canonical node identity,
+// release and exact shard metadata. Missing bindings fail closed.
+type LocalRetirementRouter struct{ placements map[string]*provider.Runtime }
+func NewLocalRetirementRouter(placements map[string]*provider.Runtime)(*LocalRetirementRouter,error){
+ if len(placements)==0||len(placements)>16384{return nil,invalid()}
+ r:=&LocalRetirementRouter{placements:map[string]*provider.Runtime{}}
+ for k,v:=range placements{if !scopedWord.MatchString(k)||v==nil{return nil,invalid()};r.placements[k]=v}
+ return r,nil
+}
+func(r *LocalRetirementRouter) RetireMediaPlacement(ctx context.Context,reader provider.RPCStorageReader,p provider.MediaPlacement)(provider.MediaPlacementEvidence,error){
+ if r==nil||r.placements[p.Object.CommitmentID]==nil{return provider.MediaPlacementEvidence{},unavailable()}
+ return r.placements[p.Object.CommitmentID].RetireMediaPlacement(ctx,reader,p)
+}
 func(u *ScopedVideoUploads) retirement()PlacementRetirer{if u.placementRetirer!=nil{return u.placementRetirer};if u.RetirementRuntime!=nil{return u.RetirementRuntime};return nil}
 // Preserve evidence while a report or appeal awaits adjudication. Explicit
 // legal holds are independent of the publication's delivery restriction.
@@ -70,7 +84,7 @@ func(v *VideoPublication) SetRetentionHold(ctx context.Context,id string,in api.
  if len(in.Reason)<1||len(in.Reason)>500||strings.TrimSpace(in.Reason)!=in.Reason{return zero,invalid()}
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=v.find(id);if e!=nil{return zero,e};d:=&r.Deletion
- if r.Wallet==w||d.OriginalRetired||d.DerivativesRetired||len(d.Holds)>=64||in.ExpectedRevision!=d.HoldRevision||in.Hold==d.Hold{return zero,conflict()}
+ if r.Wallet==w||d.LocalArtifactsRemoved||len(d.Holds)>=64||in.ExpectedRevision!=d.HoldRevision||in.Hold==d.Hold{return zero,conflict()}
  if !v.moderatorAllowed(ctx,w){return zero,denied()}
  d.HoldRevision++;d.Hold=in.Hold;d.UpdatedAt=v.now().UTC();d.Holds=append(d.Holds,retentionEvent{d.HoldRevision,in.Hold,w,in.Reason,d.UpdatedAt})
  if e=v.uploads.save(r);e!=nil{return zero,e};return deletionView(r,v.now()),nil
@@ -121,6 +135,8 @@ func(v *VideoPublication) reconcileDeletion(ctx context.Context,r *scopedRecord,
   d.OriginalRetired=true;d.UpdatedAt=now;if e=u.save(*r);e!=nil{return e}
  }
  if !d.DerivativesRetired{
+  // Never infer a different provider store is empty from an original-only runtime.
+  for _,j:=range jobs{if len(j.Placements)>0&&u.placementRetirer==nil{return nil}}
   for _,j:=range jobs{for _,p:=range j.Placements{if !strings.EqualFold(p.Placement.Consumer,r.Wallet){return unavailable()};if _,e=retirer.RetireMediaPlacement(ctx,u.Provider.Reader,p.Placement);e!=nil{return nil}}}
   d.DerivativesRetired=true;d.UpdatedAt=now;if e=u.save(*r);e!=nil{return e}
  }

@@ -181,7 +181,7 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
   subject,e:=g.account.Current(ctx,request);if e!=nil||subject!=s.subject{return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
  }
  g.mu.Lock();defer g.mu.Unlock();current,ok:=g.sessions[k];if !ok||current.id!=s.id||!g.now().Before(s.expires){return mediasecurity.SessionClaims{},mediasecurity.ErrSessionRequired}
- return mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"media.sign":true,"media.report":true,"media.appeal":true}},nil
+ return mediasecurity.SessionClaims{SessionID:s.id,Actor:s.wallet,Wallet:s.wallet,ChainID:uint64(g.chain),Network:g.network,ExpiresAt:s.expires,Capabilities:map[string]bool{"media.upload":true,"media.playback":true,"media.livestream":true,"media.notifications":true,"notifications.doobtube":true,"media.sign":true,"media.report":true,"media.appeal":true}},nil
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
 var dt10Publication=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}(/locator)?$")

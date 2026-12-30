@@ -94,7 +94,7 @@ func (u *ScopedVideoUploads) load(id string)(scopedRecord,error){
  f,e:=os.Open(path);if e!=nil{return r,unavailable()};defer f.Close()
  d:=json.NewDecoder(io.LimitReader(f,131073));d.DisallowUnknownFields()
  if e=d.Decode(&r);e!=nil||r.View.ID!=id||r.View.Offset>r.View.Size||r.View.Size!=r.Admission.Size||r.View.ChunkBytes!=api.UploadChunkBytes{return scopedRecord{},unavailable()}
- var extra any;if d.Decode(&extra)!=io.EOF||!validCaseJournal(r.Cases){return scopedRecord{},unavailable()}
+ var extra any;if d.Decode(&extra)!=io.EOF||!validCaseJournal(r.Cases)||!validDeletionRecord(r){return scopedRecord{},unavailable()}
  return r,nil
 }
 func validAdmission(a api.UploadAdmission)bool{
@@ -322,7 +322,8 @@ func(u *ScopedVideoUploads) Retire(ctx context.Context,id string)(api.UploadView
  unlock,e:=u.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=u.owned(ctx,id,"media.retire");if e!=nil{return zero,e}
  if u.publication!=nil{if e=u.publication.requestDeletion(ctx,&r,pubRevision(r));e!=nil{return zero,e};return r.View,nil}
- if r.Publication.Job!=([32]byte{})||r.Deletion.Hold{return zero,conflict()}
+ if !r.Deletion.RequestedAt.IsZero(){return zero,unavailable()}
+ if r.Publication.Job!=([32]byte{})||r.Deletion.Hold||caseRetentionHold(r.Cases){return zero,conflict()}
  if r.View.State=="RETIRED"{return r.View,nil}
  if r.View.State!="STORED"&&r.View.State!="RETIRE_PENDING"&&r.View.State!="ABANDONED"{return zero,conflict()}
  r.View.State="RETIRE_PENDING";if e=u.save(r);e!=nil{return zero,e}

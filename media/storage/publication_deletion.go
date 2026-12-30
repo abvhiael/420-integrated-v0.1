@@ -47,6 +47,17 @@ func(u *ScopedVideoUploads) retirement()PlacementRetirer{if u.placementRetirer!=
 // Preserve evidence while a report or appeal awaits adjudication. Explicit
 // legal holds are independent of the publication's delivery restriction.
 func caseRetentionHold(events []api.CaseEvent)bool{last:=map[string]string{};for _,e:=range events{last[e.CaseID]=e.Action};for _,a:=range last{if a=="REPORT"||a=="APPEAL"{return true}};return false}
+func validDeletionRecord(r scopedRecord)bool{
+ d:=r.Deletion
+ if len(d.Holds)>64||d.HoldRevision!=uint64(len(d.Holds)){return false}
+ held:=false
+ for i,e:=range d.Holds{if e.Revision!=uint64(i+1)||e.Hold==held||!scopedWallet.MatchString(e.Actor)||e.Actor==r.Wallet||e.At.IsZero()||len(e.Reason)<1||len(e.Reason)>500{return false};held=e.Hold}
+ if held!=d.Hold{return false}
+ if d.RequestedAt.IsZero(){return d.RequestVersion==0&&d.RetainUntil.IsZero()&&!d.OriginalRetired&&!d.DerivativesRetired&&!d.LocalArtifactsRemoved}
+ if d.RequestVersion==0||d.RequestVersion==^uint64(0)||!d.RetainUntil.Equal(d.RequestedAt.Add(deletionGrace))||d.UpdatedAt.Before(d.RequestedAt)||r.Publication.Published||!r.Publication.Withdrawn||pubRevision(r)!=d.RequestVersion+1{return false}
+ if d.DerivativesRetired&&!d.OriginalRetired||d.LocalArtifactsRemoved&&!d.DerivativesRetired{return false}
+ return r.View.State=="RETIRE_PENDING"&&!d.LocalArtifactsRemoved||r.View.State=="RETIRED"&&d.LocalArtifactsRemoved
+}
 func deletionView(r scopedRecord,now time.Time)api.DeletionView{
  d:=r.Deletion;state:="NOT_REQUESTED"
  hold:=d.Hold||caseRetentionHold(r.Cases)
@@ -77,7 +88,7 @@ func(v *VideoPublication) requestDeletion(ctx context.Context,r *scopedRecord,ve
 }
 // Moderator admission is independent of a user's deletion entitlement.
 // Every hold/release is revisioned, durable and reasoned. A hold never
-// republishes bytes. An active moderation restriction also blocks erasure.
+// republishes bytes. Unadjudicated moderation cases also block erasure.
 func(v *VideoPublication) SetRetentionHold(ctx context.Context,id string,in api.RetentionCommand)(api.DeletionView,error){
  var zero api.DeletionView
  w,e:=v.caseActor(ctx,"media.moderate");if e!=nil||!v.moderatorAllowed(ctx,w){return zero,denied()}
@@ -97,11 +108,18 @@ func(v *VideoPublication) deletionJobs(r scopedRecord)([]derivativeJournal,func(
  files,e:=os.ReadDir(p.root);if e!=nil||len(files)>16384{return nil,func(){},unavailable()}
  var jobs []derivativeJournal;var locks []func()
  release:=func(){for i:=len(locks)-1;i>=0;i--{locks[i]()}}
+ keys:=map[string]bool{}
  for _,f:=range files{
-  name:=f.Name();if !strings.HasPrefix(name,"job-")||!strings.HasSuffix(name,".json"){continue}
-  key:=strings.TrimSuffix(strings.TrimPrefix(name,"job-"),".json");if !scopedID.MatchString(key){release();return nil,func(){},unavailable()}
+  name:=f.Name();if !strings.HasPrefix(name,"job-"){continue}
+  ext:=filepath.Ext(name);if ext!=".json"&&ext!=".lock"{continue}
+  key:=strings.TrimSuffix(strings.TrimPrefix(name,"job-"),ext);if !scopedID.MatchString(key){release();return nil,func(){},unavailable()}
+  keys[key]=true
+ }
+ // A worker may hold its job lock before publishing a journal. Refuse
+ // erasure while such a job is active; a new job cannot read the tombstone.
+ for key:=range keys{
   id:=word(key);unlock,e:=p.lock(id);if e!=nil{release();return nil,func(){},unavailable()}
-  j,e:=p.load(id);if e!=nil{unlock();release();return nil,func(){},unavailable()}
+  j,e:=p.load(id);if errors.Is(e,os.ErrNotExist){unlock();continue};if e!=nil{unlock();release();return nil,func(){},unavailable()}
   if j.InputRef!=word(r.View.ID){unlock();continue}
   locks=append(locks,unlock)
   if !strings.EqualFold(j.Requester,r.Wallet)||j.Set.SourceSHA256!=r.Admission.Digest||(len(j.Placements)!=0&&len(j.Placements)!=3)||len(j.Set.Items)!=3{release();return nil,func(){},unavailable()}
@@ -157,7 +175,7 @@ func(v *VideoPublication) ExportPublication(ctx context.Context,id string)(api.P
  // paths, complaint text, third-party identity data or provider tokens.
  out:=api.PublicationExport{Schema:"420/media/publication-export/v1",ProvenanceStatus:"OWNER_RECORDED_CANONICAL_REFERENCES",ChainID:r.Chain,Network:r.Network,Publication:publication,Upload:r.View,Provenance:r.Admission,Derivatives:[]api.ExportDerivative{},Deletion:deletionView(r,v.now())}
  hexword:=func(b [32]byte)string{return "0x"+hex.EncodeToString(b[:])}
- for _,j:=range jobs{for _,p:=range j.Placements{out.Derivatives=append(out.Derivatives,api.ExportDerivative{JobID:hexword(j.JobID),Kind:p.Kind,SHA256:p.Placement.Object.ShardRoot,ObjectID:p.Placement.Object.ObjectID,ManifestID:p.Placement.Object.ManifestID,CommitmentID:p.Placement.Object.CommitmentID,RightsSubject:hexword(p.Rights.SubjectID),RightID:hexword(p.Rights.RightID),LicenseID:hexword(p.Rights.LicenseID),EvidenceSHA256:j.Set.EvidenceSHA256,ResultRef:hexword(j.OutputRef)})}}
+ for _,j:=range jobs{if len(j.Placements)==0{for _,item:=range j.Set.Items{out.Derivatives=append(out.Derivatives,api.ExportDerivative{JobID:hexword(j.JobID),Kind:item.Kind,SHA256:item.SHA256,EvidenceSHA256:j.Set.EvidenceSHA256})}};for _,p:=range j.Placements{out.Derivatives=append(out.Derivatives,api.ExportDerivative{JobID:hexword(j.JobID),Kind:p.Kind,SHA256:p.Placement.Object.ShardRoot,ObjectID:p.Placement.Object.ObjectID,ManifestID:p.Placement.Object.ManifestID,CommitmentID:p.Placement.Object.CommitmentID,RightsSubject:hexword(p.Rights.SubjectID),RightID:hexword(p.Rights.RightID),LicenseID:hexword(p.Rights.LicenseID),EvidenceSHA256:j.Set.EvidenceSHA256,ResultRef:hexword(j.OutputRef)})}}
  return out,nil
 }
 var _ api.PublicationDeletion=(*VideoPublication)(nil)

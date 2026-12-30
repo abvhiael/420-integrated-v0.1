@@ -62,10 +62,19 @@ func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source
  call("POST",path+"/hold","wallet-1",api.RetentionCommand{Reason:"unauthorized",ExpectedRevision:1},401)
  view("POST",path+"/hold","moderator",api.RetentionCommand{Hold:false,Reason:"release evidence",ExpectedRevision:1},200)
  // The source has canonical release; derivative agreements remain active.
+ // An active, not-yet-journaled worker must postpone erasure.
+ busy,e:=p.lock(dt08word(14002));if e!=nil{t.Fatal(e)}
+ if _,e=u.Reconcile(ctx,later);e==nil||original.Capacity().UsedBytes==0{busy();t.Fatal("active processing race",e)};busy()
  if _,e=u.Reconcile(ctx,later);e!=nil{t.Fatal(e)}
  pending,e:=u.load(upload);if e!=nil||!pending.Deletion.OriginalRetired||pending.Deletion.DerivativesRetired||pending.View.State!="RETIRE_PENDING"||original.Capacity().UsedBytes!=0{t.Fatal("partial state",pending,e)}
  for _,out:=range outputs{if stores[out.admission.CommitmentID].Capacity().UsedBytes==0{t.Fatal("derivative prematurely retired")}}
  if _,e=os.Stat(dir);e!=nil{t.Fatal(e)}
+ // Restart without publication composition must not invoke legacy original-only retirement.
+ u.publication=nil
+ if e=s.ConfigureScopedUploads(u);e!=nil{t.Fatal(e)}
+ call("POST","/v1/uploads/"+upload+"/retire","wallet-1",struct{}{},503)
+ if _,e=u.Reconcile(ctx,later);e!=nil{t.Fatal(e)}
+ preserved,e:=u.load(upload);if e!=nil||preserved.View.State!="RETIRE_PENDING"||preserved.Deletion.DerivativesRetired{t.Fatal("restart downgraded deletion",e)}
  // Reconstruct owner service and runtime journal after interrupted retirement.
  restored:=&VideoPublication{uploads:u,processing:&CanonicalDerivativeRuntime{uploads:u,root:root},now:func()time.Time{return later},moderator:mods};u.publication=restored
  if e=s.ConfigureVideoPublications(restored);e!=nil{t.Fatal(e)}
@@ -78,5 +87,6 @@ func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source
  if done.State!="RETIRED"||!done.OriginalRetired||!done.DerivativesRetired||!done.LocalArtifactsRemoved||!done.ImmutableRecordsRetained{t.Fatal(done)}
  call("GET",path+"/export","wallet-1",nil,200)
  call("GET",path+"/export","wallet-0",nil,403)
- if _,e=u.load(upload);e!=nil{t.Fatal("tombstone missing",e)}
+ final,e:=u.load(upload);if e!=nil{t.Fatal("tombstone missing",e)}
+ final.Deletion.OriginalRetired=false;if validDeletionRecord(final){t.Fatal("inconsistent retirement receipt accepted")}
 }

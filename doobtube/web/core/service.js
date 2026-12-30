@@ -17,7 +17,7 @@ async function json(response,label){
 }
 function idem(key){key=bounded(key,128);if(!key)throw Error('idempotency key required');return {'content-type':'application/json','Idempotency-Key':key};}
 class Client{
-  constructor(url,label,fetchImpl=globalThis.fetch,auth=null){this.base=baseURL(url,label);this.label=label;this.fetch=fetchImpl;this.auth=auth;if(auth&&new URL(this.base).origin!==globalThis.location?.origin)throw Error('Authenticated services must use same origin');}
+  constructor(url,label,fetchImpl=(...args)=>globalThis.fetch(...args),auth=null){this.base=baseURL(url,label);this.label=label;this.fetch=fetchImpl;this.auth=auth;if(auth&&new URL(this.base).origin!==globalThis.location?.origin)throw Error('Authenticated services must use same origin');}
   async req(path,options={}){const auth=this.auth,epoch=auth?.epoch;const privateCall=options.method&&options.method!=='GET'||path==='/v1/preferences'||path.startsWith('/v1/livestreams/')||path.startsWith('/v1/uploads/')||path.startsWith('/v1/publications/');const response=await json(await this.fetch(this.base+path,{...options,cache:'no-store',credentials:auth?'same-origin':'omit',redirect:'error',headers:{accept:'application/json',...(options.headers||{})}}),this.label);if(auth&&privateCall&&epoch!==auth.epoch)throw Error('Authority changed during request');return response;}
 }
 export class DoobTubeService extends Client{

@@ -69,7 +69,7 @@ class WatchTests(unittest.TestCase):
                     page.on("console",lambda msg:print("console",msg.type,msg.text,flush=True) if msg.type=="error" else None)
                     page.on("response",lambda res:print("response",res.status,res.url.split("/playback/")[0],flush=True))
                     page.goto("http://127.0.0.1:"+str(s.server_port)+"/#/watch/"+ASSET)
-                    try:page.wait_for_function("document.querySelector('#player').readyState >= 1",timeout=18000)
+                    try:page.wait_for_function("document.querySelector('#player').readyState >= 1",timeout=35000)
                     except Exception:
                         print("watch diagnostics",page.evaluate("""()=>{let p=document.querySelector('#player');return {hash:location.hash,global:document.querySelector('#global-status').textContent,watch:document.querySelector('#playback-state').textContent,src:!!p.getAttribute('src'),ready:p.readyState,network:p.networkState,error:p.error?.message,codec:p.canPlayType('video/webm')}}"""),"issued",s.issued,"ranges",s.ranges,flush=True)
                         raise

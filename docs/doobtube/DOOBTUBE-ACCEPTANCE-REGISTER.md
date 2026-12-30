@@ -82,3 +82,14 @@ Permanent integration receipt: `qualification/doobtube-dt-r06-merge-receipt.json
 ## DT-R07 repository qualification — 2026-12-29
 
 Final source `8b8d6b08a62f912e2b71081d1346020be6834111`. 80 distinct passing tests (52 Python, 15 Go top-level, 13 Node), owner executable build passed. Initial projection job aborted on frozen APIError traceback propagation; targeted corrective job passed 52/52; initial Media and frontend qualification retained, final owner-only qualification passed actual persisted Indexer/Media/Python HTTP and trusted import/private listener. Five original ZIPs independently SHA-256 and Git blob checked. Schema v4, ordered events, reorg reconstruction, finalized history protection, atomic rebuild job, PostgreSQL concurrency/restart, snapshot cursor expiry/scope and current owner withdrawal qualified. Historical owner producer and authentic history, live credential and ingress remain unprovisioned; no live readiness claim. Integration pending. See `qualification/doobtube-dt-r07/RECEIPT.json` and `DT-R07-ACCEPTANCE.json`.
+
+## DT-R07 final repository closure — 2026-12-29
+
+- Merge: `6b688c04cfdc2ad9c0b5824c5fae6306990f33e8`; prior main `3ecb0fe5040ff09fd1cc328c3042297197984d1b`; qualified parent `e103c603caf21e6bb3405811eb1986bdb36105d6`.
+- All 52 integration paths and five qualified subtree identities verified; 134 intervening paths across 19 commits preserved with zero overlap/dependency drift. Runtime DoobTube, Media API and Media node trees exactly match `8b8d6b08a62f912e2b71081d1346020be6834111`.
+- Five original ZIP blob identities match independent SHA-256 receipts; 22 archived files preserved. 80 distinct tests pass (52 Python, 15 Go top-level, 13 Node), and Media-node executable builds. Initial aborted Python job preserved; corrected by focused run. Initial Media and web passes retained; final owner-only job requalifies changed Go history and actual Go/Python path.
+- Non-force two-parent merge accepted and verified on main; no protection changes, no PR, no new integration qualification or merge-triggered workflow observed.
+- DT-R07 CLOSED at repository scope; DT-F05, DT-F06 and DT-F29 closed at repository scope. Actual trusted owner import, private history listener and in-process resolver composition are implemented and locally qualified. DT-F28 remains open: the live authoritative historical Media/Rights/Storage producer and authentic complete records, credential and ingress have not been provisioned; no fabricated history or live release claim. Existing bounds and fixture limitations remain recorded in the acceptance record.
+- Next active milestone: DT-R08 — Storage and uploads.
+
+Permanent integration receipt: `qualification/doobtube-dt-r07-merge-receipt.json`.

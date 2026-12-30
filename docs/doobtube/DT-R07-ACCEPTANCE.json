@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r07-acceptance-v1",
   "milestone": "DT-R07",
-  "status": "REPOSITORY_QUALIFIED_ARCHIVED_INTEGRATION_PENDING",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "baseline": "3669dc517fde3bd5442bb4584c368992bbc7dc79",
   "qualified_final": "8b8d6b08a62f912e2b71081d1346020be6834111",
   "tests": {
@@ -126,6 +126,11 @@
     "ready": false,
     "reason": "No canonical Media historical Rights/Storage/Media transition producer, authentic historical records, live owner credential or ingress is provisioned. Repository provides actual trusted import and private listener and in-process resolver composition, qualified with persisted canonical Indexer and owner fixtures; cannot synthesize historical rights or claim live production. File listener limited to 128 MiB, rebuild limited to 8192 blocks/100000 events, public membership snapshots bounded to 2000 assets/32 pages and not consensus snapshots. Larger datasets require owner-native stable cursor/generation migration. No push revocation guarantee; current state revalidated on requests."
   },
-  "integration_pending": true,
-  "next": "DT-R08 after formal integration"
+  "integration_pending": false,
+  "next": "DT-R08",
+  "integration": {
+    "merge": "6b688c04cfdc2ad9c0b5824c5fae6306990f33e8",
+    "receipt": "qualification/doobtube-dt-r07-merge-receipt.json",
+    "verified": true
+  }
 }

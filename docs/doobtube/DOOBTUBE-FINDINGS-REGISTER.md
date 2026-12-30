@@ -8,8 +8,8 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F02 | critical | Unresolved runtime endpoints and release source identity | DT-R19 | OPEN |
 | DT-F03 | critical | Browser account connection does not establish authenticated API mutations | DT-R04 | CLOSED — repository qualified and merged — confidential account binding, separate Wallet proof, actual protected API path |
 | DT-F04 | high | Readiness depends on static Media/Registry booleans; schema version mismatch | DT-R03 | CLOSED — native workflow readiness corrected, qualified and merged. Schema version 1 remains the public API schema, not SQLite migration version. |
-| DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | REPOSITORY QUALIFIED — ordered canonical event journal and transactional reconstruction; integration pending |
-| DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | REPOSITORY QUALIFIED — ordered canonical event journal and transactional reconstruction; integration pending |
+| DT-F05 | high | Same-block projection events can be silently dropped | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
+| DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
 | DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | CLOSED — repository qualified and merged — bounded SQLite transactions, dedicated PostgreSQL connection ownership, durable leased claims, recovery and dead letters |
 | DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | OPEN |
 | DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
@@ -33,4 +33,4 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F27 | high | External effect completion without durable owner reconciliation | DT-R06 | CLOSED — repository qualified and merged — fenced intent, stable owner key, bounded retry, ambiguous terminal reconciliation and verified fixture owner receipts |
 
 | DT-F28 | high | Canonical Media historical transition producer and live complete owner records not provisioned | DT-R07 / live release gate | OPEN — trusted owner importer, private listener and journal repository-qualified; authentic producer/data, ingress and credential provisioning required before live activation |
-| DT-F29 | high | Unstable public enumeration and withdrawn media retained across pages | DT-R07 | REPOSITORY QUALIFIED — persistent bounded membership snapshots, current Media revalidation and stale feed reset; integration pending |
+| DT-F29 | high | Unstable public enumeration and withdrawn media retained across pages | DT-R07 | CLOSED — repository qualified and merged — persistent bounded membership snapshots, current Media revalidation and stale feed reset |

@@ -17,8 +17,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R11 | Livestreaming | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R12 | Channels and subscriptions | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R13 | Rights and moderation | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R14 | Deletion, retention and export | NEXT — ACTIVE MILESTONE |
-| DT-R15 | Ecosystem interoperability | NOT STARTED |
+| DT-R14 | Deletion, retention and export | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R15 | Ecosystem interoperability | NEXT — ACTIVE MILESTONE |
 | DT-R16 | Website and browser qualification | NOT STARTED |
 | DT-R17 | Security and supply chain | NOT STARTED |
 | DT-R18 | Resilience and performance | NOT STARTED |
@@ -40,3 +40,7 @@ DT-R11 integrated at `dfd4fe13e97da533d4287843c3bdc34886a1c45f` and formally clo
 DT-R12 integrated at `995542ce3747fd098e242bf00bf1ecc8800f6b0c` and formally closed at repository scope. Media owner channel and authenticated private library, canonical Search relay with current visibility, Notifications-owned durable consent and in-app availability, persisted preferences, actual SmokeSignals typed share consumption and two Chromium browser flows qualified; seven original evidence archives verified. Live service admissions, endpoints, credentials, current canonical records and ingress remain release prerequisites; no push/email/device delivery claim. DT-R13 is active.
 
 DT-R13 integrated at `e8cb9fd56996fe5ca51329af26476439f60df50a` and formally closed at repository scope. Actual local canonical Rights ownership/provenance/licence/revocation, provider-backed report/review/appeal and publication enforcement, independent moderator admission, current Search/feed/playback visibility and corrected Chromium report/review qualified; five original ZIPs verified. Live owner/moderator/issuer/Search configuration, authentic Rights records and trusted age assurance remain release prerequisites. DT-R14 is active.
+
+DT-R14 integrated at `c0e2aaf2cc4a241acf40bc6ad447fe8b2d0b7e9a` and formally closed at repository scope. Authenticated durable deletion, immediate withdrawal and playback invalidation, private metadata/provenance export, retention holds, actual local provider retirement of original and three derivative placements, restart/replay and worker fencing, and browser controls qualified. Four original ZIPs archived and verified. Live owner scheduler and exact provider/canonical release composition, independent retention of unknown crash artifacts and backups remain release prerequisites. No live deletion or deployment claim. DT-R15 is active.
+
+DT-R14 supplemental owner lifecycle: `storage.RunVideoPublicationOwner` binds secure publication and scoped-upload ingress to the trusted retirement scheduler and common cancellation lifetime. Actual provider-backed startup/restart retirement passed run `52789068736` at `dab52764dbdf3ca6b52aaac1342010a70f94714d`; fifth original ZIP independently verified and archived in `qualification/doobtube-dt-r14/OWNER-LIFECYCLE-RECEIPT.json`. Existing DT-R14 closure remains valid; live provider bindings and ingress activation remain deployment gates. DT-R15 remains active.

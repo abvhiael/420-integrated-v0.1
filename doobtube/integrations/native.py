@@ -100,7 +100,7 @@ class MediaClient:
         value=self._call(method,"/v1/"+path,payload=payload,session=session,key=key)
         asset=path.split("/")[1]
         if path.endswith("/locator"):
-            pattern=r"/v1/playback/"+asset+r"/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}"
+            pattern=r"/v1/playback/"+asset+r"/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}"
             if not re.fullmatch(pattern,str(value.get("path",""))) or type(value.get("version")) is not int or value.get("mime_type") not in ("video/mp4","video/webm"):raise NativeError("PLAYBACK_LOCATOR_MISMATCH",502)
             try:
                 expires=datetime.fromisoformat(value["expires_at"].replace("Z","+00:00"))

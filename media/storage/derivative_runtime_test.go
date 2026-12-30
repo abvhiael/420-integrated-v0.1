@@ -4,6 +4,12 @@ package storage
 
 import (
  "context"
+ "bytes"
+ "crypto/sha256"
+ "encoding/json"
+ "net/http/httptest"
+ "strings"
+ "github.com/420integrated/420-integrated/media/api"
  "encoding/hex"
  "errors"
  "os"
@@ -71,6 +77,91 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
  rid:=plans[1].Rights.RightID;old:=rights.rights[rid];revoked:=old;revoked.Effective=false;rights.rights[rid]=revoked
  if _,err=rt.CommitConfirmed(ctx,chain.job.ID,plans);err==nil||chain.submitted!=([32]byte{}){t.Fatal("revoked rights submitted")}
  rights.rights[rid]=old
+ t.Run("DT10Publication",func(t *testing.T){
+  // Start with a real stored source and an actual processed derivative set.
+  // Canonical chain and Rights records are controlled qualification fixtures.
+  rec,err:=u.load(sourceID);if err!=nil{t.Fatal(err)}
+  asset:=rec.View.AssetID
+  now:=time.Now().UTC()
+  sessions:=dt08Sessions{
+   "owner":security.SessionClaims{SessionID:"owner-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
+   "other":security.SessionClaims{SessionID:"other-session",Actor:dt08wallet(dt08word(999)),Wallet:dt08wallet(dt08word(999)),ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
+   "another":security.SessionClaims{SessionID:"another-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
+  }
+  server:=&api.Server{Security:&api.SecurityConfig{Sessions:sessions,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network}}
+  pub,err:=ConfigureVideoPublication(server,u,rt,dt08word(877));if err!=nil{t.Fatal(err)}
+  pub.now=func()time.Time{return now}
+  path:="/v1/publications/"+asset
+  call:=func(method,path,token,rg string,body any)*httptest.ResponseRecorder{
+   var data []byte;if body!=nil{data,_=json.Marshal(body)}
+   req:=httptest.NewRequest(method,path,bytes.NewReader(data))
+   if token!=""{req.Header.Set("Authorization","Bearer "+token)}
+   if rg!=""{req.Header.Set("Range",rg)}
+   w:=httptest.NewRecorder();server.Handler().ServeHTTP(w,req);return w
+  }
+  view:=func(w *httptest.ResponseRecorder,status string)api.PublicationView{
+   t.Helper();var result api.Envelope[api.PublicationView]
+   if w.Code!=200||json.Unmarshal(w.Body.Bytes(),&result)!=nil||result.Data.Status!=status{t.Fatalf("publication state %s: %d %s",status,w.Code,w.Body.String())};return result.Data
+  }
+  want:=func(w *httptest.ResponseRecorder,status int){t.Helper();if w.Code!=status{t.Fatalf("status %d want %d: %s",w.Code,status,w.Body.String())}}
+  issue:=func(token string)api.PlaybackGrant{
+   t.Helper();w:=call("GET",path+"/locator",token,"",nil);want(w,200)
+   var grant api.Envelope[api.PlaybackGrant];if json.Unmarshal(w.Body.Bytes(),&grant)!=nil||grant.Data.Path==""{t.Fatal("missing grant")};return grant.Data
+  }
+  change:=func(action,visibility,job string,version uint64,token string)*httptest.ResponseRecorder{
+   return call("POST",path,token,"",api.PublicationChange{Action:action,Visibility:visibility,JobID:job,Version:version})
+  }
+  view(call("GET",path,"owner","",nil),"PROCESSING")
+  want(call("GET",path,"","",nil),404)
+  want(change("publish","PUBLIC","",1,"owner"),409)
+  want(change("attach","",dt08hex(chain.job.ID),1,"other"),403)
+  version:=view(change("attach","",dt08hex(chain.job.ID),1,"owner"),"PROCESSING").Version
+  want(change("publish","PUBLIC","",version,"owner"),409)
+  chain.loseAck=true
+  if _,err:=restored.CommitConfirmed(ctx,chain.job.ID,plans);!errors.Is(err,ErrResultPending){t.Fatal("unconfirmed result",err)}
+  view(call("GET",path,"owner","",nil),"PROCESSING")
+  chain.finalized=true;chain.job.Status=medianode.JobResultCommitted
+  view(call("GET",path,"owner","",nil),"READY")
+  version=view(change("publish","PUBLIC","",version,"owner"),"PUBLISHED").Version
+  public:=issue("")
+  w:=call("GET",public.Path,"","bytes=1-15",nil);want(w,206)
+  if w.Body.Len()!=15||w.Header().Get("Content-Range")!="bytes 1-15/"+strconv.FormatUint(rec.View.Size,10)||!strings.Contains(w.Header().Get("Cache-Control"),"no-store"){t.Fatal("range/cache contract",w.Header())}
+  full:=call("GET",public.Path,"","",nil);want(full,200)
+  sum:=sha256.Sum256(full.Body.Bytes());if uint64(full.Body.Len())!=rec.View.Size||hex.EncodeToString(sum[:])!=rec.Admission.Digest{t.Fatal("source mismatch")}
+  want(call("HEAD",public.Path,"","",nil),200)
+  want(call("GET",public.Path,"","bytes=0-1,3-5",nil),416)
+  want(call("GET",public.Path,"","bytes=999999999-",nil),416)
+  version=view(change("visibility","UNLISTED","",version,"owner"),"PUBLISHED").Version
+  want(call("GET",public.Path,"","",nil),403)
+  unlisted:=issue("");want(call("GET",unlisted.Path,"","bytes=-10",nil),206)
+  version=view(change("visibility","PRIVATE","",version,"owner"),"PUBLISHED").Version
+  want(call("GET",unlisted.Path,"","",nil),403)
+  want(call("GET",path,"other","",nil),404)
+  want(call("GET",path+"/locator","other","",nil),403)
+  private:=issue("owner")
+  want(call("GET",private.Path,"","",nil),403)
+  want(call("GET",private.Path,"other","",nil),403)
+  want(call("GET",private.Path,"another","",nil),403)
+  want(call("GET",private.Path,"owner","bytes=0-10",nil),206)
+  now=now.Add(3*time.Minute);want(call("GET",private.Path,"owner","",nil),403)
+  private=issue("owner")
+  old:=rights.rights[word(rec.Admission.RightID)];revoked:=old;revoked.Effective=false;rights.rights[word(rec.Admission.RightID)]=revoked
+  want(call("GET",private.Path,"owner","",nil),403)
+  view(call("GET",path,"owner","",nil),"UNAVAILABLE")
+  rights.rights[word(rec.Admission.RightID)]=old
+  view(call("GET",path,"owner","",nil),"PUBLISHED")
+  version=view(change("withdraw","","",version,"owner"),"UNAVAILABLE").Version
+  want(call("GET",private.Path,"owner","",nil),403)
+  want(change("publish","PUBLIC","",version,"owner"),409)
+  // Reset only the fixture's new publication record; historical DT09 test
+  // below still exercises the same completed journal and custody replay.
+  rec.Publication=videoPublicationRecord{};if err=u.save(rec);err!=nil{t.Fatal(err)}
+  chain.job.Status=medianode.JobRunning
+  chain.submitted=[32]byte{};chain.finalized=false;chain.submits=0;chain.loseAck=false
+  saved,e:=rt.load(chain.job.ID);if e!=nil{t.Fatal(e)}
+  saved.SubmissionAttempted=false
+  if e=rt.save(saved);e!=nil{t.Fatal(e)}
+ })
  chain.loseAck=true
  if _,err=restored.CommitConfirmed(ctx,chain.job.ID,plans);!errors.Is(err,ErrResultPending)||chain.submits!=1{t.Fatal("lost acknowledgement did not retain intent",err)}
  recovered,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{},chain);if err!=nil{t.Fatal(err)}

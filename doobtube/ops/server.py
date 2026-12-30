@@ -103,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
                 data=client.compatibility() if path.endswith("compatibility") else client.capabilities()
             elif re.fullmatch(r"/v1/publications/dt-[0-9a-f]{64}(?:/locator)?",path) and not q and self.command=="GET":
                 data=native.media().publication("GET",path.removeprefix("/v1/"))
-            elif re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",path) and not q:
+            elif re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",path) and not q:
                 return self._playback(native.media(),path.removeprefix("/v1/"))
             elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
                 data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True)
@@ -138,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
         parsed=urlparse(self.path)
         path=parsed.path
         prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
-        optional=self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/(?:publications/dt-[0-9a-f]{64}(?:/locator)?|playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43})",path)
+        optional=self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/(?:publications/dt-[0-9a-f]{64}(?:/locator)?|playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43})",path)
         if optional and not self.headers.get("X-DoobTube-Assertion"):return False
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if not prefs and not media:return False
@@ -192,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:raise NativeError("NOT_FOUND",404)
             elif self.command=="DELETE" and re.fullmatch(r"notifications/subscriptions/[A-Za-z0-9._:-]{1,160}",p) and q=={"user_ref":wallet}:
                 data=client.unsubscribe(p.split("/")[2],wallet,token,key)
-            elif self.command in ("GET","HEAD") and not q and re.fullmatch(r"playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",p):
+            elif self.command in ("GET","HEAD") and not q and re.fullmatch(r"playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",p):
                 self._playback(client,p,token);return True
             elif self.command=="GET" and not q and re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",p):data=client.publication("GET",p,session=token)
             elif self.command=="GET" and not q and re.fullmatch(r"uploads/[0-9a-f]{64}",p):data=client.scoped_upload("GET",p,None,token,None)

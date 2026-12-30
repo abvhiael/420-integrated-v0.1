@@ -185,7 +185,7 @@ func (g *Gateway) Verify(ctx context.Context,token string)(mediasecurity.Session
 }
 func validSegment(s string)bool{return segment.MatchString(s)&&s!="."&&s!=".."}
 var dt10Publication=regexp.MustCompile("^/native/media/v1/publications/dt-[0-9a-f]{64}(/locator)?$")
-var dt10Playback=regexp.MustCompile("^/native/media/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\\\.[A-Za-z0-9_-]{43}$")
+var dt10Playback=regexp.MustCompile("^/native/media/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}$")
 func optionalMediaRoute(method,path string)bool{return (method=="GET"||method=="HEAD")&&(dt10Publication.MatchString(path)||dt10Playback.MatchString(path))}
 func mediaRoute(method,path string)bool{
  if optionalMediaRoute(method,path)||method=="POST"&&dt10Publication.MatchString(path)&&!strings.HasSuffix(path,"/locator"){return true}

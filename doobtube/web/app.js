@@ -15,8 +15,8 @@ function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
 function clearSensitive(){
-  if(state.selected?.visibility==='PRIVATE')clearPlayback('Wallet authority cleared.');
-  state.playbackEpoch++;clearTimeout(state.playbackTimer);state.session=null;state.live=null;state.assets=[];state.assetCursor='';
+  clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
+  state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
   for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();

@@ -146,7 +146,7 @@ class Transport:
             self.slots.release()
 
     def playback(self, method, path, *, token=None, byte_range=None):
-        if method not in ("GET","HEAD") or not re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",path):
+        if method not in ("GET","HEAD") or not re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",path):
             raise NativeError("INVALID_PLAYBACK",400)
         headers={"Accept":"video/mp4, video/webm","Accept-Encoding":"identity","Connection":"close"}
         if token is not None:

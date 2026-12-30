@@ -1,8 +1,6 @@
 {
-  "milestone": "FF-02",
-  "candidate": "3cce6d91925801b29803e6557e35fd312446b752",
-  "scope": "FF-02 artwork, shared publication output, Chromium/Firefox/WebKit browser rendering and original archive verification only",
-  "gameplayActivation": false,
-  "attempt": 3,
-  "correction": "Include shared publication dependency packages/rummy; no additional test suites"
+  "purpose": "archive-only; do not rerun publication or browser tests",
+  "run": 52826399314,
+  "artifact": 18272952799,
+  "implementation": "5b1b3db3e17b66ebff30430f97d9d4348ab73d88"
 }

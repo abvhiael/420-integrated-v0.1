@@ -38,14 +38,18 @@
       "result": "DIAGNOSTIC: host container sandbox launch denied; no browser test executed",
       "path": "qualification/doobtube-dt-r17/dt-r17-18268858660.zip",
       "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, pinned source and Git blob."
+    },
+    {
+      "artifact_id": 18268893609,
+      "name": "dt17-app",
+      "bytes": 4028,
+      "sha256": "51d42fe3950c6be8364340c06ca405b0b4647125813a7e3ab950fd643f0a14da",
+      "git_blob": "2c5d3e4507f6a89caa069787522ec9f32c571b5c",
+      "result": "PASS: 7 selected SQLite/PostgreSQL checks; 41/42 Python and all but one Node checks passed; fixture corrections in later run.",
+      "run_id": 52818953904,
+      "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268893609.zip",
+      "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, source and Git blob."
     }
-  ],
-  "unarchived_verified_artifact": {
-    "artifact_id": 18268893609,
-    "name": "dt17-app",
-    "bytes": 4028,
-    "sha256": "51d42fe3950c6be8364340c06ca405b0b4647125813a7e3ab950fd643f0a14da",
-    "git_blob": "2c5d3e4507f6a89caa069787522ec9f32c571b5c",
-    "result": "Persistence: seven tests PASS; Node and Python fixture failures retained; original downloaded and independently verified, blob archival outstanding."
-  }
+  ]
 }

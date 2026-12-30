@@ -1,5 +1,5 @@
 {
-  "candidate": "d0070aca7abb2cb13d19a7a3b6de8e1ba27e3b3f",
-  "scope": "RUM-09 Chromium Firefox WebKit, six viewport orientations, keyboard/touch, focus/announcements/reduced-motion, fullscreen, complete local and authenticated matches, all cosmetics",
+  "candidate": "0c0c2294a8e3fd42adda9f7dc032865d8aef97dc",
+  "scope": "RUM-09 corrected dedicated cross-browser accessibility matrix",
   "production": false
 }

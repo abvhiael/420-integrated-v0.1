@@ -1,0 +1,23 @@
+{
+  "checkpoint": "A",
+  "game": "45s",
+  "status": "eligible-for-separate-production-qualification",
+  "milestonesClosed": [
+    "FF-01",
+    "FF-02",
+    "FF-03",
+    "FF-04",
+    "FF-05",
+    "FF-06",
+    "FF-07"
+  ],
+  "qualifiedSource": "8b3e9017efbd159c23b130638cbd3a7098d802e0",
+  "mergeCommit": "f6c8ab95da975ae5c9125b006f3b096b6ab32247",
+  "walletRequired": false,
+  "multiplayerDependency": false,
+  "publicActivation": false,
+  "multiplayerActivation": false,
+  "productionReleaseQualified": false,
+  "liveVerified": false,
+  "remainingReleaseGate": "Separate affected responsive, publication and live single-player checks and authorized production enablement; no dependency on FF-08 multiplayer infrastructure."
+}

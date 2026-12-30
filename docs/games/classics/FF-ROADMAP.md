@@ -10,7 +10,7 @@ Canadian Classics, game ID 45s. Free, ad-free, wallet-free single-player first; 
 | FF-04 | Effective suits, rank, robbing, reneging, legal actions and scoring scenarios | Closed — [integration receipt](../../../qualification/ff04/integration-receipt.json) |
 | FF-05 | Three bot difficulties, public-information-only inference | Closed — [integration receipt](../../../qualification/ff05/integration-receipt.json) |
 | FF-06 | Single-player setup, avatar/frame/back/table choice, gameplay, rules, 500 ms bot pace, 1000 ms trick retention, return navigation | Closed — [integration receipt](../../../qualification/ff06/integration-receipt.json) |
-| FF-07 | Save/recover, JSON parity, Go runtime, single-player qualification | Active — persistence and Go runtime parity |
+| FF-07 | Save/recover, JSON parity, Go runtime, single-player qualification | Closed — [integration receipt](../../../qualification/ff07/integration-receipt.json) |
 | FF-08 | Authoritative multiplayer, rooms, hidden state, transactional persistence, reconnect | Open |
 | FF-09 | Multiplayer UI, invitations, social, stats and achievements | Open |
 | FF-10 | Responsive, accessibility, affected regression and endurance | Open |
@@ -27,3 +27,9 @@ FF-04 closure: [PR #1933](https://github.com/abvhiael/420-integrated-v0.1/pull/1
 FF-05 closure: [PR #1934](https://github.com/abvhiael/420-integrated-v0.1/pull/1934) merged; exact-source Node qualification passed 96 full matches, 10,215 bot turns, 1,614 concealed-state isolation checks and 129,147 inference consistency checks. The three deterministic bot policies and reusable trick-taking utilities are integrated. Original evidence ZIP and four internal checksums independently verified. FF-03/04 source unchanged. Expert is differentiated by public-information inference and outcome modelling, not a demonstrated statistically superior win rate. FF-06 is active; gameplay remains unpublished pending later milestones.
 
 FF-06 closure: [PR #1935](https://github.com/abvhiael/420-integrated-v0.1/pull/1935) merged. Exact-source qualification passed seven controller matches and four browser configurations, including complete matches and rematches in Chromium desktop/mobile and scoped Firefox/WebKit gameplay. Restricted candidate published 453 approved artwork assets and 464 files; no browser errors or failed requests. All 17 archive checksums and all 18 retained evidence blobs independently matched the original ZIP. No public route or catalogue activation; FF-07 persistence and Go state-runtime parity are now active.
+
+FF-07 closure: [PR #1936](https://github.com/abvhiael/420-integrated-v0.1/pull/1936) merged and independently verified. Original Node and Go qualification retained: 38 deterministic matches, 7,161 commands, 178 restore checkpoints, 192 dealer rotations, and 82 interruption checks. Browser-only corrective qualification passed Chromium desktop/mobile, Firefox and WebKit; all 16 internal checksums and 17 extracted evidence blobs matched. No public activation.
+
+### Release Checkpoint A — wallet-free single-player
+
+**Eligible for separate production release qualification.** FF-01 through FF-07 are formally closed; the restricted candidate includes artwork, rules, bots, playable tabletop, persistent local saves and cross-runtime parity. The separate single-player release requires applicable responsive/publication/live checks, but does not depend on FF-08 multiplayer infrastructure or database provisioning. The catalogue and public activation remain locked until that release is qualified and authorized. Multiplayer stays unavailable pending its own gates. See [checkpoint record](../../../qualification/ff07/release-checkpoint-a.json).

@@ -1,0 +1,120 @@
+name: DT-R10 publication and delivery qualification
+on:
+  push:
+    branches: [dt-r10-publication-only]
+    paths: [dt-r10-publication.request]
+permissions:
+  contents: read
+jobs:
+  media-processing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 656c089a7ebf956d70766161885a6c937e6b5c67
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /media/
+            /execution/storage/
+            /sdk/storage420/
+            /cmd/420media-node/
+            /indexer/
+            *.go
+            *.sql
+            *.json
+            /go.mod
+            /go.sum
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify exact candidate and build local codec fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "656c089a7ebf956d70766161885a6c937e6b5c67"
+          mkdir -p "$RUNNER_TEMP/dt-r10"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r10/source.txt"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          build="$(mktemp -d)"
+          mkdir -p "$build/rootfs"
+          for exe in "$(command -v ffmpeg)" "$(command -v ffprobe)"; do
+            cp -L --parents "$exe" "$build/rootfs"
+            ldd "$exe" > "$build/libs"
+            if grep -F 'not found' "$build/libs"; then exit 1; fi
+            awk '{for(i=1;i<=NF;i++)if($i~/^\//){print $i;break}}' "$build/libs" | while IFS= read -r lib; do
+              cp -L --parents "$lib" "$build/rootfs"
+            done
+          done
+          mkdir -p "$build/rootfs/tmp"
+          printf '%s\n' 'FROM scratch' 'COPY rootfs /' 'ENV PATH=/usr/bin:/bin' > "$build/Dockerfile"
+          docker build --network=none --pull=false -t dt-r10-codec-fixture "$build"
+          image="$(docker image inspect --format '{{.Id}}' dt-r10-codec-fixture)"
+          printf 'DT09_CODEC_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+          printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r10/codec-image.txt"
+          ffmpeg -version > "$RUNNER_TEMP/dt-r10/ffmpeg-version.txt"
+          rm -rf "$build"
+      - name: Qualify affected provider-backed publication lifecycle and delivery
+        run: |
+          set -euo pipefail
+          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$/^DT09CanonicalDerivatives$/^DT10Publication$' 2>&1 | tee "$RUNNER_TEMP/dt-r10/tests.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives/DT10Publication' "$RUNNER_TEMP/dt-r10/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r10-media-publication
+          path: ${{ runner.temp }}/dt-r10/
+          if-no-files-found: error
+          retention-days: 7
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 656c089a7ebf956d70766161885a6c937e6b5c67
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /services/420id/
+            /compute/worker/
+            /media/
+            /execution/storage/
+            /sdk/
+            /indexer/
+            *.go
+            *.sql
+            *.json
+            /go.mod
+            /go.sum
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify exact relay and watch client
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "656c089a7ebf956d70766161885a6c937e6b5c67"
+          mkdir -p "$RUNNER_TEMP/dt-r10-application"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r10-application/source.txt"
+          python3 -m unittest -v doobtube.tests.test_dt_r10_playback 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/python.log"
+          node --check doobtube/web/app.js
+          node --test doobtube/web/test/playback.test.js 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/node.log"
+          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT10PublicationGatewayRoute$' 2>&1 | tee "$RUNNER_TEMP/dt-r10-application/gateway.log"
+          grep -F -- '--- PASS: TestDT10PublicationGatewayRoute' "$RUNNER_TEMP/dt-r10-application/gateway.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r10-application
+          path: ${{ runner.temp }}/dt-r10-application/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,86 @@
+{
+  "schema": "doobtube-dt-r13-evidence-v1",
+  "milestone": "DT-R13",
+  "status": "QUALIFIED_ARCHIVED_REPOSITORY_SCOPE",
+  "first_qualified_backend_source": "25972043cb17cbea78010841855ad1775fc80d9d",
+  "final_qualified_browser_source": "7874eddb83b8fcad79a40a30670818b924e271fe",
+  "original_zip_count": 5,
+  "originals": [
+    {
+      "artifact_id": 18220985163,
+      "run_id": 52701668965,
+      "job": "media-processing",
+      "result": "PASS",
+      "bytes": 2081,
+      "sha256": "a12a730e6fcfca1b223a9d39a37115e961609a76704148be5eef20d4ec23efec",
+      "blob_sha": "c545554b5ba9f369b6070624f7aa23a186724ac7",
+      "source": "25972043cb17cbea78010841855ad1775fc80d9d",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220985163.zip"
+    },
+    {
+      "artifact_id": 18220581403,
+      "run_id": 52701668965,
+      "job": "application",
+      "result": "PASS",
+      "bytes": 1153,
+      "sha256": "cd0636b901c31a717bcc75fc95462daa2b817c141322f77bef7b17c6a12bd49a",
+      "blob_sha": "b6e463ae912b8fdc5d13b32690e17ea44fc8de60",
+      "source": "25972043cb17cbea78010841855ad1775fc80d9d",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220581403.zip"
+    },
+    {
+      "artifact_id": 18220102175,
+      "run_id": 52701668965,
+      "job": "canonical-rights",
+      "result": "PASS",
+      "bytes": 965,
+      "sha256": "55a7db8ec92181c25fc80423bdc4cdadb73f563641e836dd4b261336dcf3978d",
+      "blob_sha": "0959a6e5ea982601d9bcaf4e22fec7b211a47127",
+      "source": "25972043cb17cbea78010841855ad1775fc80d9d",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220102175.zip"
+    },
+    {
+      "artifact_id": 18220745923,
+      "run_id": 52701668965,
+      "job": "browser",
+      "result": "FAIL_SUPERSEDED",
+      "bytes": 960,
+      "sha256": "eedae27217664be2015a32fe2aee8d65369bbcc21ca891aa35cc112d771fce83",
+      "blob_sha": "4f9510191b66dd4ae7c12c328c6c6687b3fcc7cc",
+      "source": "25972043cb17cbea78010841855ad1775fc80d9d",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220745923.zip"
+    },
+    {
+      "artifact_id": 18219623706,
+      "run_id": 52702323173,
+      "job": "browser",
+      "result": "PASS",
+      "bytes": 413,
+      "sha256": "d33f28a9435e141d2088b7aad5f9fa49cf08a938a58034d271c3fac9aa49e00c",
+      "blob_sha": "217045f0efbc1fea28d6e6066badca7050176ac5",
+      "source": "7874eddb83b8fcad79a40a30670818b924e271fe",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18219623706.zip"
+    }
+  ],
+  "integrity": {
+    "github_artifact_sha256_matched": true,
+    "local_zip_crc_verified": true,
+    "local_git_blob_sha1_matched_created_blobs": true
+  },
+  "qualification": {
+    "provider_and_api": "PASS",
+    "canonical_rights_anvil": "PASS",
+    "gateway_search_and_relay": "PASS",
+    "browser_corrected": "PASS"
+  },
+  "correction": "Wallet transition reset the public moderation route target; restore only that validated route ID, reset moderator form, assert target retention and report status in Chromium.",
+  "retained": "All three unaffected passing backend/application/Anvil jobs retained; only browser repeated.",
+  "limits": [
+    "Local Anvil actual Rights contracts and controlled provider/API and Chromium fixtures; no live testnet deployment asserted.",
+    "Append-only hash-linked protected local journal, not an independently notarized/on-chain immutable history.",
+    "Publication holder authorization; exact canonical licence binding for derivative reuse. No licensed upload capability asserted.",
+    "Age-restricted delivery is denied pending trusted age assurance; operator-configured minimum age defaults to 19.",
+    "Evidence stores digest references, not uploaded evidence files.",
+    "Already received bytes cannot be recalled; active view rechecks bounded at 60s and watch at 15s."
+  ]
+}

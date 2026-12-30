@@ -131,8 +131,14 @@ func main(){
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
  rummyMode:=os.Getenv("SOCIAL420_RUMMY_MODE")
- if e=authorizeRummyMode(rummyMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
- if rummyMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableRummy(ctx);e!=nil{done();log.Fatal("RUM-07 schema/grants or room authority unavailable")};done()}
+ rummyProduction:=rummyMode=="production"
+ var rummyWorkerHealthy atomic.Int64
+ if e=authorizeRummyMode(rummyMode,os.Getenv("SOCIAL420_RUMMY_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_SESSIONS")=="restricted-acceptance",runtime.Version());e!=nil{log.Fatal(e)}
+ if rummyMode=="restricted-acceptance"||rummyProduction{
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  if rummyProduction{if e=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("RUM-12 room chat schema/grants unavailable")}}
+  if e=handler.EnableRummy(ctx);e!=nil{done();log.Fatal("RUM-12 schema/grants or room authority unavailable")};done()
+ }
  canastaMode:=os.Getenv("SOCIAL420_CANASTA_MODE")
  if e=authorizeCanastaMode(canastaMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
  if canastaMode=="restricted-acceptance"{
@@ -303,6 +309,16 @@ func main(){
   log.Print("GO-10 production rules v1, migration 020 and restricted runtime grants verified")
  }
  mux:=http.NewServeMux()
+ mux.HandleFunc("/social-api/rummy-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false
+  if rummyProduction&&handler.Rummy!=nil&&rummyWorkerReady(rummyWorkerHealthy.Load(),time.Now()){
+   ctx,done:=context.WithTimeout(r.Context(),2*time.Second);ready=db.PingContext(ctx)==nil;done()
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"rummyProduction":rummyProduction,"workerReady":ready,"rulesetBlob":rummyRulesetBlob,"toolchain":runtime.Version(),"releaseAuthorization":rummyReleaseEvidence})
+ })
  mux.HandleFunc("/social-api/spades-readiness",func(w http.ResponseWriter,r *http.Request){
   if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
   w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
@@ -363,7 +379,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
- if handler.Rummy!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Rummy.Sweep(ctx);e!=nil{log.Print("RUM-07 work sweep unavailable")};done()}}}()}
+ if handler.Rummy!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Rummy.Sweep(ctx);e!=nil{rummyWorkerHealthy.Store(0);log.Print("RUM-12 work sweep unavailable")}else{rummyWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  if handler.Canasta!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Canasta.Sweep(ctx);e!=nil{log.Print("CA-05 work sweep unavailable")};done()}}}()}
  if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{spadesWorkerHealthy.Store(0);log.Print("SP-10 work sweep unavailable")}else{spadesWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{mahjongWorkerHealthy.Store(0);log.Print("MJ-10 work sweep unavailable")}else{mahjongWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}

@@ -1,0 +1,285 @@
+{
+  "origin": "https://bonggoggles.420integrated.org",
+  "rows": [
+    {
+      "path": "games/rummy/engine.mjs",
+      "expected": "7b690243e4ee8fc7587381e4a6bb473eff859f924103699969488244bbfde81e",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "7b690243e4ee8fc7587381e4a6bb473eff859f924103699969488244bbfde81e",
+          "normalizedHash": "7b690243e4ee8fc7587381e4a6bb473eff859f924103699969488244bbfde81e",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/ai.mjs",
+      "expected": "b8a9539c8e736f820fc48b9e2b0fd445c2efa8eba234e04ab33f780e751e655a",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "b8a9539c8e736f820fc48b9e2b0fd445c2efa8eba234e04ab33f780e751e655a",
+          "normalizedHash": "b8a9539c8e736f820fc48b9e2b0fd445c2efa8eba234e04ab33f780e751e655a",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/ai-worker.mjs",
+      "expected": "be184dcd2f0fa49dc54608b67eca478cbc19fb5e99d44fadfda713c6a1bde4b8",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "be184dcd2f0fa49dc54608b67eca478cbc19fb5e99d44fadfda713c6a1bde4b8",
+          "normalizedHash": "be184dcd2f0fa49dc54608b67eca478cbc19fb5e99d44fadfda713c6a1bde4b8",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/ai-runtime.mjs",
+      "expected": "863a52359072cdf2976356ea0ac0798eeb9d980be128d442203432e033af6523",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "863a52359072cdf2976356ea0ac0798eeb9d980be128d442203432e033af6523",
+          "normalizedHash": "863a52359072cdf2976356ea0ac0798eeb9d980be128d442203432e033af6523",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/profile.json",
+      "expected": "351337fecef027be25571ac45797437f2b82dd008a26dc4431ff8012731bcffe",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "351337fecef027be25571ac45797437f2b82dd008a26dc4431ff8012731bcffe",
+          "normalizedHash": "351337fecef027be25571ac45797437f2b82dd008a26dc4431ff8012731bcffe",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/art.js",
+      "expected": "ed68177836ce60b33a98941ffce46352569bbc4882674fe73f3fe51ccefd4875",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "ed68177836ce60b33a98941ffce46352569bbc4882674fe73f3fe51ccefd4875",
+          "normalizedHash": "ed68177836ce60b33a98941ffce46352569bbc4882674fe73f3fe51ccefd4875",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/index.html",
+      "expected": "c3b1bcedf77529abbe042f89a45c69c6b6360fd1b0ab5b73159495a7f7fc0579",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "c3b1bcedf77529abbe042f89a45c69c6b6360fd1b0ab5b73159495a7f7fc0579",
+          "normalizedHash": "c3b1bcedf77529abbe042f89a45c69c6b6360fd1b0ab5b73159495a7f7fc0579",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/entry.mjs",
+      "expected": "8f29c1c47e35c807ce53a74d86650ff59d725eecfabf21a33ef68b16725acc93",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "8f29c1c47e35c807ce53a74d86650ff59d725eecfabf21a33ef68b16725acc93",
+          "normalizedHash": "8f29c1c47e35c807ce53a74d86650ff59d725eecfabf21a33ef68b16725acc93",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/model.mjs",
+      "expected": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+          "normalizedHash": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/local.mjs",
+      "expected": "8d2f717438ef3796b66381249611759cef0e06df65c7a85577ff4c88431e6379",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "8d2f717438ef3796b66381249611759cef0e06df65c7a85577ff4c88431e6379",
+          "normalizedHash": "8d2f717438ef3796b66381249611759cef0e06df65c7a85577ff4c88431e6379",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/tabletop.mjs",
+      "expected": "64ffbad1d293d6625aab5e6f491d0f0336286c37ae473f325aedbeb16a8e73f4",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "64ffbad1d293d6625aab5e6f491d0f0336286c37ae473f325aedbeb16a8e73f4",
+          "normalizedHash": "64ffbad1d293d6625aab5e6f491d0f0336286c37ae473f325aedbeb16a8e73f4",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/tabletop.css",
+      "expected": "16ca783bffd6cdddef02221bce6f017ab42e6638ccdacc2ba3236b622f823d0a",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "16ca783bffd6cdddef02221bce6f017ab42e6638ccdacc2ba3236b622f823d0a",
+          "normalizedHash": "16ca783bffd6cdddef02221bce6f017ab42e6638ccdacc2ba3236b622f823d0a",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/accessibility.mjs",
+      "expected": "dfa08ae3aa018fdb70021d6cb258393f5bdf42e6fe054e0337ed34188a6455c0",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "dfa08ae3aa018fdb70021d6cb258393f5bdf42e6fe054e0337ed34188a6455c0",
+          "normalizedHash": "dfa08ae3aa018fdb70021d6cb258393f5bdf42e6fe054e0337ed34188a6455c0",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/ai-worker-classic.js",
+      "expected": "a464c1ca23e92bcf58f72ede8c1894dbc272378f34cb3a27d9a20906506c83f1",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "a464c1ca23e92bcf58f72ede8c1894dbc272378f34cb3a27d9a20906506c83f1",
+          "normalizedHash": "a464c1ca23e92bcf58f72ede8c1894dbc272378f34cb3a27d9a20906506c83f1",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/online/index.html",
+      "expected": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+          "normalizedHash": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/local-manifest.json",
+      "expected": "9ae29e909fad7b73f74c7cf760700bb7e57a1f7d1f729117933e2bc9ac7ae7c2",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "9ae29e909fad7b73f74c7cf760700bb7e57a1f7d1f729117933e2bc9ac7ae7c2",
+          "normalizedHash": "9ae29e909fad7b73f74c7cf760700bb7e57a1f7d1f729117933e2bc9ac7ae7c2",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "core/rummy-release.js",
+      "expected": "36e1d8c4be94a6536f52451ed9fa2a795b8f6d5a9d5a5499544a5689975d9d73",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "36e1d8c4be94a6536f52451ed9fa2a795b8f6d5a9d5a5499544a5689975d9d73",
+          "normalizedHash": "36e1d8c4be94a6536f52451ed9fa2a795b8f6d5a9d5a5499544a5689975d9d73",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "core/classics.js",
+      "expected": "eb8ecb7b24a5d03fdf81c83c975475b0584e196e47424ad9eea166d25d9f4760",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "eb8ecb7b24a5d03fdf81c83c975475b0584e196e47424ad9eea166d25d9f4760",
+          "normalizedHash": "eb8ecb7b24a5d03fdf81c83c975475b0584e196e47424ad9eea166d25d9f4760",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "core/classics-ui.js",
+      "expected": "7927fd65f2e9a82c0ef36341450f1a0abc2cf8c3052f3be075f87aa87313b1ca",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "7927fd65f2e9a82c0ef36341450f1a0abc2cf8c3052f3be075f87aa87313b1ca",
+          "normalizedHash": "7927fd65f2e9a82c0ef36341450f1a0abc2cf8c3052f3be075f87aa87313b1ca",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "core/games-ui.js",
+      "expected": "5cf53da614910f8320071535e56234a73db1ab679662f821e8660ce8db072ce5",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "rawHash": "5cf53da614910f8320071535e56234a73db1ab679662f821e8660ce8db072ce5",
+          "normalizedHash": "5cf53da614910f8320071535e56234a73db1ab679662f821e8660ce8db072ce5",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

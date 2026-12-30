@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: RUM-12 exact opt-in; local and rollback defaults preserved
+ok 1 - RUM-12 exact opt-in; local and rollback defaults preserved
+  ---
+  duration_ms: 1.566512
+  type: 'test'
+  ...
+# Subtest: RUM-12 fails closed on unhealthy or different live backend
+ok 2 - RUM-12 fails closed on unhealthy or different live backend
+  ---
+  duration_ms: 24.314605
+  type: 'test'
+  ...
+# Subtest: RUM-12 isolated production-layout package uses exact online code, navigation and local play
+ok 3 - RUM-12 isolated production-layout package uses exact online code, navigation and local play
+  ---
+  duration_ms: 2803.55161
+  type: 'test'
+  ...
+# Subtest: RUM-11 production local is authorized, preview remains disabled and rollback is explicit
+ok 4 - RUM-11 production local is authorized, preview remains disabled and rollback is explicit
+  ---
+  duration_ms: 1989.861566
+  type: 'test'
+  ...
+# Subtest: RUM-11 authorized production-layout package has exact local files, catalogue and no online code
+ok 5 - RUM-11 authorized production-layout package has exact local files, catalogue and no online code
+  ---
+  duration_ms: 1363.408512
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3517.954889

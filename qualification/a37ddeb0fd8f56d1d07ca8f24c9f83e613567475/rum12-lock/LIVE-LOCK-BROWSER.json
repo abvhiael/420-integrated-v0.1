@@ -1,0 +1,115 @@
+{
+  "status": "FAIL",
+  "reports": [
+    {
+      "device": "desktop",
+      "status": "FAIL",
+      "receipt": {
+        "origin": "https://bonggoggles.420integrated.org",
+        "url": "https://bonggoggles.420integrated.org/games/rummy/online/",
+        "expectedHash": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+        "rawHash": "9f4e6b00fdb2b19e7b0c20df1e17213054fd862ca6753cd47d142cc93c407a73",
+        "normalizedHash": "a49c4cd898b8be13f412d9e4cae8d28cb39b1b5fe7af8149697f8c005b290eb2",
+        "removedAnalytics": 1,
+        "dom": {
+          "scripts": [
+            {
+              "src": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "module",
+              "inlineBytes": 0
+            }
+          ],
+          "csp": "default-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+          "status": "Authenticated online multiplayer is deferred. No online match can be started from this deployment.",
+          "forms": 0,
+          "links": [
+            "/games/rummy/play/",
+            "/games"
+          ]
+        }
+      },
+      "requests": [],
+      "blocked": [],
+      "errors": [],
+      "error": "Online lock response differs from exact static source"
+    },
+    {
+      "device": "tablet",
+      "status": "FAIL",
+      "receipt": {
+        "origin": "https://bonggoggles.420integrated.org",
+        "url": "https://bonggoggles.420integrated.org/games/rummy/online/",
+        "expectedHash": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+        "rawHash": "9f4e6b00fdb2b19e7b0c20df1e17213054fd862ca6753cd47d142cc93c407a73",
+        "normalizedHash": "a49c4cd898b8be13f412d9e4cae8d28cb39b1b5fe7af8149697f8c005b290eb2",
+        "removedAnalytics": 1,
+        "dom": {
+          "scripts": [
+            {
+              "src": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "module",
+              "inlineBytes": 0
+            }
+          ],
+          "csp": "default-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+          "status": "Authenticated online multiplayer is deferred. No online match can be started from this deployment.",
+          "forms": 0,
+          "links": [
+            "/games/rummy/play/",
+            "/games"
+          ]
+        }
+      },
+      "requests": [],
+      "blocked": [],
+      "errors": [],
+      "error": "Online lock response differs from exact static source"
+    },
+    {
+      "device": "mobile",
+      "status": "FAIL",
+      "receipt": {
+        "origin": "https://bonggoggles.420integrated.org",
+        "url": "https://bonggoggles.420integrated.org/games/rummy/online/",
+        "expectedHash": "22f78e109035757ea776d7c30f858c6098daa15104e1c1a7d90a734d34ba5ac9",
+        "rawHash": "9f4e6b00fdb2b19e7b0c20df1e17213054fd862ca6753cd47d142cc93c407a73",
+        "normalizedHash": "a49c4cd898b8be13f412d9e4cae8d28cb39b1b5fe7af8149697f8c005b290eb2",
+        "removedAnalytics": 1,
+        "dom": {
+          "scripts": [
+            {
+              "src": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "module",
+              "inlineBytes": 0
+            }
+          ],
+          "csp": "default-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+          "status": "Authenticated online multiplayer is deferred. No online match can be started from this deployment.",
+          "forms": 0,
+          "links": [
+            "/games/rummy/play/",
+            "/games"
+          ]
+        }
+      },
+      "requests": [],
+      "blocked": [],
+      "errors": [],
+      "error": "Online lock response differs from exact static source"
+    }
+  ],
+  "failures": [
+    {
+      "device": "desktop",
+      "error": "Online lock response differs from exact static source"
+    },
+    {
+      "device": "tablet",
+      "error": "Online lock response differs from exact static source"
+    },
+    {
+      "device": "mobile",
+      "error": "Online lock response differs from exact static source"
+    }
+  ]
+}

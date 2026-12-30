@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "path": "games/rummy/local-manifest.json",
+      "expected": "9ae29e909fad7b73f74c7cf760700bb7e57a1f7d1f729117933e2bc9ac7ae7c2",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "actual": "9ae29e909fad7b73f74c7cf760700bb7e57a1f7d1f729117933e2bc9ac7ae7c2",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/model.mjs",
+      "expected": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "actual": "808c6f07fdd2a4e0c5e022dd835eb0f5f08fa6441baa22692d76f9cc82e2e275",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "games/rummy/play/tabletop.mjs",
+      "expected": "64ffbad1d293d6625aab5e6f491d0f0336286c37ae473f325aedbeb16a8e73f4",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "actual": "64ffbad1d293d6625aab5e6f491d0f0336286c37ae473f325aedbeb16a8e73f4",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "core/rummy-release.js",
+      "expected": "36e1d8c4be94a6536f52451ed9fa2a795b8f6d5a9d5a5499544a5689975d9d73",
+      "pass": true,
+      "attempts": [
+        {
+          "suffix": "",
+          "status": 200,
+          "actual": "36e1d8c4be94a6536f52451ed9fa2a795b8f6d5a9d5a5499544a5689975d9d73",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

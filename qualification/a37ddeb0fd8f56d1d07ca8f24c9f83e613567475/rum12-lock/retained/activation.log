@@ -1,0 +1,27 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestRUM07Activation
+--- PASS: TestRUM07Activation (0.00s)
+=== RUN   TestRUM12ProductionAuthorization
+=== RUN   TestRUM12ProductionAuthorization/explicit_qualified_production
+=== RUN   TestRUM12ProductionAuthorization/missing_evidence
+=== RUN   TestRUM12ProductionAuthorization/wrong_evidence
+=== RUN   TestRUM12ProductionAuthorization/rooms_disabled
+=== RUN   TestRUM12ProductionAuthorization/communications_disabled
+=== RUN   TestRUM12ProductionAuthorization/sessions_disabled
+=== RUN   TestRUM12ProductionAuthorization/wrong_toolchain
+=== RUN   TestRUM12ProductionAuthorization/unknown_mode
+=== RUN   TestRUM12ProductionAuthorization/disabled
+--- PASS: TestRUM12ProductionAuthorization (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/explicit_qualified_production (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/missing_evidence (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/wrong_evidence (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/rooms_disabled (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/communications_disabled (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/sessions_disabled (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/wrong_toolchain (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/unknown_mode (0.00s)
+    --- PASS: TestRUM12ProductionAuthorization/disabled (0.00s)
+=== RUN   TestRUM12WorkerReadiness
+--- PASS: TestRUM12WorkerReadiness (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/bong-goggles-social	0.007s

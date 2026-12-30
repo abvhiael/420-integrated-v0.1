@@ -1,0 +1,30 @@
+{
+  "priorSource": "8e377263d5c7cd0a1811d0c6c0e56dbe7ad6a0c8",
+  "reports": [
+    {
+      "device": "desktop",
+      "players": 2,
+      "completeGameplayAssertionsReached": true,
+      "scoringHistoryResumeAssertionsPassedBeforeLock": true,
+      "originalFinalLockAssertionFailed": true,
+      "originalFinalAggregateErrorAndOutsideAssertionsNotReached": true
+    },
+    {
+      "device": "tablet",
+      "players": 3,
+      "completeGameplayAssertionsReached": true,
+      "scoringHistoryResumeAssertionsPassedBeforeLock": true,
+      "originalFinalLockAssertionFailed": true,
+      "originalFinalAggregateErrorAndOutsideAssertionsNotReached": true
+    },
+    {
+      "device": "mobile",
+      "players": 4,
+      "completeGameplayAssertionsReached": true,
+      "scoringHistoryResumeAssertionsPassedBeforeLock": true,
+      "originalFinalLockAssertionFailed": true,
+      "originalFinalAggregateErrorAndOutsideAssertionsNotReached": true
+    }
+  ],
+  "notRerunningCompletedGameplay": true
+}

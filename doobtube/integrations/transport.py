@@ -145,7 +145,31 @@ class Transport:
         finally:
             self.slots.release()
 
-    def _once(self,method,path,headers,body,end):
+    def playback(self, method, path, *, token=None, byte_range=None):
+        if method not in ("GET","HEAD") or not re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",path):
+            raise NativeError("INVALID_PLAYBACK",400)
+        headers={"Accept":"video/mp4, video/webm","Accept-Encoding":"identity","Connection":"close"}
+        if token is not None:
+            if not isinstance(token,str) or not re.fullmatch(r"[!-~]{1,8192}",token):raise NativeError("INVALID_SESSION",401)
+            headers["Authorization"]="Bearer "+token
+        if byte_range is not None:
+            match=re.fullmatch(r"bytes=([0-9]{0,9})-([0-9]{0,9})",byte_range)
+            if not match or not any(match.groups()):raise NativeError("INVALID_RANGE",416)
+            headers["Range"]=byte_range
+        end=time.monotonic()+request_remaining(self.deadline)
+        if not self.slots.acquire(timeout=min(.1,max(0,end-time.monotonic()))):raise NativeError("CONNECTION_LIMIT")
+        try:
+            self._admit()
+            try:
+                value=self._once(method,path,headers,None,end,media=True)
+                self._record(False)
+                return value
+            except NativeError as exc:
+                self._record(exc.status>=500)
+                raise
+        finally:self.slots.release()
+
+    def _once(self,method,path,headers,body,end,*,media=False):
         u=urlsplit(self.endpoint.origin)
         port=u.port or (443 if u.scheme=="https" else 80)
         remaining=end-time.monotonic()
@@ -197,6 +221,37 @@ class Transport:
                 raise NativeError("UPSTREAM_UNAVAILABLE")
             if not 200<=response.status<300:
                 raise NativeError("UPSTREAM_REJECTED",response.status if 400<=response.status<500 else 502)
+            if media:
+                # Only media selected by the canonical owner is relayed.
+                # Validate all framing before returning any bytes.
+                if response.status not in (200,206): raise NativeError("MEDIA_RESPONSE_STATUS",502)
+                mime=response.getheader("Content-Type","")
+                lengths=response.headers.get_all("Content-Length",[])
+                if mime not in ("video/mp4","video/webm") or len(lengths)!=1 or not re.fullmatch(r"[0-9]{1,9}",lengths[0]):
+                    raise NativeError("MEDIA_RESPONSE_SCHEMA",502)
+                length=int(lengths[0])
+                if not 0<length<=16<<20 or response.getheader("Content-Encoding") or response.getheader("Transfer-Encoding"):
+                    raise NativeError("MEDIA_RESPONSE_LIMIT",502)
+                content_range=response.getheader("Content-Range","")
+                if response.status==206:
+                    match=re.fullmatch(r"bytes ([0-9]{1,9})-([0-9]{1,9})/([0-9]{1,9})",content_range)
+                    if not match:raise NativeError("MEDIA_RANGE_SCHEMA",502)
+                    start,last,total=map(int,match.groups())
+                    if not 0<=start<=last<total<=16<<20 or last-start+1!=length:
+                        raise NativeError("MEDIA_RANGE_SCHEMA",502)
+                    requested=headers.get("Range","")
+                    spec=re.fullmatch(r"bytes=([0-9]{0,9})-([0-9]{0,9})",requested)
+                    if not spec:raise NativeError("MEDIA_RANGE_SCHEMA",502)
+                    a,b=spec.groups()
+                    expected_start=int(a) if a else max(0,total-int(b))
+                    expected_last=min(total-1,int(b)) if a and b else total-1
+                    if start!=expected_start or last!=expected_last:raise NativeError("MEDIA_RANGE_MISMATCH",502)
+                elif content_range or headers.get("Range"):raise NativeError("MEDIA_RANGE_MISMATCH",502)
+                raw=response.read(length+1) if method!="HEAD" else b""
+                if method!="HEAD" and len(raw)!=length:raise NativeError("MEDIA_RESPONSE_INCOMPLETE",502)
+                request_remaining(self.deadline)
+                if time.monotonic()>=end:raise NativeError("UPSTREAM_TIMEOUT")
+                return response.status,{"Content-Type":mime,"Content-Length":str(length),"Accept-Ranges":"bytes",**({"Content-Range":content_range} if content_range else {})},raw
             if response.status==204:
                 return None
             if response.getheader("Content-Type","").split(";")[0].strip().lower()!="application/json":

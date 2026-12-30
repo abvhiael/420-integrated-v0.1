@@ -77,6 +77,19 @@ class Handler(BaseHTTPRequestHandler):
         self._json(response.status,dict(response.body))
         return True
 
+    def _playback(self,client,path,token=None):
+        if self.command not in ("GET","HEAD"):raise NativeError("INVALID_PLAYBACK",405)
+        ranges=self.headers.get_all("Range",[])
+        if len(ranges)>1:raise NativeError("INVALID_RANGE",416)
+        status,headers,data=client.playback(self.command,path,token,ranges[0] if ranges else None)
+        self.send_response(status)
+        self.send_header("Cache-Control","private, no-store, max-age=0")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("X-Content-Type-Options","nosniff")
+        for k,v in headers.items():self.send_header(k,v)
+        self.end_headers()
+        if self.command!="HEAD":self.wfile.write(data)
+
     def _native(self,parsed):
         native=self.server.backend.native_runtime
         if not native: return self._json(503,{"version":"v1","error":{"code":"DEPENDENCY_UNRESOLVED","message":"native service unavailable"}})
@@ -88,6 +101,10 @@ class Handler(BaseHTTPRequestHandler):
             if path in ("/v1/compatibility","/v1/capabilities") and not q:
                 client=native.media()
                 data=client.compatibility() if path.endswith("compatibility") else client.capabilities()
+            elif re.fullmatch(r"/v1/publications/dt-[0-9a-f]{64}(?:/locator)?",path) and not q and self.command=="GET":
+                data=native.media().publication("GET",path.removeprefix("/v1/"))
+            elif re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",path) and not q:
+                return self._playback(native.media(),path.removeprefix("/v1/"))
             elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
                 data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True)
             elif path.startswith("/v1/assets/") and not q:
@@ -121,7 +138,9 @@ class Handler(BaseHTTPRequestHandler):
         parsed=urlparse(self.path)
         path=parsed.path
         prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
-        media=path.startswith("/native/media/v1/") and (self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
+        optional=self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/(?:publications/dt-[0-9a-f]{64}(?:/locator)?|playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43})",path)
+        if optional and not self.headers.get("X-DoobTube-Assertion"):return False
+        media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if not prefs and not media:return False
         if not self.server.edge:
             if self.command=="GET":
@@ -161,6 +180,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.command=="POST" and not q:
                 if p=="uploads/prepare":raise NativeError("LEGACY_UPLOAD_DISABLED",404)
                 elif p=="uploads/admit" or re.fullmatch(r"uploads/[0-9a-f]{64}/(chunk|finish|abandon)",p):data=client.scoped_upload("POST",p,payload,token,key)
+                elif re.fullmatch(r"publications/dt-[0-9a-f]{64}",p):data=client.publication("POST",p,payload=payload,session=token,key=key)
                 elif p=="livestreams":bind("controller");data=client.livestream_create(payload,token,key)
                 elif p=="notifications/subscriptions":bind("user_ref");data=client.subscribe(payload,token,key)
                 elif p=="signing/intents":bind("wallet");data=client.signing_intent(payload,token,key)
@@ -172,6 +192,9 @@ class Handler(BaseHTTPRequestHandler):
                 else:raise NativeError("NOT_FOUND",404)
             elif self.command=="DELETE" and re.fullmatch(r"notifications/subscriptions/[A-Za-z0-9._:-]{1,160}",p) and q=={"user_ref":wallet}:
                 data=client.unsubscribe(p.split("/")[2],wallet,token,key)
+            elif self.command in ("GET","HEAD") and not q and re.fullmatch(r"playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}",p):
+                self._playback(client,p,token);return True
+            elif self.command=="GET" and not q and re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",p):data=client.publication("GET",p,session=token)
             elif self.command=="GET" and not q and re.fullmatch(r"uploads/[0-9a-f]{64}",p):data=client.scoped_upload("GET",p,None,token,None)
             elif self.command=="GET" and re.fullmatch(r"livestreams/[A-Za-z0-9._:-]{1,160}",p) and q=={"controller":wallet}:
                 data=client.livestream(p.split("/")[1],wallet,token)
@@ -226,7 +249,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self,format,*args):
         # Never echo headers/body/auth material.
-        super().log_message(format,*args)
+        pass # Playback locators and private identifiers never enter access logs.
 
 class Server(ThreadingHTTPServer):
     def __init__(self,cfg:NonProductionConfig,backend:Backend,edge=None):

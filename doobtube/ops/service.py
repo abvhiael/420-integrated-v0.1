@@ -218,7 +218,7 @@ class ServiceHandler(DevelopmentHandler):
                 return self._json(out.status,dict(out.body))
             if p.startswith("/native/media/"):
                 if self._protected():return
-                if self.command!="GET":return self.error(405,"METHOD_NOT_ALLOWED")
+                if self.command!="GET" and not (self.command=="HEAD" and p.startswith("/native/media/v1/playback/")):return self.error(405,"METHOD_NOT_ALLOWED")
                 return self._native(parsed)
             if p.startswith(("/v1/","/native/","/doobtube-auth/","/420id-api/")):return self.error(404,"NOT_FOUND")
             if self.command not in ("GET","HEAD") or q:return self.error(404,"NOT_FOUND")

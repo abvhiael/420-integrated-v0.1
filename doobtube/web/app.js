@@ -22,7 +22,8 @@ function clearSensitive(){
   libraryEpoch++;preferencesEpoch++;subscriptionsEpoch++;subscriptionItems=[];setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);savedPreferences={};applyPreferences({});
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
-  for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
+  for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form','#moderator-form'])$(selector)?.reset();
+  const publicTarget=parseRoute(location.hash);if(publicTarget.name==='moderation'&&/^dt-[0-9a-f]{64}$/.test(publicTarget.param))$('#case-target').value=publicTarget.param;
   status('#live-state','Wallet authority cleared.');status('#upload-state','Wallet authority cleared.');
   status('#moderation-state','Wallet authority cleared.');
   if($('#identity-profile-id'))$('#identity-profile-id').value='';text('#identity-profile-state','Optional profile cleared.');show('#identity-profile-form',false);

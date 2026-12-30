@@ -46,8 +46,11 @@ class ModerationBrowser(unittest.TestCase):
             page.goto(ORIGIN+"/#/moderation/"+ASSET);page.wait_for_function("document.querySelector('#global-status').textContent.includes('Runtime resolved')",timeout=15000)
             page.locator("#connect-wallet").click();page.wait_for_function("document.querySelector('#wallet-state').textContent.includes('Wallet verified')")
             self.assertFalse(page.locator("#moderator-panel").is_visible())
+            self.assertEqual(page.locator("#case-target").input_value(),ASSET)
+
             page.locator("#report-form [name=reason]").fill("Content concern");page.locator("#report-form button[type=submit]").click()
-            page.wait_for_function("document.querySelector('#moderation-state').textContent.includes('Report recorded')")
+            try:page.wait_for_function("document.querySelector('#moderation-state').textContent.includes('Report recorded')")
+            except Exception as e:raise AssertionError(page.locator("#moderation-state").inner_text()) from e
             page.locator("#case-refresh").click();page.locator("#case-history").get_by_text("Content concern").wait_for()
             moderator=True;page.locator("#connect-wallet").click();page.locator("#moderator-panel").wait_for()
             page.locator("#moderator-queue").click();page.locator("#moderator-list button").first.click()

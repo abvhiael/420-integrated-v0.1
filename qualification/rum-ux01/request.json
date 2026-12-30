@@ -1,9 +1,0 @@
-{
-  "candidate": "5ae60bf1d46dc51cf440c999789ce95e6edb940d",
-  "scope": "Retain exact passing local package; independently diagnose and resolve canonical versus immutable delivery; refresh with skip-caching only if necessary; verify all 54 live faces and Return to Games; archive and integration preflight",
-  "priorRun": 52680405391,
-  "priorEvidence": "27e7c62e5064869d98a440c75b1da447dd2765a7",
-  "rerunLocal": false,
-  "artworkChanged": false,
-  "multiplayer": false
-}

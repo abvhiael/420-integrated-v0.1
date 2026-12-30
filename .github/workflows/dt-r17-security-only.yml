@@ -1,0 +1,116 @@
+name: DT-R17 focused defensive qualification
+on:
+  push:
+    branches: [dt-r17-security-only]
+    paths: [dt-r17-security.request]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: doobtube_test
+          POSTGRES_PASSWORD: doobtube_test
+          POSTGRES_DB: doobtube_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U doobtube_test -d doobtube_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DT_R06_TEST_ADMIN_DSN: 'postgresql://doobtube_test:doobtube_test@127.0.0.1:5432/doobtube_test?sslmode=disable'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29b290c5fc4f143fbe33feac29a0107dfe2a249b
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare exact source and isolated persistence environment
+        id: setup
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-app"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+          git rev-parse HEAD > "$d/source.txt"
+          python -m pip install -r doobtube/deploy/requirements-postgres.txt
+      - name: Browser client security, build and affected regression
+        if: steps.setup.outcome == 'success'
+        run: |
+          set -euo pipefail
+          npm --prefix doobtube/web run qualify 2>&1 | tee "$RUNNER_TEMP/dt17-app/web.log"
+      - name: Python scoped policy, transport, actual relay and owner regression
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          python -m compileall -q doobtube
+          python -m unittest -v doobtube.tests.test_doobtube_security doobtube.tests.test_doobtube_media doobtube.tests.test_doobtube_native doobtube.tests.test_doobtube_service 2>&1 | tee "$RUNNER_TEMP/dt17-app/python.log"
+      - name: SQLite and actual disposable PostgreSQL migration, limits and restore
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          python -m unittest -v doobtube.tests.test_doobtube_persistence.SQLiteTests.test_shared_relay_abuse_ledger doobtube.tests.test_doobtube_persistence.SQLiteTests.test_v2_migration_and_newer_schema_denial doobtube.tests.test_doobtube_persistence.SQLiteTests.test_backup_restore_and_checksum doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_shared_relay_abuse_ledger doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_v3_projection_migration_preserves_finalized_anchor doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_role_separation_and_postgres_restore doobtube.tests.test_doobtube_persistence.PostgreSQLTests.test_actual_http_postgresql_runtime_and_cross_replica_replay 2>&1 | tee "$RUNNER_TEMP/dt17-app/persistence.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt17-app
+          path: ${{ runner.temp }}/dt17-app
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      DT16_BROWSER: ${{ matrix.engine }}
+      DT10_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29b290c5fc4f143fbe33feac29a0107dfe2a249b
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned browser boundary regression
+        id: setup
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-browser"; mkdir -p "$d"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+          git rev-parse HEAD > "$d/source.txt"
+          node doobtube/web/scripts/build.mjs
+          python -m pip install playwright==1.57.0
+          python -m playwright install "$DT16_BROWSER"
+          npm install --prefix "$RUNNER_TEMP/dt17-axe" --no-audit --no-fund axe-core@4.10.3
+      - name: Actual browser same-origin client and scoped owner interactions
+        if: steps.setup.outcome == 'success'
+        run: |
+          set -euo pipefail
+          export DT16_AXE="$RUNNER_TEMP/dt17-axe/node_modules/axe-core/axe.min.js"
+          python -m unittest -v doobtube.tests.test_dt_r16_browser 2>&1 | tee "$RUNNER_TEMP/dt17-browser/owner.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt17-browser-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt17-browser

@@ -1,2 +1,2 @@
-b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
-Analysis-only: include directly imported indexer/model package; retain passing functional evidence.
+01c42db2578ad582e9fca019a8d8d26e7922024e
+shared application policy and patched Go toolchain

@@ -40013,11 +40013,13 @@
     "closureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json"
   },
   "pricklyPeteQualification": {
-    "status": "qualified-pending-integration",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "cbb788e3d9bd1fa9505b8b71b4f9a1da81872879",
     "calibrationRef": "qualification/abl-gfx05-06/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
     "projectionExceptions": 19,
-    "independentReadback": "qualification/abl-gfx05-06/independent-readback.json"
+    "independentReadback": "qualification/abl-gfx05-06/independent-readback.json",
+    "mergeCommit": "9d1e0fda3d36d6f54abffe1fde926baf1d997666",
+    "closureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
   }
 }

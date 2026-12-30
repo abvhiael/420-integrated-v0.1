@@ -1515,7 +1515,7 @@
         {
           "id": "GFX-05.06",
           "title": "Prickly Pete — 42 additional standard poses",
-          "status": "qualified-pending-integration",
+          "status": "closed",
           "predecessor": "GFX-05.05",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1533,7 +1533,8 @@
             "qualification/abl-gfx05-06/final-native-qualification.json",
             "qualification/abl-gfx05-06/final-anchor-calibration.json",
             "qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
-            "qualification/abl-gfx05-06/independent-readback.json"
+            "qualification/abl-gfx05-06/independent-readback.json",
+            "qualification/abl-gfx05-06/merge-and-closure.json"
           ],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-05/merge-and-closure.json",
@@ -1541,7 +1542,21 @@
           "nativeArtworkQualified": true,
           "artScaleQualified": true,
           "interactionAnchorsQualifiedArtOnly": true,
-          "acceptedProjectionExceptions": 19
+          "acceptedProjectionExceptions": 19,
+          "pullRequest": 1914,
+          "closedAt": "2026-12-29",
+          "mergeCommit": "9d1e0fda3d36d6f54abffe1fde926baf1d997666",
+          "closureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.07",
+          "title": "Skunky Brewster — 42 additional standard poses",
+          "status": "planned-ready",
+          "predecessor": "GFX-05.06",
+          "deliverableRefs": [],
+          "evidenceRefs": [],
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-06/merge-and-closure.json"
         }
       ]
     },
@@ -5419,7 +5434,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–05 closed; GFX-05.06 Prickly Pete qualified, integration pending. GFX-05.07 remains blocked until closure. No runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–06 closed; GFX-05.07 Skunky Brewster ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

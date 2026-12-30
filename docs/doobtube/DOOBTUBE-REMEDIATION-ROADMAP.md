@@ -23,7 +23,7 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R17 | Security and supply chain | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R18 | Resilience and performance | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R19 | Deployment reconciliation | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED; LIVE TESTNET GATES DEFERRED |
-| DT-R20 | Final pre-testnet freeze | ACTIVE |
+| DT-R20 | Final pre-testnet freeze | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED; LIVE GATES TRANSFERRED |
 
 DOOBTUBE-12 retains real public-testnet evidence. DOOBTUBE-13 remains Genesis/production acceptance. Do not promote local or simulated evidence to live readiness.
 
@@ -63,3 +63,8 @@ No additional Render compute charges or subscription extensions authorized at pr
 - DT-R19-L04: Inject verify-full database DSNs into deployed processes; verify connectivity, persistence, backup schedule, recovery and operational SLOs; revisit paid backup features only with owner approval.
 - DT-R19-L05: Provision trusted ingress; verify canonical DNS, TLS, HTTPS redirect, private listener isolation and protected runtime bindings, secret rotation and alerting.
 - DT-R19-L06: Verify exact-source hosted artifacts and actual Cloudflare build, then qualify live end-to-end workflows and archive evidence before release or public admission.
+
+
+### DT-R20 final closeout
+
+DT-R20 CLOSED at repository scope on 2026-12-30. DT-R01–DT-R20 complete. Frozen pre-testnet implementation `6ce10479d5b82c40535e5408a0cc1b7834687f8f`; integrated at `a7c7894e8ac7e4a02ea19647184d6fc6f1ef1195`. All 19 earlier acceptance records, 127 retained archives, 314 evidence files and 36 findings reconciled; 243 ABI records (15 interface pairs, 44 functions), 163 Python tests and frontend/Go/backend qualification passed after two test-only migration-fixture corrections. Both new ZIPs independently read back and SHA-256 verified. Final exact-source manifest: `qualification/doobtube-dt-r20/frozen-deployment-manifest.json`; acceptance: `docs/doobtube/DT-R20-ACCEPTANCE.json`; receipt: `qualification/doobtube-dt-r20-merge-receipt.json`. DOOBTUBE-12 remains blocked on approved live public testnet and real dependencies; six DT-R19-L01–L06 gates and all applicable live findings transferred, not waived. DOOBTUBE-13 remains separate. No additional spend, subscription change or live activation authorized.

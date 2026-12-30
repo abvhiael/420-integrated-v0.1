@@ -1,5 +1,5 @@
 """Ordered, transactional migrations. PostgreSQL DDL uses a separate owner."""
-SCHEMA_VERSION=3
+SCHEMA_VERSION=4
 MIGRATIONS={
 1: """
                 CREATE TABLE IF NOT EXISTS idempotency (
@@ -79,9 +79,32 @@ CREATE TABLE dead_letters (
  job_id TEXT PRIMARY KEY REFERENCES jobs(job_id) ON DELETE CASCADE,
  reason TEXT NOT NULL, failed_at TEXT NOT NULL
 );
+""",
+4: """
+CREATE TABLE projection_events (
+ height BIGINT NOT NULL REFERENCES projection_blocks(height) ON DELETE CASCADE,
+ log_index BIGINT NOT NULL CHECK(log_index>=0),
+ tx_hash TEXT NOT NULL,
+ asset_id TEXT NOT NULL,
+ payload_json TEXT NOT NULL,
+ PRIMARY KEY(height,log_index)
+);
+CREATE INDEX projection_asset_history_idx ON projection_events(asset_id,height,log_index);
+CREATE TABLE projection_state (
+ k TEXT PRIMARY KEY,
+ generation TEXT NOT NULL,
+ needs_rebuild INTEGER NOT NULL CHECK(needs_rebuild IN (0,1))
+);
+CREATE TABLE feed_snapshots (
+ snapshot_id TEXT PRIMARY KEY,
+ expires_at BIGINT NOT NULL,
+ source TEXT NOT NULL,
+ payload_json TEXT NOT NULL
+);
+CREATE INDEX feed_snapshot_expiry_idx ON feed_snapshots(expires_at);
 """
 }
-TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters","edge_nonces")
+TABLES=("meta","idempotency","preferences","jobs","projection_blocks","feed_items","media_sessions","job_effects","dead_letters","edge_nonces","projection_events","projection_state","feed_snapshots")
 COLUMNS={
 "meta":("k","v"),
 "idempotency":("k","actor","operation","request_hash","response_json","created_at"),
@@ -92,7 +115,10 @@ COLUMNS={
 "media_sessions":("session_id","spec_json","state","desired_live","reconnect_attempts","last_error","updated_at"),
 "job_effects":("job_id","effect_key","request_hash","state","receipt_json"),
 "dead_letters":("job_id","reason","failed_at"),
-"edge_nonces":("nonce_hash","expires_at")
+"edge_nonces":("nonce_hash","expires_at"),
+"projection_events":("height","log_index","tx_hash","asset_id","payload_json"),
+"projection_state":("k","generation","needs_rebuild"),
+"feed_snapshots":("snapshot_id","expires_at","source","payload_json")
 }
 JOB_CHECK="""state IN ('PENDING','RETRY','RUNNING','DONE','FAILED','RECONCILE')
  AND attempts>=0 AND max_attempts BETWEEN 1 AND 10 AND attempts<=max_attempts

@@ -14,3 +14,4 @@ GRANT SELECT, INSERT, UPDATE ON doobtube.preferences, doobtube.jobs, doobtube.jo
 GRANT SELECT, INSERT ON doobtube.dead_letters TO doobtube_runtime;
 GRANT SELECT, INSERT, UPDATE, DELETE ON doobtube.projection_blocks, doobtube.feed_items TO doobtube_runtime;
 GRANT SELECT, INSERT, DELETE ON doobtube.edge_nonces TO doobtube_runtime;
+GRANT SELECT, INSERT, UPDATE, DELETE ON doobtube.projection_events, doobtube.projection_state, doobtube.feed_snapshots TO doobtube_runtime;

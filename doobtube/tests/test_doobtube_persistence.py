@@ -183,8 +183,9 @@ class SQLiteTests(Shared,unittest.TestCase):
         s.db.execute("UPDATE meta SET v='99'");s.close()
         with self.assertRaises(PersistenceError):Store(path)
 
+from doobtube.tests.test_doobtube_projection import Checks as ProjectionChecks
 @unittest.skipUnless(os.environ.get("DT_R06_TEST_ADMIN_DSN"),"isolated PostgreSQL qualification only")
-class PostgreSQLTests(Shared,unittest.TestCase):
+class PostgreSQLTests(Shared,ProjectionChecks,unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import psycopg
@@ -265,6 +266,24 @@ class PostgreSQLTests(Shared,unittest.TestCase):
             self.assertFalse((self.root/"unused").exists())
         finally:
             for service,t in services:service.drain();t.join(3)
+    def test_v3_projection_migration_preserves_finalized_anchor(self):
+        self.owner.db.execute("INSERT INTO projection_blocks VALUES(0,'h0','',1,'now')")
+        self.owner.db.execute("INSERT INTO feed_items VALUES('old',0,'h0','old','creator','now')")
+        for t in ("projection_events","projection_state","feed_snapshots"):self.owner.db.execute("DROP TABLE "+t)
+        self.owner.db.execute("UPDATE meta SET v='3'")
+        try:
+            with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
+            self.owner.migrate()
+            self.assertEqual(self.owner.finalized_height(),0)
+            self.assertEqual(self.owner.db.execute("SELECT count(*) AS n FROM feed_items").fetchone()["n"],0)
+            self.assertEqual(self.owner.db.execute("SELECT needs_rebuild FROM projection_state").fetchone()["needs_rebuild"],1)
+        finally:
+            # Restore owner grants for new v4 tables; the next test resets them.
+            sql=pathlib.Path("doobtube/deploy/postgres-roles.sql").read_text()
+            sql="\n".join(x for x in sql.splitlines() if not x.startswith("--"))
+            with self.owner.tx():
+                for statement in sql.split(";"):
+                    if statement.strip():self.owner.db.execute(statement)
     def test_role_separation_and_postgres_restore(self):
         with self.assertRaises(PersistenceError):self.owner.verify_runtime_role()
         for sql in ("CREATE TABLE forbidden(id int)","UPDATE meta SET v='99'","DELETE FROM idempotency","TRUNCATE jobs"):
@@ -280,6 +299,6 @@ class PostgreSQLTests(Shared,unittest.TestCase):
         self.owner.db.execute("UPDATE meta SET v='99'")
         try:
             with self.assertRaises(PersistenceError):Store("",dsn=self.runtime_dsn)
-        finally:self.owner.db.execute("UPDATE meta SET v='3'")
+        finally:self.owner.db.execute("UPDATE meta SET v='4'")
 
 if __name__=="__main__":unittest.main()

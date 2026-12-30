@@ -17,6 +17,8 @@ from doobtube.api.errors import (
 from doobtube.api.persistence import Store, PersistenceError
 from doobtube.api.database import DBError
 from doobtube.api.jobs import Worker
+from doobtube.api.projection import Projection
+from doobtube.api.owner_feed import OwnerFeed
 from doobtube.security import AbuseGuard, SecurityDenied, redact_sensitive_text
 from doobtube.api.types import (
     API_VERSION, MAX_IDEMPOTENCY_KEY, MAX_PAGE_LIMIT, AuthContext, ProjectionEvent,
@@ -77,6 +79,8 @@ class Backend:
         self.config = config
         self.store = store or Store(config.database_path)
         self.native_runtime = native_runtime
+        self.projection=Projection(self.store)
+        self.owner_feed=OwnerFeed(self.store,native_runtime,config.chain_id,config.network) if native_runtime else None
         self.dependency_probe = dependency_probe or (lambda: {})
         self.now = now
         self.metrics = Metrics()
@@ -236,42 +240,9 @@ class Backend:
             raise APIError(INVALID_REQUEST, "invalid limit", 400)
         if limit < 1 or limit > MAX_PAGE_LIMIT:
             raise APIError(INVALID_REQUEST, f"limit must be 1..{MAX_PAGE_LIMIT}", 400)
-        try:
-            offset = 0 if self.native_runtime else decode_cursor(request.query.get("cursor", ""))
-        except Exception:
-            raise APIError(INVALID_REQUEST, "invalid cursor", 400)
-        if self.native_runtime:
-            from doobtube.integrations.transport import NativeError
-            try:
-                page=self.native_runtime.media().assets(request.query.get("cursor",""),limit)
-                items=[]
-                for asset in page["items"]:
-                    if asset.get("status")!="READY" or asset.get("visibility")!="PUBLIC": continue
-                    if not isinstance(asset.get("id"),str) or not asset["id"]: continue
-                    provenance=asset.get("provenance") or {}
-                    items.append({"media_asset_id":asset["id"],"title":asset.get("title") or asset["id"],
-                                  "creator_ref":asset.get("owner_ref",""),"block_height":provenance.get("block_number",0),
-                                  "updated_at":asset.get("updated_at","")})
-                return self._ok(200,{"items":items,"next_cursor":page.get("next_cursor","")})
-            except NativeError as exc:
-                raise APIError(UNAVAILABLE,"canonical Media feed unavailable",exc.status) from None
-        rows = self.store.feed_page(offset, limit + 1)
-        more = len(rows) > limit
-        rows = rows[:limit]
-        items = [
-            {
-                "media_asset_id": row["media_asset_id"],
-                "title": row["title"],
-                "creator_ref": row["creator_ref"],
-                "block_height": row["block_height"],
-                "updated_at": row["updated_at"],
-            }
-            for row in rows
-        ]
-        return self._ok(200, {
-            "items": items,
-            "next_cursor": encode_cursor(offset + limit) if more else "",
-        })
+        if self.owner_feed:
+            return self._ok(200,self.owner_feed.page(request.query.get("cursor",""),limit))
+        return self._ok(200,self.projection.local_page(request.query.get("cursor",""),limit))
 
     def request_rebuild(self, request: Request) -> Response:
         auth = self._auth(request, capability="doobtube.operator.rebuild")
@@ -305,50 +276,13 @@ class Backend:
         self.abuse.require(auth.operator_ref or auth.wallet or "", "operator.metrics")
         return self._ok(200, {"counters": self.metrics.snapshot()})
 
-    def apply_projection(self, event: ProjectionEvent) -> None:
-        if event.block_height < 0 or not event.block_hash:
-            raise APIError(INVALID_REQUEST, "invalid projection event", 400)
-        if event.finalized_height > event.block_height:
-            raise APIError(INVALID_REQUEST, "finalized height cannot exceed event height", 400)
+    def apply_projection(self,event):
+        if self.native_runtime:raise APIError(FORBIDDEN,"isolated event API only",403)
+        self.projection.apply(self.projection.legacy(event),complete=False)
 
-        with self.store.tx():
-            self.store.lock_scope('doobtube:projection')
-            existing = self.store.block_at(event.block_height)
-            if existing:
-                if existing["block_hash"] == event.block_hash:
-                    return
-                if bool(existing["finalized"]):
-                    raise APIError(CONFLICT, "finalized projection history conflict", 409)
-                ancestor_height = event.block_height - 1
-                if ancestor_height < self.store.finalized_height():
-                    raise APIError(CONFLICT, "reorg crosses finalized boundary", 409)
-                self.store.rollback_after(ancestor_height)
-
-            tip = self.store.tip()
-            if tip:
-                if event.block_height != tip["height"] + 1:
-                    raise APIError(CONFLICT, "non-contiguous projection event", 409)
-                if event.parent_hash != tip["block_hash"]:
-                    if bool(tip["finalized"]):
-                        raise APIError(CONFLICT, "parent mismatch at finalized tip", 409)
-                    raise APIError(CONFLICT, "projection parent mismatch requires explicit rollback event", 409)
-            elif event.block_height != 0:
-                raise APIError(CONFLICT, "projection must start from genesis/rebuild origin", 409)
-
-            self.store.put_projection_event(event, rfc3339(event.observed_at))
-            self.store.mark_finalized_through(event.finalized_height)
-
-    def rebuild_projection(self, events: Iterable[ProjectionEvent]) -> int:
-        ordered = list(events)
-        if any(ordered[i].block_height >= ordered[i+1].block_height for i in range(len(ordered)-1)):
-            raise APIError(INVALID_REQUEST, "rebuild events must be strictly ordered", 400)
-        count = 0
-        with self.store.tx():
-            self.store.lock_scope('doobtube:projection')
-            self.store.clear_projection()
-            for event in ordered:
-                self.apply_projection(event)
-                count += 1
+    def rebuild_projection(self,events):
+        if self.native_runtime:raise APIError(FORBIDDEN,"isolated event API only",403)
+        count=self.projection.rebuild([self.projection.legacy(e) for e in events],complete=False)
         self.metrics.inc("projection_rebuilds_total")
         return count
 

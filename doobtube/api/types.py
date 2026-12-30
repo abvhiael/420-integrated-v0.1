@@ -92,3 +92,5 @@ class ProjectionEvent:
     title: str
     creator_ref: str
     observed_at: datetime
+    transaction_hash: str = ""
+    log_index: int = 0

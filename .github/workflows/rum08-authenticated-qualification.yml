@@ -1,0 +1,140 @@
+name: RUM-08 isolated authenticated Rummy multiplayer and responsive qualification
+on:
+  push:
+    branches: ['implementation/rum-08-multiplayer']
+    paths: ['qualification/rum08/request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ca05
+          POSTGRES_PASSWORD: ca05_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U ca05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://ca05:ca05_ci@localhost:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages
+            services
+            cmd
+            internal
+            protocols
+            execution
+            sdk
+            indexer
+            deployments/bong-goggles-rummy
+            docs/games/classics/rummy/v1
+            qualification/rum08
+            qualification/rum05/receipts
+            bong-goggles/web/assets/games/rummy
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Pin candidate and materialize Go dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p rum08-output
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          req=json.loads(pathlib.Path('qualification/rum08/request.json').read_text())
+          assert git('rev-parse','HEAD^')==req['candidate']
+          assert git('diff','--name-only','HEAD^','HEAD')=='qualification/rum08/request.json'
+          pathlib.Path('rum08-output/SOURCE').write_text(git('rev-parse','HEAD')+'\n')
+          pathlib.Path('rum08-output/SOURCE-BLOBS').write_text(git('ls-tree','-r','HEAD','packages/rummy','services/bong-goggles-account-social','deployments/bong-goggles-rummy','bong-goggles/web/assets/games/rummy','bong-goggles/web/core/rummy-art.js','bong-goggles/web/core/rummy-art.json','bong-goggles/web/package-lock.json','go.mod','go.sum')+'\n')
+          paths=git('ls-tree','-r','--name-only','HEAD').splitlines()
+          dirs=sorted({str(pathlib.PurePosixPath(p).parent) for p in paths if p.endswith('.go') and not pathlib.Path(p).is_file() and '/' in p})
+          if dirs:subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join(dirs)+'\n',text=True,check=True)
+          PY
+          cmp packages/rummy/profile.json docs/games/classics/rummy/v1/profile.json
+          go list -deps -test -tags account420_integration ./services/bong-goggles-account-social > rum08-output/GO-DEPENDENCIES
+      - name: Install pinned artwork publisher and browser tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Internal publication and release-lock checks
+        env:
+          RUMMY_INTERNAL_TABLETOP: '1'
+        run: |
+          set -euo pipefail
+          export RUMMY_TABLETOP_OUTPUT="$RUNNER_TEMP/rummy-online-tabletop"
+          if CF_PAGES=1 node packages/rummy/tabletop/build-internal.mjs "$RUNNER_TEMP/rummy-public"; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/rummy-public"
+          if node packages/rummy/tabletop/build-internal.mjs "$PWD/bong-goggles/web/dist"; then exit 1; fi
+          node packages/rummy/tabletop/build-internal.mjs "$RUMMY_TABLETOP_OUTPUT" | tee rum08-output/publication.log
+          cp "$RUMMY_TABLETOP_OUTPUT/internal-manifest.json" rum08-output/
+          python3 - <<'PY'
+          import json
+          a=json.load(open('qualification/rum05/receipts/internal-manifest.json'));b=json.load(open('rum08-output/internal-manifest.json'))
+          assert a['art']==b['art'] and a['artCount']==b['artCount']==203
+          assert any(f['name']=='tabletop/online.html' for f in b['files'])
+          PY
+          echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
+          echo "RUMMY_TABLETOP_EVIDENCE=$PWD/rum08-output" >> "$GITHUB_ENV"
+      - name: Online model and affected wallet-free local regression
+        run: |
+          set -euo pipefail
+          node --test packages/rummy/tabletop/online-model.test.mjs packages/rummy/tabletop/local.test.mjs | tee rum08-output/model.tap
+          node packages/rummy/tabletop/local-browser.test.mjs | tee rum08-output/local-browser.log
+      - name: Isolated authenticated PostgreSQL and actual browser qualification
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^Test(RUM08AuthenticatedBrowser|RUM08RematchConsent|RUM07RestrictedGrants)$' | tee rum08-output/postgres.log
+          grep -q 'RUM08 AUTHENTICATED BROWSER RESPONSIVE AND RECOVERY PASS' rum08-output/postgres.log
+          grep -q 'RUM08 REMATCH CONSENT AND IDEMPOTENCY PASS' rum08-output/postgres.log
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd rum08-output
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rum08-authenticated-multiplayer
+          path: rum08-output/
+      - name: Archive and independently verify passing receipts
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/rum08/receipts
+          cp rum08-output/* qualification/rum08/receipts/
+          (cd qualification/rum08/receipts && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/rum08/receipts/
+          git commit -m 'RUM-08: archive authenticated multiplayer and responsive evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/rum-08-multiplayer
+          git fetch --depth=1 origin refs/heads/implementation/rum-08-multiplayer
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git checkout --detach FETCH_HEAD
+          (cd qualification/rum08/receipts && sha256sum -c SHA256SUMS)

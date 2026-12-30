@@ -1,0 +1,161 @@
+name: DT-R14 discovery and browser qualification
+on:
+  push:
+    branches: [dt-r14-deletion-only]
+    paths: [dt-r14-deletion.request]
+permissions:
+  contents: read
+jobs:
+  media-processing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a4aad37f3111741e91c317b41617d88f70c37636
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /media/
+            /execution/storage/
+            /sdk/storage420/
+            /cmd/420media-node/
+            /indexer/
+            *.go
+            *.sql
+            *.json
+            /go.mod
+            /go.sum
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify exact candidate and build local codec fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a4aad37f3111741e91c317b41617d88f70c37636"
+          mkdir -p "$RUNNER_TEMP/dt-r14"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r14/source.txt"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          build="$(mktemp -d)"
+          mkdir -p "$build/rootfs"
+          for exe in "$(command -v ffmpeg)" "$(command -v ffprobe)"; do
+            cp -L --parents "$exe" "$build/rootfs"
+            ldd "$exe" > "$build/libs"
+            if grep -F 'not found' "$build/libs"; then exit 1; fi
+            awk '{for(i=1;i<=NF;i++)if($i~/^\//){print $i;break}}' "$build/libs" | while IFS= read -r lib; do
+              cp -L --parents "$lib" "$build/rootfs"
+            done
+          done
+          mkdir -p "$build/rootfs/tmp"
+          printf '%s\n' 'FROM scratch' 'COPY rootfs /' 'ENV PATH=/usr/bin:/bin' > "$build/Dockerfile"
+          docker build --network=none --pull=false -t dt-r14-codec-fixture "$build"
+          image="$(docker image inspect --format '{{.Id}}' dt-r14-codec-fixture)"
+          printf 'DT09_CODEC_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+          printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r14/codec-image.txt"
+          ffmpeg -version > "$RUNNER_TEMP/dt-r14/ffmpeg-version.txt"
+          rm -rf "$build"
+      - name: Qualify affected provider-backed publication lifecycle and delivery
+        run: |
+          set -euo pipefail
+          DT14_QUALIFY=1 go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$' 2>&1 | tee "$RUNNER_TEMP/dt-r14/tests.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT14Deletion' "$RUNNER_TEMP/dt-r14/tests.log"
+          go test -race -count=1 -v ./media/storage -run '^TestDT12OwnerLibrary$' 2>&1 | tee "$RUNNER_TEMP/dt-r14/library.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives/DT10Publication/DT14PlaybackWithdrawal' "$RUNNER_TEMP/dt-r14/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r14-media-deletion
+          path: ${{ runner.temp }}/dt-r14/
+          if-no-files-found: error
+          retention-days: 7
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a4aad37f3111741e91c317b41617d88f70c37636
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /services/420id/
+            /compute/worker/
+            /media/
+            /execution/storage/
+            /sdk/
+            /indexer/
+            *.go
+            *.sql
+            *.json
+            /go.mod
+            /go.sum
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify exact relay and watch client
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a4aad37f3111741e91c317b41617d88f70c37636"
+          mkdir -p "$RUNNER_TEMP/dt-r14-application"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r14-application/source.txt"
+          python3 -m unittest -v doobtube.tests.test_dt_r14_deletion 2>&1 | tee "$RUNNER_TEMP/dt-r14-application/python.log"
+          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT14DeletionGateway$' 2>&1 | tee "$RUNNER_TEMP/dt-r14-application/gateway.log"
+          grep -F -- '--- PASS: TestDT14DeletionGateway' "$RUNNER_TEMP/dt-r14-application/gateway.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r14-application
+          path: ${{ runner.temp }}/dt-r14-application/
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a4aad37f3111741e91c317b41617d88f70c37636
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped browser dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Run built watch client under constrained delivery
+        env:
+          DT10_BROWSER: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a4aad37f3111741e91c317b41617d88f70c37636"
+          mkdir -p "$RUNNER_TEMP/dt-r14-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/dt-r14-browser/source.txt"
+          node doobtube/web/scripts/build.mjs
+          python -m unittest -v doobtube.tests.test_dt_r14_browser 2>&1 | tee "$RUNNER_TEMP/dt-r14-browser/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r14-browser-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt-r14-browser/
+          if-no-files-found: warn
+          retention-days: 7

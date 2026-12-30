@@ -1,0 +1,75 @@
+name: FF-A production-shaped single-player qualification
+on:
+  push:
+    branches: ['qualification/ff-release-a-only']
+    paths: ['qualification/ff-release-a/request.json']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7048375038957e822414c1471eb9217810aba0d
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read existing production configuration
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a7048375038957e822414c1471eb9217810aba0d"
+          mkdir -p ../../qualification/pt16-live ../../qualification/ff-release-a/evidence
+          node scripts/pt16-pages.mjs prepare
+          cp ../../qualification/pt16-live/{pages-before.json,previous-runtime.json} ../../qualification/ff-release-a/evidence/
+      - name: Build exact production candidate
+        working-directory: bong-goggles/web
+        env:
+          BG_FORTY_FIVES_ACTIVATION: production-local
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build | tee ../../qualification/ff-release-a/evidence/build.txt
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          assert.deepEqual(await read('dist/runtime-config.json'),await read('../../qualification/ff-release-a/evidence/previous-runtime.json'),'Existing production runtime flags must remain identical');
+          JS
+          FF_A_EVIDENCE="$PWD/../../qualification/ff-release-a/evidence" node scripts/qualify-ff-release-a.mjs | tee ../../qualification/ff-release-a/evidence/publication.txt
+      - name: Affected browser publication and responsiveness
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          export FF_A_EVIDENCE="$PWD/../../qualification/ff-release-a/evidence"
+          export FF_A_PLAYWRIGHT="$RUNNER_TEMP/ff-a-playwright"
+          npm install --prefix "$FF_A_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF_A_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/qualify-ff-release-a-browser.mjs | tee "$FF_A_EVIDENCE/browser.txt"
+      - name: Seal production candidate
+        run: |
+          set -euo pipefail
+          d=qualification/ff-release-a/evidence
+          git rev-parse HEAD > "$d/SOURCE"
+          git ls-tree -r HEAD packages/forty-fives bong-goggles/web > "$d/source-tree.txt"
+          (cd bong-goggles/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/package.sha256"
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff-release-a-evidence
+          path: qualification/ff-release-a/evidence/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ff-release-a-production-candidate
+          path: bong-goggles/web/dist/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7

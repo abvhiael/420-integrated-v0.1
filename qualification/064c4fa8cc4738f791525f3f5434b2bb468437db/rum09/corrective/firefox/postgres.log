@@ -1,0 +1,24 @@
+=== RUN   TestRUM08AuthenticatedBrowser
+    rum08_browser_integration_test.go:33: browser: exit status 1
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+        
+        409 !== 200
+        
+            at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/packages/rummy/tabletop/online-browser.test.mjs:26:654 {
+          generatedMessage: true,
+          code: 'ERR_ASSERTION',
+          actual: 409,
+          expected: 200,
+          operator: 'strictEqual',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestRUM08AuthenticatedBrowser (7.58s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	7.628s
+FAIL

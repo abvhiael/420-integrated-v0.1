@@ -1,0 +1,64 @@
+=== RUN   TestRUM08AuthenticatedBrowser
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38916: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38928: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38932: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38944: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38956: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38962: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38966: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38978: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:38992: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39002: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39014: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39028: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39034: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39050: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39052: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39074: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39084: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39110: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39114: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39122: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39134: remote error: tls: unknown certificate
+2026/12/30 01:37:25 http: TLS handshake error from 127.0.0.1:39160: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39174: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39184: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39200: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39214: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39226: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39228: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39254: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39272: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39268: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39282: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39296: remote error: tls: unknown certificate
+2026/12/30 01:37:30 http: TLS handshake error from 127.0.0.1:39306: remote error: tls: unknown certificate
+    rum08_browser_integration_test.go:33: browser: exit status 1
+        RUM09 authenticated progress chromium 10 15 active
+        RUM09 authenticated progress chromium 20 25 active
+        RUM09 authenticated progress chromium 30 35 active
+        RUM09 authenticated progress chromium 40 45 active
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'hand_complete'
+        - 'complete'
+        
+            at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/packages/rummy/tabletop/online-browser.test.mjs:44:9 {
+          generatedMessage: true,
+          code: 'ERR_ASSERTION',
+          actual: 'hand_complete',
+          expected: 'complete',
+          operator: 'strictEqual',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestRUM08AuthenticatedBrowser (30.20s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	30.262s
+FAIL

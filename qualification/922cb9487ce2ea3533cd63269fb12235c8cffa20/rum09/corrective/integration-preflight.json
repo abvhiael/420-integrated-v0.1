@@ -1,0 +1,35 @@
+{
+  "source": "922cb9487ce2ea3533cd63269fb12235c8cffa20",
+  "base": "bf5cdebba522413aed38ed40867a9d517132eac9",
+  "paths": [
+    "packages/rummy/ai-runtime.mjs",
+    "packages/rummy/tabletop/accessibility.mjs",
+    "packages/rummy/tabletop/browser-accessibility.test-helpers.mjs",
+    "packages/rummy/tabletop/build-internal.mjs",
+    "packages/rummy/tabletop/local-browser.test.mjs",
+    "packages/rummy/tabletop/online-browser.test.mjs",
+    "packages/rummy/tabletop/online-entry.mjs",
+    "packages/rummy/tabletop/online.css",
+    "packages/rummy/tabletop/tabletop.css",
+    "packages/rummy/tabletop/tabletop.mjs"
+  ],
+  "blobs": {
+    "packages/rummy/ai-runtime.mjs": "305ac6d77aacbb1c986e412106fa6e4c6b7a35a4",
+    "packages/rummy/tabletop/accessibility.mjs": "313be4aabf7f9baf348dc74573b4fdd1befd92cd",
+    "packages/rummy/tabletop/browser-accessibility.test-helpers.mjs": "f14c3b0d7bd90085ac7c0ca4baa9c5a27bfef6a1",
+    "packages/rummy/tabletop/build-internal.mjs": "af885bfb866301b5bdbd25f76759ce51b1ba27be",
+    "packages/rummy/tabletop/local-browser.test.mjs": "2db988b7e9048b78527b55c23a65bdc013dfdd3b",
+    "packages/rummy/tabletop/online-browser.test.mjs": "17f903e8ed7c79af35dd5ad3d9b46da004f6676d",
+    "packages/rummy/tabletop/online-entry.mjs": "037027509f4c8e8b7e5f35ae411518c11b503e81",
+    "packages/rummy/tabletop/online.css": "28713bec1aac68819a9fd85657353c4c2761649e",
+    "packages/rummy/tabletop/tabletop.css": "ded8cd2962eb0ea5e770fcd2367b4a1d87a1879f",
+    "packages/rummy/tabletop/tabletop.mjs": "241b260508aa410afa846ceb1e7d2ddb702b9b8d"
+  },
+  "workflowsScanned": 1144,
+  "prospectiveTriggers": [],
+  "removedTemporaryPaths": [
+    ".github/workflows/rum09-browser-qualification.yml",
+    "qualification/rum09/qualification-workflow.yml",
+    "qualification/rum09/request.json"
+  ]
+}

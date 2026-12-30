@@ -79,3 +79,27 @@ func(s *Server) handleVideoPublication(w http.ResponseWriter,r *http.Request){
  }
  v,e:=s.videoPublications.View(r.Context(),id);if e!=nil{s.backendError(w,e);return};s.write(w,200,v)
 }
+
+ // OwnerLibrary is an optional owner-only extension, not a public projection.
+ type LibraryItem struct { PublicationView; Upload UploadView `json:"upload"` }
+ type OwnerLibrary interface{ Library(context.Context,string,int)(Page[LibraryItem],error) }
+ func(s *Server) handleOwnerLibrary(w http.ResponseWriter,r *http.Request){
+  w.Header().Set("Cache-Control","private, no-store")
+  if s.Security==nil{s.fail(w,503,CodeUnavailable,"library unavailable");return}
+  if _,ok:=AuthenticatedActor(r.Context());!ok{s.fail(w,401,CodeUnauthorized,"verified wallet required");return}
+  v,ok:=s.videoPublications.(OwnerLibrary);if !ok{s.fail(w,503,CodeUnavailable,"library unavailable");return}
+  cursor,limit,ok:=s.pageQuery(w,r);if !ok{return};if limit>24{limit=24}
+  p,e:=v.Library(r.Context(),cursor,limit);if e!=nil{s.backendError(w,e);return};s.write(w,200,p)
+ }
+
+type ChannelPublications interface{ Channel(context.Context,string,string,int)(Page[PublicationView],error) }
+var channelWallet=regexp.MustCompile("^0x[0-9a-f]{40}$")
+func(s *Server) handleChannelPublications(w http.ResponseWriter,r *http.Request){
+ w.Header().Set("Cache-Control","no-store")
+ if s.Security==nil{s.fail(w,503,CodeUnavailable,"channel unavailable");return}
+ creator:=r.PathValue("creator")
+ if !channelWallet.MatchString(creator)||creator=="0x"+strings.Repeat("0",40){s.fail(w,400,CodeInvalidRequest,"invalid creator");return}
+ v,ok:=s.videoPublications.(ChannelPublications);if !ok{s.fail(w,503,CodeUnavailable,"channel unavailable");return}
+ cursor,limit,ok:=s.pageQuery(w,r);if !ok{return};if limit>24{limit=24}
+ p,e:=v.Channel(r.Context(),creator,cursor,limit);if e!=nil{s.backendError(w,e);return};s.write(w,200,p)
+}

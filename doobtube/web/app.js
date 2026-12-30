@@ -19,6 +19,7 @@ function clearSensitive(){
   stopCapture();pendingLiveCreate=null;liveSessions=[];setChildren('#live-session',[new Option('Select a session','')]);
   clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
   state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
+  libraryEpoch++;preferencesEpoch++;subscriptionsEpoch++;subscriptionItems=[];setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);savedPreferences={};applyPreferences({});
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
   for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
@@ -33,7 +34,7 @@ function acceptSession(value){
   if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
   if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet))clearSensitive();
   state.session=value;show('#identity-profile-form',value?.walletVerified===true);
-  renderRuntime();
+  renderRuntime();if(value&&(value.account||value.walletVerified)&&state.dt){void loadPreferences();if(parseRoute(location.hash).name==='library')void loadLibrary();if(parseRoute(location.hash).name==='subscriptions')void loadSubscriptions();}
 }
 function requireWallet(scope){
   if(scope&&!feature(state.config,scope))throw Error('Workflow unavailable until its owning service is qualified.');
@@ -59,6 +60,7 @@ function route(){
   if(r.name==='creator')renderCreator(r.param);
   if(r.name==='library')loadLibrary();
   if(r.name==='status')renderStatus();
+  if(r.name==='subscriptions'){void loadPreferences();void loadSubscriptions();}
   if(r.name==='live'){void refreshPublicLive();scheduleLivePoll();if(state.session?.walletVerified)void refreshLive();}
   else{stopCapture();clearLiveViewer();clearTimeout(livePoll);}
 }
@@ -102,6 +104,7 @@ async function boot(){
     [state.compat,state.caps]=await Promise.all([state.media.compatibility(),state.media.capabilities()]);
     validateMediaAuthority(state.compat,state.caps,state.config.network);
     status('#global-status','Runtime resolved. Public viewing is available without Wallet connection.','success');
+    if(state.session?.account||state.session?.walletVerified)await loadPreferences();
     await loadFeed();
   }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;state.compat=null;state.caps=null;}
   finally{renderRuntime();route();}
@@ -127,22 +130,22 @@ async function loadFeed({append=false}={}){
     if(epoch!==feedEpoch)return;
     const items=Array.isArray(p.items)?p.items:[];
     state.feed=append?[...state.feed,...items]:items;state.feedCursor=p.next_cursor||'';
-    renderItems('#feed-grid',state.feed);show('#feed-empty',state.feed.length===0);show('#feed-more',!!state.feedCursor);
+    renderPreferredFeed();show('#feed-more',!!state.feedCursor);
   }catch(e){if(epoch!==feedEpoch)return;show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',true);}
   finally{if(epoch===feedEpoch)show('#feed-loading',false);}
 }
-let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[];
+let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[],searchEpoch=0;
 async function search(event,append=false){
-  event?.preventDefault();
+  event?.preventDefault();const epoch=++searchEpoch;
   if(!append){nativeSearchQuery=$('#search-query').value;nativeSearchCursor='';nativeSearchItems=[];setChildren('#search-results',[]);}
   show('#search-more',false);status('#search-state','Searching qualified public projection…','pending');
   if(!state.media||!feature(state.config,'search'))return status('#search-state','Search unavailable until canonical Media runtime is resolved.','error');
   try{
-    const p=await state.media.search(nativeSearchQuery,{limit:24,cursor:nativeSearchCursor});const items=p.items||p.results||[];
+    const p=await state.media.search(nativeSearchQuery,{limit:24,cursor:nativeSearchCursor});if(epoch!==searchEpoch||parseRoute(location.hash).name!=='search')return;const items=p.items||[];
     nativeSearchItems=append?[...nativeSearchItems,...items]:items;nativeSearchCursor=p.next_cursor||'';
     renderItems('#search-results',nativeSearchItems);show('#search-more',!!nativeSearchCursor);
     status('#search-state',nativeSearchItems.length+' public result(s)'+(nativeSearchCursor?' so far; more projection pages available.':'.'),'success');
-  }catch(e){status('#search-state','Search service failure: '+(e.message||String(e)),'error');}
+  }catch(e){if(epoch!==searchEpoch)return;nativeSearchItems=[];nativeSearchCursor='';renderItems('#search-results',[]);status('#search-state','Search service failure: '+(e.message||String(e)),'error');}
 }
 async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
   clearPlayback('Checking publication…');
@@ -164,7 +167,7 @@ async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
       if(Number.isFinite(p.duration)&&resume>0)p.currentTime=Math.min(resume,Math.max(0,p.duration-.05));
       if(playing)void p.play().catch(()=>{});
     },{once:true});
-    p.load();text('#playback-state','Ready');
+    p.load();if(!recovery&&savedPreferences.autoplay===true)void p.play().catch(()=>{});text('#playback-state','Ready');
     // Refresh the authorization before expiry. Any failed renewal clears
     // the element and its buffered bytes rather than retaining a stale URL.
     state.playbackTimer=setTimeout(()=>{
@@ -209,30 +212,121 @@ async function changePublication(event){
 }
 async function share(){
   if(!state.selected)return status('#global-status','Select an eligible media item first.','error');
-  if(state.selected.status!=='PUBLISHED'||state.selected.visibility==='PRIVATE')return status('#global-status','PRIVATE media cannot be shared as an access grant.','error');
-  const value=location.origin+location.pathname+href('watch',state.selected.id);
-  try{await navigator.clipboard?.writeText(value);status('#global-status','Canonical DoobTube application reference copied.','success');}
-  catch{status('#global-status','Share reference: '+value,'pending');}
+  const id=state.selected.id,epoch=state.authorityEpoch;
+  try{const current=await state.media.publication(id);if(epoch!==state.authorityEpoch||state.selected?.id!==id)return;
+   if(current.id!==id||current.status!=='PUBLISHED'||!['PUBLIC','UNLISTED'].includes(current.visibility))throw Error('Publication is not shareable.');
+   const value=location.origin+location.pathname+href('watch',id);
+   if(!navigator.clipboard?.writeText){status('#global-status','Share reference: '+value,'pending');return;}
+   await navigator.clipboard.writeText(value);status('#global-status',current.visibility==='PUBLIC'?'Public DoobTube reference copied.':'Unlisted direct reference copied; not a public ecosystem preview.','success');
+  }catch(e){status('#global-status',e.message||String(e),'error');}
 }
-function renderCreator(ref){
-  text('#creator-name',ref||'Pseudonymous creator');
-  const items=state.feed.filter(x=>(x.creator_ref||x.owner_ref)===ref);renderItems('#creator-items',items);
+let creatorEpoch=0,creatorCursor='',creatorItems=[],creatorRef='',libraryEpoch=0,preferencesEpoch=0,savedPreferences={};
+async function renderCreator(ref,{append=false}={}){
+ const epoch=++creatorEpoch;
+ if(!append||creatorRef!==ref){creatorRef=ref;creatorCursor='';creatorItems=[];renderItems('#creator-items',[]);}
+ text('#creator-name',ref?'Wallet-controlled channel: '+ref:'Creator reference unavailable');show('#creator-more',false);
+ status('#creator-state','Loading canonical creator videos…');
+ if(!state.media||!ref){status('#creator-state','Creator unavailable.','error');return;}
+ try{
+  const p=await state.media.creator(ref,{cursor:append?creatorCursor:'',limit:24});
+  if(epoch!==creatorEpoch||parseRoute(location.hash).name!=='creator'||parseRoute(location.hash).param!==ref)return;
+  if(p.creator_ref!==ref||!Array.isArray(p.items)||p.items.some(x=>x.owner_ref!==ref))throw Error('Creator response scope mismatch');
+  creatorItems=append?[...creatorItems,...p.items]:p.items;creatorCursor=p.next_cursor||'';
+  renderItems('#creator-items',creatorItems);show('#creator-more',!!creatorCursor);
+  status('#creator-state',creatorItems.length?creatorItems.length+' verified public video(s)'+(creatorCursor?' so far.':'.'):'No public videos found.','success');
+ }catch(e){if(epoch!==creatorEpoch)return;creatorItems=[];creatorCursor='';renderItems('#creator-items',[]);status('#creator-state','Creator unavailable; refresh to retry. '+(e.message||String(e)),'error');}
+}
+let subscriptionsEpoch=0,subscriptionItems=[],subscriptionBusy=false;
+function subscriptionGuard(){
+ const w=requireWallet('subscriptions');if(!state.media)throw Error('Notifications owner unavailable');return w.account.toLowerCase();
+}
+function validateSubscription(v,wallet){
+ if(!v||v.user_ref!==wallet||!/^dt-sub-[0-9a-f]{64}$/.test(v.id)||!/^0x[0-9a-f]{40}$/.test(v.creator_ref)||!Number.isSafeInteger(v.revision)||v.revision<1||typeof v.active!=='boolean'||v.channel!=='in_app'||v.promotional_consent!==false)throw Error('Invalid Notifications owner response');
+ return v;
+}
+async function ownerSubscriptions(wallet){
+ const p=await state.media.creatorSubscriptions();if(!Array.isArray(p.items)||p.items.length>64)throw Error('Invalid subscription list');
+ return p.items.map(v=>validateSubscription(v,wallet));
 }
 async function subscribeCreator(){
-  try{
-    const w=requireWallet('subscriptions');const creator=parseRoute(location.hash).param;if(!creator)throw Error('Creator reference required.');
-    if(!state.media)throw Error('Media subscription service unavailable.');
-    const id='dt-'+creator.replace(/[^A-Za-z0-9]/g,'').slice(0,40)+'-'+w.account.slice(2,10);
-    const payload={id,user_ref:w.account,topic:'creator:'+creator,channel:'in_app',minimum_severity:0,minimum_finality:'FINALIZED',promotional_opt_in:false};
-    const sub=await state.media.subscribe(payload,idempotencyKey('subscribe'));status('#subscriptions-state','Subscribed to creator updates. This is not a paid entitlement.','success');return sub;
-  }catch(e){status('#subscriptions-state',e.message||String(e),'error');}
+ if(subscriptionBusy)return;
+ const epoch=state.authorityEpoch;
+ try{
+  subscriptionBusy=true;const wallet=subscriptionGuard(),ref=parseRoute(location.hash).param;
+  if(!/^0x[0-9a-f]{40}$/.test(ref))throw Error('Creator must have a canonical Wallet reference');
+  const existing=(await ownerSubscriptions(wallet)).find(x=>x.creator_ref===ref);
+  if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
+  if(!existing?.active)validateSubscription(await state.media.subscribeChannel(ref,existing?.revision||0,idempotencyKey('creator-subscribe')),wallet);
+  if(epoch!==state.authorityEpoch)return;
+  status('#creator-state','Subscribed to in-app creator updates. No promotional or paid consent.','success');
+ }catch(e){if(epoch===state.authorityEpoch)status('#creator-state','Subscription not confirmed. Refresh and retry. '+(e.message||String(e)),'error');}
+ finally{subscriptionBusy=false;}
+}
+async function loadSubscriptions(){
+ const ticket=++subscriptionsEpoch,epoch=state.authorityEpoch;
+ setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);subscriptionItems=[];
+ status('#subscriptions-state','Loading current Notifications consent…');
+ try{
+  const wallet=subscriptionGuard(),items=await ownerSubscriptions(wallet);
+  if(ticket!==subscriptionsEpoch||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='subscriptions')return;
+  subscriptionItems=items;
+  setChildren('#subscription-list',items.map(v=>{
+   const row=document.createElement('div');row.className='card';
+   const link=document.createElement('a');link.href=href('creator',v.creator_ref);link.textContent=v.creator_ref;
+   const info=document.createElement('small');info.textContent=v.active?'In-app consent active · promotional consent off':'Cancelled';
+   row.append(link,info);
+   const button=document.createElement('button');button.type='button';button.textContent=v.active?'Cancel subscription':'Resubscribe';
+   button.onclick=async()=>{
+    if(subscriptionBusy)return;const current=state.authorityEpoch;
+    try{subscriptionBusy=true;const actor=subscriptionGuard();
+     if(v.active)validateSubscription(await state.media.cancelChannel(v.id,v.revision,idempotencyKey('creator-cancel')),actor);
+     else validateSubscription(await state.media.subscribeChannel(v.creator_ref,v.revision,idempotencyKey('creator-resubscribe')),actor);
+     if(current===state.authorityEpoch)await loadSubscriptions();
+    }catch(e){if(current===state.authorityEpoch){setChildren('#subscription-notices',[]);status('#subscriptions-state','Consent change not confirmed. Refresh before retry. '+(e.message||String(e)),'error');}}
+    finally{subscriptionBusy=false;}
+   };row.append(button);
+   if(v.active){const read=document.createElement('button');read.type='button';read.textContent='Check new videos';read.onclick=()=>loadNotices(v);row.append(read);}
+   return row;
+  }));
+  status('#subscriptions-state',items.length?items.filter(v=>v.active).length+' active subscription(s). Select Check new videos for current in-app delivery status.':'No creator subscriptions.','success');
+ }catch(e){if(ticket===subscriptionsEpoch&&epoch===state.authorityEpoch)status('#subscriptions-state','Notifications unavailable: '+(e.message||String(e)),'error');}
+}
+async function loadNotices(v){
+ const ticket=++subscriptionsEpoch,epoch=state.authorityEpoch;
+ setChildren('#subscription-notices',[]);status('#subscriptions-state','Checking current public Media updates…');
+ try{
+  subscriptionGuard();const p=await state.media.creatorNotices(v.id);
+  if(ticket!==subscriptionsEpoch||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='subscriptions')return;
+  if(!Array.isArray(p.items)||p.items.length>24||p.items.some(x=>x.creator_ref!==v.creator_ref))throw Error('Notice scope mismatch');
+  renderItems('#subscription-notices',p.items.map(x=>({id:x.asset_id,owner_ref:x.creator_ref,title:'Creator video update',status:'PUBLIC'})));
+  status('#subscriptions-state',p.delivery_status==='available_in_app'?p.items.length+' current in-app update(s)'+(p.more?'; more on creator channel.':'.'):'No new public updates since consent.','success');
+ }catch(e){if(ticket===subscriptionsEpoch&&epoch===state.authorityEpoch){setChildren('#subscription-notices',[]);status('#subscriptions-state','Delivery status unavailable; retry.','error');}}
 }
 async function loadLibrary({append=false}={}){
-  if(!state.media||!feature(state.config,'library')){show('#library-empty',true);return;}
-  if(!state.wallet){show('#library-error',true);text('#library-error','Connect Wallet to view creator-authorized library state.');return;}
-  show('#library-loading',true);show('#library-error',false);
-  try{const p=await state.media.assets({cursor:append?state.assetCursor:'',limit:24});const items=p.items||[];state.assets=append?[...state.assets,...items]:items;state.assetCursor=p.next_cursor||'';renderItems('#library-grid',state.assets);show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);}
-  catch(e){show('#library-error',true);text('#library-error',e.message||String(e));}finally{show('#library-loading',false);}
+ const epoch=++libraryEpoch,authority=state.authorityEpoch;
+ if(!append){state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);}
+ show('#library-empty',false);show('#library-more',false);show('#library-error',false);
+ try{
+  const wallet=requireWallet('library').account.toLowerCase();
+  if(!state.media||state.caps?.features?.['media.owner_library_v1']!==true)throw Error('Owner library unavailable');
+  show('#library-loading',true);
+  const p=await state.media.library({cursor:append?state.assetCursor:'',limit:24});
+  if(epoch!==libraryEpoch||authority!==state.authorityEpoch||parseRoute(location.hash).name!=='library')return;
+  if(!Array.isArray(p.items)||p.items.some(x=>x.owner_ref!==wallet))throw Error('Owner library scope mismatch');
+  state.assets=append?[...state.assets,...p.items]:p.items;state.assetCursor=p.next_cursor||'';
+  setChildren('#library-grid',state.assets.map(v=>{
+   const d=document.createElement('div');d.className='card';const a=card(v),info=document.createElement('small'),manage=document.createElement('button');
+   info.textContent=v.status+' · '+v.visibility+' · revision '+v.version;manage.textContent='Manage publication';manage.type='button';
+   manage.onclick=()=>{location.hash=href('upload');$('#publication-id').value=v.id;$('#publication-version').value='';void refreshPublication();};
+   d.append(a,info,manage);
+   if(v.upload&&/^[0-9a-f]{64}$/.test(v.upload.upload_id)){
+    const progress=document.createElement('small');progress.textContent='Upload '+v.upload.state+' · '+v.upload.offset+' / '+v.upload.size_bytes+' bytes';d.append(progress);
+    if(v.upload.state==='RECEIVING'){const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Abandon staging';cancel.onclick=async()=>{if(!confirm('Abandon this staged upload?'))return;const epoch=state.authorityEpoch;try{requireWallet('upload');await state.media.abandonUpload(v.upload.upload_id,idempotencyKey('abandon'));if(epoch===state.authorityEpoch)await loadLibrary();}catch(e){if(epoch===state.authorityEpoch){show('#library-error',true);text('#library-error',e.message||String(e));}}};d.append(cancel);}
+   }return d;
+  }));
+  show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);
+ }catch(e){if(epoch!==libraryEpoch||authority!==state.authorityEpoch)return;state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);show('#library-error',true);text('#library-error',e.message||String(e));}
+ finally{if(epoch===libraryEpoch)show('#library-loading',false);}
 }
 async function doTransport(retry){
   const epoch=state.authorityEpoch;
@@ -357,10 +451,30 @@ async function refreshPublicLive(){
 function scheduleLivePoll(){
  clearTimeout(livePoll);livePoll=setTimeout(async()=>{if(parseRoute(location.hash).name==='live'){await refreshPublicLive();scheduleLivePoll();}},2500);
 }
+function renderPreferredFeed(){const muted=new Set(Array.isArray(savedPreferences.muted_creators)?savedPreferences.muted_creators:[]);const items=state.feed.filter(v=>!muted.has(v.creator_ref||v.owner_ref));renderItems('#feed-grid',items);show('#feed-empty',items.length===0);}
+function applyPreferences(p){
+ savedPreferences=p;renderPreferredFeed();
+ $('#pref-autoplay').checked=p.autoplay===true;$('#pref-reduced').checked=p.reduced_motion===true;
+ document.documentElement.classList.toggle('reduce-motion',p.reduced_motion===true);
+}
+async function loadPreferences(){
+ const ticket=++preferencesEpoch,authority=state.authorityEpoch;
+ if(!state.dt||!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified)return;
+ try{
+  const v=await state.dt.preferences();if(ticket!==preferencesEpoch||authority!==state.authorityEpoch)return;
+  if(!v.preferences||typeof v.preferences!=='object'||Array.isArray(v.preferences))throw Error('Invalid preferences');
+  applyPreferences(v.preferences);status('#preferences-state','Saved preferences loaded.','success');
+ }catch(e){if(ticket===preferencesEpoch&&authority===state.authorityEpoch){applyPreferences({});status('#preferences-state','Preferences unavailable; retry.','error');}}
+}
 async function savePreferences(event){
-  event.preventDefault();
-  try{if(!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified)throw Error('Authenticated account or wallet required.');if(!state.dt)throw Error('DoobTube preference service unavailable.');const payload={autoplay:$('#pref-autoplay').checked,reduced_motion:$('#pref-reduced').checked};await state.dt.savePreferences(payload,idempotencyKey('preferences'));status('#subscriptions-state','Preferences saved by DoobTube control plane.','success');}
-  catch(e){status('#subscriptions-state',e.message||String(e),'error');}
+ event.preventDefault();const ticket=++preferencesEpoch,authority=state.authorityEpoch;
+ try{
+  if(!feature(state.config,'preferences')||!state.session?.account&&!state.session?.walletVerified||!state.dt)throw Error('Authenticated account or wallet required.');
+  const payload={...savedPreferences,autoplay:$('#pref-autoplay').checked,reduced_motion:$('#pref-reduced').checked};
+  const v=await state.dt.savePreferences(payload,idempotencyKey('preferences'));
+  if(ticket!==preferencesEpoch||authority!==state.authorityEpoch)return;
+  applyPreferences(v.preferences);status('#preferences-state','Preferences saved.','success');
+ }catch(e){if(ticket===preferencesEpoch)status('#preferences-state',e.message||String(e),'error');}
 }
 async function report(event){
   event.preventDefault();
@@ -379,6 +493,8 @@ $('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault
 $('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSensitive();void state.auth?.logout().then(()=>state.auth.refresh()).catch(()=>{});renderRuntime();});
 $('#connect-wallet').addEventListener('click',connect);$('#feed-more').addEventListener('click',()=>loadFeed({append:true}));
 $('#search-form').addEventListener('submit',e=>search(e));$('#search-more').addEventListener('click',e=>search(e,true));$('#share-media').addEventListener('click',share);$('#creator-subscribe').addEventListener('click',subscribeCreator);
+$('#creator-refresh').addEventListener('click',()=>renderCreator(parseRoute(location.hash).param));$('#creator-more').addEventListener('click',()=>renderCreator(parseRoute(location.hash).param,{append:true}));
+$('#preferences-refresh').addEventListener('click',loadPreferences);$('#subscriptions-refresh').addEventListener('click',loadSubscriptions);
 $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-more').addEventListener('click',()=>loadLibrary({append:true}));
 $('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);$('#abandon-upload').addEventListener('click',abandonUpload);
 $('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',()=>refreshLive());$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));

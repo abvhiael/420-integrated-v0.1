@@ -68,6 +68,7 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
 }
 
 func protectedCapability(method, path string) (string, bool) {
+ if method=="GET"&&path=="/v1/library"{return "media.upload",true}
  if (method=="GET"||method=="POST")&&(path=="/v1/broadcasts"||strings.HasPrefix(path,"/v1/broadcasts/")){return "media.livestream",true}
  if method==http.MethodPost&&strings.HasPrefix(path,"/v1/publications/"){return "media.upload",true}
 	if method==http.MethodGet && strings.HasPrefix(path,"/v1/uploads/") && strings.HasSuffix(path,"/content") { return "media.read",true }

@@ -2,6 +2,7 @@ package main
 
 import (
  "encoding/hex"
+ "github.com/420integrated/420-integrated/doobtube/authgateway"
  "github.com/420integrated/420-integrated/internal/hzprojection"
 	"context"
  "encoding/json"
@@ -56,6 +57,17 @@ func main() {
 		if e=service.ConfigureDeliveryAPI(api);e!=nil {log.Fatal(e)}
 		log.Print("private Notifications delivery API enabled with approved external authority")
 	}
+ dtKeys:=[]string{"NOTIFICATIONS_DOOBTUBE_ROOT","NOTIFICATIONS_DOOBTUBE_NETWORK","NOTIFICATIONS_DOOBTUBE_INTROSPECTION_URL","NOTIFICATIONS_DOOBTUBE_INTROSPECTION_SECRET_HEX","NOTIFICATIONS_DOOBTUBE_MEDIA_ORIGIN"}
+ dtPresent:=0;for _,k:=range dtKeys{if os.Getenv(k)!=""{dtPresent++}}
+ if dtPresent!=0&&dtPresent!=len(dtKeys){log.Fatal("partial DoobTube subscription configuration")}
+ if dtPresent==len(dtKeys){
+  secret,e:=hex.DecodeString(os.Getenv(dtKeys[3]));if e!=nil{log.Fatal("invalid DoobTube introspection credential")}
+  verifier,e:=authgateway.NewRemoteVerifier(os.Getenv(dtKeys[2]),secret,nil);if e!=nil{log.Fatal("invalid DoobTube issuer")}
+  source,e:=notifyruntime.NewDoobTubeMediaReader(os.Getenv(dtKeys[4]),cfg.ChainID,os.Getenv(dtKeys[1]),nil);if e!=nil{log.Fatal("invalid DoobTube Media owner")}
+  subs,e:=notifyruntime.OpenCreatorSubscriptions(os.Getenv(dtKeys[0]),cfg.ChainID,os.Getenv(dtKeys[1]),verifier,source)
+  if e!=nil{log.Fatal("DoobTube subscription store unavailable")};defer subs.Close()
+  if service.ConfigureDoobTubeSubscriptions(subs)!=nil{log.Fatal("DoobTube subscription scope unavailable")}
+ }
  if path:=os.Getenv("NOTIFICATIONS_GROW_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("Grow notice config requires an owner-only regular file")}
   raw,e:=os.ReadFile(path);var c grownotice.Config

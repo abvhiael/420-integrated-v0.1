@@ -174,7 +174,9 @@ var _ api.VideoPublications=(*VideoPublication)(nil)
  // List is an owner publication view, not a chain-index projection. Only
  // currently authorized PUBLIC publications can enter its candidate page.
  // Actual bytes are read and checked when an item is opened or a locator issued.
-func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){
+func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){return v.listPublications(ctx,"",cursor,limit)}
+func(v *VideoPublication) Channel(ctx context.Context,creator,cursor string,limit int)(api.Page[api.PublicationView],error){return v.listPublications(ctx,creator,cursor,limit)}
+func(v *VideoPublication) listPublications(ctx context.Context,creator,cursor string,limit int)(api.Page[api.PublicationView],error){
  page:=api.Page[api.PublicationView]{Items:[]api.PublicationView{}}
  if limit<1||limit>24||cursor!=""&&(!strings.HasPrefix(cursor,"dt-")||!scopedID.MatchString(strings.TrimPrefix(cursor,"dt-"))){return page,invalid()}
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return page,e};defer unlock()
@@ -184,7 +186,7 @@ func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.
  for _,f:=range es{
   if !strings.HasSuffix(f.Name(),".json"){continue};count++;if count>scopedMaxRecords{return page,unavailable()}
   r,e:=v.uploads.load(strings.TrimSuffix(f.Name(),".json"));if e!=nil{return page,e}
-  if r.View.AssetID<=cursor||r.View.State!="STORED"||!r.Publication.Published||r.Publication.Withdrawn||pubVisibility(r)!="PUBLIC"{continue}
+  if creator!=""&&r.Wallet!=creator||r.View.AssetID<=cursor||r.View.State!="STORED"||!r.Publication.Published||r.Publication.Withdrawn||pubVisibility(r)!="PUBLIC"{continue}
   candidates=append(candidates,r)
  }
  sort.Slice(candidates,func(i,j int)bool{return candidates[i].View.AssetID<candidates[j].View.AssetID})
@@ -199,3 +201,37 @@ func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.
  }
  return page,nil
 }
+
+ // Library enumerates the owner's actual durable upload/publication records,
+ // including drafts and private items. A cursor is signed and scoped to the
+ // current wallet and network; it is never a public-feed cursor.
+ func(v *VideoPublication) Library(ctx context.Context,cursor string,limit int)(api.Page[api.LibraryItem],error){
+  page:=api.Page[api.LibraryItem]{Items:[]api.LibraryItem{}}
+  c,ok:=api.AuthenticatedActor(ctx)
+  if !ok||!c.Capabilities["media.upload"]||c.SessionID==""||!c.ExpiresAt.After(time.Now())||c.ChainID!=v.uploads.ChainID||c.Network!=v.uploads.Network{return page,denied()}
+  if limit<1||limit>24{return page,invalid()}
+  last:=""
+  token:=func(id string)string{
+   mac:=hmac.New(sha256.New,v.key[:]);mac.Write([]byte(hashID("420/MEDIA/OWNER-LIBRARY/V1",strings.ToLower(c.Wallet),c.ChainID,c.Network,limit,id)))
+   return id+"."+hex.EncodeToString(mac.Sum(nil))
+  }
+  if cursor!=""{
+   parts:=strings.Split(cursor,".");if len(parts)!=2||!strings.HasPrefix(parts[0],"dt-")||!scopedID.MatchString(strings.TrimPrefix(parts[0],"dt-"))||!hmac.Equal([]byte(cursor),[]byte(token(parts[0]))){return page,invalid()};last=parts[0]
+  }
+  unlock,e:=v.uploads.lock(ctx);if e!=nil{return page,e};defer unlock()
+  files,e:=os.ReadDir(v.uploads.Root);if e!=nil{return page,unavailable()}
+  var candidates []scopedRecord;count:=0
+  for _,f:=range files{
+   if !strings.HasSuffix(f.Name(),".json"){continue};count++;if count>scopedMaxRecords{return page,unavailable()}
+   rec,e:=v.uploads.load(strings.TrimSuffix(f.Name(),".json"));if e!=nil{return page,e}
+   if !owner(ctx,rec,"media.upload")||rec.View.AssetID<=last{continue}
+   candidates=append(candidates,rec)
+  }
+  sort.Slice(candidates,func(i,j int)bool{return candidates[i].View.AssetID<candidates[j].View.AssetID})
+  for _,rec:=range candidates{
+   if e=ctx.Err();e!=nil{return api.Page[api.LibraryItem]{},e}
+   if len(page.Items)==limit{page.NextCursor=token(page.Items[len(page.Items)-1].ID);break}
+   page.Items=append(page.Items,api.LibraryItem{PublicationView:v.view(ctx,rec),Upload:rec.View})
+  }
+  return page,nil
+ }

@@ -68,6 +68,18 @@ class MediaClient:
     def assets(self,cursor="",limit=24):
         return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
+    def channel(self,creator,cursor="",limit=24):
+        if not re.fullmatch(r"0x[0-9a-f]{40}",creator):raise NativeError("INVALID_CREATOR",400)
+        p=media_page(self._call("GET","/v1/channel-publications/"+creator+"?"+page_query(cursor,limit,max_cursor=512)))
+        if len(p["items"])>limit or any(x.get("owner_ref")!=creator or x.get("status")!="PUBLISHED" or x.get("visibility")!="PUBLIC" for x in p["items"]):raise NativeError("CHANNEL_SCOPE_MISMATCH",502)
+        return p
+
+    def library(self,cursor,limit,session,wallet):
+        if not session or not re.fullmatch(r"0x[0-9a-f]{40}",wallet):raise NativeError("MEDIA_SESSION_REQUIRED",401)
+        p=media_page(self._call("GET","/v1/library?"+page_query(cursor,limit,max_cursor=512),session=session))
+        if len(p["items"])>limit or any(x.get("owner_ref")!=wallet or not re.fullmatch(r"dt-[0-9a-f]{64}",str(x.get("id",""))) for x in p["items"]):raise NativeError("LIBRARY_SCOPE_MISMATCH",502)
+        return p
+
     def asset(self,asset_id):
         if isinstance(asset_id,str) and re.fullmatch(r"dt-[0-9a-f]{64}",asset_id):return self.publication("GET","publications/"+asset_id)
         item=self._call("GET","/v1/assets/"+segment(asset_id))
@@ -243,10 +255,68 @@ class SearchClient:
         if not isinstance(query,str) or not query.strip() or len(query.encode())>512: raise NativeError("INVALID_QUERY",400)
         if self.guard: self.guard()
         data=obj(self.transport.request("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
-        if not isinstance(data.get("results"),list) or not isinstance(data.get("snapshot"),dict):
+        if not isinstance(data.get("results"),list) or len(data["results"])>limit or not isinstance(data.get("snapshot"),dict) or data.get("nextCursor") is not None and not isinstance(data.get("nextCursor"),str):
             raise NativeError("SEARCH_SCHEMA",502)
         self._snapshot(data["snapshot"])
         return data
+
+class NotificationsClient:
+    def __init__(self,transport,chain_id,network,guard=None):
+        self.transport,self.chain_id,self.network,self.guard=transport,chain_id,network,guard
+    def _call(self,method,path,*,payload=None,session=None,key=None):
+        if self.guard:self.guard()
+        if path!="/v1/doobtube/capabilities" and not session:raise NativeError("NOTIFICATIONS_SESSION_REQUIRED",401)
+        if method!="GET" and not key:raise NativeError("IDEMPOTENCY_REQUIRED",400)
+        e=obj(self.transport.request(method,path,payload=payload,token=session,key=key))
+        if e.get("version")!="v1":raise NativeError("NOTIFICATIONS_VERSION",502)
+        return obj(e.get("data"))
+    def capabilities(self):
+        d=self._call("GET","/v1/doobtube/capabilities")
+        if d.get("service_id")!=SERVICE_IDS["420Notifications"] or d.get("api_version")!="v1" or type(d.get("chain_id")) is not int or d["chain_id"]!=self.chain_id or d.get("network")!=self.network or d.get("creator_subscriptions") is not True or d.get("in_app_pull") is not True or d.get("external_delivery") is not False:
+            raise NativeError("NOTIFICATIONS_SCOPE_MISMATCH",502)
+        return d
+    def _view(self,v,wallet):
+        import hashlib
+        v=obj(v)
+        creator=v.get("creator_ref")
+        if not isinstance(creator,str) or not re.fullmatch(r"0x[0-9a-f]{40}",creator) or v.get("user_ref")!=wallet or type(v.get("revision")) is not int or v["revision"]<1 or type(v.get("active")) is not bool or v.get("channel")!="in_app" or v.get("promotional_consent") is not False or v.get("delivery_status")!=("not_checked" if v["active"] else "cancelled"):
+            raise NativeError("NOTIFICATIONS_RESPONSE_SCOPE",502)
+        material=json_bytes(["420/NOTIFICATIONS/DOOBTUBE/SUBSCRIPTION/V1",self.chain_id,self.network,wallet,creator,"in_app"])
+        if v.get("id")!="dt-sub-"+hashlib.sha256(material).hexdigest():raise NativeError("NOTIFICATIONS_ID_MISMATCH",502)
+        if set(v)!={"id","user_ref","creator_ref","revision","active","consent_at","updated_at","channel","promotional_consent","delivery_status"}:raise NativeError("NOTIFICATIONS_RESPONSE_SCHEMA",502)
+        return v
+    def subscriptions(self,method,path,*,wallet,session,key=None,payload=None,revision=None):
+        if not isinstance(wallet,str) or not re.fullmatch(r"0x[0-9a-f]{40}",wallet):raise NativeError("NOTIFICATIONS_WALLET",401)
+        base="/v1/doobtube/subscriptions"
+        if method=="GET" and path=="creator-subscriptions":
+            p=media_page(self._call("GET",base,session=session))
+            if len(p["items"])>64 or p.get("next_cursor",""):raise NativeError("NOTIFICATIONS_LIST_LIMIT",502)
+            items=[self._view(x,wallet) for x in p["items"]]
+            if len({x["id"] for x in items})!=len(items):raise NativeError("NOTIFICATIONS_DUPLICATE",502)
+            return {"items":items,"next_cursor":""}
+        if method=="POST" and path=="creator-subscriptions":
+            if not isinstance(payload,dict) or set(payload)!={"creator_ref","consent","expected_revision"} or payload["consent"] is not True or type(payload["expected_revision"]) is not int or payload["expected_revision"]<0:raise NativeError("INVALID_CONSENT",400)
+            v=self._view(self._call("POST",base,payload=payload,session=session,key=key),wallet)
+            if v["creator_ref"]!=payload["creator_ref"] or not v["active"]:raise NativeError("NOTIFICATIONS_CONSENT_MISMATCH",502)
+            return v
+        m=re.fullmatch(r"creator-subscriptions/(dt-sub-[0-9a-f]{64})(/notices)?",path)
+        if not m:raise NativeError("INVALID_SUBSCRIPTION",400)
+        sid,notices=m.groups()
+        if method=="DELETE" and not notices and isinstance(revision,str) and re.fullmatch(r"[1-9][0-9]{0,19}",revision):
+            v=self._view(self._call("DELETE",base+"/"+sid+"?"+urlencode({"revision":revision}),session=session,key=key),wallet)
+            if v["id"]!=sid or v["active"]:raise NativeError("NOTIFICATIONS_CANCEL_MISMATCH",502)
+            return v
+        if method=="GET" and notices:
+            p=self._call("GET",base+"/"+sid+"/notices",session=session)
+            if set(p)!={"items","more","delivery_status"} or not isinstance(p["items"],list) or len(p["items"])>24 or type(p["more"]) is not bool or p["delivery_status"]!=("available_in_app" if p["items"] else "no_new_updates"):raise NativeError("NOTIFICATIONS_NOTICE_SCHEMA",502)
+            for v in p["items"]:
+                if not isinstance(v,dict) or set(v)!={"id","asset_id","creator_ref","version","updated_at"} or not re.fullmatch(r"dt-notice-[0-9a-f]{64}",str(v.get("id",""))) or not re.fullmatch(r"dt-[0-9a-f]{64}",str(v.get("asset_id",""))) or not re.fullmatch(r"0x[0-9a-f]{40}",str(v.get("creator_ref",""))) or type(v.get("version")) is not int or v["version"]<1:raise NativeError("NOTIFICATIONS_NOTICE_SCHEMA",502)
+            return p
+        raise NativeError("INVALID_SUBSCRIPTION",400)
+
+def json_bytes(value):
+    import json
+    return json.dumps(value,ensure_ascii=False,separators=(",",":")).encode()
 
 class NativeRuntime:
     def __init__(self,discovery,*,gateway_configured=False):
@@ -270,6 +340,7 @@ class NativeRuntime:
                 raise NativeError("DEPENDENCY_ADMISSION_CHANGED")
         if name=="420Media": return MediaClient(transport,self.discovery.chain_id,self.discovery.network,guard=guard)
         if name=="420Search": return SearchClient(transport,self.discovery.chain_id,guard=guard)
+        if name=="420Notifications": return NotificationsClient(transport,self.discovery.chain_id,self.discovery.network,guard=guard)
         raise NativeError("NO_NATIVE_HTTP_CONTRACT")
 
     def media(self):
@@ -280,6 +351,11 @@ class NativeRuntime:
     def search(self):
         client=self._client("420Search",self.discovery.load())
         client.readiness()
+        return client
+
+    def notifications(self):
+        client=self._client('420Notifications',self.discovery.load())
+        client.capabilities()
         return client
 
     def status(self):
@@ -300,6 +376,10 @@ class NativeRuntime:
                 self._client("420Search",services).readiness()
                 deps["420Search"]=True
             except NativeError: pass
+            try:
+                self._client("420Notifications",services).capabilities()
+                deps["420Notifications"]=True
+            except NativeError: pass
         except NativeError: pass
         media_ready=deps["420Registry"] and deps["420Media"]
         resources=caps.get("resources",[])
@@ -311,7 +391,7 @@ class NativeRuntime:
             "media_search":media_ready and "search" in resources,
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
-            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":bool(media_ready and self.gateway_configured and features.get("media.browser_broadcast_v1") is True),"subscriptions":False,
+            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":bool(media_ready and self.gateway_configured and features.get("media.browser_broadcast_v1") is True),"subscriptions":bool(media_ready and self.gateway_configured and deps["420Notifications"] and features.get("media.channel_publications_v1") is True),
             "moderation":False,"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,

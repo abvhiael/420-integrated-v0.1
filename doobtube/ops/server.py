@@ -43,8 +43,8 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
             "notifications":{"serviceId":"420/service/notifications/v1","baseUrl":None},
         },
         "features":{
-            "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
-            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":False,
+            "feed":True,"search":bool(status and status["workflows"].get("ecosystem_search",False) and media_url),"playback":bool(media_url),"library":bool(auth_edge and media_url and status.get("media_features",{}).get("media.owner_library_v1") is True),
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":bool(auth_edge and status and status["workflows"].get("subscriptions",False)),
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
@@ -109,6 +109,10 @@ class Handler(BaseHTTPRequestHandler):
                 data=native.media().broadcast("GET","broadcast-viewers")
             elif re.fullmatch(r"/v1/broadcast-viewers/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/[1-9][0-9]{0,2}",path) and not q:
                 return self._playback(native.media(),path.removeprefix("/v1/"))
+            elif re.fullmatch(r"/v1/creators/[A-Za-z0-9._:-]{1,160}",path) and set(q)<= {"cursor","limit"}:
+                creator=path.removeprefix("/v1/creators/")
+                data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True,creator=creator)
+                data["creator_ref"]=creator
             elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
                 data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True)
             elif path.startswith("/v1/assets/") and not q:
@@ -116,22 +120,31 @@ class Handler(BaseHTTPRequestHandler):
                 data=native.media().asset(unquote(path.removeprefix("/v1/assets/")))
                 if not public(data): raise NativeError("NOT_FOUND",404)
             elif path=="/v1/search" and set(q)<= {"q","cursor","limit"}:
+                limit=int(q.get("limit","24"))
+                if not 1<=limit<=24:raise NativeError("INVALID_PAGE",400)
+                data=native.search().search(q.get("q",""),q.get("cursor",""),limit)
                 client=native.media()
-                data=client.search(q.get("q",""),q.get("cursor",""),int(q.get("limit","24")))
-                # Search is a projection; verify each result's current public Media state.
-                items=[]
-                deadline=time.monotonic()+8
-                for item in data["items"][:24]:
-                    if time.monotonic()>=deadline: raise NativeError("SEARCH_VERIFICATION_DEADLINE")
-                    try:
-                        from urllib.parse import urlsplit, unquote
-                        canonical=urlsplit(item.get("canonical_url",""))
-                        asset_id=unquote(canonical.path.removeprefix("/media/")) if not canonical.netloc and not canonical.scheme and canonical.path.startswith("/media/") and not canonical.query and not canonical.fragment else item.get("id","")
-                        asset=client.asset(asset_id)
-                        if public(asset): items.append({**item,"id":asset_id})
+                items=[];seen=set()
+                for item in data["results"]:
+                    if not isinstance(item,dict):raise NativeError("SEARCH_SCHEMA",502)
+                    presentation=item.get("presentation",{});provenance=item.get("provenance",{})
+                    if not isinstance(presentation,dict) or not isinstance(provenance,dict):raise NativeError("SEARCH_SCHEMA",502)
+                    if item.get("domain")!="asset" or presentation.get("category")!="media_asset" or provenance.get("source")!="420Indexer" or provenance.get("chainId")!=client.chain_id:continue
+                    canonical=presentation.get("canonicalUrl","")
+                    if not isinstance(canonical,str) or not re.fullmatch(r"/media/[A-Za-z0-9._:-]{1,160}",canonical):continue
+                    asset_id=canonical.removeprefix("/media/")
+                    import hashlib
+                    source="media:"+asset_id.lower()
+                    stable="srch_"+hashlib.sha256(("420-search-result-v1|asset|420Indexer|"+source).encode()).hexdigest()
+                    if item.get("schema")!="420-search-result-v1" or item.get("sourceKey")!=source or item.get("id")!=stable:continue
+                    if asset_id in seen:continue
+                    try:asset=client.asset(asset_id)
                     except NativeError as exc:
-                        if exc.status not in (400,404): raise
-                data={"items":items,"next_cursor":data.get("next_cursor","")}
+                        if exc.status in (400,403,404,410):continue
+                        raise
+                    if public(asset):
+                        seen.add(asset_id);items.append({"id":asset_id,"owner_ref":asset.get("owner_ref",""),"title":presentation.get("title") or asset_id,"status":asset.get("status")})
+                data={"items":items,"next_cursor":data.get("nextCursor") or ""}
             else: raise NativeError("NOT_FOUND",404)
             return self._json(200,{"version":"v1","data":data})
         except APIError as exc: return self._json(exc.status,{"version":"v1","error":{"code":exc.code,"message":exc.message}})
@@ -147,6 +160,8 @@ class Handler(BaseHTTPRequestHandler):
         if optional and not self.headers.get("X-DoobTube-Assertion"):return False
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
         if self.command=="GET" and re.fullmatch(r"/native/media/v1/broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",path):media=True
+        if self.command=="GET" and path=="/native/media/v1/library":media=True
+        if self.command=="GET" and re.fullmatch(r"/native/media/v1/creator-subscriptions(?:/dt-sub-[0-9a-f]{64}/notices)?",path):media=True
         if not prefs and not media:return False
         if not self.server.edge:
             if self.command=="GET":
@@ -175,11 +190,16 @@ class Handler(BaseHTTPRequestHandler):
             if not a["wallet"] or not a["token"]:raise NativeError("WALLET_AUTH_REQUIRED",401)
             native=self.server.backend.native_runtime
             if not native:raise NativeError("DEPENDENCY_UNRESOLVED")
-            client=native.media();token=a["token"];wallet=a["wallet"]
+            token=a["token"];wallet=a["wallet"]
             p=path.removeprefix("/native/media/v1/")
             query=parse_qs(parsed.query,keep_blank_values=True)
             if any(len(v)!=1 for v in query.values()):raise NativeError("INVALID_QUERY",400)
             q={k:v[0] for k,v in query.items()}
+            if re.fullmatch(r"creator-subscriptions(?:/dt-sub-[0-9a-f]{64}(?:/notices)?)?",p):
+                if self.command in ("GET","POST") and q or self.command=="DELETE" and set(q)!={"revision"}:raise NativeError("INVALID_QUERY",400)
+                data=native.notifications().subscriptions(self.command,p,wallet=wallet,session=token,key=key,payload=payload,revision=q.get("revision"))
+                self._json(200,{"version":"v1","data":data});return True
+            client=native.media()
             def bind(field):
                 if not isinstance(payload.get(field),str) or payload[field].lower()!=wallet:raise NativeError("ACTOR_SUBSTITUTION",403)
                 payload[field]=wallet
@@ -203,6 +223,8 @@ class Handler(BaseHTTPRequestHandler):
             elif self.command in ("GET","HEAD") and not q and re.fullmatch(r"playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",p):
                 self._playback(client,p,token);return True
             elif self.command=="GET" and not q and re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",p):data=client.publication("GET",p,session=token)
+            elif self.command=="GET" and p=="library" and set(q)<= {"cursor","limit"}:
+                data=client.library(q.get("cursor",""),int(q.get("limit","24")),token,wallet)
             elif self.command=="GET" and not q and re.fullmatch(r"uploads/[0-9a-f]{64}",p):data=client.scoped_upload("GET",p,None,token,None)
             elif self.command=="GET" and not q and re.fullmatch(r"broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",p):
                 data=client.broadcast("GET",p,session=token,wallet=wallet)

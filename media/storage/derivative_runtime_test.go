@@ -127,6 +127,11 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   public:=issue("")
   list:=call("GET","/v1/publications","","",nil);want(list,200)
   if !strings.Contains(list.Body.String(),asset){t.Fatal("public publication absent")}
+  t.Run("DT12ChannelShare",func(t *testing.T){
+   channel:=call("GET","/v1/channel-publications/"+source.wallet,"","",nil);want(channel,200);if !strings.Contains(channel.Body.String(),asset){t.Fatal("creator item missing")}
+   other:=call("GET","/v1/channel-publications/"+dt08wallet(dt08word(999)),"","",nil);want(other,200);if strings.Contains(other.Body.String(),asset){t.Fatal("foreign channel item")}
+   share:=call("GET","/v1/ecosystem-shares/"+asset,"","",nil);want(share,200);if !strings.Contains(share.Body.String(),"/#/watch/"+asset)||strings.Contains(share.Body.String(),source.wallet){t.Fatal("share scope",share.Body.String())}
+  })
 
   w:=call("GET",public.Path,"","bytes=1-15",nil);want(w,206)
   if w.Body.Len()!=15||w.Header().Get("Content-Range")!="bytes 1-15/"+strconv.FormatUint(rec.View.Size,10)||!strings.Contains(w.Header().Get("Cache-Control"),"no-store"){t.Fatal("range/cache contract",w.Header())}
@@ -139,6 +144,7 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   want(call("GET",public.Path,"","",nil),403)
   list=call("GET","/v1/publications","","",nil);want(list,200)
   if strings.Contains(list.Body.String(),asset){t.Fatal("unlisted publication leaked")}
+  want(call("GET","/v1/ecosystem-shares/"+asset,"","",nil),404)
   unlisted:=issue("");want(call("GET",unlisted.Path,"","bytes=-10",nil),206)
   version=view(change("visibility","PRIVATE","",version,"owner"),"PUBLISHED").Version
   want(call("GET",unlisted.Path,"","",nil),403)

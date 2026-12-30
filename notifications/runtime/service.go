@@ -26,6 +26,7 @@ type Service struct {
  shutterBudNotice http.Handler
  smokeDevices http.Handler
  shutterBudDevices http.Handler
+ doobTubeSubscriptions *CreatorSubscriptions
 }
 
 func NewService(cfg Config, probe IndexerProbe) (*Service, error) {
@@ -70,8 +71,19 @@ func (s *Service) ConfigureSmokeSignalsDevices(h http.Handler)error{if h==nil||s
 func (s *Service) ConfigureShutterBudDevices(h http.Handler)error{if h==nil||s.shutterBudDevices!=nil{return errors.New("invalid ShutterBud devices configuration")};s.shutterBudDevices=h;return nil}
 func (s *Service) ConfigureShutterBudNotice(h http.Handler)error{if h==nil||s.shutterBudNotice!=nil{return errors.New("invalid ShutterBud notice configuration")};s.shutterBudNotice=h;return nil}
 func (s *Service) ConfigureSmokeSignalsNotice(h http.Handler)error{if h==nil||s.smokeNotice!=nil{return errors.New("invalid SmokeSignals notice configuration")};s.smokeNotice=h;return nil}
+func(s *Service) ConfigureDoobTubeSubscriptions(h *CreatorSubscriptions)error{
+ if h==nil||h.chain!=s.cfg.ChainID||s.doobTubeSubscriptions!=nil{return errors.New("invalid DoobTube subscriptions configuration")};s.doobTubeSubscriptions=h;return nil
+}
 func (s *Service) Handler() http.Handler {
 	mux := http.NewServeMux()
+ if s.doobTubeSubscriptions!=nil{
+  h:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.doobTubeSubscriptions.ServeHTTP(w,r)})
+  mux.Handle("GET /v1/doobtube/capabilities",h)
+  mux.Handle("GET /v1/doobtube/subscriptions",h)
+  mux.Handle("POST /v1/doobtube/subscriptions",h)
+  mux.Handle("DELETE /v1/doobtube/subscriptions/{id}",h)
+  mux.Handle("GET /v1/doobtube/subscriptions/{id}/notices",h)
+ }
  mux.HandleFunc("POST /v1/bnb/communication",s.bnb)
  if s.smokeDevices!=nil{mux.Handle("POST /v1/smoke-signals/devices",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.smokeDevices.ServeHTTP(w,r)}))}
  if s.shutterBudDevices!=nil{mux.Handle("POST /v1/shutterbud/devices",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.shutterBudDevices.ServeHTTP(w,r)}))}

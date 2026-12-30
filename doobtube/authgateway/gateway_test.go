@@ -298,3 +298,20 @@ func TestDT11BroadcastGatewayScope(t *testing.T){
  want(t,b.call("POST",base+"/"+id+"/clip",map[string]any{},"https://other.example",nil),403)
  if asserted!=2{t.Fatal("verified broadcast requests missing scoped assertion")}
 }
+
+func TestDT12CreatorGatewayScope(t *testing.T){
+ base:="/native/media/v1/creator-subscriptions";id:="dt-sub-"+strings.Repeat("a",64);library:="/native/media/v1/library"
+ if !mediaRoute("GET",library)||!mediaRoute("GET",base)||!mediaRoute("POST",base)||!mediaRoute("DELETE",base+"/"+id)||!mediaRoute("GET",base+"/"+id+"/notices")||mediaRoute("POST",base+"/"+id+"/notices"){t.Fatal("creator route drift")}
+ var asserted int
+ upstream:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  if r.Header.Get("Cookie")!=""||r.Header.Get("Authorization")!=""{t.Error("browser credentials forwarded")}
+  if r.Header.Get("X-DoobTube-Assertion")!=""{asserted++};w.Header().Set("Content-Type","application/json");w.WriteHeader(200);_,_=w.Write([]byte("{}"))
+ }));defer upstream.Close()
+ g,_:=fixture(t,upstream.URL);b:=newBrowser(g)
+ want(t,b.call("GET",library,nil,"",nil),401);want(t,b.call("GET",base,nil,"",nil),401);want(t,b.call("POST",base,map[string]any{},Origin,nil),401)
+ b.cookies[appgateway.CookieSession]=&http.Cookie{Name:appgateway.CookieSession,Value:strings.Repeat("A",43)}
+ login(t,b,key(t,0x61))
+ want(t,b.call("GET",library,nil,"",nil),200);want(t,b.call("GET",base,nil,"",nil),200);want(t,b.call("POST",base,map[string]any{},Origin,nil),200);want(t,b.call("DELETE",base+"/"+id+"?revision=1",nil,Origin,nil),200);want(t,b.call("GET",base+"/"+id+"/notices",nil,"",nil),200)
+ want(t,b.call("POST",base,map[string]any{},"https://other.example",nil),403)
+ if asserted!=5{t.Fatal("verified scoped requests missing assertion",asserted)}
+}

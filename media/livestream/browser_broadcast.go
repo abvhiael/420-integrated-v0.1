@@ -12,6 +12,7 @@ import (
  "path/filepath"
  "regexp"
  "sort"
+ "strconv"
  "strings"
  "sync"
  "syscall"
@@ -70,7 +71,7 @@ type BroadcastConfig struct{
  Codec mediaprocessor.IsolatedConfig
 }
 func ConfigureBroadcastRuntime(s *api.Server,c BroadcastConfig,rpc ethadapter.RPC,scanner security.Scanner)(*BrowserBroadcastRuntime,error){
- if s==nil||s.Security==nil||s.Security.Sessions==nil||!separateBroadcastRoots(c.Root,c.Codec.Root)||c.Codec.MaxInputBytes<api.BroadcastClipMax||c.Codec.MaxOutputBytes<256<<10||c.Codec.MaxOutputBytes>256<<10||c.Codec.MaxMediaSeconds<5{return nil,ErrInvalidRequest}
+ if s==nil||s.Security==nil||s.Security.Sessions==nil||c.StreamsSelector!="0x7f7bd2df"||!separateBroadcastRoots(c.Root,c.Codec.Root)||c.Codec.MaxInputBytes<api.BroadcastClipMax||c.Codec.MaxOutputBytes<256<<10||c.Codec.MaxOutputBytes>256<<10||c.Codec.MaxMediaSeconds<5{return nil,ErrInvalidRequest}
  auth,e:=NewPinnedStreamAuthority(rpc,c.Registry,c.StreamsSelector,s.Security.ExpectedChainID,c.GenesisHash,c.RegistryCodeHash);if e!=nil{return nil,e}
  codec,e:=mediaprocessor.NewIsolatedExecutor(c.Codec,scanner);if e!=nil{return nil,e}
  identity:=strings.Join([]string{strings.ToLower(c.Registry),strings.ToLower(c.StreamsSelector),strings.ToLower(c.GenesisHash),hex.EncodeToString(c.RegistryCodeHash[:])},":")
@@ -88,7 +89,7 @@ func openBroadcastRuntime(root,identity string,chain uint64,network string,autho
  f,e:=os.OpenFile(filepath.Join(root,".broadcast.lock"),os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW,0600);if e!=nil{return nil,ErrPersistence}
  if e=syscall.Flock(int(f.Fd()),syscall.LOCK_EX|syscall.LOCK_NB);e!=nil{f.Close();return nil,ErrPersistence}
  b:=&BrowserBroadcastRuntime{root:root,lock:f,identity:identity,chain:chain,network:network,authority:authority,codec:codec,now:time.Now,busy:map[string]bool{},slots:make(chan struct{},2)}
- b.identity=identity+":"+network+":"+time.Unix(int64(chain),0).UTC().Format(time.RFC3339)
+ b.identity=identity+":"+network+":"+strconv.FormatUint(chain,10)
  b.state=broadcastState{Identity:b.identity,Records:map[string]broadcastRecord{}}
  path:=filepath.Join(root,"broadcast.json")
  if st,e=os.Lstat(path);e==nil{
@@ -276,5 +277,13 @@ func(b *BrowserBroadcastRuntime) Read(ctx context.Context,id string,seq uint64)(
  if e:=b.canonical(ctx,r,true);e!=nil{return nil,e}
  for _,c:=range r.Clips{if c.Sequence==seq&&c.At.Add(broadcastFreshness).After(b.now())&&len(c.Data)>0&&len(c.Data)<=256<<10&&sha256.Sum256(c.Data)==c.Digest{return append([]byte(nil),c.Data...),nil}}
  return nil,berr(api.CodeNotFound)
+}
+// RunReconciliation is invoked by the owner service under its lifetime
+// context. It purges transient delivery bytes even without active viewers.
+func(b *BrowserBroadcastRuntime) RunReconciliation(ctx context.Context)error{
+ t:=time.NewTicker(5*time.Second);defer t.Stop()
+ for{select{case <-ctx.Done():return ctx.Err();case <-t.C:
+  b.mu.Lock();if b.lock==nil{b.mu.Unlock();return ErrPersistence};e:=b.sweep();b.mu.Unlock();if e!=nil{return e}
+ }}
 }
 var _ api.BrowserBroadcasts=(*BrowserBroadcastRuntime)(nil)

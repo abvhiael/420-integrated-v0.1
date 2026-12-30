@@ -44,7 +44,7 @@ def runtime_config(cfg: NonProductionConfig, native=None, auth_edge=False) -> di
         },
         "features":{
             "feed":True,"search":bool(status and status["workflows"]["media_search"]),"playback":bool(media_url),"library":False,
-            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":False,"subscriptions":False,
+            "upload":bool(auth_edge and status and status["workflows"]["upload"]),"livestreaming":bool(auth_edge and status and status["workflows"]["livestream"]),"live_viewing":bool(media_url and status and status.get("media_features",{}).get("media.browser_broadcast_v1") is True),"subscriptions":False,
             "moderation":False,"preferences":bool(auth_edge),"delete":False,"export":False,
         },
         "execution":{
@@ -105,6 +105,10 @@ class Handler(BaseHTTPRequestHandler):
                 data=native.media().publication("GET",path.removeprefix("/v1/"))
             elif re.fullmatch(r"/v1/playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}",path) and not q:
                 return self._playback(native.media(),path.removeprefix("/v1/"))
+            elif path=="/v1/broadcast-viewers" and not q and self.command=="GET":
+                data=native.media().broadcast("GET","broadcast-viewers")
+            elif re.fullmatch(r"/v1/broadcast-viewers/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/[1-9][0-9]{0,2}",path) and not q:
+                return self._playback(native.media(),path.removeprefix("/v1/"))
             elif path=="/v1/assets" and set(q)<= {"cursor","limit"}:
                 data=self.server.backend.owner_feed.page(q.get("cursor",""),int(q.get("limit","24")),raw=True)
             elif path.startswith("/v1/assets/") and not q:
@@ -141,6 +145,7 @@ class Handler(BaseHTTPRequestHandler):
         optional=self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/(?:publications/dt-[0-9a-f]{64}(?:/locator)?|playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43})",path)
         if optional and not self.headers.get("X-DoobTube-Assertion"):return False
         media=path.startswith("/native/media/v1/") and (optional or self.command!="GET" or re.fullmatch(r"/native/media/v1/(?:livestreams/[A-Za-z0-9._:-]{1,160}|uploads/[0-9a-f]{64})",path))
+        if self.command=="GET" and re.fullmatch(r"/native/media/v1/broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",path):media=True
         if not prefs and not media:return False
         if not self.server.edge:
             if self.command=="GET":
@@ -181,6 +186,8 @@ class Handler(BaseHTTPRequestHandler):
                 if p=="uploads/prepare":raise NativeError("LEGACY_UPLOAD_DISABLED",404)
                 elif p=="uploads/admit" or re.fullmatch(r"uploads/[0-9a-f]{64}/(chunk|finish|abandon)",p):data=client.scoped_upload("POST",p,payload,token,key)
                 elif re.fullmatch(r"publications/dt-[0-9a-f]{64}",p):data=client.publication("POST",p,payload=payload,session=token,key=key)
+                elif p=="broadcasts" or re.fullmatch(r"broadcasts/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/(?:grant|clip|stop)",p):
+                    data=client.broadcast("POST",p,payload=payload,session=token,key=key,wallet=wallet)
                 elif p=="livestreams":bind("controller");data=client.livestream_create(payload,token,key)
                 elif p=="notifications/subscriptions":bind("user_ref");data=client.subscribe(payload,token,key)
                 elif p=="signing/intents":bind("wallet");data=client.signing_intent(payload,token,key)
@@ -196,6 +203,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._playback(client,p,token);return True
             elif self.command=="GET" and not q and re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",p):data=client.publication("GET",p,session=token)
             elif self.command=="GET" and not q and re.fullmatch(r"uploads/[0-9a-f]{64}",p):data=client.scoped_upload("GET",p,None,token,None)
+            elif self.command=="GET" and not q and re.fullmatch(r"broadcasts(?:/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?",p):
+                data=client.broadcast("GET",p,session=token,wallet=wallet)
             elif self.command=="GET" and re.fullmatch(r"livestreams/[A-Za-z0-9._:-]{1,160}",p) and q=={"controller":wallet}:
                 data=client.livestream(p.split("/")[1],wallet,token)
             else:raise NativeError("NOT_FOUND",404)

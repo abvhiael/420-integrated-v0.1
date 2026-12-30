@@ -126,6 +126,42 @@ class MediaClient:
             raise NativeError("UPLOAD_RESPONSE_SUBSTITUTION",502)
         return data
 
+    def broadcast(self,method,path,*,payload=None,session=None,key=None,wallet=None):
+        uid=r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
+        owner=(path=="broadcasts" or re.fullmatch(r"broadcasts/"+uid+r"(?:/(?:grant|clip|stop))?",path))
+        if owner and not session:raise NativeError("MEDIA_SESSION_REQUIRED",401)
+        if not owner and not (method=="GET" and path=="broadcast-viewers"):raise NativeError("INVALID_BROADCAST",400)
+        if not ((method=="GET" and (path in ("broadcasts","broadcast-viewers") or re.fullmatch(r"broadcasts/"+uid,path))) or (method=="POST" and (path=="broadcasts" or re.fullmatch(r"broadcasts/"+uid+r"/(?:grant|clip|stop)",path)))):raise NativeError("INVALID_BROADCAST",400)
+        value=self._call(method,"/v1/"+path,payload=payload,session=session,key=key)
+        def view(v):
+            if (not isinstance(v,dict) or not re.fullmatch(uid,str(v.get("id",""))) or
+                not re.fullmatch(r"0x[0-9a-f]{40}",str(v.get("controller",""))) or
+                not re.fullmatch(r"0x[0-9a-f]{64}",str(v.get("stream_ref",""))) or
+                v.get("protocol")!="webm-clip-v1" or v.get("status") not in ("CREATED","WAITING","LIVE","INTERRUPTED","CLOSED","EXPIRED","UNAVAILABLE") or
+                type(v.get("sequence")) is not int or not 0<=v["sequence"]<=900 or
+                not isinstance(v.get("title"),str) or len(v["title"].encode())>120 or
+                set(v)-{"id","controller","stream_ref","status","protocol","title","sequence","expires_at","updated_at"}):
+                raise NativeError("BROADCAST_RESPONSE_SCHEMA",502)
+            if owner and v["controller"]!=wallet:raise NativeError("BROADCAST_OWNER_MISMATCH",502)
+            if path=="broadcast-viewers" and (v["status"]!="LIVE" or v["sequence"]<1):raise NativeError("BROADCAST_DISCOVERY_MISMATCH",502)
+            return v
+        if method=="GET" and path in ("broadcasts","broadcast-viewers"):
+            p=media_page(value)
+            if len(p["items"])>(128 if owner else 4) or p.get("next_cursor",""):raise NativeError("BROADCAST_PAGE_LIMIT",502)
+            return {"items":[view(v) for v in p["items"]],"next_cursor":""}
+        if path.endswith("/grant"):
+            if set(value)!={"session","credential","expires_at"} or not re.fullmatch(r"[A-Za-z0-9_-]{43}",str(value.get("credential",""))):raise NativeError("BROADCAST_GRANT_SCHEMA",502)
+            v=view(value["session"])
+            try:
+                expiry=datetime.fromisoformat(value["expires_at"].replace("Z","+00:00"))
+                if not 0<(expiry-datetime.now(timezone.utc)).total_seconds()<=91:raise ValueError()
+            except (ValueError,TypeError,AttributeError,KeyError):raise NativeError("BROADCAST_GRANT_EXPIRY",502) from None
+            if v["id"]!=path.split("/")[1]:raise NativeError("BROADCAST_ID_MISMATCH",502)
+            return value
+        v=view(value)
+        if path=="broadcasts" and (v["id"]!=payload.get("id") or v["stream_ref"]!=payload.get("stream_ref")) or path!="broadcasts" and v["id"]!=path.split("/")[1]:raise NativeError("BROADCAST_ID_MISMATCH",502)
+        return v
+
     def livestream_create(self,payload,session,key):
         data=self._call("POST","/v1/livestreams",payload=payload,session=session,key=key)
         if data.get("id")!=payload.get("id") or data.get("controller")!=payload.get("controller"):
@@ -275,7 +311,7 @@ class NativeRuntime:
             "media_search":media_ready and "search" in resources,
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
-            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":False,"subscriptions":False,
+            "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":bool(media_ready and self.gateway_configured and features.get("media.browser_broadcast_v1") is True),"subscriptions":False,
             "moderation":False,"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,

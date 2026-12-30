@@ -4,6 +4,8 @@ import (
 	"context"
  "crypto/sha256"
  "fmt"
+ "strconv"
+ "time"
 	"encoding/hex"
 	"errors"
 	"strings"
@@ -47,8 +49,10 @@ func (a *EthereumStreamAuthority) Snapshot(ctx context.Context, streamID [32]byt
   if e:=a.rpc.Call(ctx,"eth_chainId",[]any{},&chain);e!=nil||chain!=fmt.Sprintf("0x%x",a.chainID){return StreamSnapshot{},ErrMalformedStreamState}
   var genesis struct{Hash string}
   if e:=a.rpc.Call(ctx,"eth_getBlockByNumber",[]any{"0x0",false},&genesis);e!=nil||!strings.EqualFold(genesis.Hash,a.genesisHash){return StreamSnapshot{},ErrMalformedStreamState}
-  var head struct{Hash,Number string}
+  var head struct{Hash,Number,Timestamp string}
   if e:=a.rpc.Call(ctx,"eth_getBlockByNumber",[]any{"latest",false},&head);e!=nil||!validHex(head.Hash,32)||head.Number==""{return StreamSnapshot{},ErrMalformedStreamState}
+  stamp,e:=strconv.ParseUint(strings.TrimPrefix(head.Timestamp,"0x"),16,64);now:=time.Now().Unix()
+  if e!=nil||stamp>uint64(now+60)||stamp<uint64(now-300){return StreamSnapshot{},ErrMalformedStreamState}
   block=map[string]any{"blockHash":head.Hash,"requireCanonical":true}
   var code string
   if e:=a.rpc.Call(ctx,"eth_getCode",[]any{a.registry,block},&code);e!=nil||!strings.HasPrefix(code,"0x"){return StreamSnapshot{},ErrMalformedStreamState}

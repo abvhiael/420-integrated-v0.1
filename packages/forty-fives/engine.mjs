@@ -26,8 +26,9 @@ function buildEngine(profile){
     fail(c,"unsupported seats");return [...c.teams];
   }
   function optionsFor(seats,overrides={},preset="atlantic"){
-    const teams=seating(seats), base=profile.presets[preset];
-    fail(Object.hasOwn(profile.presets,preset)&&base,"invalid preset");
+    const teams=seating(seats);
+    fail(typeof preset==="string"&&Object.hasOwn(profile.presets,preset),"invalid preset");
+    const base=profile.presets[preset];
     record(overrides,Object.keys(profile.defaults));
     const o={...copy(base),...copy(overrides)};
     fail(profile.options.scoring.includes(o.scoring)&&profile.options.finish.includes(o.finish),"invalid scoring or finish");
@@ -202,7 +203,7 @@ function buildEngine(profile){
     fail(trusted.has(state),"state must originate from createGame or replay");
     record(action,["type","revision","seat","card","seed"],["type","revision","seat"]);
     const types={deal:[],rob:["card"],decline:[],play:["card"],"next-hand":[],rematch:["seed"]};
-    fail(Object.hasOwn(types,action.type),"invalid command");
+    fail(typeof action.type==="string"&&Object.hasOwn(types,action.type),"invalid command");
     const fields=["type","revision","seat",...types[action.type]];
     record(action,fields,fields);
     fail(action.revision===state.revision,"stale revision");
@@ -256,12 +257,14 @@ function buildEngine(profile){
     return legalCards(s.hands[s.active],s.current[0]?.card??null,s.trump,s.config.options).map(card=>({...a("play"),card}));
   }
   function exportReplay(s){fail(trusted.has(s),"untrusted state");return copy({version:1,config:s.config,actions:s.history});}
-  function replay(record){
-    const envelope=record;
-    // Validate own JSON fields before passing commands to the normal authority.
-    fail(envelope&&typeof envelope==="object"&&Object.getPrototypeOf(envelope)===Object.prototype&&Object.keys(envelope).length===3&&["version","config","actions"].every(k=>Object.hasOwn(envelope,k))&&envelope.version===1&&Array.isArray(envelope.actions),"invalid replay");
+  function replay(envelope){
+    record(envelope,["version","config","actions"],["version","config","actions"]);
+    fail(envelope.version===1&&Array.isArray(envelope.actions),"invalid replay");
     let s=createGame(envelope.config);
-    for(const a of envelope.actions){fail(a&&a.type!=="rematch","rematch starts a separate replay");s=dispatch(s,a);}
+    for(const a of envelope.actions){
+      record(a,["type","revision","seat","card","seed"],["type","revision","seat"]);
+      fail(a.type!=="rematch","rematch starts a separate replay");s=dispatch(s,a);
+    }
     return s;
   }
   return {deck,seating,optionsFor,effectiveSuit,rankOrder,legalCards,trickWinner,robber,randomBelow,shuffle,dealOrdered,highestTrump,handAwards,settleScores,createGame,assertState,dispatch,legalActions,exportReplay,replay};

@@ -92,6 +92,10 @@ test('authoritative boundary, immutable profile, and scoring invariants',()=>{
   assert.ok(Object.isFrozen(P)&&Object.isFrozen(P.defaults)&&Object.isFrozen(P.trumpOrder.D));
   assert.throws(()=>{P.defaults.robbing=false;},TypeError);
   assert.throws(()=>E.dispatch(s,Object.create(action)));
+  assert.throws(()=>E.dispatch(s,{...action,type:['deal']}));
+  assert.throws(()=>E.createGame({seed:123,preset:['atlantic']}));
+  assert.throws(()=>E.replay(Object.create(E.exportReplay(s))));
+  assert.throws(()=>E.replay({...E.exportReplay(s),get actions(){return [];}}));
   assert.throws(()=>E.dispatch(s,{...action,card:'AC'}));
   assert.throws(()=>E.dispatch(s,{type:'deal',seat:action.seat}));
   assert.throws(()=>E.dispatch(s,{...action,get revision(){return s.revision;}}));

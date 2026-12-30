@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "milestone": "RUM-12",
+  "status": "PRODUCTION_DEFERRED_INFRASTRUCTURE_ARCHIVED",
+  "observationDateUTC": "2026-12-30",
+  "neon": {
+    "project": "bonggoggles-social",
+    "projectId": "patient-night-81272367",
+    "branch": {
+      "id": "br-dark-cloud-becyw66f",
+      "name": "main",
+      "state": "archived",
+      "stateChangedAt": "2026-12-20T09:25:55Z",
+      "postgresVersion": 16
+    },
+    "endpoints": [
+      {
+        "id": "ep-bitter-tooth-bemncdoa",
+        "branch": "br-dark-cloud-becyw66f",
+        "state": "idle",
+        "disabled": false,
+        "lastActive": "2026-12-19T09:20:30Z",
+        "type": "read_write"
+      }
+    ],
+    "database": "bonggoggles_social",
+    "sqlConnectionAttempted": false,
+    "mutations": false
+  },
+  "render": {
+    "serviceId": "srv-dc0iijm1egvs7382fkag",
+    "name": "bonggoggles-social",
+    "url": "https://bonggoggles-social.onrender.com",
+    "suspended": "not_suspended",
+    "branch": "main",
+    "autoDeploy": "no",
+    "latestObservedLiveDeploy": "dep-dcip4cmtlv9c738itf3g",
+    "latestObservedLiveCommit": "9db4f0635ddf6402c4eb8d74c554c203220012f9",
+    "lastLiveDeploymentFinishedAt": "2026-12-18T20:08:45.036355Z",
+    "healthVerified": false,
+    "mutations": false,
+    "rummyModeKeyPresent": false
+  },
+  "migrationPins": {
+    "033_rummy_matches.sql": "d105afa64dac07e3b8fff484349a17ef2f8e02f6",
+    "034_rummy_social.sql": "32508b07dd2aef9895a0845780d9aba474563151"
+  },
+  "authorityQualification": {
+    "source": "b93da12a181e3720c35145ee6a97eeedec320a54",
+    "archive": "9d555afb84953b7ee08e2a703a5896ca2a0473e2",
+    "run": 52663967460
+  },
+  "sourcePreparation": {
+    "source": "8e377263d5c7cd0a1811d0c6c0e56dbe7ad6a0c8",
+    "base": "f6d3e7de2b621f759a7fe889ddc6f44f5549d09b",
+    "observedMain": "f6d3e7de2b621f759a7fe889ddc6f44f5549d09b",
+    "pins": {
+      "bong-goggles/web/core/classics-ui.js": "ed8a38658b1aac5034a70ff1e37b157bdbcbc51b",
+      "bong-goggles/web/core/classics.js": "de7681a84977b45f60b9cc8672df8769d072f0a2",
+      "bong-goggles/web/core/games-ui.js": "5af361407affaec9c2ae381d614b52d26ef068ae",
+      "bong-goggles/web/core/rummy-release.js": "89a0741468045050f62e6debcb11de0ebec58209",
+      "bong-goggles/web/scripts/rummy-local-publish.mjs": "6a557015866e933286a9a09fb3cab2a5ffc91f38",
+      "bong-goggles/web/test/rummy-online-release.test.js": "7f6429eb1413c53bc2de283f5136d71b4a52c146",
+      "cmd/bong-goggles-social/main.go": "3ecfa9f4e50d243711263039d711b44cc83a56c6",
+      "cmd/bong-goggles-social/rummy_activation.go": "b848276afc56eb1edbbb9270b04f6cbffbaac290",
+      "cmd/bong-goggles-social/rummy_activation_test.go": "5ca61075a94b1f77ab82c74dfcf1ad1a4dae11b4",
+      "packages/rummy/tabletop/online-entry.mjs": "598329484faede2fcdd01ded4d6d46da601abaad",
+      "packages/rummy/tabletop/online.html": "623f3b09362f439e1db96c0d3034e30f56778427"
+    },
+    "qualificationRun": 52686465270,
+    "productionMutations": false
+  },
+  "retainedLocalPublication": {
+    "source": "574e44015b50eba9cd6ec348c5aed1a1f42ceacd",
+    "archive": "19c8aff7155bf509ee302ca6b965e7e76c572d95",
+    "liveHttpPassed": 560,
+    "localFullMatchResidual": "Qualification initiated; no pass claimed"
+  },
+  "blocker": "The primary Neon branch is archived and endpoint idle. Owner's previously agreed deferral remains. No production SQL, migration, service deployment or activation has been performed. Recheck availability, exact migration ledger and readiness before any production mutation."
+}

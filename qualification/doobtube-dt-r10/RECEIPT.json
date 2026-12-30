@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r10-evidence-v1",
-  "status": "INITIAL_TARGETED_PASS_NOT_ACCEPTED",
+  "status": "BACKEND_RECHECK_PASS_BROWSER_CORRECTION_PENDING",
   "source": "656c089a7ebf956d70766161885a6c937e6b5c67",
   "run": 52678975878,
   "archives": [
@@ -21,17 +21,86 @@
       "job_id": 163028172337,
       "download_sha256_verified": true,
       "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-application-recheck.zip",
+      "git_blob": "d5b2c07143f858a356df11b4cea6786ecbb1900a",
+      "sha256": "0c2e5aadf85265d8c5242b9ea95fdfe09d280a2cb9827673d98ed378b3475728",
+      "artifact_id": 18211871855,
+      "job_id": 163031673903,
+      "outcome": "PASS",
+      "run": 52680047691,
+      "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-media-publication-recheck.zip",
+      "git_blob": "7381238a5590e6d99749e0d76490dd3279f42e10",
+      "sha256": "7cf1deb20729d6dc3c2666ae678b571a6205f8254257a278f3300c82362d77a1",
+      "artifact_id": 18210129834,
+      "job_id": 163031673509,
+      "outcome": "PASS",
+      "run": 52680047691,
+      "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-webkit.zip",
+      "git_blob": "4298b75c4ece6493a252718ca352ddf2dceea568",
+      "sha256": "2d510508a632b446677349a5bfa64066f596a5c37b9cb9a170d3c37a36343b59",
+      "artifact_id": 18211632613,
+      "job_id": 163031674017,
+      "outcome": "FAIL",
+      "run": 52680047691,
+      "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-chromium.zip",
+      "git_blob": "afabab60d411e2c63d3e16dd1a59206c5a992405",
+      "sha256": "eb7e3397b30329bb4a698f8b6913be04e584856e8de7fedf90acc3fc1dae4682",
+      "artifact_id": 18210483505,
+      "job_id": 163031673821,
+      "outcome": "FAIL",
+      "run": 52680047691,
+      "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-browser-firefox.zip",
+      "git_blob": "16666d7219151618f951c68e633226e66c5885bd",
+      "sha256": "ab28c8519b8aefd5fd4b8003a801442f66f76e8b2643f39964abda78813ebc99",
+      "artifact_id": 18210867692,
+      "job_id": 163031673852,
+      "outcome": "FAIL",
+      "run": 52680047691,
+      "source": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
     }
   ],
   "retained": [
     "provider-backed DT10Publication fixture",
     "3 Python native relay tests",
     "2 Node client tests",
-    "authenticated gateway range route"
+    "authenticated gateway range route",
+    "4 Python relay and owner feed tests",
+    "updated Go provider-backed DRAFT/PENDING/public list/retire-pending invalidation",
+    "updated Go scoped gateway capability"
   ],
   "remaining": [
-    "public discovery and publication reconciliation",
-    "actual browser seeking and recovery, throttled/mobile behavior",
-    "owner capability review and final integration"
-  ]
+    "browser correction qualification",
+    "owner capability and final integration"
+  ],
+  "browser_diagnostic": {
+    "run": 52680527262,
+    "outcome": "FAIL",
+    "cause": "Illegal invocation of browser-native fetch",
+    "correction": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+    "recheck": 52681133410
+  }
 }

@@ -1,9 +1,11 @@
 {
-  "candidate": "2cd475b7f5fb77cdd8cc1fa4085cc6692f0bed8a",
-  "scope": "Owner-requested continuous single-human hand, hotseat privacy, corrected Cloudflare lock assertion, exact three-file overlay, live browser qualification and archival",
+  "candidate": "f02d765917b055e196d7fbd80737bd87c0037c9f",
+  "base": "ad6d112569fdc9ee63026e28b4a11f3dc231a341",
+  "scope": "Restore identical qualified three-file overlay on reconciled canonical production base; live checks, archival, integration preflight only",
+  "retainedQualification": 52676964841,
+  "retainedArchive": "b84b866089688f49634882beb37b36d08240d83e",
   "retainedPackage": 18205729657,
-  "previousEvidence": 18210370570,
-  "artworkChanged": false,
-  "productionMultiplayer": false,
-  "fullRebuild": false
+  "fullRebuild": false,
+  "rerunModels": false,
+  "productionMultiplayer": false
 }

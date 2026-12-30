@@ -18,3 +18,7 @@ The owner may integrate directly using `ConfigureJournalProjection` with its cur
 ```
 
 The record input must come from the trusted Media owner, not a browser or DoobTube. It contains exact chain_id, network, height, hash, complete=true, and events (explicit [] only for genuinely empty complete coverage). Each event has the same fields as the history API. The importer verifies the actual Indexer checkpoint, block hash, full log digest and each transaction/log identity, and denies incomplete coverage and conflicting rewrites. It cannot infer historical Rights/Storage/Media decisions from current assets or certify an untrusted producer. MEDIA_HISTORY_TOKEN is the independent owner read credential; the corresponding DOOBTUBE_MEDIA_HISTORY_TOKEN is supplied only to the private projector. No live owner history, credentials or ingress have been supplied in this repository qualification.
+
+## Qualification
+
+Runs 52652684091, 52653043985, 52653613289: 80 distinct passing tests, owner executable compiled; five independently verified original evidence archives in `qualification/doobtube-dt-r07/RECEIPT.json`. Initial aborted qualification retained, corrected on the targeted source. No live deployment, no historical records fabricated.

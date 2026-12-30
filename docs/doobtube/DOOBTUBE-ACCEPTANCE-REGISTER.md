@@ -78,3 +78,7 @@ Exact final source `7dc733163a6380f00c16e1c23b9bb6c4482fb59e`. 64 distinct passi
 - Next active milestone: DT-R07 — Indexing and finality.
 
 Permanent integration receipt: `qualification/doobtube-dt-r06-merge-receipt.json`.
+
+## DT-R07 repository qualification — 2026-12-29
+
+Final source `8b8d6b08a62f912e2b71081d1346020be6834111`. 80 distinct passing tests (52 Python, 15 Go top-level, 13 Node), owner executable build passed. Initial projection job aborted on frozen APIError traceback propagation; targeted corrective job passed 52/52; initial Media and frontend qualification retained, final owner-only qualification passed actual persisted Indexer/Media/Python HTTP and trusted import/private listener. Five original ZIPs independently SHA-256 and Git blob checked. Schema v4, ordered events, reorg reconstruction, finalized history protection, atomic rebuild job, PostgreSQL concurrency/restart, snapshot cursor expiry/scope and current owner withdrawal qualified. Historical owner producer and authentic history, live credential and ingress remain unprovisioned; no live readiness claim. Integration pending. See `qualification/doobtube-dt-r07/RECEIPT.json` and `DT-R07-ACCEPTANCE.json`.

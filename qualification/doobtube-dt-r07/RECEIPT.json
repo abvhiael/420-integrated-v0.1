@@ -1,0 +1,67 @@
+{
+  "schema": "doobtube-dt-r07-evidence-v1",
+  "qualified_final": "8b8d6b08a62f912e2b71081d1346020be6834111",
+  "artifacts": [
+    {
+      "name": "projection",
+      "artifact_id": 18199619719,
+      "run": 52652684091,
+      "job": 162941519691,
+      "source_sha": "6b53d807115457a6dfeb67a7d984311cec00cb4c",
+      "sha256": "fffd842b099af3c4738cd15d4841c441c540f56faee1604054538a3259bfd018",
+      "git_blob": "69d9a66d1caddd077cff901d3112462800e97bac",
+      "disposition": "ABORTED: frozen APIError traceback assignment; corrected subsequently"
+    },
+    {
+      "name": "media",
+      "artifact_id": 18198833857,
+      "run": 52652684091,
+      "job": 162941519210,
+      "source_sha": "6b53d807115457a6dfeb67a7d984311cec00cb4c",
+      "sha256": "a001333e655145bc983f1837f48178713c4fb0617efb86d67a271c08400060fd",
+      "git_blob": "1a245a18d68acfb6c7e0567dee6b68310340c4a7",
+      "disposition": "PASS: Media API race tests and actual Go/Python journal exchange"
+    },
+    {
+      "name": "web",
+      "artifact_id": 18199806911,
+      "run": 52652684091,
+      "job": 162941519665,
+      "source_sha": "6b53d807115457a6dfeb67a7d984311cec00cb4c",
+      "sha256": "91d20b9ca15f332a8cb7c12be5c5e47372e3e56e5dd4341b3731ff661cee0b05",
+      "git_blob": "b3a440846e70dc40a964eb3053dfc23fbec64ad7",
+      "disposition": "PASS: 13 frontend regression tests"
+    },
+    {
+      "name": "corrective",
+      "artifact_id": 18199903751,
+      "run": 52653043985,
+      "job": 162942702896,
+      "source_sha": "5f6f4cae37b4012963b4075706992e7160094b59",
+      "sha256": "1f81ad64d94f6a17d425bf4b53631441f39aa486f1c84b318c5fc8a294ea180e",
+      "git_blob": "9988d88c987a592829d558d0815df0f45724aca5",
+      "disposition": "PASS: 52 Python tests including PostgreSQL v3 migration and cold process restart"
+    },
+    {
+      "name": "owner",
+      "artifact_id": 18199684998,
+      "run": 52653613289,
+      "job": 162944603863,
+      "source_sha": "8b8d6b08a62f912e2b71081d1346020be6834111",
+      "sha256": "67c8e77601ff8d8b1f033d75e5c226255ab0532834cbbf29ee952ccad41392cd",
+      "git_blob": "74723af2d0442083ee1f737c87489ef48b53e356",
+      "disposition": "PASS: 2 affected Go owner/history tests and executable build"
+    }
+  ],
+  "independent_download_sha256_and_git_blob_verified": true,
+  "tests": {
+    "python": 52,
+    "go_top_level": 15,
+    "node": 13,
+    "distinct_pass": 80,
+    "failed_current": 0,
+    "go_subtests_not_counted": true,
+    "owner_executable_build": "PASS"
+  },
+  "qualification_scope": "Initial Go and frontend results retained; corrective Python source changed exception boundary and migration tests; final candidate adds owner importer and private listener only, requalified with actual Go-to-Python HTTP and owner tests."
+}

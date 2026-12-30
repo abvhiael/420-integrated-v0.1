@@ -2,6 +2,7 @@ package mediaprocessor
 
 import (
  "context"
+ "io"
  "errors"
  "os"
  "os/exec"
@@ -27,6 +28,14 @@ func derivativeFixture(t *testing.T)(*IsolatedExecutor,string,*dt09Scanner){
  scanner:=&dt09Scanner{}
  e,err:=NewIsolatedExecutor(dt09Config(root,image,strconv.Itoa(os.Getuid())+":"+strconv.Itoa(os.Getgid())),scanner)
  if err!=nil{t.Fatal(err)}
+ // Diagnostics are restricted to this generated, non-user fixture.
+ run:=e.run
+ e.run=func(ctx context.Context,bin string,args []string,out,stderr io.Writer)error{
+  var diagnostic boundedProbe
+  err:=run(ctx,bin,args,out,&diagnostic)
+  if err!=nil{t.Logf("fixture codec failure: %v: %s",err,diagnostic.String())}
+  return err
+ }
  return e,src,scanner
 }
 

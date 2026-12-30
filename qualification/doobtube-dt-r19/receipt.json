@@ -1,0 +1,57 @@
+{
+  "schema": "dt-r19-qualification-v1",
+  "source": "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d",
+  "status": "REPOSITORY_QUALIFIED_EXTERNAL_HOSTING_BLOCKED",
+  "artifacts": [
+    {
+      "id": 18276461354,
+      "run": 52836491385,
+      "size": 12551,
+      "sha256": "244ac72768efce11e37aa56ac55565f2448f9257b66687c4c48a4f0193e368a9",
+      "git_blob": "afce297466db25f1329653aee3af9f165053f056",
+      "result": "PASS backend",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276461354.zip"
+    },
+    {
+      "id": 18275593388,
+      "run": 52836491385,
+      "size": 4170,
+      "sha256": "fc235405e50f1fa08757214815b6aa92acf75f1215267df7639fa784f5932ece",
+      "git_blob": "ff94ac8d020632a5008a63b72db321f7d5af4b79",
+      "result": "PASS reproducible build and Wrangler dry run; initial browser assertion corrected",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275593388.zip"
+    },
+    {
+      "id": 18276690917,
+      "run": 52836491385,
+      "size": 1522,
+      "sha256": "669dc117d224bf3dc0f49eb3e7d1a19d21a2dd98db84cdb18bc38660e02f07f5",
+      "git_blob": "bdf927a5740fba7ee56ae70961a8c106881aabf5",
+      "result": "PASS gateway",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276690917.zip"
+    },
+    {
+      "id": 18275019361,
+      "run": 52836918576,
+      "size": 3740,
+      "sha256": "ff5b942cf820771812df866274e449de6bef1ca03b1f5a591530ef4bdce205eb",
+      "git_blob": "d23973cf9ba6706b5a804ff08a44671584838ab9",
+      "result": "PASS corrected browser; Cloudflare identity blocked",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275019361.zip"
+    }
+  ],
+  "cloudflare": {
+    "settings_verified": false,
+    "settings_changed": false,
+    "traffic_activated": false,
+    "status": "BLOCKED_WORKER_IDENTITY"
+  },
+  "live": {
+    "backend": "not provisioned",
+    "database": "not provisioned",
+    "gateway": "isolated only",
+    "dns_tls": "unverified",
+    "media": "no authenticated live bindings"
+  },
+  "ci": "One affected qualification run, one browser-only corrective run, one archive and identity-read-only run. Prior successful jobs not repeated."
+}

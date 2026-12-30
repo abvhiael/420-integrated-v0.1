@@ -65,7 +65,7 @@ func (e *IsolatedExecutor) GenerateDerivatives(parent context.Context, source st
   var expected float64
   if spec.preview{
    expected=math.Min(duration,10)
-   args=append(args,"-t",strconv.FormatFloat(expected,'f',6,64),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-b:v","800k","-movflags","+faststart","-f","mp4","/output")
+   args=append(args,"-map_chapters","-1","-t",strconv.FormatFloat(expected,'f',6,64),"-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-b:v","800k","-movflags","+faststart","-f","mp4","/output")
   }else{
    args=append(args,"-ss",strconv.FormatFloat(duration/2,'f',6,64),"-frames:v","1","-c:v","mjpeg","-threads","1","-pix_fmt","yuvj420p","-q:v","3","-f","mjpeg","/output")
   }

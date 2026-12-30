@@ -119,7 +119,10 @@ class ResponsiveTests(unittest.TestCase):
     def exercise_data(self,page,fixture):
         page.locator('[data-route="data"]').click()
         page.locator('[data-view="data"]').wait_for(state="visible")
-        page.locator("#data-id").fill("invalid")
+        field=page.locator("#data-id")
+        field.scroll_into_view_if_needed()
+        field.focus()
+        page.keyboard.insert_text("invalid")
         before=fixture.deletion_calls
         control=page.locator("#data-check")
         def data_diagnostics():
@@ -133,7 +136,10 @@ class ResponsiveTests(unittest.TestCase):
             print("DATA INVALID FAILURE",ENGINE,data_diagnostics(),fixture.deletion_calls,flush=True)
             raise
         self.assertEqual(fixture.deletion_calls,before)
-        page.locator("#data-id").fill(ID)
+        field.scroll_into_view_if_needed()
+        field.focus()
+        page.keyboard.press("ControlOrMeta+A")
+        page.keyboard.insert_text(ID)
         self.assertEqual(page.locator("#data-id").input_value(),ID)
         print("DATA BEFORE VALID",ENGINE,data_diagnostics(),flush=True)
         control.scroll_into_view_if_needed()
@@ -143,9 +149,17 @@ class ResponsiveTests(unittest.TestCase):
         except Exception:
             print("DATA DIAGNOSTICS",ENGINE,page.locator("#data-state").text_content(),page.locator("#data-id").input_value(),page.locator("#data-check").is_disabled(),fixture.deletion_calls,page.url,flush=True)
             raise
-        with page.expect_download() as dl:page.locator("#export-data").click()
+        export=page.locator("#export-data")
+        export.scroll_into_view_if_needed()
+        export.focus()
+        self.assertTrue(export.is_enabled())
+        with page.expect_download() as dl:page.keyboard.press("Enter")
         self.assertEqual(dl.value.suggested_filename,ID+"-metadata.json")
-        page.once("dialog",lambda d:d.accept());page.locator("#delete-media").click()
+        delete=page.locator("#delete-media")
+        delete.scroll_into_view_if_needed()
+        delete.focus()
+        self.assertTrue(delete.is_enabled())
+        page.once("dialog",lambda d:d.accept());page.keyboard.press("Enter")
         page.get_by_text("RETENTION_PENDING · immutable records retained").wait_for()
         self.assertTrue(fixture.deleted)
     def test_data_form(self):

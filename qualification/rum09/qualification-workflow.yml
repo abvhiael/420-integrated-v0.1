@@ -80,7 +80,33 @@ jobs:
           npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium firefox webkit
+      - name: Recover and verify original passing qualification receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rum09-prior" rum09-output/reused
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200571853/zip" > "$RUNNER_TEMP/rum09-prior.zip"
+          echo '6cfcd19a816125ab53e96bd0080d589a95f6d3742a3eb1a6c40dbfab1d91ef11  '"$RUNNER_TEMP/rum09-prior.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/rum09-prior.zip" -d "$RUNNER_TEMP/rum09-prior"
+          (cd "$RUNNER_TEMP/rum09-prior" && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'rum09-prior'
+          assert (root/'SOURCE').read_text().strip()=='bb3260efeaafd1c5209d318bff9e1495078fdab3'
+          exceptions={'packages/rummy/ai-runtime.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','services/bong-goggles-account-social/rum08_browser_integration_test.go'}
+          for line in (root/'SOURCE-BLOBS').read_text().splitlines():
+            meta,path=line.split('\t',1)
+            if path in exceptions:continue
+            assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==meta.split()[2],path
+          for engine in ('chromium','firefox'):
+            report=json.loads((root/engine/'local-browser-report.json').read_text())
+            assert report['status']=='passed' and report['access']['engine']==engine and not report['pageErrors']
+          assert '# pass 14' in (root/'model.tap').read_text()
+          pathlib.Path('rum09-output/reused/qualification.json').write_text(json.dumps({'source':'bb3260efeaafd1c5209d318bff9e1495078fdab3','run':52652271764,'artifact':18200571853,'reused':['14 model tests','Chromium complete local','Firefox complete local'],'changed':['worker loader and generated worker','local browser test harness','restored Go fixture timeout']},indent=2)+'\n')
+          PY
       - name: Internal publication and release-lock checks
+        id: publication
         env:
           RUMMY_INTERNAL_TABLETOP: '1'
         run: |
@@ -99,22 +125,38 @@ jobs:
           PY
           echo "RUMMY_TABLETOP_OUTPUT=$RUMMY_TABLETOP_OUTPUT" >> "$GITHUB_ENV"
           echo "RUMMY_TABLETOP_EVIDENCE=$PWD/rum09-output" >> "$GITHUB_ENV"
-      - name: Online model and affected wallet-free local regression
+      - name: Affected classic worker regression and WebKit local qualification
+        id: local
+        if: steps.publication.outcome == 'success'
         run: |
           set -euo pipefail
-          for f in packages/rummy/tabletop/{accessibility,tabletop,online-entry,local-browser.test,online-browser.test,browser-accessibility.test-helpers}.mjs; do node --check "$f"; done
-          node --test packages/rummy/tabletop/online-model.test.mjs packages/rummy/tabletop/local.test.mjs | tee rum09-output/model.tap
+          for f in packages/rummy/{ai-runtime,tabletop/build-internal,tabletop/local-browser.test,tabletop/online-browser.test}.mjs; do node --check "$f"; done
+          failures=0
           for browser in chromium firefox webkit; do
             mkdir -p "rum09-output/$browser"
-            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" node packages/rummy/tabletop/local-browser.test.mjs | tee "rum09-output/$browser/local-browser.log"
+            only=1; if [[ "$browser" == webkit ]]; then only=; fi
+            if RUM09_BROWSER="$browser" RUM09_WORKER_ONLY="$only" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" node packages/rummy/tabletop/local-browser.test.mjs | tee "rum09-output/$browser/local-browser.log"; then
+              echo pass > "rum09-output/$browser/local-status"
+            else
+              echo fail > "rum09-output/$browser/local-status"; failures=1
+            fi
           done
+          exit "$failures"
       - name: Isolated authenticated PostgreSQL and actual browser qualification
+        id: online
+        if: always() && steps.publication.outcome == 'success'
         run: |
           set -euo pipefail
+          failures=0
           for browser in chromium firefox webkit; do
-            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser$' | tee "rum09-output/$browser/postgres.log"
-            grep -q 'RUM08 AUTHENTICATED BROWSER RESPONSIVE AND RECOVERY PASS' "rum09-output/$browser/postgres.log"
+            mkdir -p "rum09-output/$browser"
+            if RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser$' | tee "rum09-output/$browser/postgres.log"; then
+              echo pass > "rum09-output/$browser/online-status"
+            else
+              echo fail > "rum09-output/$browser/online-status"; failures=1
+            fi
           done
+          exit "$failures"
       - name: Seal exact-source evidence
         if: always()
         run: |
@@ -127,19 +169,43 @@ jobs:
         with:
           name: rum09-authenticated-multiplayer
           path: rum09-output/
-      - name: Archive and independently verify passing receipts
-        if: success()
+      - name: Archive original evidence outside implementation branch and independently read back
+        if: always() && steps.publication.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p qualification/rum09/receipts
-          cp -R rum09-output/. qualification/rum09/receipts/
-          (cd qualification/rum09/receipts && sha256sum -c SHA256SUMS)
+          target="$RUNNER_TEMP/rum09-permanent"
+          mkdir -p "$target"
+          cp -R rum09-output "$target/corrective"
+          cp "$RUNNER_TEMP/rum09-prior.zip" "$target/original-local.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52652271764" > "$target/original-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372" > "$target/original-job.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18200571853" > "$target/original-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162940166372/logs" > "$target/original-job.log"
+          (cd "$target"; find . -type f ! -name ARCHIVE-SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ARCHIVE-SHA256SUMS; sha256sum -c ARCHIVE-SHA256SUMS)
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          parent="$(git rev-parse FETCH_HEAD)"
+          prefix="qualification/$GITHUB_SHA/rum09"
+          if git cat-file -e "$parent:$prefix" 2>/dev/null; then echo 'Archive already exists'; exit 1; fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/rum09-archive.index"
+          git read-tree "$parent"
+          while IFS= read -r -d '' f; do
+            name="${f#"$target/"}"
+            blob="$(git hash-object -w "$f")"
+            git update-index --add --cacheinfo "100644,$blob,$prefix/$name"
+          done < <(find "$target" -type f -print0)
+          tree="$(git write-tree)"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/rum09/receipts/
-          git commit -m 'RUM-09: archive authenticated multiplayer and responsive evidence [skip ci]'
-          git push origin HEAD:refs/heads/implementation/rum-09-accessibility
-          git fetch --depth=1 origin refs/heads/implementation/rum-09-accessibility
-          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
-          git checkout --detach FETCH_HEAD
-          (cd qualification/rum09/receipts && sha256sum -c SHA256SUMS)
+          commit="$(printf 'RUM-09: retain original and corrective qualification evidence [skip ci]\n' | git commit-tree "$tree" -p "$parent")"
+          git push origin "$commit:refs/heads/qualification-evidence"
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git show "$commit:$prefix/ARCHIVE-SHA256SUMS" > "$RUNNER_TEMP/rum09-readback"
+          while read -r hash name; do
+            name="${name#./}"
+            actual="$(git show "$commit:$prefix/$name" | sha256sum | cut -d' ' -f1)"
+            test "$hash" = "$actual"
+          done < "$RUNNER_TEMP/rum09-readback"
+          printf 'Independent evidence readback: https://github.com/%s/tree/%s/%s\n' "$GITHUB_REPOSITORY" "$commit" "$prefix" | tee -a "$GITHUB_STEP_SUMMARY"

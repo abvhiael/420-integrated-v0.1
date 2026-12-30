@@ -4,6 +4,8 @@ import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {Script} from 'node:vm';
+import {deckFor} from '../engine.mjs';
 import {publishVerifiedRummyRuntime} from '../../../bong-goggles/web/scripts/rummy-art-publish.mjs';
 const here=dirname(fileURLToPath(import.meta.url)),repo=resolve(here,'../../..'),web=resolve(repo,'bong-goggles/web');
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -18,6 +20,15 @@ export async function buildInternal(out,{env=process.env}={}){
  const art=await publishVerifiedRummyRuntime(web,out,source);assert.equal(art.length,203);
  const files=[['engine.mjs',resolve(here,'../engine.mjs')],...['ai.mjs','ai-worker.mjs','ai-runtime.mjs'].map(n=>[n,resolve(here,'../'+n)]),['profile.json',resolve(here,'../profile.json')],['tabletop/art.js',resolve(web,'core/rummy-art.js')],...['index.html','entry.mjs','model.mjs','local.mjs','tabletop.mjs','tabletop.css','online.html','online.css','online-entry.mjs','online-model.mjs','accessibility.mjs'].map(n=>['tabletop/'+n,resolve(here,n)])];
  const records=[];for(const [name,path] of files){const dest=resolve(out,name);await mkdir(dirname(dest),{recursive:true});await cp(path,dest);const src=await readFile(path),dst=await readFile(dest);assert.deepEqual(src,dst);records.push({name,sha256:hash(dst),bytes:dst.length})}
+ // Standalone classic worker avoids WebKit module/JSON worker import failures.
+ // Its AI code is generated verbatim from the canonical decision module; only
+ // module syntax is removed and the authoritative deck lookup is precomputed.
+ const ai=await readFile(resolve(here,'../ai.mjs'),'utf8'),worker=await readFile(resolve(here,'../ai-worker.mjs'),'utf8');
+ const aiImport="import {deckFor} from './engine.mjs';",workerImport="import {decide} from './ai.mjs';";
+ assert.equal(ai.split(aiImport).length,2);assert.equal(worker.split(workerImport).length,2);
+ const decks=Object.fromEntries(['classic','joker'].map(v=>[v,deckFor(v)]));
+ const classic="'use strict';\n(()=>{\nconst decks="+JSON.stringify(decks)+";\nconst deckFor=v=>{if(!Object.hasOwn(decks,v))throw Error('ILLEGAL_ACTION');return [...decks[v]]};\n"+ai.replace(aiImport,'').replace(/^export (?=(?:const|function) )/gm,'')+'\n'+worker.replace(workerImport,'')+'\n})();\n';
+ new Script(classic,{filename:'ai-worker-classic.js'});const workerPath=resolve(out,'ai-worker-classic.js');await writeFile(workerPath,classic);const workerBytes=await readFile(workerPath);records.push({name:'ai-worker-classic.js',sha256:hash(workerBytes),bytes:workerBytes.length});
  const report={scope:'internal Rummy tabletop only; not public deployment',entry:'tabletop/index.html',artCount:art.length,artBytes:art.reduce((n,a)=>n+a.bytes,0),art,files:records};
  await writeFile(resolve(out,'internal-manifest.json'),JSON.stringify(report,null,2)+'\n');return report
 }

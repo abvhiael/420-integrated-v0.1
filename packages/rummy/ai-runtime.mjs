@@ -2,7 +2,7 @@ import {fallback,legalChoice,viableActions,LEVELS} from './ai.mjs';
 // One isolated worker per decision, terminated on result, timeout or cancellation.
 export class DecisionRunner{
  #active=null;#serial=0;#factory;#timeout;
- constructor({workerFactory=()=>new Worker(new URL('./ai-worker.mjs',import.meta.url),{type:'module'}),timeoutMs=900}={}){this.#factory=workerFactory;this.#timeout=Math.max(25,Math.min(3000,timeoutMs))}
+ constructor({workerFactory=()=>new Worker(new URL('./ai-worker-classic.js',import.meta.url)),timeoutMs=900}={}){this.#factory=workerFactory;this.#timeout=Math.max(25,Math.min(3000,timeoutMs))}
  cancel(){this.#active?.finish(null,'cancelled')}
  run(observation,level,seed){
  this.cancel();if(!LEVELS.includes(level))throw Error('INVALID_DIFFICULTY');

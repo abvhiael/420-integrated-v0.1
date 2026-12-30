@@ -1,0 +1,66 @@
+{
+  "milestone": "FF-02",
+  "status": "implementation branch; full qualification pending",
+  "prior_head": "9bf1bd42fa873f84f548d397516a78f886cd3c11",
+  "deck": {
+    "faces": 52,
+    "dimensions": [
+      250,
+      350
+    ],
+    "transparent": 52,
+    "numeric_pip_counts_passed": 36,
+    "illustrated_originals_preserved": 16
+  },
+  "avatar": {
+    "avatars": 20,
+    "frames": 10
+  },
+  "options": {
+    "card_backs": 4,
+    "table_colours": 4,
+    "selection_combinations_checked": 3200,
+    "wallpaper_mask": [
+      836,
+      471
+    ],
+    "wallpaper": [
+      1672,
+      941
+    ]
+  },
+  "source_verification": {
+    "exact_blob_matches": 312,
+    "sorted_path_blob_fnv1a": "1cfabd94",
+    "initial_alpha_checks_passed": 311,
+    "corrected_prop": {
+      "path": "ui/props/prop-028.png",
+      "blob": "770c17b5aa12f9e17414b5a047d84f30377fb05d",
+      "transparent_pixels": 113,
+      "opaque_pixels": 2207
+    }
+  },
+  "inventory": {
+    "runtime_candidates": 365,
+    "reference": 8,
+    "quarantined": 46,
+    "markers": 16
+  },
+  "master_archive": {
+    "filename": "FF-02-master-artwork-archive.zip",
+    "sha256": "2c3cf9d1a22ffa75fe0d6edd9d28de0d4b3d619c36c20e2705d28fdfcde7334d",
+    "bytes": 41201044,
+    "master_sheets": 18,
+    "repository_binary_uploaded": false
+  },
+  "remaining": [
+    "Resolve quarantined legacy UI crops from original masters; do not publish clipped or combined crops.",
+    "Transfer exact master archive into repository.",
+    "Run affected publication/build and browser qualification; no live release claimed.",
+    "Reconcile with main; PR and integration only after qualification."
+  ],
+  "ci": {
+    "manual_dispatches": 0,
+    "reason": "Artwork candidate only; no unrelated suites."
+  }
+}

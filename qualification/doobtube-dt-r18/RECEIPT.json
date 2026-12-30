@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r18-evidence-v1",
-  "status": "QUALIFICATION_IN_PROGRESS",
+  "status": "QUALIFIED_PENDING_INTEGRATION",
   "artifacts": [
     {
       "artifact_id": 18274200719,
@@ -49,6 +49,19 @@
       "result": "PASS actual owner journal endurance with controlled authority and normalized clip fixture",
       "path": "qualification/doobtube-dt-r18/dt-r18-18273397492.zip",
       "verification": "Original ZIP SHA-256, CRC, pinned source and independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18274656159,
+      "name": "dt18-rollback",
+      "run_id": 52831260967,
+      "source": "b66a8072d068ee06a007643062bf893cd3ad1ebc",
+      "previous_source": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+      "bytes": 666,
+      "sha256": "3fc2d036b378e394e4e2fb5684a75a8489e12f81051d104f51ce7da3d4f51b21",
+      "git_blob": "a9a1e778aaf7180dc51021d84bc1a884d6517000",
+      "result": "PASS exact prior-source local compatible rollback and forward transition",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274656159.zip",
+      "verification": "Original ZIP SHA-256, CRC, current and previous pinned source and independently computed Git blob matched."
     }
   ],
   "initial": {
@@ -82,5 +95,51 @@
     "cold_reconnect": true,
     "retention_clips_max": 2
   },
-  "invalid_workflow_without_jobs": 52830726323
+  "invalid_workflow_without_jobs": 52830726323,
+  "rollback": {
+    "run": 52831260967,
+    "source": "b66a8072d068ee06a007643062bf893cd3ad1ebc",
+    "previous_source": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+    "tests": 1,
+    "status": "PASS",
+    "compatible_schema": true,
+    "preferences_and_idempotency_retained": true,
+    "current_admissions_suspended_after_forward": true
+  },
+  "retained": [
+    "DT-R06 actual PostgreSQL worker fencing, process-exit recovery, role separation, backup and restore",
+    "DT-R07 durable projection rebuild and restart",
+    "DT-R08 actual provider custody, staging and interrupted transfer recovery",
+    "DT-R09 actual scanned codec and constrained runtime; processing receipts and provider reconciliation",
+    "DT-R10 real playback across three engines and range integrity",
+    "DT-R11 actual local canonical registry, scanner and codec, broadcast recovery and expiry",
+    "DT-R16 real browser upload/live controls",
+    "DT-R17 schema v5, durable shared admission budgets and actual PostgreSQL restore"
+  ],
+  "limits": {
+    "connection_default": 24,
+    "connection_maximum": 64,
+    "request_seconds": 12,
+    "default_drain_seconds": 15,
+    "playback_buffers_max": 4,
+    "playback_payload_max_bytes": 16777216,
+    "combined_playback_payload_ceiling_bytes": 67108864,
+    "compose_memory_mib": 512,
+    "compose_cpu_cores": 2,
+    "postgres_pool_max": 16,
+    "owner_staging_bytes": 268435456,
+    "owner_staging_records": 4096,
+    "upload_bytes_max": 16777216,
+    "upload_chunk_bytes": 49152,
+    "log_events_per_second": 10,
+    "owner_broadcast_clips_retained": 2
+  },
+  "limitations": [
+    "Measurements use bounded local fixtures; 96 requests are a short bounded workload, not a production or multi-hour load test.",
+    "The 60-clip owner test advances a logical clock by 183 seconds and uses controlled authority and normalized media bytes; actual registry, scanner and codec evidence is retained separately from DT-R11.",
+    "Concurrent uploads use controlled owner responses through the actual HTTP relay; prior DT-R08 canonical provider custody and recovery evidence is retained, not repeated. Staging exhaustion tests exercise real journal quota without allocating full disk capacity; live provider capacity remains a deployment gate.",
+    "Local disaster recovery and rollback use an isolated SQLite database with the identical schema; PostgreSQL restore and fencing evidence from DT-R06/17 is retained. Actual deployed image rollback, ingress suspension and full site disaster-recovery rehearsal remain release gates.",
+    "SLOs and thresholds are explicit proposed operating targets, not measured public service commitments. Alert collection/delivery, actual live owner processing latency, backup scheduling and operator-approved monetary budgets require provisioned deployment; no spending authority or live performance claimed.",
+    "Configured memory/CPU caps require runtime inspection during DT-R19. No public testnet, production endpoint, production load or financial action was performed."
+  ]
 }

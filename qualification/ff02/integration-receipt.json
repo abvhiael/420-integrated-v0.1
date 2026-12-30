@@ -1,0 +1,64 @@
+{
+  "milestone": "FF-02",
+  "status": "closed",
+  "nextMilestone": "FF-03",
+  "nextStatus": "active",
+  "pr": 1928,
+  "mergeCommit": "e0a7a898df74a4e3ba99af319fa7f0399a02d1aa",
+  "integrationHead": "e7ee5de8ec8aa2e1712534746092e112a6dfe1eb",
+  "reconciledMain": "4e98ae397a27975d56b1ee53d4ce9c676683c549",
+  "mergeTree": "2253c34c4b7f3f0d865190c24e57cafc94162814",
+  "qualifiedSource": "3cce6d91925801b29803e6557e35fd312446b752",
+  "qualifiedAssetTree": "92c6886e3ca4cdc0d618bf79e7d19da3c4ad5cd6",
+  "qualifiedBuildBlob": "50a97c003e714f21ad0957f0674a8f3aec308df1",
+  "qualificationTree": "059fae2e271eb8535463a9489eecd7ab2b00ad9c",
+  "qualificationRun": 52826399314,
+  "archiveRun": 52828896988,
+  "evidence": {
+    "path": "qualification/ff02/evidence/ff02-exact-source-evidence.zip",
+    "artifactId": 18272952799,
+    "bytes": 6094947,
+    "sha256": "1b3f368459d82e3c0d95a913d230c7bc9c626761c82e871a3ad8f2e08b3363b3",
+    "gitBlob": "46ebff64825bf019712e91efc028ee5dd7ea8b5f",
+    "verifiedEntries": 24
+  },
+  "masters": {
+    "sheets": 18,
+    "parts": 28,
+    "bytes": 41201044,
+    "sha256": "2c3cf9d1a22ffa75fe0d6edd9d28de0d4b3d619c36c20e2705d28fdfcde7334d",
+    "segmentMismatches": 0
+  },
+  "artwork": {
+    "cards": 52,
+    "avatars": 20,
+    "frames": 10,
+    "backs": 4,
+    "tableColours": 4,
+    "inventory": 502,
+    "runtime": 453,
+    "corrective": 88,
+    "quarantined": 0,
+    "manifestMismatches": 0
+  },
+  "qualification": {
+    "focusedTests": "3/3 passed",
+    "publication": "453/453 verified",
+    "browserViews": {
+      "chromium": 3,
+      "firefox": 1,
+      "webkit": 1
+    },
+    "browserErrors": 0
+  },
+  "independentMergeVerification": {
+    "prMerged": true,
+    "mainAtMerge": true,
+    "mergeTreeMatchesReconciled": true,
+    "assetTreeMatchesQualified": true,
+    "evidenceBlobMatchesDownloadedArchive": true,
+    "temporaryWorkflowInIntegration": false
+  },
+  "scope": "Repository artwork milestone; no live Cloudflare or gameplay activation claimed. Historical source manifest status preserved to retain the exact qualified asset tree; this receipt supersedes pending status.",
+  "gameplayActivation": false
+}

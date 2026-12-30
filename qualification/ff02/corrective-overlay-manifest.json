@@ -1,0 +1,2099 @@
+{
+  "milestone": "FF-02",
+  "status": "owner-accepted visual candidate overlay; repository transfer and browser qualification pending",
+  "archive": {
+    "filename": "FF-02-master-artwork-archive.zip",
+    "bytes": 41201044,
+    "sha256": "2c3cf9d1a22ffa75fe0d6edd9d28de0d4b3d619c36c20e2705d28fdfcde7334d",
+    "sheets_verified": 18
+  },
+  "assets": [
+    {
+      "path": "ui/buttons/button-005-normal.png",
+      "legacy": "ui/buttons/button-005.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1218,
+          21,
+          1302,
+          113
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original normal state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15866,
+      "sha256": "1df2c5057b10c8a13daacdc017c4536a5b153705c07e8a2849ed51b05cbca9c2",
+      "blob": "8edab6bab0857487d958a03afa24921fe6e8f37c",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-005-hover.png",
+      "legacy": "ui/buttons/button-005.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1301,
+          21,
+          1380,
+          113
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original highlight state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15021,
+      "sha256": "bac21fae8d91f3eb6fb90d5489ee68f282967d849847b418f57675187eec725f",
+      "blob": "becf6756340d274208319092efe54db64219fb3b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-005-pressed.png",
+      "legacy": "ui/buttons/button-005.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1378,
+          21,
+          1458,
+          113
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original dark state",
+      "width": 108,
+      "height": 108,
+      "bytes": 13958,
+      "sha256": "a3be4e62cf2356d99db9ad87e9391ba14ee5c49cc0d0a965e86dd9439e28d44d",
+      "blob": "f0c270a6ee6a54436f2d83826a639762486868ae",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-005-disabled.png",
+      "legacy": "ui/buttons/button-005.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1456,
+          21,
+          1536,
+          113
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original disabled state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14614,
+      "sha256": "f6b591658bd5046c524268997d734515a2f4ab9e8e5ce636f473bca3cee5b9b0",
+      "blob": "d79baccfc2b217d585e6c65086ea80019719c085",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-010-normal.png",
+      "legacy": "ui/buttons/button-010.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1218,
+          121,
+          1302,
+          210
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original normal state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15431,
+      "sha256": "34f3e24b378a0ff7a029dcf65af5f4552fafec484eb433ca74aa7364a7e5f482",
+      "blob": "2fc1afc21cc387a11d1f0036e6fa43838695a41e",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-010-hover.png",
+      "legacy": "ui/buttons/button-010.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1301,
+          121,
+          1380,
+          210
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original highlight state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14386,
+      "sha256": "79361701a86c2756f6d307a0b0fef5b593c1ceda4aa5cfc8b3c2b2ca6a54f44b",
+      "blob": "d53d538386993d6612ae332d65c39c79efc28930",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-010-pressed.png",
+      "legacy": "ui/buttons/button-010.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1378,
+          121,
+          1458,
+          210
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original dark state",
+      "width": 108,
+      "height": 108,
+      "bytes": 13617,
+      "sha256": "771c29a4892c56a9030e02ea08b1612bafd715ee1e6aebe2a842c5f00187d28c",
+      "blob": "917df759a8716d812a9afdc374e1b63cf3ae95df",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-010-disabled.png",
+      "legacy": "ui/buttons/button-010.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1456,
+          121,
+          1536,
+          210
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original disabled state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14465,
+      "sha256": "9fd0000a4125a31655bed39ca19225be8edd77eebaa139fb06b3b53d7aa29c8f",
+      "blob": "50a6d51070efa8d355bdf4e2bdff15639fa0cd1d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-015-normal.png",
+      "legacy": "ui/buttons/button-015.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1218,
+          217,
+          1302,
+          306
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original normal state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15432,
+      "sha256": "04c6177081cb6b11561babd938993e0e8d1c14da75614e9e10d866c29cf7e8a4",
+      "blob": "81c04951a1cb79ed05bc10c30e433c3959003a06",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-015-hover.png",
+      "legacy": "ui/buttons/button-015.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1301,
+          217,
+          1380,
+          306
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original highlight state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14411,
+      "sha256": "0f5197f16618d65e287d101a7715bccc432e8e39c8e9c9285a7e43ccdac7e471",
+      "blob": "baf544ade1ec774d1604df37be69be731ceacea6",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-015-pressed.png",
+      "legacy": "ui/buttons/button-015.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1378,
+          217,
+          1458,
+          306
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original dark state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14153,
+      "sha256": "5b4978193b0c8d7bb5a6fe33d5094dc198415acb0d07aa5592885a5213fb419e",
+      "blob": "dc5f3e13b8cfb689cfced8d55b1964f2162dce0e",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-015-disabled.png",
+      "legacy": "ui/buttons/button-015.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1456,
+          217,
+          1536,
+          306
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original disabled state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14760,
+      "sha256": "dde5192b310b6c9ad3aa0c12e54e1910fd663e54360735e419f43ea7f549bd5f",
+      "blob": "207f76b5be8b449ad4c0e30a98793060c3b5d261",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-019-normal.png",
+      "legacy": "ui/buttons/button-019.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1218,
+          314,
+          1302,
+          405
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original normal state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15760,
+      "sha256": "9cfddba1285df6d64d46780ce1a469ae849f18a36901bf4652cb581c11a80ec4",
+      "blob": "8843a75220460aa2ddbf7441afbd60b9e4b69168",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-019-hover.png",
+      "legacy": "ui/buttons/button-019.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1301,
+          314,
+          1380,
+          405
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original highlight state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14593,
+      "sha256": "3ad61468431f5708f2bd77efe88fbd8279b207443447fafe7d9d0318da1639d6",
+      "blob": "953e9719f464d3b5cd5724a4a9adc5044d3147f1",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-019-pressed.png",
+      "legacy": "ui/buttons/button-019.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1378,
+          314,
+          1458,
+          405
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original dark state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14353,
+      "sha256": "a2c180610387f960d49e4004f621e104082dca4f23ddf63f8dc737eb6ab4b5a9",
+      "blob": "f1ef3f19fc52b0916ef77a1471f238c03e1149ff",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-019-disabled.png",
+      "legacy": "ui/buttons/button-019.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1456,
+          314,
+          1536,
+          405
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original disabled state",
+      "width": 108,
+      "height": 108,
+      "bytes": 14879,
+      "sha256": "2e266c2b1c3e4ca656d1af09190e81d7de2f5737a49084ea2b641d5b2d2fbecb",
+      "blob": "12358c19107e11eda535672511f7d2256b45cfb4",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-021-normal.png",
+      "legacy": "ui/buttons/button-021.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1218,
+          414,
+          1302,
+          505
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original normal state",
+      "width": 108,
+      "height": 108,
+      "bytes": 16493,
+      "sha256": "155e23ae192b00ec50c2441c6f5a830122ab4b178cefaee43d8fca5ff706ea68",
+      "blob": "f28c20ce9e9959c5e37a4162bac2beed28446077",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-021-hover.png",
+      "legacy": "ui/buttons/button-021.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1301,
+          414,
+          1380,
+          505
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original highlight state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15479,
+      "sha256": "48c68798eb85ed97cd1be96875ff095051c4604cc7511940fe481ea7b69f3872",
+      "blob": "f98b7ae82e8282dfd79bd747eb79db1fa0357887",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-021-pressed.png",
+      "legacy": "ui/buttons/button-021.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1378,
+          414,
+          1458,
+          505
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original dark state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15310,
+      "sha256": "d83d77384cd59450927cbc9f31760469156246d500ceffa08588797d159d99a2",
+      "blob": "b0ee9ef78b3d47ec490b63b98561ac8a2df2ea17",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/buttons/button-021-disabled.png",
+      "legacy": "ui/buttons/button-021.png",
+      "source": {
+        "master": "Celtic Maritime UI Sprite Sheet.png",
+        "sha256": "0763b061f9e7fd715e35cf47fecff7f8d932f8f6d07ddc976a635e5dd53ce3fa",
+        "bbox": [
+          1456,
+          414,
+          1536,
+          505
+        ]
+      },
+      "decision": "108x108 common canvas, no scaling; original disabled state",
+      "width": 108,
+      "height": 108,
+      "bytes": 15535,
+      "sha256": "4424013977e349a3e60465de3fc7f9a356e01a6fb47c8c66dd5d885b75ff5f14",
+      "blob": "dba327d0a36b2be9e07f6a6764333a0ca11a481c",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/elements/element-024-part-01.png",
+      "legacy": "ui/elements/element-024.png",
+      "source": {
+        "master": "Rustic Irish-Maritime Game UI Sprite Sheet.png",
+        "sha256": "5a2935586a1e4c4a4cc3ccd9c56f37f3e7232faab2574ae8982e9f67f88dc0a6",
+        "bbox": [
+          1022,
+          293,
+          1530,
+          360
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 516,
+      "height": 77,
+      "bytes": 65050,
+      "sha256": "aa7b6e4408cbb7accd005594ee6c70ad97288da634001080c31521ad188ccfd4",
+      "blob": "ff7b1af51df2a67cd26efb22807eb7fd1a29377d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/elements/element-024-part-02.png",
+      "legacy": "ui/elements/element-024.png",
+      "source": {
+        "master": "Rustic Irish-Maritime Game UI Sprite Sheet.png",
+        "sha256": "5a2935586a1e4c4a4cc3ccd9c56f37f3e7232faab2574ae8982e9f67f88dc0a6",
+        "bbox": [
+          1027,
+          359,
+          1525,
+          480
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 507,
+      "height": 131,
+      "bytes": 111805,
+      "sha256": "8ef8cb7929c1a68222e09af698b948f92f236d3ec6acecaadbf3e9028819682e",
+      "blob": "d03a83663506eba9f932c10e8e3ea581542344f4",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/elements/element-074.png",
+      "legacy": "ui/elements/element-074.png",
+      "source": {
+        "master": "Rustic Irish-Maritime Game UI Sprite Sheet.png",
+        "sha256": "5a2935586a1e4c4a4cc3ccd9c56f37f3e7232faab2574ae8982e9f67f88dc0a6",
+        "bbox": [
+          1193,
+          880,
+          1361,
+          919
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 177,
+      "height": 47,
+      "bytes": 9946,
+      "sha256": "8d184f92bb72786c3de5536d010e9c9395c55eb0c90a441dc4235f60ce1bf14e",
+      "blob": "c3c12975451b7b593548434388e973ac9455875a",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/elements/element-075-part-01.png",
+      "legacy": "ui/elements/element-075.png",
+      "source": {
+        "master": "Rustic Irish-Maritime Game UI Sprite Sheet.png",
+        "sha256": "5a2935586a1e4c4a4cc3ccd9c56f37f3e7232faab2574ae8982e9f67f88dc0a6",
+        "bbox": [
+          1323,
+          874,
+          1429,
+          928
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 116,
+      "height": 62,
+      "bytes": 7078,
+      "sha256": "65f49e696b2895fef2c5328d69fc7d04c15a26365a3b502ee87c266c19edd640",
+      "blob": "9d5b9827914e323adfef93748dd068e23b512f20",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/elements/element-075-part-02.png",
+      "legacy": "ui/elements/element-075.png",
+      "source": {
+        "master": "Rustic Irish-Maritime Game UI Sprite Sheet.png",
+        "sha256": "5a2935586a1e4c4a4cc3ccd9c56f37f3e7232faab2574ae8982e9f67f88dc0a6",
+        "bbox": [
+          1388,
+          881,
+          1530,
+          919
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 151,
+      "height": 46,
+      "bytes": 8429,
+      "sha256": "d65acf65fea3925fe7b14af5b91b658da1bd3c9cf733f3cb039221db8e190b47",
+      "blob": "eaa34f03d5ad9c11ea874b5fd3eb5d744c082d1e",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-001-part-01.png",
+      "legacy": "ui/panels/panel-a-001.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          5,
+          5,
+          471,
+          114
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 474,
+      "height": 118,
+      "bytes": 93387,
+      "sha256": "53c71b4033a4239c67f9024ac6e96b6ade44d8b31d75c68ba19b0e86cbeba30d",
+      "blob": "efc3d25462b5c7eb6dddaa0aa837b7f4283b302f",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-001-part-02.png",
+      "legacy": "ui/panels/panel-a-001.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          59,
+          86,
+          411,
+          153
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 360,
+      "height": 76,
+      "bytes": 33653,
+      "sha256": "8b1faa04b02ee0950ab9f3a429f6f641742c4ac3819b6cc6acd42ac01e45e822",
+      "blob": "91e0e1724697b35abed1b93fa066be789c918317",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-01.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          309,
+          141,
+          608,
+          455
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 308,
+      "height": 322,
+      "bytes": 197034,
+      "sha256": "bc381e171d72dec48cd8bbd09d744b0807e0c8c4396eb4a40e571b41728cc3d5",
+      "blob": "d6d399a178f77b0150c39b7e475d6e100c073a84",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-02.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          604,
+          137,
+          1020,
+          470
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 426,
+      "height": 341,
+      "bytes": 284702,
+      "sha256": "9f4ddc77297453fb39739dea83f1deddcc554ab59711059137b91d650a1efd88",
+      "blob": "d33d303ee3e41fae4a982ed06aaed141a8885b86",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-03.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          1015,
+          138,
+          1296,
+          451
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 290,
+      "height": 321,
+      "bytes": 176090,
+      "sha256": "0a6ccf8df9b3c92831bee349740620582dc55dabffd0a7cf9f56dfae2cfe8162",
+      "blob": "8332747d99f96236938b985f7cd15f7504a0263b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-04.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          334,
+          452,
+          530,
+          682
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 204,
+      "height": 239,
+      "bytes": 96200,
+      "sha256": "78f13c9d27130aced7d24d5af20afc170aa950a1d628446679f24a4ef7bdaf06",
+      "blob": "488233c4d8ccfe7ee3de68c43976099a5dd4bc7e",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-05.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          542,
+          460,
+          686,
+          602
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 152,
+      "height": 150,
+      "bytes": 38547,
+      "sha256": "b092048845d85f10ceba24655e520a16e98259c15a82d00dec33dc12f193bb3c",
+      "blob": "c0c45dca773f6d26daa21a5eafdb362406ae2629",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-06.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          684,
+          471,
+          948,
+          543
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 273,
+      "height": 79,
+      "bytes": 28746,
+      "sha256": "90382cfcbfdbaeb03a93f4c761726bbbcb0228b13a1cec35387c048675eb0dbb",
+      "blob": "2e4f20b33a36a8db7b58782af03ff696706cd5bc",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-07.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          672,
+          551,
+          754,
+          649
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 90,
+      "height": 107,
+      "bytes": 15844,
+      "sha256": "4c19a3b67eea72931ccb3a1b8444d09d10f64e4d6db578178501ead13aab9613",
+      "blob": "1697731a531ac13eade81149b3316afbed48abf9",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-08.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          750,
+          551,
+          831,
+          649
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 91,
+      "height": 105,
+      "bytes": 16051,
+      "sha256": "0fa10da0d64d20e37d9f5ca43d7d0060dfbb8d30c1b7a41a6475feb8897cda39",
+      "blob": "aca908c82812dee237bf600e69d09902c7a31550",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-09.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          826,
+          552,
+          907,
+          649
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 91,
+      "height": 105,
+      "bytes": 15865,
+      "sha256": "24e9dcb3789fc3c905f81a31aee921ea5025eae35e684344c65318ffcbf3e9ad",
+      "blob": "2ce3bbfa3bbedcbd597571a18762c1f3d6d9a99b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-10.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          902,
+          552,
+          983,
+          649
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 91,
+      "height": 105,
+      "bytes": 15718,
+      "sha256": "b8634ac32b6dd434592b909bc66daf9614a2466087efb7ebe1fe3291e3bdb488",
+      "blob": "9f8304d0a009e13abdab217705f3610e18ee79eb",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-11.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          543,
+          598,
+          635,
+          682
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 100,
+      "height": 93,
+      "bytes": 14582,
+      "sha256": "e5af0754b6c376ab5bbbc2e9239588c8457d5c96d1ab7960eec2a1d04f573ac4",
+      "blob": "f7070cece5d6c46b11d767c6f71f8ea979b810c8",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-009-part-12.png",
+      "legacy": "ui/panels/panel-a-009.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          983,
+          457,
+          1293,
+          687
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 319,
+      "height": 239,
+      "bytes": 143357,
+      "sha256": "8d625a3fa7be6d2e82522a13143ca9276b37d546a42693e56d8252ed151bb76b",
+      "blob": "67f16cf725f192826c995fe76daac59dad06cac2",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-011-part-01.png",
+      "legacy": "ui/panels/panel-a-011.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          4,
+          460,
+          328,
+          686
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 332,
+      "height": 235,
+      "bytes": 149288,
+      "sha256": "6a2833bebf9461bebb6d0650535cc4b3283b5f110265fc8454e738325a4ae84b",
+      "blob": "6fb4665ccacb92609cec4dd5786d2bbce0d91c4d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-011-part-02.png",
+      "legacy": "ui/panels/panel-a-011.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          4,
+          683,
+          322,
+          876
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 326,
+      "height": 203,
+      "bytes": 124003,
+      "sha256": "72796060e8f2408a3c2bf978222dacdfed1792216788a11ae3e40f1074e3583c",
+      "blob": "fc4db5bac42a1de09f79e8ed5a31a249298e0565",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-015-part-01.png",
+      "legacy": "ui/panels/panel-a-015.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          1296,
+          452,
+          1533,
+          689
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 247,
+      "height": 247,
+      "bytes": 113729,
+      "sha256": "8ba498b7d828e97035168eef28967294d8cdd0f7d2a97948d61936d65731d32e",
+      "blob": "cda95b260107cad8d2e47221d2b657d155ec953d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/panels/panel-a-015-part-02.png",
+      "legacy": "ui/panels/panel-a-015.png",
+      "source": {
+        "master": "Rustic Irish Pub Game UI Sprite Sheet.png",
+        "sha256": "e9402890a88a7f6606b9557dc98233fa05eb52394829e6ac587c19496a1a7a28",
+        "bbox": [
+          1241,
+          685,
+          1533,
+          879
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 301,
+      "height": 203,
+      "bytes": 115919,
+      "sha256": "641e5c1e0357b2eeaa30db908768ef08af6e3c49af96010f73a56a12a4dc5ca7",
+      "blob": "1c12a5ac729ca2b05caf607ba8e18754f0519b2b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/frames/frame-detail-005-part-01.png",
+      "legacy": "ui/frames/frame-detail-005.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          581,
+          591,
+          715,
+          725
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 144,
+      "height": 143,
+      "bytes": 39510,
+      "sha256": "8bed15756337b7f83125302b4427208ca8088a6f5474243a6ab17e254c725756",
+      "blob": "0eb194480d2d3bd48e4dbec0a19446f9d59ff279",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/frames/frame-detail-005-part-02.png",
+      "legacy": "ui/frames/frame-detail-005.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          715,
+          591,
+          850,
+          726
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 145,
+      "height": 143,
+      "bytes": 40721,
+      "sha256": "c484803d99c5686c42d9c0884118a880579fb82915cabdf3842c251c302c99ed",
+      "blob": "facc3ba91defc0c258d8dcf18135fbd908a2a456",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/icons/status-icon-014-part-01.png",
+      "legacy": "ui/icons/status-icon-014.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          312,
+          750,
+          398,
+          836
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 95,
+      "height": 94,
+      "bytes": 13648,
+      "sha256": "5139a2796d9ee24f7136621f1d26904716202090d3d1ae93de12b869b75292dd",
+      "blob": "487276d0030d4fbe55e4984a6922d17689f861bb",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/icons/status-icon-014-part-02.png",
+      "legacy": "ui/icons/status-icon-014.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          396,
+          750,
+          481,
+          836
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 95,
+      "height": 94,
+      "bytes": 14009,
+      "sha256": "be3fddc5e623ea37d69f303e0883f2de88536c4edc9c44bdc8f3f992f3410a93",
+      "blob": "482c2de376366c6518dadee784ba7781a42a0326",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/icons/status-icon-014-part-03.png",
+      "legacy": "ui/icons/status-icon-014.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          479,
+          750,
+          564,
+          836
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 95,
+      "height": 94,
+      "bytes": 13923,
+      "sha256": "9157889f838d781ce3937c9d778662ccf72b603ff426e21788cce2d50ca51cb9",
+      "blob": "f25ca6a0a70805670abcd17c8fcba3f3baee45a4",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-003.png",
+      "legacy": "ui/props/prop-003.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          8,
+          147,
+          432,
+          261
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 431,
+      "height": 123,
+      "bytes": 78130,
+      "sha256": "41f0fedfd03668c2c2157f78650ca20e1aee8ff2b3597b453aa28b2fe7e70724",
+      "blob": "5ce582eac53e7ebcd805042a7c6cd9435a088d3d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-006-part-01.png",
+      "legacy": "ui/props/prop-006.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1214,
+          150,
+          1503,
+          263
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 298,
+      "height": 123,
+      "bytes": 64924,
+      "sha256": "54f5546def24ac55ba22bafb23d2f4ad9c8c3f49278f50e453115508b3afebc0",
+      "blob": "241f32c7b8add82234ddec7015ea3e55ec417cbc",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-006-part-02.png",
+      "legacy": "ui/props/prop-006.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1190,
+          259,
+          1512,
+          387
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 330,
+      "height": 137,
+      "bytes": 75621,
+      "sha256": "db07fa10a4ec712516d93934b14fc9f7086ff22352190928f0ab7edb6138f773",
+      "blob": "3b4d50e981cebccbde0c9453b1659a67156e3926",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-015.png",
+      "legacy": "ui/props/prop-015.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          17,
+          453,
+          465,
+          506
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 456,
+      "height": 61,
+      "bytes": 19692,
+      "sha256": "55d746717683c013ca562915aeecdc10ec5a629c2f271bf03ddd1dd435915cf1",
+      "blob": "7468d4ddc16c6ee3fa04f8b03ac1bb69fec7147d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-016-divider.png",
+      "legacy": "ui/props/prop-016.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          472,
+          428,
+          891,
+          572
+        ]
+      },
+      "decision": "isolated clover-medallion divider; separate leaf",
+      "width": 427,
+      "height": 69,
+      "bytes": 24782,
+      "sha256": "0b1424029c7c0c813d05355220726a91ec686795dc268bc3861a78daa25a1365",
+      "blob": "fb4bddf3d231bbb3aecd91ad6bcd1a2a1d6a58e5",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-016-leaf.png",
+      "legacy": "ui/props/prop-016.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          472,
+          428,
+          891,
+          572
+        ]
+      },
+      "decision": "isolated lower cannabis motif from source contact",
+      "width": 109,
+      "height": 95,
+      "bytes": 13653,
+      "sha256": "9f6107278973114ebc34d1fc24bee20b35c32c7b1c2f762007704bd1ed7ed060",
+      "blob": "216522bc9bf2f5dc45b045a91c059b19b8acff99",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-016-part-02.png",
+      "legacy": "ui/props/prop-016.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          491,
+          499,
+          650,
+          546
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 168,
+      "height": 56,
+      "bytes": 13514,
+      "sha256": "c8d7a4b20f0b29260bbeeae35da9c03e85d31544d230b7162f62bc6d8e1505fa",
+      "blob": "e7bbe4898e2d7aa423743093894fe9ac96b76472",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-016-part-03.png",
+      "legacy": "ui/props/prop-016.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          728,
+          499,
+          888,
+          546
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 169,
+      "height": 56,
+      "bytes": 13579,
+      "sha256": "a7f4b45d904a4d4be75ccd9178c58d4652916f09bd2bd7011ab859a7a80ddc92",
+      "blob": "f4c1b1637ea18b1ec69ac6e335ea2e94ad7cebd5",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-025.png",
+      "legacy": "ui/props/prop-025.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          526,
+          550,
+          817,
+          683
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 300,
+      "height": 141,
+      "bytes": 63492,
+      "sha256": "b10d9fc49ed7aede982c1b33ff8695e16477d688cee259b31ffffbe10cef4c14",
+      "blob": "9980fb656569295d34424dabb9cfa37054420116",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-044.png",
+      "legacy": "ui/props/prop-044.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1219,
+          640,
+          1380,
+          746
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 170,
+      "height": 114,
+      "bytes": 24047,
+      "sha256": "86e37d2ed4ca939dfc8d78128b33764eb7619b1d34650681cb24215385413590",
+      "blob": "474d4bf0b5d3aba0081c0a7378217881a1901750",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-045.png",
+      "legacy": "ui/props/prop-045.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1279,
+          707,
+          1417,
+          880
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 147,
+      "height": 182,
+      "bytes": 28430,
+      "sha256": "48b2ef7a02572c88e3837766fe35d64e1b21382286949eafb9213aeadb97a541",
+      "blob": "cc72baf2e23610d768bea0c3cd1acacf4e78a863",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-048-part-01.png",
+      "legacy": "ui/props/prop-048.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          238,
+          759,
+          346,
+          875
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 118,
+      "height": 125,
+      "bytes": 29735,
+      "sha256": "ed5d36ac12bf3ba0c5918efb4b59746e4f656156d74d90e81b8397ac9d0b6084",
+      "blob": "a7c28c1cbcd35bc13cace47d658f2591b5b26f74",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-048-part-02.png",
+      "legacy": "ui/props/prop-048.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          346,
+          757,
+          455,
+          870
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 119,
+      "height": 121,
+      "bytes": 29213,
+      "sha256": "a0fac5b3114336600cf122bef4b37d10ebe353921a89b0911b25f3caf0cf109d",
+      "blob": "d857a8ac426fbf2c9e98dcf044f8754015a87aab",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-057.png",
+      "legacy": "ui/props/prop-057.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1396,
+          754,
+          1534,
+          879
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 147,
+      "height": 133,
+      "bytes": 32135,
+      "sha256": "db13ccb573511d2db125975c893141a57ff091bfa431a3fb7b76c5dd37913d47",
+      "blob": "8af115c855afec7408b26edb909b5dcddcb1e01a",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-058.png",
+      "legacy": "ui/props/prop-058.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          9,
+          887,
+          230,
+          1019
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 228,
+      "height": 141,
+      "bytes": 60196,
+      "sha256": "7c101ed776d978a83a3463d3714b5218a392555f93b8a4f98913e53e4f6b0d20",
+      "blob": "1092e8be78a99cec5fee94a2d298182a25bbd424",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-059.png",
+      "legacy": "ui/props/prop-059.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          213,
+          879,
+          326,
+          1013
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 121,
+      "height": 143,
+      "bytes": 24203,
+      "sha256": "13b24daead0ae53e31637d92975df672e728e3263e476de4ceffee894e213efc",
+      "blob": "14e9f28296641d6ee1f1aace8ab64883f853acfa",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-060.png",
+      "legacy": "ui/props/prop-060.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          310,
+          875,
+          401,
+          1017
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 100,
+      "height": 150,
+      "bytes": 24328,
+      "sha256": "fece64a7cf4382f283b37784bb1e300daff6b9c3e913acffcac48c4b5253c106",
+      "blob": "5d73733441fb4c68615eaa85415656d227ea2685",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-061.png",
+      "legacy": "ui/props/prop-061.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          403,
+          874,
+          523,
+          1017
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 130,
+      "height": 151,
+      "bytes": 33093,
+      "sha256": "00843d870bbc9846c5b7c548f0631ef9bda4f57bad4279bfc5e66ee4eee93535",
+      "blob": "8b696ead081f447162ed22e172d4610fee120e4c",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-062.png",
+      "legacy": "ui/props/prop-062.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          510,
+          853,
+          614,
+          1017
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 111,
+      "height": 172,
+      "bytes": 22084,
+      "sha256": "db633f8d1acd6b1081795923fb7a35910dc2b00b9e115c313fe1b2ae8b02e485",
+      "blob": "f0179cce0d701efdddb06bc473c8346bd2a4f3fa",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-066.png",
+      "legacy": "ui/props/prop-066.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1017,
+          880,
+          1526,
+          1018
+        ]
+      },
+      "decision": "retain intentionally contiguous maritime still-life (trap, buoy and net); cannot separate occluded forms without inventing pixels",
+      "width": 517,
+      "height": 146,
+      "bytes": 159329,
+      "sha256": "6935e206d715c26631343093d91719ae6b43b0817f97c941c9e1eb3c37557a3c",
+      "blob": "7eca418f7fd23fb6d502084ede782ccc01ad7fa5",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-023.png",
+      "legacy": "ui/props/avatar-prop-023.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          4,
+          883,
+          130,
+          981
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 135,
+      "height": 106,
+      "bytes": 25429,
+      "sha256": "2e40fede315861e6c832d50b9d1879804190c28ded33e4d753c740fe13f461a2",
+      "blob": "3cdeff17e1127ef5f047297c02ded208c73da617",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-024.png",
+      "legacy": "ui/props/avatar-prop-024.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          120,
+          880,
+          231,
+          986
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 120,
+      "height": 114,
+      "bytes": 25342,
+      "sha256": "03e60ab300396ef1a93d1400871d3d38c1b51a21fb2d3c6aa9bd2d202c918cc4",
+      "blob": "ac50e47e566c000a9e08718965b5830e2d3228bb",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-026.png",
+      "legacy": "ui/props/avatar-prop-026.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          331,
+          885,
+          443,
+          1000
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 121,
+      "height": 124,
+      "bytes": 23588,
+      "sha256": "bc467b85dfe5b05a29232df23714ff224c2161a9c721e686cccac185f02872d3",
+      "blob": "48956a8d29237782be284d3d7577a07df5b2f897",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-027.png",
+      "legacy": "ui/props/avatar-prop-027.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          430,
+          887,
+          538,
+          987
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 116,
+      "height": 108,
+      "bytes": 13100,
+      "sha256": "b83639b48f62b12b2f5f1eb51dd08040b2328e4cd6940ab39d5812d82f8cb819",
+      "blob": "f48e48e601ce25a4da223ba0c499126526606ea7",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-028.png",
+      "legacy": "ui/props/avatar-prop-028.png",
+      "source": [
+        {
+          "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+          "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+          "bbox": [
+            520,
+            905,
+            617,
+            990
+          ]
+        },
+        {
+          "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+          "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+          "bbox": [
+            548,
+            869,
+            577,
+            907
+          ]
+        }
+      ],
+      "decision": "recombined mug and steam at original source coordinates",
+      "width": 106,
+      "height": 131,
+      "bytes": 19387,
+      "sha256": "30aa21d211cc8daa1c646954b92efa0f6979662848ed82e440de1827012f5b2a",
+      "blob": "0526b5632444bf8baca61876ed8edd3abb4b7c45",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-032-part-01.png",
+      "legacy": "ui/props/avatar-prop-032.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          896,
+          877,
+          982,
+          986
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 95,
+      "height": 116,
+      "bytes": 15295,
+      "sha256": "438fccfc15230dcf096e1f17d6b57653b5f861697c0a8f92a0b9895d86b5b957",
+      "blob": "42dcd4790992585fe949fcbd40a365822d3433c0",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-032-part-02.png",
+      "legacy": "ui/props/avatar-prop-032.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          977,
+          871,
+          1080,
+          987
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 112,
+      "height": 124,
+      "bytes": 18541,
+      "sha256": "dac58d5005a953301d7dac54f2cc1e2335a34d63fb305d3f5a835cf1d1b48692",
+      "blob": "3d147c1a43e1c95cf65f9b62a48cc0cb89b0a9e3",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-033.png",
+      "legacy": "ui/props/avatar-prop-033.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          1075,
+          866,
+          1139,
+          998
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 73,
+      "height": 142,
+      "bytes": 16657,
+      "sha256": "2ffcceddd9b06c8b5a96930a27f7c0ac4360d98a9fca1768c24faec54ed08008",
+      "blob": "c6a411fdecfe662a1fe16ae3d7947f95bc478f6d",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/avatar-prop-034.png",
+      "legacy": "ui/props/avatar-prop-034.png",
+      "source": {
+        "master": "Rustic Irish Maritime Game UI Asset Sheet.png",
+        "sha256": "f706492a7ace781847d833726b3be23c257f8d2ab01d4a89796128a61569efe8",
+        "bbox": [
+          1132,
+          885,
+          1294,
+          993
+        ]
+      },
+      "decision": "retain integral trap and buoy illustration",
+      "width": 172,
+      "height": 116,
+      "bytes": 40934,
+      "sha256": "4d2d042c977f1644c34cf24ea696f11a8d0c5d57bb9b514887c101f57c763e2b",
+      "blob": "1baa22154022557052768b8bdf76cd7a68c79725",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-012.png",
+      "legacy": "ui/props/prop-012.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1035,
+          390,
+          1192,
+          549
+        ]
+      },
+      "decision": "retain integral clover corner composition as one ornament; separate clover available elsewhere",
+      "width": 166,
+      "height": 166,
+      "bytes": 50634,
+      "sha256": "da0111a014d13597e3b44311c8a6fdbb322ccf4c1c7b7c539854a60244413a0f",
+      "blob": "c835adc344ca3ec75eca83f84aa92e7c4c229fc2",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-013-part-01.png",
+      "legacy": "ui/props/prop-013.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1200,
+          391,
+          1354,
+          548
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 163,
+      "height": 166,
+      "bytes": 33538,
+      "sha256": "60bbbebd09a0010507201dfab0813cc17f9e97d557d1faa1e1cac506f9903122",
+      "blob": "ae129c5b3888a5c659cfa328a5e41da4650ee73b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-013-part-02.png",
+      "legacy": "ui/props/prop-013.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1265,
+          431,
+          1368,
+          549
+        ]
+      },
+      "decision": "retain lower botanical corner assembly as one ornament; visually accepted",
+      "width": 112,
+      "height": 127,
+      "bytes": 21936,
+      "sha256": "f19392397817686ff04682eb56770da16c4ed16fef8070fe7f7b7704aa685bb3",
+      "blob": "9430146d98f16c1a3ddec1b4fcdd708a364aafd5",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-014-part-01.png",
+      "legacy": "ui/props/prop-014.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1368,
+          391,
+          1527,
+          550
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 167,
+      "height": 168,
+      "bytes": 31207,
+      "sha256": "fff43e526e77f269322cb1fc7001ee222380a85356506be8580e765e4928e307",
+      "blob": "8a0052005aaf29980968932dcebe0b8d58ab2021",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-014-part-02.png",
+      "legacy": "ui/props/prop-014.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          1439,
+          438,
+          1530,
+          529
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 99,
+      "height": 100,
+      "bytes": 12214,
+      "sha256": "2c7d220068a30f49421dc62fe3ec5d6a93632231ea8baae1c6aad77734d71f48",
+      "blob": "e5ca85a2402789942b8045009b1d721511f4bdab",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-020-part-01.png",
+      "legacy": "ui/props/prop-020.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          10,
+          553,
+          232,
+          670
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 230,
+      "height": 126,
+      "bytes": 45397,
+      "sha256": "e0d5649bda98c53dc98ab42b939bcb0e78fdd693d65c971fa980bbc7c3dedfd3",
+      "blob": "f9eb2bfa68c30a7ef94db341eaef552826bdd90f",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-020-part-02.png",
+      "legacy": "ui/props/prop-020.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          44,
+          670,
+          132,
+          749
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 97,
+      "height": 88,
+      "bytes": 12951,
+      "sha256": "6e5e229afac6027a6482cee444251eebe632d1546fdc512d78d205d32213a1a2",
+      "blob": "e8e3bbb0288f2e264ecb7286e32c74d41151bc80",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-020-part-03.png",
+      "legacy": "ui/props/prop-020.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          140,
+          657,
+          240,
+          751
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 107,
+      "height": 102,
+      "bytes": 20881,
+      "sha256": "2146053f6b49dab1af5d5c46fa9083545c27467b0c9ac3db51311f986e96a1ca",
+      "blob": "dbafa2edf74584082a67103615395116fc885a77",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-022-part-01.png",
+      "legacy": "ui/props/prop-022.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          237,
+          548,
+          513,
+          666
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 285,
+      "height": 127,
+      "bytes": 54863,
+      "sha256": "686b9983a302da3d91734391aceaf72fbeeb4df5e77822ae03c5d12d236f8133",
+      "blob": "9a3212e426adedf8159f4f4176024359a1680b8b",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-022-part-02.png",
+      "legacy": "ui/props/prop-022.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          245,
+          662,
+          347,
+          749
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 109,
+      "height": 96,
+      "bytes": 15116,
+      "sha256": "979fca7ea463182e1699dd548578ac36685ba0c751f58f927e41577abff2d2ac",
+      "blob": "2720fe5195c2ae2d7ee05745621af3a3fc7979bd",
+      "role": "corrective-candidate"
+    },
+    {
+      "path": "ui/props/prop-022-part-03.png",
+      "legacy": "ui/props/prop-022.png",
+      "source": {
+        "master": "Rustic Celtic Maritime Game Assets.png",
+        "sha256": "0e25a3a0ed7a0f005cf02f67c1c1443d051c29859404cbd405e72576b25ba106",
+        "bbox": [
+          363,
+          658,
+          473,
+          757
+        ]
+      },
+      "decision": "accepted isolated candidate; transparent padding normalized",
+      "width": 120,
+      "height": 109,
+      "bytes": 18577,
+      "sha256": "9c4704ac7b315175d698624eef62b37c2e4d239e8aa8048f245ef19f6052dbbc",
+      "blob": "c48156b41b6c3132368cc94dfe68902ae5d5e43c",
+      "role": "corrective-candidate"
+    }
+  ],
+  "legacy_mapping": {
+    "ui/buttons/button-005.png": [
+      "ui/buttons/button-005-normal.png",
+      "ui/buttons/button-005-hover.png",
+      "ui/buttons/button-005-pressed.png",
+      "ui/buttons/button-005-disabled.png"
+    ],
+    "ui/buttons/button-010.png": [
+      "ui/buttons/button-010-normal.png",
+      "ui/buttons/button-010-hover.png",
+      "ui/buttons/button-010-pressed.png",
+      "ui/buttons/button-010-disabled.png"
+    ],
+    "ui/buttons/button-015.png": [
+      "ui/buttons/button-015-normal.png",
+      "ui/buttons/button-015-hover.png",
+      "ui/buttons/button-015-pressed.png",
+      "ui/buttons/button-015-disabled.png"
+    ],
+    "ui/buttons/button-019.png": [
+      "ui/buttons/button-019-normal.png",
+      "ui/buttons/button-019-hover.png",
+      "ui/buttons/button-019-pressed.png",
+      "ui/buttons/button-019-disabled.png"
+    ],
+    "ui/buttons/button-021.png": [
+      "ui/buttons/button-021-normal.png",
+      "ui/buttons/button-021-hover.png",
+      "ui/buttons/button-021-pressed.png",
+      "ui/buttons/button-021-disabled.png"
+    ],
+    "ui/elements/element-024.png": [
+      "ui/elements/element-024-part-01.png",
+      "ui/elements/element-024-part-02.png"
+    ],
+    "ui/elements/element-074.png": [
+      "ui/elements/element-074.png"
+    ],
+    "ui/elements/element-075.png": [
+      "ui/elements/element-075-part-01.png",
+      "ui/elements/element-075-part-02.png"
+    ],
+    "ui/panels/panel-a-001.png": [
+      "ui/panels/panel-a-001-part-01.png",
+      "ui/panels/panel-a-001-part-02.png"
+    ],
+    "ui/panels/panel-a-009.png": [
+      "ui/panels/panel-a-009-part-01.png",
+      "ui/panels/panel-a-009-part-02.png",
+      "ui/panels/panel-a-009-part-03.png",
+      "ui/panels/panel-a-009-part-04.png",
+      "ui/panels/panel-a-009-part-05.png",
+      "ui/panels/panel-a-009-part-06.png",
+      "ui/panels/panel-a-009-part-07.png",
+      "ui/panels/panel-a-009-part-08.png",
+      "ui/panels/panel-a-009-part-09.png",
+      "ui/panels/panel-a-009-part-10.png",
+      "ui/panels/panel-a-009-part-11.png",
+      "ui/panels/panel-a-009-part-12.png"
+    ],
+    "ui/panels/panel-a-011.png": [
+      "ui/panels/panel-a-011-part-01.png",
+      "ui/panels/panel-a-011-part-02.png"
+    ],
+    "ui/panels/panel-a-012.png": [
+      "ui/panels/panel-a-009-part-05.png"
+    ],
+    "ui/panels/panel-a-015.png": [
+      "ui/panels/panel-a-015-part-01.png",
+      "ui/panels/panel-a-015-part-02.png"
+    ],
+    "ui/panels/panel-a-016.png": [
+      "ui/panels/panel-a-009-part-07.png",
+      "ui/panels/panel-a-009-part-08.png",
+      "ui/panels/panel-a-009-part-09.png",
+      "ui/panels/panel-a-009-part-10.png"
+    ],
+    "ui/frames/frame-detail-005.png": [
+      "ui/frames/frame-detail-005-part-01.png",
+      "ui/frames/frame-detail-005-part-02.png"
+    ],
+    "ui/icons/status-icon-014.png": [
+      "ui/icons/status-icon-014-part-01.png",
+      "ui/icons/status-icon-014-part-02.png",
+      "ui/icons/status-icon-014-part-03.png"
+    ],
+    "ui/props/prop-003.png": [
+      "ui/props/prop-003.png"
+    ],
+    "ui/props/prop-006.png": [
+      "ui/props/prop-006-part-01.png",
+      "ui/props/prop-006-part-02.png"
+    ],
+    "ui/props/prop-015.png": [
+      "ui/props/prop-015.png"
+    ],
+    "ui/props/prop-016.png": [
+      "ui/props/prop-016-divider.png",
+      "ui/props/prop-016-leaf.png",
+      "ui/props/prop-016-part-02.png",
+      "ui/props/prop-016-part-03.png"
+    ],
+    "ui/props/prop-025.png": [
+      "ui/props/prop-025.png"
+    ],
+    "ui/props/prop-044.png": [
+      "ui/props/prop-044.png"
+    ],
+    "ui/props/prop-045.png": [
+      "ui/props/prop-045.png"
+    ],
+    "ui/props/prop-048.png": [
+      "ui/props/prop-048-part-01.png",
+      "ui/props/prop-048-part-02.png"
+    ],
+    "ui/props/prop-057.png": [
+      "ui/props/prop-057.png"
+    ],
+    "ui/props/prop-058.png": [
+      "ui/props/prop-058.png"
+    ],
+    "ui/props/prop-059.png": [
+      "ui/props/prop-059.png"
+    ],
+    "ui/props/prop-060.png": [
+      "ui/props/prop-060.png"
+    ],
+    "ui/props/prop-061.png": [
+      "ui/props/prop-061.png"
+    ],
+    "ui/props/prop-062.png": [
+      "ui/props/prop-062.png"
+    ],
+    "ui/props/prop-066.png": [
+      "ui/props/prop-066.png"
+    ],
+    "ui/props/avatar-prop-023.png": [
+      "ui/props/avatar-prop-023.png"
+    ],
+    "ui/props/avatar-prop-024.png": [
+      "ui/props/avatar-prop-024.png"
+    ],
+    "ui/props/avatar-prop-026.png": [
+      "ui/props/avatar-prop-026.png"
+    ],
+    "ui/props/avatar-prop-027.png": [
+      "ui/props/avatar-prop-027.png"
+    ],
+    "ui/props/avatar-prop-028.png": [
+      "ui/props/avatar-prop-028.png"
+    ],
+    "ui/props/avatar-prop-032.png": [
+      "ui/props/avatar-prop-032-part-01.png",
+      "ui/props/avatar-prop-032-part-02.png"
+    ],
+    "ui/props/avatar-prop-033.png": [
+      "ui/props/avatar-prop-033.png"
+    ],
+    "ui/props/avatar-prop-034.png": [
+      "ui/props/avatar-prop-034.png"
+    ],
+    "ui/props/prop-012.png": [
+      "ui/props/prop-012.png"
+    ],
+    "ui/props/prop-013.png": [
+      "ui/props/prop-013-part-01.png",
+      "ui/props/prop-013-part-02.png"
+    ],
+    "ui/props/prop-014.png": [
+      "ui/props/prop-014-part-01.png",
+      "ui/props/prop-014-part-02.png"
+    ],
+    "ui/props/prop-018.png": [
+      "ui/props/prop-013-part-02.png"
+    ],
+    "ui/props/prop-019.png": [
+      "ui/props/prop-014-part-02.png"
+    ],
+    "ui/props/prop-020.png": [
+      "ui/props/prop-020-part-01.png",
+      "ui/props/prop-020-part-02.png",
+      "ui/props/prop-020-part-03.png"
+    ],
+    "ui/props/prop-022.png": [
+      "ui/props/prop-022-part-01.png",
+      "ui/props/prop-022-part-02.png",
+      "ui/props/prop-022-part-03.png"
+    ]
+  },
+  "button_states": {
+    "button-005": {
+      "normal": "ui/buttons/button-005-normal.png",
+      "hover": "ui/buttons/button-005-hover.png",
+      "pressed": "ui/buttons/button-005-pressed.png",
+      "disabled": "ui/buttons/button-005-disabled.png",
+      "focus": "ui/buttons/button-005-hover.png"
+    },
+    "button-010": {
+      "normal": "ui/buttons/button-010-normal.png",
+      "hover": "ui/buttons/button-010-hover.png",
+      "pressed": "ui/buttons/button-010-pressed.png",
+      "disabled": "ui/buttons/button-010-disabled.png",
+      "focus": "ui/buttons/button-010-hover.png"
+    },
+    "button-015": {
+      "normal": "ui/buttons/button-015-normal.png",
+      "hover": "ui/buttons/button-015-hover.png",
+      "pressed": "ui/buttons/button-015-pressed.png",
+      "disabled": "ui/buttons/button-015-disabled.png",
+      "focus": "ui/buttons/button-015-hover.png"
+    },
+    "button-019": {
+      "normal": "ui/buttons/button-019-normal.png",
+      "hover": "ui/buttons/button-019-hover.png",
+      "pressed": "ui/buttons/button-019-pressed.png",
+      "disabled": "ui/buttons/button-019-disabled.png",
+      "focus": "ui/buttons/button-019-hover.png"
+    },
+    "button-021": {
+      "normal": "ui/buttons/button-021-normal.png",
+      "hover": "ui/buttons/button-021-hover.png",
+      "pressed": "ui/buttons/button-021-pressed.png",
+      "disabled": "ui/buttons/button-021-disabled.png",
+      "focus": "ui/buttons/button-021-hover.png"
+    }
+  },
+  "policy": "Legacy composite paths remain excluded until replacement files are independently read back and runtime registry is reconciled. Focus uses hover artwork; disabled overrides pressed/hover. Preserve native artwork; no synthetic reconstruction of occluded props."
+}

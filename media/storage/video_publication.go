@@ -8,6 +8,7 @@ import (
  "encoding/hex"
  "encoding/json"
  "os"
+ "sort"
  "strings"
  "time"
 
@@ -22,6 +23,7 @@ type videoPublicationRecord struct {
  Visibility string
  Published bool
  Withdrawn bool
+ UpdatedAt time.Time
 }
 type VideoPublication struct{
  uploads *ScopedVideoUploads
@@ -30,7 +32,7 @@ type VideoPublication struct{
  now func()time.Time
 }
 func ConfigureVideoPublication(s *api.Server,u *ScopedVideoUploads,r *CanonicalDerivativeRuntime,key [32]byte)(*VideoPublication,error){
- if s==nil||u==nil||r==nil||r.uploads!=u||key==([32]byte{}){return nil,unavailable()}
+ if s==nil||s.Security==nil||u==nil||r==nil||r.uploads!=u||key==([32]byte{})||s.Security.ExpectedChainID!=u.ChainID||s.Security.ExpectedNetwork!=u.Network{return nil,unavailable()}
  if _,ok:=r.chain.(interface{ObserveResult(context.Context,[32]byte,[32]byte)(bool,error)});!ok{return nil,unavailable()}
  v:=&VideoPublication{uploads:u,processing:r,key:key,now:time.Now}
  if e:=s.ConfigureVideoPublications(v);e!=nil{return nil,e};return v,nil
@@ -56,11 +58,11 @@ func(v *VideoPublication) find(id string)(scopedRecord,error){
 // Ready is derived from current canonical source, exact processing journal
 // and finalized result, plus retrievable output placements. A journal flag
 // or a local upload receipt never substitutes for these checks.
-func(v *VideoPublication) ready(ctx context.Context,r scopedRecord)error{
+func(v *VideoPublication) ready(ctx context.Context,r scopedRecord,readback bool)error{
  if r.View.State!="STORED"||r.Publication.Job==([32]byte{})||r.Publication.Withdrawn{return conflict()}
  u,p:=v.uploads,v.processing
  if _,e:=u.verify(ctx,r);e!=nil{return e}
- if _,e:=u.Provider.VerifyStored(ctx,placement(r));e!=nil{return unavailable()}
+ if readback{if _,e:=u.Provider.VerifyStored(ctx,placement(r));e!=nil{return unavailable()}}
  unlock,e:=p.lock(r.Publication.Job);if e!=nil{return unavailable()};defer unlock()
  j,e:=p.chain.RefreshJob(ctx,r.Publication.Job);if e!=nil{return unavailable()}
  if j.ID!=r.Publication.Job||j.InputRef!=word(r.View.ID)||!strings.EqualFold(j.Requester,r.Wallet)||j.OperatorID!=p.operator{return denied()}
@@ -75,7 +77,7 @@ func(v *VideoPublication) ready(ctx context.Context,r scopedRecord)error{
   d,item:=saved.Placements[i],saved.Set.Items[i]
   if d.Kind!=kind||item.Kind!=kind||d.Placement.Object.ShardRoot!=item.SHA256||d.Placement.Object.SizeBytes!=item.Size||hex.EncodeToString(d.Rights.ProvenanceHash[:])!=item.SHA256{return conflict()}
   if e=p.checkPlacement(ctx,j,d);e!=nil{return e}
-  ev,e:=u.Provider.VerifyStored(ctx,d.Placement);if e!=nil||!wholeDerivative(d,ev){return unavailable()}
+  if readback{ev,e:=u.Provider.VerifyStored(ctx,d.Placement);if e!=nil||!wholeDerivative(d,ev){return unavailable()}}
  }
  return ctx.Err()
 }
@@ -86,15 +88,15 @@ func(v *VideoPublication) view(ctx context.Context,r scopedRecord)api.Publicatio
  case "INGESTING","STORED_PENDING_CONFIRM":state="PENDING"
  case "STORED":
   state="PROCESSING"
-  if !r.Publication.Withdrawn&&v.ready(ctx,r)==nil{state="READY";if r.Publication.Published{state="PUBLISHED"}}else if r.Publication.Published||r.Publication.Withdrawn{state="UNAVAILABLE"}
+  if !r.Publication.Withdrawn&&v.ready(ctx,r,true)==nil{state="READY";if r.Publication.Published{state="PUBLISHED"}}else if r.Publication.Published||r.Publication.Withdrawn{state="UNAVAILABLE"}
  }
- return api.PublicationView{ID:r.View.AssetID,Status:state,Visibility:pubVisibility(r),Version:pubRevision(r),MimeType:r.Admission.Mime}
+ return api.PublicationView{ID:r.View.AssetID,Status:state,Visibility:pubVisibility(r),Version:pubRevision(r),MimeType:r.Admission.Mime,OwnerRef:r.Wallet,UpdatedAt:r.Publication.UpdatedAt}
 }
 func(v *VideoPublication) View(ctx context.Context,id string)(api.PublicationView,error){
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return api.PublicationView{},e};defer unlock()
  r,e:=v.find(id);if e!=nil{return api.PublicationView{},e}
  view:=v.view(ctx,r)
- if !owner(ctx,r,"media.read")&&(view.Status!="PUBLISHED"||view.Visibility=="PRIVATE"){return api.PublicationView{},scopedError{api.CodeNotFound}}
+ if !owner(ctx,r,"media.playback")&&(view.Status!="PUBLISHED"||view.Visibility=="PRIVATE"){return api.PublicationView{},scopedError{api.CodeNotFound}}
  return view,nil
 }
 func(v *VideoPublication) Change(ctx context.Context,id string,in api.PublicationChange)(api.PublicationView,error){
@@ -113,7 +115,7 @@ func(v *VideoPublication) Change(ctx context.Context,id string,in api.Publicatio
   r.Publication.Job=j.ID
  case "publish","visibility":
   if in.JobID!=""||(in.Visibility!="PUBLIC"&&in.Visibility!="PRIVATE"&&in.Visibility!="UNLISTED"){return zero,invalid()}
-  if e=v.ready(ctx,r);e!=nil{return zero,e}
+  if e=v.ready(ctx,r,true);e!=nil{return zero,e}
   if in.Action=="visibility"&&!r.Publication.Published{return zero,conflict()}
   r.Publication.Visibility=in.Visibility;r.Publication.Published=true
  case "withdraw":
@@ -122,6 +124,7 @@ func(v *VideoPublication) Change(ctx context.Context,id string,in api.Publicatio
  default:return zero,invalid()
  }
  r.Publication.Revision=in.Version+1
+ r.Publication.UpdatedAt=v.now().UTC()
  if e=ctx.Err();e!=nil{return zero,e}
  if e=v.uploads.save(r);e!=nil{return zero,e}
  return v.view(ctx,r),nil
@@ -133,7 +136,7 @@ func(v *VideoPublication) audience(ctx context.Context,r scopedRecord)(string,er
  switch pubVisibility(r){
  case "PUBLIC","UNLISTED":return "",nil
  case "PRIVATE":
-  if !owner(ctx,r,"media.read"){return "",denied()}
+  if !owner(ctx,r,"media.playback"){return "",denied()}
   c,_:=api.AuthenticatedActor(ctx)
   return hashID("420/MEDIA/SESSION/V1",c.SessionID,c.Wallet,c.ChainID,c.Network),nil
  default:return "",denied()
@@ -144,7 +147,7 @@ func(v *VideoPublication) Issue(ctx context.Context,id string)(api.PlaybackGrant
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return zero,e};defer unlock()
  r,e:=v.find(id);if e!=nil{return zero,e}
  session,e:=v.audience(ctx,r);if e!=nil{return zero,e}
- if e=v.ready(ctx,r);e!=nil{return zero,e}
+ if e=v.ready(ctx,r,true);e!=nil{return zero,e}
  expires:=v.now().Add(playbackLifetime)
  if session!=""{c,_:=api.AuthenticatedActor(ctx);if c.ExpiresAt.Before(expires){expires=c.ExpiresAt}}
  grant:=videoGrant{id,pubRevision(r),expires.Unix(),session}
@@ -160,10 +163,39 @@ func(v *VideoPublication) Read(ctx context.Context,id,ticket string)([]byte,stri
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return nil,"",e};defer unlock()
  r,e:=v.find(id);if e!=nil{return nil,"",e}
  session,e:=v.audience(ctx,r);if e!=nil||session!=grant.Session||grant.Version!=pubRevision(r){return nil,"",denied()}
- if e=v.ready(ctx,r);e!=nil{return nil,"",e}
+ if e=v.ready(ctx,r,false);e!=nil{return nil,"",e}
  data,ev,e:=v.uploads.Provider.ReadStored(ctx,placement(r));if e!=nil||uint64(len(data))!=r.View.Size||ev.ObjectRoot!="0x"+r.Admission.Digest{return nil,"",unavailable()}
- if _,e=v.uploads.verify(ctx,r);e!=nil{return nil,"",e}
+ if e=v.ready(ctx,r,false);e!=nil{return nil,"",e}
  if _,e=v.audience(ctx,r);e!=nil||grant.Expires<=v.now().Unix()||ctx.Err()!=nil{return nil,"",denied()}
  return data,r.Admission.Mime,nil
 }
 var _ api.VideoPublications=(*VideoPublication)(nil)
+
+ // List is an owner publication view, not a chain-index projection. Only
+ // currently authorized PUBLIC publications can enter its candidate page.
+ // Actual bytes are read and checked when an item is opened or a locator issued.
+func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){
+ page:=api.Page[api.PublicationView]{Items:[]api.PublicationView{}}
+ if limit<1||limit>24||cursor!=""&&(!strings.HasPrefix(cursor,"dt-")||!scopedID.MatchString(strings.TrimPrefix(cursor,"dt-"))){return page,invalid()}
+ unlock,e:=v.uploads.lock(ctx);if e!=nil{return page,e};defer unlock()
+ es,e:=os.ReadDir(v.uploads.Root);if e!=nil{return page,unavailable()}
+ var candidates []scopedRecord
+ count:=0
+ for _,f:=range es{
+  if !strings.HasSuffix(f.Name(),".json"){continue};count++;if count>scopedMaxRecords{return page,unavailable()}
+  r,e:=v.uploads.load(strings.TrimSuffix(f.Name(),".json"));if e!=nil{return page,e}
+  if r.View.AssetID<=cursor||r.View.State!="STORED"||!r.Publication.Published||r.Publication.Withdrawn||pubVisibility(r)!="PUBLIC"{continue}
+  candidates=append(candidates,r)
+ }
+ sort.Slice(candidates,func(i,j int)bool{return candidates[i].View.AssetID<candidates[j].View.AssetID})
+ for _,r:=range candidates{
+  if e=ctx.Err();e!=nil{return page,e}
+  if e=v.ready(ctx,r,false);e!=nil{
+   if x,ok:=e.(scopedError);ok&&(x.code==api.CodeForbidden||x.code==api.CodeConflict){continue}
+   return api.Page[api.PublicationView]{},unavailable()
+  }
+  if len(page.Items)==limit{page.NextCursor=page.Items[len(page.Items)-1].ID;break}
+  page.Items=append(page.Items,api.PublicationView{ID:r.View.AssetID,Status:"PUBLISHED",Visibility:"PUBLIC",Version:pubRevision(r),MimeType:r.Admission.Mime,OwnerRef:r.Wallet,UpdatedAt:r.Publication.UpdatedAt})
+ }
+ return page,nil
+}

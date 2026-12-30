@@ -15,6 +15,8 @@ type PublicationView struct {
  Visibility string `json:"visibility"`
  Version uint64 `json:"version"`
  MimeType string `json:"mime_type"`
+ OwnerRef string `json:"owner_ref"`
+ UpdatedAt time.Time `json:"updated_at"`
 }
 type PublicationChange struct {
  Action string `json:"action"`
@@ -29,6 +31,7 @@ type PlaybackGrant struct {
  MimeType string `json:"mime_type"`
 }
 type VideoPublications interface {
+ List(context.Context,string,int)(Page[PublicationView],error)
  View(context.Context,string)(PublicationView,error)
  Change(context.Context,string,PublicationChange)(PublicationView,error)
  Issue(context.Context,string)(PlaybackGrant,error)
@@ -39,6 +42,13 @@ var playbackTicket=regexp.MustCompile("^[A-Za-z0-9_-]{1,512}\\.[A-Za-z0-9_-]{43}
 func(s *Server) ConfigureVideoPublications(v VideoPublications)error{
  if s.Security==nil||v==nil{return codedSecurityError{code:CodeUnavailable,err:errProjectionUnavailable}}
  s.videoPublications=v;return nil
+}
+func(s *Server) handlePublicationList(w http.ResponseWriter,r *http.Request){
+ if s.Security==nil||s.videoPublications==nil{s.fail(w,503,CodeUnavailable,"publication unavailable");return}
+ cursor,limit,ok:=s.pageQuery(w,r);if !ok{return}
+ if limit>24{limit=24}
+ v,e:=s.videoPublications.List(r.Context(),cursor,limit);if e!=nil{s.backendError(w,e);return}
+ s.write(w,200,v)
 }
 func(s *Server) handleVideoPublication(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Cache-Control","private, no-store, max-age=0")

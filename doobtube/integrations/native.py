@@ -69,6 +69,7 @@ class MediaClient:
         return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
     def asset(self,asset_id):
+        if isinstance(asset_id,str) and re.fullmatch(r"dt-[0-9a-f]{64}",asset_id):return self.publication("GET","publications/"+asset_id)
         item=self._call("GET","/v1/assets/"+segment(asset_id))
         if item.get("id")!=asset_id: raise NativeError("MEDIA_ASSET_SUBSTITUTION",502)
         return item
@@ -93,6 +94,9 @@ class MediaClient:
             raise NativeError("UPLOAD_RESPONSE_MISMATCH",502)
         if path!="uploads/admit" and value["upload_id"]!=path.split("/")[1]:raise NativeError("UPLOAD_RESPONSE_SUBSTITUTION",502)
         return value
+
+    def published(self,cursor="",limit=24):
+        return media_page(self._call("GET","/v1/publications?"+page_query(cursor,limit,max_cursor=512)))
 
     def publication(self,method,path,*,payload=None,session=None,key=None):
         if not re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",path) or method not in ("GET","POST") or method=="POST" and path.endswith("/locator"):

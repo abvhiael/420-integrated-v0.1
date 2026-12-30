@@ -42,6 +42,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/ecosystem-shares/{id}", s.handleEcosystemShare)
 	mux.HandleFunc("GET /v1/projection/checkpoint", s.handleProjection)
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
+	mux.HandleFunc("GET /v1/publications", s.handlePublicationList)
 	mux.HandleFunc("GET /v1/publications/{id}", s.handleVideoPublication)
 	mux.HandleFunc("POST /v1/publications/{id}", s.handleVideoPublication)
 	mux.HandleFunc("GET /v1/publications/{id}/locator", s.handleVideoPublication)

@@ -84,9 +84,9 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   asset:=rec.View.AssetID
   now:=time.Now().UTC()
   sessions:=dt08Sessions{
-   "owner":security.SessionClaims{SessionID:"owner-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
-   "other":security.SessionClaims{SessionID:"other-session",Actor:dt08wallet(dt08word(999)),Wallet:dt08wallet(dt08word(999)),ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
-   "another":security.SessionClaims{SessionID:"another-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.read":true}},
+   "owner":security.SessionClaims{SessionID:"owner-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
+   "other":security.SessionClaims{SessionID:"other-session",Actor:dt08wallet(dt08word(999)),Wallet:dt08wallet(dt08word(999)),ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
+   "another":security.SessionClaims{SessionID:"another-session",Actor:source.wallet,Wallet:source.wallet,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.upload":true,"media.playback":true}},
   }
   server:=&api.Server{Security:&api.SecurityConfig{Sessions:sessions,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network}}
   pub,err:=ConfigureVideoPublication(server,u,rt,dt08word(877));if err!=nil{t.Fatal(err)}
@@ -124,6 +124,9 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   view(call("GET",path,"owner","",nil),"READY")
   version=view(change("publish","PUBLIC","",version,"owner"),"PUBLISHED").Version
   public:=issue("")
+  list:=call("GET","/v1/publications","","",nil);want(list,200)
+  if !strings.Contains(list.Body.String(),asset){t.Fatal("public publication absent")}
+
   w:=call("GET",public.Path,"","bytes=1-15",nil);want(w,206)
   if w.Body.Len()!=15||w.Header().Get("Content-Range")!="bytes 1-15/"+strconv.FormatUint(rec.View.Size,10)||!strings.Contains(w.Header().Get("Cache-Control"),"no-store"){t.Fatal("range/cache contract",w.Header())}
   full:=call("GET",public.Path,"","",nil);want(full,200)
@@ -133,11 +136,15 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   want(call("GET",public.Path,"","bytes=999999999-",nil),416)
   version=view(change("visibility","UNLISTED","",version,"owner"),"PUBLISHED").Version
   want(call("GET",public.Path,"","",nil),403)
+  list=call("GET","/v1/publications","","",nil);want(list,200)
+  if strings.Contains(list.Body.String(),asset){t.Fatal("unlisted publication leaked")}
   unlisted:=issue("");want(call("GET",unlisted.Path,"","bytes=-10",nil),206)
   version=view(change("visibility","PRIVATE","",version,"owner"),"PUBLISHED").Version
   want(call("GET",unlisted.Path,"","",nil),403)
   want(call("GET",path,"other","",nil),404)
   want(call("GET",path+"/locator","other","",nil),403)
+  list=call("GET","/v1/publications","","",nil);want(list,200)
+  if strings.Contains(list.Body.String(),asset){t.Fatal("private publication leaked")}
   private:=issue("owner")
   want(call("GET",private.Path,"","",nil),403)
   want(call("GET",private.Path,"other","",nil),403)

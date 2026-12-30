@@ -48,7 +48,7 @@ func (s *Server) securityMiddleware(next http.Handler) http.Handler {
    // be verified; never silently downgrade an invalid private session.
    optional:=(r.Method=="GET"||r.Method=="HEAD")&&(strings.HasPrefix(r.URL.Path,"/v1/publications/")||strings.HasPrefix(r.URL.Path,"/v1/playback/"))
    if !optional||r.Header.Get("Authorization")==""{next.ServeHTTP(w,r);return}
-   capability="media.read"
+   capability="media.playback"
   }
 		token := bearerToken(r.Header.Get("Authorization"))
 		now := time.Now().UTC()

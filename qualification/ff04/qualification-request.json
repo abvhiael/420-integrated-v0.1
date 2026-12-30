@@ -1,0 +1,4 @@
+{
+  "scope": "FF-04 only: Node scenario matrix, standalone Go rule parity and browser ES-module qualification",
+  "source": "d8e45b8f67e08cadb3f0843975f7fbb1273119c5"
+}

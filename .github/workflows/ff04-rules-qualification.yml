@@ -1,0 +1,79 @@
+name: FF-04 exact-source rule and browser parity
+on:
+  push:
+    branches: ['qualification/ff04-rules-only']
+    paths: ['qualification/ff04/qualification-request.json']
+permissions:
+  contents: write
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d8e45b8f67e08cadb3f0843975f7fbb1273119c5
+          fetch-depth: 1
+          sparse-checkout: |
+            packages/forty-fives
+            qualification/ff04
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Exact-source Node scenario qualification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d8e45b8f67e08cadb3f0843975f7fbb1273119c5"
+          mkdir -p qualification/ff04/evidence
+          node --version > qualification/ff04/evidence/node-version.txt
+          git ls-tree -r HEAD packages/forty-fives > qualification/ff04/evidence/source-tree.txt
+          node --test packages/forty-fives/ff04.test.mjs | tee qualification/ff04/evidence/node-tests.tap
+      - name: Independent Go kernel parity
+        run: |
+          set -euo pipefail
+          go version > qualification/ff04/evidence/go-version.txt
+          (cd packages/forty-fives/rulesgo; go test -v -count=1 ./...) | tee qualification/ff04/evidence/go-tests.log
+      - name: Actual browser ES-module parity
+        run: |
+          set -euo pipefail
+          export FF04_PLAYWRIGHT="$RUNNER_TEMP/ff04-tools"
+          npm install --prefix "$FF04_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF04_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          node packages/forty-fives/ff04-browser.mjs | tee qualification/ff04/evidence/browser.json
+      - name: Seal qualification evidence
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,hashlib
+          root=pathlib.Path('qualification/ff04/evidence')
+          f=json.loads(pathlib.Path('packages/forty-fives/ff04-scenarios.json').read_text())
+          browser=json.loads((root/'browser.json').read_text())
+          assert browser['matrix']==f['matrix'] and browser['errors']==[]
+          tap=(root/'node-tests.tap').read_text()
+          assert '# tests 2' in tap and '# pass 2' in tap and '# fail 0' in tap
+          go=(root/'go-tests.log').read_text()
+          assert '--- PASS: TestScenarioMatrix' in go and '--- PASS: TestRobAndBonusFixtures' in go
+          files={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pathlib.Path('packages/forty-fives').rglob('*')) if p.is_file()}
+          receipt={'milestone':'FF-04','source':'d8e45b8f67e08cadb3f0843975f7fbb1273119c5','run':int(os.environ['GITHUB_RUN_ID']),'matrix':f['matrix'],'total':sum(x['count'] for x in f['matrix'].values()),'robCases':len(f['robCases']),'exchanges':sum(len(c.get('exchanges',[])) for c in f['robCases']),'bonusCases':len(f['bonusCases']),'houseRuleInteractions':f['interactions'],'illegalActionRejections':f['actionChecks'],'node':'2/2 passed','go':'2/2 passed','browser':browser,'sourceSha256':files,'scope':'FF-04 standalone rule kernel and actual browser ES modules only; no full Go state runtime or live deployment'}
+          (root/'qualification.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          (cd qualification/ff04/evidence; sha256sum node-version.txt source-tree.txt node-tests.tap go-version.txt go-tests.log browser.json qualification.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff04-rule-evidence
+          path: qualification/ff04/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Permanently retain successful evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse qualification/ff04/evidence
+          git commit -m 'FF-04: archive exact-source rule and browser parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-04-rules

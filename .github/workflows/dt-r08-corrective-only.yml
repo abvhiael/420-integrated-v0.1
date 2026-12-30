@@ -1,0 +1,87 @@
+name: DT-R08 targeted storage and gateway correction
+on:
+  push:
+    branches: [dt-r08-storage-only]
+    paths: [dt-r08-corrective.request]
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03801b8b3dc68901669e4c925336cd504d3f53c8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /media/
+            /execution/storage/
+            /sdk/storage420/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Qualify owner admission, actual provider storage, replay and retirement
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "03801b8b3dc68901669e4c925336cd504d3f53c8"
+          mkdir -p "$RUNNER_TEMP/dt-r08-storage"
+          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08' 2>&1 | tee "$RUNNER_TEMP/dt-r08-storage/tests.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery' "$RUNNER_TEMP/dt-r08-storage/tests.log"
+          grep -F -- '--- PASS: TestDT08ProbeRejectsWrongTypeAndDigest' "$RUNNER_TEMP/dt-r08-storage/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r08-storage-corrective
+          path: ${{ runner.temp }}/dt-r08-storage/
+          if-no-files-found: error
+          retention-days: 7
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03801b8b3dc68901669e4c925336cd504d3f53c8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /doobtube/
+            /media/
+            /indexer/
+            /services/420id/
+            /go.mod
+            /go.sum
+            *.go
+            *.sql
+            *.json
+            *.css
+            *.html
+            *.js
+            *.mjs
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify affected Media authorization and actual gateway HTTP boundary
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dt-r08-boundary"
+          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDoobTubeActualPythonAndMedia$' 2>&1 | tee "$RUNNER_TEMP/dt-r08-boundary/gateway.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r08-gateway-corrective
+          path: ${{ runner.temp }}/dt-r08-boundary/
+          if-no-files-found: error
+          retention-days: 7

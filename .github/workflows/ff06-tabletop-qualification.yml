@@ -1,0 +1,76 @@
+name: FF-06 restricted single-player tabletop qualification
+on:
+  push:
+    branches: ['qualification/ff06-tabletop-only']
+    paths: ['qualification/ff06/qualification-request.json']
+permissions:
+  contents: write
+jobs:
+  tabletop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c8888fd1570cd87331a3f628496ec7ca86b14651
+          fetch-depth: 1
+          sparse-checkout: |
+            packages/forty-fives
+            bong-goggles/web/assets/games/45s
+            bong-goggles/web/core/forty-fives-art.js
+            qualification/ff06
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact timing and engine integration
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c8888fd1570cd87331a3f628496ec7ca86b14651"
+          mkdir -p qualification/ff06/evidence
+          node --version > qualification/ff06/evidence/node-version.txt
+          git ls-tree -r HEAD packages/forty-fives bong-goggles/web/assets/games/45s bong-goggles/web/core/forty-fives-art.js > qualification/ff06/evidence/source-tree.txt
+          node --test packages/forty-fives/tabletop/controller.test.mjs | tee qualification/ff06/evidence/controller.tap
+      - name: Restricted publication and real browser gameplay
+        run: |
+          set -euo pipefail
+          export FF_INTERNAL_TABLETOP=1
+          export FF06_PLAYWRIGHT="$RUNNER_TEMP/ff06-tools"
+          export FF06_CANDIDATE="$RUNNER_TEMP/ff06-candidate"
+          export FF06_EVIDENCE="$PWD/qualification/ff06/evidence"
+          npm install --prefix "$FF06_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF06_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          node packages/forty-fives/tabletop/browser-test.mjs | tee "$FF06_EVIDENCE/browser.json"
+          cp "$FF06_CANDIDATE/ff06-manifest.json" "$FF06_EVIDENCE/publication-manifest.json"
+      - name: Seal evidence
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          root=pathlib.Path('qualification/ff06/evidence')
+          tap=(root/'controller.tap').read_text()
+          assert '# pass 1' in tap and '# fail 0' in tap
+          controller=next(json.loads(l[2:]) for l in tap.splitlines() if l.startswith('# {"games":'))
+          assert controller['games']==7 and controller['botActions']==502 and controller['tricks']==120
+          browser=json.loads((root/'browser.json').read_text())
+          assert browser['assets']==453 and not browser['publicActivation'] and len(browser['results'])==4
+          assert all(not v['errors'] and not v['failed'] for v in browser['results'])
+          assert all(v['finished'] for v in browser['results'] if v['name'].startswith('chromium'))
+          receipt={'milestone':'FF-06','source':'c8888fd1570cd87331a3f628496ec7ca86b14651','run':int(os.environ['GITHUB_RUN_ID']),'controller':controller,'browser':browser,'publicActivation':False}
+          (root/'qualification.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          (cd qualification/ff06/evidence; find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff06-tabletop-evidence
+          path: qualification/ff06/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Permanently retain passing evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f qualification/ff06/evidence
+          git commit -m 'FF-06: retain exact-source tabletop qualification [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-06-tabletop

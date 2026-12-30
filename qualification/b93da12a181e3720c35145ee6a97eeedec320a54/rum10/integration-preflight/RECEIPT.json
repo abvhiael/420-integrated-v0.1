@@ -1,0 +1,21 @@
+{
+  "source": "b93da12a181e3720c35145ee6a97eeedec320a54",
+  "runId": 52664792068,
+  "head": "e8e55f383d986db816e64d72cb72879b150a8b67",
+  "jobId": 162981626588,
+  "conclusion": "success",
+  "artifactId": 18205021843,
+  "artifactDigest": "sha256:8b1b9a7688764a63742edd34d07fe092ed66da3034a04da52010c52db44810af",
+  "zipBlob": "2fd9eb459c8b3ce7fb50ad7ae07363f430a0610b",
+  "independentlyDownloaded": true,
+  "sha256Verified": true,
+  "internalChecksums": 4,
+  "readback": "passed",
+  "workflowsScanned": 1144,
+  "prospectiveTriggerEvents": 19,
+  "pullRequestTargetTriggers": 0,
+  "productionDependencyDrift": 0,
+  "testOnlyDependencyDrift": 7,
+  "testCompilation": "passed",
+  "base": "1a818c70d60610ec5a3450a1cd9852be9c287ebc"
+}

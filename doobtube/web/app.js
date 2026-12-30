@@ -55,7 +55,7 @@ function renderItems(sel,items){setChildren(sel,items.filter(x=>/^dt-[0-9a-f]{64
 function route({focus=false}={}){
   const r=parseRoute(location.hash);
   $$('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===r.name));
-  $('[data-route]').forEach(a=>a.setAttribute('aria-current',a.dataset.route===r.name?'page':'false'));
+  $$('[data-route]').forEach(a=>a.setAttribute('aria-current',a.dataset.route===r.name?'page':'false'));
   const heading=document.querySelector('.view.active h2');if(heading){document.title=heading.textContent+' · DoobTube';if(focus){heading.tabIndex=-1;heading.focus();}}
   if(r.name==='watch'&&r.param)loadAsset(r.param);
   else{clearPlayback('Select a video.');state.selected=null;clearWatchMetadata();}

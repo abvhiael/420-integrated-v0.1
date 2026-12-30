@@ -31,6 +31,8 @@ class OwnerFixture:
             return {"asset_id":ID,"upload_id":UPLOAD,"size_bytes":self.size,"offset":self.offset,"chunk_bytes":48*1024,"state":self.staged,"expires_at":"2099-01-01T00:00:00Z"}
         def deletion():
             return {"asset_id":ID,"owner_ref":A,"state":"RETENTION_PENDING" if self.deleted else "NOT_REQUESTED","immutable_records_retained":True,"legal_hold":False,"original_retired":False,"derivatives_retired":False,"local_artifacts_removed":False}
+        if p=="/__qualification/axe.js":
+            return r.fulfill(status=200,headers=HEADERS,content_type="application/javascript",body=Path(os.environ["DT16_AXE"]).read_bytes())
         if p=="/runtime-config.json":
             c=json.loads((ROOT/"runtime-config.json").read_text());c["network"]={"chainId":420,"network":"testnet"};c["services"]["doobtube"]["baseUrl"]=ORIGIN;c["services"]["media"]["baseUrl"]=ORIGIN+"/native/media";c["execution"]["accountGateway"]=True
             c["features"].update({"library":True,"preferences":True,"upload":True,"livestreaming":True,"live_viewing":True,"moderation":True,"subscriptions":True})
@@ -134,8 +136,7 @@ class ResponsiveTests(unittest.TestCase):
             page.locator('[data-route="home"]').click();page.locator("#feed-grid a").first.wait_for()
             before=fixture.feed_calls;page.locator("#feed-refresh").click();wait(page,"!document.querySelector('#feed-refresh').disabled")
             self.assertGreater(fixture.feed_calls,before)
-            axe=Path(os.environ["DT16_AXE"]).read_text()
-            page.evaluate(axe)
+            page.add_script_tag(url=ORIGIN+"/__qualification/axe.js")
             for width,height in [(1280,800),(768,1024),(390,844),(320,640)]:
                 page.set_viewport_size({"width":width,"height":height})
                 for route in ["home","search","library","upload","live","subscriptions","moderation","data","status"]:

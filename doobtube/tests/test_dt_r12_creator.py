@@ -14,6 +14,7 @@ class CreatorPagination(unittest.TestCase):
             def media(self):return self
             def capabilities(self):return {"features":{"media.video_publication_v1":True,"media.channel_publications_v1":True}}
             def assets(self,cursor,limit):return {"items":[],"next_cursor":""}
+            def published(self,cursor,limit):raise AssertionError('global publication query used for canonical creator')
             def channel(self,creator,cursor,limit):
                 self.channels.append(creator)
                 return {"items":[v for v in self.rows.values() if v["owner_ref"]==creator],"next_cursor":""}

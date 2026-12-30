@@ -1,0 +1,20 @@
+{
+  "schema": "dt-r20-corrective-evidence-v1",
+  "source": "6ce10479d5b82c40535e5408a0cc1b7834687f8f",
+  "prior_source": "d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1",
+  "run": 52862938635,
+  "passed": 2,
+  "retained_passed": 161,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "original_archive_readback_verified": true,
+  "runtime_identical": true,
+  "archive": {
+    "path": "qualification/doobtube-dt-r20/corrective-qualification.zip",
+    "bytes": 8631,
+    "sha256": "3f89dbb67acf67a763f4d036ea3987d36ff42044261cd0bdc9714ece0323087f",
+    "git_blob": "492f3eb49f3d0b5bcd04c6186aed9894f5e91036"
+  },
+  "live_ready": false
+}

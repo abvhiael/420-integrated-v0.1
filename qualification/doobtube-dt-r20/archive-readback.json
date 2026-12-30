@@ -1,0 +1,9 @@
+{
+  "original_commit": "ea5695097b7458748c070e82595e242404a79ebd",
+  "original_source": "d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1",
+  "original_archive_sha256": "491cfff5aa054c13fbbe192726a112d73f5db13371c6ff862ce69727d89be279",
+  "all_embedded_checksums": true,
+  "crc": true,
+  "source_verified": true,
+  "previous_passing_python_tests": 161
+}

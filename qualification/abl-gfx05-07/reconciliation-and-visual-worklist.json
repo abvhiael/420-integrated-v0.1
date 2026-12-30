@@ -1,0 +1,544 @@
+{
+  "milestone": "GFX-05.07",
+  "status": "partial-open-not-art-approved",
+  "verifiedSource": "9011aa498ae70939a8d94f42d89cf37b13bfbfed",
+  "reconciledBase": "11ec242913711e1c78ee7d7fe753947b7abdbcc1",
+  "inventoryReadback": {
+    "method": "independent recursive Git tree readback at pinned reconciliation commit; compare exact expected blob IDs and byte lengths; not a second pixel decode",
+    "total": 48,
+    "matched": 48,
+    "correctedHarvest": 7,
+    "neutrals": 6,
+    "records": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-affectionate.png",
+        "gitBlob": "fde9e8ef3ed9c3b57db72f16fb48e47c52b3be77",
+        "bytes": 404021,
+        "expectedGitBlob": "fde9e8ef3ed9c3b57db72f16fb48e47c52b3be77",
+        "expectedBytes": 404021,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-celebrating.png",
+        "gitBlob": "63d399f0996c4eac0cca55da89793b69fdcde96a",
+        "bytes": 425192,
+        "expectedGitBlob": "63d399f0996c4eac0cca55da89793b69fdcde96a",
+        "expectedBytes": 425192,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-contemplating.png",
+        "gitBlob": "4c389fabe11fda7e51aadbb4b2405fae22dd1e0b",
+        "bytes": 344878,
+        "expectedGitBlob": "4c389fabe11fda7e51aadbb4b2405fae22dd1e0b",
+        "expectedBytes": 344878,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-disappointed.png",
+        "gitBlob": "ba256c97f04de8ffcc596f9925c0539dba4049ca",
+        "bytes": 358882,
+        "expectedGitBlob": "ba256c97f04de8ffcc596f9925c0539dba4049ca",
+        "expectedBytes": 358882,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-neutral.png",
+        "gitBlob": "a1149557c718d57ecc20c38a020ea99b8ce132da",
+        "bytes": 291860,
+        "expectedGitBlob": "a1149557c718d57ecc20c38a020ea99b8ce132da",
+        "expectedBytes": 291860,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-relaxing.png",
+        "gitBlob": "1c491efa7d7288cb112ad79dd1ef75339ff61b78",
+        "bytes": 439877,
+        "expectedGitBlob": "1c491efa7d7288cb112ad79dd1ef75339ff61b78",
+        "expectedBytes": 439877,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-surprised.png",
+        "gitBlob": "a8e169e332912513e64b9417334ec28e541aa2c5",
+        "bytes": 385613,
+        "expectedGitBlob": "a8e169e332912513e64b9417334ec28e541aa2c5",
+        "expectedBytes": 385613,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-working.png",
+        "gitBlob": "bdf8169e08273864212d1a8a0066a90b2ec1d5ca",
+        "bytes": 498153,
+        "expectedGitBlob": "bdf8169e08273864212d1a8a0066a90b2ec1d5ca",
+        "expectedBytes": 498153,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-affectionate.png",
+        "gitBlob": "e88ba6652000f01406a4eb8325105fd7a2aaba65",
+        "bytes": 335533,
+        "expectedGitBlob": "e88ba6652000f01406a4eb8325105fd7a2aaba65",
+        "expectedBytes": 335533,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-celebrating.png",
+        "gitBlob": "73f6e1d11077a01b9b5c8c5ce093310e134e9d92",
+        "bytes": 334751,
+        "expectedGitBlob": "73f6e1d11077a01b9b5c8c5ce093310e134e9d92",
+        "expectedBytes": 334751,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-contemplating.png",
+        "gitBlob": "a1e1dd90ed1b98b68d07e37ac8ce5fe64a38f47e",
+        "bytes": 301087,
+        "expectedGitBlob": "a1e1dd90ed1b98b68d07e37ac8ce5fe64a38f47e",
+        "expectedBytes": 301087,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-disappointed.png",
+        "gitBlob": "d3f2776ecfe46a11f0407fa3d70f04aeb8223e05",
+        "bytes": 279437,
+        "expectedGitBlob": "d3f2776ecfe46a11f0407fa3d70f04aeb8223e05",
+        "expectedBytes": 279437,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-neutral.png",
+        "gitBlob": "504751719e10fb0b04332527e8d70c25dacf1c1b",
+        "bytes": 251782,
+        "expectedGitBlob": "504751719e10fb0b04332527e8d70c25dacf1c1b",
+        "expectedBytes": 251782,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-relaxing.png",
+        "gitBlob": "a594856c54a4eb00208fa704f81ac7a47ebbfbdb",
+        "bytes": 352602,
+        "expectedGitBlob": "a594856c54a4eb00208fa704f81ac7a47ebbfbdb",
+        "expectedBytes": 352602,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-surprised.png",
+        "gitBlob": "629e474aefe74e3f44d29d634ea36b4ecaf4d632",
+        "bytes": 325626,
+        "expectedGitBlob": "629e474aefe74e3f44d29d634ea36b4ecaf4d632",
+        "expectedBytes": 325626,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-working.png",
+        "gitBlob": "d01b0625dc270d276525c3617b595611f3bc056f",
+        "bytes": 386539,
+        "expectedGitBlob": "d01b0625dc270d276525c3617b595611f3bc056f",
+        "expectedBytes": 386539,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-affectionate.png",
+        "gitBlob": "a7722e78c16fa190c2988b337a5fd5f3b8995b6a",
+        "bytes": 529240,
+        "expectedGitBlob": "a7722e78c16fa190c2988b337a5fd5f3b8995b6a",
+        "expectedBytes": 529240,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-celebrating.png",
+        "gitBlob": "98391e989ad85437fec0b6daf3a0cdade5bb2253",
+        "bytes": 572448,
+        "expectedGitBlob": "98391e989ad85437fec0b6daf3a0cdade5bb2253",
+        "expectedBytes": 572448,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-contemplating.png",
+        "gitBlob": "89ac8030a2b1a6ed340fa9a80cbed175df91317e",
+        "bytes": 456300,
+        "expectedGitBlob": "89ac8030a2b1a6ed340fa9a80cbed175df91317e",
+        "expectedBytes": 456300,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-disappointed.png",
+        "gitBlob": "d8ec9cc81b25dcb24e661bebf3961cdbf3d43c9f",
+        "bytes": 460135,
+        "expectedGitBlob": "d8ec9cc81b25dcb24e661bebf3961cdbf3d43c9f",
+        "expectedBytes": 460135,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-neutral.png",
+        "gitBlob": "dd8133868c674aa322da3559ccf0dd0a33a475ff",
+        "bytes": 329555,
+        "expectedGitBlob": "dd8133868c674aa322da3559ccf0dd0a33a475ff",
+        "expectedBytes": 329555,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-relaxing.png",
+        "gitBlob": "44b5b505d0aed6db59c5b34b7eec7c5e97a8b2c8",
+        "bytes": 591171,
+        "expectedGitBlob": "44b5b505d0aed6db59c5b34b7eec7c5e97a8b2c8",
+        "expectedBytes": 591171,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-surprised.png",
+        "gitBlob": "86b20f2d2a08bc4f2e1172f3359a43aff751d63b",
+        "bytes": 511824,
+        "expectedGitBlob": "86b20f2d2a08bc4f2e1172f3359a43aff751d63b",
+        "expectedBytes": 511824,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-working.png",
+        "gitBlob": "12d776b0571acae8ec93c2ae0290a89dad3822ca",
+        "bytes": 658734,
+        "expectedGitBlob": "12d776b0571acae8ec93c2ae0290a89dad3822ca",
+        "expectedBytes": 658734,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-affectionate.png",
+        "gitBlob": "04cf5063b09d60ee640b4660ea8beef8e7d3b351",
+        "bytes": 417212,
+        "expectedGitBlob": "04cf5063b09d60ee640b4660ea8beef8e7d3b351",
+        "expectedBytes": 417212,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-celebrating.png",
+        "gitBlob": "d8afcaccf81fafd2f573d21a88e7e9ae24b8b209",
+        "bytes": 436294,
+        "expectedGitBlob": "d8afcaccf81fafd2f573d21a88e7e9ae24b8b209",
+        "expectedBytes": 436294,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-contemplating.png",
+        "gitBlob": "8281f22008942ea947d7111d74beb11cbd1e75c4",
+        "bytes": 351270,
+        "expectedGitBlob": "8281f22008942ea947d7111d74beb11cbd1e75c4",
+        "expectedBytes": 351270,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-disappointed.png",
+        "gitBlob": "df6ce17c9af3e22d8a28855dc67e917a3c0f0e3a",
+        "bytes": 358413,
+        "expectedGitBlob": "df6ce17c9af3e22d8a28855dc67e917a3c0f0e3a",
+        "expectedBytes": 358413,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-neutral.png",
+        "gitBlob": "03ecb956862e73d3972a356d6cc26c4249b7ad93",
+        "bytes": 302745,
+        "expectedGitBlob": "03ecb956862e73d3972a356d6cc26c4249b7ad93",
+        "expectedBytes": 302745,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-relaxing.png",
+        "gitBlob": "ba973b4506f9872344a76cd89055c9089b3386de",
+        "bytes": 472283,
+        "expectedGitBlob": "ba973b4506f9872344a76cd89055c9089b3386de",
+        "expectedBytes": 472283,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-surprised.png",
+        "gitBlob": "3ec3d9239b8e52b6e46ab925ad865a7825f2852a",
+        "bytes": 391035,
+        "expectedGitBlob": "3ec3d9239b8e52b6e46ab925ad865a7825f2852a",
+        "expectedBytes": 391035,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-working.png",
+        "gitBlob": "2a13d3323ec9dd7c5f0450ac9c4a4ed7834429d7",
+        "bytes": 505913,
+        "expectedGitBlob": "2a13d3323ec9dd7c5f0450ac9c4a4ed7834429d7",
+        "expectedBytes": 505913,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-affectionate.png",
+        "gitBlob": "ad9827379d1f3a92c1c85e08b1e8e83441117728",
+        "bytes": 348531,
+        "expectedGitBlob": "ad9827379d1f3a92c1c85e08b1e8e83441117728",
+        "expectedBytes": 348531,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-celebrating.png",
+        "gitBlob": "8720b146bd0503df9683d32a2df802148e119c39",
+        "bytes": 349670,
+        "expectedGitBlob": "8720b146bd0503df9683d32a2df802148e119c39",
+        "expectedBytes": 349670,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-contemplating.png",
+        "gitBlob": "1fa6d4d046e110b15a6096dac35605f91e694530",
+        "bytes": 307962,
+        "expectedGitBlob": "1fa6d4d046e110b15a6096dac35605f91e694530",
+        "expectedBytes": 307962,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-disappointed.png",
+        "gitBlob": "b6a7f1c2b03907f219fe0995a03dd35d2692956e",
+        "bytes": 284917,
+        "expectedGitBlob": "b6a7f1c2b03907f219fe0995a03dd35d2692956e",
+        "expectedBytes": 284917,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-neutral.png",
+        "gitBlob": "876ac0163e13cb09f8871fd13a0a109154aeb331",
+        "bytes": 267146,
+        "expectedGitBlob": "876ac0163e13cb09f8871fd13a0a109154aeb331",
+        "expectedBytes": 267146,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-relaxing.png",
+        "gitBlob": "5c0320d83debc9bcc882061276c4adbce176e0b8",
+        "bytes": 359677,
+        "expectedGitBlob": "5c0320d83debc9bcc882061276c4adbce176e0b8",
+        "expectedBytes": 359677,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-surprised.png",
+        "gitBlob": "700dea84aee436fbd9bc3531833848008c2eed74",
+        "bytes": 332406,
+        "expectedGitBlob": "700dea84aee436fbd9bc3531833848008c2eed74",
+        "expectedBytes": 332406,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-working.png",
+        "gitBlob": "ae6a4df9caccb1cc7c158b10ee935b25b6becde3",
+        "bytes": 398369,
+        "expectedGitBlob": "ae6a4df9caccb1cc7c158b10ee935b25b6becde3",
+        "expectedBytes": 398369,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-affectionate.png",
+        "gitBlob": "9171c683b1af7b4b93795249853d1c44f1c53ef9",
+        "bytes": 364734,
+        "expectedGitBlob": "9171c683b1af7b4b93795249853d1c44f1c53ef9",
+        "expectedBytes": 364734,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-celebrating.png",
+        "gitBlob": "fae786f97651d13f6772eabdbdbd110c4dabf675",
+        "bytes": 391212,
+        "expectedGitBlob": "fae786f97651d13f6772eabdbdbd110c4dabf675",
+        "expectedBytes": 391212,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-contemplating.png",
+        "gitBlob": "da37036b28ab9c166ecf5bcc0a04f980821f9560",
+        "bytes": 309966,
+        "expectedGitBlob": "da37036b28ab9c166ecf5bcc0a04f980821f9560",
+        "expectedBytes": 309966,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-disappointed.png",
+        "gitBlob": "d99bc6f3a0849bd58dc858e164eaae16b629706f",
+        "bytes": 307733,
+        "expectedGitBlob": "d99bc6f3a0849bd58dc858e164eaae16b629706f",
+        "expectedBytes": 307733,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-neutral.png",
+        "gitBlob": "022f53461754e7930f07d8c255b83b27696862b8",
+        "bytes": 284079,
+        "expectedGitBlob": "022f53461754e7930f07d8c255b83b27696862b8",
+        "expectedBytes": 284079,
+        "neutral": true,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-relaxing.png",
+        "gitBlob": "18e7269cfb50c1662a5acc54cb8635cdce01bdc0",
+        "bytes": 379468,
+        "expectedGitBlob": "18e7269cfb50c1662a5acc54cb8635cdce01bdc0",
+        "expectedBytes": 379468,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-surprised.png",
+        "gitBlob": "d674d5962bc15db34f4750aeff3ccdf9ac167579",
+        "bytes": 347935,
+        "expectedGitBlob": "d674d5962bc15db34f4750aeff3ccdf9ac167579",
+        "expectedBytes": 347935,
+        "neutral": false,
+        "verified": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-working.png",
+        "gitBlob": "eae62f181f7bc1286bcf64a5a92da47f87617fbb",
+        "bytes": 433575,
+        "expectedGitBlob": "eae62f181f7bc1286bcf64a5a92da47f87617fbb",
+        "expectedBytes": 433575,
+        "neutral": false,
+        "verified": true
+      }
+    ]
+  },
+  "visualReadback": {
+    "method": "direct PNG readback and visual comparison of each stage neutral, working and affectionate; plus Germination relaxing and surprised",
+    "stageFindings": [
+      {
+        "stage": "germination",
+        "neutral": "red anarchy badge; torn knees with orange visible underneath",
+        "working": {
+          "finding": "wrench and cannabis toolbox",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "skull patch; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      },
+      {
+        "stage": "taking-root",
+        "neutral": "red anarchy badge, green small accent; torn knees",
+        "working": {
+          "finding": "toolbelt, wrench, cannabis toolbox",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "peace badge, pink knee patch; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      },
+      {
+        "stage": "vegetative-growth",
+        "neutral": "skull and amber oval insignia; pink checked knee patch",
+        "working": {
+          "finding": "toolbelt, wrench, mechanical assembly, toolbox",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "red checked patch instead of pink; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      },
+      {
+        "stage": "flowering",
+        "neutral": "yellow peace and green leaf patches; red checked knee patch; purple hoodie with black studded vest",
+        "working": {
+          "finding": "pruning scissors, toolbelt, potted cannabis; added fur-trimmed shoulder",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "skull insignia, added fur trim and purple knee patch; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      },
+      {
+        "stage": "ripening",
+        "neutral": "yellow peace and green leaf patches; orange knee patch; purple hoodie with black studded vest",
+        "working": {
+          "finding": "pruning scissors, toolbelt, potted cannabis; added fur trim",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "skull patch, fur trim, red knee patch; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      },
+      {
+        "stage": "harvest",
+        "neutral": "red anarchy, green leaf insignia; pink knee patch; worn dark outerwear",
+        "working": {
+          "finding": "pruning scissors, toolbelt, potted cannabis; fur trim differs",
+          "disposition": "replace with generic task-ready pose, no fixed objects, use exact age wardrobe"
+        },
+        "affectionate": {
+          "finding": "skull patch, red knee patch, fur trim differs; cat and floating heart",
+          "disposition": "replace with open welcoming arms, no companion or heart, matching age wardrobe"
+        }
+      }
+    ],
+    "additionalFindings": [
+      {
+        "pose": "germination-relaxing",
+        "finding": "peace/leaf patches instead of anarchy; smoking item and detached smoke; seated on ground rather than a furniture seat",
+        "disposition": "remove fixed item and smoke; match age wardrobe and qualify seat support"
+      },
+      {
+        "pose": "germination-surprised",
+        "finding": "detached surprise marks",
+        "disposition": "remove marks from reusable sprite; optional scene overlay"
+      }
+    ],
+    "remainingVisualReview": "Inspect the other poses for equivalent wardrobe, prop, seat and expression issues before final approval."
+  },
+  "closureBlockers": [
+    "Corrected visual artwork not yet produced or transferred",
+    "Anatomical and interaction anchor calibration depends on final artwork",
+    "All six canonical masters and consolidated review must be assembled after visual corrections",
+    "Final records, final independent archive, PR and merge remain outstanding"
+  ],
+  "ci": "Evidence only; skip CI. No runtime or visual approval claimed."
+}

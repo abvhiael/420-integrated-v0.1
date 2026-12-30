@@ -1,0 +1,158 @@
+name: DT-R17 scoped corrective and supply-chain analysis
+on:
+  push:
+    branches: [dt-r17-security-only]
+    paths: [dt-r17-security.request]
+permissions:
+  contents: read
+jobs:
+  corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Only failed fixtures, new relay check and previously unreached build
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-corrective"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+          git rev-parse HEAD > "$d/source.txt"
+          node --test doobtube/web/test/playback.test.js 2>&1 | tee "$d/node.log"
+          npm --prefix doobtube/web run build 2>&1 | tee "$d/build.log"
+          python -m unittest -v doobtube.tests.test_doobtube_service.ServiceTests.test_supported_routes_and_actual_native_dependency_status doobtube.tests.test_doobtube_service.ServiceTests.test_relay_admission_limits_before_owner_calls 2>&1 | tee "$d/python.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt17-corrective
+          path: ${{ runner.temp }}/dt17-corrective
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DT16_BROWSER: firefox
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare exact source on host browser runner
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-firefox"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+          git rev-parse HEAD > "$d/source.txt"
+          node doobtube/web/scripts/build.mjs
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps firefox
+          npm install --prefix "$RUNNER_TEMP/dt17-axe" --no-audit --no-fund axe-core@4.10.3
+          export DT16_AXE="$RUNNER_TEMP/dt17-axe/node_modules/axe-core/axe.min.js"
+          python -m unittest -v doobtube.tests.test_dt_r16_browser 2>&1 | tee "$d/owner.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt17-firefox
+          path: ${{ runner.temp }}/dt17-firefox
+  analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b5ca488c24ef54147a6ae9839fb4de1f43f0af9a
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+            media
+            services/420id
+            internal
+            contracts
+            config
+            execution
+            wallet
+            search
+            notifications
+            compute
+            pay
+            sdk
+            go.mod
+            go.sum
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Establish exact source and scoped dependency closure
+        id: setup
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-analysis"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+          git rev-parse HEAD > "$d/source.txt"
+          go version > "$d/go-version.txt"
+          python --version > "$d/python-version.txt"
+          node --version > "$d/node-version.txt"
+          python -m venv "$RUNNER_TEMP/dt17-runtime"
+          "$RUNNER_TEMP/dt17-runtime/bin/pip" install -r doobtube/deploy/requirements-postgres.txt
+          "$RUNNER_TEMP/dt17-runtime/bin/pip" freeze > "$d/python-freeze.txt"
+          go list -deps -f '{{if .Module}}{{.Module.Path}} {{.Module.Version}}{{end}}' ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage | sort -u > "$d/go-modules.txt"
+          python doobtube/security/sbom.py --source "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a" --go-modules "$d/go-modules.txt" --python-freeze "$d/python-freeze.txt" --out "$d/doobtube.cdx.json"
+      - name: Scoped Go static analysis and module verification
+        if: steps.setup.outcome == 'success'
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-analysis"
+          go mod verify 2>&1 | tee "$d/go-mod-verify.log"
+          go vet ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage 2>&1 | tee "$d/go-vet.log"
+      - name: Scoped language and dependency advisory analysis
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-analysis"
+          python -m pip install bandit==1.8.3 pip-audit==2.9.0
+          set +e
+          bandit -r doobtube -x doobtube/tests,doobtube/web/dist -f json -o "$d/python-static.json" 2>"$d/bandit.log"; b=$?
+          pip-audit -r doobtube/deploy/requirements-postgres.txt --format=json --output="$d/python-advisories.json" 2>"$d/pip-audit.log"; p=$?
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4; g=$?
+          if [ "$g" -eq 0 ]; then "$(go env GOPATH)/bin/govulncheck" -json ./doobtube/authgateway ./media/security ./media/api ./media/node/mediaprocessor ./media/storage > "$d/go-advisories.json" 2>"$d/govulncheck.log"; g=$?; fi
+          npm --prefix doobtube/web run check > "$d/javascript-static.log" 2>&1; n=$?
+          printf 'bandit=%s\npip_audit=%s\ngovulncheck=%s\nnode_check=%s\n' "$b" "$p" "$g" "$n" > "$d/analysis-status.txt"
+          test "$b" -eq 0 && test "$p" -eq 0 && test "$g" -eq 0 && test "$n" -eq 0
+      - name: Scoped secret detection with fully redacted findings
+        if: "!cancelled() && steps.setup.outcome == 'success'"
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt17-analysis"
+          go install github.com/zricethezav/gitleaks/v8@v8.24.3
+          set +e
+          "$(go env GOPATH)/bin/gitleaks" dir doobtube --redact=100 --report-format=json --report-path="$d/secret-scan.json" --no-banner > "$d/secret-scan.log" 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > "$d/secret-status.txt"
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt17-analysis
+          path: ${{ runner.temp }}/dt17-analysis

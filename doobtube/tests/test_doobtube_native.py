@@ -32,6 +32,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if p=="/v1/readiness":self.reply(200,{"ok":True,"state":"ready",**self.snapshot()},False);return
         if p=="/v1/assets":
+            if "cursor=native-cursor" in self.path:self.reply(200,{"items":[],"next_cursor":""});return
             self.reply(200,{"items":[{"id":"asset-1","status":"READY","visibility":"PUBLIC","owner_ref":"a"},{"id":"secret","status":"READY","visibility":"PRIVATE"}],"next_cursor":"native-cursor"});return
         if p.startswith("/v1/assets/"):
             asset=p.rsplit("/",1)[1];self.reply(200,{"id":asset,"status":"READY","visibility":"PRIVATE" if asset=="secret" else "PUBLIC"});return
@@ -194,7 +195,7 @@ class NativeTests(unittest.TestCase):
                 self.assertNotIn(self.origin,json.dumps(value))
                 code,value=get("/v1/readiness");self.assertEqual(code,200);self.assertTrue(value["data"]["degraded"])
                 code,value=get("/v1/feed");self.assertEqual(code,200);self.assertEqual([x["media_asset_id"] for x in value["data"]["items"]],["asset-1"])
-                code,value=get("/v1/feed?cursor=native-cursor");self.assertEqual(code,200)
+                code,value=get("/v1/feed?cursor=native-cursor");self.assertEqual(code,400)
                 code,value=get("/native/media/v1/assets/secret");self.assertEqual(code,404)
                 code,value=get("/native/media/v1/search?q=video");self.assertEqual(code,200);self.assertEqual([x["id"] for x in value["data"]["items"]],["asset-1"])
                 code,value=get("/native/media/v1/uploads/prepare","POST");self.assertEqual(code,501)

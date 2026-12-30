@@ -18,6 +18,7 @@ from doobtube.api.persistence import Store, PersistenceError
 from doobtube.api.database import DBError
 from doobtube.api.jobs import Worker
 from doobtube.api.projection import Projection
+from doobtube.api.owner_feed import OwnerFeed
 from doobtube.security import AbuseGuard, SecurityDenied, redact_sensitive_text
 from doobtube.api.types import (
     API_VERSION, MAX_IDEMPOTENCY_KEY, MAX_PAGE_LIMIT, AuthContext, ProjectionEvent,
@@ -79,6 +80,7 @@ class Backend:
         self.store = store or Store(config.database_path)
         self.native_runtime = native_runtime
         self.projection=Projection(self.store)
+        self.owner_feed=OwnerFeed(self.store,native_runtime,config.chain_id,config.network) if native_runtime else None
         self.dependency_probe = dependency_probe or (lambda: {})
         self.now = now
         self.metrics = Metrics()
@@ -238,21 +240,8 @@ class Backend:
             raise APIError(INVALID_REQUEST, "invalid limit", 400)
         if limit < 1 or limit > MAX_PAGE_LIMIT:
             raise APIError(INVALID_REQUEST, f"limit must be 1..{MAX_PAGE_LIMIT}", 400)
-        if self.native_runtime:
-            from doobtube.integrations.transport import NativeError
-            try:
-                page=self.native_runtime.media().assets(request.query.get("cursor",""),limit)
-                items=[]
-                for asset in page["items"]:
-                    if asset.get("status")!="READY" or asset.get("visibility")!="PUBLIC": continue
-                    if not isinstance(asset.get("id"),str) or not asset["id"]: continue
-                    provenance=asset.get("provenance") or {}
-                    items.append({"media_asset_id":asset["id"],"title":asset.get("title") or asset["id"],
-                                  "creator_ref":asset.get("owner_ref",""),"block_height":provenance.get("block_number",0),
-                                  "updated_at":asset.get("updated_at","")})
-                return self._ok(200,{"items":items,"next_cursor":page.get("next_cursor","")})
-            except NativeError as exc:
-                raise APIError(UNAVAILABLE,"canonical Media feed unavailable",exc.status) from None
+        if self.owner_feed:
+            return self._ok(200,self.owner_feed.page(request.query.get("cursor",""),limit))
         return self._ok(200,self.projection.local_page(request.query.get("cursor",""),limit))
 
     def request_rebuild(self, request: Request) -> Response:

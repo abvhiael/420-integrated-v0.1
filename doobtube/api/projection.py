@@ -105,11 +105,11 @@ class Projection:
             anchors=self.s.db.execute("SELECT height,block_hash FROM projection_blocks WHERE finalized=1").fetchall()
             for a in anchors:
                 if a["height"]>=len(blocks) or blocks[a["height"]].block_hash!=a["block_hash"] or blocks[-1].finalized_height<a["height"]:conflict("rebuild changes finalized history")
-            if complete:
+            if complete and not (self.state() and self.state()['needs_rebuild']):
                 # A finalized hash cannot be reused with substituted event content.
                 for a in anchors:
                     old={r["log_index"]:(r["tx_hash"],r["payload_json"]) for r in self.s.db.execute("SELECT * FROM projection_events WHERE height=?",(a["height"],))}
-                    if old and old!={e.log_index:(e.transaction_hash,jsontext(event_payload(e))) for e in blocks[a["height"]].events}:conflict("finalized event history conflict")
+                    if old!={e.log_index:(e.transaction_hash,jsontext(event_payload(e))) for e in blocks[a["height"]].events}:conflict("finalized event history conflict")
             self.s.clear_projection()
             self.s.db.execute("DELETE FROM projection_state")
             for b in blocks:self.apply(b,complete=complete,rebuilding=True)

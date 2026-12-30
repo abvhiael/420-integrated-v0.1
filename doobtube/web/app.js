@@ -117,7 +117,7 @@ async function loadFeed({append=false}={}){
     const items=Array.isArray(p.items)?p.items:[];
     state.feed=append?[...state.feed,...items]:items;state.feedCursor=p.next_cursor||'';
     renderItems('#feed-grid',state.feed);show('#feed-empty',state.feed.length===0);show('#feed-more',!!state.feedCursor);
-  }catch(e){show('#feed-error',true);text('#feed-error',e.message||String(e));if(!append){state.feed=[];renderItems('#feed-grid',[]);}}
+  }catch(e){show('#feed-error',true);text('#feed-error',e.message||String(e));state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);show('#feed-more',false);show('#feed-empty',true);}
   finally{show('#feed-loading',false);}
 }
 let nativeSearchQuery='',nativeSearchCursor='',nativeSearchItems=[];

@@ -83,4 +83,17 @@ class PlaybackRelayTests(unittest.TestCase):
             self.assertEqual(res.read(),b"234");c.close()
         finally:server.shutdown();server.server_close();thread.join(2)
 
+class PublicationFeedTests(unittest.TestCase):
+    def test_scoped_feed_uses_current_owner_not_legacy_projection(self):
+        from doobtube.api.owner_feed import OwnerFeed
+        other="dt-"+"d"*64
+        class Client:
+            def capabilities(self):return {"features":{"media.video_publication_v1":True}}
+            def assets(self,cursor,limit):return {"items":[{"id":ASSET,"status":"READY","visibility":"PUBLIC"},{"id":other,"status":"READY","visibility":"PUBLIC"},{"id":"legacy","status":"READY","visibility":"PUBLIC"}]}
+            def published(self,cursor,limit):return {"items":[{"id":ASSET,"status":"PUBLISHED","visibility":"PUBLIC","version":3},{"id":other,"status":"PUBLISHED","visibility":"UNLISTED"}]}
+            def asset(self,asset_id):return {"id":asset_id,"status":"PUBLISHED","visibility":"PRIVATE"}
+        f=OwnerFeed(None,None,420,"testnet")
+        self.assertEqual(set(f._enumerate(Client())),{ASSET,"legacy"})
+        self.assertIsNone(f._current(Client(),ASSET))
+
 if __name__=="__main__":unittest.main()

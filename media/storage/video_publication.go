@@ -83,13 +83,13 @@ func(v *VideoPublication) ready(ctx context.Context,r scopedRecord,readback bool
 }
 func(v *VideoPublication) view(ctx context.Context,r scopedRecord)api.PublicationView{
  state:="UNAVAILABLE"
- switch r.View.State{
+ if !r.Publication.Withdrawn{switch r.View.State{
  case "RECEIVING":state="PENDING";if r.View.Offset==0{state="DRAFT"}
  case "INGESTING","STORED_PENDING_CONFIRM":state="PENDING"
  case "STORED":
   state="PROCESSING"
   if !r.Publication.Withdrawn&&v.ready(ctx,r,true)==nil{state="READY";if r.Publication.Published{state="PUBLISHED"}}else if r.Publication.Published||r.Publication.Withdrawn{state="UNAVAILABLE"}
- }
+ }}
  return api.PublicationView{ID:r.View.AssetID,Status:state,Visibility:pubVisibility(r),Version:pubRevision(r),MimeType:r.Admission.Mime,OwnerRef:r.Wallet,UpdatedAt:r.Publication.UpdatedAt}
 }
 func(v *VideoPublication) View(ctx context.Context,id string)(api.PublicationView,error){

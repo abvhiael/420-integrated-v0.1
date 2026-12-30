@@ -111,6 +111,7 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   change:=func(action,visibility,job string,version uint64,token string)*httptest.ResponseRecorder{
    return call("POST",path,token,"",api.PublicationChange{Action:action,Visibility:visibility,JobID:job,Version:version})
   }
+  draft:=rec;draft.View.State="RECEIVING";draft.View.Offset=0;if pub.view(ctx,draft).Status!="DRAFT"{t.Fatal("draft state")};draft.View.Offset=1;if pub.view(ctx,draft).Status!="PENDING"{t.Fatal("pending state")}
   view(call("GET",path,"owner","",nil),"PROCESSING")
   want(call("GET",path,"","",nil),404)
   want(change("publish","PUBLIC","",1,"owner"),409)
@@ -157,6 +158,7 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
   view(call("GET",path,"owner","",nil),"UNAVAILABLE")
   rights.rights[word(rec.Admission.RightID)]=old
   view(call("GET",path,"owner","",nil),"PUBLISHED")
+  liveRecord,e:=u.load(sourceID);if e!=nil{t.Fatal(e)};retiring:=liveRecord;retiring.View.State="RETIRE_PENDING";if e=u.save(retiring);e!=nil{t.Fatal(e)};want(call("GET",private.Path,"owner","",nil),403);if e=u.save(liveRecord);e!=nil{t.Fatal(e)}
   version=view(change("withdraw","","",version,"owner"),"UNAVAILABLE").Version
   want(call("GET",private.Path,"owner","",nil),403)
   want(change("publish","PUBLIC","",version,"owner"),409)

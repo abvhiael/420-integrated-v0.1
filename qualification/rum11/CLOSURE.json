@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "milestone": "RUM-11",
+  "status": "CLOSED_OWNER_ACCEPTED",
+  "merge": "11ec242913711e1c78ee7d7fe753947b7abdbcc1",
+  "pr": 1916,
+  "matchedPaths": 22,
+  "affectedModelTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "localBrowser": "PASS",
+  "aiBrowser": "PASS",
+  "ownerAcceptance": "User confirmed gameplay working nicely and directed closure",
+  "artworkAssets": 203,
+  "mergeArchive": {
+    "commit": "4c9477a1bf038dbc44fa7c33816b87359547881f",
+    "path": "qualification/a776633325c0081792bb3263a0621f7125f42421/rum11/integration/MERGE-RECEIPT.json",
+    "sha256": "5fa7200a309b40b80c77dfa713fe7580bb7087d1256d4eaaf6bb2d3ea2ff3a8b"
+  },
+  "outstanding": [
+    {
+      "id": "RUM-11-F01",
+      "status": "OPEN",
+      "scope": "Final canonical Pages overlay identity and final three automated live matches not confirmed; latest deploy command failed before upload",
+      "transfer": "RUM-12 entry reconciliation before production activation"
+    }
+  ],
+  "next": {
+    "id": "RUM-12",
+    "status": "ACTIVE_ENTRY_ONLY",
+    "productionActivation": "DEFERRED_AFTER_NEW_YEAR_AND_EXPLICIT_AUTHORIZATION"
+  },
+  "productionDatabaseChanged": false,
+  "authenticatedMultiplayerActivated": false
+}

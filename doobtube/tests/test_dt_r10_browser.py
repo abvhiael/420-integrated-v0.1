@@ -65,8 +65,14 @@ class WatchTests(unittest.TestCase):
                 with sync_playwright() as pw:
                     browser=getattr(pw,engine).launch()
                     page=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=2,has_touch=True)
+                    page.on("pageerror",lambda e:print("pageerror",str(e),flush=True))
+                    page.on("console",lambda msg:print("console",msg.type,msg.text,flush=True) if msg.type=="error" else None)
+                    page.on("response",lambda res:print("response",res.status,res.url.split("/playback/")[0],flush=True))
                     page.goto("http://127.0.0.1:"+str(s.server_port)+"/#/watch/"+ASSET)
-                    page.wait_for_function("document.querySelector('#player').readyState >= 1",timeout=45000)
+                    try:page.wait_for_function("document.querySelector('#player').readyState >= 1",timeout=18000)
+                    except Exception:
+                        print("watch diagnostics",page.evaluate("""()=>{let p=document.querySelector('#player');return {hash:location.hash,global:document.querySelector('#global-status').textContent,watch:document.querySelector('#playback-state').textContent,src:!!p.getAttribute('src'),ready:p.readyState,network:p.networkState,error:p.error?.message,codec:p.canPlayType('video/webm')}}"""),"issued",s.issued,"ranges",s.ranges,flush=True)
+                        raise
                     self.assertGreaterEqual(s.issued,2,"failed initial delivery must renew locator")
                     page.evaluate("async()=>{let p=document.querySelector('#player');p.muted=true;await p.play()}")
                     page.wait_for_function("document.querySelector('#player').currentTime>0.5",timeout=20000)

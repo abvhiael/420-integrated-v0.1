@@ -22,6 +22,7 @@
   "limits": {
     "connections": 24,
     "requestSeconds": 12,
-    "drainSeconds": 15
+    "drainSeconds": 15,
+    "suspensionFile": "/run/doobtube/suspension.json"
   }
 }

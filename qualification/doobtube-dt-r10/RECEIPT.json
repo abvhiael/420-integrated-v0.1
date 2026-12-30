@@ -1,0 +1,37 @@
+{
+  "schema": "doobtube-dt-r10-evidence-v1",
+  "status": "INITIAL_TARGETED_PASS_NOT_ACCEPTED",
+  "source": "656c089a7ebf956d70766161885a6c937e6b5c67",
+  "run": 52678975878,
+  "archives": [
+    {
+      "name": "dt-r10-application.zip",
+      "git_blob": "3084f42d27b934c999b059d2bc168c8f7ba27d88",
+      "sha256": "cac0d7224925ea6af9b6315c7d91093cc8a933753c6e30ce42ff5752205cf1da",
+      "artifact_id": 18211615252,
+      "job_id": 163028171845,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r10-media-publication.zip",
+      "git_blob": "6d4ed598f1ec0227ac303356757ba885004afef1",
+      "sha256": "bf9282f3a0f1c4ad817691820e11d82556eaf1477be77c0d19d23cc92016636d",
+      "artifact_id": 18211400649,
+      "job_id": 163028172337,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "retained": [
+    "provider-backed DT10Publication fixture",
+    "3 Python native relay tests",
+    "2 Node client tests",
+    "authenticated gateway range route"
+  ],
+  "remaining": [
+    "public discovery and publication reconciliation",
+    "actual browser seeking and recovery, throttled/mobile behavior",
+    "owner capability review and final integration"
+  ]
+}

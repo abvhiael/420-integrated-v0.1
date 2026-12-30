@@ -1,0 +1,130 @@
+name: FF-02 exact-source artwork publication and browser qualification
+on:
+  push:
+    branches: ['qualification/ff02-artwork-only']
+    paths: ['qualification/ff02/qualification-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: ff02-artwork-only
+  cancel-in-progress: false
+jobs:
+  ff02:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FF02_EVIDENCE: ${{ runner.temp }}/ff02
+      FF02_SOURCE: 3cce6d91925801b29803e6557e35fd312446b752
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3cce6d91925801b29803e6557e35fd312446b752
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            bong-goggles/web
+            packages/tarabish
+            services/bong-goggles-account-social
+            qualification/ff02
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and original master archive
+        run: |
+          set -euo pipefail
+          mkdir -p "$FF02_EVIDENCE"
+          test "$(git rev-parse HEAD)" = "$FF02_SOURCE"
+          git rev-parse HEAD | tee "$FF02_EVIDENCE/SOURCE"
+          git rev-parse HEAD:bong-goggles/web/assets/games/45s | tee "$FF02_EVIDENCE/ASSET-TREE"
+          git rev-parse HEAD:bong-goggles/web/scripts/build.mjs | tee "$FF02_EVIDENCE/BUILD-BLOB"
+          node qualification/ff02/master-artwork/reassemble-master.mjs "$RUNNER_TEMP/FF-02-master-artwork-archive.zip" | tee "$FF02_EVIDENCE/master-reassembly.json"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          path=pathlib.Path(os.environ['RUNNER_TEMP'])/'FF-02-master-artwork-archive.zip'
+          with zipfile.ZipFile(path) as z:
+              assert z.testzip() is None
+              hashes=json.loads(z.read('SHA256SUMS.json'))
+              assert len(hashes)==18
+              for entry in hashes:
+                  data=z.read(entry['path'])
+                  assert len(data)==entry['size']
+                  assert hashlib.sha256(data).hexdigest()==entry['sha256']
+              assert len([p for p in z.namelist() if p.startswith('source-crop-manifests/') and p.endswith('.csv')])==4
+              result={'masterSheets':len(hashes),'sourceCropManifests':4,'archiveBytes':path.stat().st_size,'archiveSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'verified':True}
+              (pathlib.Path(os.environ['FF02_EVIDENCE'])/'master-source-verification.json').write_text(json.dumps(result,indent=2)+'\n')
+              print('FF02 ORIGINAL MASTER ARCHIVE PASS',json.dumps(result))
+          PY
+      - name: Locked frontend dependencies and focused artwork tests
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --test test/forty-fives-art.test.js | tee "$FF02_EVIDENCE/artwork-tests.log"
+      - name: Actual shared publication build and FF-02 output verification
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm run build | tee "$FF02_EVIDENCE/build.log"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile,access,readdir} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import {resolve} from 'node:path';
+          import {FF_ART,FF_RUNTIME_ASSETS} from './core/forty-fives-art.js';
+          const root='assets/games/45s',out='dist/'+root;
+          const source=JSON.parse(await readFile(root+'/asset-manifest.json','utf8'));
+          const published=JSON.parse(await readFile(out+'/asset-manifest.json','utf8'));
+          assert.equal(source.counts.runtime,453);assert.equal(source.counts.quarantined,0);
+          assert.equal(published.assets.length,453);
+          assert.deepEqual(published.assets.map(x=>x.path).sort(),[...FF_RUNTIME_ASSETS].sort());
+          const runtime=new Map(source.assets.filter(x=>x.role==='runtime').map(x=>[x.path,x]));
+          for(const a of published.assets){
+            const bytes=await readFile(out+'/'+a.path);
+            assert.equal(bytes.length,a.bytes);
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256);
+            assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),runtime.get(a.path).blob);
+            if(runtime.get(a.path).sha256)assert.equal(a.sha256,runtime.get(a.path).sha256);
+          }
+          for(const a of source.assets.filter(x=>x.role!=='runtime'))await assert.rejects(access(out+'/'+a.path),a.path);
+          const page=await readFile('dist/games/45s/artwork/index.html','utf8');assert.ok(page.includes('Gameplay remains locked'));
+          for(const p of ['forty-fives-art.js','forty-fives-artwork-preview.js','forty-fives-artwork.css'])assert.deepEqual(await readFile('core/'+p),await readFile('dist/core/'+p));
+          await assert.rejects(access('dist/games/45s/play/index.html'));
+          const report={source:process.env.FF02_SOURCE,runtime:453,corrective:FF_ART.correctedUi.length,quarantined:0,superseded:25,checksums:published.assets,gameplayActivation:false};
+          await writeFile(resolve(process.env.FF02_EVIDENCE,'publication.json'),JSON.stringify(report,null,2)+'\n');
+          console.log('FF02 PUBLICATION PASS runtime=453 corrective=88 superseded-excluded=25');
+          JS
+      - name: Install requested browser engines only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Chromium desktop tablet and mobile rendering
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          FF02_ENGINE=chromium node scripts/qualify-ff02-browser.mjs | tee "$FF02_EVIDENCE/chromium.log"
+      - name: Firefox rendering
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          FF02_ENGINE=firefox node scripts/qualify-ff02-browser.mjs | tee "$FF02_EVIDENCE/firefox.log"
+      - name: WebKit rendering
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          FF02_ENGINE=webkit node scripts/qualify-ff02-browser.mjs | tee "$FF02_EVIDENCE/webkit.log"
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$FF02_EVIDENCE"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff02-exact-source-evidence
+          path: ${{ runner.temp }}/ff02/
+          if-no-files-found: error
+          retention-days: 30

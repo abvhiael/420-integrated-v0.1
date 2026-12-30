@@ -1,0 +1,36 @@
+{
+  "milestone": "FF-03",
+  "status": "passed",
+  "source": "42ee591b597882fb0f191f03f95468f363e2c11f",
+  "workflowRun": 52832501507,
+  "tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "simulation": {
+    "checks": 403933,
+    "games": 456,
+    "actions": 75239,
+    "tricks": 12143,
+    "robs": 1054,
+    "declines": 231,
+    "early": 68,
+    "rotations": 2007,
+    "bonus": 666,
+    "noBonus": 2,
+    "vectors": 38
+  },
+  "explicitTraces": 7,
+  "explicitCommands": 1163,
+  "sourceSha256": {
+    "packages/forty-fives/README.md": "992ca44f28d85b36f6aac9bf04570b61bfbf215ff342b44ef4679601a97343f5",
+    "packages/forty-fives/engine.mjs": "e51d1777227839ec4a4a146acc40c8e4159a4bb32201172414b4d3ceb1e60be6",
+    "packages/forty-fives/engine.test.mjs": "469ded7112f756163dde4155cafd8ef9cd55b752dbd23c8e7dbc1e9babf5465e",
+    "packages/forty-fives/profile.mjs": "2b8c8433ea3895c5e95ed003988dfb5422e9c5bf549a9d9c60f68acd3f7942ee",
+    "packages/forty-fives/replay-traces.json": "a0ee3602e167d0bfe934b9ad1a52c58d3d851bf18e13fc8f35013bf40d6c0d04",
+    "packages/forty-fives/replay-vectors.json": "90a86981421e798fdfcefc42ec61bd0824796dd526b860a03ef66ae5f610d624",
+    "docs/games/classics/45s/v1/profile.json": "6e74854aaf8159717fc24e60fcc679e7daf56305afcf46be481e01eca154f016",
+    "docs/games/classics/45s/v1/fixtures.json": "f7f4510e26f914209a67bb7ca2cbb34b0a820fa519fb1b121c38ea843a464bf8"
+  },
+  "scope": "Only standalone Forty-Fives engine and frozen FF-01 fixture parity; no dependency installation or unrelated suite; no live deployment."
+}

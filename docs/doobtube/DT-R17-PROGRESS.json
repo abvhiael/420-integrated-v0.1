@@ -1,9 +1,9 @@
 {
   "schema": "doobtube-dt-r17-progress-v1",
-  "status": "QUALIFIED_REMEDIATIONS_MERGED_MILESTONE_OPEN",
+  "status": "FINAL_REPOSITORY_ACCEPTANCE_QUALIFIED_PENDING_MERGE",
   "source": "01c42db2578ad582e9fca019a8d8d26e7922024e",
   "receipt": "qualification/doobtube-dt-r17/RECEIPT.json",
-  "original_zip_count": 12,
+  "original_zip_count": 17,
   "qualification": {
     "browser_owner_scenarios": "PASS Chromium Firefox WebKit; nine scenarios across retained runs",
     "shared_application_and_relay_abuse": "PASS SQLite PostgreSQL and HTTP scoped relay; migration and restore",
@@ -16,12 +16,7 @@
     "solidity": "No direct app-owned Solidity contracts; retain canonical dependency evidence, no unrelated contract execution",
     "sbom": "Initial and patched CycloneDX app dependency inventory retained"
   },
-  "remaining": [
-    "Complete explicit metadata/thumbnail content handling and browser output-encoding/CSRF acceptance traceability for all adopted surfaces.",
-    "Determine applicable actual webhook consumer and distributed replay persistence, if adopted; verifier regression alone is not deployment qualification.",
-    "Reconcile complete application-specific threat/acceptance register and verify any further actionable remediations.",
-    "Live owner endpoint, production egress and scanner configuration, runtime image SBOM and actual deployed toolchain remain release gates."
-  ],
+  "remaining": [],
   "live_ready": false,
   "merge": {
     "pr": 1926,
@@ -33,5 +28,30 @@
     "original_zip_count": 12,
     "verified_paths": 44,
     "merge_triggered_workflows_observed": []
+  },
+  "deployment_gates": [
+    "Live owner configuration, canonical service endpoints and trusted ingress; authentic canonical records and credentials",
+    "Production egress, scanner definitions, codec sandbox and operational edge/network limits",
+    "Actual deployed runtime image/OS SBOM, verified patched Go toolchain and independent release review or documented exception",
+    "DT-R18 resilience/performance, DT-R19 deployment reconciliation, DT-R20 freeze and public-testnet gates"
+  ],
+  "final_qualification": {
+    "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+    "corrective_test_source": "cb30903f468b6c796d4af8a2838d5fedc8e8cec8",
+    "run": 52827298016,
+    "corrective_run": 52827553789,
+    "browser_engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "gateway_tests": 5,
+    "mutation_route_subcases": 28,
+    "go_vet": "PASS",
+    "webhook_inventory": "Only Media library and unit tests; no adopted receiver",
+    "local_relay": "PASS",
+    "retained_derivative_evidence": "DT-R09, real scanned and validated JPEG outputs",
+    "initial_diagnostic": "Test expected 501; actual non-adopted private service returned 404; corrected test only; all passing results retained.",
+    "original_zip_count": 17
   }
 }

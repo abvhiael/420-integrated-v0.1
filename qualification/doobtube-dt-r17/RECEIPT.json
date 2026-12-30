@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r17-evidence-v1",
-  "status": "QUALIFIED_REMEDIATIONS_MERGED_MILESTONE_OPEN",
+  "status": "FINAL_REPOSITORY_ACCEPTANCE_QUALIFIED_PENDING_MERGE",
   "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
   "artifacts": [
     {
@@ -142,6 +142,66 @@
       "result": "PASS: two PostgreSQL checks",
       "path": "qualification/doobtube-dt-r17/dt-r17-18269349205.zip",
       "verification": "Downloaded original independently checked SHA-256, CRC, source and Git blob; archive transfer completed and repository blob/size verified."
+    },
+    {
+      "artifact_id": 18272827107,
+      "name": "dt17-content-firefox",
+      "run_id": 52827298016,
+      "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+      "bytes": 417,
+      "sha256": "25d5f441048c68eb7c4c0b4993c9a76f8677979eb0ed485dc00bfbb6999ec0c6",
+      "git_blob": "bb53b5829f9e8471fb0ae617968ca57c1ca70320",
+      "result": "PASS: Firefox literal metadata and thumbnail non-adoption",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272827107.zip",
+      "verification": "Original ZIP independently downloaded; SHA-256, CRC, source and Git blob matched."
+    },
+    {
+      "artifact_id": 18272293587,
+      "name": "dt17-content-webkit",
+      "run_id": 52827298016,
+      "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+      "bytes": 417,
+      "sha256": "96205578ee3cceb3c9ba58090bcf60594c07fce852709299eff459ec1e946891",
+      "git_blob": "aad2828fe83d459c06b4b40e9c4c2962a06dae89",
+      "result": "PASS: WebKit literal metadata and thumbnail non-adoption",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272293587.zip",
+      "verification": "Original ZIP independently downloaded; SHA-256, CRC, source and Git blob matched."
+    },
+    {
+      "artifact_id": 18271583623,
+      "name": "dt17-closeout-gateway",
+      "run_id": 52827298016,
+      "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+      "bytes": 1859,
+      "sha256": "e67f81d25d6d8311a0fd6b7aa886faffcc7591528b075ffb5429faaafe429903",
+      "git_blob": "b207d2ab6a8137ed0faf9bc6bc6c248d70c70c8a",
+      "result": "PASS five gateway tests including 28 mutation-route subcases, Go vet and webhook inventory; initial relay status expectation mismatch corrected separately",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271583623.zip",
+      "verification": "Original ZIP independently downloaded; SHA-256, CRC, source and Git blob matched."
+    },
+    {
+      "artifact_id": 18271343342,
+      "name": "dt17-content-chromium",
+      "run_id": 52827298016,
+      "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+      "bytes": 417,
+      "sha256": "8c05d95a26821336e2a3194e34a95ae0a132455a9d605a384d34663880ae7377",
+      "git_blob": "bc3fb084d58ad86d6a010f1873eb434bb136383c",
+      "result": "PASS: Chromium literal metadata and thumbnail non-adoption",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271343342.zip",
+      "verification": "Original ZIP independently downloaded; SHA-256, CRC, source and Git blob matched."
+    },
+    {
+      "artifact_id": 18273465581,
+      "name": "dt17-closeout-relay-corrective",
+      "run_id": 52827553789,
+      "source": "cb30903f468b6c796d4af8a2838d5fedc8e8cec8",
+      "bytes": 401,
+      "sha256": "3bbda789724537a519ad1fd4a11c40ec38423457e8e3694c7d6187a6b5fb3186",
+      "git_blob": "4d9f6fb42363de0473b7395567b529145723073a",
+      "result": "PASS: local relay non-adoption without owner calls",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18273465581.zip",
+      "verification": "Original ZIP independently downloaded; SHA-256, CRC, source and Git blob matched."
     }
   ],
   "analysis": {
@@ -191,5 +251,24 @@
     "original_zip_count": 12,
     "verified_paths": 44,
     "merge_triggered_workflows_observed": []
+  },
+  "final_qualification": {
+    "source": "0da695f345d2a562d7a96133fb5b8bc25306b049",
+    "corrective_test_source": "cb30903f468b6c796d4af8a2838d5fedc8e8cec8",
+    "run": 52827298016,
+    "corrective_run": 52827553789,
+    "browser_engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "gateway_tests": 5,
+    "mutation_route_subcases": 28,
+    "go_vet": "PASS",
+    "webhook_inventory": "Only Media library and unit tests; no adopted receiver",
+    "local_relay": "PASS",
+    "retained_derivative_evidence": "DT-R09, real scanned and validated JPEG outputs",
+    "initial_diagnostic": "Test expected 501; actual non-adopted private service returned 404; corrected test only; all passing results retained.",
+    "original_zip_count": 17
   }
 }

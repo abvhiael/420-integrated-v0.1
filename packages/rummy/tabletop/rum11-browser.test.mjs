@@ -21,7 +21,7 @@ const server=createServer(async(req,res)=>{try{
  res.writeHead(200,{'Content-Type':({'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'})[ext]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(b);
  }catch{res.writeHead(404);res.end('Not found')}});
 if(!live)await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=live??('http://127.0.0.1:'+server.address().port);
-const browser=await chromium.launch({headless:true});const results=[],errors=[],outside=[];
+const browser=await chromium.launch({headless:true});const results=[],errors=[],outside=[],analytics=[];
 const b=(p,name)=>p.getByRole('button',{name,exact:true});
 const click=async(p,name)=>b(p,name).click();
 const latest=async p=>p.evaluate(()=>[0,1].map(i=>{try{return JSON.parse(JSON.parse(localStorage.getItem('bonggoggles.rummy.local.v1:'+i)).payload)}catch{return null}}).filter(Boolean).sort((a,b)=>b.generation-a.generation)[0]);
@@ -42,14 +42,16 @@ async function playAction(p,a){
 }
 try{
  for(const [device,n,w,h,variant] of [['desktop',2,1280,800,'classic'],['tablet',3,820,1100,'joker'],['mobile',4,390,844,'classic']]){
+  if(process.env.RUM11_DEVICE&&process.env.RUM11_DEVICE!==device)continue;
   const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:device!=='desktop'});
-  await ctx.route('**/*',r=>{if(!r.request().url().startsWith(origin+'/')){outside.push(r.request().url());return r.abort()}return r.continue()});
+  await ctx.route('**/*',r=>{if(!r.request().url().startsWith(origin+'/')){const u=new URL(r.request().url());if(live&&u.origin==='https://static.cloudflareinsights.com'&&u.pathname==='/beacon.min.js'){analytics.push(u.origin+u.pathname);return r.abort()}outside.push(r.request().url());return r.abort()}return r.continue()});
   const attach=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});};
   let p=await ctx.newPage();attach(p);await p.goto(origin+'/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();
   await click(p,'Single player');await p.getByLabel('Players',{exact:true}).selectOption(String(n));await p.getByLabel('Variant',{exact:true}).selectOption(variant);await p.getByLabel('Match length',{exact:true}).selectOption('1');
   for(let i=2;i<=n;i++)await p.getByLabel('Seat '+i+' controller',{exact:true}).selectOption(['easy','medium','hard'][i-2]);
   await click(p,'Choose avatar for seat 1');let dialog=p.getByRole('dialog');
   assert.equal(await dialog.locator('.avatars .swatch').count(),25);assert.equal(await dialog.locator('.backs .swatch').count(),6);assert.equal(await dialog.locator('.tables .swatch').count(),4);
+  if(device==='desktop'){for(const name of [...Array.from({length:25},(_,i)=>'Avatar '+(i+1)),...Array.from({length:6},(_,i)=>'Back '+(i+1)),'Green','Red','Brown','Orange']){await b(dialog,name).click();assert.equal(await b(dialog,name).getAttribute('aria-pressed'),'true')}}
   await b(dialog,'Avatar 25').click();await b(dialog,'Back 6').click();await b(dialog,'Orange').click();await b(dialog,'Close').click();
   await click(p,'Options');await p.getByLabel('Computer pacing',{exact:true}).selectOption('250');await b(p.getByRole('dialog'),'Close').click();
   await click(p,'Rules');assert.match(await p.getByRole('dialog').textContent(),/rummy/i);assert.ok(await b(p,'Print rules').isVisible());await b(p.getByRole('dialog'),'Close').click();
@@ -69,13 +71,14 @@ try{
    await openHand(p);const a=await selectAction(p);assert.ok(a);await playAction(p,a);
   }
   const final=await latest(p);assert.ok(final.game.transcript.records.length>1);
+  const scoring=await p.evaluate(async()=>{const {LocalTable}=await import('/games/rummy/play/model.mjs');const s=[0,1].map(i=>{try{return JSON.parse(JSON.parse(localStorage.getItem('bonggoggles.rummy.local.v1:'+i)).payload)}catch{return null}}).filter(Boolean).sort((a,b)=>b.generation-a.generation)[0];const t=LocalTable.restore(s.game),v=t.public();return {status:v.status,scores:v.scores,settlement:v.settlement,players:t.players.map(p=>p.level)}});assert.equal(scoring.status,'complete');assert.equal(scoring.scores.length,n);assert.deepEqual(scoring.scores,scoring.settlement.awards);
   await click(p,'History & statistics');assert.equal(await p.locator('.history-record').count(),1);await b(p.getByRole('dialog'),'Close').click();
   await p.reload();await click(p,'Resume saved game');assert.ok(await p.getByRole('heading',{name:'Match complete'}).isVisible());
   const completed=await latest(p);assert.equal(completed.game.transcript.records.length,final.game.transcript.records.length);
   const lock=await ctx.newPage();attach(lock);await lock.goto(origin+'/games/rummy/online/');assert.match(await lock.getByRole('status').textContent(),/multiplayer is deferred/);assert.equal(await lock.locator('script').count(),0);
-  results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true});await ctx.close();
+  results.push({device,players:n,viewport:[w,h],variant,commands:final.game.transcript.records.length,resume:true,complete:true,rules:true,options:{avatars:25,backs:6,tables:4},multiplayerLocked:true,scoring});await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- await writeFile(resolve(evidence,'candidate-browser.json'),JSON.stringify({scope:live?'canonical production origin':'isolated loopback candidate',artCount:candidate.art.length,results,errors,outside,files:candidate.files},null,2)+'\n');
+ await writeFile(resolve(evidence,process.env.RUM11_DEVICE?'live-browser-'+process.env.RUM11_DEVICE+'.json':'candidate-browser.json'),JSON.stringify({scope:live?'canonical production origin':'isolated loopback candidate',artCount:candidate.art.length,results,errors,outside,analytics,files:candidate.files},null,2)+'\n');
  console.log('RUM11 WALLET-FREE MATCHES PASS');
 }finally{await browser.close();if(!live)await new Promise(r=>server.close(r))}

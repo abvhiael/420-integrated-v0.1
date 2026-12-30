@@ -32,8 +32,33 @@ if(mode==='prepare'){
  const {c}=await project(),p=await json(resolve(evidence,'pages-before.json'));assert.equal(c.id,p.id,'Canonical deployment changed; do not overwrite');
  for(const [path,h] of Object.entries(p.witnesses))assert.equal(sha(await bytes(origin,path)),h,path+' changed');
 }else if(mode==='live'){
- const {c}=await project(),prior=await json(resolve(evidence,'pages-before.json')),pkg=await json(resolve(evidence,'PACKAGE.json'));assert.notEqual(c.id,prior.id);assert.equal(c.deployment_trigger.metadata.commit_hash,process.env.GITHUB_SHA);
- const deployment=new URL(c.url).origin,results=[];
- for(const f of pkg.files){for(const endpoint of [origin,deployment]){let b=await bytes(endpoint,f.path);if(f.path.endsWith('.html')&&sha(b)!==f.sha256)b=Buffer.from(b.toString('utf8').replace(/<script\s+defer\s+src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>/g,''));assert.equal(sha(b),f.sha256,f.path+' live byte identity')}results.push(f)}
- await save('LIVE-HTTP.json',{origin,deployment,id:c.id,source:process.env.GITHUB_SHA,files:results,artCount:pkg.artCount,productionMultiplayer:false});
+ const {c}=await project(),prior=await json(resolve(evidence,'pages-before.json')),pkg=await json(resolve(evidence,'PACKAGE.json'));assert.notEqual(c.id,prior.id);assert.equal(c.deployment_trigger.metadata.commit_hash,pkg.source);
+ const deployment=new URL(c.url).origin,results=[],failures=[];
+ const sharp=(await import('sharp')).default;
+ const pixels=async b=>{const {data,info}=await sharp(b,{failOn:'warning',limitInputPixels:4096*4096}).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});return {sha256:sha(data),width:info.width,height:info.height,channels:info.channels}};
+ async function readLive(endpoint,f){
+  const expected=await readFile(resolve(out,f.path));assert.equal(sha(expected),f.sha256,'retained package identity '+f.path);
+  const png=f.path.endsWith('.png');const attempts=[];
+  for(const suffix of ['', '?rum11-readback='+pkg.source]){
+   const response=await fetch(endpoint+'/'+f.path+suffix,{cache:'no-store',headers:{Accept:png?'image/png':'*/*','Accept-Encoding':'identity'},signal:AbortSignal.timeout(30000)});
+   assert.equal(response.status,200,f.path);assert.equal(new URL(response.url).origin,endpoint);
+   let data=Buffer.from(await response.arrayBuffer());const rawHash=sha(data),type=response.headers.get('content-type')||'';
+   if(png)assert.match(type,/^image\/png(?:;|$)/,f.path+' PNG content type');
+   if(f.path.endsWith('.html')&&rawHash!==f.sha256)data=Buffer.from(data.toString('utf8').replace(/<script\s+defer\s+src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>/g,''));
+   const entry={endpoint,suffix,rawHash,normalizedHash:sha(data),type,cache:response.headers.get('cf-cache-status'),bytes:data.length};attempts.push(entry);
+   if(sha(data)===f.sha256)return {mode:suffix?'cache-busted-exact':'exact',attempts};
+   if(png){try{const a=await pixels(expected),b=await pixels(data);entry.expectedPixels=a;entry.livePixels=b;if(JSON.stringify(a)===JSON.stringify(b))return {mode:'identical-decoded-rgba',attempts};}catch(e){entry.decodeError=String(e.message)}}
+  }
+  throw Error(JSON.stringify({path:f.path,endpoint,expected:f.sha256,attempts}));
+ }
+ // Check the entire affected inventory; never stop at the first mismatch.
+ for(let i=0;i<pkg.files.length;i+=8)await Promise.all(pkg.files.slice(i,i+8).map(async f=>{
+   try{const endpoints=[];for(const endpoint of [deployment,origin])endpoints.push(await readLive(endpoint,f));results.push({...f,endpoints})}
+   catch(e){failures.push({path:f.path,error:String(e.message)})}
+ }));
+ results.sort((a,b)=>a.path.localeCompare(b.path));
+ await save('LIVE-HTTP.json',{origin,deployment,id:c.id,source:pkg.source,verificationSource:process.env.GITHUB_SHA,files:results,artCount:pkg.artCount,productionMultiplayer:false,failures});
+ assert.deepEqual(failures,[],'Live files must be byte-identical or provably lossless PNG re-encodings');assert.equal(results.length,pkg.files.length);
+ console.log('RUM11 LIVE READBACK PASS',results.length);
+
 }else throw Error('Invalid mode');

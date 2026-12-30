@@ -1,4 +1,4 @@
-name: RUM-11 wallet-free production publication
+name: RUM-11 outstanding live readback and gameplay only
 on:
   push:
     branches: ['implementation/rum-11-local-release']
@@ -10,9 +10,9 @@ concurrency:
   group: bonggoggles-pages-production
   cancel-in-progress: false
 jobs:
-  publication:
+  verify-live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
     env:
       RUM11_EVIDENCE: ${{ github.workspace }}/rum11-evidence
       GH_TOKEN: ${{ github.token }}
@@ -21,118 +21,138 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
+          sparse-checkout: |
+            packages/rummy
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+            docs/games/classics/rummy/v1
+            qualification/rum11
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Pin approved artwork and affected source
+      - name: Recover original deployed package and independent archive
         run: |
           set -euo pipefail
-          mkdir -p "$RUM11_EVIDENCE"
-          git fetch --depth=1 origin 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb
+          mkdir -p "$RUM11_EVIDENCE" "$RUNNER_TEMP/rum11-original"
+          git fetch --depth=1 origin 538c819a882b6d2840d39591c014ac531687b760
+          git fetch --depth=1 origin 81b676726f29dbeda0ec90386efdace182f6ddc7
           git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
-          test "$(git rev-parse origin/main)" = "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb"
-          test "$(git rev-parse HEAD:bong-goggles/web/assets/games/rummy)" = "$(git rev-parse 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb:bong-goggles/web/assets/games/rummy)"
-          test "$(git rev-parse HEAD:bong-goggles/web/core/rummy-art.json)" = "$(git rev-parse 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb:bong-goggles/web/core/rummy-art.json)"
-          git rev-parse HEAD > "$RUM11_EVIDENCE/SOURCE"
-          git diff --no-renames --name-only 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb HEAD > "$RUM11_EVIDENCE/CHANGED"
-          git ls-tree -r HEAD packages/rummy bong-goggles/web/core/rummy-art.json bong-goggles/web/core/rummy-release.js bong-goggles/web/core/classics.js bong-goggles/web/core/classics-ui.js bong-goggles/web/core/games-ui.js bong-goggles/web/scripts/rummy-local-publish.mjs bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/rummy-online-locked.html bong-goggles/web/test/rummy-release.test.js > "$RUM11_EVIDENCE/SOURCE-BLOBS"
-      - name: Install pinned dependencies for release qualification
+          git diff --name-only 538c819a882b6d2840d39591c014ac531687b760 HEAD | tee "$RUM11_EVIDENCE/CORRECTIVE-PATHS"
+          python3 - <<'PY'
+          import subprocess
+          paths=set(subprocess.check_output(['git','diff','--name-only','538c819a882b6d2840d39591c014ac531687b760','HEAD'],text=True).splitlines())
+          assert paths=={'.github/workflows/rum11-local-release.yml','bong-goggles/web/scripts/rum11-pages.mjs','packages/rummy/tabletop/rum11-browser.test.mjs','qualification/rum11/request.json'},paths
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18205899446/zip" > "$RUNNER_TEMP/rum11-original-evidence.zip"
+          echo '3174b8143930516e76c4e3203b7ca24771342ff4b8777fb352a120367c607afc  '"$RUNNER_TEMP/rum11-original-evidence.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/rum11-original-evidence.zip" -d "$RUNNER_TEMP/rum11-original"
+          (cd "$RUNNER_TEMP/rum11-original"; sha256sum -c SHA256SUMS)
+          git show 81b676726f29dbeda0ec90386efdace182f6ddc7:qualification/538c819a882b6d2840d39591c014ac531687b760/rum11/SHA256SUMS | cmp - "$RUNNER_TEMP/rum11-original/SHA256SUMS"
+          cp "$RUNNER_TEMP/rum11-original/"{PACKAGE.json,previous-runtime.json,pages-before.json,PACKAGE-RECEIPT,package.sha256} "$RUM11_EVIDENCE/"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18205729657/zip" > "$RUNNER_TEMP/rum11-package.zip"
+          echo '8ee688ee2f4a6d9e22110c942551c74710d48709b3a847db4186066f3aa2b262  '"$RUNNER_TEMP/rum11-package.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/rum11-package.zip" -d bong-goggles/web/dist
+          (cd bong-goggles/web/dist; sha256sum -c "$RUM11_EVIDENCE/package.sha256" >/dev/null)
+          printf 'Original package and evidence independently verified; no rebuild or redeploy\n' | tee "$RUM11_EVIDENCE/RETAINED-PACKAGE.log"
+      - name: Install only browser verification dependencies
         working-directory: bong-goggles/web
         run: |
           npm ci --no-audit --no-fund
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Identify canonical Pages and preserve live configuration
-        working-directory: bong-goggles/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node scripts/rum11-pages.mjs prepare
-      - name: Focused Rummy publisher and catalogue checks
-        run: |
-          set -euo pipefail
-          for f in packages/rummy/tabletop/{build-internal,rum11-browser.test,tabletop}.mjs bong-goggles/web/scripts/{rummy-local-publish,rum11-pages,build,qualify-web}.mjs bong-goggles/web/core/{classics,classics-ui,games-ui,rummy-release}.js; do node --check "$f"; done
-          node --test bong-goggles/web/test/rummy-release.test.js 2>&1 | tee "$RUM11_EVIDENCE/publication.tap"
-      - name: Build exact authorized Pages package and verify Rummy output
-        working-directory: bong-goggles/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          npm run build | tee "$RUM11_EVIDENCE/build.log"
-          node scripts/rum11-pages.mjs candidate
-          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUM11_EVIDENCE/package.sha256"
-          python3 -m http.server 18765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/rum11-http.log" 2>&1 &
-          server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/rummy/play/ >/dev/null; then break; fi; sleep 1; done
-          node --input-type=module - <<'JS'
-          import {chromium} from 'playwright';import assert from 'node:assert/strict';
-          const b=await chromium.launch();try{const p=await b.newPage();await p.goto('http://127.0.0.1:18765/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();await p.goto('http://127.0.0.1:18765/games/rummy/online/');assert.match(await p.getByRole('status').textContent(),/multiplayer is deferred/);assert.equal(await p.locator('script').count(),0);console.log('RUM11 production package route and lock PASS')}finally{await b.close()}
-          JS
-      - uses: actions/upload-artifact@v4
-        id: package
-        with:
-          name: rum11-exact-pages-package
-          path: bong-goggles/web/dist/
-          include-hidden-files: true
-          compression-level: 0
-          if-no-files-found: error
-      - name: Publish exact qualified package to canonical Pages
-        working-directory: bong-goggles/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
-          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
-        run: |
-          set -euo pipefail
-          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
-          test "$(git rev-parse origin/main)" = "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb"
-          test "$(git ls-remote origin refs/heads/implementation/rum-11-local-release | cut -f1)" = "$GITHUB_SHA"
-          node scripts/rum11-pages.mjs check-before
-          (cd dist; sha256sum -c "$RUM11_EVIDENCE/package.sha256" >/dev/null)
-          printf '%s\n' "$PACKAGE_ID $PACKAGE_DIGEST" > "$RUM11_EVIDENCE/PACKAGE-RECEIPT"
-          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
-          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
-          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
-          npx --yes wrangler@4 pages deploy dist --project-name=bonggoggles --branch=main --commit-hash="$GITHUB_SHA" --commit-message="RUM-11 owner-approved wallet-free Rummy" 2>&1 | tee "$RUM11_EVIDENCE/deploy.log"
-      - name: Verify canonical and immutable deployment identities
+      - name: Verify entire deployed inventory with strict PNG pixel readback on encoding differences
+        id: live
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/rum11-pages.mjs live
-      - name: Live desktop tablet and mobile matches and actual catalogue
+      - name: Desktop actual completed match and all customization selections
+        if: always() && !cancelled() && steps.live.outcome != 'skipped'
         run: |
           set -euo pipefail
-          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/live-browser.log"
-          cd bong-goggles/web
+          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=desktop node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/desktop.log"
+      - name: Tablet actual completed match
+        if: always() && !cancelled() && steps.live.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=tablet node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/tablet.log"
+      - name: Mobile actual completed match
+        if: always() && !cancelled() && steps.live.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org RUM11_DEVICE=mobile node packages/rummy/tabletop/rum11-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/mobile.log"
+      - name: Verify actual wallet-free catalogue Play link
+        if: always() && !cancelled() && steps.live.outcome != 'skipped'
+        working-directory: bong-goggles/web
+        run: |
           node --input-type=module - <<'JS'
           import {chromium} from 'playwright';import assert from 'node:assert/strict';import {writeFile} from 'node:fs/promises';
           const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:1440,height:900}});await p.goto('https://bonggoggles.420integrated.org/games');const link=p.getByRole('link',{name:'Play local Rummy (no account or wallet)',exact:true});await link.waitFor({timeout:60000});assert.equal(await link.getAttribute('href'),'/games/rummy/play/');await link.click();await p.waitForURL('**/games/rummy/play/');await p.getByRole('heading',{name:'New game'}).waitFor();await writeFile(process.env.RUM11_EVIDENCE+'/LIVE-CATALOGUE.json',JSON.stringify({status:'PASS',route:'/games/rummy/play/',walletFree:true},null,2)+'\n')}finally{await b.close()}
           JS
-      - name: Seal receipts (including unsuccessful partial runs)
+      - name: Integration-only source and trigger preflight
         if: always() && !cancelled()
         run: |
           set -euo pipefail
-          mkdir -p "$RUM11_EVIDENCE"; cd "$RUM11_EVIDENCE"
-          printf '%s\n' "$GITHUB_SHA" > SOURCE
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always() && !cancelled()
-        with:
-          name: rum11-production-evidence
-          path: rum11-evidence/
-          if-no-files-found: error
-      - name: Permanently archive exact evidence and independently read back
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          git fetch --depth=1 origin 48acb5bbc4bff82bfd94bbb729854fdc494b2fbb
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          old='48acb5bbc4bff82bfd94bbb729854fdc494b2fbb'
+          source='538c819a882b6d2840d39591c014ac531687b760';head=git('rev-parse','HEAD');base=git('rev-parse','origin/main')
+          drift=git('diff','--no-renames','--name-only',old,base).splitlines()
+          assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/characters/') and p.endswith('.png') for p in drift),drift
+          paths=set(git('diff','--no-renames','--name-only',old,head).splitlines())-{'.github/workflows/rum11-local-release.yml','qualification/rum11/request.json'}
+          assert not paths.intersection(drift)
+          pins={p:git('rev-parse',head+':'+p) for p in sorted(paths)}
+          allowed={'bong-goggles/web/scripts/rum11-pages.mjs','packages/rummy/tabletop/rum11-browser.test.mjs'}
+          for p,h in pins.items():
+            if p not in allowed:assert git('rev-parse',source+':'+p)==h,p
+          def matches(p,v):return re.fullmatch(re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]'),v) is not None
+          def selected(patterns,v):
+            state=False
+            for p in patterns:
+              if matches(p,v):state=not p.startswith('!')
+            return state
+          def active(c,event):
+            c=c or {}
+            if not isinstance(c,dict):return True
+            if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+            if 'branches' in c and not selected(c['branches'],'main'):return False
+            if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+            if event=='push' and 'tags' in c and 'branches' not in c:return False
+            if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+            if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+            return True
+          fired=[];scanned=0
+          for p in git('ls-tree','-r','--name-only',base,'.github/workflows').splitlines():
+            if not p.endswith(('.yml','.yaml')):continue
+            scanned+=1;d=yaml.load(git('show',base+':'+p),Loader=yaml.BaseLoader)
+            if not isinstance(d,dict):continue
+            events=d.get('on',{})
+            if isinstance(events,str):events={events:{}}
+            if isinstance(events,list):events={e:{} for e in events}
+            if not isinstance(events,dict):continue
+            for e in ('push','pull_request','pull_request_target'):
+              if e in events and active(events[e],e):fired.append({'workflow':p,'event':e})
+          targets=[x for x in fired if x['event']=='pull_request_target']
+          report={'base':base,'deployedSource':source,'verificationSource':head,'pins':pins,'unrelatedPoseDrift':drift,'workflowsScanned':scanned,'prospectiveTriggersWithoutSkipCI':fired,'pullRequestTargetTriggers':targets}
+          pathlib.Path(os.environ['RUM11_EVIDENCE'],'INTEGRATION-PREFLIGHT.json').write_text(json.dumps(report,indent=2)+'\n')
+          assert not targets,targets
+          PY
+      - name: Seal and archive actual evidence
         if: always() && !cancelled()
         run: |
           set -euo pipefail
+          mkdir -p "$RUM11_EVIDENCE"
+          printf '%s\n' "$GITHUB_SHA" > "$RUM11_EVIDENCE/SOURCE"
+          cp .github/workflows/rum11-local-release.yml "$RUM11_EVIDENCE/qualification-workflow.yml"
+          (cd "$RUM11_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
           git fetch --depth=1 origin refs/heads/qualification-evidence
-          parent="$(git rev-parse FETCH_HEAD)"
-          prefix="qualification/$GITHUB_SHA/rum11"
+          parent="$(git rev-parse FETCH_HEAD)"; prefix="qualification/$GITHUB_SHA/rum11"
           export GIT_INDEX_FILE="$RUNNER_TEMP/rum11-index"
           git read-tree "$parent"
           while IFS= read -r -d '' f; do
@@ -141,12 +161,16 @@ jobs:
           done < <(find "$RUM11_EVIDENCE" -type f -print0)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          commit="$(printf 'RUM-11: permanent publication evidence [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
+          commit="$(printf 'RUM-11: corrective live evidence [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
           git push origin "$commit:refs/heads/qualification-evidence"
           git fetch --depth=1 origin refs/heads/qualification-evidence
           test "$(git rev-parse FETCH_HEAD)" = "$commit"
           git show "$commit:$prefix/SHA256SUMS" > "$RUNNER_TEMP/readback"
-          while read -r h name; do
-            test "$(git show "$commit:$prefix/${name#./}" | sha256sum | cut -d' ' -f1)" = "$h"
-          done < "$RUNNER_TEMP/readback"
-          echo "RUM11 independent evidence readback PASS $commit" | tee -a "$GITHUB_STEP_SUMMARY"
+          while read -r h name; do test "$(git show "$commit:$prefix/${name#./}" | sha256sum | cut -d' ' -f1)" = "$h"; done < "$RUNNER_TEMP/readback"
+          echo "RUM11 corrective evidence independent readback PASS $commit"
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: rum11-corrective-live-evidence
+          path: rum11-evidence/
+          if-no-files-found: error

@@ -1,6 +1,5 @@
 {
-  "candidate": "816a6a59df6e2184c646a9d78395c30b03f3dc00",
-  "scope": "Outstanding authenticated browser matrix against reconciled main, prior local and worker receipts unchanged, prospective CI trigger preflight",
-  "priorArchive": "73b6d95251c267ef805fe60b1656980cb037449c",
+  "candidate": "ce577af975d0beea7349a40cb522d1fe022d3a55",
+  "scope": "Authenticated browser settlement and configuration correction; exact-scope preflight; reuse previously verified local/worker evidence",
   "production": false
 }

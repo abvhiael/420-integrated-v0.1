@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r16-qualification-evidence-v1",
-  "status": "QUALIFIED_PENDING_INTEGRATION",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "milestone": "DT-R16",
   "source": "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7",
   "artifacts": [
@@ -186,7 +186,7 @@
     }
   ],
   "initial_workflow_validation_failure": 52804870014,
-  "remaining": "PR integration, merge verification, formal closure",
+  "remaining": null,
   "current_run": null,
   "limitations": [
     "Owner API/browser scenarios use controlled fixtures; earlier actual owner qualifications are retained.",
@@ -222,5 +222,14 @@
       "rendered_per_page": 24,
       "elapsed_seconds": 0.552
     }
-  }
+  },
+  "merge": "96d02232c5ee3be4a94a657e06773955b9db9b88",
+  "integration_candidate": "9b60327c2a1cac3312da58786e05f6c95467e15a",
+  "merge_receipt": "qualification/doobtube-dt-r16-merge-receipt.json",
+  "next": "DT-R17",
+  "ci_setup_failures_without_zip": [
+    52804870014,
+    52810759711,
+    52810993591
+  ]
 }

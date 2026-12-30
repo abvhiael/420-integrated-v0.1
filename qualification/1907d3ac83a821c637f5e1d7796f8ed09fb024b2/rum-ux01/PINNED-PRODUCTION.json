@@ -1,0 +1,9 @@
+{
+  "deployment": {
+    "id": "6c635c36-0925-40fb-b803-e6d1e29cc270",
+    "url": "https://6c635c36.bonggoggles.pages.dev",
+    "source": "574e44015b50eba9cd6ec348c5aed1a1f42ceacd"
+  },
+  "base": "c5d8ea8f9fa3997fa953772d3986602806be58da",
+  "allowedDrift": []
+}

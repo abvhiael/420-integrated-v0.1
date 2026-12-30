@@ -1,0 +1,1017 @@
+{
+  "status": "PASS",
+  "origin": "https://bonggoggles.420integrated.org",
+  "reports": [
+    {
+      "device": "desktop",
+      "viewport": [
+        1280,
+        800
+      ],
+      "decoded": 54,
+      "fronts": [
+        {
+          "id": "clubs-a",
+          "url": "/assets/games/rummy/card-clubs-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-2",
+          "url": "/assets/games/rummy/card-clubs-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-3",
+          "url": "/assets/games/rummy/card-clubs-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-4",
+          "url": "/assets/games/rummy/card-clubs-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-5",
+          "url": "/assets/games/rummy/card-clubs-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-6",
+          "url": "/assets/games/rummy/card-clubs-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-7",
+          "url": "/assets/games/rummy/card-clubs-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-8",
+          "url": "/assets/games/rummy/card-clubs-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-9",
+          "url": "/assets/games/rummy/card-clubs-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-10",
+          "url": "/assets/games/rummy/card-clubs-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-j",
+          "url": "/assets/games/rummy/card-clubs-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-q",
+          "url": "/assets/games/rummy/card-clubs-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-k",
+          "url": "/assets/games/rummy/card-clubs-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-a",
+          "url": "/assets/games/rummy/card-diamonds-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-2",
+          "url": "/assets/games/rummy/card-diamonds-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-3",
+          "url": "/assets/games/rummy/card-diamonds-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-4",
+          "url": "/assets/games/rummy/card-diamonds-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-5",
+          "url": "/assets/games/rummy/card-diamonds-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-6",
+          "url": "/assets/games/rummy/card-diamonds-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-7",
+          "url": "/assets/games/rummy/card-diamonds-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-8",
+          "url": "/assets/games/rummy/card-diamonds-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-9",
+          "url": "/assets/games/rummy/card-diamonds-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-10",
+          "url": "/assets/games/rummy/card-diamonds-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-j",
+          "url": "/assets/games/rummy/card-diamonds-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-q",
+          "url": "/assets/games/rummy/card-diamonds-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-k",
+          "url": "/assets/games/rummy/card-diamonds-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-a",
+          "url": "/assets/games/rummy/card-hearts-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-2",
+          "url": "/assets/games/rummy/card-hearts-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-3",
+          "url": "/assets/games/rummy/card-hearts-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-4",
+          "url": "/assets/games/rummy/card-hearts-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-5",
+          "url": "/assets/games/rummy/card-hearts-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-6",
+          "url": "/assets/games/rummy/card-hearts-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-7",
+          "url": "/assets/games/rummy/card-hearts-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-8",
+          "url": "/assets/games/rummy/card-hearts-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-9",
+          "url": "/assets/games/rummy/card-hearts-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-10",
+          "url": "/assets/games/rummy/card-hearts-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-j",
+          "url": "/assets/games/rummy/card-hearts-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-q",
+          "url": "/assets/games/rummy/card-hearts-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-k",
+          "url": "/assets/games/rummy/card-hearts-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-a",
+          "url": "/assets/games/rummy/card-spades-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-2",
+          "url": "/assets/games/rummy/card-spades-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-3",
+          "url": "/assets/games/rummy/card-spades-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-4",
+          "url": "/assets/games/rummy/card-spades-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-5",
+          "url": "/assets/games/rummy/card-spades-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-6",
+          "url": "/assets/games/rummy/card-spades-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-7",
+          "url": "/assets/games/rummy/card-spades-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-8",
+          "url": "/assets/games/rummy/card-spades-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-9",
+          "url": "/assets/games/rummy/card-spades-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-10",
+          "url": "/assets/games/rummy/card-spades-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-j",
+          "url": "/assets/games/rummy/card-spades-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-q",
+          "url": "/assets/games/rummy/card-spades-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-k",
+          "url": "/assets/games/rummy/card-spades-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-red",
+          "url": "/assets/games/rummy/joker-red.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-black",
+          "url": "/assets/games/rummy/joker-black.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        }
+      ],
+      "navigation": true,
+      "visibleHand": true,
+      "errors": []
+    },
+    {
+      "device": "tablet",
+      "viewport": [
+        820,
+        1100
+      ],
+      "decoded": 54,
+      "fronts": [
+        {
+          "id": "clubs-a",
+          "url": "/assets/games/rummy/card-clubs-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-2",
+          "url": "/assets/games/rummy/card-clubs-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-3",
+          "url": "/assets/games/rummy/card-clubs-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-4",
+          "url": "/assets/games/rummy/card-clubs-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-5",
+          "url": "/assets/games/rummy/card-clubs-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-6",
+          "url": "/assets/games/rummy/card-clubs-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-7",
+          "url": "/assets/games/rummy/card-clubs-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-8",
+          "url": "/assets/games/rummy/card-clubs-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-9",
+          "url": "/assets/games/rummy/card-clubs-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-10",
+          "url": "/assets/games/rummy/card-clubs-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-j",
+          "url": "/assets/games/rummy/card-clubs-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-q",
+          "url": "/assets/games/rummy/card-clubs-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-k",
+          "url": "/assets/games/rummy/card-clubs-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-a",
+          "url": "/assets/games/rummy/card-diamonds-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-2",
+          "url": "/assets/games/rummy/card-diamonds-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-3",
+          "url": "/assets/games/rummy/card-diamonds-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-4",
+          "url": "/assets/games/rummy/card-diamonds-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-5",
+          "url": "/assets/games/rummy/card-diamonds-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-6",
+          "url": "/assets/games/rummy/card-diamonds-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-7",
+          "url": "/assets/games/rummy/card-diamonds-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-8",
+          "url": "/assets/games/rummy/card-diamonds-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-9",
+          "url": "/assets/games/rummy/card-diamonds-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-10",
+          "url": "/assets/games/rummy/card-diamonds-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-j",
+          "url": "/assets/games/rummy/card-diamonds-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-q",
+          "url": "/assets/games/rummy/card-diamonds-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-k",
+          "url": "/assets/games/rummy/card-diamonds-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-a",
+          "url": "/assets/games/rummy/card-hearts-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-2",
+          "url": "/assets/games/rummy/card-hearts-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-3",
+          "url": "/assets/games/rummy/card-hearts-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-4",
+          "url": "/assets/games/rummy/card-hearts-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-5",
+          "url": "/assets/games/rummy/card-hearts-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-6",
+          "url": "/assets/games/rummy/card-hearts-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-7",
+          "url": "/assets/games/rummy/card-hearts-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-8",
+          "url": "/assets/games/rummy/card-hearts-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-9",
+          "url": "/assets/games/rummy/card-hearts-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-10",
+          "url": "/assets/games/rummy/card-hearts-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-j",
+          "url": "/assets/games/rummy/card-hearts-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-q",
+          "url": "/assets/games/rummy/card-hearts-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-k",
+          "url": "/assets/games/rummy/card-hearts-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-a",
+          "url": "/assets/games/rummy/card-spades-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-2",
+          "url": "/assets/games/rummy/card-spades-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-3",
+          "url": "/assets/games/rummy/card-spades-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-4",
+          "url": "/assets/games/rummy/card-spades-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-5",
+          "url": "/assets/games/rummy/card-spades-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-6",
+          "url": "/assets/games/rummy/card-spades-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-7",
+          "url": "/assets/games/rummy/card-spades-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-8",
+          "url": "/assets/games/rummy/card-spades-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-9",
+          "url": "/assets/games/rummy/card-spades-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-10",
+          "url": "/assets/games/rummy/card-spades-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-j",
+          "url": "/assets/games/rummy/card-spades-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-q",
+          "url": "/assets/games/rummy/card-spades-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-k",
+          "url": "/assets/games/rummy/card-spades-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-red",
+          "url": "/assets/games/rummy/joker-red.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-black",
+          "url": "/assets/games/rummy/joker-black.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        }
+      ],
+      "navigation": true,
+      "visibleHand": true,
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "decoded": 54,
+      "fronts": [
+        {
+          "id": "clubs-a",
+          "url": "/assets/games/rummy/card-clubs-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-2",
+          "url": "/assets/games/rummy/card-clubs-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-3",
+          "url": "/assets/games/rummy/card-clubs-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-4",
+          "url": "/assets/games/rummy/card-clubs-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-5",
+          "url": "/assets/games/rummy/card-clubs-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-6",
+          "url": "/assets/games/rummy/card-clubs-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-7",
+          "url": "/assets/games/rummy/card-clubs-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-8",
+          "url": "/assets/games/rummy/card-clubs-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-9",
+          "url": "/assets/games/rummy/card-clubs-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-10",
+          "url": "/assets/games/rummy/card-clubs-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-j",
+          "url": "/assets/games/rummy/card-clubs-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-q",
+          "url": "/assets/games/rummy/card-clubs-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "clubs-k",
+          "url": "/assets/games/rummy/card-clubs-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-a",
+          "url": "/assets/games/rummy/card-diamonds-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-2",
+          "url": "/assets/games/rummy/card-diamonds-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-3",
+          "url": "/assets/games/rummy/card-diamonds-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-4",
+          "url": "/assets/games/rummy/card-diamonds-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-5",
+          "url": "/assets/games/rummy/card-diamonds-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-6",
+          "url": "/assets/games/rummy/card-diamonds-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-7",
+          "url": "/assets/games/rummy/card-diamonds-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-8",
+          "url": "/assets/games/rummy/card-diamonds-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-9",
+          "url": "/assets/games/rummy/card-diamonds-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-10",
+          "url": "/assets/games/rummy/card-diamonds-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-j",
+          "url": "/assets/games/rummy/card-diamonds-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-q",
+          "url": "/assets/games/rummy/card-diamonds-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "diamonds-k",
+          "url": "/assets/games/rummy/card-diamonds-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-a",
+          "url": "/assets/games/rummy/card-hearts-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-2",
+          "url": "/assets/games/rummy/card-hearts-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-3",
+          "url": "/assets/games/rummy/card-hearts-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-4",
+          "url": "/assets/games/rummy/card-hearts-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-5",
+          "url": "/assets/games/rummy/card-hearts-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-6",
+          "url": "/assets/games/rummy/card-hearts-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-7",
+          "url": "/assets/games/rummy/card-hearts-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-8",
+          "url": "/assets/games/rummy/card-hearts-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-9",
+          "url": "/assets/games/rummy/card-hearts-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-10",
+          "url": "/assets/games/rummy/card-hearts-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-j",
+          "url": "/assets/games/rummy/card-hearts-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-q",
+          "url": "/assets/games/rummy/card-hearts-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "hearts-k",
+          "url": "/assets/games/rummy/card-hearts-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-a",
+          "url": "/assets/games/rummy/card-spades-a.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-2",
+          "url": "/assets/games/rummy/card-spades-2.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-3",
+          "url": "/assets/games/rummy/card-spades-3.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-4",
+          "url": "/assets/games/rummy/card-spades-4.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-5",
+          "url": "/assets/games/rummy/card-spades-5.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-6",
+          "url": "/assets/games/rummy/card-spades-6.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-7",
+          "url": "/assets/games/rummy/card-spades-7.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-8",
+          "url": "/assets/games/rummy/card-spades-8.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-9",
+          "url": "/assets/games/rummy/card-spades-9.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-10",
+          "url": "/assets/games/rummy/card-spades-10.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-j",
+          "url": "/assets/games/rummy/card-spades-j.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-q",
+          "url": "/assets/games/rummy/card-spades-q.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "spades-k",
+          "url": "/assets/games/rummy/card-spades-k.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-red",
+          "url": "/assets/games/rummy/joker-red.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        },
+        {
+          "id": "joker-black",
+          "url": "/assets/games/rummy/joker-black.png?v=b07c9c5f0300497649ca8859ff157ab5e646313325e0b2772036ec4041ec7d46",
+          "width": 300,
+          "height": 420
+        }
+      ],
+      "navigation": true,
+      "visibleHand": true,
+      "errors": []
+    }
+  ]
+}

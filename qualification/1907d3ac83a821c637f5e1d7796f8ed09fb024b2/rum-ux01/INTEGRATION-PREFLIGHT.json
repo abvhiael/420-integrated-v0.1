@@ -1,0 +1,12 @@
+{
+  "base": "c5d8ea8f9fa3997fa953772d3986602806be58da",
+  "source": "1907d3ac83a821c637f5e1d7796f8ed09fb024b2",
+  "pins": {
+    "packages/rummy/tabletop/rum-ux01-browser.test.mjs": "75165e162668508d52fdd5a991e6a66a011f9d43",
+    "packages/rummy/tabletop/tabletop.css": "d8dd1c5c9f750be67cacdb8557213e2f155658c4",
+    "packages/rummy/tabletop/tabletop.mjs": "bf182eba8f385e51c3c05f0b3d161fc51abec9aa"
+  },
+  "scanned": 1144,
+  "prospectiveTriggers": [],
+  "pullRequestTargetTriggers": []
+}

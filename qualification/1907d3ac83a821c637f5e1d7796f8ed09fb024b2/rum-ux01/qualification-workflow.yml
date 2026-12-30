@@ -1,0 +1,289 @@
+name: RUM-UX01 retained-package delivery correction and live navigation
+on:
+  push:
+    branches: ['implementation/rum-ux01-card-fronts']
+    paths: ['qualification/rum-ux01/request.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  qualify-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RUM11_EVIDENCE: ${{ github.workspace }}/rum-ux01-evidence
+      GH_TOKEN: ${{ github.token }}
+      PINNED_MAIN: c5d8ea8f9fa3997fa953772d3986602806be58da
+      RETAINED_SOURCE: a776633325c0081792bb3263a0621f7125f42421
+      RETAINED_ARCHIVE: 8e1ff55d35a9ca08fc68b53118c01ad62c93bbc6
+      UX_SOURCE: 574e44015b50eba9cd6ec348c5aed1a1f42ceacd
+      UX_ARCHIVE: 27e7c62e5064869d98a440c75b1da447dd2765a7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            packages/rummy
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            bong-goggles/web/assets/games/rummy
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+            docs/games/classics/rummy/v1
+            qualification/rum-ux01
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin exact changed source and recover verified production package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUM11_EVIDENCE" "$RUNNER_TEMP/rum-ux01"
+          git fetch --depth=1 origin "$PINNED_MAIN" "$RETAINED_SOURCE" "$RETAINED_ARCHIVE"
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main)" = "$PINNED_MAIN"
+          git show "$RETAINED_ARCHIVE:qualification/$RETAINED_SOURCE/rum11/package.sha256" > "$RUNNER_TEMP/rum-ux01/retained.sha256"
+          git show "$RETAINED_ARCHIVE:qualification/$RETAINED_SOURCE/rum11/SHA256SUMS" > "$RUNNER_TEMP/rum-ux01/retained-receipt.sha256"
+          python3 - <<'PY'
+          import os,hashlib,pathlib,subprocess
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'rum-ux01'
+          sums=dict((n.removeprefix('./'),h) for h,n in (s.split(maxsplit=1) for s in (p/'retained-receipt.sha256').read_text().splitlines()))
+          assert hashlib.sha256((p/'retained.sha256').read_bytes()).hexdigest()==sums['package.sha256']
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          base=os.environ['PINNED_MAIN'];prior=os.environ['RETAINED_SOURCE']
+          assert git('rev-parse',base+':bong-goggles/web')==git('rev-parse',prior+':bong-goggles/web')
+          assert git('rev-parse',base+':packages/rummy')==git('rev-parse',prior+':packages/rummy')
+          paths=set(git('diff','--name-only',base,'HEAD').splitlines())
+          assert paths=={'packages/rummy/tabletop/tabletop.mjs','packages/rummy/tabletop/tabletop.css','packages/rummy/tabletop/rum-ux01-browser.test.mjs','.github/workflows/rum-ux01.yml','qualification/rum-ux01/request.json'},paths
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18210197559/zip" > "$RUNNER_TEMP/rum-ux01/package.zip"
+          echo "e97a1974ab52f127f00ab3c79a1a332993cf7bae5d0f7e85a8e54f38cf9a8f49  $RUNNER_TEMP/rum-ux01/package.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/rum-ux01/package.zip" -d bong-goggles/web/dist
+          (cd bong-goggles/web/dist; sha256sum -c "$RUNNER_TEMP/rum-ux01/retained.sha256" >/dev/null)
+      - name: Install only affected browser and image qualification dependencies
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Reconstruct the already-qualified overlay byte-for-byte; retain prior evidence
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$UX_SOURCE" "$UX_ARCHIVE"
+          mkdir -p "$RUM11_EVIDENCE/retained"
+          for p in PACKAGE.json package.sha256 SHA256SUMS OVERLAY.json LOCAL-CARD-BROWSER.json LIVE-HTTP.json BEFORE-CARD-URLS.json; do
+            git show "$UX_ARCHIVE:qualification/$UX_SOURCE/rum-ux01/$p" > "$RUM11_EVIDENCE/retained/$p"
+          done
+          python3 - <<'PY'
+          import json,hashlib,pathlib,os,subprocess
+          e=pathlib.Path(os.environ['RUM11_EVIDENCE']);p=e/'retained'
+          checks={n.removeprefix('./'):h for h,n in (l.split(maxsplit=1) for l in (p/'SHA256SUMS').read_text().splitlines())}
+          for f in p.iterdir():
+            if f.name!='SHA256SUMS':assert hashlib.sha256(f.read_bytes()).hexdigest()==checks[f.name],f.name
+          prior=json.load(open(p/'LOCAL-CARD-BROWSER.json'))
+          assert prior['status']=='PASS' and len(prior['reports'])==3 and all(r['decoded']==54 and r['navigation'] and not r['errors'] for r in prior['reports'])
+          root=pathlib.Path('dist');g=root/'games/rummy';m=g/'local-manifest.json';j=json.loads(m.read_text())
+          for f in j['files']:
+            if f['name'] in {'play/tabletop.mjs','play/tabletop.css'}:
+              dest=g/f['name'];b=(pathlib.Path('../../packages/rummy/tabletop')/dest.name).read_bytes();dest.write_bytes(b);f['bytes']=len(b);f['sha256']=hashlib.sha256(b).hexdigest()
+          m.write_text(json.dumps(j,indent=2,separators=(',',': '))+'\n')
+          expected={n.removeprefix('./'):h for h,n in (line.split(maxsplit=1) for line in (p/'package.sha256').read_text().splitlines())}
+          actual={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in root.rglob('*') if f.is_file()}
+          assert actual==expected,'Retained qualified UX package differs'
+          assert len(expected)==2457
+          for n in ['packages/rummy/tabletop/tabletop.mjs','packages/rummy/tabletop/tabletop.css','packages/rummy/tabletop/rum-ux01-browser.test.mjs']:
+            def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+            assert git('rev-parse','HEAD:'+n)==git('rev-parse',os.environ['UX_SOURCE']+':'+n),n
+          (e/'package.sha256').write_bytes((p/'package.sha256').read_bytes())
+          print('All 2457 package identities and three source pins match retained passing qualification; no local browser or model reruns')
+          PY
+      - name: Diagnose independent immutable and public delivery with exact byte and media-type checks
+        id: probe
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/rum-ux01-check.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile,appendFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const cwd=process.cwd(),e=process.env.RUM11_EVIDENCE,origin='https://bonggoggles.420integrated.org';
+          const {cloudflareCredentials}=await import(pathToFileURL(resolve(cwd,'scripts/hr10-cloudflare-credentials.mjs')));
+          const {token,account}=cloudflareCredentials(),api='https://api.cloudflare.com/client/v4',projectPath='/accounts/'+account+'/pages/projects/bonggoggles';
+          const hash=b=>createHash('sha256').update(b).digest('hex'),json=async p=>JSON.parse(await readFile(p)),save=(n,x)=>writeFile(resolve(e,n),JSON.stringify(x,null,2)+'\n');
+          const pkg=await json(resolve(e,'retained/PACKAGE.json')),art=await json('core/rummy-art.json');
+          const card=/^assets\/games\/rummy\/(?:card-(?:clubs|diamonds|hearts|spades)-[^/]+|joker-(?:red|black))\.png$/;
+          const expected=new Map(pkg.files.map(f=>[f.path,f.sha256]));assert.equal(pkg.files.length,226);assert.equal(pkg.files.filter(f=>card.test(f.path)).length,54);
+          async function cf(path,opts={}){const r=await fetch(api+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/json',...(opts.headers??{})},signal:AbortSignal.timeout(30000)});const j=await r.json();return {ok:r.ok&&j.success,status:r.status,result:j.result}}
+          async function project(){const r=await cf(projectPath);assert(r.ok,'Cannot read Pages project metadata');const p=r.result,c=p.canonical_deployment;assert.equal(p.name,'bonggoggles');assert.equal(p.production_branch,'main');assert(p.domains.includes(new URL(origin).hostname));assert.equal(c.latest_stage.status,'success');const url=new URL(c.url).origin;assert.match(url,/^https:\/\/[a-z0-9-]+\.bonggoggles\.pages\.dev$/);const source=c.deployment_trigger.metadata.commit_hash;assert.match(source,/^[0-9a-f]{40}$/);return {id:c.id,url,source}}
+          async function bytes(url){const r=await fetch(url,{cache:'no-store',headers:{Accept:url.includes('.png')?'image/png':'*/*','Accept-Encoding':'identity'},signal:AbortSignal.timeout(20000)});const raw=Buffer.from(await r.arrayBuffer()),type=r.headers.get('content-type')??'';return {status:r.status,type,raw,url:r.url,cache:r.headers.get('cf-cache-status'),ray:r.headers.get('cf-ray')}}
+          const normalize=(p,b)=>p.endsWith('.html')?Buffer.from(b.toString('utf8').replace(/<script\s+defer\s+src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>/g,'')):b;
+          async function scan(deployment,label){
+            const rows=[];
+            const tasks=pkg.files.flatMap(f=>[deployment.url,origin].flatMap(endpoint=>['',...(card.test(f.path)?['?v='+art.runtimeSha256ListSha256]:[])].map(suffix=>({f,endpoint,suffix}))));
+            for(let i=0;i<tasks.length;i+=8)await Promise.all(tasks.slice(i,i+8).map(async ({f,endpoint,suffix})=>{
+              const row={path:f.path,endpoint,suffix,expected:f.sha256,attempts:[]};
+              for(let n=0;n<2;n++){
+                try{const v=await bytes(endpoint+'/'+f.path+suffix),rawHash=hash(v.raw),normalizedHash=hash(normalize(f.path,v.raw));const pass=v.status===200&&new URL(v.url).origin===endpoint&&(!f.path.endsWith('.png')||/^image\/png(?:;|$)/.test(v.type))&&(rawHash===f.sha256||normalizedHash===f.sha256);row.attempts.push({status:v.status,type:v.type,rawHash,normalizedHash,bytes:v.raw.length,cache:v.cache,ray:v.ray,pass});if(pass){row.pass=true;break}}catch(err){row.attempts.push({error:String(err.message).slice(0,300),pass:false})}
+              }
+              row.pass=!!row.pass;rows.push(row)
+            }));
+            const failures=rows.filter(x=>!x.pass);const report={deployment,origin,files:pkg.files.length,cardFaces:54,comparisons:rows.length,passed:rows.length-failures.length,failures,rows};
+            await save(label+'.json',report);console.log(label+': '+report.passed+'/'+report.comparisons+' exact HTTP checks; '+failures.length+' failures');return report;
+          }
+          function git(...args){return execFileSync('git',args,{encoding:'utf8'}).trim()}
+          async function pin(deployment){
+            execFileSync('git',['fetch','--depth=1','origin',deployment.source],{stdio:'ignore'});
+            const base=process.env.PINNED_MAIN;
+            const allowed=new Set(['bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/classics.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/rummy-release.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/rum11-pages.mjs','bong-goggles/web/scripts/rummy-local-publish.mjs','bong-goggles/web/scripts/rummy-online-locked.html','bong-goggles/web/test/rummy-release.test.js','packages/rummy/tabletop/ai-browser.test.mjs','packages/rummy/tabletop/ai-model.test.mjs','packages/rummy/tabletop/build-internal.mjs','packages/rummy/tabletop/local-browser.test.mjs','packages/rummy/tabletop/local.test.mjs','packages/rummy/tabletop/model.mjs','packages/rummy/tabletop/rum11-browser.test.mjs','packages/rummy/tabletop/tabletop.mjs','packages/rummy/tabletop/tabletop.css','packages/rummy/tabletop/rum-ux01-browser.test.mjs']);
+            const drift=git('diff','--name-only',deployment.source,base,'--','bong-goggles/web','packages').split('\n').filter(Boolean);
+            assert(drift.every(n=>allowed.has(n)||(/^bong-goggles\/web\/assets\/games\/a-buds-life\/characters\/.*\.png$/.test(n))),JSON.stringify(drift));
+            for(const p of ['runtime-config.json','core/tarabish-release.js','core/canasta-release.js']){
+              const expectedHash=hash(await readFile(resolve('dist',p)));
+              for(const endpoint of [deployment.url,origin]){const v=await bytes(endpoint+'/'+p);assert.equal(v.status,200,p);assert.equal(hash(v.raw),expectedHash,p+' unrelated runtime drift')}
+            }
+            return drift;
+          }
+          const mode=process.argv[2];
+          if(mode==='before'){
+            const deployment=await project(),drift=await pin(deployment);
+            await save('PINNED-PRODUCTION.json',{deployment,base:process.env.PINNED_MAIN,allowedDrift:drift});
+            const report=await scan(deployment,'BEFORE-DELIVERY');
+            await appendFile(process.env.GITHUB_OUTPUT,'repair='+String(report.failures.length>0)+'\n');
+          }else if(mode==='guard'){
+            const before=await json(resolve(e,'PINNED-PRODUCTION.json')),current=await project();assert.deepEqual(current,before.deployment,'Canonical deployment changed; refuse overwrite');await pin(current);
+          }else if(mode==='after'){
+            const before=await json(resolve(e,'PINNED-PRODUCTION.json')),deployment=await project(),repair=process.env.REPAIR==='true';
+            if(repair){assert.notEqual(deployment.id,before.deployment.id);assert.equal(deployment.source,process.env.GITHUB_SHA)}else assert.deepEqual(deployment,before.deployment);
+            let report=await scan(deployment,'AFTER-DELIVERY-FIRST');
+            if(report.failures.length&&report.failures.every(x=>x.endpoint===origin)){
+              // Only exact failing public Rummy URLs, never a zone-wide purge.
+              const urls=[...new Set(report.failures.map(x=>origin+'/'+x.path+x.suffix))];const zone=await cf('/zones?name=420integrated.org');
+              const purge={count:urls.length,zoneLookupStatus:zone.status,batches:[]};
+              if(zone.ok&&Array.isArray(zone.result)&&zone.result.length===1&&zone.result[0].name==='420integrated.org'){
+                for(let i=0;i<urls.length;i+=30){const r=await cf('/zones/'+zone.result[0].id+'/purge_cache',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:urls.slice(i,i+30)})});purge.batches.push({status:r.status,success:r.ok,count:Math.min(30,urls.length-i)})}
+              }
+              await save('SCOPED-PURGE.json',purge);
+            }
+            if(report.failures.length){await new Promise(r=>setTimeout(r,15000));report=await scan(deployment,'LIVE-HTTP')}
+            else await save('LIVE-HTTP.json',report);
+            assert.deepEqual(await project(),deployment,'Canonical changed during verification');
+            assert.equal(report.failures.length,0,'Unresolved live asset/source discrepancy');
+          }else throw Error('unknown mode');
+          JS
+          node "$RUNNER_TEMP/rum-ux01-check.mjs" before
+      - name: Refresh retained package without asset upload cache only when delivery fails
+        if: steps.probe.outputs.repair == 'true'
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main:bong-goggles/web)" = "$(git rev-parse "$PINNED_MAIN:bong-goggles/web")"
+          test "$(git rev-parse origin/main:packages/rummy)" = "$(git rev-parse "$PINNED_MAIN:packages/rummy")"
+          test "$(git ls-remote origin refs/heads/implementation/rum-ux01-card-fronts | cut -f1)" = "$GITHUB_SHA"
+          node "$RUNNER_TEMP/rum-ux01-check.mjs" guard
+          (cd dist; sha256sum -c "$RUM11_EVIDENCE/package.sha256" >/dev/null)
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy dist --project-name=bonggoggles --branch=main --skip-caching --commit-hash="$GITHUB_SHA" --commit-message="RUM-UX01 refresh retained assets and catalogue" 2>&1 | tee "$RUM11_EVIDENCE/deploy.log"
+      - name: Confirm exact live delivery of every Rummy asset and catalogue module
+        id: delivery
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REPAIR: ${{ steps.probe.outputs.repair }}
+        run: node "$RUNNER_TEMP/rum-ux01-check.mjs" after
+      - name: Verify actual live card fronts, continuous hand and Return to Games
+        run: |
+          set -euo pipefail
+          RUM11_CANDIDATE="$PWD/bong-goggles/web/dist" RUM11_LIVE_ORIGIN=https://bonggoggles.420integrated.org node packages/rummy/tabletop/rum-ux01-browser.test.mjs 2>&1 | tee "$RUM11_EVIDENCE/live-browser.log"
+      - name: Exact-source integration and CI preflight
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          python3 - <<'PY'
+          import os,json,pathlib,subprocess,re,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          base=os.environ['PINNED_MAIN'];main=git('rev-parse','origin/main');head=git('rev-parse','HEAD')
+          for p in ['bong-goggles/web','packages/rummy','.github/workflows']:assert git('rev-parse',base+':'+p)==git('rev-parse',main+':'+p),p
+          paths=set(git('diff','--name-only',base,head).splitlines())-{'.github/workflows/rum-ux01.yml','qualification/rum-ux01/request.json'}
+          assert len(paths)==3
+          pins={p:git('rev-parse',head+':'+p) for p in sorted(paths)}
+          def matches(pattern,value):
+            return re.fullmatch(re.escape(pattern.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]'),value) is not None
+          def selected(patterns,value):
+            state=False
+            for p in patterns:
+              if matches(p,value):state=not p.startswith('!')
+            return state
+          def active(c,event):
+            c=c or {}
+            if not isinstance(c,dict):return True
+            if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']):return False
+            if 'branches' in c and not selected(c['branches'],'main'):return False
+            if 'branches-ignore' in c and selected(c['branches-ignore'],'main'):return False
+            if event=='push' and 'tags' in c and 'branches' not in c:return False
+            if 'paths' in c and not any(selected(c['paths'],p) for p in paths):return False
+            if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths):return False
+            return True
+          fired=[];scanned=0
+          for f in pathlib.Path('.github/workflows').iterdir():
+            if not f.is_file() or f.suffix not in ('.yml','.yaml') or f.name=='rum-ux01.yml':continue
+            scanned+=1;d=yaml.load(f.read_text(),Loader=yaml.BaseLoader)
+            if not isinstance(d,dict):continue
+            events=d.get('on',{})
+            if isinstance(events,str):events={events:{}}
+            if isinstance(events,list):events={e:{} for e in events}
+            if not isinstance(events,dict):continue
+            for event in ('push','pull_request','pull_request_target'):
+              if event in events and active(events[event],event):fired.append({'workflow':str(f),'event':event})
+          targets=[x for x in fired if x['event']=='pull_request_target']
+          pathlib.Path(os.environ['RUM11_EVIDENCE'],'INTEGRATION-PREFLIGHT.json').write_text(json.dumps({'base':main,'source':head,'pins':pins,'scanned':scanned,'prospectiveTriggers':fired,'pullRequestTargetTriggers':targets},indent=2)+'\n')
+          assert not targets,targets
+          PY
+      - name: Archive qualification and verify independent readback
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUM11_EVIDENCE"
+          printf '%s\n' "$GITHUB_SHA" > "$RUM11_EVIDENCE/SOURCE"
+          git show HEAD:.github/workflows/rum-ux01.yml > "$RUM11_EVIDENCE/qualification-workflow.yml"
+          (cd "$RUM11_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          parent="$(git rev-parse FETCH_HEAD)"; prefix="qualification/$GITHUB_SHA/rum-ux01"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/rum-ux01-index"
+          git read-tree "$parent"
+          while IFS= read -r -d '' f; do
+            name="${f#"$RUM11_EVIDENCE/"}"; blob="$(git hash-object -w "$f")"
+            git update-index --add --cacheinfo "100644,$blob,$prefix/$name"
+          done < <(find "$RUM11_EVIDENCE" -type f -print0)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(printf 'RUM-UX01: card qualification evidence [skip ci] [CF-Pages-Skip]\n' | git commit-tree "$(git write-tree)" -p "$parent")"
+          git push origin "$commit:refs/heads/qualification-evidence"
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          git show "$commit:$prefix/SHA256SUMS" > "$RUNNER_TEMP/readback"
+          while read -r h name; do test "$(git show "$commit:$prefix/${name#./}" | sha256sum | cut -d' ' -f1)" = "$h"; done < "$RUNNER_TEMP/readback"
+          echo "RUM-UX01 independent archive readback PASS $commit"
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: rum-ux01-card-evidence
+          path: rum-ux01-evidence/
+          if-no-files-found: error

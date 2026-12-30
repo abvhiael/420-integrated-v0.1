@@ -1,8 +1,8 @@
 {
-  "candidate": "b095942cbea62678d30f27f1e27c7823c5d8e201",
-  "base": "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb",
-  "scope": "Owner-authorized original Rummy artwork; exact local wallet-free production package; live desktop/tablet/mobile matches; multiplayer locked",
-  "productionLocal": true,
-  "productionMultiplayer": false,
-  "ownerAuthorization": "docs/games/classics/RUM-11-OWNER-AUTHORIZATION.md"
+  "source": "538c819a882b6d2840d39591c014ac531687b760",
+  "priorRun": 52668388485,
+  "scope": "Outstanding canonical readback, live desktop/tablet/mobile and catalogue, exact-source integration preflight only",
+  "packageArtifact": 18205729657,
+  "rebuild": false,
+  "redeploy": false
 }

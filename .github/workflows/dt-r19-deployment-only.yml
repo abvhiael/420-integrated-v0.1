@@ -1,0 +1,106 @@
+name: DT-R19 Cloudflare upload-only configuration verification
+on:
+  push:
+    branches: [dt-r19-deployment-only]
+    paths: [dt-r19-archive.request]
+permissions: {}
+jobs:
+  reconcile-build-settings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify exact Worker and reconcile build settings
+        env:
+          BUILDS_TOKEN: ${{ secrets.DOOBTUBE_CLOUDFLARE_BUILDS_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python - <<'PY'
+          import json,os,re,urllib.request,urllib.error
+          account="62684286fa42d945b61754a5a7a8fe93"
+          token=os.environ.get("BUILDS_TOKEN","")
+          report={"schema":"dt-r19-build-configuration-v1","worker":"doobtube","status":"BLOCKED","patch_attempted":False,"settings_verified":False,"traffic_activated":False}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path,method="GET",body=None):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/"+account+path,method=method,data=None if body is None else json.dumps(body).encode(),headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+              try:
+                  with opener.open(req,timeout=15) as res:
+                      d=json.loads(res.read(2097152))
+                      return res.status,d.get("result") if d.get("success") is True else None
+              except urllib.error.HTTPError as e: return e.code,None
+              except (OSError,ValueError): return 0,None
+          def require(ok,reason):
+              if not ok: raise RuntimeError(reason)
+          def valid_tag(tag): return isinstance(tag,str) and re.fullmatch("[0-9a-f]{32}",tag) is not None
+          def repo_match(g):
+              return isinstance(g,dict) and g.get("provider_account_name","").lower()=="abvhiael" and g.get("repo_name","").lower()=="420-integrated-v0.1" and g.get("provider_type")=="github"
+          def deployment_signature(v):
+              if not isinstance(v,dict) or not isinstance(v.get("deployments"),list): return None
+              return v["deployments"][0].get("versions",[]) if v["deployments"] else []
+          desired={"root_directory":"doobtube/web","build_command":"DOOBTUBE_RELEASE_BUILD=1 npm run build","deploy_command":"npx --yes wrangler@4.42.0 versions upload --config wrangler.jsonc","path_includes":["doobtube/web/*"],"path_excludes":["doobtube/web/test/*","*.md"],"environment_variables":{"NODE_VERSION":{"value":"22.16.0","is_secret":False}}}
+          def matches(cfg):
+              p=cfg.get("production_settings") or {}
+              g=cfg.get("git_repository") or {}
+              r={k:p.get(k)==v for k,v in desired.items() if k!="environment_variables"}
+              r["node_version"]=(p.get("environment_variables") or {}).get("NODE_VERSION")==desired["environment_variables"]["NODE_VERSION"]
+              r["production_branch"]=g.get("branch")=="main"
+              r["previews_disabled"]=cfg.get("previews_enabled") is False
+              r["repository_match"]=repo_match(g)
+              return r
+          def main():
+              require(token and re.fullmatch("[A-Za-z0-9_-]+",token),"SECRET_MISSING_OR_INVALID_FORMAT")
+              require(os.environ.get("CF_ACCOUNT","").lower()==account,"ACCOUNT_MISMATCH")
+              c,worker=api("/workers/workers/doobtube")
+              report["named_worker_http"]=c
+              tag=worker.get("id") if isinstance(worker,dict) and worker.get("name")=="doobtube" else None
+              c,scripts=api("/workers/scripts")
+              report["scripts_http"]=c
+              found=[s for s in scripts if isinstance(s,dict) and s.get("id")=="doobtube"] if isinstance(scripts,list) else []
+              report["exact_script_matches"]=len(found)
+              if len(found)==1 and valid_tag(found[0].get("tag")):
+                  require(not valid_tag(tag) or tag==found[0]["tag"],"WORKER_IDENTITY_CONFLICT")
+                  tag=found[0]["tag"]
+              report["historical_builds"]=[]
+              for build,sha in [("cf828fad-b90f-4eb0-a730-9c30f986cfba","c06952d7f04edfecf68774e716706aeb4289077d"),("21f57e81-5f19-49fd-b41e-65430f14c0c5","7d9a0527361407a86095ce27e66447310ea88f30"),("0c0b1f32-c44b-4ca4-8657-81479187b80b","bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d")]:
+                  status,v=api("/builds/builds/"+build)
+                  meta=(v.get("build_trigger_metadata") or {}) if isinstance(v,dict) else {}
+                  tr=(v.get("trigger") or {}) if isinstance(v,dict) else {}
+                  report["historical_builds"].append({"build":build,"http":status,"commit_match":meta.get("commit_hash")==sha,"worker_tag_match":valid_tag(tag) and tr.get("external_script_id")==tag})
+              require(valid_tag(tag),"EXACT_WORKER_IDENTITY_NOT_CONFIRMED")
+              report["identity_verified"]=True
+              path="/builds/workers/"+tag
+              c,cfg=api(path)
+              report["configuration_read_http"]=c
+              require(c==200 and isinstance(cfg,dict),"BUILDS_CONFIGURATION_READ_FAILED")
+              require(repo_match(cfg.get("git_repository")),"REPOSITORY_IDENTITY_NOT_CONFIRMED")
+              report["before"]=matches(cfg)
+              c,dep=api("/workers/scripts/doobtube/deployments")
+              report["deployment_before_http"]=c
+              signature=deployment_signature(dep)
+              if not all(report["before"].values()):
+                  patch={"production_settings":desired,"git_repository":{"branch":"main"},"previews_enabled":False}
+                  report["patch_attempted"]=True
+                  c,value=api(path,"PATCH",patch)
+                  report["patch_http"]=c
+                  require(c==200 and isinstance(value,dict),"CONFIGURATION_UPDATE_REJECTED")
+              c,cfg=api(path)
+              report["configuration_readback_http"]=c
+              require(c==200 and isinstance(cfg,dict),"CONFIGURATION_READBACK_FAILED")
+              report["after"]=matches(cfg)
+              c,dep=api("/workers/scripts/doobtube/deployments")
+              report["deployment_after_http"]=c
+              report["deployment_versions_unchanged"]=signature is not None and signature==deployment_signature(dep)
+              require(all(report["after"].values()),"CONFIGURATION_READBACK_MISMATCH")
+              report["settings_verified"]=True
+              report["status"]="UPLOAD_ONLY_CONFIGURATION_VERIFIED"
+          try:
+              main()
+          except RuntimeError as e:
+              report["status"]=str(e)
+          except Exception:
+              report["status"]="UNEXPECTED_RESPONSE_SHAPE"
+          finally:
+              print("DT_R19_RESULT="+json.dumps(report,sort_keys=True))
+          if not report["settings_verified"]: raise SystemExit(1)
+          PY

@@ -160,7 +160,18 @@ func (p *Processor) Process(ctx context.Context, job medianode.Job) (medianode.R
 		return medianode.Result{}, err
 	}
 	started := p.now()
-	if err := p.exec.Run(runCtx, binaryFor(p.cfg, engine), args); err != nil {
+	var executionEvidence [32]byte
+	if verified, ok := p.exec.(interface {
+		RunVerified(context.Context, string, []string) ([32]byte, error)
+	}); ok {
+		executionEvidence, err = verified.RunVerified(runCtx, binaryFor(p.cfg, engine), args)
+		if err == nil && executionEvidence == ([32]byte{}) {
+			err = ErrInvalidOutput
+		}
+	} else {
+		err = p.exec.Run(runCtx, binaryFor(p.cfg, engine), args)
+	}
+	if err != nil {
 		return medianode.Result{}, fmt.Errorf("%w: %v", ErrExecutionFailed, err)
 	}
 	if err := runCtx.Err(); err != nil {
@@ -181,7 +192,7 @@ func (p *Processor) Process(ctx context.Context, job medianode.Job) (medianode.R
 	if !job.Deadline.IsZero() && !finished.Before(job.Deadline) {
 		return medianode.Result{}, medianode.ErrDeadlineExceeded
 	}
-	return medianode.Result{OutputRef: outputRef, StartedAt: started, FinishedAt: finished}, nil
+	return medianode.Result{OutputRef: outputRef, EvidenceHash: executionEvidence, StartedAt: started, FinishedAt: finished}, nil
 }
 
 func binaryFor(cfg Config, engine Engine) string {

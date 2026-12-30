@@ -68,6 +68,12 @@ class MediaClient:
     def assets(self,cursor="",limit=24):
         return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
+    def library(self,cursor,limit,session,wallet):
+        if not session or not re.fullmatch(r"0x[0-9a-f]{40}",wallet):raise NativeError("MEDIA_SESSION_REQUIRED",401)
+        p=media_page(self._call("GET","/v1/library?"+page_query(cursor,limit,max_cursor=512),session=session))
+        if len(p["items"])>limit or any(x.get("owner_ref")!=wallet or not re.fullmatch(r"dt-[0-9a-f]{64}",str(x.get("id",""))) for x in p["items"]):raise NativeError("LIBRARY_SCOPE_MISMATCH",502)
+        return p
+
     def asset(self,asset_id):
         if isinstance(asset_id,str) and re.fullmatch(r"dt-[0-9a-f]{64}",asset_id):return self.publication("GET","publications/"+asset_id)
         item=self._call("GET","/v1/assets/"+segment(asset_id))
@@ -243,7 +249,7 @@ class SearchClient:
         if not isinstance(query,str) or not query.strip() or len(query.encode())>512: raise NativeError("INVALID_QUERY",400)
         if self.guard: self.guard()
         data=obj(self.transport.request("GET","/v1/search?"+page_query(cursor,limit)+"&"+urlencode({"q":query})))
-        if not isinstance(data.get("results"),list) or not isinstance(data.get("snapshot"),dict):
+        if not isinstance(data.get("results"),list) or len(data["results"])>limit or not isinstance(data.get("snapshot"),dict) or data.get("nextCursor") is not None and not isinstance(data.get("nextCursor"),str):
             raise NativeError("SEARCH_SCHEMA",502)
         self._snapshot(data["snapshot"])
         return data

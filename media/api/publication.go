@@ -79,3 +79,14 @@ func(s *Server) handleVideoPublication(w http.ResponseWriter,r *http.Request){
  }
  v,e:=s.videoPublications.View(r.Context(),id);if e!=nil{s.backendError(w,e);return};s.write(w,200,v)
 }
+
+ // OwnerLibrary is an optional owner-only extension, not a public projection.
+ type OwnerLibrary interface{ Library(context.Context,string,int)(Page[PublicationView],error) }
+ func(s *Server) handleOwnerLibrary(w http.ResponseWriter,r *http.Request){
+  w.Header().Set("Cache-Control","private, no-store")
+  if s.Security==nil{s.fail(w,503,CodeUnavailable,"library unavailable");return}
+  if _,ok:=AuthenticatedActor(r.Context());!ok{s.fail(w,401,CodeUnauthorized,"verified wallet required");return}
+  v,ok:=s.videoPublications.(OwnerLibrary);if !ok{s.fail(w,503,CodeUnavailable,"library unavailable");return}
+  cursor,limit,ok:=s.pageQuery(w,r);if !ok{return};if limit>24{limit=24}
+  p,e:=v.Library(r.Context(),cursor,limit);if e!=nil{s.backendError(w,e);return};s.write(w,200,p)
+ }

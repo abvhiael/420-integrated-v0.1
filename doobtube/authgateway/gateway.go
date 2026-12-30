@@ -190,6 +190,7 @@ func optionalMediaRoute(method,path string)bool{return (method=="GET"||method=="
 var dt11Broadcast=regexp.MustCompile("^/native/media/v1/broadcasts(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?$")
 var dt11BroadcastMutation=regexp.MustCompile("^/native/media/v1/broadcasts/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/(grant|clip|stop)$")
 func mediaRoute(method,path string)bool{
+ if method=="GET"&&path=="/native/media/v1/library"{return true}
  if method=="GET"&&dt11Broadcast.MatchString(path)||method=="POST"&&(path=="/native/media/v1/broadcasts"||dt11BroadcastMutation.MatchString(path)){return true}
  if optionalMediaRoute(method,path)||method=="POST"&&dt10Publication.MatchString(path)&&!strings.HasSuffix(path,"/locator"){return true}
  switch{case method=="POST"&&(path=="/native/media/v1/uploads/admit"||path=="/native/media/v1/livestreams"||path=="/native/media/v1/notifications/subscriptions"||path=="/native/media/v1/signing/intents"||path=="/native/media/v1/moderation/reports"):return true}

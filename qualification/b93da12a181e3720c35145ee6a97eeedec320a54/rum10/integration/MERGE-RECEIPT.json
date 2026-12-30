@@ -1,0 +1,146 @@
+{
+  "milestone": "RUM-10",
+  "status": "CLOSED",
+  "source": "b93da12a181e3720c35145ee6a97eeedec320a54",
+  "base": "1a818c70d60610ec5a3450a1cd9852be9c287ebc",
+  "head": "7dade03509ba47dcd41de78b168f9fb506268fe6",
+  "merge": "d36cbced1d955a900cc0278b3bf1e4c9e3603ff6",
+  "tree": "c944c628b65f7705b475e382c0c7940e87d55dcb",
+  "parents": [
+    "1a818c70d60610ec5a3450a1cd9852be9c287ebc",
+    "7dade03509ba47dcd41de78b168f9fb506268fe6"
+  ],
+  "pr": 1915,
+  "mergedAt": "2026-12-30T02:45:51Z",
+  "mergeableState": "clean",
+  "matched": 6,
+  "mismatches": 0,
+  "implementationBlobs": {
+    "packages/rummy/tabletop/rum10-browser-security.test.mjs": "ce96e422ca95663600a1e475a5205995eba4bf5d",
+    "services/bong-goggles-account-social/rum10_browser_integration_test.go": "4d175a6022218bf6c9e7b2c202cea064702704e8",
+    "services/bong-goggles-account-social/rum10_endurance_test.go": "4b98caf725ef9b4be3a49de3becd2fd64da19ea7",
+    "services/bong-goggles-account-social/rum10_security_integration_test.go": "3f48d6d79bd7dc309db0ec1641b986f06ec0402c",
+    "services/bong-goggles-account-social/rum10_wire_test.go": "24f1e0377775552e78af4a83dff6f252f6b3aec2",
+    "services/bong-goggles-account-social/rummy_http.go": "c0bcd53edf2a8fb9e062b239be674c124deb0e78"
+  },
+  "qualification": {
+    "run": 52663967460,
+    "archive": "9d555afb84953b7ee08e2a703a5896ca2a0473e2",
+    "manifestBlob": "9529b6efd03b25e7623b609ab1408aca84e61aba",
+    "archiveChecksums": 85,
+    "readback": "passed",
+    "jobs": [
+      {
+        "id": 162978901110,
+        "name": "security",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901436,
+        "name": "RUM-10 1000-match shard 8",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901461,
+        "name": "RUM-10 1000-match shard 6",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901492,
+        "name": "dependencies",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901523,
+        "name": "RUM-10 1000-match shard 1",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901532,
+        "name": "RUM-10 1000-match shard 4",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901534,
+        "name": "RUM-10 1000-match shard 0",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901585,
+        "name": "RUM-10 1000-match shard 9",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901590,
+        "name": "RUM-10 1000-match shard 3",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901603,
+        "name": "RUM-10 1000-match shard 2",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901636,
+        "name": "RUM-10 1000-match shard 5",
+        "conclusion": "success"
+      },
+      {
+        "id": 162978901794,
+        "name": "RUM-10 1000-match shard 7",
+        "conclusion": "success"
+      },
+      {
+        "id": 162981153600,
+        "name": "archive",
+        "conclusion": "success"
+      }
+    ],
+    "matches": 10000,
+    "commands": 659766,
+    "hands": 10738,
+    "blocked": 652,
+    "rummy": 49,
+    "coverageStrata": 18,
+    "maxLedger": 5615,
+    "maxStateBytes": 1867834,
+    "maxDecisionMicros": 1372,
+    "engine": "actual Go authority and server AI; prior local JavaScript parity and browser evidence retained",
+    "goVulnerabilities": 0,
+    "npmVulnerabilities": 0
+  },
+  "preflight": {
+    "run": 52664792068,
+    "archive": "b0d856f02f020b54ef13967015f6df3f0b2592cf",
+    "artifact": 18205021843,
+    "artifactSha256": "8b1b9a7688764a63742edd34d07fe092ed66da3034a04da52010c52db44810af",
+    "scanned": 1144,
+    "prospectiveEvents": 19,
+    "productionDependencyDrift": 0,
+    "testOnlyDependencyDrift": 7,
+    "testCompilation": "passed",
+    "pullRequestTargetTriggers": 0
+  },
+  "ci": {
+    "cleanupPush": 0,
+    "prRuns": 0,
+    "mergePush": 0,
+    "cloudflareChecksSkipped": 5
+  },
+  "findings": {
+    "resolved": [
+      "ambiguous nested Rummy configuration JSON"
+    ],
+    "open": [
+      "RUM-01-F01",
+      "artwork likeness rights hold",
+      "inherited documentation warnings"
+    ],
+    "priorResolved": [
+      "RUM-05-F01"
+    ]
+  },
+  "production": false,
+  "productionMigrations": false,
+  "next": "RUM-11"
+}

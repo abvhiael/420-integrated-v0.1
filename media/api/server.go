@@ -21,6 +21,8 @@ type Server struct {
 	Idem     IdempotencyStore
 	Now      func() time.Time
 	Security *SecurityConfig
+	projectionSource *IndexedProjectionSource
+	projectionToken [32]byte
 }
 
 func NewServer(backend Backend) (*Server, error) {
@@ -36,6 +38,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/capabilities", s.handleCapabilities)
 	mux.HandleFunc("GET /v1/compatibility", s.handleCompatibility)
 	mux.HandleFunc("GET /v1/ecosystem-shares/{id}", s.handleEcosystemShare)
+	mux.HandleFunc("GET /v1/projection/checkpoint", s.handleProjection)
+	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
 	mux.HandleFunc("GET /v1/assets", s.handleListAssets)
 	mux.HandleFunc("GET /v1/assets/{id}", s.handleGetAsset)
 	mux.HandleFunc("POST /v1/uploads/prepare", s.handlePrepareUpload)

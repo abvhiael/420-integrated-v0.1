@@ -215,7 +215,7 @@ throw error;
 }
 const note=message=>'<p class="classic-room__notice" role="status">'+esc(message)+'</p>';
 const roomHref=r=>'/games/rooms/'+r.id;
-const games=CLASSIC_ROADMAP.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('');
+const games=CLASSIC_ROADMAP.filter(g=>g.id!=='45s').map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('');
 const teamName=(r,s)=>r.gameId==='go'?(s.index===0?'Black':'White'):r.gameId==='checkers'?(s.index===0?'Black':'Red'):r.gameId==='chess'?(s.index===0?'White':'Black'):r.seatCount===4&&new Set(['cribbage','euchre','spades','canasta','tarabish','500','120s','deux-cents','rook','kaiser']).has(r.gameId)?
 'Team '+(s.team===0?'A':'B'):r.gameId==='labyrinth-cribbage'&&
  r.variantId==='labyrinth-4p-partners'||r.gameId==='dominoes'&&r.variantId?.split(':')[1]==='partnerships'?'Team '+(s.team===0?'A':'B'):

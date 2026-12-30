@@ -1,4 +1,5 @@
 import {publishFortyFivesArt} from './forty-fives-art-publish.mjs';
+import {publishFortyFivesLocal} from './forty-fives-local-publish.mjs';
 import {publishRummyLocal} from './rummy-local-publish.mjs';
 import {publishTarabishArt} from './tarabish-art-publish.mjs';
 import {publishTarabishLocal} from './tarabish-local-publish.mjs';
@@ -185,6 +186,7 @@ await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
 await publishTarabishArt(root,out);
 await publishFortyFivesArt(root,out);
+await publishFortyFivesLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await publishRummyLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'?'production-local':'disabled'),production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});

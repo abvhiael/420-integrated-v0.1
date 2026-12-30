@@ -6,18 +6,18 @@ on:
 permissions:
   contents: read
 jobs:
-  application:
+  share-consumer:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dcfb3475cec1089db96e6df2db18f7a9ced994df
+          ref: 1e6a9df2e0219af630c50c7f91f4063c3e0ad268
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /doobtube/
-            /notifications/
+            /services/smoke-signals/
             /services/420id/
             /compute/worker/
             /media/
@@ -39,15 +39,55 @@ jobs:
       - name: Qualify exact relay and watch client
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "dcfb3475cec1089db96e6df2db18f7a9ced994df"
+          test "$(git rev-parse HEAD)" = "1e6a9df2e0219af630c50c7f91f4063c3e0ad268"
           mkdir -p "$RUNNER_TEMP/dt-r12-application"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r12-application/source.txt"
-          go test -race -count=1 -v ./notifications/runtime -run '^TestDT12CreatorConsent$' 2>&1 | tee "$RUNNER_TEMP/dt-r12-application/notifications.log"
-          go build -o "$RUNNER_TEMP/dt-r12-notifications" ./notifications/cmd/notifications420
+          go test -race -count=1 -v ./services/smoke-signals -run '^TestDT12DoobTubeShareConsumer$' 2>&1 | tee "$RUNNER_TEMP/dt-r12-application/share.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r12-notifications-correction
+          name: dt-r12-share-consumer
           path: ${{ runner.temp }}/dt-r12-application/
           if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e6a9df2e0219af630c50c7f91f4063c3e0ad268
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped browser dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Run built watch client under constrained delivery
+        env:
+          DT10_BROWSER: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "1e6a9df2e0219af630c50c7f91f4063c3e0ad268"
+          mkdir -p "$RUNNER_TEMP/dt-r12-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/dt-r12-browser/source.txt"
+          node doobtube/web/scripts/build.mjs
+          python -m unittest -v doobtube.tests.test_dt_r12_owner_browser 2>&1 | tee "$RUNNER_TEMP/dt-r12-browser/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r12-owner-browser-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt-r12-browser/
+          if-no-files-found: warn
           retention-days: 7

@@ -1,0 +1,86 @@
+name: FF-07 persistence and independent state runtime parity
+on:
+  push:
+    branches: ['qualification/ff07-persistence-only']
+    paths: ['qualification/ff07/qualification-request.json']
+permissions:
+  contents: write
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae336bfeaf9b6bea06c47741361ef9f16f83c06b
+          fetch-depth: 1
+          sparse-checkout: |
+            packages/forty-fives
+            bong-goggles/web/assets/games/45s
+            bong-goggles/web/core/forty-fives-art.js
+            qualification/ff07
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Exact-source browser state and recovery model
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "ae336bfeaf9b6bea06c47741361ef9f16f83c06b"
+          mkdir -p qualification/ff07/evidence
+          node --version > qualification/ff07/evidence/node-version.txt
+          go version > qualification/ff07/evidence/go-version.txt
+          git ls-tree -r HEAD packages/forty-fives bong-goggles/web/assets/games/45s bong-goggles/web/core/forty-fives-art.js > qualification/ff07/evidence/source-tree.txt
+          node --test packages/forty-fives/ff07.test.mjs | tee qualification/ff07/evidence/node.tap
+      - name: Independent Go state and canonical JSON parity
+        run: |
+          set -euo pipefail
+          (cd packages/forty-fives/rulesgo; go test -count=1 -v -run '^TestFF07' ./...) | tee qualification/ff07/evidence/go-results.txt
+      - name: Restricted real browser recovery
+        run: |
+          set -euo pipefail
+          export FF_INTERNAL_TABLETOP=1
+          export FF07_PLAYWRIGHT="$RUNNER_TEMP/ff07-tools"
+          export FF07_CANDIDATE="$RUNNER_TEMP/ff07-candidate"
+          export FF07_EVIDENCE="$PWD/qualification/ff07/evidence"
+          npm install --prefix "$FF07_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF07_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          node packages/forty-fives/tabletop/recovery-browser-test.mjs | tee "$FF07_EVIDENCE/browser.json"
+          cp "$FF07_CANDIDATE/ff06-manifest.json" "$FF07_EVIDENCE/publication-manifest.json"
+      - name: Seal evidence
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path('qualification/ff07/evidence')
+          tap=(root/'node.tap').read_text()
+          assert '# pass 2' in tap and '# fail 0' in tap
+          summaries=[json.loads(l[2:]) for l in tap.splitlines() if l.startswith('# {')]
+          assert len(summaries)==2
+          go=(root/'go-results.txt').read_text()
+          assert '--- PASS: TestFF07RuleFixtures' in go and '--- PASS: TestFF07StateAndReplayParity' in go
+          browser=json.loads((root/'browser.json').read_text())
+          assert browser['assets']==453 and not browser['publicActivation'] and len(browser['results'])==4
+          assert all(not v['errors'] and not v['failed'] and v['corruptRetained'] and v['settingsRetained'] and v['checkedGame'] for v in browser['results'])
+          receipt={'milestone':'FF-07','source':'ae336bfeaf9b6bea06c47741361ef9f16f83c06b','run':int(os.environ['GITHUB_RUN_ID']),'node':summaries,'go':'2/2 passed','browser':browser,'publicActivation':False}
+          (root/'qualification.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          (cd qualification/ff07/evidence; find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff07-persistence-evidence
+          path: qualification/ff07/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Permanently retain passing evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f qualification/ff07/evidence
+          git commit -m 'FF-07: retain exact-source persistence parity evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-07-persistence

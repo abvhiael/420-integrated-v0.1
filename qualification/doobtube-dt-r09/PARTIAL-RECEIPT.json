@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL_EVIDENCE_NOT_ACCEPTANCE",
+  "status": "SCOPED_QUALIFICATION_PASSED_INTEGRATION_PENDING",
   "archives": [
     {
       "name": "dt-r09-processing-initial.zip",
@@ -36,13 +36,99 @@
       "run_id": 52667660151,
       "download_sha256_verified": true,
       "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-compute-binding.zip",
+      "git_blob": "3bc7d1ae46226d6ef17f1e34823a477c5141dd7f",
+      "sha256": "f826ea17e33d346911ad2b8185879243686e4bf5db0b726358fd6a4297313b20",
+      "artifact_id": 18208165014,
+      "run_id": 52670191720,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-leases.zip",
+      "git_blob": "3e8e6824557a42d63d3f03a58cff41380a90a1b1",
+      "sha256": "2a6065cf9f0b0fa6abae2eb2db565cd4d9c1f9149c32f089f9f71d827d509f44",
+      "artifact_id": 18205907912,
+      "run_id": 52668439494,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-compute-custody.zip",
+      "git_blob": "51e0376c4d0f0a17b880622c19fd44ea41c8ce3d",
+      "sha256": "78ac8f69fe28560a2753651726b638a7850762927410b842826e8906fa8376b9",
+      "artifact_id": 18207486824,
+      "run_id": 52670191720,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-resource-bounds.zip",
+      "git_blob": "68f774738b80820504c006b97f514a9bc8f3d68f",
+      "sha256": "c8c912e3987c227734948fb07c6145e61bcd84146f8cd73c148b4cafc8119ffd",
+      "artifact_id": 18206124873,
+      "run_id": 52670410391,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-canonical-custody.zip",
+      "git_blob": "5da6b874acd1b04dd53c07ad3ccc71ae3270041e",
+      "sha256": "5239590da3d53ea61dfbd34be4068ecc5bde5c409122ade67132de9b1123981e",
+      "artifact_id": 18206724730,
+      "run_id": 52669777497,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction-2.zip",
+      "git_blob": "a7ca3b401a6bbbb8ad043577ca6bd14c1e6a3b03",
+      "sha256": "829874334f150efdf7ca2a487ca96fce8872a32794734e4a1168785578aabc5f",
+      "artifact_id": 18206841649,
+      "run_id": 52668439494,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction-3.zip",
+      "git_blob": "c0ca13874443fb04a09c29fda1bb15f99b77f63c",
+      "sha256": "0c9de3b7569b22f459b340bd598ba2174c52774a9594101fa86bca3d09741560",
+      "artifact_id": 18207396736,
+      "run_id": 52669167454,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "name": "dt-r09-derivative-correction.zip",
+      "git_blob": "84b1fb638efc87bd45a68ac4cc8a469657f54fd0",
+      "sha256": "4d1c84f2ed0521382d5d754dbb296c68c27f86497692805d962d21c9d3c897f9",
+      "artifact_id": 18207355716,
+      "run_id": 52668136408,
+      "download_sha256_verified": true,
+      "zip_crc_verified": true
     }
   ],
   "retained": [
     "initial worker and security qualification",
     "corrected processor",
     "13 remaining codec profiles",
-    "actual ClamAV deterministic signature test"
+    "actual ClamAV deterministic signature test",
+    "14 node/lease tests",
+    "actual derivative generation",
+    "actual provider fixture custody and Rights verification",
+    "Compute adapter ABI fixture and custody funding gate",
+    "actual resource-bounded execution"
   ],
-  "note": "Full milestone acceptance remains open; these original archives are retained, including failure evidence."
+  "note": "All twelve original artifact ZIPs retained, including failed attempts. Repository-level targeted tests passed. Live operator composition and canonical network records are not asserted.",
+  "candidates": {
+    "initial": "ad8afd2a51336cb72daadc92c96591446c665545",
+    "processor": "5c692fc99a36bf420ee8ae04abb8235cb447cbdc",
+    "codecs_scanner": "588980ea47cd2e37c61dceb2ae0c61f496088e71",
+    "leases": "565bc805f83f7dbad29b6a4764a8af736b64f4c6",
+    "derivatives": "de898538542cf6019502e46965eed7ce70f08ad2",
+    "compute_custody": "f3fe04a1183430dbd05a5022dde245fcf076bf3a",
+    "resource": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7"
+  }
 }

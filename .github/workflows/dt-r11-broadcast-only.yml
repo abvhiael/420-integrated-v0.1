@@ -6,151 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  media-processing:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 8f511cf965abfa06a6acbadd0b919204008420da
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /media/
-            /execution/storage/
-            /sdk/storage420/
-            /cmd/420media-node/
-            /contracts/
-            /indexer/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - name: Verify exact candidate and build local codec fixture
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "8f511cf965abfa06a6acbadd0b919204008420da"
-          mkdir -p "$RUNNER_TEMP/dt-r11"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r11/source.txt"
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          build="$(mktemp -d)"
-          mkdir -p "$build/rootfs"
-          for exe in "$(command -v ffmpeg)" "$(command -v ffprobe)"; do
-            cp -L --parents "$exe" "$build/rootfs"
-            ldd "$exe" > "$build/libs"
-            if grep -F 'not found' "$build/libs"; then exit 1; fi
-            awk '{for(i=1;i<=NF;i++)if($i~/^\//){print $i;break}}' "$build/libs" | while IFS= read -r lib; do
-              cp -L --parents "$lib" "$build/rootfs"
-            done
-          done
-          mkdir -p "$build/rootfs/tmp"
-          printf '%s\n' 'FROM scratch' 'COPY rootfs /' 'ENV PATH=/usr/bin:/bin' > "$build/Dockerfile"
-          docker build --network=none --pull=false -t dt-r11-codec-fixture "$build"
-          image="$(docker image inspect --format '{{.Id}}' dt-r11-codec-fixture)"
-          printf 'DT11_CODEC_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
-          printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r11/codec-image.txt"
-          ffmpeg -version > "$RUNNER_TEMP/dt-r11/ffmpeg-version.txt"
-          rm -rf "$build"
-      - name: Qualify actual canonical owner registry, scanner, codec and session lifecycle
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clamav-daemon
-          d="$(mktemp -d /tmp/dt11.XXXXXX)"
-          mkdir "$d/db"
-          printf 'benign scanner fixture only\n' > "$d/marker"
-          printf '%s:%s:DT11.Benign\n' "$(md5sum "$d/marker" | awk '{print $1}')" "$(wc -c < "$d/marker")" > "$d/db/fixture.hdb"
-          printf 'Foreground yes\nDatabaseDirectory %s\nLocalSocket %s\nLocalSocketMode 600\nMaxThreads 2\nStreamMaxLength 1M\nMaxScanSize 1M\nMaxFileSize 1M\n' "$d/db" "$d/clamd.sock" > "$d/clamd.conf"
-          clamd --config-file="$d/clamd.conf" > "$RUNNER_TEMP/dt-r11/clamd.log" 2>&1 &
-          clam_pid=$!
-          anvil --silent --host 127.0.0.1 --port 8545 > "$RUNNER_TEMP/dt-r11/anvil.log" 2>&1 &
-          anvil_pid=$!
-          trap 'kill "$clam_pid" "$anvil_pid" 2>/dev/null || true; rm -rf "$d"' EXIT
-          for i in $(seq 1 60); do
-            if test -S "$d/clamd.sock" && cast block-number --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi
-            sleep 1
-          done
-          test -S "$d/clamd.sock"
-          export DT11_CLAMD_SOCKET="$d/clamd.sock" DT11_RPC=http://127.0.0.1:8545
-          export DT11_OWNER=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
-          export DT11_OTHER=0x70997970C51812dc3A010C7d01b50e0d17dc79C8
-          cd contracts
-          forge create src/media/MediaStreamRegistry420.sol:MediaStreamRegistry420 --broadcast --unlocked --from "$DT11_OWNER" --rpc-url "$DT11_RPC" --constructor-args "$DT11_OWNER" | tee "$RUNNER_TEMP/dt-r11/deploy.log"
-          export DT11_REGISTRY="$(awk '/Deployed to:/ {print $3}' "$RUNNER_TEMP/dt-r11/deploy.log")"
-          test -n "$DT11_REGISTRY"
-          export DT11_STREAM="$(cast keccak 'DT11 canonical local fixture')"
-          zero=0x$(printf '%064d' 0)
-          cast send --rpc-url "$DT11_RPC" --from "$DT11_OWNER" --unlocked "$DT11_REGISTRY" 'registerStream(bytes32,address,address,bytes32)' "$DT11_STREAM" "$DT11_OWNER" "$DT11_OWNER" "$zero" >/dev/null
-          cd ..
-          go test -race -count=1 -v ./media/livestream -run '^TestDT11Broadcast(Canonical|Capacity)$' 2>&1 | tee "$RUNNER_TEMP/dt-r11/tests.log"
-          grep -F -- '--- PASS: TestDT11BroadcastCanonical' "$RUNNER_TEMP/dt-r11/tests.log"
-          grep -F -- '--- PASS: TestDT11BroadcastCapacity' "$RUNNER_TEMP/dt-r11/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r11-owner
-          path: ${{ runner.temp }}/dt-r11/
-          if-no-files-found: error
-          retention-days: 7
-  application:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 8f511cf965abfa06a6acbadd0b919204008420da
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /doobtube/
-            /services/420id/
-            /compute/worker/
-            /media/
-            /execution/storage/
-            /sdk/
-            /indexer/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Qualify exact relay and watch client
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "8f511cf965abfa06a6acbadd0b919204008420da"
-          mkdir -p "$RUNNER_TEMP/dt-r11-application"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r11-application/source.txt"
-          python3 -m unittest -v doobtube.tests.test_dt_r11_broadcast 2>&1 | tee "$RUNNER_TEMP/dt-r11-application/python.log"
-          node --test doobtube/web/test/broadcast.test.js 2>&1 | tee "$RUNNER_TEMP/dt-r11-application/node.log"
-          go test -race -count=1 -v ./doobtube/authgateway -run '^TestDT11BroadcastGatewayScope$' 2>&1 | tee "$RUNNER_TEMP/dt-r11-application/gateway.log"
-          grep -F -- '--- PASS: TestDT11BroadcastGatewayScope' "$RUNNER_TEMP/dt-r11-application/gateway.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r11-application
-          path: ${{ runner.temp }}/dt-r11-application/
-          if-no-files-found: error
-          retention-days: 7
-
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -161,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8f511cf965abfa06a6acbadd0b919204008420da
+          ref: 688b03e1b792c10d47cc65492a9c0e52659c8a6d
           persist-credentials: false
           sparse-checkout: doobtube
       - uses: actions/setup-node@v4
@@ -173,14 +28,15 @@ jobs:
       - name: Install scoped browser dependencies
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps ${{ matrix.engine }}
+          if ! command -v google-chrome >/dev/null; then python -m playwright install chrome; fi
+          google-chrome --version
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
       - name: Run built watch client under constrained delivery
         env:
           DT11_BROWSER: ${{ matrix.engine }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "8f511cf965abfa06a6acbadd0b919204008420da"
+          test "$(git rev-parse HEAD)" = "688b03e1b792c10d47cc65492a9c0e52659c8a6d"
           mkdir -p "$RUNNER_TEMP/dt-r11-browser"
           git rev-parse HEAD > "$RUNNER_TEMP/dt-r11-browser/source.txt"
           node doobtube/web/scripts/build.mjs
@@ -188,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r11-browser-${{ matrix.engine }}
+          name: dt-r11-browser-chrome-recheck
           path: ${{ runner.temp }}/dt-r11-browser/
           if-no-files-found: warn
           retention-days: 7

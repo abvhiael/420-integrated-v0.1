@@ -18,8 +18,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R12 | Channels and subscriptions | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R13 | Rights and moderation | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R14 | Deletion, retention and export | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R15 | Ecosystem interoperability | NEXT — ACTIVE MILESTONE |
-| DT-R16 | Website and browser qualification | NOT STARTED |
+| DT-R15 | Ecosystem interoperability | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R16 | Website and browser qualification | NEXT — ACTIVE MILESTONE |
 | DT-R17 | Security and supply chain | NOT STARTED |
 | DT-R18 | Resilience and performance | NOT STARTED |
 | DT-R19 | Deployment reconciliation | NOT STARTED |
@@ -44,3 +44,5 @@ DT-R13 integrated at `e8cb9fd56996fe5ca51329af26476439f60df50a` and formally clo
 DT-R14 integrated at `c0e2aaf2cc4a241acf40bc6ad447fe8b2d0b7e9a` and formally closed at repository scope. Authenticated durable deletion, immediate withdrawal and playback invalidation, private metadata/provenance export, retention holds, actual local provider retirement of original and three derivative placements, restart/replay and worker fencing, and browser controls qualified. Four original ZIPs archived and verified. Live owner scheduler and exact provider/canonical release composition, independent retention of unknown crash artifacts and backups remain release prerequisites. No live deletion or deployment claim. DT-R15 is active.
 
 DT-R14 supplemental owner lifecycle: `storage.RunVideoPublicationOwner` binds secure publication and scoped-upload ingress to the trusted retirement scheduler and common cancellation lifetime. Actual provider-backed startup/restart retirement passed run `52789068736` at `dab52764dbdf3ca6b52aaac1342010a70f94714d`; fifth original ZIP independently verified and archived in `qualification/doobtube-dt-r14/OWNER-LIFECYCLE-RECEIPT.json`. Existing DT-R14 closure remains valid; live provider bindings and ingress activation remain deployment gates. DT-R15 remains active.
+
+DT-R15 integrated at `a097cade63a3ab03b37b2a6d3864579345e57658` and formally closed at repository scope. Canonical direct watch links, exact public Media/SmokeSignals reference, PostgreSQL reference and reward isolation, common 420ID presentation and consent-bound in-app notice destinations qualified. Two verified original ZIPs archived. V1 adoption/deferment explicitly recorded; no direct Messenger, Attention/Cannaseur or creator monetization authority added. Live service activation remains a deployment gate. DT-R16 is active.

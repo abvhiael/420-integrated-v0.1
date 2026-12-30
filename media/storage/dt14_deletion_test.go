@@ -5,6 +5,7 @@ import(
  "bytes"
  "context"
  "encoding/json"
+ "net/http"
  "net/http/httptest"
  "os"
  "path/filepath"
@@ -16,8 +17,10 @@ import(
  "github.com/420integrated/420-integrated/media/node/mediaprocessor"
  "github.com/420integrated/420-integrated/media/security"
 )
+type dt14OwnerBackend struct{ api.Backend }
+
 func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source *dt08Placement,original *provider.Runtime,sessions dt08Sessions,add func(*dt08Placement)*provider.Runtime){
- t.Helper();ctx:=context.Background();now:=time.Now().UTC()
+ t.Helper();ctx:=context.Background();now:=time.Now().UTC();requestTime:=now.Add(-25*time.Hour)
  rec,e:=u.load(upload);if e!=nil{t.Fatal(e)}
  root:=t.TempDir();if e=os.Chmod(root,0700);e!=nil{t.Fatal(e)}
  dir,e:=os.MkdirTemp(root,"derivatives-");if e!=nil{t.Fatal(e)}
@@ -40,8 +43,10 @@ func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source
  router,e:=NewLocalRetirementRouter(stores);if e!=nil{t.Fatal(e)};if e=u.ConfigurePlacementRetirer(router);e!=nil{t.Fatal(e)}
  mod:=dt08wallet(dt08word(14999));sessions["moderator"]=security.SessionClaims{SessionID:"moderator",Actor:mod,Wallet:mod,ChainID:u.ChainID,Network:u.Network,ExpiresAt:now.Add(time.Hour),Capabilities:map[string]bool{"media.moderate":true}}
  mods,e:=security.NewModeratorAllowlist([]string{mod});if e!=nil{t.Fatal(e)}
- v:=&VideoPublication{uploads:u,processing:p,now:func()time.Time{return now},moderator:mods};u.publication=v
- s:=&api.Server{Security:&api.SecurityConfig{Sessions:sessions,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network}}
+ v:=&VideoPublication{uploads:u,processing:p,now:func()time.Time{return requestTime},moderator:mods};u.publication=v
+ limiter,e:=security.NewRateLimiter(10,time.Minute);if e!=nil{t.Fatal(e)}
+ moderation,e:=security.NewModerationService(mods,limiter);if e!=nil{t.Fatal(e)}
+ s,e:=api.NewSecureServer(dt14OwnerBackend{},api.SecurityConfig{Sessions:sessions,Moderation:moderation,ExpectedChainID:u.ChainID,ExpectedNetwork:u.Network});if e!=nil{t.Fatal(e)}
  if e=s.ConfigureVideoPublications(v);e!=nil{t.Fatal(e)}
  path:="/v1/publications/"+rec.View.AssetID
  call:=func(method,path,token string,body any,status int)[]byte{t.Helper();raw,_:=json.Marshal(body);if body==nil{raw=nil};q:=httptest.NewRequest(method,path,bytes.NewReader(raw));if token!=""{q.Header.Set("Authorization","Bearer "+token)};w:=httptest.NewRecorder();s.Handler().ServeHTTP(w,q);if w.Code!=status{t.Fatalf("%s %s: %d want %d %s",method,path,w.Code,status,w.Body.String())};return w.Body.Bytes()}
@@ -54,10 +59,10 @@ func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source
  first:=view("POST",path+"/deletion","wallet-1",cmd,200);if first.State!="RETENTION_PENDING"{t.Fatal(first)}
  if replay:=view("POST",path+"/deletion","wallet-1",cmd,200);!replay.RequestedAt.Equal(first.RequestedAt){t.Fatal("replay changed request")}
  call("GET",path,"",nil,404);call("GET",path+"/locator","",nil,403)
- if _,e=u.Reconcile(ctx,now);e!=nil||original.Capacity().UsedBytes==0{t.Fatal("premature deletion",e)}
+ if _,e=u.Reconcile(ctx,requestTime);e!=nil||original.Capacity().UsedBytes==0{t.Fatal("premature deletion",e)}
  hold:=view("POST",path+"/hold","moderator",api.RetentionCommand{Hold:true,Reason:"preserve evidence",ExpectedRevision:0},200)
  if hold.State!="LEGAL_OR_CASE_HOLD"||hold.HoldRevision!=1{t.Fatal(hold)}
- source.retired.Store(true);later:=now.Add(25*time.Hour)
+ source.retired.Store(true);later:=now
  if _,e=u.Reconcile(ctx,later);e!=nil||original.Capacity().UsedBytes==0{t.Fatal("hold bypass",e)}
  call("POST",path+"/hold","wallet-1",api.RetentionCommand{Reason:"unauthorized",ExpectedRevision:1},401)
  view("POST",path+"/hold","moderator",api.RetentionCommand{Hold:false,Reason:"release evidence",ExpectedRevision:1},200)
@@ -76,10 +81,20 @@ func qualifyDT14Deletion(t *testing.T,u *ScopedVideoUploads,upload string,source
  if _,e=u.Reconcile(ctx,later);e!=nil{t.Fatal(e)}
  preserved,e:=u.load(upload);if e!=nil||preserved.View.State!="RETIRE_PENDING"||preserved.Deletion.DerivativesRetired{t.Fatal("restart downgraded deletion",e)}
  // Reconstruct owner service and runtime journal after interrupted retirement.
- restored:=&VideoPublication{uploads:u,processing:&CanonicalDerivativeRuntime{uploads:u,root:root},now:func()time.Time{return later},moderator:mods};u.publication=restored
- if e=s.ConfigureVideoPublications(restored);e!=nil{t.Fatal(e)}
+ restored:=&CanonicalDerivativeRuntime{uploads:u,root:root,chain:&dt09FixtureChain{}}
  for _,out:=range outputs{out.retired.Store(true)}
- if _,e=u.Reconcile(ctx,later);e!=nil{t.Fatal(e)}
+ // The managed owner startup must run actual reconciliation without a request.
+ lifecycle,stop:=context.WithTimeout(ctx,5*time.Second);defer stop()
+ reports:=make(chan error,1)
+ e=RunVideoPublicationOwner(lifecycle,s,u,restored,dt08word(14998),time.Minute,func(life context.Context,h http.Handler)error{
+  ticker:=time.NewTicker(10*time.Millisecond);defer ticker.Stop()
+  for {select{case err:=<-reports:return err;case <-life.Done():return life.Err();case <-ticker.C:
+   req:=httptest.NewRequest("GET",path+"/deletion",nil);req.Header.Set("Authorization","Bearer wallet-1")
+   w:=httptest.NewRecorder();h.ServeHTTP(w,req)
+   var result api.Envelope[api.DeletionView]
+   if w.Code==200&&json.Unmarshal(w.Body.Bytes(),&result)==nil&&result.Data.State=="RETIRED"{return nil}
+  }}
+ },func(err error){select{case reports<-err:default:}});if e!=nil{t.Fatal("managed owner reconciliation",e)}
  if _,e=u.Reconcile(ctx,later);e!=nil{t.Fatal("replay",e)}
  for _,out:=range outputs{if stores[out.admission.CommitmentID].Capacity().UsedBytes!=0{t.Fatal("derivative store retained")}}
  if _,e=os.Stat(dir);!os.IsNotExist(e){t.Fatal("local artifacts retained",e)}

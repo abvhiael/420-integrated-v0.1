@@ -5,7 +5,7 @@ import threading
 import time
 from pathlib import Path
 
-OPERATIONS=("invalid","admission","health","readiness","metrics","static","feed","preferences","upload","playback","broadcast","owner","rebuild")
+OPERATIONS=("invalid","admission","health","readiness","metrics","static","feed","preferences","upload","playback","live_view","broadcast","owner","rebuild")
 LIMITS=(50,100,250,500,1000,2000,5000,12000)
 FEATURES=frozenset(("upload","broadcast","rebuild"))
 
@@ -14,6 +14,7 @@ def request_class(method,path):
     if path in exact:return exact[path]
     if path.startswith("/native/media/v1/uploads/"):return "upload"
     if path.startswith("/native/media/v1/playback/"):return "playback"
+    if path.startswith("/native/media/v1/broadcast-viewers/"):return "live_view"
     if path.startswith(("/native/media/v1/broadcast","/native/media/v1/livestream")):return "broadcast"
     if path.startswith("/native/media/"):return "owner"
     if path.startswith(("/v1/","/native/","/doobtube-auth/","/420id-api/")):return "invalid"

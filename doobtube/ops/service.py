@@ -118,7 +118,7 @@ class ServiceHandler(DevelopmentHandler):
         self.response_status=code
         super().send_response(code,message)
     def handle(self):
-        begin=time.monotonic();self.response_status=0;self.operation='invalid'
+        begin=time.monotonic();self.response_status=0;self.operation='invalid';self.playback_slot=False
         def disconnected():
             try:
                 if not select.select([self.connection],[],[],0)[0]: return False
@@ -134,10 +134,12 @@ class ServiceHandler(DevelopmentHandler):
         token=current.set(self.budget)
         try:
             self.handle_one_request()
-        except (OSError,RequestCancelled): pass
+        except (OSError,RequestCancelled): self.response_status=0
         finally:
+            if self.playback_slot:self.server.playback_slots.release()
             timer.cancel();current.reset(token);self.close_connection=True
-            self.server.operations.observe(self.operation,self.response_status,time.monotonic()-begin,self.budget.cancelled.is_set())
+            cancelled=self.budget.cancelled.is_set()
+            self.server.operations.observe(self.operation,0 if cancelled else self.response_status,time.monotonic()-begin,cancelled)
     def end_headers(self):
         self.send_header("Connection","close")
         self.send_header("X-DoobTube-API-Version","v1")
@@ -194,6 +196,11 @@ class ServiceHandler(DevelopmentHandler):
         try:
             parsed,q,n=self._validate();p=parsed.path
             self.operation=request_class(self.command,p)
+            if self.command in ('GET','HEAD') and self.operation in ('playback','live_view'):
+                self.playback_slot=self.server.playback_slots.acquire(blocking=False)
+                if not self.playback_slot:
+                    self.server.backend.metrics.inc('playback_admission_rejected_total')
+                    return self.error(503,'PLAYBACK_CAPACITY')
             suspended=self.server.suspension.state()
             if p=="/runtime-config.json" and self.command=="GET" and not q:
                 cfg=runtime_config(self.server.cfg,self.server.backend.native_runtime,True)
@@ -272,6 +279,9 @@ class Service(ThreadingHTTPServer):
         self.web_root=Path(config.web_root).resolve()
         self.operator_digest=hashlib.sha256(b"Bearer "+base64.urlsafe_b64encode(operator_key).rstrip(b"=")).digest()
         self.slots=threading.BoundedSemaphore(config.connections)
+        # Whole-object relay buffers are bounded separately from control traffic.
+        self.playback_limit=min(4,max(1,config.connections//2))
+        self.playback_slots=threading.BoundedSemaphore(self.playback_limit)
         self.preference_lock=threading.RLock()
         self.active=set();self.lock=threading.Lock();self.draining=threading.Event()
         self.operations=Operations();self.suspension=Suspension(config.suspension_file)
@@ -292,7 +302,7 @@ class Service(ThreadingHTTPServer):
         row=self.backend.store.db.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
         return int(row["v"]) if row else None
     def capacity(self):
-        with self.lock:return {"active_connections":len(self.active),"connection_limit":self.config.connections,"request_seconds":self.config.request_seconds,"draining":self.draining.is_set()}
+        with self.lock:return {"active_connections":len(self.active),"connection_limit":self.config.connections,"playback_limit":self.playback_limit,"request_seconds":self.config.request_seconds,"draining":self.draining.is_set()}
     def process_request(self,request,client_address):
         if self.draining.is_set() or not self.slots.acquire(blocking=False):
             self.operations.observe('admission',503,0,False)

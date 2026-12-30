@@ -20,8 +20,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R14 | Deletion, retention and export | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R15 | Ecosystem interoperability | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R16 | Website and browser qualification | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R17 | Security and supply chain | NEXT — ACTIVE MILESTONE |
-| DT-R18 | Resilience and performance | NOT STARTED |
+| DT-R17 | Security and supply chain | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R18 | Resilience and performance | NEXT — ACTIVE MILESTONE |
 | DT-R19 | Deployment reconciliation | NOT STARTED |
 | DT-R20 | Final pre-testnet freeze | NOT STARTED |
 
@@ -48,3 +48,5 @@ DT-R14 supplemental owner lifecycle: `storage.RunVideoPublicationOwner` binds se
 DT-R15 integrated at `a097cade63a3ab03b37b2a6d3864579345e57658` and formally closed at repository scope. Canonical direct watch links, exact public Media/SmokeSignals reference, PostgreSQL reference and reward isolation, common 420ID presentation and consent-bound in-app notice destinations qualified. Two verified original ZIPs archived. V1 adoption/deferment explicitly recorded; no direct Messenger, Attention/Cannaseur or creator monetization authority added. Live service activation remains a deployment gate. DT-R16 is active.
 
 DT-R16 integrated at `96d02232c5ee3be4a94a657e06773955b9db9b88` and formally closed at repository scope. Three real browser engines, responsive layouts, keyboard/automated accessibility, bounded owner library, upload recovery, owner data export/deletion and real playback/local captions qualified; final WebKit 1.57.0 isolated owner qualification passed run `52813299691`. Fifteen verified original ZIPs retained. Canonical publisher/live captions and full manual assistive-technology certification are not claimed; live owner provisioning remains a release gate. DT-R17 is active.
+
+DT-R17 integrated in PRs #1926 and #1927, final merge `949b3a97fffd607fd9e88e64eeb53822828f8c52`, and formally closed at repository scope. All 17 original evidence archives independently verified; three browser engines, gateway origin/CSRF and account transitions, shared abuse admission, owner metadata/thumbnail handling and non-adopted webhook inventory, scoped static and supply-chain analysis qualified. Live owner materialization, egress, scanner, image SBOM, patched deployed toolchain and operational evidence remain release gates. Permanent receipt `qualification/doobtube-dt-r17-merge-receipt.json`. DT-R18 is active; implementation not yet commenced.

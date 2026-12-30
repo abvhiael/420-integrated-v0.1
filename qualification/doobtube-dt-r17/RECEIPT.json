@@ -1,6 +1,6 @@
 {
   "schema": "doobtube-dt-r17-evidence-v1",
-  "status": "FINAL_REPOSITORY_ACCEPTANCE_QUALIFIED_PENDING_MERGE",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
   "artifacts": [
     {
@@ -270,5 +270,33 @@
     "retained_derivative_evidence": "DT-R09, real scanned and validated JPEG outputs",
     "initial_diagnostic": "Test expected 501; actual non-adopted private service returned 404; corrected test only; all passing results retained.",
     "original_zip_count": 17
-  }
+  },
+  "final_integration": {
+    "schema": "doobtube-dt-r17-merge-receipt-v1",
+    "milestone": "DT-R17",
+    "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+    "pr": 1927,
+    "merge_commit": "949b3a97fffd607fd9e88e64eeb53822828f8c52",
+    "prior_main": "d49e09f4ca84baa02f219859b3069b1be5d61654",
+    "qualified_candidate": "96588f70f8e5087ef60bb1f4a47f6c59d5bf2b6d",
+    "tree": "da12b8506544f08fcb52e1c5011f08bd714105f6",
+    "exact_tree_verified": true,
+    "main_ref_verified": true,
+    "merge_parents_verified": true,
+    "integrated_paths": 15,
+    "original_zip_count": 17,
+    "original_zip_blob_and_size_verified": true,
+    "evidence_register": "qualification/doobtube-dt-r17/RECEIPT.json",
+    "qualification_runs": [
+      52827298016,
+      52827553789
+    ],
+    "initial_integration_pr": 1926,
+    "temporary_triggers_absent": true,
+    "merge_triggered_workflows_observed": [],
+    "branch_protection_changed": false,
+    "live_ready": false,
+    "next": "DT-R18 — Resilience and performance"
+  },
+  "merge_receipt": "qualification/doobtube-dt-r17-merge-receipt.json"
 }

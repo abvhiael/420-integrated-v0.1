@@ -1,7 +1,7 @@
 {
   "schema": "doobtube-dt-r17-acceptance-v1",
   "milestone": "DT-R17",
-  "status": "FINAL_REPOSITORY_ACCEPTANCE_QUALIFIED_PENDING_MERGE",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
   "initial_integration": {
     "pr": 1926,
     "commit": "cbbe38aecc866cd441c1ff333bf340180bb995f9",
@@ -62,7 +62,7 @@
     },
     {
       "id": "evidence_and_integration",
-      "status": "QUALIFIED_PENDING_INTEGRATION",
+      "status": "PASS_QUALIFIED_ARCHIVED_MERGED",
       "archive": "qualification/doobtube-dt-r17/RECEIPT.json",
       "original_zip_count": 17
     }
@@ -74,5 +74,33 @@
     "DT-R18 resilience/performance, DT-R19 deployment reconciliation, DT-R20 freeze and public-testnet gates"
   ],
   "live_ready": false,
-  "next": "DT-R18 after verified integration"
+  "next": "DT-R18 — Resilience and performance",
+  "final_integration": {
+    "schema": "doobtube-dt-r17-merge-receipt-v1",
+    "milestone": "DT-R17",
+    "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+    "pr": 1927,
+    "merge_commit": "949b3a97fffd607fd9e88e64eeb53822828f8c52",
+    "prior_main": "d49e09f4ca84baa02f219859b3069b1be5d61654",
+    "qualified_candidate": "96588f70f8e5087ef60bb1f4a47f6c59d5bf2b6d",
+    "tree": "da12b8506544f08fcb52e1c5011f08bd714105f6",
+    "exact_tree_verified": true,
+    "main_ref_verified": true,
+    "merge_parents_verified": true,
+    "integrated_paths": 15,
+    "original_zip_count": 17,
+    "original_zip_blob_and_size_verified": true,
+    "evidence_register": "qualification/doobtube-dt-r17/RECEIPT.json",
+    "qualification_runs": [
+      52827298016,
+      52827553789
+    ],
+    "initial_integration_pr": 1926,
+    "temporary_triggers_absent": true,
+    "merge_triggered_workflows_observed": [],
+    "branch_protection_changed": false,
+    "live_ready": false,
+    "next": "DT-R18 — Resilience and performance"
+  },
+  "merge_receipt": "qualification/doobtube-dt-r17-merge-receipt.json"
 }

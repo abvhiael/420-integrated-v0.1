@@ -58,7 +58,8 @@
     "database": "Dedicated application and gateway databases provisioned; schemas and role isolation verified; provider snapshot and isolated data-bearing PITR verification passed. Deployed process connectivity and backup schedule/SLA not qualified.",
     "gateway": "Dedicated database and runtime grants qualified; live issuer compute unavailable (Neon HTTP 423 quota exceeded), registration and deployed process open.",
     "dns_tls": "unverified",
-    "media": "no authenticated live bindings"
+    "media": "no authenticated live bindings",
+    "cloudflare_build_configuration": "PASS: upload-only configuration and unchanged deployment allocation verified; public runtime not qualified"
   },
   "ci": "One affected qualification run, one browser-only corrective run, one archive and identity-read-only run. Prior successful jobs not repeated.",
   "archive_run": 52837745842,
@@ -66,12 +67,13 @@
   "independent_readback": "All four original ZIPs independently downloaded, SHA-256 and Git blob SHA-1 checked, CRC and source.txt verified; repository file hashes matched.",
   "integration": {
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
-    "status": "HOLD_MAIN_MERGE",
-    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge.",
+    "status": "CLOUDFLARE_HOLD_CLEARED_LIVE_QUALIFICATION_OPEN",
+    "reason": "Prior Cloudflare accidental activation hold cleared by independently verified upload-only configuration. Dedicated host, live issuer and owner bindings, ingress and remaining end-to-end acceptance remain open; no main merge performed.",
     "reconciled_main": "e6173b0b4dc67319cf3fed5662905bff257a1467",
     "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d"
   },
   "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
   "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json",
-  "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json"
+  "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json",
+  "cloudflare_configuration_evidence": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json"
 }

@@ -25,7 +25,7 @@
     "app_owned_gap": "No Wrangler configuration at the four historical revisions; exact Cloudflare root cause not accessible"
   },
   "external_gates": {
-    "cloudflare": "Authenticated list returned HTTP 200 with zero exact doobtube matches; named settings and all three historical build records returned HTTP 403; no change made",
+    "cloudflare": "PASS: exact existing DoobTube Worker, repository and upload-only build settings independently verified using owner-created user token. Root, build/deploy commands, Node 22.16.0, path filters and disabled previews passed; deployment version allocation unchanged. Current public app and actual Cloudflare build of merged source not qualified.",
     "hosting": "Dedicated DoobTube host and admitted ingress remain absent. Shared 420ID Render service is suspended after crash-loop; its Neon acceptance branch is archived and existing compute start returned HTTP 423 quota exceeded.",
     "persistence": "Dedicated application/gateway databases and role grants verified; provider snapshot and isolated PITR recovery of a synthetic record passed. Scheduled backup rejected by provider (HTTP 404); actual deployed process connectivity, TLS, backup SLA and full application recovery remain open.",
     "worker": "Repository process and deployment unit qualified; no trusted live history source or runtime credential",
@@ -36,8 +36,8 @@
   },
   "integration": {
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
-    "status": "HOLD_MAIN_MERGE",
-    "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge.",
+    "status": "CLOUDFLARE_HOLD_CLEARED_LIVE_QUALIFICATION_OPEN",
+    "reason": "Prior Cloudflare accidental activation hold cleared by independently verified upload-only configuration. Dedicated host, live issuer and owner bindings, ingress and remaining end-to-end acceptance remain open; no main merge performed.",
     "reconciled_main": "e6173b0b4dc67319cf3fed5662905bff257a1467",
     "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d"
   },
@@ -45,5 +45,6 @@
   "evidence": "qualification/doobtube-dt-r19/receipt.json",
   "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
   "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json",
-  "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json"
+  "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json",
+  "cloudflare_configuration_evidence": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json"
 }

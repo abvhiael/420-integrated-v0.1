@@ -15,8 +15,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R09 | Media processing and Compute | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R10 | Publication and playback | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R11 | Livestreaming | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R12 | Channels and subscriptions | NEXT — ACTIVE MILESTONE |
-| DT-R13 | Rights and moderation | NOT STARTED |
+| DT-R12 | Channels and subscriptions | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R13 | Rights and moderation | NEXT — ACTIVE MILESTONE |
 | DT-R14 | Deletion, retention and export | NOT STARTED |
 | DT-R15 | Ecosystem interoperability | NOT STARTED |
 | DT-R16 | Website and browser qualification | NOT STARTED |
@@ -36,3 +36,5 @@ DT-R09 integrated at `172cbde9ed17f116138b4abb671a3a97b92e964a` and formally clo
 DT-R10 integrated at `15b89a80fda551e38537d342fda230dccb45421c` and formally closed at repository scope. Provider-backed publication and finalized-result checks, scoped owner visibility and current Rights/Storage, four Python relay/feed tests, scoped gateway and two Node locator tests, three real browser engines under constrained delivery; eleven original archives verified. Adaptive streams and caption/transcript presentation are unavailable from the owner contract. Live owner activation and physical deletion/export remain gated. DT-R11 is active.
 
 DT-R11 integrated at `dfd4fe13e97da533d4287843c3bdc34886a1c45f` and formally closed at repository scope. Actual local canonical stream registry, owner HTTP lifecycle/recovery, scanner, isolated codec, authenticated relay, capacity limits, public discovery and Chrome capture/viewer passed; four original ZIPs verified and archived. Only delayed segmented webm-clip-v1 is supported. External encoder and archival recording are not adopted or advertised; actual owner activation and canonical live records remain release gates. DT-R12 is active.
+
+DT-R12 integrated at `995542ce3747fd098e242bf00bf1ecc8800f6b0c` and formally closed at repository scope. Media owner channel and authenticated private library, canonical Search relay with current visibility, Notifications-owned durable consent and in-app availability, persisted preferences, actual SmokeSignals typed share consumption and two Chromium browser flows qualified; seven original evidence archives verified. Live service admissions, endpoints, credentials, current canonical records and ingress remain release prerequisites; no push/email/device delivery claim. DT-R13 is active.

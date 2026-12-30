@@ -12,10 +12,10 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F06 | high | Rollback does not restore prior projection state; rebuild not atomic | DT-R07 | CLOSED — repository qualified and merged — ordered canonical event journal and transactional reconstruction |
 | DT-F07 | high | Shared SQLite connection and unleased job processing concurrency risk | DT-R06 | CLOSED — repository qualified and merged — bounded SQLite transactions, dedicated PostgreSQL connection ownership, durable leased claims, recovery and dead letters |
 | DT-F08 | high | File-derived asset identity collision and volatile upload retries | DT-R08 | CLOSED — repository qualified and merged — owner-scoped canonical placement IDs, bounded integrity and durable resumable journal |
-| DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | OPEN |
+| DT-F09 | high | Generic assets endpoint lacks demonstrated owner-scoped library | DT-R12 | CLOSED at repository scope — scoped authenticated Media library, wallet-bound cursor, private staging/publication view and browser qualified. |
 | DT-F10 | high | Required deletion and export disabled; upstream API gap | DT-R14 | OPEN |
 | DT-F11 | high | Manual livestream provisioning and volatile selected session | DT-R11 | CLOSED at repository scope — durable owner session list, canonical controller, creator camera studio, scoped grants, recovery and public playback qualified. Canonical wallet registration/LIVE state and trusted deployment remain prerequisites. |
-| DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | OPEN |
+| DT-F12 | high | Creator page filters loaded feed; truncated subscription identity and incomplete controls | DT-R12 | CLOSED at repository scope — direct canonical creator query, Search revalidation and Notifications-owned full canonical ID, consent and cancellation/recovery qualified. |
 | DT-F13 | high | Broad HTTPS CSP and post-read response bounds | DT-R17 | OPEN |
 | DT-F14 | high | Default-off 420ID browser integration without native gateway qualification | DT-R04 | CLOSED — repository qualified and merged — explicit opt-in composition and browser invalidation; live provisioning remains default-off |
 | DT-F15 | high | Documentation triggers runtime baseline; integration misses source changes | DT-R01 | CLOSED — scoped filters integrated and static qualification passed; future shared-workflow PRs require preflight |
@@ -42,3 +42,5 @@ Baseline: `aba59602b870803858769718884b5fa8c9713a80`. Findings are static observ
 | DT-F32 | high | Live Media publication owner composition and optional delivery capabilities | DT-R10 / live release gate | CLOSED at repository scope — exact finalized result, Rights/Storage and visibility/expiry, bounded relay, revocation/retire denial, feed and three-browser qualification merged. Live owner activation, actual records and ingress remain OPEN; no owner adaptive or caption/transcript interface exposed. Physical deletion/export remains DT-R14. |
 
 | DT-F33 | high | Live broadcast owner composition and optional transport/recording capability | DT-R11 / live release gate | OPEN — local repository runtime and delayed segmented protocol qualified; live owner configuration, canonical records, production scanner and ingress required. External encoders and permanent recording not adopted or advertised. |
+
+| DT-F34 | high | Live creator channel, Search and Notifications composition | DT-R12 / live release gate | OPEN — repository owner and relay paths qualified; admitted live services, actual canonical records, issuer credentials and ingress required. In-app availability only; external delivery not claimed. |

@@ -42,7 +42,7 @@ export async function verifyFortyFivesLocal(web,out,options={}){
   assert.ok(!artNames.has(name));artNames.add(name);paths.add(name);
   const record=art.assets.find(x=>x.path===a.path);assert.ok(record);assert.equal(record.sha256,hash(b));assert.equal(record.bytes,b.length);
  }
- for(const [name,source] of [['games/45s/artwork/index.html','core/forty-fives-artwork-preview.html'],['core/forty-fives-art.js','core/forty-fives-art.js'],['core/forty-fives-artwork-preview.js','core/forty-fives-artwork-preview.js'],['core/forty-fives-artwork.css','core/forty-fives-artwork.css']]){
+ for(const [name,source] of [['games/45s/artwork/index.html','core/forty-fives-artwork-preview.html'],['core/forty-fives-art.js','core/forty-fives-art.js'],['core/forty-fives-artwork-preview.html','core/forty-fives-artwork-preview.html'],['core/forty-fives-artwork-preview.js','core/forty-fives-artwork-preview.js'],['core/forty-fives-artwork.css','core/forty-fives-artwork.css']]){
   assert.deepEqual(await readFile(resolve(out,name)),await readFile(resolve(web,source)),name);paths.add(name);
  }
  paths.add(artRoot+'asset-manifest.json');

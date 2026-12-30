@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.09 closed; 210 additional expressive native combinations remain across five characters. Runtime binding remains outside art-only qualification."
+        "GFX-05.10 native integrity passed; final visual and static interaction acceptance pending. No runtime binding."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1666,12 +1666,38 @@
         {
           "id": "GFX-05.10",
           "title": "Prairie Dawn — 42 additional standard poses",
-          "status": "planned-ready",
+          "status": "in-progress",
           "predecessor": "GFX-05.09",
-          "deliverableRefs": [],
-          "evidenceRefs": [],
-          "openIssues": [],
-          "predecessorClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-harvest-poses.png",
+            "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-10/upload-reconciliation.json",
+            "qualification/abl-gfx05-10/final-native-qualification.json",
+            "qualification/abl-gfx05-10/independent-readback.json"
+          ],
+          "openIssues": [
+            "Seven Vegetative Growth originals have incorrect flattened tails; local corrective sheet generated, replacement bytes not yet transferred.",
+            "Flowering originals have premature silver hair and baked guitar/rock.",
+            "Germination and Taking Root working poses have baked guitar; wardrobe variants and affectionate pose review pending.",
+            "Ripening affectionate self-embrace lacks open arms.",
+            "Harvest working/relaxing/affectionate have baked accessories; wardrobe differs.",
+            "Final matched facial/torso scale and contact/interaction anchors remain pending."
+          ],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json",
+          "nativeArtworkQualified": true,
+          "artScaleQualified": false,
+          "interactionAnchorsQualifiedArtOnly": false,
+          "qualifiedSourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+          "pullRequest": 1932
         }
       ]
     },

@@ -56995,56 +56995,224 @@
       "stageId": "germination",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "1d433becb708b0747cbcdf895b304101b1bdb3f7",
+      "sha256": "272c08d965a7cba5390a5bbb163a01159875bdfdaa75f1bce9022423e8a7d4a7",
+      "width": 850,
+      "height": 1408,
+      "byteLength": 2033382,
+      "alphaBounds": [
+        16,
+        16,
+        834,
+        1392
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            367,
+            1388
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "56390fe51a6456c159b73cde989e1d64221b253f",
+      "sha256": "e983100b78a42f1847503c5e67d524647da4130a9fda9f9919d66e8ee720f693",
+      "width": 724,
+      "height": 1436,
+      "byteLength": 1789751,
+      "alphaBounds": [
+        16,
+        16,
+        708,
+        1420
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            287,
+            1417
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "5346e7157c7665bd346941db35c2a3f7bdbabf6d",
+      "sha256": "da4de899130f5a9fa74aec82be318f0f3c7918f207a9c2956326d60c74326729",
+      "width": 978,
+      "height": 1403,
+      "byteLength": 1952271,
+      "alphaBounds": [
+        16,
+        16,
+        962,
+        1387
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            330,
+            1384
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "f2c73f0a5cfd7994c4faf85808f6b848bc48c314",
+      "sha256": "0c05401c68dc2568b1ff2157e8b5928161f80611d1a1c3f04a97ef3204b63048",
+      "width": 1167,
+      "height": 1089,
+      "byteLength": 1949640,
+      "alphaBounds": [
+        16,
+        16,
+        1151,
+        1073
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            677,
+            1069
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "73266519f5bed0d046bc9847fcc175993acf4070",
+      "sha256": "d289a1a1e88eb7b72e48e9910903e15468cb45af33c1fdaf9ccc5f109fb095e5",
+      "width": 903,
+      "height": 1415,
+      "byteLength": 2058998,
+      "alphaBounds": [
+        16,
+        16,
+        887,
+        1399
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            369,
+            1395
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "f0ac95d44b90590848be60c8778f4920e5d011dd",
+      "sha256": "5e744aaf0ff02056de50de1d2c9facddf7ce6e7544e78071c3ce90d7632722f0",
+      "width": 672,
+      "height": 1421,
+      "byteLength": 1791205,
+      "alphaBounds": [
+        16,
+        16,
+        656,
+        1405
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            307,
+            1401
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "germination",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/germination"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/germination",
+      "gitBlob": "cafcc9508eb3f434392db2c0285c009d3c86d0a7",
+      "sha256": "b555ee86d2e42f8082873fd12f3e4bc3215fdc7c4ffe97742f8f6ae790644936",
+      "width": 689,
+      "height": 1440,
+      "byteLength": 1764028,
+      "alphaBounds": [
+        16,
+        16,
+        673,
+        1424
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            314,
+            1421
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
@@ -57062,56 +57230,224 @@
       "stageId": "taking-root",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "1f6eb2f72223aae048920708e94cf5dd6c4c30e3",
+      "sha256": "6ba883beb49a6371b2d74c280135a9a473f50124ae6122858233592540221e3f",
+      "width": 373,
+      "height": 474,
+      "byteLength": 302904,
+      "alphaBounds": [
+        16,
+        16,
+        357,
+        458
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            173,
+            454
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "21122de1c42db39ea3f87165dda0340f2015d3f7",
+      "sha256": "5e424f53cb71f45d01e918db5702f13b568cb23684eb120bf2715e48262213b1",
+      "width": 308,
+      "height": 466,
+      "byteLength": 245252,
+      "alphaBounds": [
+        16,
+        16,
+        292,
+        450
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            149,
+            446
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "053a15971887f32ac56a2e13de9469fc812bfccc",
+      "sha256": "9890d37fc5e256af4f505215cece54171c2f1cdf8f9ea50fe2a57d264f0f6655",
+      "width": 420,
+      "height": 476,
+      "byteLength": 306738,
+      "alphaBounds": [
+        16,
+        16,
+        404,
+        460
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            162,
+            456
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "b80b8628c9c3e21fa93216d8faa4204bba6d287b",
+      "sha256": "9d63176509dc3388f072c0bae98d01cb4b588b82e3a29b2ce233ceabf98ecba0",
+      "width": 489,
+      "height": 433,
+      "byteLength": 334650,
+      "alphaBounds": [
+        16,
+        16,
+        473,
+        417
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            299,
+            415
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "f592e3482cb5b78a0eda642f71fc3c663d91301b",
+      "sha256": "e53fab4d8e2bcf6411884832ca46f914bc91201d67e58656f111049566c6d04a",
+      "width": 342,
+      "height": 478,
+      "byteLength": 311637,
+      "alphaBounds": [
+        16,
+        16,
+        326,
+        462
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            162,
+            460
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "8db54f1349344edd3e5326c87772c7961f2a0b8f",
+      "sha256": "a9cd1e7e04782a4c7836f01a61f7277f96d6deceec30ab447b0852736b704aae",
+      "width": 306,
+      "height": 476,
+      "byteLength": 270267,
+      "alphaBounds": [
+        16,
+        16,
+        290,
+        460
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            149,
+            458
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "taking-root",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/taking-root"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/taking-root",
+      "gitBlob": "ee96eb62df88404da9b1e506fb0e76ca67393d36",
+      "sha256": "3fc8744acd39c18ef8384e211d0c1e6e5888d90b1dab1128ca94c75c8ed0f457",
+      "width": 348,
+      "height": 473,
+      "byteLength": 305020,
+      "alphaBounds": [
+        16,
+        16,
+        332,
+        457
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            186,
+            454
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
@@ -57129,56 +57465,224 @@
       "stageId": "vegetative-growth",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "4f55da4f2670ad4751b3b77d16e4d12eb8e438cb",
+      "sha256": "6cae9de9b11cdfe8f3e2055d813b0689db315199b8dc41a490fe62fffac858b1",
+      "width": 872,
+      "height": 1422,
+      "byteLength": 2073597,
+      "alphaBounds": [
+        16,
+        16,
+        856,
+        1406
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            353,
+            1403
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "a418ceddb24edcda7407cd3e140b0e1837497908",
+      "sha256": "ea6612e81e441f19e5b33ba24b4a0c21adf89072ff4c204a4b5a5b05801e4999",
+      "width": 778,
+      "height": 1407,
+      "byteLength": 1786779,
+      "alphaBounds": [
+        16,
+        16,
+        762,
+        1391
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            319,
+            1388
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "b5de4d97b6145d2706a37cd875f5b1709032b664",
+      "sha256": "e9bac86cb1623acdb27b9b4530fb6d235f55e7d510a0b7725c7de37785f4b993",
+      "width": 1060,
+      "height": 1442,
+      "byteLength": 2078868,
+      "alphaBounds": [
+        16,
+        16,
+        1044,
+        1426
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            317,
+            1423
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "df67183d09acf7c5059cd9d05623948d733d0058",
+      "sha256": "f9fd88f3590ec52a30bbc6868341dc7652149897fc945cbcf71c8fd816feeb0c",
+      "width": 1036,
+      "height": 1050,
+      "byteLength": 1798757,
+      "alphaBounds": [
+        16,
+        16,
+        1020,
+        1034
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            549,
+            1032
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "be49a5ea5b71a80e82aa2ad82044687ef21d81d0",
+      "sha256": "ebbda7f94ae474afe17e5706a7125e37956de30b2ecff644f0799f1ba218faca",
+      "width": 920,
+      "height": 1418,
+      "byteLength": 2260884,
+      "alphaBounds": [
+        16,
+        16,
+        904,
+        1402
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            356,
+            1398
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "baf5013f6b64abc963367a64eaea8e453f57c122",
+      "sha256": "51365c608e893d0532e069d9572638b1316ea2fc9d240083ee275c17e3f61d11",
+      "width": 752,
+      "height": 1439,
+      "byteLength": 2070828,
+      "alphaBounds": [
+        16,
+        16,
+        736,
+        1423
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            321,
+            1419
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "vegetative-growth",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/vegetative-growth"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/vegetative-growth",
+      "gitBlob": "cb18f1be082983532135623826f2e33045893308",
+      "sha256": "e5171883eab33d58f6a469616acc263776b20fd6c7ddd3278d0c95541eee9be9",
+      "width": 697,
+      "height": 1440,
+      "byteLength": 1850786,
+      "alphaBounds": [
+        16,
+        16,
+        681,
+        1424
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            317,
+            1421
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
@@ -57196,56 +57700,224 @@
       "stageId": "flowering",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "e072edae8d66ebdc5c29dfaf33996664c168a25c",
+      "sha256": "69fbe4ef58fd44498c77e3b85fd296be8e112f9dc831990c7449b2a1a1488b6c",
+      "width": 443,
+      "height": 532,
+      "byteLength": 403212,
+      "alphaBounds": [
+        16,
+        16,
+        427,
+        516
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            231,
+            514
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "025b73c6abf3a701fad2983326e38d1a4b4b38f4",
+      "sha256": "915f295fdb4d0e750eb2fce459a2f5a6e04a546fc157e90386da7e0e7416693c",
+      "width": 337,
+      "height": 512,
+      "byteLength": 320524,
+      "alphaBounds": [
+        16,
+        16,
+        321,
+        496
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            177,
+            494
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "2ac8d0fe4213da99b7db28c6452d1ee0bb4667bc",
+      "sha256": "4e666cf6831a0f8dfe809ad8c654e5b87e47737f1c41d7b32283e3801a0659be",
+      "width": 452,
+      "height": 487,
+      "byteLength": 391687,
+      "alphaBounds": [
+        16,
+        16,
+        436,
+        471
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            271,
+            469
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "225ffd4c1617a58ff14269a21811cccc13b61acc",
+      "sha256": "ed11da55718eab49062751f3482699d35c4bd125e196d7934a1806a568860705",
+      "width": 466,
+      "height": 503,
+      "byteLength": 409068,
+      "alphaBounds": [
+        16,
+        16,
+        450,
+        487
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            242,
+            485
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "bca1277c9ec95674f44690e0bf71f3c66f44b4ad",
+      "sha256": "8cd334f878bc474b89f41aca3211a0d9339575d23f9df9e6d0f1d9eb4a97db98",
+      "width": 382,
+      "height": 544,
+      "byteLength": 373137,
+      "alphaBounds": [
+        16,
+        16,
+        366,
+        528
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            226,
+            526
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "ed686d11868d4c19cd8589ad236dfa7bb2c2d885",
+      "sha256": "766056553c5b730eb7c48c37f14244b4495eb06f8be464ddd5651b67b4be541c",
+      "width": 366,
+      "height": 548,
+      "byteLength": 361672,
+      "alphaBounds": [
+        16,
+        16,
+        350,
+        532
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            204.5,
+            530
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "flowering",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/flowering"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/flowering",
+      "gitBlob": "bf8610ffbcc07849667ede975fa5a619e5936635",
+      "sha256": "d72fb7649b21a8410cae6591aedce962857bc82604606dfd3abdccc7d2e797b7",
+      "width": 380,
+      "height": 544,
+      "byteLength": 378209,
+      "alphaBounds": [
+        16,
+        16,
+        364,
+        528
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            202,
+            526
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
@@ -57263,56 +57935,224 @@
       "stageId": "ripening",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "1ece73207d8f3e87ed493dd699a61f90b14a918f",
+      "sha256": "5b740d3db665a27e51cd91028563bb032cd7443b1667ad68a24a5932ddd62eaf",
+      "width": 902,
+      "height": 1430,
+      "byteLength": 2305622,
+      "alphaBounds": [
+        16,
+        16,
+        886,
+        1414
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            357.5,
+            1411
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "5eb536a3b1edcbfee2a879754739d45f15ec6e81",
+      "sha256": "243b759f6e5d53be2450d1126b06fcd453f88ef56e9fdbc14f0ed219fcd5be15",
+      "width": 776,
+      "height": 1446,
+      "byteLength": 1933139,
+      "alphaBounds": [
+        16,
+        16,
+        760,
+        1430
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            336,
+            1426
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "df97e74ca33bda6ce2f74e7ec7c67a1004689613",
+      "sha256": "58aca2c9bb5c592a1d049a4e705e292f966fb381825f038b911aae3d7a52e5ca",
+      "width": 1025,
+      "height": 1443,
+      "byteLength": 2295798,
+      "alphaBounds": [
+        16,
+        16,
+        1009,
+        1427
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            326,
+            1425
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "f91e47ff84606e168a06fd53b0ebd3672a32a01b",
+      "sha256": "3cbe798f0765e0eefab01d3031013b3f90709822538eb0dab86d70ecad7a4ced",
+      "width": 1071,
+      "height": 1132,
+      "byteLength": 1976335,
+      "alphaBounds": [
+        16,
+        16,
+        1055,
+        1116
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            545,
+            1114
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "a6da091efa1388d98cd6b61c2ffb3d1d49da11e2",
+      "sha256": "39255bbfd5747c932048106b354989dc9ae37a5b494e982a34e8755761ab6dcd",
+      "width": 854,
+      "height": 1451,
+      "byteLength": 2174976,
+      "alphaBounds": [
+        16,
+        16,
+        838,
+        1435
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            346,
+            1432
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "705add033d3275baffc1e496e2f6e84feb7694a7",
+      "sha256": "677fe9c04cb736489e99a142fcb4e0c63469b4db7ee2d6304b8acbfed1fa723d",
+      "width": 740,
+      "height": 1334,
+      "byteLength": 1796801,
+      "alphaBounds": [
+        16,
+        16,
+        724,
+        1318
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            327,
+            1314
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "ripening",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/ripening"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/ripening",
+      "gitBlob": "9883dfe378fe7dfbb5a048ca0ce54df9af8e55ec",
+      "sha256": "8f3f4a3a4a2e1a2e31c1885a86622a86c4e9d12fe636d62f9186be04dfe1f4de",
+      "width": 744,
+      "height": 1440,
+      "byteLength": 1963918,
+      "alphaBounds": [
+        16,
+        16,
+        728,
+        1424
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            359,
+            1421
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
@@ -57330,56 +58170,224 @@
       "stageId": "harvest",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "ec95ea0a54cb8c670e7c85d65190ef448bc5f0db",
+      "sha256": "e5e4e0c75851e92f87c3a5988667c8d24a8c932d94c8751bed667da044e9f188",
+      "width": 455,
+      "height": 541,
+      "byteLength": 468131,
+      "alphaBounds": [
+        16,
+        16,
+        439,
+        525
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            235,
+            523
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "409544c8a51070684985f08822420f1b9b797416",
+      "sha256": "8b046913efdf8862c4674415425765937e3b59eab122f9a620ed6410b7ad2abb",
+      "width": 346,
+      "height": 532,
+      "byteLength": 354234,
+      "alphaBounds": [
+        16,
+        16,
+        330,
+        516
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            194.5,
+            513
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "7dc48cb0e60886c952a7475277822f7af5f83ce1",
+      "sha256": "23ddf9fcb6fa27e0baf731840679e463498c5a062b3989c2f1bf297f7d523105",
+      "width": 504,
+      "height": 524,
+      "byteLength": 500940,
+      "alphaBounds": [
+        16,
+        16,
+        488,
+        508
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            253,
+            505
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "809e10600b60b9f66cc7dbd742c9857a94c15d21",
+      "sha256": "d2fe761fd4b493e6ec111fc7e5b652cf67b43daccd05222f15b99063c1d6223c",
+      "width": 474,
+      "height": 527,
+      "byteLength": 456782,
+      "alphaBounds": [
+        16,
+        16,
+        458,
+        511
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            197,
+            507
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "ce4828b742135d71d944dd9a0c8442736c0d2389",
+      "sha256": "caa9b642fac819d187946bf841a15c9c5ffedb6feb0b0b30005bd1253772656e",
+      "width": 396,
+      "height": 539,
+      "byteLength": 403772,
+      "alphaBounds": [
+        16,
+        16,
+        380,
+        523
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            226,
+            521
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "61decdb0d0063e34c19eb9b6c6df8adc8d953be9",
+      "sha256": "ba630608f5d01b9bd31fb865a7c0e368885f18ab62d428622f5f7677ed6341dc",
+      "width": 388,
+      "height": 541,
+      "byteLength": 394558,
+      "alphaBounds": [
+        16,
+        16,
+        372,
+        525
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            226,
+            523
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "prairie-dawn",
       "stageId": "harvest",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "prairie-dawn/harvest"
+      "status": "native-artwork-review-pending",
+      "sourceReference": "prairie-dawn/harvest",
+      "gitBlob": "d74a120f9ae54f9e752e92b7a02b111da7c72c0d",
+      "sha256": "8f38e0d25482fad19beda97c2aced53377d52eedfb2515f206fda489ea994724",
+      "width": 420,
+      "height": 546,
+      "byteLength": 454296,
+      "alphaBounds": [
+        16,
+        16,
+        404,
+        530
+      ],
+      "scaleStatus": "pending-manual-landmark-cross-check",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            245,
+            527
+          ]
+        },
+        "status": "provisional-silhouette-only",
+        "runtimeEligibility": false
+      },
+      "evidenceRef": "qualification/abl-gfx05-10/final-native-qualification.json"
     },
     {
       "characterId": "molasses-mortimer",
@@ -59070,5 +60078,20 @@
     ],
     "mergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
     "closureReceipt": "qualification/abl-gfx05-09/merge-and-closure.json"
+  },
+  "prairieDawnQualification": {
+    "status": "native integrity passed; final visual and anatomy pending",
+    "sourceCommit": "f94cdd4b5ffcc0c72c0ab34e9dd5a5417abcf26a",
+    "reviewRepositoryPath": "qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png",
+    "independentReadback": "qualification/abl-gfx05-10/independent-readback.json",
+    "visualIssues": [
+      "Seven Vegetative Growth originals have incorrect flattened tails; local corrective sheet generated, replacement bytes not yet transferred.",
+      "Flowering originals have premature silver hair and baked guitar/rock.",
+      "Germination and Taking Root working poses have baked guitar; wardrobe variants and affectionate pose review pending.",
+      "Ripening affectionate self-embrace lacks open arms.",
+      "Harvest working/relaxing/affectionate have baked accessories; wardrobe differs.",
+      "Final matched facial/torso scale and contact/interaction anchors remain pending."
+    ],
+    "runtimeEligibility": false
   }
 }

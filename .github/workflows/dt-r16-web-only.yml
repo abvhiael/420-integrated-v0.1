@@ -1,0 +1,63 @@
+name: DT-R16 WebKit targeted data and responsive qualification
+on:
+  push:
+    branches: [dt-r16-web-only]
+    paths: [dt-r16-web.request]
+permissions:
+  contents: read
+jobs:
+  data:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright/python:v1.51.0-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      DT16_BROWSER: ${{ matrix.engine }}
+      DT16_HEADED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c0a2976e79d83edecd81d79f6a95d42a35baef35
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact source and install affected browser only
+        id: setup
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt16-data"; mkdir -p "$d"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "c0a2976e79d83edecd81d79f6a95d42a35baef35"
+          git rev-parse HEAD > "$d/source.txt"
+          node --check doobtube/web/app.js
+          node doobtube/web/scripts/build.mjs
+          python -m pip install playwright==1.51.0
+          python -m playwright install "$DT16_BROWSER"
+      - name: Exact data interaction and invalid input regression
+        run: |
+          set -euo pipefail
+          xvfb-run -a python -m unittest -v doobtube.tests.test_dt_r16_browser.ResponsiveTests.test_data_form 2>&1 | tee "$RUNNER_TEMP/dt16-data/data.log"
+      - name: Complete previously interrupted WebKit responsive and owner workflow
+        if: matrix.engine == 'webkit' && !cancelled() && steps.setup.outcome == 'success'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dt16-axe" --no-audit --no-fund axe-core@4.10.3
+          export DT16_AXE="$RUNNER_TEMP/dt16-axe/node_modules/axe-core/axe.min.js"
+          xvfb-run -a python -m unittest -v doobtube.tests.test_dt_r16_browser.ResponsiveTests.test_responsive_owner_and_navigation 2>&1 | tee "$RUNNER_TEMP/dt16-data/responsive.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt16-data-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dt16-data
+          if-no-files-found: error

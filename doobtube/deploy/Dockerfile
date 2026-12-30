@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-postgres
 COPY doobtube/ doobtube/
 COPY --from=web /src/doobtube/web/dist/ doobtube/web/dist/
 RUN python -m doobtube.ops.release_manifest --source "$SOURCE_SHA" --root /app/doobtube --manifest /app/doobtube/backend-build.json
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DOOBTUBE_SOURCE_SHA=$SOURCE_SHA
 USER 10001:10001
 STOPSIGNAL SIGTERM
-ENTRYPOINT ["python","-m","doobtube.ops.service","--config","/run/doobtube/service.json"]
+ENTRYPOINT ["python","-m","doobtube.ops.container_start","--role","backend","--config","/run/doobtube/service.json"]

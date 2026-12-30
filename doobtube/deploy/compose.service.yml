@@ -36,7 +36,7 @@ services:
     profiles: ["projection"]
     image: doobtube-backend:${SOURCE_SHA:?exact source revision required}
     pull_policy: never
-    entrypoint: ["python","-m","doobtube.ops.projector","--config","/run/doobtube/service.json"]
+    entrypoint: ["python","-m","doobtube.ops.container_start","--role","projector","--config","/run/doobtube/service.json"]
     depends_on:
       backend:
         condition: service_healthy

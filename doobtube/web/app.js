@@ -10,7 +10,7 @@ import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
 import {mountAppSession} from './420id-client.mjs';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={dataEpoch:0,dataBusy:false,auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null,playbackEpoch:0,playbackTimer:null,visibilityTimer:null,playbackRecoveries:0};
+const state={uploadBusy:false,dataEpoch:0,dataBusy:false,auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null,playbackEpoch:0,playbackTimer:null,visibilityTimer:null,playbackRecoveries:0};
 function text(sel,value){const n=$(sel);if(n)n.textContent=String(value??'—');}
 function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
@@ -20,7 +20,7 @@ function clearSensitive(){
   clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
   caseEpoch++;caseSnapshot=null;reviewEpoch++;reviewSnapshot=null;reviewCursor='';setChildren('#case-history',[]);setChildren('#moderator-list',[]);setChildren('#moderator-history',[]);show('#moderator-panel',false);state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   libraryEpoch++;preferencesEpoch++;subscriptionsEpoch++;subscriptionItems=[];setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);savedPreferences={};applyPreferences({});
-  resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);resetLibraryNavigation();resetUploadProgress();resetData();clearWatchMetadata();
+  resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);resetLibraryNavigation();resetUploadProgress();resetData(true);clearWatchMetadata();
   if($('#upload-file'))$('#upload-file').value='';
   for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form','#moderator-form'])$(selector)?.reset();
   const publicTarget=parseRoute(location.hash);if(publicTarget.name==='moderation'&&/^dt-[0-9a-f]{64}$/.test(publicTarget.param))$('#case-target').value=publicTarget.param;
@@ -34,7 +34,7 @@ function acceptSession(value){
   const old=state.session;
   if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
   if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet||old.moderator===true&&value.moderator!==true))clearSensitive();
-  state.session=value;show('#identity-profile-form',value?.walletVerified===true);
+  state.session=value;show('#identity-profile-form',value?.walletVerified===true);if(parseRoute(location.hash).name==='data'&&dataAvailable())status('#data-state','Enter or check a publication ID.');
   renderRuntime();if(value&&(value.account||value.walletVerified)&&state.dt){void loadPreferences();if(parseRoute(location.hash).name==='library')void loadLibrary();if(parseRoute(location.hash).name==='subscriptions')void loadSubscriptions();}
 }
 function requireWallet(scope){
@@ -46,7 +46,7 @@ function requireWallet(scope){
   return state.wallet;
 }
 function card(item){
-  const a=document.createElement('a');a.className='card';a.href=href('watch',item.media_asset_id||item.id||'');
+  const a=document.createElement('a');a.className='card';const id=item.media_asset_id||item.id||'';if(/^dt-[0-9a-f]{64}$/.test(id))a.href=href('watch',id);
   const strong=document.createElement('strong');strong.textContent=item.title||item.id||item.media_asset_id||'Untitled video';
   const small=document.createElement('small');small.textContent=(item.creator_ref||item.owner_ref||'Unknown creator')+' · '+(item.status||item.state||'PUBLIC');
   a.append(strong,small);return a;
@@ -104,7 +104,7 @@ async function boot(){
     }
     if(state.config.services.doobtube.baseUrl)state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl,auth:state.auth});
     const r=readiness(state.config);
-    if(!r.ready){status('#global-status','Repository preview is fail-closed: '+r.missing.join(', ')+' unresolved. Public fixture/browser tests remain available in qualification.','pending');route();return;}
+    if(!r.ready){status('#global-status','Public service unavailable: '+r.missing.join(', ')+' unresolved.','pending');return;}
     state.dt=new DoobTubeService({baseUrl:state.config.services.doobtube.baseUrl,auth:state.auth});
     state.media=new MediaService({baseUrl:state.config.services.media.baseUrl,auth:state.auth});
     [state.compat,state.caps]=await Promise.all([state.media.compatibility(),state.media.capabilities()]);
@@ -113,7 +113,7 @@ async function boot(){
     if(state.session?.account||state.session?.walletVerified)await loadPreferences();
     await loadFeed();
   }catch(e){status('#global-status',e.message||String(e),'error');state.dt=null;state.media=null;state.compat=null;state.caps=null;}
-  finally{renderRuntime();route();}
+  finally{if(!state.media){show('#feed-loading',false);show('#feed-empty',false);show('#feed-error',true);text('#feed-error','Public discovery is unavailable until the canonical runtime is resolved.');}renderRuntime();route();}
 }
 async function connect(){
   try{
@@ -129,7 +129,7 @@ async function connect(){
 let feedEpoch=0;
 async function loadFeed({append=false}={}){
   const epoch=++feedEpoch;
-  if(!state.dt){show('#feed-loading',false);show('#feed-empty',false);show('#feed-error',true);text('#feed-error','Public discovery is unavailable until the canonical runtime is resolved.');return;}
+  if(!state.dt||!state.media||!feature(state.config,'feed')){show('#feed-loading',false);show('#feed-empty',false);show('#feed-error',true);text('#feed-error','Public discovery is unavailable until the canonical runtime is resolved.');return;}
   show('#feed-loading',true);show('#feed-error',false);show('#feed-empty',false);$('#feed-refresh').disabled=true;$('#feed-more').disabled=true;
   try{
     const p=await state.dt.feed({cursor:append?state.feedCursor:'',limit:24});
@@ -314,11 +314,11 @@ async function loadNotices(v){
  }catch(e){if(ticket===subscriptionsEpoch&&epoch===state.authorityEpoch){setChildren('#subscription-notices',[]);status('#subscriptions-state','Delivery status unavailable; retry.','error');}}
 }
 let libraryCursor='',libraryTrail=[];
-function resetLibraryNavigation(){libraryCursor='';libraryTrail=[];state.assetCursor='';show('#library-prev',false);show('#library-more',false);text('#library-page-state','Connect a verified wallet to view your library.');}
+function resetLibraryNavigation(){libraryCursor='';libraryTrail=[];state.assetCursor='';$('#refresh-library').disabled=false;show('#library-loading',false);show('#library-prev',false);show('#library-more',false);text('#library-page-state','Connect a verified wallet to view your library.');}
 async function loadLibrary({append=false,back=false}={}){
  const epoch=++libraryEpoch,authority=state.authorityEpoch;
  const cursor=append?state.assetCursor:back?libraryTrail.at(-1):'';
- if((append||back)&&cursor===undefined||append&&!cursor)return;
+ if(((append||back)&&cursor===undefined)||(append&&!cursor))return;
  if(!append&&!back){libraryTrail=[];libraryCursor='';}
  state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);
  show('#library-empty',false);show('#library-more',false);show('#library-prev',false);show('#library-error',false);$('#refresh-library').disabled=true;
@@ -336,14 +336,14 @@ async function loadLibrary({append=false,back=false}={}){
    info.textContent=v.status+' · '+v.visibility+' · revision '+v.version;manage.textContent='Manage publication';manage.type='button';
    manage.onclick=()=>{location.hash=href('upload');$('#publication-id').value=v.id;$('#publication-version').value='';void refreshPublication();};
    d.append(a,info,manage);
-   if(state.caps?.features?.['media.publication_deletion_v1']===true){const notice=document.createElement('small');notice.setAttribute('role','status');notice.textContent='Deletion status not checked';const buttons=[['Check deletion status',async()=>state.media.deletion(v.id)],['Export metadata',async()=>state.media.exportPublication(v.id)],['Request deletion',async()=>{if(!confirm('Withdraw this publication immediately and request retirement of its original and derivatives? Immutable chain records and applicable holds remain.'))return null;return state.media.deletion(v.id,v.version,idempotencyKey('publication-delete'));}]];for(const [label,action] of buttons){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=async()=>{const epoch=state.authorityEpoch;button.disabled=true;try{requireWallet('library');const result=await action();if(!result||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='library')return;if(result.schema){const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=v.id+'-metadata.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent='Metadata exported; no media bytes or secrets.';}else{notice.textContent=result.state+(result.legal_hold?' · hold active':'')+' · immutable records retained';if(label==='Request deletion'){clearPlayback('Publication withdrawn');await loadLibrary();}}}catch(e){if(epoch===state.authorityEpoch)notice.textContent='Request not confirmed: '+(e.message||String(e));}finally{button.disabled=false;}};d.append(button);}d.append(notice);}
+   if(state.caps?.features?.['media.publication_deletion_v1']===true){const notice=document.createElement('small');notice.setAttribute('role','status');notice.textContent='Deletion status not checked';const buttons=[['Check deletion status',async()=>state.media.deletion(v.id)],['Export metadata',async()=>state.media.exportPublication(v.id)],['Request deletion',async()=>{if(!confirm('Withdraw this publication immediately and request retirement of its original and derivatives? Immutable chain records and applicable holds remain.'))return null;return state.media.deletion(v.id,v.version,idempotencyKey('publication-delete'));}]];for(const [label,action] of buttons){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=async()=>{const epoch=state.authorityEpoch;button.disabled=true;try{requireWallet('library');const result=await action();if(!result||epoch!==state.authorityEpoch||parseRoute(location.hash).name!=='library')return;if(result.schema){downloadMetadata(result,v.id,state.session.wallet);notice.textContent='Metadata exported; no media bytes or secrets.';}else{notice.textContent=deletionText(result,v.id,state.session.wallet);if(label==='Request deletion'){clearPlayback('Publication withdrawn');await loadLibrary();}}}catch(e){if(epoch===state.authorityEpoch)notice.textContent='Request not confirmed: '+(e.message||String(e));}finally{button.disabled=false;}};d.append(button);}d.append(notice);}
    if(v.upload&&/^[0-9a-f]{64}$/.test(v.upload.upload_id)){
     const progress=document.createElement('small');progress.textContent='Upload '+v.upload.state+' · '+v.upload.offset+' / '+v.upload.size_bytes+' bytes';d.append(progress);
     if(v.upload.state==='RECEIVING'){const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Abandon staging';cancel.onclick=async()=>{if(!confirm('Abandon this staged upload?'))return;const epoch=state.authorityEpoch;try{requireWallet('upload');await state.media.abandonUpload(v.upload.upload_id,idempotencyKey('abandon'));if(epoch===state.authorityEpoch)await loadLibrary();}catch(e){if(epoch===state.authorityEpoch){show('#library-error',true);text('#library-error',e.message||String(e));}}};d.append(cancel);}
    }return d;
   }));
-  show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);show('#library-prev',libraryTrail.length>0);text('#library-page-state','Page '+(libraryTrail.length+1)+' · '+state.assets.length+' publications'+(state.assetCursor?' · more available':''));
- }catch(e){if(epoch!==libraryEpoch||authority!==state.authorityEpoch)return;state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);show('#library-error',true);text('#library-error',e.message||String(e));}
+  show('#library-empty',state.assets.length===0);show('#library-more',!!state.assetCursor);show('#library-prev',libraryTrail.length>0);text('#library-page-state','Page '+(libraryTrail.length+1)+' · '+state.assets.length+' publications'+(state.assetCursor?' · more available':''));if(append||back)$('#library-page-state').focus();
+ }catch(e){if(epoch!==libraryEpoch||authority!==state.authorityEpoch)return;state.assets=[];state.assetCursor='';setChildren('#library-grid',[]);text('#library-page-state','Library unavailable. Refresh to restart from the first page.');show('#library-error',true);text('#library-error',e.message||String(e));}
  finally{if(epoch===libraryEpoch){show('#library-loading',false);$('#refresh-library').disabled=false;}}
 }
 async function doTransport(retry){
@@ -355,25 +355,27 @@ async function doTransport(retry){
   status('#upload-state','Canonical Storage custody verified: '+out.asset_id+'. Attach the canonical processing job below.','success');
   void refreshPublication();
 }
+function setUploadBusy(busy){state.uploadBusy=busy;for(const id of ['#prepare-upload','#retry-upload','#abandon-upload'])$(id).disabled=busy;$('#upload-form').setAttribute('aria-busy',String(busy));}
 async function prepareUpload(event){
-  event.preventDefault();
+  event.preventDefault();if(state.uploadBusy)return;const epoch=state.authorityEpoch;setUploadBusy(true);
   try{
     requireWallet('upload');resetUploadProgress();const file=$('#upload-file').files?.[0];const payload=admissionFromForm(new FormData(event.currentTarget),file);
     const retry=rememberRetry('upload',idempotencyKey('upload'),{payload,file});
     show('#retry-upload',true);await doTransport(retry);
-  }catch(e){status('#upload-state','Upload paused safely: '+(e.message||String(e)),'error');show('#retry-upload',!!retryState('upload'));}
+  }catch(e){if(epoch===state.authorityEpoch){status('#upload-state','Upload paused safely: '+(e.message||String(e)),'error');show('#retry-upload',!!retryState('upload'));}}
+  finally{setUploadBusy(false);}
 }
 async function retryUpload(){
-  const r=retryState('upload');if(!r)return status('#upload-state','Reselect the same file and canonical placement to recover the durable upload.','error');
-  try{requireWallet('upload');await doTransport(r);}catch(e){status('#upload-state','Retry paused: '+(e.message||String(e)),'error');}
+  if(state.uploadBusy)return;const epoch=state.authorityEpoch;const r=retryState('upload');if(!r)return status('#upload-state','Reselect the same file and canonical placement to recover the durable upload.','error');
+  setUploadBusy(true);try{requireWallet('upload');await doTransport(r);}catch(e){if(epoch===state.authorityEpoch)status('#upload-state','Retry paused: '+(e.message||String(e)),'error');}finally{setUploadBusy(false);}
 }
 async function abandonUpload(){
-  const r=retryState('upload');if(!r)return status('#upload-state','No selected upload. Reselect the canonical placement first.','error');
-  try{requireWallet('upload');const epoch=state.authorityEpoch;const v=await state.media.admitUpload(r.payload.payload,idempotencyKey('admit'));
+  if(state.uploadBusy)return;const authority=state.authorityEpoch;const r=retryState('upload');if(!r)return status('#upload-state','No selected upload. Reselect the canonical placement first.','error');
+  setUploadBusy(true);try{requireWallet('upload');const epoch=state.authorityEpoch;const v=await state.media.admitUpload(r.payload.payload,idempotencyKey('admit'));
     if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
     const out=await state.media.abandonUpload(v.upload_id,idempotencyKey('abandon'));if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');
     clearRetry('upload');show('#retry-upload',false);resetUploadProgress();status('#upload-state','Staging abandoned ('+out.state+'). Canonical capacity is not cancelled.','success');
-  }catch(e){status('#upload-state','Abandon paused: '+(e.message||String(e)),'error');}
+  }catch(e){if(authority===state.authorityEpoch)status('#upload-state','Abandon paused: '+(e.message||String(e)),'error');}finally{setUploadBusy(false);}
 }
 let captureAbort=null,captureStream=null,liveSessions=[],pendingLiveCreate=null,livePoll=null,viewingLive='',viewSequence=0,publicLive=[],publicEpoch=0,liveRefreshEpoch=0,liveBusy=false;
 function liveGuard(){
@@ -565,7 +567,7 @@ function refreshVisiblePublic(){
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus();});
 window.addEventListener('hashchange',()=>{route({focus:true});const r=parseRoute(location.hash);if(r.name==='home'||r.name==='search')refreshVisiblePublic();});
 setInterval(refreshVisiblePublic,60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearPublicLists();else refreshVisiblePublic();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearPublicLists();$('#feed-refresh').disabled=false;$('#feed-more').disabled=false;}else{refreshVisiblePublic();const r=parseRoute(location.hash);if(r.name==='watch'&&r.param)void loadAsset(r.param);}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
 $('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault();try{requireWallet();const v=await state.auth.profile($('#identity-profile-id').value.trim().toLowerCase());text('#identity-profile-state','Verified active profile '+v.profileId+' (display only).');}catch{ text('#identity-profile-state','Identity presentation unavailable; wallet-only viewing remains available.');}});
 $('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSensitive();void state.auth?.logout().then(()=>state.auth.refresh()).catch(()=>{});renderRuntime();});
@@ -623,15 +625,16 @@ function resetUploadProgress(){show('#upload-progress-wrap',false);$('#upload-pr
 function updateUploadProgress(v){
  if(!Number.isSafeInteger(v.offset)||!Number.isSafeInteger(v.size_bytes)||v.size_bytes<=0||v.offset<0||v.offset>v.size_bytes)return;
  show('#upload-progress-wrap',true);$('#upload-progress').max=v.size_bytes;$('#upload-progress').value=v.offset;
- text('#upload-progress-text',Math.floor(v.offset*100/v.size_bytes)+'% · '+v.offset+' / '+v.size_bytes+' bytes confirmed');
+ text('#upload-progress-text',Math.floor(v.offset*100/v.size_bytes)+'% · '+v.offset+' / '+v.size_bytes+' bytes confirmed'+(v.state==='STORED'?' · custody confirmed':' · staging/custody pending'));
 }
 function dataAvailable(){return !!(state.media&&state.session?.walletVerified&&state.caps?.features?.['media.publication_deletion_v1']===true&&feature(state.config,'library'));}
 function renderDataControls(){
  const enabled=dataAvailable()&&!state.dataBusy;
  for(const id of ['#data-check','#export-data','#delete-media'])$(id).disabled=!enabled;
 }
-function resetData(){
- state.dataEpoch++;$('#data-id').value='';status('#data-state','Connect a verified wallet and a qualified Media owner to manage data.');renderDataControls();
+function resetData(keepRoute=false){
+ state.dataEpoch++;const r=parseRoute(location.hash);$('#data-id').value=keepRoute&&r.name==='data'&&/^dt-[0-9a-f]{64}$/.test(r.param)?r.param:'';
+ status('#data-state',dataAvailable()?'Enter or check a publication ID.':'Connect a verified wallet and a qualified Media owner to manage data.');renderDataControls();
 }
 function deletionText(result,id,wallet){
  if(!result||result.asset_id!==id||result.owner_ref!==wallet||result.immutable_records_retained!==true||!['NOT_REQUESTED','RETENTION_PENDING','LEGAL_OR_CASE_HOLD','PENDING_CANONICAL_RETIREMENT','RETIRED'].includes(result.state))throw Error('Invalid owner deletion response');

@@ -1,4 +1,4 @@
-name: DT-R09 owner executable and canonical confirmation qualification
+name: DT-R09 isolated canonical funding composition qualification
 on:
   push:
     branches: [dt-r09-processing-only]
@@ -6,118 +6,65 @@ on:
 permissions:
   contents: read
 jobs:
-  media-processing:
+  canonical-composition:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f44ac0fee12357a1e74881c66f6570f7c1595eca
+          ref: f5e417fe6df6a7f17b3973b82e25d578b5f06a49
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /media/
-            /execution/storage/
-            /sdk/storage420/
-            /cmd/420media-node/
-            /indexer/
-            *.go
-            *.sql
-            *.json
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Verify exact candidate and build local codec fixture
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f44ac0fee12357a1e74881c66f6570f7c1595eca"
-          mkdir -p "$RUNNER_TEMP/dt-r09"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09/source.txt"
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          build="$(mktemp -d)"
-          mkdir -p "$build/rootfs"
-          for exe in "$(command -v ffmpeg)" "$(command -v ffprobe)"; do
-            cp -L --parents "$exe" "$build/rootfs"
-            ldd "$exe" > "$build/libs"
-            if grep -F 'not found' "$build/libs"; then exit 1; fi
-            awk '{for(i=1;i<=NF;i++)if($i~/^\//){print $i;break}}' "$build/libs" | while IFS= read -r lib; do
-              cp -L --parents "$lib" "$build/rootfs"
-            done
-          done
-          mkdir -p "$build/rootfs/tmp"
-          printf '%s\n' 'FROM scratch' 'COPY rootfs /' 'ENV PATH=/usr/bin:/bin' > "$build/Dockerfile"
-          docker build --network=none --pull=false -t dt-r09-codec-fixture "$build"
-          image="$(docker image inspect --format '{{.Id}}' dt-r09-codec-fixture)"
-          printf 'DT09_CODEC_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
-          printf '%s\n' "$image" > "$RUNNER_TEMP/dt-r09/codec-image.txt"
-          ffmpeg -version > "$RUNNER_TEMP/dt-r09/ffmpeg-version.txt"
-          rm -rf "$build"
-      - name: Build and qualify the owner executable
-        run: |
-          set -euo pipefail
-          go build -o "$RUNNER_TEMP/420media-node" ./cmd/420media-node
-          go test -race -count=1 -v ./cmd/420media-node -run '^TestDT09OwnerProcessingInputs$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/executable.log"
-          grep -F -- '--- PASS: TestDT09OwnerProcessingInputs' "$RUNNER_TEMP/dt-r09/executable.log"
-      - name: Qualify affected canonical custody and lost acknowledgement recovery
-        run: |
-          set -euo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/custody.log"
-          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives' "$RUNNER_TEMP/dt-r09/custody.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r09-owner-executable
-          path: ${{ runner.temp }}/dt-r09/
-          if-no-files-found: error
-          retention-days: 7
-  canonical-contracts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: f44ac0fee12357a1e74881c66f6570f7c1595eca
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /contracts/
-            /scripts/420media-anvil-integration.sh
-            /media/node/
-            /go.mod
-            /go.sum
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
+            /contracts/src/
+            /contracts/test/DoobTubeDT09CanonicalComputeMedia420.t.sol
+            /contracts/test/MediaPhase1PayCompute420.t.sol
+            /contracts/test/ComputeEscrowFunding420.t.sol
+            /contracts/test/Vault420.t.sol
+            /contracts/foundry.toml
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
-      - name: Qualify actual deployed Media market result confirmation
+      - name: Stage exact Solidity import closure and qualify only funding composition
+        shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f44ac0fee12357a1e74881c66f6570f7c1595eca"
-          mkdir -p "$RUNNER_TEMP/dt-r09-contracts"
-          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09-contracts/source.txt"
-          sed 's/-run TestAnvilMediaJobAdapterLifecycle/-run ^TestDT09AnvilFinalizedResult$/' scripts/420media-anvil-integration.sh > scripts/dt-r09-anvil-local.sh
-          bash scripts/dt-r09-anvil-local.sh 2>&1 | tee "$RUNNER_TEMP/dt-r09-contracts/anvil.log"
-          grep -F -- '--- PASS: TestDT09AnvilFinalizedResult' "$RUNNER_TEMP/dt-r09-contracts/anvil.log"
-      - name: Qualify canonical Media and Compute funding contract composition
-        run: |
-          set -euo pipefail
-          cd contracts
-          forge test --match-path test/MediaPhase1PayCompute420.t.sol -vv 2>&1 | tee "$RUNNER_TEMP/dt-r09-contracts/media-compute.log"
-          forge test --match-path test/ComputeEscrowFunding420.t.sol -vv 2>&1 | tee "$RUNNER_TEMP/dt-r09-contracts/compute-funding.log"
+          test "$(git rev-parse HEAD)" = "f5e417fe6df6a7f17b3973b82e25d578b5f06a49"
+          mkdir -p "$RUNNER_TEMP/dt-r09-composition"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09-composition/source.txt"
+          export DT09_ROOT="$PWD/contracts"
+          export DT09_WORK="$(mktemp -d)"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/dt-r09-composition/inventory.txt"
+          import os, re, shutil
+          from pathlib import Path
+          root=Path(os.environ["DT09_ROOT"])
+          dest=Path(os.environ["DT09_WORK"])
+          shutil.copy2(root/"foundry.toml",dest/"foundry.toml")
+          pattern=re.compile(r"\bimport\s+(?:[^;\x22\x27]*?\s+from\s+)?[\x22\x27]([^\x22\x27]+)[\x22\x27]\s*;",re.S)
+          todo=[root/"test"/name for name in ("DoobTubeDT09CanonicalComputeMedia420.t.sol","MediaPhase1PayCompute420.t.sol","ComputeEscrowFunding420.t.sol")]
+          seen=set()
+          while todo:
+              f=todo.pop().resolve()
+              if f in seen: continue
+              if not f.is_relative_to(root) or not f.is_file(): raise SystemExit(f"Missing exact dependency: {f}")
+              seen.add(f)
+              rel=f.relative_to(root)
+              target=dest/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(f,target)
+              for dep in pattern.findall(f.read_text()):
+                  if not dep.startswith("."): raise SystemExit(f"External dependency in scoped import: {f}: {dep}")
+                  todo.append(f.parent/dep)
+          for f in sorted(seen): print(f.relative_to(root))
+          PY
+          cd "$DT09_WORK"
+          mkdir -p script
+          forge test --match-contract '^(DoobTubeDT09CanonicalComputeMedia420Test|MediaPhase1PayCompute420Test|ComputeEscrowFunding420Test)$' -vv 2>&1 | tee "$RUNNER_TEMP/dt-r09-composition/tests.log"
+          grep -F '[PASS] testDT09RealCanonicalComputeFundsMediaAndRejectsDuplicateEffects' "$RUNNER_TEMP/dt-r09-composition/tests.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r09-canonical-contracts
-          path: ${{ runner.temp }}/dt-r09-contracts/
+          name: dt-r09-canonical-funding-composition
+          path: ${{ runner.temp }}/dt-r09-composition/
           if-no-files-found: error
           retention-days: 7

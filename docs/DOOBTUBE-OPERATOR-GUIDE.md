@@ -282,3 +282,7 @@ Before any release handoff materialize:
 - qualification lineage.
 
 Do not flip readiness booleans merely because repository tests pass.
+
+## Current pre-testnet release procedure (DT-R19/R20)
+
+The historical loopback launcher remains an intentionally unconfigured review profile. For the canonical private service, use [DT-R19 deployment reconciliation](doobtube/DT-R19-DEPLOYMENT.md) and [DT-R18 operating and recovery procedures](doobtube/DT-R18-OPERATIONS.md). Build and verify the exact source manifest with the pinned Node/Python image digests and patched Go toolchain; the static Worker is upload-only and must not serve the canonical hostname. The DT-R20 freeze evidence records the selected source and manifest separately from the release template, which retains false readiness flags. The existing PostgreSQL application/gateway schemas and isolation are qualified; actual deployed DSNs, issuer, owner bindings, ingress, scheduled backup and production-equivalent recovery remain live gates. No new hosting charges or subscription extensions are authorized before testnet. See the owner [testnet deferral record](../qualification/doobtube-dt-r19/testnet-deferral.json). Do not activate public traffic or promote repository evidence to live release acceptance.

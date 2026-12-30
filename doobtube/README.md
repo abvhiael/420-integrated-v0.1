@@ -10,7 +10,7 @@ Canonical Media service:
 
 ## Current repository scope
 
-Implemented and qualified on the audit branch:
+Implemented and qualified in the repository; the historical audit scope below is retained:
 
 - anonymous public discovery and playback presentation;
 - Wallet-gated creator/controller actions;
@@ -44,8 +44,8 @@ Not claimed here:
 - `doobtube/integration/` — retained Level 2 app integration harness.
 - `doobtube/security/` — app abuse/privacy/logging controls.
 - `doobtube/web/` — dependency-free static browser client.
-- `doobtube/ops/` — non-production deployment helpers.
-- `doobtube/deploy/` — non-production deployment profile.
+- `doobtube/ops/` — private runtime, release manifest, projection, telemetry and deployment helpers; the review launcher remains fail-closed.
+- `doobtube/deploy/` — non-production profile and private deployable backend/container, gateway and ingress templates.
 - `doobtube/release/` — repository release manifest.
 - `doobtube/tests/` — app qualification tests.
 - `docs/DOOBTUBE-*.md` — canonical architecture, product, security, operator and reference documents.
@@ -143,3 +143,7 @@ It deliberately records:
 DOOBTUBE-11 owns the final repository Level 3 exact-head closeout.
 
 DOOBTUBE-12 and DOOBTUBE-13 separately own public-testnet and production/Genesis release evidence.
+
+## Pre-testnet freeze and release boundaries
+
+DT-R01–R19 are closed at repository scope. See `docs/doobtube/DOOBTUBE-REMEDIATION-ROADMAP.md`, `docs/doobtube/DT-R19-DEPLOYMENT.md` and `docs/doobtube/DT-R18-OPERATIONS.md` for current deployment and operating instructions. The release template remains non-live; DT-R20 materializes a separate exact-source freeze manifest and reconciles retained evidence. Real testnet admission remains DOOBTUBE-12; production/Genesis release remains DOOBTUBE-13. No paid infrastructure extension is authorized before testnet.

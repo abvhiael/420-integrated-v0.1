@@ -174,7 +174,9 @@ var _ api.VideoPublications=(*VideoPublication)(nil)
  // List is an owner publication view, not a chain-index projection. Only
  // currently authorized PUBLIC publications can enter its candidate page.
  // Actual bytes are read and checked when an item is opened or a locator issued.
-func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){
+func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.Page[api.PublicationView],error){return v.listPublications(ctx,"",cursor,limit)}
+func(v *VideoPublication) Channel(ctx context.Context,creator,cursor string,limit int)(api.Page[api.PublicationView],error){return v.listPublications(ctx,creator,cursor,limit)}
+func(v *VideoPublication) listPublications(ctx context.Context,creator,cursor string,limit int)(api.Page[api.PublicationView],error){
  page:=api.Page[api.PublicationView]{Items:[]api.PublicationView{}}
  if limit<1||limit>24||cursor!=""&&(!strings.HasPrefix(cursor,"dt-")||!scopedID.MatchString(strings.TrimPrefix(cursor,"dt-"))){return page,invalid()}
  unlock,e:=v.uploads.lock(ctx);if e!=nil{return page,e};defer unlock()
@@ -184,7 +186,7 @@ func(v *VideoPublication) List(ctx context.Context,cursor string,limit int)(api.
  for _,f:=range es{
   if !strings.HasSuffix(f.Name(),".json"){continue};count++;if count>scopedMaxRecords{return page,unavailable()}
   r,e:=v.uploads.load(strings.TrimSuffix(f.Name(),".json"));if e!=nil{return page,e}
-  if r.View.AssetID<=cursor||r.View.State!="STORED"||!r.Publication.Published||r.Publication.Withdrawn||pubVisibility(r)!="PUBLIC"{continue}
+  if creator!=""&&r.Wallet!=creator||r.View.AssetID<=cursor||r.View.State!="STORED"||!r.Publication.Published||r.Publication.Withdrawn||pubVisibility(r)!="PUBLIC"{continue}
   candidates=append(candidates,r)
  }
  sort.Slice(candidates,func(i,j int)bool{return candidates[i].View.AssetID<candidates[j].View.AssetID})

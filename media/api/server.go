@@ -45,6 +45,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/projection/blocks", s.handleProjection)
 	mux.HandleFunc("GET /v1/publications", s.handlePublicationList)
  mux.HandleFunc("GET /v1/library", s.handleOwnerLibrary)
+ mux.HandleFunc("GET /v1/channel-publications/{creator}", s.handleChannelPublications)
 	mux.HandleFunc("GET /v1/publications/{id}", s.handleVideoPublication)
 	mux.HandleFunc("POST /v1/publications/{id}", s.handleVideoPublication)
 	mux.HandleFunc("GET /v1/publications/{id}/locator", s.handleVideoPublication)
@@ -120,7 +121,7 @@ func (s *Server) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 	if s.scopedUploads!=nil && s.Security!=nil {
 		if caps.Features==nil { caps.Features=map[string]bool{} }
 		caps.Features["media.scoped_upload_v1"]=true
- if s.videoPublications!=nil { caps.Features["media.video_publication_v1"]=true; _,caps.Features["media.owner_library_v1"]=s.videoPublications.(OwnerLibrary) }
+ if s.videoPublications!=nil { caps.Features["media.video_publication_v1"]=true; _,caps.Features["media.owner_library_v1"]=s.videoPublications.(OwnerLibrary); _,caps.Features["media.channel_publications_v1"]=s.videoPublications.(ChannelPublications) }
 	}
  if caps.Features==nil{caps.Features=map[string]bool{}}
  caps.Features["media.browser_broadcast_v1"]=s.browserBroadcasts!=nil&&s.Security!=nil

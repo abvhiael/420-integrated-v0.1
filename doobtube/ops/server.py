@@ -128,10 +128,15 @@ class Handler(BaseHTTPRequestHandler):
                 for item in data["results"]:
                     if not isinstance(item,dict):raise NativeError("SEARCH_SCHEMA",502)
                     presentation=item.get("presentation",{});provenance=item.get("provenance",{})
+                    if not isinstance(presentation,dict) or not isinstance(provenance,dict):raise NativeError("SEARCH_SCHEMA",502)
                     if item.get("domain")!="asset" or presentation.get("category")!="media_asset" or provenance.get("source")!="420Indexer" or provenance.get("chainId")!=client.chain_id:continue
                     canonical=presentation.get("canonicalUrl","")
                     if not isinstance(canonical,str) or not re.fullmatch(r"/media/[A-Za-z0-9._:-]{1,160}",canonical):continue
                     asset_id=canonical.removeprefix("/media/")
+                    import hashlib
+                    source="media:"+asset_id.lower()
+                    stable="srch_"+hashlib.sha256(("420-search-result-v1|asset|420Indexer|"+source).encode()).hexdigest()
+                    if item.get("schema")!="420-search-result-v1" or item.get("sourceKey")!=source or item.get("id")!=stable:continue
                     if asset_id in seen:continue
                     try:asset=client.asset(asset_id)
                     except NativeError as exc:

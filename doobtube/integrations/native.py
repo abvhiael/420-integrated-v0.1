@@ -68,6 +68,12 @@ class MediaClient:
     def assets(self,cursor="",limit=24):
         return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
+    def channel(self,creator,cursor="",limit=24):
+        if not re.fullmatch(r"0x[0-9a-f]{40}",creator):raise NativeError("INVALID_CREATOR",400)
+        p=media_page(self._call("GET","/v1/channel-publications/"+creator+"?"+page_query(cursor,limit,max_cursor=512)))
+        if len(p["items"])>limit or any(x.get("owner_ref")!=creator or x.get("status")!="PUBLISHED" or x.get("visibility")!="PUBLIC" for x in p["items"]):raise NativeError("CHANNEL_SCOPE_MISMATCH",502)
+        return p
+
     def library(self,cursor,limit,session,wallet):
         if not session or not re.fullmatch(r"0x[0-9a-f]{40}",wallet):raise NativeError("MEDIA_SESSION_REQUIRED",401)
         p=media_page(self._call("GET","/v1/library?"+page_query(cursor,limit,max_cursor=512),session=session))

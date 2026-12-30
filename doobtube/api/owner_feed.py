@@ -41,7 +41,11 @@ class OwnerFeed:
         caps=client.capabilities() if hasattr(client,"capabilities") else {}
         scoped=caps.get("features",{}).get("media.video_publication_v1") is True
         self._enumerate_pages(client.assets,100,ids,all_ids,False,scoped,creator)
-        if scoped:self._enumerate_pages(client.published,24,ids,all_ids,True,True,creator)
+        if scoped:
+            fetch=client.published
+            if creator is not None and re.fullmatch(r"0x[0-9a-f]{40}",creator) and caps.get("features",{}).get("media.channel_publications_v1") is True:
+                fetch=lambda cursor,limit:client.channel(creator,cursor,limit)
+            self._enumerate_pages(fetch,24,ids,all_ids,True,True,creator)
         return ids
     def _enumerate_pages(self,fetch,limit,ids,all_ids,only_scoped,scoped,creator=None):
         cursor="";seen=set()

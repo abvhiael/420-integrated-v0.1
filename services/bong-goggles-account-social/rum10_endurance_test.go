@@ -51,7 +51,7 @@ func rum10Settlement(t *testing.T,before,after ru.State,seed int){
 }
 type rum10Bucket struct{Matches,Commands,Hands,Blocked,Rummy,MaxCommands,MaxLedger,MaxStateBytes int; MaxDecisionMicros int64}
 func TestRUM10Endurance(t *testing.T){
- shard,e:=strconv.Atoi(os.Getenv("RUM10_SHARD"));if e!=nil||shard<0||shard>=10{t.Fatal("explicit RUM10_SHARD 0..9 required")}
+ if os.Getenv("RUM10_SHARD")==""{t.Skip("explicit endurance shard only")}; shard,e:=strconv.Atoi(os.Getenv("RUM10_SHARD"));if e!=nil||shard<0||shard>=10{t.Fatal("explicit RUM10_SHARD 0..9 required")}
  out:=os.Getenv("RUM10_EVIDENCE");if out==""{t.Fatal("RUM10_EVIDENCE required")}
  levels:=[]string{"easy","medium","hard"};variants:=[]string{"classic","joker"}
  counts:=map[string]*rum10Bucket{};total:=0;began:=time.Now()
@@ -99,7 +99,7 @@ func TestRUM10Endurance(t *testing.T){
   if !reflect.DeepEqual(winners,s.MatchWinners){t.Fatalf("seed=%d match ranking",seed)}
   if cfg.Kind=="hands"&&s.HandNumber!=cfg.Limit||cfg.Kind=="points"&&max<cfg.Limit&&s.HandNumber!=100{t.Fatalf("seed=%d premature completion",seed)}
   if int(s.Revision)>b.MaxCommands{b.MaxCommands=int(s.Revision)}
-  raw,_:=json.Marshal(s);if len(raw)>b.MaxStateBytes{b.MaxStateBytes=len(raw)}
+  raw,_:=json.Marshal(s);if len(raw)>64*1024*1024||b.MaxDecisionMicros>3000000{t.Fatalf("seed=%d resource budget exceeded",seed)};if len(raw)>b.MaxStateBytes{b.MaxStateBytes=len(raw)}
   b.Matches++;total++
   if total%100==0{t.Logf("RUM10 shard=%d completed=%d elapsed=%s",shard,total,time.Since(began))}
  }

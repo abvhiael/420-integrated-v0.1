@@ -58,12 +58,15 @@ class BroadcastBrowser(unittest.TestCase):
             t=threading.Thread(target=s.serve_forever,daemon=True);t.start()
             try:
                 with sync_playwright() as pw:
-                    browser=pw.chromium.launch(args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--autoplay-policy=no-user-gesture-required"])
+                    browser=pw.chromium.launch(channel="chrome",args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--autoplay-policy=no-user-gesture-required"])
                     page=browser.new_page(viewport={"width":390,"height":844},has_touch=True)
                     page.on("pageerror",lambda e:print("pageerror",str(e),flush=True))
                     page.goto("http://127.0.0.1:"+str(s.server_port)+"/#/live")
                     page.locator("#live-view-list button").first.click(timeout=15000)
-                    page.wait_for_function("document.querySelector('#live-viewer').readyState>=1",timeout=15000)
+                    try:page.wait_for_function("document.querySelector('#live-viewer').readyState>=1",timeout=15000)
+                    except Exception:
+                        print("viewer diagnostics",page.evaluate("""()=>{const p=document.querySelector('#live-viewer');return {src:p.getAttribute('src'),state:p.readyState,network:p.networkState,error:p.error?.message,codec:p.canPlayType('video/mp4; codecs="avc1.42E01E"'),status:document.querySelector('#live-view-state').textContent}}"""),"ranges",s.ranges,flush=True)
+                        raise
                     page.evaluate("async()=>{const p=document.querySelector('#live-viewer');p.muted=true;await p.play()}")
                     page.wait_for_function("document.querySelector('#live-viewer').currentTime>0.2",timeout=15000)
                     s.revoked=True

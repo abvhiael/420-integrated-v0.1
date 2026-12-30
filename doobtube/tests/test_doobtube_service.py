@@ -66,6 +66,17 @@ class ServiceTests(unittest.TestCase):
         self.native.media.chain=421
         self.assertEqual(self.req("GET","/v1/readiness")[0],503)
         self.assertEqual(self.req("GET","/v1/feed")[0],502)
+    def test_unadopted_content_and_callback_routes(self):
+        # These surfaces are intentionally not adopted by DoobTube. Verify
+        # that the actual local relay does not contact the upstream owner.
+        calls=len(self.native.media.calls)
+        for path in ("/native/media/v1/thumbnails/dt-"+"a"*64,
+                     "/native/media/v1/posters/dt-"+"a"*64,
+                     "/native/media/v1/webhooks"):
+            self.assertEqual(self.req("GET",path)[0],404)
+        self.assertEqual(self.req("POST","/webhooks",b"{}")[0],404)
+        self.assertEqual(len(self.native.media.calls),calls)
+
     def test_protected_operations_and_restart(self):
         path="/v1/preferences";body=b'{"autoplay":true}'
         self.assertEqual(self.req("GET",path)[0],401)

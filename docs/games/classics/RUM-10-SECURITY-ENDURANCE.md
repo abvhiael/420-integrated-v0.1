@@ -1,19 +1,35 @@
 # RUM-10 — Security, concurrency and endurance qualification
 
-**Status: ACTIVE — qualification scope opened; implementation and execution not yet started.**
+**Status: CLOSED — internal scoped qualification.**
 
-Entry gate: [RUM-09](RUM-09-BROWSER-ACCESSIBILITY.md) closed and integrated at `394591a02e85f7da2dd021fd3b2a2463521b3525`. Reuse existing RUM-03/05/06/07/08/09 evidence only where source and dependencies remain qualified. This stage is internal qualification, not a production release.
+Entry gate: [RUM-09](RUM-09-BROWSER-ACCESSIBILITY.md) closed. No production activation or production migration authorized.
 
-## Open acceptance scope
+## Acceptance register
 
-- [ ] Verify authenticated session handling, authorization, room/seat/match isolation, outsider denial and concealed-card confidentiality across HTTP, browser and persisted state.
-- [ ] Qualify replay, stale-command rejection, request identity/idempotency, concurrent turns/actions and transactional settlement/statistics; prohibit double settlement or invalid state transitions.
-- [ ] Exercise malformed and oversized payloads, input validation, XSS/chat and moderation boundaries, error handling and fail-closed behavior.
-- [ ] Verify PostgreSQL transactional integrity, concurrency, restricted grants, restart/interruption/recovery, idempotent persistence, resource bounds and lifecycle cleanup against isolated services.
-- [ ] Run affected dependency/security scans and reconcile findings; retain source, dependency and scope identities.
-- [ ] Execute the original **10,000-match endurance qualification**, with card conservation, legal state transitions, scoring/settlement, termination and resource-bound assertions; preserve deterministic reproduction evidence and investigate failures.
-- [ ] Archive and independently verify exact-source qualification receipts; establish merge eligibility, integrate, verify merged identities and formally close RUM-10.
+| Requirement | Disposition |
+| --- | --- |
+| Authentication, authorization, room and seat isolation, concealed-card confidentiality | PASS — actual authenticated HTTP and private seat projections |
+| Stale/replayed/competing commands; settlement idempotency | PASS — independent PostgreSQL connection pools and simultaneous terminal retry |
+| Malicious payload rejection | PASS — canonical nested configuration, duplicate/aliased properties, oversized payload, injected authority fields and concealed-card rejection |
+| Stored/reflected XSS and chat moderation | PASS — actual Chromium tabletop; literal stored text, no injected DOM or execution, reflected payload rejection, blocked/outsider read and write denial |
+| PostgreSQL integrity, restart and interrupted operation | PASS — durable terminal transaction, real fresh OS service process, identical retry, fail-closed corrupted journal, cleared terminal scheduling |
+| Bounded resource consumption | PASS — verified cache cap 128, finite match/hand/command limits, observed maximum ledger 5,615 entries and serialized state 1,867,834 bytes; maximum observed AI decision 1,372 microseconds in this corpus |
+| Dependency vulnerability scans | PASS — scoped reachable Go scan and locked npm publisher scan reported zero findings |
+| 10,000-match endurance | PASS — ten nonoverlapping 1,000-match shards, 18 strata (Classic/Joker × 2/3/4 players × easy/medium/hard), all six multi-hand/points configurations sampled |
+| Card conservation and scoring | PASS — independent physical inventory and scoring oracle after transitions; 659,766 accepted commands, 10,738 settled hands, 652 blocked hands, 49 rummy settlements, zero failures |
+| Integration and evidence | PASS — 85 archive checksums, six qualified implementation blobs, zero mismatches, merge receipt independently verified |
 
-## Constraints
+## Implementation and evidence
 
-Only affected Rummy and genuinely dependent security/transaction suites may execute. Preserve valid prior evidence; do not run unrelated ResourceProtocol, Resource 8A8, authentication suites unrelated to the affected boundaries, Runtime Slice or other game suites. No production migrations, activation or rights disposition changes. RUM-01-F01 and artwork rights hold remain open; inherited documentation warnings remain separate. RUM-11 is local production gameplay activation; RUM-12 is authenticated multiplayer release, subject to release gates.
+The Rummy HTTP boundary now rejects ambiguous duplicate and case-aliased nested configuration properties. Dedicated Go wire, adversarial PostgreSQL, concurrency/restart, endurance and authenticated browser security tests are integrated. Existing local JavaScript/browser/engine parity evidence remains applicable; the 10,000-match corpus exercises the actual Go authority and service AI, not 10,000 physical browser sessions.
+
+- [Qualification #52663967460](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52663967460) passed on `b93da12a181e3720c35145ee6a97eeedec320a54`; all 13 jobs succeeded. [Permanent archive](https://github.com/abvhiael/420-integrated-v0.1/tree/9d555afb84953b7ee08e2a703a5896ca2a0473e2/qualification/b93da12a181e3720c35145ee6a97eeedec320a54/rum10) includes original artifacts, corpus reports and 85 SHA-256 entries; independent readback passed.
+- [Integration preflight #52664792068](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52664792068) passed: 1,144 workflows examined, 19 prospective redundant push/PR events, zero pull_request_target triggers, zero production dependency drift; seven test-only dependency paths changed in DT-R08 and reconciled compilation passed. [Preflight archive](https://github.com/abvhiael/420-integrated-v0.1/tree/b0d856f02f020b54ef13967015f6df3f0b2592cf/qualification/b93da12a181e3720c35145ee6a97eeedec320a54/rum10/integration-preflight).
+- [PR #1915](https://github.com/abvhiael/420-integrated-v0.1/pull/1915) merged at [d36cbce](https://github.com/abvhiael/420-integrated-v0.1/commit/d36cbced1d955a900cc0278b3bf1e4c9e3603ff6); tree `c944c628b65f7705b475e382c0c7940e87d55dcb`, six exact source blobs independently verified, temporary workflow and request removed. No unrelated workflows initiated on cleanup, PR or merge. Five Cloudflare checks skipped; no mandatory branch protection bypassed.
+- [Permanent integration receipt](https://github.com/abvhiael/420-integrated-v0.1/tree/02005bccf9ca65fe7cd38e832b97fe8ee93a8306/qualification/b93da12a181e3720c35145ee6a97eeedec320a54/rum10/integration); independent SHA-256 readback passed.
+
+## Outstanding findings and release boundaries
+
+RUM-01-F01 (inherited Backgammon static budget finding), artwork likeness rights disposition and inherited documentation warnings remain OPEN. RUM-05-F01 remains resolved. Scoped vulnerability scans do not certify absence of all possible vulnerabilities. Production remains locked; no production deployment or migrations occurred.
+
+**Formal closure:** RUM-10 closed. RUM-11 — local production activation is the next milestone, subject to explicit release authorization and artwork rights disposition.

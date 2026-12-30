@@ -1,0 +1,69 @@
+{
+  "schema": "doobtube-release-manifest-v1",
+  "application": "DoobTube",
+  "release": "0.1.0-repository-candidate",
+  "source_sha": "d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1",
+  "production": false,
+  "testnet_ready": false,
+  "genesis_ready": false,
+  "production_ready": false,
+  "service_identity": {
+    "doobtube": null,
+    "canonical_media": "420/service/media/v1"
+  },
+  "contracts": [],
+  "reserved_addresses": [],
+  "web": {
+    "package": "@420integrated/doobtube-web",
+    "runtime_schema": "doobtube-web-runtime-v1",
+    "production_origin": null
+  },
+  "backend": {
+    "api_version": "v1",
+    "database_schema_version": 5,
+    "go_edge_toolchain_minimum": "go1.26.12"
+  },
+  "qualification": {
+    "level3_required": true,
+    "public_testnet_required": true,
+    "independent_release_security_review_or_exception_required": true
+  },
+  "limitations": [
+    "This repository manifest is not deployment evidence.",
+    "Source SHA must be materialized at final exact-head release qualification.",
+    "Live endpoints, TLS, Registry records, scanner, egress, monitoring and backup evidence are deferred."
+  ],
+  "freeze": {
+    "status": "QUALIFICATION_INCOMPLETE",
+    "run": 52861955659,
+    "outcomes": {
+      "evidence": "success",
+      "contracts": "success",
+      "web": "success",
+      "python": "failure",
+      "go": "success",
+      "backend": "success"
+    },
+    "node_toolchain": "22.16.0",
+    "go_toolchain": "1.26.12",
+    "solidity_compiler": "0.8.24",
+    "node_image": "node@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b",
+    "python_image": "python@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db",
+    "postgres_fixture_image": "postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+    "manifest_sha256": {
+      "asset-manifest.json": "fab2abbf6cf3abb68f136ad20b9c390a4ab302951b940289ee029c71920410b9",
+      "backend-build.json": "b19daa9fe2231115489c198a77b462974dfd1c31b84fc4dd40695441512d4371",
+      "image-backend-build.json": "b19daa9fe2231115489c198a77b462974dfd1c31b84fc4dd40695441512d4371",
+      "gateway-sha256.txt": "a2d6f6a26a78f47af7fb5bf2464d0c0e9d36ab1155ad0db8d67fedde0a25e6c0",
+      "contract-reconciliation.json": "884fc7d5f6de0f5dddd9ec50360f6d74a19702d98458bbed55eea27f634877ae",
+      "retained-evidence.json": "3b5e5a253a41ceb37c9eb4a8de004b293b29e6c79cd64ced8498874df5d4edfa",
+      "python-packages.json": "673d2190fce0eb8a0eab2e862520da2ba75bd0d36a47397d9a10d84898ebd6ff",
+      "os-packages.txt": "2c3ae43ff764443011a28b66781e75b5ae808d7482664bb1d2586760f7002b47",
+      "go-modules.txt": "e54fac13660fa39611255f43536c82cfc84d7f0dde2383373fcfd197054269de"
+    },
+    "reproducibility_scope": "Frontend byte inventory, independently built host/container backend runtime manifest, repeat Go executable; OCI image layers and apt repository snapshot are not claimed bit-for-bit reproducible.",
+    "live_deployment": false,
+    "live_gate_register": "qualification/doobtube-dt-r19/testnet-deferral.json",
+    "retained_browser_and_rollback": "DT-R10/R11/R12/R13/R14/R16/R17/R18/R19 exact-source qualification; runtime unchanged from DT-R19; not repeated."
+  }
+}

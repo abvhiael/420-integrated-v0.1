@@ -1,0 +1,4214 @@
+{
+  "errors": [],
+  "files": [
+    {
+      "bytes": 578,
+      "git_blob": "bd388959bd718cafda54710deffe46b7ec4c930f",
+      "path": "qualification/doobtube-dt-r01/ARCHIVE-SHA256SUMS",
+      "sha256": "95579f5a0cbc62ff6057b29ad5b18cfc5bf2496d3009ef9e7d57091e145134b3"
+    },
+    {
+      "bytes": 94,
+      "git_blob": "32bd04234cbd54bf19d678492202d9bf7a0a54c0",
+      "path": "qualification/doobtube-dt-r01/GO-SHA256SUMS",
+      "sha256": "647275ac3c13a45467183f18f05b88d5a277a3b9b6541241ca990f205fc9d30b"
+    },
+    {
+      "bytes": 167,
+      "git_blob": "0fd86d54eff1b0694a39cb6d2044abd4499d1119",
+      "path": "qualification/doobtube-dt-r01/SHA256SUMS",
+      "sha256": "b624fa2bc1b0aa2431bddb5ed77f64f6ef6e78d0b8127228afa1ad5dc74ffbb3"
+    },
+    {
+      "bytes": 729,
+      "git_blob": "4981c9dde1f51c53c69d59da2747aee237eabe8e",
+      "path": "qualification/doobtube-dt-r01/artifact-receipt.json",
+      "sha256": "6dbfb0d530d7b2728cc7680da75b06af04c631e070acddfdd67c268afa85b16c"
+    },
+    {
+      "bytes": 20585,
+      "git_blob": "642398c22455dc1a70cc925d8f2a76548972bc62",
+      "path": "qualification/doobtube-dt-r01/go-reference-inventory.json",
+      "sha256": "5217ceac5045929ceecfa2445697893ff68bba0ba097f91b83e69ac4d13c9655"
+    },
+    {
+      "bytes": 41,
+      "git_blob": "72dd935f4c55d0bc209ae511197e048c075d793b",
+      "path": "qualification/doobtube-dt-r01/go-reference-source-sha.txt",
+      "sha256": "5c268964a2d56e2fd7f482b0f01205b1aa5055b8f513a9ece199530efc66f1ad"
+    },
+    {
+      "bytes": 25434,
+      "git_blob": "e328d064ca5196555b38f87ea17cb31cd97005a8",
+      "path": "qualification/doobtube-dt-r01/inventory-original.zip",
+      "sha256": "f7450150239a85cb597b7bfa9742cce4062243831f407c67fcf5897c3164ec09"
+    },
+    {
+      "bytes": 33977,
+      "git_blob": "fa09778388c16d0d1a26247356d834e86ff1bfec",
+      "path": "qualification/doobtube-dt-r01/job.log",
+      "sha256": "12db898cc60d7711abb07184d87cc664fd307ce1e54aefa19513c80311062b0b"
+    },
+    {
+      "bytes": 291,
+      "git_blob": "042c38e6b45045d15a2b963d522fa52243c8d00d",
+      "path": "qualification/doobtube-dt-r01/receipt.json",
+      "sha256": "5f24111c324b0a33eeb203e007af439d35c0668e452252d1b9717f6dc8896e51"
+    },
+    {
+      "bytes": 12884,
+      "git_blob": "005d19d27beaef5514cfa464aa0cfd3599ec03f9",
+      "path": "qualification/doobtube-dt-r01/run-receipt.json",
+      "sha256": "fd43bdf3f7c009dae4043fe5b5867d10e2fd60e1ee46cd13ad34404fefa2adad"
+    },
+    {
+      "bytes": 176249,
+      "git_blob": "d336c788ac2108927226e2b3c31830a0263c3c2e",
+      "path": "qualification/doobtube-dt-r01/source-inventory.json",
+      "sha256": "93a0ed13460ecaf59bcd21b07ce5b0af100140b99b19c6abc8f3f1bb20e27d14"
+    },
+    {
+      "bytes": 2296,
+      "git_blob": "3a33060a46aeb551439d5e7aab02b48484b6a6c9",
+      "path": "qualification/doobtube-dt-r02/RECEIPT.json",
+      "sha256": "fecad89f6b107a8d7a54459c528cbf00b8764c77447cbf19c6a4c968e3aafb42"
+    },
+    {
+      "bytes": 4691,
+      "git_blob": "cc674e1d20486214ccec6b4eca9b8a6cc5e52c65",
+      "path": "qualification/doobtube-dt-r02/SHA256SUMS",
+      "sha256": "7960eac71f1c6d4b8a76e37f80ae9c326f9707147ef915890f8c24f5bb78aa1c"
+    },
+    {
+      "bytes": 794,
+      "git_blob": "2fbdc526ea595a44eab3070e905edb5163c80520",
+      "path": "qualification/doobtube-dt-r02/abi/artifact-receipt.json",
+      "sha256": "75d6ab1f5c6816013d1c8df803a822f553ba54a67f1ff0209df5553542569792"
+    },
+    {
+      "bytes": 1987733,
+      "git_blob": "f016b62a56d672cfce2a11a2f3a48dbaf1227d5d",
+      "path": "qualification/doobtube-dt-r02/abi/compiled-abi.json",
+      "sha256": "7088913af3a99ca04961ea4a486b71c64ff3c5ed8087b325a9f6d62c5235737a"
+    },
+    {
+      "bytes": 17764,
+      "git_blob": "2dd98eea11e471407a66a2eb44eda82458f9046f",
+      "path": "qualification/doobtube-dt-r02/abi/job-output.txt",
+      "sha256": "9564a8c948e83beceef71489430a2bc8e8891ffeed16e7881aab1ecfa63d0f5f"
+    },
+    {
+      "bytes": 2902,
+      "git_blob": "4e34497b299964d77a7407262004da717debaf34",
+      "path": "qualification/doobtube-dt-r02/abi/job-receipt.json",
+      "sha256": "dc36057d9d72c8e4828ae7afc3f121c1237b0cbbd8b6fc4e7313dc1bc89ab782"
+    },
+    {
+      "bytes": 131596,
+      "git_blob": "57f0f7f3b4b5cfda677a4bee94c44f5ebb2a4905",
+      "path": "qualification/doobtube-dt-r02/abi/original.zip",
+      "sha256": "aa4c596f7f6eaf71a0874191bbddadee497c2420e679e9f7a850876a25fcfbf9"
+    },
+    {
+      "bytes": 689,
+      "git_blob": "14f47bf72574152cf70a71dfa3c165384d9cf06b",
+      "path": "qualification/doobtube-dt-r02/abi/summary.log",
+      "sha256": "dfbac7711c1290139593290302f5e4af883fc6e1270ce9d9e4e178c84925c0a2"
+    },
+    {
+      "bytes": 800,
+      "git_blob": "78a54710f05bfa437660028dece16ace567f1a84",
+      "path": "qualification/doobtube-dt-r02/application/artifact-receipt.json",
+      "sha256": "0636d3934790d0bd5f3756fa47d05ed52c0cb81f5a30a1c3cfb20410fb7d3d4d"
+    },
+    {
+      "bytes": 39339,
+      "git_blob": "63afad1f1820d8ba4af91cbaa0a0d0bd7eb00598",
+      "path": "qualification/doobtube-dt-r02/application/job-output.txt",
+      "sha256": "310752b4c08429ff9fb8560760a97cd6bd17353fb047af59ef95ae156ed0315d"
+    },
+    {
+      "bytes": 4055,
+      "git_blob": "d054fb0f3fe985572afab6cd5b29ecb82ba7c3c1",
+      "path": "qualification/doobtube-dt-r02/application/job-receipt.json",
+      "sha256": "59609b97a5cc1540b6d9f671ee93e863609a1ebf19cd6ac4ffb1e46d0e8db7d6"
+    },
+    {
+      "bytes": 345,
+      "git_blob": "c515f859daa2b26bd573695a166f2b131a28e825",
+      "path": "qualification/doobtube-dt-r02/application/media-api.log",
+      "sha256": "65369e107690d370a355dd27fde0babba1bf2b8137c7194541647b1b87b8c0ed"
+    },
+    {
+      "bytes": 1542,
+      "git_blob": "4cfd8f5610baf617b07058e1dead71ed2898fe82",
+      "path": "qualification/doobtube-dt-r02/application/original.zip",
+      "sha256": "22ace24b3a1a89927af5b3eac62195f06de5a32f14cd3d47a7f8863739d4707b"
+    },
+    {
+      "bytes": 4617,
+      "git_blob": "5f407d998dc33f4ff79bca022274d7cf2668fa6b",
+      "path": "qualification/doobtube-dt-r02/application/python.log",
+      "sha256": "57a86ccae2159b6c619f32b0234593e46afc0eb8b6c778b70d99d81bc6a756dc"
+    },
+    {
+      "bytes": 574,
+      "git_blob": "0f1453b76364221a53947b513fa5ed66fcdddf80",
+      "path": "qualification/doobtube-dt-r02/application/wallet.log",
+      "sha256": "3a5edd0c10d06b6564a0d237c4eb08243df5873b0d9de093e1defcdabe861982"
+    },
+    {
+      "bytes": 805,
+      "git_blob": "2ec6705407a15edfaa94284047579211347ad3b0",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/artifact-receipt.json",
+      "sha256": "ee44cf0838acecd9490411a63d6d6c52798ded34cec4b65ee81281a6f67e9fed"
+    },
+    {
+      "bytes": 343,
+      "git_blob": "6da0d411205b43719121d7c3e018f05518e1e591",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/browser.log",
+      "sha256": "a86d22fe250911dbd371da3de276adb24e67e7851975dad03c22b254a4da03aa"
+    },
+    {
+      "bytes": 17624,
+      "git_blob": "7c375a16d33f01a2ea5ddc878b875765ed38b7e1",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/job-output.txt",
+      "sha256": "00fd1e4a6a3bc7e4873c9c170209501d3a8c55791f8145e5b3170cf2ac554a7c"
+    },
+    {
+      "bytes": 2908,
+      "git_blob": "e8a10ab8d4a429c1e0bdc748962c36979186789b",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/job-receipt.json",
+      "sha256": "ea00ef1cb8cb3ad7d41b8ed8db328f9e18909204310ce2f3684c54ef10a18466"
+    },
+    {
+      "bytes": 335,
+      "git_blob": "0d59a88fec5c2487a966b85493ce582081c6baf1",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/original.zip",
+      "sha256": "f1d1949847e15d4e31f3b3a9e52af23dca85f4ba85529872ac4a02ab31a6386a"
+    },
+    {
+      "bytes": 798,
+      "git_blob": "9799aa8f3552b70c68907e628936d40ef117cbd7",
+      "path": "qualification/doobtube-dt-r02/contracts/artifact-receipt.json",
+      "sha256": "d93a7bde845cbf747c7b0505f4a48a2b28bfb4dd094ececb167e4d5d7e0476b7"
+    },
+    {
+      "bytes": 2578,
+      "git_blob": "0b1a5b0904a7562d9968b8b74cff5b05f4a42762",
+      "path": "qualification/doobtube-dt-r02/contracts/forge.log",
+      "sha256": "7d9ae91ffad793fea05c34ca0ac2fbf82b710ffc9bd62573539933606ae6c767"
+    },
+    {
+      "bytes": 28984,
+      "git_blob": "6c2149257a4e096ab036a12f3ca82ab9266f7f90",
+      "path": "qualification/doobtube-dt-r02/contracts/job-output.txt",
+      "sha256": "56c5f5762a20cc6b3e1e7879256d2d82eac65772a6234f36be85b925a6f327b7"
+    },
+    {
+      "bytes": 2939,
+      "git_blob": "b6ace4624a619f3c58511e4144a55398eda47898",
+      "path": "qualification/doobtube-dt-r02/contracts/job-receipt.json",
+      "sha256": "ccae4af17d3f22c9f781376a4b92358ca552b5d7d42166e8b75dd2482bc40d07"
+    },
+    {
+      "bytes": 1384,
+      "git_blob": "eb460af734449d7384d1fbc47523dde5da016f33",
+      "path": "qualification/doobtube-dt-r02/contracts/original.zip",
+      "sha256": "095a24697928aea6e598e23e5462cbca082d1f23d0cb3dc2e4b5b21fc4ab3f34"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "ce5ad6c0ac030a2b7df093f90850f70a0c42bfa8",
+      "path": "qualification/doobtube-dt-r02/contracts/toolchain.log",
+      "sha256": "40ee43adc24723ed423473f11eb7e4821a9adeabe34f1bb37523a345190cb379"
+    },
+    {
+      "bytes": 809,
+      "git_blob": "d63c229687d2b62c5fb5657a30d849c2df2024a6",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/artifact-receipt.json",
+      "sha256": "9814608fe9b79895f177398ae48c0a045e6b9f612b06f3d4358b2eefc61e27cd"
+    },
+    {
+      "bytes": 870,
+      "git_blob": "9db8a2fa6d621487f41cae7cb6a49eaa42fef2e5",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/forge.log",
+      "sha256": "71af29e0c856e6b581b10ee614759b19dfd9d67b97b06b01da6735b5f47d93d9"
+    },
+    {
+      "bytes": 20431,
+      "git_blob": "5d5466ad8a8888bfc5ca545f1e002d00e1a7d6a3",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/job-output.txt",
+      "sha256": "259a3a55bad2e0dca6bfa6972d5a445b96cc5ae33052a6c11518bf25b6c78828"
+    },
+    {
+      "bytes": 2911,
+      "git_blob": "d8d722670ac86af01d03c0bb59470ed935220541",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/job-receipt.json",
+      "sha256": "a5a0a40c77e59890fbc848d2cc4b40fdf7a3efa62cd03f27ed8d6e2ae921e257"
+    },
+    {
+      "bytes": 796,
+      "git_blob": "5b5492243f41dd917e399adaeb8f4546b424d8e5",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/original.zip",
+      "sha256": "9c8e5dabc5bcfe873c242edf6e577004a3333a189e4c69506f7ed74181729070"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "ce5ad6c0ac030a2b7df093f90850f70a0c42bfa8",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/toolchain.log",
+      "sha256": "40ee43adc24723ed423473f11eb7e4821a9adeabe34f1bb37523a345190cb379"
+    },
+    {
+      "bytes": 806,
+      "git_blob": "4396fe2701c2dda4eab5dcaaf7029590f38e0936",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/artifact-receipt.json",
+      "sha256": "67c550624d8142862a3b09996fb80afdba0aec3d5ddd441261d756fa32fa9ae2"
+    },
+    {
+      "bytes": 10924,
+      "git_blob": "f4e8b2e2af01e7ef2bbabac131a10ca49ffb6756",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/forge.log",
+      "sha256": "7ca911f4184da6029bec0bb7bda4c6f64ae3cbb9340f13ba64855e311b79dcbd"
+    },
+    {
+      "bytes": 32095,
+      "git_blob": "b9498ce8145f29a2e915f177d9a9df36a134992a",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/job-output.txt",
+      "sha256": "7601dc272569bb49f7f8fa7949d0af69af690d07accd965f1d02236da4cb3949"
+    },
+    {
+      "bytes": 2923,
+      "git_blob": "ce4109bd3eea2cacf75ab5e840f42cf0df2f93af",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/job-receipt.json",
+      "sha256": "15fe806dd6d30629ecb3626e638c22bce2c529fc3d48827868205cd6414355f3"
+    },
+    {
+      "bytes": 1899,
+      "git_blob": "e43818b6cd4527cdd880814eaf0f2ff3af66987a",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/original.zip",
+      "sha256": "dc6610daa5185c4688444886d847387f4b7bec22b4f77d5595f93303327a15b8"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "ce5ad6c0ac030a2b7df093f90850f70a0c42bfa8",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/toolchain.log",
+      "sha256": "40ee43adc24723ed423473f11eb7e4821a9adeabe34f1bb37523a345190cb379"
+    },
+    {
+      "bytes": 799,
+      "git_blob": "3667cc5e298f11d7be72ad8cbcd13ba40d0cdb5a",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/artifact-receipt.json",
+      "sha256": "bbbd75122f93cf1fb6e8c99f138de49a4795f21979656f0f9544a22e3a651291"
+    },
+    {
+      "bytes": 92,
+      "git_blob": "737b10b7a3b4da32cea4df79c88e4b169b22ed33",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/forge.log",
+      "sha256": "836a57394316a5dfaa7c614656a4eabcca91db1041ee46764e3c0c1f77fa0155"
+    },
+    {
+      "bytes": 25485,
+      "git_blob": "8446a4b23060d6238cf6903b80464e961f3489d1",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/job-output.txt",
+      "sha256": "45a50cf6a7a54b65be7f0a33807cb16151519a93cf851d9bd0442e41303a9119"
+    },
+    {
+      "bytes": 2914,
+      "git_blob": "5c013edfdc7d1949f6516c29a5c313650b3f58ad",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/job-receipt.json",
+      "sha256": "60ec9187879a140c10e87eaa191579e8c1e40c1ea2b6869ef0621e258f256fae"
+    },
+    {
+      "bytes": 467,
+      "git_blob": "1a34d49496daabac1702c6689e3f9074ccdf0cb7",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/original.zip",
+      "sha256": "3b6483580813dbf601fcffde8abc51c51070d3ff5156c274292d2e1427283b04"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "ce5ad6c0ac030a2b7df093f90850f70a0c42bfa8",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/toolchain.log",
+      "sha256": "40ee43adc24723ed423473f11eb7e4821a9adeabe34f1bb37523a345190cb379"
+    },
+    {
+      "bytes": 804,
+      "git_blob": "9948217c8052057522c8947a5ce4ce1b0db8fa98",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/artifact-receipt.json",
+      "sha256": "469cea4cff0b52895f1e1f38acaf9107df007c89a7f1adb1d973a3a129433772"
+    },
+    {
+      "bytes": 1004431,
+      "git_blob": "05d72d032ea34237f577f5e04771b19fb57b62c0",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/descriptor-abi.json",
+      "sha256": "11b989eb5e7f38c409ee530f2e7acb13389d0e88b21872a5142e9eb01f81d4be"
+    },
+    {
+      "bytes": 17931,
+      "git_blob": "5e23ff6bcb315ec5686cea4d5e5eeda58eb8803b",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/job-output.txt",
+      "sha256": "9becc7df1c984db52beb562136e54c872585d0350fb01fc0dd3d5dfe75c70a9f"
+    },
+    {
+      "bytes": 2912,
+      "git_blob": "6c4e0702be10db77681d682e9c511a5bb9771631",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/job-receipt.json",
+      "sha256": "79b560117e2b7b6365a648462d3384876c05b4ae478bccb00b6f13301a98a8f8"
+    },
+    {
+      "bytes": 63122,
+      "git_blob": "a115822461596cdc5bdcd4fba1c4559d524c81cf",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/original.zip",
+      "sha256": "1c5b734445359c1fea4bb80da16c7be51c80ad9f62421ff780aba96e88a91767"
+    },
+    {
+      "bytes": 161,
+      "git_blob": "d07300fa283551dfbd44437a06a35ddb29eadda3",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/summary.log",
+      "sha256": "a788dea49de382927d025f42ba29f9588c9ab33d4f77931c6f636971accdb929"
+    },
+    {
+      "bytes": 5182,
+      "git_blob": "d07388e87eec21311860313e7c5f4352aae28418",
+      "path": "qualification/doobtube-dt-r03/RECEIPT.json",
+      "sha256": "6e2f6cc08fe8e9c103949763e450bf0299868dbed739c30051f0e0b41183a3aa"
+    },
+    {
+      "bytes": 560,
+      "git_blob": "547690822d196591d264d22c1cfec43bca74fa40",
+      "path": "qualification/doobtube-dt-r03/SHA256SUMS",
+      "sha256": "5907afbdf5b0983add0ac3cc97396b1626d6428ef058cdc27e02cb3005a197fe"
+    },
+    {
+      "bytes": 503,
+      "git_blob": "07cf3ab26683801f606f31edccca2a38de6c4f08",
+      "path": "qualification/doobtube-dt-r03/invalid-workflow-receipt.json",
+      "sha256": "74b8bc4f447a815fc1c3d1b086f14ec9497ea64e3396f7a74be965b81b4fcd84"
+    },
+    {
+      "bytes": 746,
+      "git_blob": "046162ba8b35b94b4306ed29805cfe1984caa94e",
+      "path": "qualification/doobtube-dt-r03/media-http/artifact-receipt.json",
+      "sha256": "aa427ebb7bee10e7f8981e1752d346dbc11b79d64a2db517aa291d7a47b8c5f4"
+    },
+    {
+      "bytes": 29695,
+      "git_blob": "49dafbf04899ff5d20342fe681eb681938d28fbb",
+      "path": "qualification/doobtube-dt-r03/media-http/job-output.txt",
+      "sha256": "ee0cbf14e2650c906e3303fa0b1c49deac3f0bc2178d3b66ddd7fb93e74bfc95"
+    },
+    {
+      "bytes": 1545,
+      "git_blob": "79109cfddd5c327a3c9b1e3a60bfe2cabb2c0b5e",
+      "path": "qualification/doobtube-dt-r03/media-http/job-receipt.json",
+      "sha256": "e9c0f9f74bd9fd8a953b8520eeb036cdc6c5486fb46beffff75235cc68c08ad2"
+    },
+    {
+      "bytes": 245,
+      "git_blob": "e5476aa0f4fa6f894ecc4d154a1f76082324bab9",
+      "path": "qualification/doobtube-dt-r03/media-http/original.zip",
+      "sha256": "1adaffaf499fcb16441dee351ad5c1516fbd1ca52913497f9125658c993b8e7f"
+    },
+    {
+      "bytes": 743,
+      "git_blob": "23591300f002f879c6c9f7e60132c8ac857809cc",
+      "path": "qualification/doobtube-dt-r03/native/artifact-receipt.json",
+      "sha256": "1bea752543b7efe3729f5eaa9cb6cbb4f4927da437420c9ae8b7e5ff4d94a57b"
+    },
+    {
+      "bytes": 30700,
+      "git_blob": "4dc4cb985d1a442eb8faadadde1710bac6c3552c",
+      "path": "qualification/doobtube-dt-r03/native/job-output.txt",
+      "sha256": "c2c1dc8b4c6db068dd086381688a173755b212d1f820d29ba3ab7aad90580ba2"
+    },
+    {
+      "bytes": 1521,
+      "git_blob": "624814e67bdd0c9c5f37452aa6be4449b675bdae",
+      "path": "qualification/doobtube-dt-r03/native/job-receipt.json",
+      "sha256": "41291fd655e96b8655ca299f5f081233bc352448a131e9376cf068cb9bb3eb84"
+    },
+    {
+      "bytes": 1942,
+      "git_blob": "d1d7de1790e3bc1a902ebffcb8d098cdfbb4c421",
+      "path": "qualification/doobtube-dt-r03/native/original.zip",
+      "sha256": "cef97ccad7798b6062f4a9666ae54e68ab5dea13a012c2c2ebe3f87ea5f91347"
+    },
+    {
+      "bytes": 753,
+      "git_blob": "70451faa373749a61b869741a2498f9efe2d0d0a",
+      "path": "qualification/doobtube-dt-r03/schema-media-http/artifact-receipt.json",
+      "sha256": "c63031071e037f501da0a5fe21fa1eedf81dfa1cbf3cc702abd37bfd240d0520"
+    },
+    {
+      "bytes": 29705,
+      "git_blob": "872e54be2fa36dfa8e7ff0abec7056f96753e2e2",
+      "path": "qualification/doobtube-dt-r03/schema-media-http/job-output.txt",
+      "sha256": "f73d7df1014ed7f0e6cad6bc1dc3f07329c7e6351dcee7500981821fae9525e9"
+    },
+    {
+      "bytes": 1545,
+      "git_blob": "8564d4c7ef6ee64eec094b2e1acdb28731d9a299",
+      "path": "qualification/doobtube-dt-r03/schema-media-http/job-receipt.json",
+      "sha256": "ef1f87ca65fe8deb19e84c9b33f9db730a7404e53d2a1224fe58288930c37b53"
+    },
+    {
+      "bytes": 245,
+      "git_blob": "4e9c7152d470295af68fbeca2056dc26bc78fc3c",
+      "path": "qualification/doobtube-dt-r03/schema-media-http/original.zip",
+      "sha256": "1798b5c30b06cd61a5368d5015d01819cd72a41797c07476204e1d52afe0e81f"
+    },
+    {
+      "bytes": 749,
+      "git_blob": "83f3db543dd05e880cc3df09864411194592b733",
+      "path": "qualification/doobtube-dt-r03/schema-native/artifact-receipt.json",
+      "sha256": "be3744fbd37f2ff296650573c02d02b7ff70ca13bbc33830236321d3fc1168fa"
+    },
+    {
+      "bytes": 22268,
+      "git_blob": "4f25a8260392e6def659201543180d918ebd25e6",
+      "path": "qualification/doobtube-dt-r03/schema-native/job-output.txt",
+      "sha256": "f51ff277efffe0009184cf796803dc79d43b4fdf4131b571046e78b82aee5de7"
+    },
+    {
+      "bytes": 1521,
+      "git_blob": "76a2de6f12b7e2215edeadb6415cf9df2a6b7039",
+      "path": "qualification/doobtube-dt-r03/schema-native/job-receipt.json",
+      "sha256": "5891ec6715a6f0f8ff9f3d17d132944202bd0c3954117fb605de769352ee0542"
+    },
+    {
+      "bytes": 693,
+      "git_blob": "1cc0f3d1d2b01db1d10d3befde2b2081cc0abb61",
+      "path": "qualification/doobtube-dt-r03/schema-native/original.zip",
+      "sha256": "0e2c78bd7efc50876ee444610a00f442c5d4ea2f9793deeed504d0a2ce50ab48"
+    },
+    {
+      "bytes": 756,
+      "git_blob": "1bc74d92f3c0ff42da3a696046761f9d5a8fe284",
+      "path": "qualification/doobtube-dt-r03/security-media-http/artifact-receipt.json",
+      "sha256": "af6fcbeb0db2ae9988fa321812dd3e5abe5ace708a64e92934022e9f7a88ba81"
+    },
+    {
+      "bytes": 31417,
+      "git_blob": "1c93ee658527e7ca269f03592f71d987a82684f5",
+      "path": "qualification/doobtube-dt-r03/security-media-http/job-output.txt",
+      "sha256": "774c8788486939cb0b048dc4acbb55db674f2e057cd90fd8bf2c0ce4dece3116"
+    },
+    {
+      "bytes": 1545,
+      "git_blob": "5308605778272a830966d3a2c5f7908fe09f65c5",
+      "path": "qualification/doobtube-dt-r03/security-media-http/job-receipt.json",
+      "sha256": "6acb3d6c7e822fece1be725c6d9a27284ff8659d6e4a8dd69fc7a4eb495478f1"
+    },
+    {
+      "bytes": 1202,
+      "git_blob": "e00b19b010d3d81e1fe8325c3e2577762406e0a8",
+      "path": "qualification/doobtube-dt-r03/security-media-http/original.zip",
+      "sha256": "4c78bbce37028add04f3150e19ec06869d37e2e232e28ab461efe9f959251366"
+    },
+    {
+      "bytes": 751,
+      "git_blob": "fcd251a1e60f4462e6ab42b3bb3f17eb5416c412",
+      "path": "qualification/doobtube-dt-r03/security-native/artifact-receipt.json",
+      "sha256": "42ed1957fece8267a168aecc773ebd8ef9c7d1e23ad2502aee56d3980310c6f3"
+    },
+    {
+      "bytes": 22179,
+      "git_blob": "85291a5681b4956f50d68865b9bfd2a3b8015622",
+      "path": "qualification/doobtube-dt-r03/security-native/job-output.txt",
+      "sha256": "d2a3fb1fead02147fa61a68a172d10a53ae95d13fa7a74e0c221834048814740"
+    },
+    {
+      "bytes": 1521,
+      "git_blob": "0c38804ad2d9298c2edb8adcf8ef443ac5cfc117",
+      "path": "qualification/doobtube-dt-r03/security-native/job-receipt.json",
+      "sha256": "e92fc375d30872e6891e3afc0b3b165b8e4b99ac3cedeaaba0d005aff3a71e2b"
+    },
+    {
+      "bytes": 679,
+      "git_blob": "07f86841be833bdbd670e4aed37ea67d7c0783d2",
+      "path": "qualification/doobtube-dt-r03/security-native/original.zip",
+      "sha256": "921bb8edfbbb8397825caba6cdb743099b8e5e71aa9cbda2b3fbea1e89cd42b2"
+    },
+    {
+      "bytes": 2650,
+      "git_blob": "e6d32573793db5bf494fefac37b4c8290efb3f9c",
+      "path": "qualification/doobtube-dt-r04/RECEIPT.json",
+      "sha256": "c255f522def8ef08434adb41085423ea017e10110ad62d1f0dedd7d609290f88"
+    },
+    {
+      "bytes": 551,
+      "git_blob": "66206d1226c565770aa9fd1142f50b048e8ab7e1",
+      "path": "qualification/doobtube-dt-r04/SHA256SUMS",
+      "sha256": "99c9410d97e98042ea5025963283ea43b3008cd18166bbba45f86b968f2dc333"
+    },
+    {
+      "bytes": 746,
+      "git_blob": "444d6396d47f53412e628a6e645d104cc915e9d7",
+      "path": "qualification/doobtube-dt-r04/application/artifact-receipt.json",
+      "sha256": "33b9af286ce07ca8bc1d2c286206985e795207b0c3fe189563fa17d9a59c5978"
+    },
+    {
+      "bytes": 30647,
+      "git_blob": "e33fe9df881bca4f9c107fda650ae4f8908fb9b4",
+      "path": "qualification/doobtube-dt-r04/application/job-output.txt",
+      "sha256": "379256077111a3d4b1c7adffa399ab14a7554c9b05731f57d568f07cd0c6264e"
+    },
+    {
+      "bytes": 1551,
+      "git_blob": "d50b7dfbcdb371877633a6539b50eafd653225d8",
+      "path": "qualification/doobtube-dt-r04/application/job-receipt.json",
+      "sha256": "ba8ec5033dba2dc489634e16908d7cbf40f9fd4298685624b0fb2b42f81a72ce"
+    },
+    {
+      "bytes": 1897,
+      "git_blob": "b85fefe016a958d5c02f5011cf2745e64cd73ce1",
+      "path": "qualification/doobtube-dt-r04/application/original.zip",
+      "sha256": "30624d52b5bc066d3caaf09fb8acfcb5d4aaabd022e549e652526ab9c64d9119"
+    },
+    {
+      "bytes": 756,
+      "git_blob": "89aa03a0449abb5727be87191c1903d0393d2b8f",
+      "path": "qualification/doobtube-dt-r04/corrective-application/artifact-receipt.json",
+      "sha256": "30f8901397dc984011a2f66ea2ce31df4b69d127a5f1b221921734d211097c32"
+    },
+    {
+      "bytes": 20856,
+      "git_blob": "45fb062497fb183e4696dd394a1f73476984e0ce",
+      "path": "qualification/doobtube-dt-r04/corrective-application/job-output.txt",
+      "sha256": "86344a6bcbb5549aac9ddea6e92b54afaa17469d371fed2b20d99b54ff94d7ad"
+    },
+    {
+      "bytes": 1551,
+      "git_blob": "31a7f3cb9385dbc41f4706c62af2712cdbf531b5",
+      "path": "qualification/doobtube-dt-r04/corrective-application/job-receipt.json",
+      "sha256": "32cec8b7d0265a5a7bbd886452f7601fe44c07b09fd2be0aa4addd82cde64595"
+    },
+    {
+      "bytes": 323,
+      "git_blob": "7a405c3bee577cbc7dca5e7778e1b17201afda12",
+      "path": "qualification/doobtube-dt-r04/corrective-application/original.zip",
+      "sha256": "d5a799b82de6d5e024db8a92c849a6a61b61b3580885daa5f616e26b400373cd"
+    },
+    {
+      "bytes": 752,
+      "git_blob": "c5e5a46c07f4040dc96a67aac537ace9303c4abf",
+      "path": "qualification/doobtube-dt-r04/corrective-gateway/artifact-receipt.json",
+      "sha256": "261164c3306d68afb991f81c5793f5f00d465421bbb5c368fde73bc6c78ab3da"
+    },
+    {
+      "bytes": 44767,
+      "git_blob": "1648ef91585e54638b0486a6c4b4fa0b597e9536",
+      "path": "qualification/doobtube-dt-r04/corrective-gateway/job-output.txt",
+      "sha256": "3e95b58e10955cee1767ab6478400a03cebb1df7ac6efb66f44807b4f84a5771"
+    },
+    {
+      "bytes": 2161,
+      "git_blob": "22653cf136c331b8240195ea8bbef4dd0f0f1a81",
+      "path": "qualification/doobtube-dt-r04/corrective-gateway/job-receipt.json",
+      "sha256": "1a8c04b3ad6ae8256d8783a1ee0177027cc3d1e533208737769ad7d3ebf88d9d"
+    },
+    {
+      "bytes": 481,
+      "git_blob": "c27a9bcb4439c9dcf54307db64b011394a4ca934",
+      "path": "qualification/doobtube-dt-r04/corrective-gateway/original.zip",
+      "sha256": "562dc03a36cfc8057fac0c825e48ca94ab55bc2d6237514c7823891833df2d9a"
+    },
+    {
+      "bytes": 741,
+      "git_blob": "147ad1b02cae87927e6ac37c216020945fa12a98",
+      "path": "qualification/doobtube-dt-r04/gateway/artifact-receipt.json",
+      "sha256": "d9a67c9f00fab4146b1196ca24d2d934b117b6170673a228f17591e4154f957b"
+    },
+    {
+      "bytes": 43642,
+      "git_blob": "59cdd8f9ba3ed523a9cc41f8ed680fe89cd2cbfa",
+      "path": "qualification/doobtube-dt-r04/gateway/job-output.txt",
+      "sha256": "048d057c48d945a9b8aef9a03813178572c1196cce11592cef91f61f72034497"
+    },
+    {
+      "bytes": 2161,
+      "git_blob": "9bad5521d99d4d7ba1dc2705e09e24dcc2c20f7b",
+      "path": "qualification/doobtube-dt-r04/gateway/job-receipt.json",
+      "sha256": "8ce062fe187d1f2c97898aa0c52bd1c13559a7b98d0e0822d220ed7f50c6aa14"
+    },
+    {
+      "bytes": 521,
+      "git_blob": "4e890472a1485e746259ca7c55b5847a2bf43d70",
+      "path": "qualification/doobtube-dt-r04/gateway/original.zip",
+      "sha256": "579c3b3c673f4f2cf1427ad33c5d3d3116344607c41c1b9d844ce066f6707ee7"
+    },
+    {
+      "bytes": 739,
+      "git_blob": "d55b98cc77ac6b82290a825190844b8a9673c73e",
+      "path": "qualification/doobtube-dt-r04/media/artifact-receipt.json",
+      "sha256": "5cdbc253637fc72a4b5dba078b3c6ce4d939b1e050510b20a0b949fc1e635c3e"
+    },
+    {
+      "bytes": 28843,
+      "git_blob": "50820d940c61a520f2e1d2ec0deec4d13568fe39",
+      "path": "qualification/doobtube-dt-r04/media/job-output.txt",
+      "sha256": "a0752844b320b6dc3fbc6ce609b483c509b75b1c9e2c135112ac1d33cd96d495"
+    },
+    {
+      "bytes": 1236,
+      "git_blob": "d741092b9c93deb490ed319bfbc936a9b54f7759",
+      "path": "qualification/doobtube-dt-r04/media/job-receipt.json",
+      "sha256": "be8098e7f2f0d58cf420f3779adaf4650b397fde5afe77a5825bc37e5710d0e2"
+    },
+    {
+      "bytes": 599,
+      "git_blob": "a4426a0ea93b04b6ba951dbfcc0333710f1cbead",
+      "path": "qualification/doobtube-dt-r04/media/original.zip",
+      "sha256": "dde054a5f01ca7e06c799c84c57b61d3f68303484700af4ef5ea50b936386148"
+    },
+    {
+      "bytes": 742,
+      "git_blob": "c02a4d41f19621860c8575c011676e993a096600",
+      "path": "qualification/doobtube-dt-r04/provider/artifact-receipt.json",
+      "sha256": "5b0d49861e4ac8303be1c415fd7fa77a944a45d1e5eacb1854f6b0656ce3a9f4"
+    },
+    {
+      "bytes": 41529,
+      "git_blob": "f33833dee1c53f9920a3fe1fdd01e2d71e0b2687",
+      "path": "qualification/doobtube-dt-r04/provider/job-output.txt",
+      "sha256": "b2cbc8fe8222ab8f21f4e0a297b9b53bb4a72896a7b519501545640fa4593430"
+    },
+    {
+      "bytes": 1501,
+      "git_blob": "2483e9a16e9b04956ba6f8e423461dba2e466ae2",
+      "path": "qualification/doobtube-dt-r04/provider/job-receipt.json",
+      "sha256": "feb64ec31562ff18d10b3d477ba1afb5867745fc70adb361ffa014be3290e2d6"
+    },
+    {
+      "bytes": 397,
+      "git_blob": "2ac489b53a940683ebbf134848a21a7b198467ba",
+      "path": "qualification/doobtube-dt-r04/provider/original.zip",
+      "sha256": "5cc1f20757af0c0da9f02133a32e0c8b0e4b373da3825da358cd0fb81311e5bc"
+    },
+    {
+      "bytes": 1874,
+      "git_blob": "50176ab14af084505b3eea86c6c4ebefb364ffb8",
+      "path": "qualification/doobtube-dt-r05/RECEIPT.json",
+      "sha256": "ef61c98118f1795ab0795947bc2c9bc9c19ee3d2bbd58c36ed0849d6fd16e69c"
+    },
+    {
+      "bytes": 259,
+      "git_blob": "4acfc1f8c32b0dc799fcf3c57f754c8909f3e35f",
+      "path": "qualification/doobtube-dt-r05/SHA256SUMS",
+      "sha256": "e102f008483d02a44471a24f1771815e1f3d79bd59cf57b4de72790597131fd1"
+    },
+    {
+      "bytes": 743,
+      "git_blob": "d33542908d4ff53a6a8be2a6027fdf42ec77bf75",
+      "path": "qualification/doobtube-dt-r05/build/artifact-receipt.json",
+      "sha256": "51305210bd983376148be16725553c147c974a3253cd55af9fa2fd0814d9eef7"
+    },
+    {
+      "bytes": 30090,
+      "git_blob": "3044005a2dc2900e9bfbea87a048fb12e706d632",
+      "path": "qualification/doobtube-dt-r05/build/job-output.txt",
+      "sha256": "bb7a0c3fd5263af8b2cd214d94353e2a1a738fc9cfd68c1820f43ade95b02051"
+    },
+    {
+      "bytes": 991,
+      "git_blob": "e5df9cfb281d10ba3c4d226305b2f5f0d8ad16c4",
+      "path": "qualification/doobtube-dt-r05/build/job-receipt.json",
+      "sha256": "025e56e547a1034fcaf965e4f996a8131d3a1894fb4223b42b0668b00b3b0228"
+    },
+    {
+      "bytes": 2862,
+      "git_blob": "d071310fe74095d08fe8eb3f56d97888850b749f",
+      "path": "qualification/doobtube-dt-r05/build/original.zip",
+      "sha256": "e335fa1ca9b28ebca2cc0dc36f58ba6b135e9cdb607c318e5ac9ed77dad03e5f"
+    },
+    {
+      "bytes": 744,
+      "git_blob": "e841e11af45c9bf506ef8a912c4a38083a98bcbe",
+      "path": "qualification/doobtube-dt-r05/gateway/artifact-receipt.json",
+      "sha256": "c1ac9db6a5fb2947a8cf616b71789c04db49f2f64af364f9c98744b174dc9df4"
+    },
+    {
+      "bytes": 29879,
+      "git_blob": "99a04e088d1bd7d5b99652b4c9f598381b73b9b5",
+      "path": "qualification/doobtube-dt-r05/gateway/job-output.txt",
+      "sha256": "3903206e93de6fc39dbad0a96be270752c92fc64fafa01b318670d33472852d7"
+    },
+    {
+      "bytes": 1535,
+      "git_blob": "8f853b1616625859934c533a2ee2f6e03475ba01",
+      "path": "qualification/doobtube-dt-r05/gateway/job-receipt.json",
+      "sha256": "68ab3fda9ade9e89c7bd2cc96a76c232fe67bb3bcbb0774ca13cda63d8debbe7"
+    },
+    {
+      "bytes": 349,
+      "git_blob": "5f3f886d35b2382f1aff2c9b53833ab880311473",
+      "path": "qualification/doobtube-dt-r05/gateway/original.zip",
+      "sha256": "84c4320acf684249f1b29ca7bbcd18e23813581604b2350ab0691ff315b1aa5f"
+    },
+    {
+      "bytes": 745,
+      "git_blob": "951b7e2ff1ef8b326a96afde5fc09ad7debb868c",
+      "path": "qualification/doobtube-dt-r05/service/artifact-receipt.json",
+      "sha256": "cca1af119d9867015801925154b8bf9632048d7fdb308b419de08627b37e6d69"
+    },
+    {
+      "bytes": 28844,
+      "git_blob": "aa1e90c7b7cef3e183b2205a92e9df0a352ad25e",
+      "path": "qualification/doobtube-dt-r05/service/job-output.txt",
+      "sha256": "47308c11b044fcc285df064e45222178e3f50288823b07c6dc95ae693f26c9fc"
+    },
+    {
+      "bytes": 1535,
+      "git_blob": "5b2240eab30889d1001f8d6f87831bfebd8c12b5",
+      "path": "qualification/doobtube-dt-r05/service/job-receipt.json",
+      "sha256": "334e35321f76509aa57809b7d32cf6ac7a18aa57ea6c7344e19801949addf423"
+    },
+    {
+      "bytes": 1501,
+      "git_blob": "e04b93c3d672b8a697ae5c944242276908928875",
+      "path": "qualification/doobtube-dt-r05/service/original.zip",
+      "sha256": "bc511cf615c088acc34efa0de3f0e24942d4bb46aabb605d7a4f16f8bfd48424"
+    },
+    {
+      "bytes": 2150,
+      "git_blob": "79be5d2782c5465f34a4af02c3044f03beab6267",
+      "path": "qualification/doobtube-dt-r06/RECEIPT.json",
+      "sha256": "77342aebc7a73bf80314558fffeb3914ebcce7529d70d4f18d7f5dffcce90991"
+    },
+    {
+      "bytes": 266,
+      "git_blob": "d984c7abc8c5af66b7e3310e4a306592c1ea755d",
+      "path": "qualification/doobtube-dt-r06/SHA256SUMS",
+      "sha256": "c58ef3ebe7faa6f5de1f23d34be93a393bd4fb4e746de6b6a1d04a26337cf0f4"
+    },
+    {
+      "bytes": 747,
+      "git_blob": "57614b35028ae0d99e71c807409d223180436f3a",
+      "path": "qualification/doobtube-dt-r06/build/artifact-receipt.json",
+      "sha256": "abf6d63762771dae40aff9cdc1b656a967456d53bd7347bf90e43b727d9aadab"
+    },
+    {
+      "bytes": 33735,
+      "git_blob": "01f01095bb20bef7407fd3645695db68aa07a28f",
+      "path": "qualification/doobtube-dt-r06/build/job-output.txt",
+      "sha256": "2d09e62742f13489e733768a1d6ea325ae9fa410e66a993c5567578370cedf4d"
+    },
+    {
+      "bytes": 976,
+      "git_blob": "7c2111b1a6a76073cb77d1dd9574bf6429985178",
+      "path": "qualification/doobtube-dt-r06/build/job-receipt.json",
+      "sha256": "f3f8cfdcfafbd9031d090036fddb5b646dad5c77c94e96c7a5d93ec639608e65"
+    },
+    {
+      "bytes": 3985,
+      "git_blob": "d66d6812c6b185a8b7c942fc23cc5ef8ef65da64",
+      "path": "qualification/doobtube-dt-r06/build/original.zip",
+      "sha256": "7531c20a04a40ec5fe4feb27af50e9bee6d8101df0a7372a4f1d8c794120e0bf"
+    },
+    {
+      "bytes": 751,
+      "git_blob": "4ca9e00a9dc75585ecb5f884b8506ba8302ce4b4",
+      "path": "qualification/doobtube-dt-r06/corrective/artifact-receipt.json",
+      "sha256": "910588b46b1893058b0fe92a74401f0979c55d4827f9ca6556a1f3e456145524"
+    },
+    {
+      "bytes": 44991,
+      "git_blob": "8f1bb8843ed58428d71bdf3f13b4dbf4c765ecca",
+      "path": "qualification/doobtube-dt-r06/corrective/job-output.txt",
+      "sha256": "7634ad4ec6b338615d6bfd6a0ce9b09cac293a4d4ff70611f5133203e63f7d1e"
+    },
+    {
+      "bytes": 1792,
+      "git_blob": "59faba4d0d5a7092ac3d88280410418b7b814947",
+      "path": "qualification/doobtube-dt-r06/corrective/job-receipt.json",
+      "sha256": "3dc5a8a94f9f2d0489276bee92427b3cec1efd7a193fc75c80ebe2b79b08eff4"
+    },
+    {
+      "bytes": 927,
+      "git_blob": "e0fa666b825a37be1c46c19d5c749901cad8f376",
+      "path": "qualification/doobtube-dt-r06/corrective/original.zip",
+      "sha256": "3a99da228c28c9b205f8329d55dfaa74da746de85b7397453a145e9fd00160af"
+    },
+    {
+      "bytes": 753,
+      "git_blob": "64b0c55975cc8475956fb0199fa528ae8f5bb6c3",
+      "path": "qualification/doobtube-dt-r06/persistence/artifact-receipt.json",
+      "sha256": "e879dc344a4380ab46355696700aa2b9692ea3bc5d15b7e2096a4620e3a82a77"
+    },
+    {
+      "bytes": 48842,
+      "git_blob": "bf82855fadaa30a132d3f38012b0e8d5d8e46435",
+      "path": "qualification/doobtube-dt-r06/persistence/job-output.txt",
+      "sha256": "94f33dee9a90cd102ac884ac71db6df2086ba6b63280ccc2337124e49e093fdb"
+    },
+    {
+      "bytes": 1524,
+      "git_blob": "8da68cb496ab0841874864db8b610c4d759bc71e",
+      "path": "qualification/doobtube-dt-r06/persistence/job-receipt.json",
+      "sha256": "1581fa2dd68b24a4b278d452f999daa6f559dcd05d179edf4ed8339a8bdd324d"
+    },
+    {
+      "bytes": 2007,
+      "git_blob": "8f4a910d30c73ce14e7e22d2b56d8ff435504049",
+      "path": "qualification/doobtube-dt-r06/persistence/original.zip",
+      "sha256": "5f0a0ebc807f8104e6d57caa9c75141955bc226908c2ff87f04c1ba2caa733e5"
+    },
+    {
+      "bytes": 2758,
+      "git_blob": "e0a88fe2031670b6f580dd472e8665bc21506354",
+      "path": "qualification/doobtube-dt-r07/RECEIPT.json",
+      "sha256": "fab2cc4b9475923ade099b3bc512d5ff822d6a05714f184bfde813dccc4549f5"
+    },
+    {
+      "bytes": 433,
+      "git_blob": "9cb50908947a8f20b831e78549152528b4836a33",
+      "path": "qualification/doobtube-dt-r07/SHA256SUMS",
+      "sha256": "afa294c148e7a91c72b7c5795f4586acd7ff419882116108b557b8553d8b81ea"
+    },
+    {
+      "bytes": 749,
+      "git_blob": "5915b84ee222693a6c24a9007a0cfac5926c2a50",
+      "path": "qualification/doobtube-dt-r07/corrective/artifact-receipt.json",
+      "sha256": "046d90ed6ce3a749550afa621c26dcfef9ef3f5531a7011e33c821e0f8673b91"
+    },
+    {
+      "bytes": 49600,
+      "git_blob": "6fed4d0da9f8c4152597658be5d72cd461a96771",
+      "path": "qualification/doobtube-dt-r07/corrective/job-output.txt",
+      "sha256": "b0a444eb9fa305d0e717666cb3f44221ecdb71d4eaaa193823b1dc79c6be2a75"
+    },
+    {
+      "bytes": 1787,
+      "git_blob": "62341899ddf758a8921e7fa7609cf8ad91d0e8b4",
+      "path": "qualification/doobtube-dt-r07/corrective/job-receipt.json",
+      "sha256": "5aa87968ac0b4d1e1224a879a2777b85ce214abac9c3644f52527d58b5d7245b"
+    },
+    {
+      "bytes": 1548,
+      "git_blob": "9988d88c987a592829d558d0815df0f45724aca5",
+      "path": "qualification/doobtube-dt-r07/corrective/original.zip",
+      "sha256": "1f81ad64d94f6a17d425bf4b53631441f39aa486f1c84b318c5fc8a294ea180e"
+    },
+    {
+      "bytes": 743,
+      "git_blob": "5ccb0e7b27f53bf040e8cbbda565d9b09682e632",
+      "path": "qualification/doobtube-dt-r07/media/artifact-receipt.json",
+      "sha256": "da637c5d6b763b82841ee39260443c2a0742ea1a2bae756954e5b7c163bf1dfb"
+    },
+    {
+      "bytes": 34257,
+      "git_blob": "e43b8ee99d92b0d06c1a71a8c8c51b5cb703c6c3",
+      "path": "qualification/doobtube-dt-r07/media/job-output.txt",
+      "sha256": "7c246e3794b2629adcc19c1073da30fc676d8c4299ad3d66a968fd88e4f669fd"
+    },
+    {
+      "bytes": 1532,
+      "git_blob": "d6f35ccbef80fcd867346de83822488dca457407",
+      "path": "qualification/doobtube-dt-r07/media/job-receipt.json",
+      "sha256": "bdee41c5c606ffb3295b5af5720211b966825e6e725ec89afebefddb7bc8a82b"
+    },
+    {
+      "bytes": 869,
+      "git_blob": "1a245a18d68acfb6c7e0567dee6b68310340c4a7",
+      "path": "qualification/doobtube-dt-r07/media/original.zip",
+      "sha256": "a001333e655145bc983f1837f48178713c4fb0617efb86d67a271c08400060fd"
+    },
+    {
+      "bytes": 743,
+      "git_blob": "cbe5eabc4cd636d23c75c5ca5e33f8462d6ae071",
+      "path": "qualification/doobtube-dt-r07/owner/artifact-receipt.json",
+      "sha256": "ad2446f84fc1dcde3003c0f3cb3b08b9e1b6a396b02b90fa719c05e9b5df3065"
+    },
+    {
+      "bytes": 30062,
+      "git_blob": "857f9d651d317c3fddee5deaf668dbd1861ffcdc",
+      "path": "qualification/doobtube-dt-r07/owner/job-output.txt",
+      "sha256": "93e29a046b4d1ff4c05b9c3fea53021224b880ed30c5d070b847c557999d8e57"
+    },
+    {
+      "bytes": 1522,
+      "git_blob": "35030c4d202930cd27b050aecdcb6b23daa09745",
+      "path": "qualification/doobtube-dt-r07/owner/job-receipt.json",
+      "sha256": "ecc4cc96fbbc4669377b4eeae825eb9bbd9df08cb785c96c89bcf48aa95d8fd5"
+    },
+    {
+      "bytes": 504,
+      "git_blob": "74723af2d0442083ee1f737c87489ef48b53e356",
+      "path": "qualification/doobtube-dt-r07/owner/original.zip",
+      "sha256": "67c8e77601ff8d8b1f033d75e5c226255ab0532834cbbf29ee952ccad41392cd"
+    },
+    {
+      "bytes": 749,
+      "git_blob": "700e9dad38eedc790e1a1325249e2e82e64167cb",
+      "path": "qualification/doobtube-dt-r07/projection/artifact-receipt.json",
+      "sha256": "eed56a68fe4a4fc704c352d0618e41b9b5a31ffd54369ef8b243b7d397cafcc7"
+    },
+    {
+      "bytes": 45108,
+      "git_blob": "a816a13a7eaddc3fbedb27a034a106ee1c7d689a",
+      "path": "qualification/doobtube-dt-r07/projection/job-output.txt",
+      "sha256": "5009b341a0169051cef3479c03c8905a462976e66e9bc8474011cfa43b47252e"
+    },
+    {
+      "bytes": 1787,
+      "git_blob": "992f95102695060471a4213e35b26ebce849d6a8",
+      "path": "qualification/doobtube-dt-r07/projection/job-receipt.json",
+      "sha256": "eedfbc887160ed5051f6eb0a54aa361e6f480e29818360a2cc6a74dffab2240b"
+    },
+    {
+      "bytes": 1329,
+      "git_blob": "69d9a66d1caddd077cff901d3112462800e97bac",
+      "path": "qualification/doobtube-dt-r07/projection/original.zip",
+      "sha256": "fffd842b099af3c4738cd15d4841c441c540f56faee1604054538a3259bfd018"
+    },
+    {
+      "bytes": 741,
+      "git_blob": "fafd5b54455b1100ba940866b5e03e0280f111ae",
+      "path": "qualification/doobtube-dt-r07/web/artifact-receipt.json",
+      "sha256": "0ad8251660d0304bd15082df973dddcfc898d604428df8b430e40c59c9e9753b"
+    },
+    {
+      "bytes": 21534,
+      "git_blob": "15b91237f29169f2060179e4095e7ae1d13af59f",
+      "path": "qualification/doobtube-dt-r07/web/job-output.txt",
+      "sha256": "2f093f3cc3069dc673499c9144ea205330d7cafc367e47a0e87d965241e3a44f"
+    },
+    {
+      "bytes": 1237,
+      "git_blob": "0e55ae0d7ca37618e0d2576e6cd97fa21a665429",
+      "path": "qualification/doobtube-dt-r07/web/job-receipt.json",
+      "sha256": "7f877e7658cc3fe2c679830b04e5601be528cb13eecd36ca0204cec968e25dfd"
+    },
+    {
+      "bytes": 954,
+      "git_blob": "b3a440846e70dc40a964eb3053dfc23fbec64ad7",
+      "path": "qualification/doobtube-dt-r07/web/original.zip",
+      "sha256": "91d20b9ca15f332a8cb7c12be5c5e47372e3e56e5dd4341b3731ff661cee0b05"
+    },
+    {
+      "bytes": 3437,
+      "git_blob": "35d76925e3e367c3738204a502d511e60efe5888",
+      "path": "qualification/doobtube-dt-r08/RECEIPT.json",
+      "sha256": "609f7e9970050e91ba218fc2104a132128c9fe4f3712615b97d127a4fc166d68"
+    },
+    {
+      "bytes": 454,
+      "git_blob": "0d190ffe60402da0398db8220fdf2ce0f70d023d",
+      "path": "qualification/doobtube-dt-r08/SHA256SUMS",
+      "sha256": "17f9e108d54b4cc1bb27666e653b8a864feff55871d723b6e4f8bac2694f2de9"
+    },
+    {
+      "bytes": 741,
+      "git_blob": "2ea861f665a8fec6985a506d8f6e414ab9e10ddc",
+      "path": "qualification/doobtube-dt-r08/app/artifact-receipt.json",
+      "sha256": "bda5a853b1cceb11b8762d2e3ca0a4d5d5344b2c9151e677193b3c97d4dbf0f8"
+    },
+    {
+      "bytes": 29607,
+      "git_blob": "680529881fc0744c970037979b1c2dbc8176f891",
+      "path": "qualification/doobtube-dt-r08/app/job-output.txt",
+      "sha256": "c446f69ca8ed997c2ecb3bade1c278aa4f5be213f54a348a518e9d8a09e33822"
+    },
+    {
+      "bytes": 1538,
+      "git_blob": "9ddd6edf85a4bf5cbd616de6b6926a8728710316",
+      "path": "qualification/doobtube-dt-r08/app/job-receipt.json",
+      "sha256": "540d0a618b18adf7eb0f4e6a4ee5f472a749ed4ab79aec8f6f77545d5d450bc8"
+    },
+    {
+      "bytes": 1794,
+      "git_blob": "eefba9c5de5af39ef153c6ae89cfde04c0bf14f4",
+      "path": "qualification/doobtube-dt-r08/app/original.zip",
+      "sha256": "6268170b7539f8842e0657d615ccd93d152aea2aa44a2a9baf758abbb5005306"
+    },
+    {
+      "bytes": 746,
+      "git_blob": "cdcedba6d58e27f450b10505a3170688d4f9ff7c",
+      "path": "qualification/doobtube-dt-r08/boundary/artifact-receipt.json",
+      "sha256": "91ade6ed28b6ea086f91ac285da924e98a74e0ec43bc8d3ada67aeac999a5fa6"
+    },
+    {
+      "bytes": 35905,
+      "git_blob": "68b614a596a0739b1ebfabeec16346bb3b3b3dbd",
+      "path": "qualification/doobtube-dt-r08/boundary/job-output.txt",
+      "sha256": "b6bd3dd36833225e454a41b1111790605d68af714af19658923ae70e26eb15da"
+    },
+    {
+      "bytes": 1537,
+      "git_blob": "a90dedfaf2e54c4c30165cff5804d1bea5ab5693",
+      "path": "qualification/doobtube-dt-r08/boundary/job-receipt.json",
+      "sha256": "9c5ed858d5642c338cdec92ba96d0f2179a7750d0035fdd72764600dcf451dfb"
+    },
+    {
+      "bytes": 1435,
+      "git_blob": "c3a2ad172d7a4304490cfa51a5931578c8ae45a1",
+      "path": "qualification/doobtube-dt-r08/boundary/original.zip",
+      "sha256": "ca5938b23dc2eb1781e2495aa0c5181406f07a9771f1e9c438c8d29a5ffd21c8"
+    },
+    {
+      "bytes": 755,
+      "git_blob": "53938aa4f3cb6895949c28661f6bf7d8b0b68c31",
+      "path": "qualification/doobtube-dt-r08/gateway-corrective/artifact-receipt.json",
+      "sha256": "992f2aa56d37ca6ccd3f69572040629b0a99ef517136f6928bf7691413bf805e"
+    },
+    {
+      "bytes": 28889,
+      "git_blob": "6b39c4304a8cf6451e5dc68946ef191e2c1b5654",
+      "path": "qualification/doobtube-dt-r08/gateway-corrective/job-output.txt",
+      "sha256": "9d86d21b5f7de7f352dd559b43b48293003a6d7514fed9e99fc61101e670cb82"
+    },
+    {
+      "bytes": 1537,
+      "git_blob": "0b186901094f5194923b326d6ccf72c999426b19",
+      "path": "qualification/doobtube-dt-r08/gateway-corrective/job-receipt.json",
+      "sha256": "9999268520fe2602cf3ab4f1f131891bd2d147e38b514084101326983394f29d"
+    },
+    {
+      "bytes": 287,
+      "git_blob": "47a9cca5a7b2308fc6e0fb3e58d20a0effd69202",
+      "path": "qualification/doobtube-dt-r08/gateway-corrective/original.zip",
+      "sha256": "8af365e1c826089b1e74c36c7fc5812f4fb02debe62220293a0cb4133fd72f17"
+    },
+    {
+      "bytes": 744,
+      "git_blob": "368d7d750402b5c941b0142f91db034b24ef5106",
+      "path": "qualification/doobtube-dt-r08/storage/artifact-receipt.json",
+      "sha256": "e36be7b3ea344c82906e100d59cc34fb12b787d95aa62ae922c9d5a03e8dc500"
+    },
+    {
+      "bytes": 26959,
+      "git_blob": "c03d2ab8466cb928d4f7e8a43dead0772bea13ff",
+      "path": "qualification/doobtube-dt-r08/storage/job-output.txt",
+      "sha256": "85ce773a181422b294f002c3eeb582daa36af6e66f1d9758edd1b70918ca7bac"
+    },
+    {
+      "bytes": 1259,
+      "git_blob": "cc9ac34298924d84635f958f8925472e831606cb",
+      "path": "qualification/doobtube-dt-r08/storage/job-receipt.json",
+      "sha256": "8d27e64fd3aad4e5bac24978729a0ca323a72c521b9d8e9a3da9338a698a3da8"
+    },
+    {
+      "bytes": 457,
+      "git_blob": "36e1a487702d1fdb9e1058f1eb771528a0ded2b2",
+      "path": "qualification/doobtube-dt-r08/storage/original.zip",
+      "sha256": "5dfccd435e5d0382acf227d392c336d40537d032d58d6b37c926f316fa36689d"
+    },
+    {
+      "bytes": 755,
+      "git_blob": "fe6a231fbbf3ef2160f10967472889f7879a2a5c",
+      "path": "qualification/doobtube-dt-r08/storage-corrective/artifact-receipt.json",
+      "sha256": "e7eaa0426bcbdc5c906a349314fd48eef9c0e4a72baef04342347989a5e79a1f"
+    },
+    {
+      "bytes": 27167,
+      "git_blob": "0c5e7ed3addeb395ba37e0fffb9b8d2bbf693528",
+      "path": "qualification/doobtube-dt-r08/storage-corrective/job-output.txt",
+      "sha256": "286e68957ab3d383c667594f11714be5e497d04de81e3ac21487977d4f5ac457"
+    },
+    {
+      "bytes": 1259,
+      "git_blob": "be0757c80bcff728569b55f0235c4d96eb4ad6b3",
+      "path": "qualification/doobtube-dt-r08/storage-corrective/job-receipt.json",
+      "sha256": "e0581796e1c5651dbdd57f200dd81464e551d81c7bf0f4475782e26c7fe1cbb8"
+    },
+    {
+      "bytes": 330,
+      "git_blob": "1caa8f8668a696baa5ec90b7dfd3e86b2914732d",
+      "path": "qualification/doobtube-dt-r08/storage-corrective/original.zip",
+      "sha256": "183a78b2bc8bba6c7f6c0be8b7ab763f23fc5468f434111f132cf1a4b5b311f4"
+    },
+    {
+      "bytes": 7964,
+      "git_blob": "6416abd834d5e2c17e8f7c0aee00b6156c8fff1d",
+      "path": "qualification/doobtube-dt-r09/INTEGRATION-MANIFEST.json",
+      "sha256": "2d13627b193dd4449aca5e23a43cfba984a324af097aab3474830e4289686104"
+    },
+    {
+      "bytes": 6777,
+      "git_blob": "44b2da8f7421046b51346a6f60bf408afb314a12",
+      "path": "qualification/doobtube-dt-r09/PARTIAL-RECEIPT.json",
+      "sha256": "e9328489422c413525f908208f9a6b0f1dee56b63848f80174611fd732ab4b7b"
+    },
+    {
+      "bytes": 2923,
+      "git_blob": "ada0208ad7737757313ab4287dc96a8846c359be",
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-contracts.zip",
+      "sha256": "bd46493c5beddbd2a7d0598e835c2f8ae5ea47e83a027e1ad773ed39775b79d0"
+    },
+    {
+      "bytes": 1677,
+      "git_blob": "b137e8934e5550f4fbe623fa2979f27705ede97a",
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-funding-composition.zip",
+      "sha256": "ff69dda6ac0fb8a942b4672b5151acbad37befe5769feae47f91cce54109fa8c"
+    },
+    {
+      "bytes": 409,
+      "git_blob": "3bc7d1ae46226d6ef17f1e34823a477c5141dd7f",
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-binding.zip",
+      "sha256": "f826ea17e33d346911ad2b8185879243686e4bf5db0b726358fd6a4297313b20"
+    },
+    {
+      "bytes": 1437,
+      "git_blob": "51e0376c4d0f0a17b880622c19fd44ea41c8ce3d",
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-custody.zip",
+      "sha256": "78ac8f69fe28560a2753651726b638a7850762927410b842826e8906fa8376b9"
+    },
+    {
+      "bytes": 1672,
+      "git_blob": "5da6b874acd1b04dd53c07ad3ccc71ae3270041e",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-canonical-custody.zip",
+      "sha256": "5239590da3d53ea61dfbd34be4068ecc5bde5c409122ade67132de9b1123981e"
+    },
+    {
+      "bytes": 1591,
+      "git_blob": "a7ca3b401a6bbbb8ad043577ca6bd14c1e6a3b03",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-2.zip",
+      "sha256": "829874334f150efdf7ca2a487ca96fce8872a32794734e4a1168785578aabc5f"
+    },
+    {
+      "bytes": 1590,
+      "git_blob": "c0ca13874443fb04a09c29fda1bb15f99b77f63c",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-3.zip",
+      "sha256": "0c9de3b7569b22f459b340bd598ba2174c52774a9594101fa86bca3d09741560"
+    },
+    {
+      "bytes": 1421,
+      "git_blob": "84b1fb638efc87bd45a68ac4cc8a469657f54fd0",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction.zip",
+      "sha256": "4d1c84f2ed0521382d5d754dbb296c68c27f86497692805d962d21c9d3c897f9"
+    },
+    {
+      "bytes": 1608,
+      "git_blob": "19920f2881db34398ffae194ed59bfe1a039778a",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivatives-codecs.zip",
+      "sha256": "d479e4b0ac37374a4d68aa0c4b2e91a708e687738a2d5d84c27069b48b0be741"
+    },
+    {
+      "bytes": 714,
+      "git_blob": "3e8e6824557a42d63d3f03a58cff41380a90a1b1",
+      "path": "qualification/doobtube-dt-r09/dt-r09-leases.zip",
+      "sha256": "2a6065cf9f0b0fa6abae2eb2db565cd4d9c1f9149c32f089f9f71d827d509f44"
+    },
+    {
+      "bytes": 1660,
+      "git_blob": "afc0479b2b122ce7bfa1a97d3f8b3af5ae62c20e",
+      "path": "qualification/doobtube-dt-r09/dt-r09-owner-executable.zip",
+      "sha256": "e443b980ad984e2b37accaaa6cb5bc1ecfb7998de9a8a2a02fa5980a4c4c6065"
+    },
+    {
+      "bytes": 1715,
+      "git_blob": "84608835ab694f8bf3436b298167f5e55d878652",
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-correction-1.zip",
+      "sha256": "6ee90f343a85873f4638d48263bbffececccf94bb355f22d259c0b8b52ae9054"
+    },
+    {
+      "bytes": 2439,
+      "git_blob": "82a7c30772c59fb047a26c8259c71caa961c75b5",
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-initial.zip",
+      "sha256": "11145dc3c0da23840c568e75a71ba059c02ebbaa1e168ec4dd245dff9296e2ca"
+    },
+    {
+      "bytes": 452,
+      "git_blob": "f217474c22bfccd617dbaee7a76b2bf55d379a63",
+      "path": "qualification/doobtube-dt-r09/dt-r09-real-scanner.zip",
+      "sha256": "65a46f981a6c035bb2290596f9b1d67511a1964d0895572cfddfb80206fd21d0"
+    },
+    {
+      "bytes": 1641,
+      "git_blob": "68f774738b80820504c006b97f514a9bc8f3d68f",
+      "path": "qualification/doobtube-dt-r09/dt-r09-resource-bounds.zip",
+      "sha256": "c8c912e3987c227734948fb07c6145e61bcd84146f8cd73c148b4cafc8119ffd"
+    },
+    {
+      "bytes": 6404,
+      "git_blob": "d353767c52d7e280219fcc619ef1a0f75f3318c1",
+      "path": "qualification/doobtube-dt-r10/RECEIPT.json",
+      "sha256": "ea2765f191466919939910c13ea0c76f5b1f87fd1cee62b52245cfd6767d0cc9"
+    },
+    {
+      "bytes": 777,
+      "git_blob": "d5b2c07143f858a356df11b4cea6786ecbb1900a",
+      "path": "qualification/doobtube-dt-r10/dt-r10-application-recheck.zip",
+      "sha256": "0c2e5aadf85265d8c5242b9ea95fdfe09d280a2cb9827673d98ed378b3475728"
+    },
+    {
+      "bytes": 1083,
+      "git_blob": "3084f42d27b934c999b059d2bc168c8f7ba27d88",
+      "path": "qualification/doobtube-dt-r10/dt-r10-application.zip",
+      "sha256": "cac0d7224925ea6af9b6315c7d91093cc8a933753c6e30ce42ff5752205cf1da"
+    },
+    {
+      "bytes": 920,
+      "git_blob": "afabab60d411e2c63d3e16dd1a59206c5a992405",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-chromium.zip",
+      "sha256": "eb7e3397b30329bb4a698f8b6913be04e584856e8de7fedf90acc3fc1dae4682"
+    },
+    {
+      "bytes": 695,
+      "git_blob": "4a5d83e93311c5604bd930f879e9e54a4b36c632",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-chromium.zip",
+      "sha256": "1badce7a27d01772c24209412524d1c4c0fa13b500d3df4aabcd2d0f52bcba81"
+    },
+    {
+      "bytes": 619,
+      "git_blob": "3330c02da80fae04ae9263cd6a2c0be2256d9d7c",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-firefox.zip",
+      "sha256": "8ddf0999fff08e515378d290cef0596789f425351bc85f23b31d2c14676a6f77"
+    },
+    {
+      "bytes": 665,
+      "git_blob": "f918e80a978a930e3f8ec14fdfb8c6bda825f536",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-webkit.zip",
+      "sha256": "ea0e73ae5bc600bd8c1f364fc26ee9f41ab92236e77efcbebc39663f68da2209"
+    },
+    {
+      "bytes": 1220,
+      "git_blob": "5bc3daaa3589370da9fd83038638b508fd74e1b5",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-diagnostic-chromium.zip",
+      "sha256": "f8a21bd159568cb8f4f116f822523baf99a23f3f0d9480b8116fbc6d6ec3af2e"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "16666d7219151618f951c68e633226e66c5885bd",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-firefox.zip",
+      "sha256": "ab28c8519b8aefd5fd4b8003a801442f66f76e8b2643f39964abda78813ebc99"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "4298b75c4ece6493a252718ca352ddf2dceea568",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-webkit.zip",
+      "sha256": "2d510508a632b446677349a5bfa64066f596a5c37b9cb9a170d3c37a36343b59"
+    },
+    {
+      "bytes": 1441,
+      "git_blob": "7381238a5590e6d99749e0d76490dd3279f42e10",
+      "path": "qualification/doobtube-dt-r10/dt-r10-media-publication-recheck.zip",
+      "sha256": "7cf1deb20729d6dc3c2666ae678b571a6205f8254257a278f3300c82362d77a1"
+    },
+    {
+      "bytes": 1444,
+      "git_blob": "6d4ed598f1ec0227ac303356757ba885004afef1",
+      "path": "qualification/doobtube-dt-r10/dt-r10-media-publication.zip",
+      "sha256": "bf9282f3a0f1c4ad817691820e11d82556eaf1477be77c0d19d23cc92016636d"
+    },
+    {
+      "bytes": 2946,
+      "git_blob": "da0a513fce163542479976800661c772893e72cf",
+      "path": "qualification/doobtube-dt-r11/RECEIPT.json",
+      "sha256": "ff00f3c72644cb4322dcb989cc31e8eb50868a7bf86b1bde4d188180fa29a74c"
+    },
+    {
+      "bytes": 969,
+      "git_blob": "26afb419a549967e14dcf5902507bb735685ebee",
+      "path": "qualification/doobtube-dt-r11/dt-r11-application-52685086466.zip",
+      "sha256": "1af704c41dd33e854877fa728acf2669f4f937210737c02f8f1149873a36dffc"
+    },
+    {
+      "bytes": 383,
+      "git_blob": "bf831d37f5580e4405ab8861e2e7ff8cd315bc8c",
+      "path": "qualification/doobtube-dt-r11/dt-r11-browser-chrome-52685440690.zip",
+      "sha256": "3c5742c06c6e5d389b237a92d30618b62b0f423709fd3070503a1e58572b8bb0"
+    },
+    {
+      "bytes": 925,
+      "git_blob": "04a4eaf717686fa66b188d9176445669f1080eba",
+      "path": "qualification/doobtube-dt-r11/dt-r11-browser-failed-52685086466.zip",
+      "sha256": "3d6310b2027d76cac19614dfd94ce1f5d7b0ee4f06208fd06fd9918a541aef4c"
+    },
+    {
+      "bytes": 2555,
+      "git_blob": "b3f6bea6ff82ca283afd37146900b2b00ad9d3fb",
+      "path": "qualification/doobtube-dt-r11/dt-r11-owner-52685086466.zip",
+      "sha256": "a6e01d6af2653be7bc347e6829b278c9951004471b18c2506f43d53b2c188a4a"
+    },
+    {
+      "bytes": 3971,
+      "git_blob": "074d3f6d0ace4e2aac83e946d1f3907e604d9c93",
+      "path": "qualification/doobtube-dt-r12/RECEIPT.json",
+      "sha256": "6f3bbf56bfe6e02c160d60e6fa5732b9ee8850af7dd545c8b5f0c3dd8e697fec"
+    },
+    {
+      "bytes": 1694,
+      "git_blob": "5e83281f7e3c9b1c91676e907942d8637ca88617",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18215864756.zip",
+      "sha256": "45cdf32ecbf7fb4a4579f3c31b8a61139419139f3fece34b9de36552b15573a1"
+    },
+    {
+      "bytes": 446,
+      "git_blob": "2cb3aaf0d7578ed43200bf537529128276664f48",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18216344438.zip",
+      "sha256": "da73b28c29cc91e61741ccff69ac74ff4d13d5fda3f7f217c804ad381155cb66"
+    },
+    {
+      "bytes": 991,
+      "git_blob": "6567fcbf96366e1c1e972f4f72b58d20f2ca3d1b",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18217995375.zip",
+      "sha256": "b742579c2923d9cc06c28494edd2dad12f277d229d701d6c253415736e01188d"
+    },
+    {
+      "bytes": 880,
+      "git_blob": "e019bb932e6cb2fd461cae05bf493e4d291f3390",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218020100.zip",
+      "sha256": "39925e665e56cc345cb1dd6ae966176ca90ed4ddf3424a35838794a8872d4c17"
+    },
+    {
+      "bytes": 412,
+      "git_blob": "2bd413329fa2f10dc2ed6a338c5f256a525174d5",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218075305.zip",
+      "sha256": "eb7cf575b5ddee67b98e47609eef33a9148a1db3edccae192a155533d0abb32f"
+    },
+    {
+      "bytes": 416,
+      "git_blob": "18b7aa12ac7508a641ec4675fc44c3577cc605bd",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218515035.zip",
+      "sha256": "98e20161bd0ac5b3b3dc2202b117cfd2102abf446435c08bcdf24aa4612ed8c5"
+    },
+    {
+      "bytes": 436,
+      "git_blob": "75fd5079d2a0b6673594307c0245e3e7b711c22e",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218560141.zip",
+      "sha256": "069a9c518b935ae639935b594746d4d3176bc64320ae59c5c3789c54e036340b"
+    },
+    {
+      "bytes": 3782,
+      "git_blob": "e13bff4a09c7cb0732a01b0cb7c0917366754b97",
+      "path": "qualification/doobtube-dt-r13/RECEIPT.json",
+      "sha256": "d71d56423786d2258a90644da9ca5af4bda0d08d20badec2197ff9c8c134759f"
+    },
+    {
+      "bytes": 413,
+      "git_blob": "217045f0efbc1fea28d6e6066badca7050176ac5",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18219623706.zip",
+      "sha256": "d33f28a9435e141d2088b7aad5f9fa49cf08a938a58034d271c3fac9aa49e00c"
+    },
+    {
+      "bytes": 965,
+      "git_blob": "0959a6e5ea982601d9bcaf4e22fec7b211a47127",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220102175.zip",
+      "sha256": "55a7db8ec92181c25fc80423bdc4cdadb73f563641e836dd4b261336dcf3978d"
+    },
+    {
+      "bytes": 1153,
+      "git_blob": "b6e463ae912b8fdc5d13b32690e17ea44fc8de60",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220581403.zip",
+      "sha256": "cd0636b901c31a717bcc75fc95462daa2b817c141322f77bef7b17c6a12bd49a"
+    },
+    {
+      "bytes": 960,
+      "git_blob": "4f9510191b66dd4ae7c12c328c6c6687b3fcc7cc",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220745923.zip",
+      "sha256": "eedae27217664be2015a32fe2aee8d65369bbcc21ca891aa35cc112d771fce83"
+    },
+    {
+      "bytes": 2081,
+      "git_blob": "c545554b5ba9f369b6070624f7aa23a186724ac7",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220985163.zip",
+      "sha256": "a12a730e6fcfca1b223a9d39a37115e961609a76704148be5eef20d4ec23efec"
+    },
+    {
+      "bytes": 1318,
+      "git_blob": "ed376dba5e96b131fc6474c330483a43531b62ab",
+      "path": "qualification/doobtube-dt-r14/OWNER-LIFECYCLE-RECEIPT.json",
+      "sha256": "79789b9e2f7c88aec6b437b37cbf747f619a48f59aabbcc0ed310490b9ddcc2a"
+    },
+    {
+      "bytes": 2988,
+      "git_blob": "b2be4a43753cc61b7d771a2f45d42ab9cce5a7db",
+      "path": "qualification/doobtube-dt-r14/RECEIPT.json",
+      "sha256": "a850fa929332d4a7a2122b9a6bd4ae499e254166f3eb2d99851e9a923700070b"
+    },
+    {
+      "bytes": 656,
+      "git_blob": "212318ca80248aa49bcf11ea59a38d9eb55b8196",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18254754280.zip",
+      "sha256": "23cc4133aa36eb166d2b4911096ff1e33b254b1eeee0f4bfb899c5aab4a0b4c0"
+    },
+    {
+      "bytes": 406,
+      "git_blob": "a6aa618e119a639384784e26adff42527558b63f",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256028198.zip",
+      "sha256": "d5ecddc4aaf25771604406d95dd2583a527b9023c4435992d832b8f51cfb3889"
+    },
+    {
+      "bytes": 1752,
+      "git_blob": "41c718757fb94450a30398f2c1e73ed11cd54007",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256406197.zip",
+      "sha256": "4793328cc9b319d3015dbcbd20a8ebc10d96edc4c75ed548dc92ed000fb0272e"
+    },
+    {
+      "bytes": 1751,
+      "git_blob": "89120908253954792b488873e034de87a392db1d",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256756523.zip",
+      "sha256": "326b71cb0bb9260d20641b1120eed3c4ee22736aeb3e54fe25969ca720c2b0f1"
+    },
+    {
+      "bytes": 445,
+      "git_blob": "d9ae8944668ee48a05fc38d63a187bb776597ebd",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18257405537.zip",
+      "sha256": "b514cc188d0c90f2ef2b77b903aca009e1fc9c819d931663c2d5e7dafdd63bb4"
+    },
+    {
+      "bytes": 2883,
+      "git_blob": "fab64462c7896cc1214d98e9c2610afc85dc9597",
+      "path": "qualification/doobtube-dt-r15/RECEIPT.json",
+      "sha256": "7f7223571dd374060636abdd6f0fcedb249a410b5cb57a8e1040eb8fc93dfbd1"
+    },
+    {
+      "bytes": 541,
+      "git_blob": "28c761c583d85862095d82f9b78e56ac5201a844",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18256929575.zip",
+      "sha256": "b0c2fa692ed832818ee2ebbcb0cbe748454ae63c35f4d53a4413a51385de3b67"
+    },
+    {
+      "bytes": 1457,
+      "git_blob": "c865d38e655d8d887bb9fc300015a4432cb96d62",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18258151638.zip",
+      "sha256": "20ad66976e90956d769817667f843a08c32773a45fad4a490f839880e053c005"
+    },
+    {
+      "bytes": 11598,
+      "git_blob": "fa8eda0b3992c2ef493fd0c9daf54064fc59053d",
+      "path": "qualification/doobtube-dt-r16/RECEIPT.json",
+      "sha256": "0e591d0a134bda4f3f4e389964cca55f5d0f38447e0acf5781bdb072b6e41df2"
+    },
+    {
+      "bytes": 1727,
+      "git_blob": "48becb0970aec1a1e03672aaedbe2e95b3817e5b",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261544671.zip",
+      "sha256": "78da761bc99a766ee27039c3149d41377a93c5b031fc404e6462865a372f9838"
+    },
+    {
+      "bytes": 3584,
+      "git_blob": "b24c88bcdcfa65fbe87ede041f98aa171b7c7753",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261943996.zip",
+      "sha256": "e36b8ee6461d46a03ebe976df72a902712517d2ef01b279f70a645f2f120b88a"
+    },
+    {
+      "bytes": 1647,
+      "git_blob": "72f8cce57c71621ad2de6bdb531d07ecbdd2298e",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262404546.zip",
+      "sha256": "f7bd0769077b998d0c08f3567a2e648b805a519891107e37d81632c8b80dc23b"
+    },
+    {
+      "bytes": 1706,
+      "git_blob": "48bcbb21e292c40a86e1b1d89295404bcbcb8636",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262717750.zip",
+      "sha256": "8a58b4cc8c586932c7b25fb601ffa3dda6e3622b0f61609adb89ac0b6b55aeaf"
+    },
+    {
+      "bytes": 384,
+      "git_blob": "c08ebcb97565a24d15e59e048fd08177505ad477",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263507825.zip",
+      "sha256": "5e9e07726038cdc3565a7af2a1a395fba165ff904583b04bab9d52bad1d7d71c"
+    },
+    {
+      "bytes": 384,
+      "git_blob": "37c5f393bf768a2c5833cbc22fdd629ed7a3cb57",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263662029.zip",
+      "sha256": "a9ed964c7cccf69318e58c66ba8d078e7fefe1de256123d32ef34dd2f871539d"
+    },
+    {
+      "bytes": 1462,
+      "git_blob": "a9eb43a9879cfe9446bcce4d49a20e51c4c26343",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264031436.zip",
+      "sha256": "05bef76b526481b41c01edf84ca5c8600675fadf65afff9a18d3f43febb4fb9c"
+    },
+    {
+      "bytes": 1621,
+      "git_blob": "21b7d2759c5849778fe2fd61d123a2df61e3b75b",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264370447.zip",
+      "sha256": "aa27879fb2eb3d9b667b57c624cffdce795f7a739ead4c523352b095c155d473"
+    },
+    {
+      "bytes": 932,
+      "git_blob": "69562cae589b20b9c4537047ee35092b20b4905c",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264386193.zip",
+      "sha256": "04b68935f43f0547920ef345acd6e4e04ab02132653a1e94116ad1d85c5cd338"
+    },
+    {
+      "bytes": 961,
+      "git_blob": "0374dda29032cab86bcffb521db780ec74564385",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264406371.zip",
+      "sha256": "1d83c643c2ca64c707c365d22016d10f19791df79963e8c238f9385ccd92d213"
+    },
+    {
+      "bytes": 2307,
+      "git_blob": "c22c17ce91b63d42584434e9997e3e778adfc307",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265374560.zip",
+      "sha256": "4e05f0fc1c8bac56b0a541817c94a069da897bb6f275eda80324e08931e2ab3c"
+    },
+    {
+      "bytes": 176,
+      "git_blob": "f1b8f45d42ce11521ae9449605b2955adb742fb7",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265446372.zip",
+      "sha256": "4b186b4417a56f8aeafd9e2b78b4d17983b2858151ef81ea2449456bb2a41292"
+    },
+    {
+      "bytes": 1818,
+      "git_blob": "7fb5158e6676ac0baba0c430cc1bd325a9b864e3",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265678030.zip",
+      "sha256": "455719561c86182075fb6938146734cbbee24e70ee75391dcd624ca044ea679c"
+    },
+    {
+      "bytes": 2070,
+      "git_blob": "f1ac3bfad5ea17938c2a7d122b27795ea8c6fbfe",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265847267.zip",
+      "sha256": "23bc8c97c0d5eeb61698f3465222c2dd8dd5072795b07fe1324087754abf4725"
+    },
+    {
+      "bytes": 2110,
+      "git_blob": "249aaac90a127b7be1b57253c698edb90905d090",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18267235365.zip",
+      "sha256": "6be8429f69ae89d103db906eb404c4acec3e67e0d2eec961be105c32ee4a844d"
+    },
+    {
+      "bytes": 13833,
+      "git_blob": "92c792325462edfb463abad11ae518767f2cbe91",
+      "path": "qualification/doobtube-dt-r17/RECEIPT.json",
+      "sha256": "a39997c5dae5d1c73e97914916616dea4b9ae9937068cbdd82da89cdc99de463"
+    },
+    {
+      "bytes": 1845,
+      "git_blob": "c08e72a666848e9e64f397979867292388f3901f",
+      "path": "qualification/doobtube-dt-r17/doobtube-initial.cdx.json",
+      "sha256": "c52f74eba1f86f967eea4408397739bb6221219556f8633323ef8fdfeb33dca1"
+    },
+    {
+      "bytes": 1845,
+      "git_blob": "62af0d0ec459a1b2c7e735f80091e83ffa0afbb2",
+      "path": "qualification/doobtube-dt-r17/doobtube-patched.cdx.json",
+      "sha256": "e7e0ffafc4cc12af2b2b47267daafb1737ba4c8a71115c5d1224a5ca2c7b72dc"
+    },
+    {
+      "bytes": 542,
+      "git_blob": "f6245b65e8bfd2639f201755e658da14908b625d",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268473504.zip",
+      "sha256": "06c7820e893eccfa2239f83b71b4f91d78a030476da1ab449515fc30ea3358cc"
+    },
+    {
+      "bytes": 543,
+      "git_blob": "6852613e18d481a86a3f8218395c18aadb10729c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268777437.zip",
+      "sha256": "693b9dad154f31c6861fff3f017d5c2e07aae5e890c368ab64fd658da6d62753"
+    },
+    {
+      "bytes": 1545,
+      "git_blob": "86453e66302e00365e6df2ca2be98ffaa087a1b5",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268858660.zip",
+      "sha256": "b5c89731245a23620c53b20fa177f8e4d425658a77d9cecd8401d17d19bfcc84"
+    },
+    {
+      "bytes": 4028,
+      "git_blob": "2c5d3e4507f6a89caa069787522ec9f32c571b5c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268893609.zip",
+      "sha256": "51d42fe3950c6be8364340c06ca405b0b4647125813a7e3ab950fd643f0a14da"
+    },
+    {
+      "bytes": 540,
+      "git_blob": "e204ed149f92e84807c50886da0b7e892757d864",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269146623.zip",
+      "sha256": "c513d692540debdc2ee2b5ce7833cc83b40903e3c8d73a4cad00c30e8a8089c7"
+    },
+    {
+      "bytes": 961,
+      "git_blob": "a6a7e768aa716a7a50d621459a3edc326778b3fe",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269201455.zip",
+      "sha256": "4d905b1faf7e3f46120cd41f53e9b756f8b238dcb899e800a06884bd90885eab"
+    },
+    {
+      "bytes": 447,
+      "git_blob": "c07fb3077600df27952444672251207bfc15b9b5",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269349205.zip",
+      "sha256": "ea111eb17cee8754b9bd9304291a50ab67e63462a2319f76ef7b2e3bdf0b561b"
+    },
+    {
+      "bytes": 1662,
+      "git_blob": "bcc11edd598ed4f7310691c5c9328ce53fc56079",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269383036.zip",
+      "sha256": "9c85e761b0c29157a37b41640ef601544d35cf1bf00ec0f324ddb080152a103e"
+    },
+    {
+      "bytes": 105918,
+      "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269531457.zip",
+      "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554"
+    },
+    {
+      "bytes": 72652,
+      "git_blob": "00c5fe798920666ef56010e18096277a7bcbb55e",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270022510.zip",
+      "sha256": "85fea6316c4b08f1d757f7d6e62e3d500c27ef786f4c9499ba6af68308d81322"
+    },
+    {
+      "bytes": 999,
+      "git_blob": "07e804c672eadc07c9069addb957ecd786a5e10c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270150813.zip",
+      "sha256": "a146a707d22604e98f42d0a8466c68d2fea5345f457d7d4a694c82370544ece8"
+    },
+    {
+      "bytes": 486,
+      "git_blob": "1fe5118f5cacf158d9ddc5ed337f4cc55b3eed02",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270671228.zip",
+      "sha256": "8d0bf9b3ef998b50e3ada57fd4c641c7ee2e657303b61c3307a380e100250177"
+    },
+    {
+      "bytes": 417,
+      "git_blob": "bc3fb084d58ad86d6a010f1873eb434bb136383c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271343342.zip",
+      "sha256": "8c05d95a26821336e2a3194e34a95ae0a132455a9d605a384d34663880ae7377"
+    },
+    {
+      "bytes": 1859,
+      "git_blob": "b207d2ab6a8137ed0faf9bc6bc6c248d70c70c8a",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271583623.zip",
+      "sha256": "e67f81d25d6d8311a0fd6b7aa886faffcc7591528b075ffb5429faaafe429903"
+    },
+    {
+      "bytes": 417,
+      "git_blob": "aad2828fe83d459c06b4b40e9c4c2962a06dae89",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272293587.zip",
+      "sha256": "96205578ee3cceb3c9ba58090bcf60594c07fce852709299eff459ec1e946891"
+    },
+    {
+      "bytes": 417,
+      "git_blob": "bb53b5829f9e8471fb0ae617968ca57c1ca70320",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272827107.zip",
+      "sha256": "25d5f441048c68eb7c4c0b4993c9a76f8677979eb0ed485dc00bfbb6999ec0c6"
+    },
+    {
+      "bytes": 401,
+      "git_blob": "4d9f6fb42363de0473b7395567b529145723073a",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18273465581.zip",
+      "sha256": "3bbda789724537a519ad1fd4a11c40ec38423457e8e3694c7d6187a6b5fb3186"
+    },
+    {
+      "bytes": 11838,
+      "git_blob": "3b6f5b01c8615e2ea84ba76bdf1ee57dc6129ec3",
+      "path": "qualification/doobtube-dt-r18/RECEIPT.json",
+      "sha256": "f6ec084443b7ebed8ade7fec9bac4970830df7bcdecb6d7c7fb461551692340e"
+    },
+    {
+      "bytes": 510,
+      "git_blob": "ec1093a9d8d4b2faabc19325ac733faf7e153d72",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273397492.zip",
+      "sha256": "ec49f948ecd69f0835e303730e1bb353da90ed3a7d52246b8ca69cba995e04f9"
+    },
+    {
+      "bytes": 952,
+      "git_blob": "90de565b8c42130cb471835e7303ad9cb0b39fdd",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273498971.zip",
+      "sha256": "ef7db170b363613ac11a4dc805dd107f3c8bcd0dd10c8bc89f62d7cee260da98"
+    },
+    {
+      "bytes": 555,
+      "git_blob": "69b1b586013f08aa87d9666c2385d5ccccd6498e",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273639321.zip",
+      "sha256": "8a9f1a9606fb6bdafe5d237ce7ada3242f281c2c2bb446832c6e5b6228eb266d"
+    },
+    {
+      "bytes": 410,
+      "git_blob": "bed9b8b02734f6401cca83cc1d2e0bada9e81587",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274200719.zip",
+      "sha256": "5862627cb78cede33871ead453b4ae347d4f72dff5725de992d68242f479e42d"
+    },
+    {
+      "bytes": 666,
+      "git_blob": "a9a1e778aaf7180dc51021d84bc1a884d6517000",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274656159.zip",
+      "sha256": "3fc2d036b378e394e4e2fb5684a75a8489e12f81051d104f51ce7da3d4f51b21"
+    },
+    {
+      "bytes": 7845,
+      "git_blob": "fddc6470d9c2dda79e7fb610aede7df1fe85cb6c",
+      "path": "qualification/doobtube-dt-r19/cloudflare-build-configuration-readback.json",
+      "sha256": "dc06c6c63ed483252abdf6de254e87f159ba487e4ef741cd10b6e0174024eee4"
+    },
+    {
+      "bytes": 646,
+      "git_blob": "0df990d2c7de337cf030047b16f1d12374f2283f",
+      "path": "qualification/doobtube-dt-r19/cloudflare-identity-recovery.json",
+      "sha256": "2edb7e128dca3eeb1be34e7d2881ebc8a28e6a011de1cc7f4ba47dcdff8a7d6b"
+    },
+    {
+      "bytes": 3740,
+      "git_blob": "d23973cf9ba6706b5a804ff08a44671584838ab9",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275019361.zip",
+      "sha256": "ff5b942cf820771812df866274e449de6bef1ca03b1f5a591530ef4bdce205eb"
+    },
+    {
+      "bytes": 4170,
+      "git_blob": "ff94ac8d020632a5008a63b72db321f7d5af4b79",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275593388.zip",
+      "sha256": "fc235405e50f1fa08757214815b6aa92acf75f1215267df7639fa784f5932ece"
+    },
+    {
+      "bytes": 12551,
+      "git_blob": "afce297466db25f1329653aee3af9f165053f056",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276461354.zip",
+      "sha256": "244ac72768efce11e37aa56ac55565f2448f9257b66687c4c48a4f0193e368a9"
+    },
+    {
+      "bytes": 1522,
+      "git_blob": "bdf927a5740fba7ee56ae70961a8c106881aabf5",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276690917.zip",
+      "sha256": "669dc117d224bf3dc0f49eb3e7d1a19d21a2dd98db84cdb18bc38660e02f07f5"
+    },
+    {
+      "bytes": 2586,
+      "git_blob": "f897abe1a4397d901a088466d2b81ec26f8991f9",
+      "path": "qualification/doobtube-dt-r19/neon-gateway-readback.json",
+      "sha256": "615fab44732fe897a77d069730a9183d9ec081403aa58f6ca903af273164732a"
+    },
+    {
+      "bytes": 2283,
+      "git_blob": "1092d61f772f7e273a9f5289dd34e6a7bdefcf21",
+      "path": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
+      "sha256": "6a5b9c4312d8b89c3ca07b979897182c66c24952f3037843148c2f5861690db1"
+    },
+    {
+      "bytes": 2924,
+      "git_blob": "3f21aff84ecea519102e25d3121b945549408689",
+      "path": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json",
+      "sha256": "f6fc6c1b7e46eb6bfee79522a6c739e3b06392e175ff2b4baaee86a3f7d0ff63"
+    },
+    {
+      "bytes": 6261,
+      "git_blob": "363faf919e2145e285517e0b395b7feaf2221c75",
+      "path": "qualification/doobtube-dt-r19/receipt.json",
+      "sha256": "f785fa70f742f204af441b8d855d7248ce0225f6dd97fe960c227a6be8a75f64"
+    },
+    {
+      "bytes": 2451,
+      "git_blob": "c6a666160c4ad51d5e6461987c9696cb31497b07",
+      "path": "qualification/doobtube-dt-r19/testnet-deferral.json",
+      "sha256": "9c8d70eefc6e5d55f76f66dc0a28dc3517e3b36f5194ec5a927cb340a5df7b96"
+    },
+    {
+      "bytes": 2506,
+      "git_blob": "f682f931b8279311729c2d911f2f4b9579220aa5",
+      "path": "qualification/doobtube-dt-r02-r03-merge-receipt.json",
+      "sha256": "214e857c4a21cde0c743a3416a841be81832c471300598e6a9054aa6b6bff622"
+    },
+    {
+      "bytes": 7643,
+      "git_blob": "066cb29150e202335dc61f304a02a71231016030",
+      "path": "qualification/doobtube-dt-r04-r05-merge-receipt.json",
+      "sha256": "c9a55cf90948a81850c90d8827bd1fd65b84ac91ead139691e14a712f5ab35a1"
+    },
+    {
+      "bytes": 4326,
+      "git_blob": "5c58a781b79f44ad769d8430a5de14c13f8dfb31",
+      "path": "qualification/doobtube-dt-r06-merge-receipt.json",
+      "sha256": "583388cfc57f6599e2a32f471df06de54dc8b74882f491e132af00920ffcf970"
+    },
+    {
+      "bytes": 5424,
+      "git_blob": "a030026e141b21c72ee67542d1fb19e872d4f367",
+      "path": "qualification/doobtube-dt-r07-merge-receipt.json",
+      "sha256": "77673bcb5f7fdac0dcc2ea0f94d39f0bebed83c6b12b1237e30c3358c29b1f32"
+    },
+    {
+      "bytes": 6080,
+      "git_blob": "829c72b527468528f795e177d1214167eec422f5",
+      "path": "qualification/doobtube-dt-r08-merge-receipt.json",
+      "sha256": "17a3f8c2032330f306e216d31bd7466c43a8117dc6c5cbea0ce7ffaaea7c5547"
+    },
+    {
+      "bytes": 3543,
+      "git_blob": "4f1cb7a260141d95d8584af3592ca0f93ee50d45",
+      "path": "qualification/doobtube-dt-r09-merge-receipt.json",
+      "sha256": "c4379ce9793fd5be6b282b2f8f3723c1d6e07b694b6e9d9dfc0524cb74735abd"
+    },
+    {
+      "bytes": 2244,
+      "git_blob": "eef79b08ce7e3cdf91cb43544fce347d5dce2a67",
+      "path": "qualification/doobtube-dt-r10-merge-receipt.json",
+      "sha256": "52b99ef92537b87ff9183bf84f3061b59f63e0c4743a0972881de5562e3ace2f"
+    },
+    {
+      "bytes": 2216,
+      "git_blob": "36326659916f5ecb3c772396b84132a40ef01694",
+      "path": "qualification/doobtube-dt-r11-merge-receipt.json",
+      "sha256": "af101599c4cc0979fe4bae394ff8715ea57ee4ace715e2830696402a7c7ca54c"
+    },
+    {
+      "bytes": 2198,
+      "git_blob": "07d42876f4079f8ed873d756c54b9e83588fb966",
+      "path": "qualification/doobtube-dt-r12-merge-receipt.json",
+      "sha256": "e67c2ad92ff8302aa6165a8403f1a3f12714a0964e74b2ac25e6f816ce7d5b43"
+    },
+    {
+      "bytes": 2496,
+      "git_blob": "d1456c551d6517df6f2a0cd8a67a98c427128196",
+      "path": "qualification/doobtube-dt-r13-merge-receipt.json",
+      "sha256": "57ec650899b93bb3ae15273cdb7e99d30a908ed4eae7de0ee466875a3d56c4cb"
+    },
+    {
+      "bytes": 3038,
+      "git_blob": "94a8476f264d584faad4528d0d34506d41637d26",
+      "path": "qualification/doobtube-dt-r14-merge-receipt.json",
+      "sha256": "d25f81499dbe9ab97bc7aba7b7b45a6ed7f913353acc535109d8969f1ddbf488"
+    },
+    {
+      "bytes": 1447,
+      "git_blob": "a0333cd35da3f8b4a481e1d573ee1748947fd511",
+      "path": "qualification/doobtube-dt-r14-owner-lifecycle-merge-receipt.json",
+      "sha256": "f141285c944491f0967cce097bbf783650f10e3aec606176f4aa70e06a71ac8a"
+    },
+    {
+      "bytes": 2838,
+      "git_blob": "8b69e86c17b9f7d7589793bba1ae5d3025a0d80b",
+      "path": "qualification/doobtube-dt-r15-merge-receipt.json",
+      "sha256": "438c68c534e73706b744a8192d63a5244b41f8c7ca298869e424233182d1c4a5"
+    },
+    {
+      "bytes": 4151,
+      "git_blob": "436fe8dfd715b15047d82624a6645e056868cec6",
+      "path": "qualification/doobtube-dt-r16-merge-receipt.json",
+      "sha256": "58bb0d5905cd57afcb67bd34d16c006e4f6a27f02d0e07cbe87beb24ffad17c5"
+    },
+    {
+      "bytes": 955,
+      "git_blob": "7f8c3ac353e56c1dae6ea644452bbb83765a35cc",
+      "path": "qualification/doobtube-dt-r17-merge-receipt.json",
+      "sha256": "f601c3c7de3e433b93ec3ae106150ea00b893ed56847db2db002f490aa1ac1eb"
+    },
+    {
+      "bytes": 4354,
+      "git_blob": "ce12ed392d694b72afa4e49c82738efb752e6d79",
+      "path": "qualification/doobtube-dt-r18-merge-receipt.json",
+      "sha256": "e29a6c4ed1b485d2e4642c30af8b41efcad893f80fed900856236da387c835cf"
+    },
+    {
+      "bytes": 694,
+      "git_blob": "7b9152607a8d655f8358c28e29b56d1be992f57e",
+      "path": "qualification/doobtube-dt-r19-merge-receipt.json",
+      "sha256": "850998da5fdebb779105f437f6579a5c8ec8ce70d71ac6f9211f9510bd6d511d"
+    }
+  ],
+  "findings": [
+    "DT-F01",
+    "DT-F02",
+    "DT-F03",
+    "DT-F04",
+    "DT-F05",
+    "DT-F06",
+    "DT-F07",
+    "DT-F08",
+    "DT-F09",
+    "DT-F10",
+    "DT-F11",
+    "DT-F12",
+    "DT-F13",
+    "DT-F14",
+    "DT-F15",
+    "DT-F16",
+    "DT-F17",
+    "DT-F18",
+    "DT-F19",
+    "DT-F20",
+    "DT-F21",
+    "DT-F22",
+    "DT-F23",
+    "DT-F24",
+    "DT-F25",
+    "DT-F26",
+    "DT-F27",
+    "DT-F28",
+    "DT-F29",
+    "DT-F30",
+    "DT-F31",
+    "DT-F32",
+    "DT-F33",
+    "DT-F34",
+    "DT-F35",
+    "DT-F36"
+  ],
+  "historical_raw_evidence": "Pre-DT-R01 historical raw artifacts remain unavailable as recorded; no recovery claimed.",
+  "historical_receipt_checksums": [],
+  "original_archives": [
+    {
+      "bytes": 25434,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "e328d064ca5196555b38f87ea17cb31cd97005a8",
+      "path": "qualification/doobtube-dt-r01/inventory-original.zip",
+      "sha256": "f7450150239a85cb597b7bfa9742cce4062243831f407c67fcf5897c3164ec09",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 131596,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "57f0f7f3b4b5cfda677a4bee94c44f5ebb2a4905",
+      "path": "qualification/doobtube-dt-r02/abi/original.zip",
+      "sha256": "aa4c596f7f6eaf71a0874191bbddadee497c2420e679e9f7a850876a25fcfbf9",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 1542,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "4cfd8f5610baf617b07058e1dead71ed2898fe82",
+      "path": "qualification/doobtube-dt-r02/application/original.zip",
+      "sha256": "22ace24b3a1a89927af5b3eac62195f06de5a32f14cd3d47a7f8863739d4707b",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 335,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "0d59a88fec5c2487a966b85493ce582081c6baf1",
+      "path": "qualification/doobtube-dt-r02/browser-handshake/original.zip",
+      "sha256": "f1d1949847e15d4e31f3b3a9e52af23dca85f4ba85529872ac4a02ab31a6386a",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 1384,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "eb460af734449d7384d1fbc47523dde5da016f33",
+      "path": "qualification/doobtube-dt-r02/contracts/original.zip",
+      "sha256": "095a24697928aea6e598e23e5462cbca082d1f23d0cb3dc2e4b5b21fc4ab3f34",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 796,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "5b5492243f41dd917e399adaeb8f4546b424d8e5",
+      "path": "qualification/doobtube-dt-r02/cross-chain-failed/original.zip",
+      "sha256": "9c8e5dabc5bcfe873c242edf6e577004a3333a189e4c69506f7ed74181729070",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 1899,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "e43818b6cd4527cdd880814eaf0f2ff3af66987a",
+      "path": "qualification/doobtube-dt-r02/cross-chain-final/original.zip",
+      "sha256": "dc6610daa5185c4688444886d847387f4b7bec22b4f77d5595f93303327a15b8",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 467,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "1a34d49496daabac1702c6689e3f9074ccdf0cb7",
+      "path": "qualification/doobtube-dt-r02/cross-chain-unmatched/original.zip",
+      "sha256": "3b6483580813dbf601fcffde8abc51c51070d3ff5156c274292d2e1427283b04",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 63122,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "a115822461596cdc5bdcd4fba1c4559d524c81cf",
+      "path": "qualification/doobtube-dt-r02/descriptor-abi/original.zip",
+      "sha256": "1c5b734445359c1fea4bb80da16c7be51c80ad9f62421ff780aba96e88a91767",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 245,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "5a8cb71626ccf142c3483f0caec5d75ce9bb6b85"
+      ],
+      "git_blob": "e5476aa0f4fa6f894ecc4d154a1f76082324bab9",
+      "path": "qualification/doobtube-dt-r03/media-http/original.zip",
+      "sha256": "1adaffaf499fcb16441dee351ad5c1516fbd1ca52913497f9125658c993b8e7f",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "5a8cb71626ccf142c3483f0caec5d75ce9bb6b85": true
+      }
+    },
+    {
+      "bytes": 1942,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "5a8cb71626ccf142c3483f0caec5d75ce9bb6b85"
+      ],
+      "git_blob": "d1d7de1790e3bc1a902ebffcb8d098cdfbb4c421",
+      "path": "qualification/doobtube-dt-r03/native/original.zip",
+      "sha256": "cef97ccad7798b6062f4a9666ae54e68ab5dea13a012c2c2ebe3f87ea5f91347",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "5a8cb71626ccf142c3483f0caec5d75ce9bb6b85": true
+      }
+    },
+    {
+      "bytes": 245,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "2f0b0f69641cac83481af97b813e67531a65b28e"
+      ],
+      "git_blob": "4e9c7152d470295af68fbeca2056dc26bc78fc3c",
+      "path": "qualification/doobtube-dt-r03/schema-media-http/original.zip",
+      "sha256": "1798b5c30b06cd61a5368d5015d01819cd72a41797c07476204e1d52afe0e81f",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "2f0b0f69641cac83481af97b813e67531a65b28e": true
+      }
+    },
+    {
+      "bytes": 693,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "2f0b0f69641cac83481af97b813e67531a65b28e"
+      ],
+      "git_blob": "1cc0f3d1d2b01db1d10d3befde2b2081cc0abb61",
+      "path": "qualification/doobtube-dt-r03/schema-native/original.zip",
+      "sha256": "0e2c78bd7efc50876ee444610a00f442c5d4ea2f9793deeed504d0a2ce50ab48",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "2f0b0f69641cac83481af97b813e67531a65b28e": true
+      }
+    },
+    {
+      "bytes": 1202,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77"
+      ],
+      "git_blob": "e00b19b010d3d81e1fe8325c3e2577762406e0a8",
+      "path": "qualification/doobtube-dt-r03/security-media-http/original.zip",
+      "sha256": "4c78bbce37028add04f3150e19ec06869d37e2e232e28ab461efe9f959251366",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77": true
+      }
+    },
+    {
+      "bytes": 679,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77"
+      ],
+      "git_blob": "07f86841be833bdbd670e4aed37ea67d7c0783d2",
+      "path": "qualification/doobtube-dt-r03/security-native/original.zip",
+      "sha256": "921bb8edfbbb8397825caba6cdb743099b8e5e71aa9cbda2b3fbea1e89cd42b2",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77": true
+      }
+    },
+    {
+      "bytes": 1897,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e"
+      ],
+      "git_blob": "b85fefe016a958d5c02f5011cf2745e64cd73ce1",
+      "path": "qualification/doobtube-dt-r04/application/original.zip",
+      "sha256": "30624d52b5bc066d3caaf09fb8acfcb5d4aaabd022e549e652526ab9c64d9119",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e": true
+      }
+    },
+    {
+      "bytes": 323,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "c499e10503749e998026f75387edc52aa51942bd"
+      ],
+      "git_blob": "7a405c3bee577cbc7dca5e7778e1b17201afda12",
+      "path": "qualification/doobtube-dt-r04/corrective-application/original.zip",
+      "sha256": "d5a799b82de6d5e024db8a92c849a6a61b61b3580885daa5f616e26b400373cd",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "c499e10503749e998026f75387edc52aa51942bd": true
+      }
+    },
+    {
+      "bytes": 481,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "c499e10503749e998026f75387edc52aa51942bd"
+      ],
+      "git_blob": "c27a9bcb4439c9dcf54307db64b011394a4ca934",
+      "path": "qualification/doobtube-dt-r04/corrective-gateway/original.zip",
+      "sha256": "562dc03a36cfc8057fac0c825e48ca94ab55bc2d6237514c7823891833df2d9a",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "c499e10503749e998026f75387edc52aa51942bd": true
+      }
+    },
+    {
+      "bytes": 521,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e"
+      ],
+      "git_blob": "4e890472a1485e746259ca7c55b5847a2bf43d70",
+      "path": "qualification/doobtube-dt-r04/gateway/original.zip",
+      "sha256": "579c3b3c673f4f2cf1427ad33c5d3d3116344607c41c1b9d844ce066f6707ee7",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e": true
+      }
+    },
+    {
+      "bytes": 599,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "c499e10503749e998026f75387edc52aa51942bd"
+      ],
+      "git_blob": "a4426a0ea93b04b6ba951dbfcc0333710f1cbead",
+      "path": "qualification/doobtube-dt-r04/media/original.zip",
+      "sha256": "dde054a5f01ca7e06c799c84c57b61d3f68303484700af4ef5ea50b936386148",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "c499e10503749e998026f75387edc52aa51942bd": true
+      }
+    },
+    {
+      "bytes": 397,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "c499e10503749e998026f75387edc52aa51942bd"
+      ],
+      "git_blob": "2ac489b53a940683ebbf134848a21a7b198467ba",
+      "path": "qualification/doobtube-dt-r04/provider/original.zip",
+      "sha256": "5cc1f20757af0c0da9f02133a32e0c8b0e4b373da3825da358cd0fb81311e5bc",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "c499e10503749e998026f75387edc52aa51942bd": true
+      }
+    },
+    {
+      "bytes": 2862,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "e86465b515a4c0ac448423c4f88aee70c72a2ada"
+      ],
+      "git_blob": "d071310fe74095d08fe8eb3f56d97888850b749f",
+      "path": "qualification/doobtube-dt-r05/build/original.zip",
+      "sha256": "e335fa1ca9b28ebca2cc0dc36f58ba6b135e9cdb607c318e5ac9ed77dad03e5f",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "e86465b515a4c0ac448423c4f88aee70c72a2ada": true
+      }
+    },
+    {
+      "bytes": 349,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4c52ca91858303332de9df579dc63cfce64bde99"
+      ],
+      "git_blob": "5f3f886d35b2382f1aff2c9b53833ab880311473",
+      "path": "qualification/doobtube-dt-r05/gateway/original.zip",
+      "sha256": "84c4320acf684249f1b29ca7bbcd18e23813581604b2350ab0691ff315b1aa5f",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4c52ca91858303332de9df579dc63cfce64bde99": true
+      }
+    },
+    {
+      "bytes": 1501,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "e86465b515a4c0ac448423c4f88aee70c72a2ada"
+      ],
+      "git_blob": "e04b93c3d672b8a697ae5c944242276908928875",
+      "path": "qualification/doobtube-dt-r05/service/original.zip",
+      "sha256": "bc511cf615c088acc34efa0de3f0e24942d4bb46aabb605d7a4f16f8bfd48424",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "e86465b515a4c0ac448423c4f88aee70c72a2ada": true
+      }
+    },
+    {
+      "bytes": 3985,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "f5f62387d05b294a75f8b68b879a291a818d3bbf"
+      ],
+      "git_blob": "d66d6812c6b185a8b7c942fc23cc5ef8ef65da64",
+      "path": "qualification/doobtube-dt-r06/build/original.zip",
+      "sha256": "7531c20a04a40ec5fe4feb27af50e9bee6d8101df0a7372a4f1d8c794120e0bf",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "f5f62387d05b294a75f8b68b879a291a818d3bbf": true
+      }
+    },
+    {
+      "bytes": 927,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "7dc733163a6380f00c16e1c23b9bb6c4482fb59e"
+      ],
+      "git_blob": "e0fa666b825a37be1c46c19d5c749901cad8f376",
+      "path": "qualification/doobtube-dt-r06/corrective/original.zip",
+      "sha256": "3a99da228c28c9b205f8329d55dfaa74da746de85b7397453a145e9fd00160af",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "7dc733163a6380f00c16e1c23b9bb6c4482fb59e": true
+      }
+    },
+    {
+      "bytes": 2007,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "f5f62387d05b294a75f8b68b879a291a818d3bbf"
+      ],
+      "git_blob": "8f4a910d30c73ce14e7e22d2b56d8ff435504049",
+      "path": "qualification/doobtube-dt-r06/persistence/original.zip",
+      "sha256": "5f0a0ebc807f8104e6d57caa9c75141955bc226908c2ff87f04c1ba2caa733e5",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "f5f62387d05b294a75f8b68b879a291a818d3bbf": true
+      }
+    },
+    {
+      "bytes": 1548,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "5f6f4cae37b4012963b4075706992e7160094b59"
+      ],
+      "git_blob": "9988d88c987a592829d558d0815df0f45724aca5",
+      "path": "qualification/doobtube-dt-r07/corrective/original.zip",
+      "sha256": "1f81ad64d94f6a17d425bf4b53631441f39aa486f1c84b318c5fc8a294ea180e",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "5f6f4cae37b4012963b4075706992e7160094b59": true
+      }
+    },
+    {
+      "bytes": 869,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c"
+      ],
+      "git_blob": "1a245a18d68acfb6c7e0567dee6b68310340c4a7",
+      "path": "qualification/doobtube-dt-r07/media/original.zip",
+      "sha256": "a001333e655145bc983f1837f48178713c4fb0617efb86d67a271c08400060fd",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c": true
+      }
+    },
+    {
+      "bytes": 504,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "8b8d6b08a62f912e2b71081d1346020be6834111"
+      ],
+      "git_blob": "74723af2d0442083ee1f737c87489ef48b53e356",
+      "path": "qualification/doobtube-dt-r07/owner/original.zip",
+      "sha256": "67c8e77601ff8d8b1f033d75e5c226255ab0532834cbbf29ee952ccad41392cd",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "8b8d6b08a62f912e2b71081d1346020be6834111": true
+      }
+    },
+    {
+      "bytes": 1329,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c"
+      ],
+      "git_blob": "69d9a66d1caddd077cff901d3112462800e97bac",
+      "path": "qualification/doobtube-dt-r07/projection/original.zip",
+      "sha256": "fffd842b099af3c4738cd15d4841c441c540f56faee1604054538a3259bfd018",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c": true
+      }
+    },
+    {
+      "bytes": 954,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c"
+      ],
+      "git_blob": "b3a440846e70dc40a964eb3053dfc23fbec64ad7",
+      "path": "qualification/doobtube-dt-r07/web/original.zip",
+      "sha256": "91d20b9ca15f332a8cb7c12be5c5e47372e3e56e5dd4341b3731ff661cee0b05",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c": true
+      }
+    },
+    {
+      "bytes": 1794,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c"
+      ],
+      "git_blob": "eefba9c5de5af39ef153c6ae89cfde04c0bf14f4",
+      "path": "qualification/doobtube-dt-r08/app/original.zip",
+      "sha256": "6268170b7539f8842e0657d615ccd93d152aea2aa44a2a9baf758abbb5005306",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c": true
+      }
+    },
+    {
+      "bytes": 1435,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c"
+      ],
+      "git_blob": "c3a2ad172d7a4304490cfa51a5931578c8ae45a1",
+      "path": "qualification/doobtube-dt-r08/boundary/original.zip",
+      "sha256": "ca5938b23dc2eb1781e2495aa0c5181406f07a9771f1e9c438c8d29a5ffd21c8",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c": true
+      }
+    },
+    {
+      "bytes": 287,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "03801b8b3dc68901669e4c925336cd504d3f53c8"
+      ],
+      "git_blob": "47a9cca5a7b2308fc6e0fb3e58d20a0effd69202",
+      "path": "qualification/doobtube-dt-r08/gateway-corrective/original.zip",
+      "sha256": "8af365e1c826089b1e74c36c7fc5812f4fb02debe62220293a0cb4133fd72f17",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "03801b8b3dc68901669e4c925336cd504d3f53c8": true
+      }
+    },
+    {
+      "bytes": 457,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c"
+      ],
+      "git_blob": "36e1a487702d1fdb9e1058f1eb771528a0ded2b2",
+      "path": "qualification/doobtube-dt-r08/storage/original.zip",
+      "sha256": "5dfccd435e5d0382acf227d392c336d40537d032d58d6b37c926f316fa36689d",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c": true
+      }
+    },
+    {
+      "bytes": 330,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [
+        "03801b8b3dc68901669e4c925336cd504d3f53c8"
+      ],
+      "git_blob": "1caa8f8668a696baa5ec90b7dfd3e86b2914732d",
+      "path": "qualification/doobtube-dt-r08/storage-corrective/original.zip",
+      "sha256": "183a78b2bc8bba6c7f6c0be8b7ab763f23fc5468f434111f132cf1a4b5b311f4",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {
+        "03801b8b3dc68901669e4c925336cd504d3f53c8": true
+      }
+    },
+    {
+      "bytes": 2923,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f44ac0fee12357a1e74881c66f6570f7c1595eca"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "ada0208ad7737757313ab4287dc96a8846c359be",
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-contracts.zip",
+      "sha256": "bd46493c5beddbd2a7d0598e835c2f8ae5ea47e83a027e1ad773ed39775b79d0",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f44ac0fee12357a1e74881c66f6570f7c1595eca": true
+      }
+    },
+    {
+      "bytes": 1677,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f5e417fe6df6a7f17b3973b82e25d578b5f06a49"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "b137e8934e5550f4fbe623fa2979f27705ede97a",
+      "path": "qualification/doobtube-dt-r09/dt-r09-canonical-funding-composition.zip",
+      "sha256": "ff69dda6ac0fb8a942b4672b5151acbad37befe5769feae47f91cce54109fa8c",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f5e417fe6df6a7f17b3973b82e25d578b5f06a49": true
+      }
+    },
+    {
+      "bytes": 409,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f3fe04a1183430dbd05a5022dde245fcf076bf3a"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "3bc7d1ae46226d6ef17f1e34823a477c5141dd7f",
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-binding.zip",
+      "sha256": "f826ea17e33d346911ad2b8185879243686e4bf5db0b726358fd6a4297313b20",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f3fe04a1183430dbd05a5022dde245fcf076bf3a": true
+      }
+    },
+    {
+      "bytes": 1437,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f3fe04a1183430dbd05a5022dde245fcf076bf3a"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "51e0376c4d0f0a17b880622c19fd44ea41c8ce3d",
+      "path": "qualification/doobtube-dt-r09/dt-r09-compute-custody.zip",
+      "sha256": "78ac8f69fe28560a2753651726b638a7850762927410b842826e8906fa8376b9",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f3fe04a1183430dbd05a5022dde245fcf076bf3a": true
+      }
+    },
+    {
+      "bytes": 1672,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "de898538542cf6019502e46965eed7ce70f08ad2"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "5da6b874acd1b04dd53c07ad3ccc71ae3270041e",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-canonical-custody.zip",
+      "sha256": "5239590da3d53ea61dfbd34be4068ecc5bde5c409122ade67132de9b1123981e",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "de898538542cf6019502e46965eed7ce70f08ad2": true
+      }
+    },
+    {
+      "bytes": 1591,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "565bc805f83f7dbad29b6a4764a8af736b64f4c6"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "a7ca3b401a6bbbb8ad043577ca6bd14c1e6a3b03",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-2.zip",
+      "sha256": "829874334f150efdf7ca2a487ca96fce8872a32794734e4a1168785578aabc5f",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "565bc805f83f7dbad29b6a4764a8af736b64f4c6": true
+      }
+    },
+    {
+      "bytes": 1590,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "7e3d661fd6b12b3757da3461fc6d34f6e32c3166"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "c0ca13874443fb04a09c29fda1bb15f99b77f63c",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction-3.zip",
+      "sha256": "0c9de3b7569b22f459b340bd598ba2174c52774a9594101fa86bca3d09741560",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "7e3d661fd6b12b3757da3461fc6d34f6e32c3166": true
+      }
+    },
+    {
+      "bytes": 1421,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "1f626a08a29b9ee29a950864f8c5bec688289c4d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "84b1fb638efc87bd45a68ac4cc8a469657f54fd0",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivative-correction.zip",
+      "sha256": "4d1c84f2ed0521382d5d754dbb296c68c27f86497692805d962d21c9d3c897f9",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "1f626a08a29b9ee29a950864f8c5bec688289c4d": true
+      }
+    },
+    {
+      "bytes": 1608,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "588980ea47cd2e37c61dceb2ae0c61f496088e71"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "19920f2881db34398ffae194ed59bfe1a039778a",
+      "path": "qualification/doobtube-dt-r09/dt-r09-derivatives-codecs.zip",
+      "sha256": "d479e4b0ac37374a4d68aa0c4b2e91a708e687738a2d5d84c27069b48b0be741",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "588980ea47cd2e37c61dceb2ae0c61f496088e71": true
+      }
+    },
+    {
+      "bytes": 714,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "565bc805f83f7dbad29b6a4764a8af736b64f4c6"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "3e8e6824557a42d63d3f03a58cff41380a90a1b1",
+      "path": "qualification/doobtube-dt-r09/dt-r09-leases.zip",
+      "sha256": "2a6065cf9f0b0fa6abae2eb2db565cd4d9c1f9149c32f089f9f71d827d509f44",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "565bc805f83f7dbad29b6a4764a8af736b64f4c6": true
+      }
+    },
+    {
+      "bytes": 1660,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f44ac0fee12357a1e74881c66f6570f7c1595eca"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "afc0479b2b122ce7bfa1a97d3f8b3af5ae62c20e",
+      "path": "qualification/doobtube-dt-r09/dt-r09-owner-executable.zip",
+      "sha256": "e443b980ad984e2b37accaaa6cb5bc1ecfb7998de9a8a2a02fa5980a4c4c6065",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f44ac0fee12357a1e74881c66f6570f7c1595eca": true
+      }
+    },
+    {
+      "bytes": 1715,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "5c692fc99a36bf420ee8ae04abb8235cb447cbdc"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "84608835ab694f8bf3436b298167f5e55d878652",
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-correction-1.zip",
+      "sha256": "6ee90f343a85873f4638d48263bbffececccf94bb355f22d259c0b8b52ae9054",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "5c692fc99a36bf420ee8ae04abb8235cb447cbdc": true
+      }
+    },
+    {
+      "bytes": 2439,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "ad8afd2a51336cb72daadc92c96591446c665545"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "82a7c30772c59fb047a26c8259c71caa961c75b5",
+      "path": "qualification/doobtube-dt-r09/dt-r09-processing-initial.zip",
+      "sha256": "11145dc3c0da23840c568e75a71ba059c02ebbaa1e168ec4dd245dff9296e2ca",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "ad8afd2a51336cb72daadc92c96591446c665545": true
+      }
+    },
+    {
+      "bytes": 452,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [],
+      "expected_source_shas": [],
+      "git_blob": "f217474c22bfccd617dbaee7a76b2bf55d379a63",
+      "path": "qualification/doobtube-dt-r09/dt-r09-real-scanner.zip",
+      "sha256": "65a46f981a6c035bb2290596f9b1d67511a1964d0895572cfddfb80206fd21d0",
+      "source_attribution": "retained_milestone_receipt_and_ancestor",
+      "source_objects": {}
+    },
+    {
+      "bytes": 1641,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8f88e228dde248b1f77263cc3c7b894b20fc6fc7"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "68f774738b80820504c006b97f514a9bc8f3d68f",
+      "path": "qualification/doobtube-dt-r09/dt-r09-resource-bounds.zip",
+      "sha256": "c8c912e3987c227734948fb07c6145e61bcd84146f8cd73c148b4cafc8119ffd",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "8f88e228dde248b1f77263cc3c7b894b20fc6fc7": true
+      }
+    },
+    {
+      "bytes": 777,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "expected_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "git_blob": "d5b2c07143f858a356df11b4cea6786ecbb1900a",
+      "path": "qualification/doobtube-dt-r10/dt-r10-application-recheck.zip",
+      "sha256": "0c2e5aadf85265d8c5242b9ea95fdfe09d280a2cb9827673d98ed378b3475728",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true
+      }
+    },
+    {
+      "bytes": 1083,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "656c089a7ebf956d70766161885a6c937e6b5c67"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "3084f42d27b934c999b059d2bc168c8f7ba27d88",
+      "path": "qualification/doobtube-dt-r10/dt-r10-application.zip",
+      "sha256": "cac0d7224925ea6af9b6315c7d91093cc8a933753c6e30ce42ff5752205cf1da",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "656c089a7ebf956d70766161885a6c937e6b5c67": true
+      }
+    },
+    {
+      "bytes": 920,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "expected_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "git_blob": "afabab60d411e2c63d3e16dd1a59206c5a992405",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-chromium.zip",
+      "sha256": "eb7e3397b30329bb4a698f8b6913be04e584856e8de7fedf90acc3fc1dae4682",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true
+      }
+    },
+    {
+      "bytes": 695,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "expected_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "git_blob": "4a5d83e93311c5604bd930f879e9e54a4b36c632",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-chromium.zip",
+      "sha256": "1badce7a27d01772c24209412524d1c4c0fa13b500d3df4aabcd2d0f52bcba81",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e": true
+      }
+    },
+    {
+      "bytes": 619,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "expected_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "git_blob": "3330c02da80fae04ae9263cd6a2c0be2256d9d7c",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-firefox.zip",
+      "sha256": "8ddf0999fff08e515378d290cef0596789f425351bc85f23b31d2c14676a6f77",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e": true
+      }
+    },
+    {
+      "bytes": 665,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "expected_source_shas": [
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e"
+      ],
+      "git_blob": "f918e80a978a930e3f8ec14fdfb8c6bda825f536",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-correction-webkit.zip",
+      "sha256": "ea0e73ae5bc600bd8c1f364fc26ee9f41ab92236e77efcbebc39663f68da2209",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e": true
+      }
+    },
+    {
+      "bytes": 1220,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "9fc58ff7edf4bf140364cf5aa0c173919adaebed"
+      ],
+      "expected_source_shas": [
+        "9fc58ff7edf4bf140364cf5aa0c173919adaebed"
+      ],
+      "git_blob": "5bc3daaa3589370da9fd83038638b508fd74e1b5",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-diagnostic-chromium.zip",
+      "sha256": "f8a21bd159568cb8f4f116f822523baf99a23f3f0d9480b8116fbc6d6ec3af2e",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "9fc58ff7edf4bf140364cf5aa0c173919adaebed": true
+      }
+    },
+    {
+      "bytes": 921,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "expected_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "git_blob": "16666d7219151618f951c68e633226e66c5885bd",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-firefox.zip",
+      "sha256": "ab28c8519b8aefd5fd4b8003a801442f66f76e8b2643f39964abda78813ebc99",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true
+      }
+    },
+    {
+      "bytes": 921,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "expected_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "git_blob": "4298b75c4ece6493a252718ca352ddf2dceea568",
+      "path": "qualification/doobtube-dt-r10/dt-r10-browser-webkit.zip",
+      "sha256": "2d510508a632b446677349a5bfa64066f596a5c37b9cb9a170d3c37a36343b59",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true
+      }
+    },
+    {
+      "bytes": 1441,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "expected_source_shas": [
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa"
+      ],
+      "git_blob": "7381238a5590e6d99749e0d76490dd3279f42e10",
+      "path": "qualification/doobtube-dt-r10/dt-r10-media-publication-recheck.zip",
+      "sha256": "7cf1deb20729d6dc3c2666ae678b571a6205f8254257a278f3300c82362d77a1",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true
+      }
+    },
+    {
+      "bytes": 1444,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "656c089a7ebf956d70766161885a6c937e6b5c67"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "6d4ed598f1ec0227ac303356757ba885004afef1",
+      "path": "qualification/doobtube-dt-r10/dt-r10-media-publication.zip",
+      "sha256": "bf9282f3a0f1c4ad817691820e11d82556eaf1477be77c0d19d23cc92016636d",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "656c089a7ebf956d70766161885a6c937e6b5c67": true
+      }
+    },
+    {
+      "bytes": 969,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "expected_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "git_blob": "26afb419a549967e14dcf5902507bb735685ebee",
+      "path": "qualification/doobtube-dt-r11/dt-r11-application-52685086466.zip",
+      "sha256": "1af704c41dd33e854877fa728acf2669f4f937210737c02f8f1149873a36dffc",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8f511cf965abfa06a6acbadd0b919204008420da": true
+      }
+    },
+    {
+      "bytes": 383,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "688b03e1b792c10d47cc65492a9c0e52659c8a6d"
+      ],
+      "expected_source_shas": [
+        "688b03e1b792c10d47cc65492a9c0e52659c8a6d"
+      ],
+      "git_blob": "bf831d37f5580e4405ab8861e2e7ff8cd315bc8c",
+      "path": "qualification/doobtube-dt-r11/dt-r11-browser-chrome-52685440690.zip",
+      "sha256": "3c5742c06c6e5d389b237a92d30618b62b0f423709fd3070503a1e58572b8bb0",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "688b03e1b792c10d47cc65492a9c0e52659c8a6d": true
+      }
+    },
+    {
+      "bytes": 925,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "expected_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "git_blob": "04a4eaf717686fa66b188d9176445669f1080eba",
+      "path": "qualification/doobtube-dt-r11/dt-r11-browser-failed-52685086466.zip",
+      "sha256": "3d6310b2027d76cac19614dfd94ce1f5d7b0ee4f06208fd06fd9918a541aef4c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8f511cf965abfa06a6acbadd0b919204008420da": true
+      }
+    },
+    {
+      "bytes": 2555,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "expected_source_shas": [
+        "8f511cf965abfa06a6acbadd0b919204008420da"
+      ],
+      "git_blob": "b3f6bea6ff82ca283afd37146900b2b00ad9d3fb",
+      "path": "qualification/doobtube-dt-r11/dt-r11-owner-52685086466.zip",
+      "sha256": "a6e01d6af2653be7bc347e6829b278c9951004471b18c2506f43d53b2c188a4a",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8f511cf965abfa06a6acbadd0b919204008420da": true
+      }
+    },
+    {
+      "bytes": 1694,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "5e83281f7e3c9b1c91676e907942d8637ca88617",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18215864756.zip",
+      "sha256": "45cdf32ecbf7fb4a4579f3c31b8a61139419139f3fece34b9de36552b15573a1",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b": true
+      }
+    },
+    {
+      "bytes": 446,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "dcfb3475cec1089db96e6df2db18f7a9ced994df"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "2cb3aaf0d7578ed43200bf537529128276664f48",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18216344438.zip",
+      "sha256": "da73b28c29cc91e61741ccff69ac74ff4d13d5fda3f7f217c804ad381155cb66",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "dcfb3475cec1089db96e6df2db18f7a9ced994df": true
+      }
+    },
+    {
+      "bytes": 991,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "acd7dc06e562c5ac4451adfbc0a0ad0edeb7b72d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "6567fcbf96366e1c1e972f4f72b58d20f2ca3d1b",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18217995375.zip",
+      "sha256": "b742579c2923d9cc06c28494edd2dad12f277d229d701d6c253415736e01188d",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "acd7dc06e562c5ac4451adfbc0a0ad0edeb7b72d": true
+      }
+    },
+    {
+      "bytes": 880,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "e019bb932e6cb2fd461cae05bf493e4d291f3390",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218020100.zip",
+      "sha256": "39925e665e56cc345cb1dd6ae966176ca90ed4ddf3424a35838794a8872d4c17",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b": true
+      }
+    },
+    {
+      "bytes": 412,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "2bd413329fa2f10dc2ed6a338c5f256a525174d5",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218075305.zip",
+      "sha256": "eb7cf575b5ddee67b98e47609eef33a9148a1db3edccae192a155533d0abb32f",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b": true
+      }
+    },
+    {
+      "bytes": 416,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "1e6a9df2e0219af630c50c7f91f4063c3e0ad268"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "18b7aa12ac7508a641ec4675fc44c3577cc605bd",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218515035.zip",
+      "sha256": "98e20161bd0ac5b3b3dc2202b117cfd2102abf446435c08bcdf24aa4612ed8c5",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "1e6a9df2e0219af630c50c7f91f4063c3e0ad268": true
+      }
+    },
+    {
+      "bytes": 436,
+      "checksum_basis": "historical_merge_blob",
+      "embedded_source_shas": [
+        "1e6a9df2e0219af630c50c7f91f4063c3e0ad268"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "75fd5079d2a0b6673594307c0245e3e7b711c22e",
+      "path": "qualification/doobtube-dt-r12/dt-r12-18218560141.zip",
+      "sha256": "069a9c518b935ae639935b594746d4d3176bc64320ae59c5c3789c54e036340b",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "1e6a9df2e0219af630c50c7f91f4063c3e0ad268": true
+      }
+    },
+    {
+      "bytes": 413,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "7874eddb83b8fcad79a40a30670818b924e271fe"
+      ],
+      "expected_source_shas": [
+        "7874eddb83b8fcad79a40a30670818b924e271fe"
+      ],
+      "git_blob": "217045f0efbc1fea28d6e6066badca7050176ac5",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18219623706.zip",
+      "sha256": "d33f28a9435e141d2088b7aad5f9fa49cf08a938a58034d271c3fac9aa49e00c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "7874eddb83b8fcad79a40a30670818b924e271fe": true
+      }
+    },
+    {
+      "bytes": 965,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "expected_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "git_blob": "0959a6e5ea982601d9bcaf4e22fec7b211a47127",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220102175.zip",
+      "sha256": "55a7db8ec92181c25fc80423bdc4cdadb73f563641e836dd4b261336dcf3978d",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "25972043cb17cbea78010841855ad1775fc80d9d": true
+      }
+    },
+    {
+      "bytes": 1153,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "expected_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "git_blob": "b6e463ae912b8fdc5d13b32690e17ea44fc8de60",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220581403.zip",
+      "sha256": "cd0636b901c31a717bcc75fc95462daa2b817c141322f77bef7b17c6a12bd49a",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "25972043cb17cbea78010841855ad1775fc80d9d": true
+      }
+    },
+    {
+      "bytes": 960,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "expected_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "git_blob": "4f9510191b66dd4ae7c12c328c6c6687b3fcc7cc",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220745923.zip",
+      "sha256": "eedae27217664be2015a32fe2aee8d65369bbcc21ca891aa35cc112d771fce83",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "25972043cb17cbea78010841855ad1775fc80d9d": true
+      }
+    },
+    {
+      "bytes": 2081,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "expected_source_shas": [
+        "25972043cb17cbea78010841855ad1775fc80d9d"
+      ],
+      "git_blob": "c545554b5ba9f369b6070624f7aa23a186724ac7",
+      "path": "qualification/doobtube-dt-r13/dt-r13-18220985163.zip",
+      "sha256": "a12a730e6fcfca1b223a9d39a37115e961609a76704148be5eef20d4ec23efec",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "25972043cb17cbea78010841855ad1775fc80d9d": true
+      }
+    },
+    {
+      "bytes": 656,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "expected_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "git_blob": "212318ca80248aa49bcf11ea59a38d9eb55b8196",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18254754280.zip",
+      "sha256": "23cc4133aa36eb166d2b4911096ff1e33b254b1eeee0f4bfb899c5aab4a0b4c0",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "a4aad37f3111741e91c317b41617d88f70c37636": true
+      }
+    },
+    {
+      "bytes": 406,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "expected_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "git_blob": "a6aa618e119a639384784e26adff42527558b63f",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256028198.zip",
+      "sha256": "d5ecddc4aaf25771604406d95dd2583a527b9023c4435992d832b8f51cfb3889",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "a4aad37f3111741e91c317b41617d88f70c37636": true
+      }
+    },
+    {
+      "bytes": 1752,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "expected_source_shas": [
+        "a4aad37f3111741e91c317b41617d88f70c37636"
+      ],
+      "git_blob": "41c718757fb94450a30398f2c1e73ed11cd54007",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256406197.zip",
+      "sha256": "4793328cc9b319d3015dbcbd20a8ebc10d96edc4c75ed548dc92ed000fb0272e",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "a4aad37f3111741e91c317b41617d88f70c37636": true
+      }
+    },
+    {
+      "bytes": 1751,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "27a08e3b7398cbc92dd53fa7576debe1350181ee"
+      ],
+      "expected_source_shas": [
+        "27a08e3b7398cbc92dd53fa7576debe1350181ee"
+      ],
+      "git_blob": "89120908253954792b488873e034de87a392db1d",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18256756523.zip",
+      "sha256": "326b71cb0bb9260d20641b1120eed3c4ee22736aeb3e54fe25969ca720c2b0f1",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "27a08e3b7398cbc92dd53fa7576debe1350181ee": true
+      }
+    },
+    {
+      "bytes": 445,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "dab52764dbdf3ca6b52aaac1342010a70f94714d"
+      ],
+      "expected_source_shas": [
+        "dab52764dbdf3ca6b52aaac1342010a70f94714d"
+      ],
+      "git_blob": "d9ae8944668ee48a05fc38d63a187bb776597ebd",
+      "path": "qualification/doobtube-dt-r14/dt-r14-18257405537.zip",
+      "sha256": "b514cc188d0c90f2ef2b77b903aca009e1fc9c819d931663c2d5e7dafdd63bb4",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "dab52764dbdf3ca6b52aaac1342010a70f94714d": true
+      }
+    },
+    {
+      "bytes": 541,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+      ],
+      "expected_source_shas": [
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+      ],
+      "git_blob": "28c761c583d85862095d82f9b78e56ac5201a844",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18256929575.zip",
+      "sha256": "b0c2fa692ed832818ee2ebbcb0cbe748454ae63c35f4d53a4413a51385de3b67",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89": true
+      }
+    },
+    {
+      "bytes": 1457,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+      ],
+      "expected_source_shas": [
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+      ],
+      "git_blob": "c865d38e655d8d887bb9fc300015a4432cb96d62",
+      "path": "qualification/doobtube-dt-r15/dt-r15-18258151638.zip",
+      "sha256": "20ad66976e90956d769817667f843a08c32773a45fad4a490f839880e053c005",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89": true
+      }
+    },
+    {
+      "bytes": 1727,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "expected_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "git_blob": "48becb0970aec1a1e03672aaedbe2e95b3817e5b",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261544671.zip",
+      "sha256": "78da761bc99a766ee27039c3149d41377a93c5b031fc404e6462865a372f9838",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68f717fef7004c66aa03d58481f816162b36ec32": true
+      }
+    },
+    {
+      "bytes": 3584,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "expected_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "git_blob": "b24c88bcdcfa65fbe87ede041f98aa171b7c7753",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18261943996.zip",
+      "sha256": "e36b8ee6461d46a03ebe976df72a902712517d2ef01b279f70a645f2f120b88a",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68f717fef7004c66aa03d58481f816162b36ec32": true
+      }
+    },
+    {
+      "bytes": 1647,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "expected_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "git_blob": "72f8cce57c71621ad2de6bdb531d07ecbdd2298e",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262404546.zip",
+      "sha256": "f7bd0769077b998d0c08f3567a2e648b805a519891107e37d81632c8b80dc23b",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031": true
+      }
+    },
+    {
+      "bytes": 1706,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "expected_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "git_blob": "48bcbb21e292c40a86e1b1d89295404bcbcb8636",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18262717750.zip",
+      "sha256": "8a58b4cc8c586932c7b25fb601ffa3dda6e3622b0f61609adb89ac0b6b55aeaf",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68f717fef7004c66aa03d58481f816162b36ec32": true
+      }
+    },
+    {
+      "bytes": 384,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "expected_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "git_blob": "c08ebcb97565a24d15e59e048fd08177505ad477",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263507825.zip",
+      "sha256": "5e9e07726038cdc3565a7af2a1a395fba165ff904583b04bab9d52bad1d7d71c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226": true
+      }
+    },
+    {
+      "bytes": 384,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "expected_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "git_blob": "37c5f393bf768a2c5833cbc22fdd629ed7a3cb57",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18263662029.zip",
+      "sha256": "a9ed964c7cccf69318e58c66ba8d078e7fefe1de256123d32ef34dd2f871539d",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226": true
+      }
+    },
+    {
+      "bytes": 1462,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "expected_source_shas": [
+        "68f717fef7004c66aa03d58481f816162b36ec32"
+      ],
+      "git_blob": "a9eb43a9879cfe9446bcce4d49a20e51c4c26343",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264031436.zip",
+      "sha256": "05bef76b526481b41c01edf84ca5c8600675fadf65afff9a18d3f43febb4fb9c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68f717fef7004c66aa03d58481f816162b36ec32": true
+      }
+    },
+    {
+      "bytes": 1621,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "expected_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "git_blob": "21b7d2759c5849778fe2fd61d123a2df61e3b75b",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264370447.zip",
+      "sha256": "aa27879fb2eb3d9b667b57c624cffdce795f7a739ead4c523352b095c155d473",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031": true
+      }
+    },
+    {
+      "bytes": 932,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "expected_source_shas": [
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226"
+      ],
+      "git_blob": "69562cae589b20b9c4537047ee35092b20b4905c",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264386193.zip",
+      "sha256": "04b68935f43f0547920ef345acd6e4e04ab02132653a1e94116ad1d85c5cd338",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226": true
+      }
+    },
+    {
+      "bytes": 961,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "expected_source_shas": [
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031"
+      ],
+      "git_blob": "0374dda29032cab86bcffb521db780ec74564385",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18264406371.zip",
+      "sha256": "1d83c643c2ca64c707c365d22016d10f19791df79963e8c238f9385ccd92d213",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031": true
+      }
+    },
+    {
+      "bytes": 2307,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7"
+      ],
+      "expected_source_shas": [
+        "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7"
+      ],
+      "git_blob": "c22c17ce91b63d42584434e9997e3e778adfc307",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265374560.zip",
+      "sha256": "4e05f0fc1c8bac56b0a541817c94a069da897bb6f275eda80324e08931e2ab3c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7": true
+      }
+    },
+    {
+      "bytes": 176,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce"
+      ],
+      "expected_source_shas": [
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce"
+      ],
+      "git_blob": "f1b8f45d42ce11521ae9449605b2955adb742fb7",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265446372.zip",
+      "sha256": "4b186b4417a56f8aeafd9e2b78b4d17983b2858151ef81ea2449456bb2a41292",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce": true
+      }
+    },
+    {
+      "bytes": 1818,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "c0a2976e79d83edecd81d79f6a95d42a35baef35"
+      ],
+      "expected_source_shas": [
+        "c0a2976e79d83edecd81d79f6a95d42a35baef35"
+      ],
+      "git_blob": "7fb5158e6676ac0baba0c430cc1bd325a9b864e3",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265678030.zip",
+      "sha256": "455719561c86182075fb6938146734cbbee24e70ee75391dcd624ca044ea679c",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "c0a2976e79d83edecd81d79f6a95d42a35baef35": true
+      }
+    },
+    {
+      "bytes": 2070,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce"
+      ],
+      "expected_source_shas": [
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce"
+      ],
+      "git_blob": "f1ac3bfad5ea17938c2a7d122b27795ea8c6fbfe",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18265847267.zip",
+      "sha256": "23bc8c97c0d5eeb61698f3465222c2dd8dd5072795b07fe1324087754abf4725",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce": true
+      }
+    },
+    {
+      "bytes": 2110,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "0258e3d7140b550419568db04549799587a25ad5"
+      ],
+      "expected_source_shas": [
+        "0258e3d7140b550419568db04549799587a25ad5"
+      ],
+      "git_blob": "249aaac90a127b7be1b57253c698edb90905d090",
+      "path": "qualification/doobtube-dt-r16/dt-r16-18267235365.zip",
+      "sha256": "6be8429f69ae89d103db906eb404c4acec3e67e0d2eec961be105c32ee4a844d",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "0258e3d7140b550419568db04549799587a25ad5": true
+      }
+    },
+    {
+      "bytes": 542,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "expected_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "git_blob": "f6245b65e8bfd2639f201755e658da14908b625d",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268473504.zip",
+      "sha256": "06c7820e893eccfa2239f83b71b4f91d78a030476da1ab449515fc30ea3358cc",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a": true
+      }
+    },
+    {
+      "bytes": 543,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "expected_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "git_blob": "6852613e18d481a86a3f8218395c18aadb10729c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268777437.zip",
+      "sha256": "693b9dad154f31c6861fff3f017d5c2e07aae5e890c368ab64fd658da6d62753",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b": true
+      }
+    },
+    {
+      "bytes": 1545,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "expected_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "git_blob": "86453e66302e00365e6df2ca2be98ffaa087a1b5",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268858660.zip",
+      "sha256": "b5c89731245a23620c53b20fa177f8e4d425658a77d9cecd8401d17d19bfcc84",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b": true
+      }
+    },
+    {
+      "bytes": 4028,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "expected_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "git_blob": "2c5d3e4507f6a89caa069787522ec9f32c571b5c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268893609.zip",
+      "sha256": "51d42fe3950c6be8364340c06ca405b0b4647125813a7e3ab950fd643f0a14da",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b": true
+      }
+    },
+    {
+      "bytes": 540,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "expected_source_shas": [
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b"
+      ],
+      "git_blob": "e204ed149f92e84807c50886da0b7e892757d864",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269146623.zip",
+      "sha256": "c513d692540debdc2ee2b5ce7833cc83b40903e3c8d73a4cad00c30e8a8089c7",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b": true
+      }
+    },
+    {
+      "bytes": 961,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "expected_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "git_blob": "a6a7e768aa716a7a50d621459a3edc326778b3fe",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269201455.zip",
+      "sha256": "4d905b1faf7e3f46120cd41f53e9b756f8b238dcb899e800a06884bd90885eab",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a": true
+      }
+    },
+    {
+      "bytes": 447,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "expected_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "git_blob": "c07fb3077600df27952444672251207bfc15b9b5",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269349205.zip",
+      "sha256": "ea111eb17cee8754b9bd9304291a50ab67e63462a2319f76ef7b2e3bdf0b561b",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "01c42db2578ad582e9fca019a8d8d26e7922024e": true
+      }
+    },
+    {
+      "bytes": 1662,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "expected_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "git_blob": "bcc11edd598ed4f7310691c5c9328ce53fc56079",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269383036.zip",
+      "sha256": "9c85e761b0c29157a37b41640ef601544d35cf1bf00ec0f324ddb080152a103e",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "01c42db2578ad582e9fca019a8d8d26e7922024e": true
+      }
+    },
+    {
+      "bytes": 105918,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "expected_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269531457.zip",
+      "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a": true
+      }
+    },
+    {
+      "bytes": 72652,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "expected_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "git_blob": "00c5fe798920666ef56010e18096277a7bcbb55e",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270022510.zip",
+      "sha256": "85fea6316c4b08f1d757f7d6e62e3d500c27ef786f4c9499ba6af68308d81322",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "01c42db2578ad582e9fca019a8d8d26e7922024e": true
+      }
+    },
+    {
+      "bytes": 999,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "expected_source_shas": [
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a"
+      ],
+      "git_blob": "07e804c672eadc07c9069addb957ecd786a5e10c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270150813.zip",
+      "sha256": "a146a707d22604e98f42d0a8466c68d2fea5345f457d7d4a694c82370544ece8",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a": true
+      }
+    },
+    {
+      "bytes": 486,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "expected_source_shas": [
+        "01c42db2578ad582e9fca019a8d8d26e7922024e"
+      ],
+      "git_blob": "1fe5118f5cacf158d9ddc5ed337f4cc55b3eed02",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270671228.zip",
+      "sha256": "8d0bf9b3ef998b50e3ada57fd4c641c7ee2e657303b61c3307a380e100250177",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "01c42db2578ad582e9fca019a8d8d26e7922024e": true
+      }
+    },
+    {
+      "bytes": 417,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "expected_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "git_blob": "bc3fb084d58ad86d6a010f1873eb434bb136383c",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271343342.zip",
+      "sha256": "8c05d95a26821336e2a3194e34a95ae0a132455a9d605a384d34663880ae7377",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "0da695f345d2a562d7a96133fb5b8bc25306b049": true
+      }
+    },
+    {
+      "bytes": 1859,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "expected_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "git_blob": "b207d2ab6a8137ed0faf9bc6bc6c248d70c70c8a",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18271583623.zip",
+      "sha256": "e67f81d25d6d8311a0fd6b7aa886faffcc7591528b075ffb5429faaafe429903",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "0da695f345d2a562d7a96133fb5b8bc25306b049": true
+      }
+    },
+    {
+      "bytes": 417,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "expected_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "git_blob": "aad2828fe83d459c06b4b40e9c4c2962a06dae89",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272293587.zip",
+      "sha256": "96205578ee3cceb3c9ba58090bcf60594c07fce852709299eff459ec1e946891",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "0da695f345d2a562d7a96133fb5b8bc25306b049": true
+      }
+    },
+    {
+      "bytes": 417,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "expected_source_shas": [
+        "0da695f345d2a562d7a96133fb5b8bc25306b049"
+      ],
+      "git_blob": "bb53b5829f9e8471fb0ae617968ca57c1ca70320",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18272827107.zip",
+      "sha256": "25d5f441048c68eb7c4c0b4993c9a76f8677979eb0ed485dc00bfbb6999ec0c6",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "0da695f345d2a562d7a96133fb5b8bc25306b049": true
+      }
+    },
+    {
+      "bytes": 401,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "cb30903f468b6c796d4af8a2838d5fedc8e8cec8"
+      ],
+      "expected_source_shas": [
+        "cb30903f468b6c796d4af8a2838d5fedc8e8cec8"
+      ],
+      "git_blob": "4d9f6fb42363de0473b7395567b529145723073a",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18273465581.zip",
+      "sha256": "3bbda789724537a519ad1fd4a11c40ec38423457e8e3694c7d6187a6b5fb3186",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "cb30903f468b6c796d4af8a2838d5fedc8e8cec8": true
+      }
+    },
+    {
+      "bytes": 510,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68a81305be32ac42761172487708154f0e359a1c"
+      ],
+      "expected_source_shas": [
+        "68a81305be32ac42761172487708154f0e359a1c"
+      ],
+      "git_blob": "ec1093a9d8d4b2faabc19325ac733faf7e153d72",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273397492.zip",
+      "sha256": "ec49f948ecd69f0835e303730e1bb353da90ed3a7d52246b8ca69cba995e04f9",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68a81305be32ac42761172487708154f0e359a1c": true
+      }
+    },
+    {
+      "bytes": 952,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "af874d5823354177e8bd8ac7a65e430517a03725"
+      ],
+      "expected_source_shas": [
+        "af874d5823354177e8bd8ac7a65e430517a03725"
+      ],
+      "git_blob": "90de565b8c42130cb471835e7303ad9cb0b39fdd",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273498971.zip",
+      "sha256": "ef7db170b363613ac11a4dc805dd107f3c8bcd0dd10c8bc89f62d7cee260da98",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "af874d5823354177e8bd8ac7a65e430517a03725": true
+      }
+    },
+    {
+      "bytes": 555,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "68a81305be32ac42761172487708154f0e359a1c"
+      ],
+      "expected_source_shas": [
+        "68a81305be32ac42761172487708154f0e359a1c"
+      ],
+      "git_blob": "69b1b586013f08aa87d9666c2385d5ccccd6498e",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273639321.zip",
+      "sha256": "8a9f1a9606fb6bdafe5d237ce7ada3242f281c2c2bb446832c6e5b6228eb266d",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "68a81305be32ac42761172487708154f0e359a1c": true
+      }
+    },
+    {
+      "bytes": 410,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "af874d5823354177e8bd8ac7a65e430517a03725"
+      ],
+      "expected_source_shas": [
+        "af874d5823354177e8bd8ac7a65e430517a03725"
+      ],
+      "git_blob": "bed9b8b02734f6401cca83cc1d2e0bada9e81587",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274200719.zip",
+      "sha256": "5862627cb78cede33871ead453b4ae347d4f72dff5725de992d68242f479e42d",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "af874d5823354177e8bd8ac7a65e430517a03725": true
+      }
+    },
+    {
+      "bytes": 666,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "b66a8072d068ee06a007643062bf893cd3ad1ebc"
+      ],
+      "expected_source_shas": [
+        "b66a8072d068ee06a007643062bf893cd3ad1ebc"
+      ],
+      "git_blob": "a9a1e778aaf7180dc51021d84bc1a884d6517000",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18274656159.zip",
+      "sha256": "3fc2d036b378e394e4e2fb5684a75a8489e12f81051d104f51ce7da3d4f51b21",
+      "source_attribution": "embedded_source_and_receipt",
+      "source_objects": {
+        "b66a8072d068ee06a007643062bf893cd3ad1ebc": true
+      }
+    },
+    {
+      "bytes": 3740,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "d23973cf9ba6706b5a804ff08a44671584838ab9",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275019361.zip",
+      "sha256": "ff5b942cf820771812df866274e449de6bef1ca03b1f5a591530ef4bdce205eb",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d": true
+      }
+    },
+    {
+      "bytes": 4170,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "ff94ac8d020632a5008a63b72db321f7d5af4b79",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18275593388.zip",
+      "sha256": "fc235405e50f1fa08757214815b6aa92acf75f1215267df7639fa784f5932ece",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d": true
+      }
+    },
+    {
+      "bytes": 12551,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "afce297466db25f1329653aee3af9f165053f056",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276461354.zip",
+      "sha256": "244ac72768efce11e37aa56ac55565f2448f9257b66687c4c48a4f0193e368a9",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d": true
+      }
+    },
+    {
+      "bytes": 1522,
+      "checksum_basis": "retained_checksum",
+      "embedded_source_shas": [
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+      ],
+      "expected_source_shas": [],
+      "git_blob": "bdf927a5740fba7ee56ae70961a8c106881aabf5",
+      "path": "qualification/doobtube-dt-r19/dt-r19-18276690917.zip",
+      "sha256": "669dc117d224bf3dc0f49eb3e7d1a19d21a2dd98db84cdb18bc38660e02f07f5",
+      "source_attribution": "embedded_source",
+      "source_objects": {
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d": true
+      }
+    }
+  ],
+  "pass": true,
+  "phases": [
+    {
+      "acceptance": "docs/doobtube/DT-R01-CLOSURE-RECEIPT.json",
+      "acceptance_blob": "f44269269469118a071b3192c11ec4f20cbb1247",
+      "archives": 1,
+      "evidence_files": 11,
+      "merge": "70a9f7a8438f83602b0ecb571fbedc1733d789ed",
+      "merge_ancestor": true,
+      "milestone": "DT-R01",
+      "source_objects": {
+        "e9b83ec345b0e366e481d1a65d9246a8c6781666": true,
+        "fcadc0d835dd749f70ff5acb2e5cb07125293c8d": true
+      },
+      "status": "CLOSED_STATIC_BASELINE_SCOPE"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R02-ACCEPTANCE.json",
+      "acceptance_blob": "1d73f7459f8a4e03ca86a57d005f55577b4c896a",
+      "archives": 8,
+      "evidence_files": 50,
+      "merge": "920de3c5a2a76bcf6b77b34389ef595c64142cfd",
+      "merge_ancestor": true,
+      "milestone": "DT-R02",
+      "source_objects": {
+        "abd5a5addaea39140296ae26c79f102fd643395d": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R03-ACCEPTANCE.json",
+      "acceptance_blob": "646e76429d24e9eba63c450f883489b51e339a7e",
+      "archives": 6,
+      "evidence_files": 27,
+      "merge": "920de3c5a2a76bcf6b77b34389ef595c64142cfd",
+      "merge_ancestor": true,
+      "milestone": "DT-R03",
+      "source_objects": {
+        "2f0b0f69641cac83481af97b813e67531a65b28e": true,
+        "5a8cb71626ccf142c3483f0caec5d75ce9bb6b85": true,
+        "94be6ca6ba7d6e9923445139f8c1a3204bdd4d77": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R04-ACCEPTANCE.json",
+      "acceptance_blob": "e7b192b9f7c8cf4f0f21446b01a7670a0bcc6ad7",
+      "archives": 6,
+      "evidence_files": 26,
+      "merge": "019ce55f27d727d35564b7febecb0c7a7c6f04a8",
+      "merge_ancestor": true,
+      "milestone": "DT-R04",
+      "source_objects": {
+        "4a287dae1abb1be529b6ebe6bc46b2d4bfb5409e": true,
+        "c499e10503749e998026f75387edc52aa51942bd": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R05-ACCEPTANCE.json",
+      "acceptance_blob": "09ba71738cea7779b188447d214115a88b2a5b69",
+      "archives": 3,
+      "evidence_files": 14,
+      "merge": "019ce55f27d727d35564b7febecb0c7a7c6f04a8",
+      "merge_ancestor": true,
+      "milestone": "DT-R05",
+      "source_objects": {
+        "4c52ca91858303332de9df579dc63cfce64bde99": true,
+        "e86465b515a4c0ac448423c4f88aee70c72a2ada": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R06-ACCEPTANCE.json",
+      "acceptance_blob": "2340b064cee9d08ce1e463e187f3ab5950009751",
+      "archives": 3,
+      "evidence_files": 14,
+      "merge": "326066fd07192a5532fee8a4d6afa42f45fcca99",
+      "merge_ancestor": true,
+      "milestone": "DT-R06",
+      "source_objects": {
+        "7dc733163a6380f00c16e1c23b9bb6c4482fb59e": true,
+        "f5f62387d05b294a75f8b68b879a291a818d3bbf": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R07-ACCEPTANCE.json",
+      "acceptance_blob": "7a86ee1d85cd38eece9399592b4c99aada7f96b6",
+      "archives": 5,
+      "evidence_files": 22,
+      "merge": "6b688c04cfdc2ad9c0b5824c5fae6306990f33e8",
+      "merge_ancestor": true,
+      "milestone": "DT-R07",
+      "source_objects": {
+        "5f6f4cae37b4012963b4075706992e7160094b59": true,
+        "6b53d807115457a6dfeb67a7d984311cec00cb4c": true,
+        "8b8d6b08a62f912e2b71081d1346020be6834111": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R08-ACCEPTANCE.json",
+      "acceptance_blob": "99f40306237c0eaf3c1d0ea85249198f0deb2124",
+      "archives": 5,
+      "evidence_files": 22,
+      "merge": "ce2e4385321f5061fede9dd7a9aa9887f90e831e",
+      "merge_ancestor": true,
+      "milestone": "DT-R08",
+      "source_objects": {
+        "03801b8b3dc68901669e4c925336cd504d3f53c8": true,
+        "4e5d9a8fc1f02ccdc96dff0b435f6c707539c85c": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R09-ACCEPTANCE.json",
+      "acceptance_blob": "6c2a6cbfab1ab1756687475c2a3ff63bcce86843",
+      "archives": 15,
+      "evidence_files": 17,
+      "merge": "172cbde9ed17f116138b4abb671a3a97b92e964a",
+      "merge_ancestor": true,
+      "milestone": "DT-R09",
+      "source_objects": {
+        "f5e417fe6df6a7f17b3973b82e25d578b5f06a49": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R10-ACCEPTANCE.json",
+      "acceptance_blob": "9d277ada4723f9b6804f3c11abf9b3058e0b2997",
+      "archives": 11,
+      "evidence_files": 12,
+      "merge": "15b89a80fda551e38537d342fda230dccb45421c",
+      "merge_ancestor": true,
+      "milestone": "DT-R10",
+      "source_objects": {
+        "656c089a7ebf956d70766161885a6c937e6b5c67": true,
+        "9fc58ff7edf4bf140364cf5aa0c173919adaebed": true,
+        "b3a990986749f1e645ba3c67a612ff64a5d6a5c7": true,
+        "b6749291b0f1254e5393399fe2e76b537b36e3aa": true,
+        "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R11-ACCEPTANCE.json",
+      "acceptance_blob": "4aa47d4bf5c714710c5a880608cd0f57e0355fda",
+      "archives": 4,
+      "evidence_files": 5,
+      "merge": "dfd4fe13e97da533d4287843c3bdc34886a1c45f",
+      "merge_ancestor": true,
+      "milestone": "DT-R11",
+      "source_objects": {
+        "688b03e1b792c10d47cc65492a9c0e52659c8a6d": true,
+        "8f511cf965abfa06a6acbadd0b919204008420da": true,
+        "e3a35211b1001cc56e42e7ebfa9cacdabef62a56": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R12-ACCEPTANCE.json",
+      "acceptance_blob": "7b93a3f6545df5b2d1e5a9ea7c29c88ad73ecc5a",
+      "archives": 7,
+      "evidence_files": 8,
+      "merge": "995542ce3747fd098e242bf00bf1ecc8800f6b0c",
+      "merge_ancestor": true,
+      "milestone": "DT-R12",
+      "source_objects": {
+        "1e6a9df2e0219af630c50c7f91f4063c3e0ad268": true,
+        "22829bfa1fa1a6187787750296867dd478094c81": true,
+        "acd7dc06e562c5ac4451adfbc0a0ad0edeb7b72d": true,
+        "c377733c0aae20c702b8f33accb2eb36d7980684": true,
+        "dcfb3475cec1089db96e6df2db18f7a9ced994df": true,
+        "f21a05a767c58c7c8eb9a6f1258044c1166a6b9b": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R13-ACCEPTANCE.json",
+      "acceptance_blob": "c26d502c66838ae27abc33c81839d078264246c4",
+      "archives": 5,
+      "evidence_files": 6,
+      "merge": "e8cb9fd56996fe5ca51329af26476439f60df50a",
+      "merge_ancestor": true,
+      "milestone": "DT-R13",
+      "source_objects": {
+        "25972043cb17cbea78010841855ad1775fc80d9d": true,
+        "7874eddb83b8fcad79a40a30670818b924e271fe": true,
+        "a9e6a406b629b8dd7ea91e047004dbb5c11c09ad": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R14-ACCEPTANCE.json",
+      "acceptance_blob": "a662eb1a38f8f718c5d5c4b80544469357317442",
+      "archives": 5,
+      "evidence_files": 7,
+      "merge": "c0e2aaf2cc4a241acf40bc6ad447fe8b2d0b7e9a",
+      "merge_ancestor": true,
+      "milestone": "DT-R14",
+      "source_objects": {
+        "27a08e3b7398cbc92dd53fa7576debe1350181ee": true,
+        "9fdafa225cc0666b2f03131552153e4f3c924604": true,
+        "a4aad37f3111741e91c317b41617d88f70c37636": true,
+        "dab52764dbdf3ca6b52aaac1342010a70f94714d": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R15-ACCEPTANCE.json",
+      "acceptance_blob": "bd7d815d6d61455afbb42c01f57a0f08b28431df",
+      "archives": 2,
+      "evidence_files": 3,
+      "merge": "a097cade63a3ab03b37b2a6d3864579345e57658",
+      "merge_ancestor": true,
+      "milestone": "DT-R15",
+      "source_objects": {
+        "16c09e803b262e36d0deb0ceab3719a4a4c17e89": true,
+        "44bb3ce88ef49ed63911616c6f7801c909e211b7": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R16-ACCEPTANCE.json",
+      "acceptance_blob": "98f917b54f58c4bcae31b317cb3b01b2bebb1045",
+      "archives": 15,
+      "evidence_files": 16,
+      "merge": "96d02232c5ee3be4a94a657e06773955b9db9b88",
+      "merge_ancestor": true,
+      "milestone": "DT-R16",
+      "source_objects": {
+        "00d6244a54ae4f2ac24d4b93d111efb5f3d66cd7": true,
+        "0258e3d7140b550419568db04549799587a25ad5": true,
+        "68f717fef7004c66aa03d58481f816162b36ec32": true,
+        "8c3c1b1105081f6fb4d81ee8915196facecc3031": true,
+        "9b60327c2a1cac3312da58786e05f6c95467e15a": true,
+        "adb3fc87668f1e4c16746630f4d839d2a40ab4ce": true,
+        "c0a2976e79d83edecd81d79f6a95d42a35baef35": true,
+        "eafba52ebe7458e16315a6484a2f9e22cbaa2226": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R17-ACCEPTANCE.json",
+      "acceptance_blob": "f209917cd224345f21b12f6892fccb4029323940",
+      "archives": 17,
+      "evidence_files": 20,
+      "merge": "949b3a97fffd607fd9e88e64eeb53822828f8c52",
+      "merge_ancestor": true,
+      "milestone": "DT-R17",
+      "source_objects": {
+        "01c42db2578ad582e9fca019a8d8d26e7922024e": true,
+        "0da695f345d2a562d7a96133fb5b8bc25306b049": true,
+        "29b290c5fc4f143fbe33feac29a0107dfe2a249b": true,
+        "96588f70f8e5087ef60bb1f4a47f6c59d5bf2b6d": true,
+        "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a": true,
+        "cb30903f468b6c796d4af8a2838d5fedc8e8cec8": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R18-ACCEPTANCE.json",
+      "acceptance_blob": "583417361a859ced8d941d2b80b682777e2369eb",
+      "archives": 5,
+      "evidence_files": 6,
+      "merge": "5bba9540b14205fa37b3c9707006c2244870250f",
+      "merge_ancestor": true,
+      "milestone": "DT-R18",
+      "source_objects": {
+        "4e98ae397a27975d56b1ee53d4ce9c676683c549": true,
+        "658ae57baa12e38ee0f6b891c9c0592abd8108cb": true,
+        "68a81305be32ac42761172487708154f0e359a1c": true,
+        "af874d5823354177e8bd8ac7a65e430517a03725": true,
+        "b66a8072d068ee06a007643062bf893cd3ad1ebc": true
+      },
+      "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED"
+    },
+    {
+      "acceptance": "docs/doobtube/DT-R19-ACCEPTANCE.json",
+      "acceptance_blob": "968877046995c33b3802acd6416c450a02e631e3",
+      "archives": 4,
+      "evidence_files": 11,
+      "merge": "c73c03326b31188503094eb5895665e7a3deeec9",
+      "merge_ancestor": true,
+      "milestone": "DT-R19",
+      "source_objects": {
+        "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d": true
+      },
+      "status": "CLOSED_REPOSITORY_QUALIFIED_ARCHIVED_MERGED_LIVE_TESTNET_DEFERRED"
+    }
+  ],
+  "schema": "doobtube-dt-r20-retained-evidence-v1",
+  "source": "d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1"
+}

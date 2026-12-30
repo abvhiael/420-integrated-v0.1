@@ -32,7 +32,7 @@ function clearSensitive(){
 function acceptSession(value){
   const old=state.session;
   if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
-  if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet))clearSensitive();
+  if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet||old.moderator===true&&value.moderator!==true))clearSensitive();
   state.session=value;show('#identity-profile-form',value?.walletVerified===true);
   renderRuntime();if(value&&(value.account||value.walletVerified)&&state.dt){void loadPreferences();if(parseRoute(location.hash).name==='library')void loadLibrary();if(parseRoute(location.hash).name==='subscriptions')void loadSubscriptions();}
 }

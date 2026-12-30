@@ -105,7 +105,7 @@ func(v *VideoPublication) ApplyCase(ctx context.Context,id string,in api.CaseCom
   }
  default:return zero,invalid()
  }
- if moderator&&!v.moderatorAllowed(ctx,w){return zero,denied()}
+ if fresh,e:=v.caseActor(ctx,cap);e!=nil||fresh!=w||moderator&&!v.moderatorAllowed(ctx,w){return zero,denied()}
  if e=ctx.Err();e!=nil{return zero,e}
  event:=api.CaseEvent{ID:in.ID,CaseID:cid,Action:in.Action,Category:in.Category,Actor:w,Reason:in.Reason,EvidenceSHA256:in.EvidenceSHA256,RightID:in.RightID,Revision:uint64(len(r.Cases)+1),CreatedAt:time.Now().UTC()}
  if len(r.Cases)>0{event.Previous=r.Cases[len(r.Cases)-1].Digest};event.Digest=caseDigest(event);r.Cases=append(r.Cases,event)

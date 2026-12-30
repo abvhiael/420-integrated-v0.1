@@ -56,7 +56,7 @@ func(s *Server) handleCases(w http.ResponseWriter,r *http.Request){
  moderator:=strings.HasSuffix(r.URL.Path,"/review")
  if r.Method=="GET"{out,e:=v.Cases(r.Context(),id,moderator);if e!=nil{s.backendError(w,e);return};s.write(w,200,out);return}
  var in CaseCommand;raw,e:=readBody(r);if e!=nil||decodeStrict(raw,&in)!=nil||!caseID.MatchString(in.ID){s.fail(w,400,CodeInvalidRequest,"invalid case command");return}
- if moderator {if !c.Capabilities["media.moderate"]{s.fail(w,403,CodeForbidden,"moderator authorization required");return}
+ if moderator {if in.Action=="REPORT"||in.Action=="APPEAL"{s.fail(w,400,CodeInvalidRequest,"review decision required");return};if !c.Capabilities["media.moderate"]{s.fail(w,403,CodeForbidden,"moderator authorization required");return}
  }else if in.Action!="REPORT"&&in.Action!="APPEAL"{s.fail(w,403,CodeForbidden,"case action unavailable");return}
  // Durable command IDs and revision checks live in the same owner record as
  // the decisions. No cached idempotency result can bypass current authority.

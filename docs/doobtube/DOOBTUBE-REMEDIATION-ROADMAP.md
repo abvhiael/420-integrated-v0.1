@@ -13,8 +13,8 @@ Preserves DOOBTUBE-0–11 historical qualification and DOOBTUBE-12/13 live gates
 | DT-R07 | Indexing and finality | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R08 | Storage and uploads | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
 | DT-R09 | Media processing and Compute | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
-| DT-R10 | Publication and playback | NEXT — ACTIVE MILESTONE |
-| DT-R11 | Livestreaming | NOT STARTED |
+| DT-R10 | Publication and playback | CLOSED — REPOSITORY QUALIFIED, ARCHIVED AND MERGED |
+| DT-R11 | Livestreaming | NEXT — ACTIVE MILESTONE |
 | DT-R12 | Channels and subscriptions | NOT STARTED |
 | DT-R13 | Rights and moderation | NOT STARTED |
 | DT-R14 | Deletion, retention and export | NOT STARTED |
@@ -32,3 +32,5 @@ DT-R01 integration: `70a9f7a8438f83602b0ecb571fbedc1733d789ed`. Closure recorded
 DT-R09 checkpoint: 15 codec profiles, real scanner, 14 node/lease tests, derivative/custody/Compute fixture and six resource-bound subcases passed; twelve original archives retained. DT-F31 tracks remaining executable and canonical contract qualification; no merge or live acceptance claimed. See `DT-R09-ACCEPTANCE.json`.
 
 DT-R09 integrated at `172cbde9ed17f116138b4abb671a3a97b92e964a` and formally closed at repository scope: 15 original verified archives, owner executable build, actual Media finalized result on Anvil, real canonical Compute funding composition and 17 passing Solidity tests; 15 codec profiles, ClamAV, resource bounds and custody evidence retained. DT-F31 remains a live deployment gate only. DT-R10 is active.
+
+DT-R10 integrated at `15b89a80fda551e38537d342fda230dccb45421c` and formally closed at repository scope. Provider-backed publication and finalized-result checks, scoped owner visibility and current Rights/Storage, four Python relay/feed tests, scoped gateway and two Node locator tests, three real browser engines under constrained delivery; eleven original archives verified. Adaptive streams and caption/transcript presentation are unavailable from the owner contract. Live owner activation and physical deletion/export remain gated. DT-R11 is active.

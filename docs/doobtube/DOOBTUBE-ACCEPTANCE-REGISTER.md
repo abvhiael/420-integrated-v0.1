@@ -128,3 +128,12 @@ Permanent integration receipt: `qualification/doobtube-dt-r08-merge-receipt.json
 - Next active milestone: DT-R10 — Publication and playback.
 
 Permanent integration receipt: `qualification/doobtube-dt-r09-merge-receipt.json`.
+
+## DT-R10 final repository closure — 2026-12-29
+
+- Integration `15b89a80fda551e38537d342fda230dccb45421c`; 33 changed implementation/evidence paths exactly match the qualified branch; 25 intervening main changes preserved, zero overlap. Both temporary trigger paths excluded. Main unprotected and mandatory preflight ruleset disabled; non-force two-parent merge, no protection changes or manual dispatch. Merge-triggered workflow runs observed: 0.
+- DRAFT/PENDING/PROCESSING/READY/PUBLISHED/UNAVAILABLE lifecycle, exact finalized derivative result and current Rights/Storage, owner revision-checked visibility, public feed filtering, public/unlisted access and private session-bound access qualified. Authorized expiring locators, single range/HEAD, no-store, visibility revision, expiry, Rights revocation, withdrawal and RETIRE_PENDING denial qualified against actual provider and controlled canonical fixtures.
+- Four Python relay/feed tests, affected Go provider and gateway tests, two Node locator tests, and actual Chromium/Firefox/WebKit watch playback, seek and recovery on 390x844 touch viewport with delivery constrained to 64 KB/s. Initial browser timeout traced to illegal native fetch receiver; corrected and all three engines passed. Backend evidence retained without unnecessary repetition.
+- Eleven original evidence ZIPs verified by SHA-256, CRC and exact Git blob identity, including failed attempts and corrected runs. Evidence: `qualification/doobtube-dt-r10/RECEIPT.json`; integration receipt: `qualification/doobtube-dt-r10-merge-receipt.json`.
+- Progressive MP4/WebM only, no owner HLS/DASH or caption/transcript contract. No unsupported feature advertised. Previously received authorized bytes cannot be recalled or guaranteed uncopyable. Physical deletion/export remains DT-R14; live owner configuration and actual chain records, credentials and ingress remain release gates. No public-testnet or production readiness claim.
+- DT-R10 CLOSED at repository scope. Next active milestone: DT-R11 — Livestreaming.

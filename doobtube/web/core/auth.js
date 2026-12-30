@@ -10,7 +10,7 @@ export function validateSession(value,expected){
  return {account:value.account,wallet:value.wallet,walletVerified:value.walletVerified,expiresAt:value.expiresAt||0};
 }
 export class SessionClient{
- constructor({expected,origin=globalThis.location?.origin,fetchImpl=fetch,onChange=()=>{}}){
+ constructor({expected,origin=globalThis.location?.origin,fetchImpl=(...args)=>globalThis.fetch(...args),onChange=()=>{}}){
   if(origin!==AUTH_ORIGIN||!Number.isSafeInteger(expected?.chainId)||expected.chainId<=0||typeof expected.network!=='string'||!expected.network)throw Error('Pinned DoobTube account origin and network required');
   this.expected=expected;this.fetch=fetchImpl;this.onChange=onChange;this.epoch=0;this.value=null;this.abort=null;this.proving=false;
  }

@@ -69,6 +69,7 @@ class MediaClient:
         return media_page(self._call("GET","/v1/assets?"+page_query(cursor,limit,max_cursor=512)))
 
     def asset(self,asset_id):
+        if isinstance(asset_id,str) and re.fullmatch(r"dt-[0-9a-f]{64}",asset_id):return self.publication("GET","publications/"+asset_id)
         item=self._call("GET","/v1/assets/"+segment(asset_id))
         if item.get("id")!=asset_id: raise NativeError("MEDIA_ASSET_SUBSTITUTION",502)
         return item
@@ -93,6 +94,30 @@ class MediaClient:
             raise NativeError("UPLOAD_RESPONSE_MISMATCH",502)
         if path!="uploads/admit" and value["upload_id"]!=path.split("/")[1]:raise NativeError("UPLOAD_RESPONSE_SUBSTITUTION",502)
         return value
+
+    def published(self,cursor="",limit=24):
+        return media_page(self._call("GET","/v1/publications?"+page_query(cursor,limit,max_cursor=512)))
+
+    def publication(self,method,path,*,payload=None,session=None,key=None):
+        if not re.fullmatch(r"publications/dt-[0-9a-f]{64}(?:/locator)?",path) or method not in ("GET","POST") or method=="POST" and path.endswith("/locator"):
+            raise NativeError("INVALID_PUBLICATION",400)
+        value=self._call(method,"/v1/"+path,payload=payload,session=session,key=key)
+        asset=path.split("/")[1]
+        if path.endswith("/locator"):
+            pattern=r"/v1/playback/"+asset+r"/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43}"
+            if not re.fullmatch(pattern,str(value.get("path",""))) or type(value.get("version")) is not int or value.get("mime_type") not in ("video/mp4","video/webm"):raise NativeError("PLAYBACK_LOCATOR_MISMATCH",502)
+            try:
+                expires=datetime.fromisoformat(value["expires_at"].replace("Z","+00:00"))
+                if not 0<(expires-datetime.now(timezone.utc)).total_seconds()<=121:raise ValueError()
+            except (ValueError,TypeError,KeyError,AttributeError):raise NativeError("PLAYBACK_EXPIRY",502) from None
+            return {**value,"path":"/native/media"+value["path"]}
+        if value.get("id")!=asset or value.get("status") not in ("DRAFT","PENDING","PROCESSING","READY","PUBLISHED","UNAVAILABLE") or value.get("visibility") not in ("PUBLIC","PRIVATE","UNLISTED") or type(value.get("version")) is not int or value["version"]<=0:
+            raise NativeError("PUBLICATION_RESPONSE_MISMATCH",502)
+        return value
+
+    def playback(self,method,path,session,byte_range):
+        if self.guard:self.guard()
+        return self.transport.playback(method,"/v1/"+path,token=session,byte_range=byte_range)
 
     def prepare_upload(self,payload,session,key):
         data=self._call("POST","/v1/uploads/prepare",payload=payload,session=session,key=key)

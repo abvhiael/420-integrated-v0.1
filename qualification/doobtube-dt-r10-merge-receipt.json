@@ -1,0 +1,60 @@
+{
+  "schema": "doobtube-dt-r10-merge-receipt-v1",
+  "milestone": "DT-R10",
+  "status": "CLOSED_REPOSITORY_SCOPE_QUALIFIED_ARCHIVED_MERGED",
+  "merge": "15b89a80fda551e38537d342fda230dccb45421c",
+  "tree": "924ac61a4aab73f28f2c38e38dfe8190d45003e9",
+  "prior_main": "7a0090f7149f922cf9296dcc4905c949c1a4012b",
+  "qualified_branch": "b3a990986749f1e645ba3c67a612ff64a5d6a5c7",
+  "qualified_code": "f6a378ba8a2c2c2e0053c4d88b998c1cd9631e6e",
+  "backend_qualified_code": "b6749291b0f1254e5393399fe2e76b537b36e3aa",
+  "integration": {
+    "paths": 33,
+    "exact_blob_identity": true,
+    "intervening_paths_preserved": 25,
+    "overlaps": 0,
+    "parents_verified": true,
+    "excluded": [
+      ".github/workflows/dt-r10-publication-only.yml",
+      "dt-r10-publication.request"
+    ],
+    "non_force": true,
+    "protection_changed": false,
+    "merge_workflow_runs_observed": 0
+  },
+  "evidence": "qualification/doobtube-dt-r10/RECEIPT.json",
+  "original_zip_count": 11,
+  "qualification_runs": [
+    52678975878,
+    52680047691,
+    52680527262,
+    52681133410
+  ],
+  "qualification": {
+    "provider_backed_lifecycle": true,
+    "rights_storage_fixture": true,
+    "python_relay_feed_tests": 4,
+    "go_gateway": true,
+    "node_locator_tests": 2,
+    "real_browser_engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "mobile_viewport": "390x844",
+    "delivery_throttle_bytes_per_second": 64000,
+    "retire_pending_denial": true
+  },
+  "conditional": {
+    "adaptive": "Not supplied by owner; progressive MP4/WebM",
+    "captions_transcripts": "Not supplied by owner; not advertised"
+  },
+  "live_ready": false,
+  "next": "DT-R11",
+  "limitations": [
+    "Owner configuration and canonical live records, ingress and deployed service identity remain release gates.",
+    "Actual provider-backed tests use controlled canonical chain/Rights fixtures; browser runs use an encoded-video delivery fixture, not a production owner endpoint.",
+    "Retirement and withdrawal revoke subsequent playback requests; previously authorized bytes cannot be recalled. Physical deletion/export remains DT-R14.",
+    "No adaptive streaming or caption/transcript owner delivery interface exposed; unavailable rather than invented."
+  ]
+}

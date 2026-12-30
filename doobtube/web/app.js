@@ -3,21 +3,23 @@ import {connectWallet,validNetwork,installInvalidation} from './core/wallet.js';
 import {parseRoute,href} from './core/routes.js';
 import {idempotencyKey,rememberRetry,retryState,clearRetry,resetAuthorityState} from './core/state.js';
 import {DoobTubeService,MediaService,safeMediaURL} from './core/service.js';
+import {verifiedPlaybackLocator} from './core/playback.js';
 import {transferScopedUpload,admissionFromForm} from './core/upload.js';
 import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
 import {mountAppSession} from './420id-client.mjs';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null};
+const state={auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null,playbackEpoch:0,playbackTimer:null,playbackRecoveries:0};
 function text(sel,value){const n=$(sel);if(n)n.textContent=String(value??'—');}
 function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
 function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...nodes);}
 function clearSensitive(){
-  state.authorityEpoch++;state.session=null;state.live=null;state.assets=[];state.assetCursor='';
+  clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
+  state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
-  for(const selector of ['#upload-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
+  for(const selector of ['#upload-form','#publication-form','#live-form','#report-form','#appeal-form'])$(selector)?.reset();
   status('#live-state','Wallet authority cleared.');status('#upload-state','Wallet authority cleared.');
   status('#moderation-state','Wallet authority cleared.');
   if($('#identity-profile-id'))$('#identity-profile-id').value='';text('#identity-profile-state','Optional profile cleared.');show('#identity-profile-form',false);
@@ -51,6 +53,7 @@ function route(){
   $$('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===r.name));
   $$('[data-route]').forEach(a=>a.setAttribute('aria-current',a.dataset.route===r.name?'page':'false'));
   if(r.name==='watch'&&r.param)loadAsset(r.param);
+  else{clearPlayback('Select a video.');state.selected=null;}
   if(r.name==='creator')renderCreator(r.param);
   if(r.name==='library')loadLibrary();
   if(r.name==='status')renderStatus();
@@ -137,26 +140,72 @@ async function search(event,append=false){
     status('#search-state',nativeSearchItems.length+' public result(s)'+(nativeSearchCursor?' so far; more projection pages available.':'.'),'success');
   }catch(e){status('#search-state','Search service failure: '+(e.message||String(e)),'error');}
 }
-async function loadAsset(id){
-  if(!state.media)return clearPlayback('Playback unavailable until canonical Media runtime is resolved.');
+async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
+  clearPlayback('Checking publication…');
+  const epoch=state.playbackEpoch,authority=state.authorityEpoch;
+  if(!recovery)state.playbackRecoveries=0;
+  state.selected=null;
+  if(!state.media||!feature(state.config,'playback')||state.caps?.features?.['media.video_publication_v1']!==true)return clearPlayback('Canonical publication service unavailable.');
   try{
-    const asset=await state.media.asset(id);state.selected=asset;renderAsset(asset);
-  }catch(e){clearPlayback('Media unavailable: '+(e.message||String(e)));}
+    const asset=await state.media.publication(id);
+    if(epoch!==state.playbackEpoch||authority!==state.authorityEpoch||parseRoute(location.hash).param!==id)return;
+    state.selected=asset;renderAsset(asset);
+    if(asset.status!=='PUBLISHED'){text('#playback-state',asset.status);return;}
+    const grant=await state.media.playbackLocator(id);
+    if(epoch!==state.playbackEpoch||authority!==state.authorityEpoch)return;
+    const locator=verifiedPlaybackLocator(grant,asset,location.origin);
+    const p=$('#player');p.src=locator.url;p.preload=navigator.connection?.saveData?'none':'metadata';
+    if(resume>0||playing)p.addEventListener('loadedmetadata',()=>{
+      if(epoch!==state.playbackEpoch)return;
+      if(Number.isFinite(p.duration)&&resume>0)p.currentTime=Math.min(resume,Math.max(0,p.duration-.05));
+      if(playing)void p.play().catch(()=>{});
+    },{once:true});
+    p.load();text('#playback-state','Ready');
+    // Refresh the authorization before expiry. Any failed renewal clears
+    // the element and its buffered bytes rather than retaining a stale URL.
+    state.playbackTimer=setTimeout(()=>{
+      if(epoch!==state.playbackEpoch)return;
+      if(p.paused){clearPlayback('Playback authorization expired. Refresh to continue.');return;}
+      void loadAsset(id,{resume:p.currentTime||0,playing:true,recovery:true});
+    },Math.max(0,locator.expiry-Date.now()-5000));
+  }catch(e){if(epoch===state.playbackEpoch)clearPlayback('Media unavailable: '+(e.message||String(e)));}
 }
 function clearPlayback(message){
-  const p=$('#player');p.pause();p.removeAttribute('src');p.load();text('#watch-name',message);text('#playback-state','Unavailable');
+  state.playbackEpoch++;clearTimeout(state.playbackTimer);state.playbackTimer=null;
+  const p=$('#player');p.pause();p.removeAttribute('src');p.load();text('#playback-state',message||'Unavailable');
 }
 function renderAsset(asset){
-  text('#watch-name',asset.title||asset.id||'Media asset');text('#watch-state',asset.status||asset.state||'UNKNOWN');
-  text('#watch-visibility',asset.visibility||'UNKNOWN');text('#watch-provenance',asset.provenance_ref||asset.provenance?.transaction_hash||'Unavailable');
-  const creator=asset.creator_ref||asset.owner_ref||'';text('#watch-creator',creator||'Pseudonymous creator');$('#watch-creator').href=href('creator',creator);
-  const url=safeMediaURL(asset.playback_url);if(!feature(state.config,'playback')||!url)return clearPlayback('Playback unavailable for this asset.');
-  const p=$('#player');p.src=url;p.load();text('#playback-state','Ready');
+  text('#watch-name',asset.title||asset.id||'Media asset');text('#watch-state',asset.status||'UNKNOWN');
+  text('#watch-visibility',asset.visibility||'UNKNOWN');text('#watch-provenance','Verified by Media publication authority');
+  const creator=asset.creator_ref||asset.owner_ref||'';text('#watch-creator',creator||'Media creator');$('#watch-creator').href=href('creator',creator);
   $('#report-media').href=href('moderation',asset.id||'');
+}
+async function refreshPublication(){
+  try{
+    requireWallet('upload');const id=$('#publication-id').value.trim();const epoch=state.authorityEpoch;
+    const item=await state.media.publication(id);if(epoch!==state.authorityEpoch)throw Error('Authority changed');
+    $('#publication-version').value=String(item.version);
+    status('#publication-status',item.status+' · '+item.visibility+' · revision '+item.version);
+  }catch(e){status('#publication-status',e.message||String(e),'error');}
+}
+async function changePublication(event){
+  event.preventDefault();
+  try{
+    requireWallet('upload');const epoch=state.authorityEpoch;
+    const id=$('#publication-id').value.trim(),version=Number($('#publication-version').value);
+    const action=$('#publication-action').value,payload={action,version};
+    if(!Number.isSafeInteger(version)||version<1)throw Error('Refresh current publication revision first.');
+    if(action==='attach')payload.job_id=$('#publication-job').value.trim();
+    if(action==='publish'||action==='visibility')payload.visibility=$('#publication-visibility').value;
+    const result=await state.media.changePublication(id,payload,idempotencyKey('publication'));
+    if(epoch!==state.authorityEpoch)throw Error('Authority changed');
+    $('#publication-version').value=String(result.version);
+    status('#publication-status',result.status+' · '+result.visibility+' · revision '+result.version,'success');
+  }catch(e){status('#publication-status',e.message||String(e),'error');}
 }
 async function share(){
   if(!state.selected)return status('#global-status','Select an eligible media item first.','error');
-  if(state.selected.visibility==='PRIVATE')return status('#global-status','PRIVATE media cannot be shared as an access grant.','error');
+  if(state.selected.status!=='PUBLISHED'||state.selected.visibility==='PRIVATE')return status('#global-status','PRIVATE media cannot be shared as an access grant.','error');
   const value=location.origin+location.pathname+href('watch',state.selected.id);
   try{await navigator.clipboard?.writeText(value);status('#global-status','Canonical DoobTube application reference copied.','success');}
   catch{status('#global-status','Share reference: '+value,'pending');}
@@ -186,7 +235,9 @@ async function doTransport(retry){
   const guard=()=>{if(epoch!==state.authorityEpoch)throw Error('Wallet authority changed');requireWallet('upload');};
   const out=await transferScopedUpload(state.media,retry.payload.payload,retry.payload.file,guard,(v)=>status('#upload-state','Verified staging: '+v.offset+' / '+v.size_bytes+' bytes','pending'));
   guard();clearRetry('upload');show('#retry-upload',false);
-  status('#upload-state','Canonical Storage custody verified: '+out.asset_id+'. Media processing/publication is separate.','success');
+  $('#publication-id').value=out.asset_id;$('#publication-version').value='';
+  status('#upload-state','Canonical Storage custody verified: '+out.asset_id+'. Attach the canonical processing job below.','success');
+  void refreshPublication();
 }
 async function prepareUpload(event){
   event.preventDefault();
@@ -250,5 +301,15 @@ $('#refresh-library').addEventListener('click',()=>loadLibrary());$('#library-mo
 $('#upload-form').addEventListener('submit',prepareUpload);$('#retry-upload').addEventListener('click',retryUpload);$('#abandon-upload').addEventListener('click',abandonUpload);
 $('#live-form').addEventListener('submit',createLive);$('#live-refresh').addEventListener('click',refreshLive);$('#live-start').addEventListener('click',()=>liveAction('start'));$('#live-stop').addEventListener('click',()=>liveAction('stop'));
 $('#preferences-form').addEventListener('submit',savePreferences);$('#report-form').addEventListener('submit',report);$('#appeal-form').addEventListener('submit',appeal);
-$('#player').addEventListener('error',()=>status('#playback-state','Playback failed; canonical media state is unchanged.','error'));
+$('#publication-form').addEventListener('submit',changePublication);
+$('#publication-refresh').addEventListener('click',refreshPublication);
+$('#playback-refresh').addEventListener('click',()=>{const id=parseRoute(location.hash).param;if(id)void loadAsset(id);});
+$('#player').addEventListener('waiting',()=>{if($('#player').getAttribute('src'))text('#playback-state','Buffering…');});
+$('#player').addEventListener('playing',()=>text('#playback-state','Playing'));
+$('#player').addEventListener('error',()=>{
+  const p=$('#player'),id=state.selected?.id;
+  if(!p.getAttribute('src')||!id)return;
+  if(state.playbackRecoveries>=2){clearPlayback('Playback unavailable. Refresh to retry.');return;}
+  state.playbackRecoveries++;void loadAsset(id,{resume:p.currentTime||0,playing:!p.paused,recovery:true});
+});
 boot();

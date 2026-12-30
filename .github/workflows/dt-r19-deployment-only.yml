@@ -1,0 +1,173 @@
+name: DT-R19 exact-source deployment qualification
+on:
+  push:
+    branches: [dt-r19-deployment-only]
+    paths: [dt-r19-deployment.request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          persist-credentials: false
+          sparse-checkout: doobtube
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact reproducible build and scoped tests
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt19-web"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+          git rev-parse HEAD > "$d/source.txt"
+          cd doobtube/web
+          export DOOBTUBE_SOURCE_SHA=9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          unset GITHUB_SHA
+          export DOOBTUBE_RELEASE_BUILD=1
+          node scripts/check.mjs 2>&1 | tee "$d/build.log"
+          npm run build 2>&1 | tee -a "$d/build.log"
+          cp dist/asset-manifest.json "$d/asset-manifest.json"
+          cp dist/build-meta.json "$d/build-meta.json"
+          npm run build 2>&1 | tee -a "$d/build.log"
+          cmp dist/asset-manifest.json "$d/asset-manifest.json"
+          node --test test/deployment.test.mjs 2>&1 | tee "$d/tests.log"
+          CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.42.0 deploy --config wrangler.jsonc --dry-run --outdir "$RUNNER_TEMP/dt19-worker" 2>&1 | tee "$d/wrangler.log"
+      - name: Actual local Workers runtime and browser smoke
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt19-web"
+          cd doobtube/web
+          CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.42.0 dev --config wrangler.jsonc --local --ip 127.0.0.1 --port 8787 > "$d/worker-local.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/ -o "$RUNNER_TEMP/dt19-index.html"; then break; fi
+            sleep 1
+          done
+          cmp "$RUNNER_TEMP/dt19-index.html" dist/index.html
+          curl -fsS http://127.0.0.1:8787/build-meta.json | cmp - dist/build-meta.json
+          curl -fsS http://127.0.0.1:8787/asset-manifest.json | cmp - dist/asset-manifest.json
+          curl -fsS http://127.0.0.1:8787/runtime-config.json | cmp - dist/runtime-config.json
+          curl -fsS -D "$d/headers.txt" http://127.0.0.1:8787/styles.css | cmp - dist/styles.css
+          grep -qi '^content-security-policy:' "$d/headers.txt"
+          grep -qi '^cache-control: no-store' "$d/headers.txt"
+          test "$(curl -sS -o "$d/api-denial.json" -w '%{http_code}' http://127.0.0.1:8787/v1/feed)" = 503
+          python -m pip install -q playwright==1.57.0
+          python - <<'PY' | tee "$d/browser.log"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(channel="chrome")
+              page=browser.new_page()
+              errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+              page.goto("http://127.0.0.1:8787/",wait_until="networkidle")
+              assert page.title()=="DoobTube"
+              page.get_by_text("Public service unavailable:",exact=False).wait_for(timeout=10000)
+              assert not errors,errors
+              print("Actual Chrome on local Workers runtime: assets loaded, fail-closed runtime rendered, no page errors")
+              browser.close()
+          PY
+      - name: Read and reconcile exact existing Worker build settings only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python -m doobtube.ops.cloudflare_reconcile --apply --output "$RUNNER_TEMP/dt19-web/cloudflare.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt19-web
+          path: ${{ runner.temp }}/dt19-web
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+            scripts/doobtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Private service and runtime materialization
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt19-backend"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+          git rev-parse HEAD > "$d/source.txt"
+          unset GITHUB_SHA
+          export DOOBTUBE_SOURCE_SHA=9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          DOOBTUBE_RELEASE_BUILD=1 npm --prefix doobtube/web run build
+          python -m compileall -q doobtube
+          python -m unittest -v doobtube.tests.test_dt_r19_deployment.DeploymentTests.test_actual_http_serves_exact_frontend_and_nonsecret_runtime doobtube.tests.test_dt_r19_deployment.DeploymentTests.test_signed_materialization_and_exact_release_preflight 2>&1 | tee "$d/service.log"
+          python -m doobtube.ops.release_manifest --source "$DOOBTUBE_SOURCE_SHA" --root doobtube --manifest "$d/backend-build.json"
+          python -m doobtube.ops.release_manifest --source "$DOOBTUBE_SOURCE_SHA" --root doobtube --manifest "$d/backend-build.json" --verify
+      - name: Build exact pinned runtime image and validate Compose
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt19-backend"
+          export SOURCE_SHA=9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          export NODE_IMAGE=node@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b
+          export PYTHON_IMAGE=python@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+          export DOOBTUBE_CONFIG_DIR="$RUNNER_TEMP/dt19-config" DOOBTUBE_DATA_DIR="$RUNNER_TEMP/dt19-data"
+          mkdir -p "$DOOBTUBE_CONFIG_DIR" "$DOOBTUBE_DATA_DIR"
+          export DOOBTUBE_DATABASE_DSN='postgresql://runtime:fixture@db.example/db?sslmode=verify-full'
+          export DOOBTUBE_EDGE_KEY=fixture DOOBTUBE_OPERATOR_KEY=fixture DOOBTUBE_MEDIA_HISTORY_TOKEN=fixture
+          docker compose -f doobtube/deploy/compose.service.yml --profile projection config --quiet
+          docker build -f doobtube/deploy/Dockerfile --build-arg SOURCE_SHA="$SOURCE_SHA" --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg PYTHON_IMAGE="$PYTHON_IMAGE" -t "doobtube-backend:$SOURCE_SHA" . 2>&1 | tee "$d/image-build.log"
+          img="doobtube-backend:$SOURCE_SHA"
+          docker image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{.Config.User}}' "$img" | tee "$d/image.txt"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$img")" = "$SOURCE_SHA"
+          test "$(docker image inspect --format '{{.Config.User}}' "$img")" = 10001:10001
+          docker run --rm --read-only --network none --entrypoint python "$img" -m doobtube.ops.release_manifest --source "$SOURCE_SHA" --root /app/doobtube --manifest /app/doobtube/backend-build.json --verify
+          docker run --rm --read-only --network none --entrypoint cat "$img" /app/doobtube/backend-build.json > "$d/image-backend-build.json"
+          cmp "$d/backend-build.json" "$d/image-backend-build.json"
+          docker run --rm --read-only --network none --entrypoint cat "$img" /app/doobtube/web/dist/asset-manifest.json > "$d/image-assets.json"
+          docker run --rm --read-only --network none --entrypoint python "$img" -c 'import importlib.metadata as m,json; print(json.dumps(sorted((x.metadata["Name"],x.version) for x in m.distributions())))' > "$d/python-packages.json"
+          docker run --rm --read-only --network none --entrypoint dpkg-query "$img" -W > "$d/os-packages.txt"
+          if docker run --rm --read-only --network none "$img" > "$d/unconfigured-start.log" 2>&1; then echo "Unexpected unconfigured startup"; exit 1; fi
+          grep -q 'preflight rejected' "$d/unconfigured-start.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt19-backend
+          path: ${{ runner.temp }}/dt19-backend
+  gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c88d2ff943bbd3b4af71d9b69db84cb53429d5d
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build actual dedicated gateway and verify its private service boundary
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt19-gateway"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "9c88d2ff943bbd3b4af71d9b69db84cb53429d5d"
+          git rev-parse HEAD > "$d/source.txt"
+          go version | tee "$d/go-version.txt"
+          go build -trimpath -buildvcs=true -o "$RUNNER_TEMP/420id-app-gateway" ./cmd/420id-app-gateway
+          go version -m "$RUNNER_TEMP/420id-app-gateway" | tee "$d/gateway-build.txt"
+          grep -q "vcs.revision=9c88d2ff943bbd3b4af71d9b69db84cb53429d5d" "$d/gateway-build.txt"
+          sha256sum "$RUNNER_TEMP/420id-app-gateway" > "$d/gateway-sha256.txt"
+          python scripts/doobtube/dt-r05-gateway-test.py 2>&1 | tee "$d/gateway-smoke.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt19-gateway
+          path: ${{ runner.temp }}/dt19-gateway

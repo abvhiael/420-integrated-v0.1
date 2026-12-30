@@ -95,3 +95,24 @@ func(s *Server) ConfigureJournalProjection(indexer ProjectionIndexer,journal *Me
  if journal==nil{return errProjectionUnavailable}
  return s.ConfigureProjectionSource(IndexedProjectionSource{Indexer:indexer,History:journal,ChainID:journal.chain,Network:journal.network},token)
 }
+
+
+// ImportIndexedBlock is the trusted owner's ingestion boundary. It binds an
+// explicit complete transition record to the existing canonical Indexer. The
+// record is not itself authority; only the trusted owner can supply it.
+func(j *MediaHistoryJournal) ImportIndexedBlock(ctx context.Context, indexer ProjectionIndexer, height uint64, hash string, events []MediaProjectionEvent) error {
+ if indexer==nil||!projectionHash.MatchString(hash)||events==nil||ctx.Err()!=nil{return errProjectionUnavailable}
+ cp,ok,e:=indexer.Checkpoint()
+ if e!=nil||!ok||cp.ChainID!=j.chain||height>cp.IndexedHeight||cp.FinalizedHeight>cp.SafeHeight||cp.SafeHeight>cp.IndexedHeight{return errProjectionUnavailable}
+ b,ok,e:=indexer.Block(height)
+ if e!=nil||!ok||b.Number!=height||b.Hash!=hash||b.ChainID!=j.chain{return errProjectionUnavailable}
+ logs,e:=indexer.LogsByBlock(height);if e!=nil{return errProjectionUnavailable}
+ // Confirm that the indexed checkpoint and complete block/log view still
+ // identify the same canonical branch before admitting the immutable record.
+ current,ok,e:=indexer.Block(height)
+ if e!=nil||!ok||!reflect.DeepEqual(b,current){return errProjectionUnavailable}
+ again,e:=indexer.LogsByBlock(height);if e!=nil{return errProjectionUnavailable}
+ before,e:=j.record(b,logs,events);if e!=nil{return e}
+ after,e:=j.record(current,again,events);if e!=nil||!reflect.DeepEqual(before,after){return errProjectionUnavailable}
+ return j.RecordCompleteBlock(ctx,b,logs,events)
+}

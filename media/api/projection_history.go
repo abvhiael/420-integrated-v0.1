@@ -11,6 +11,7 @@ import (
  "sort"
  "strconv"
  "strings"
+ "time"
 
  "github.com/420integrated/420-integrated/indexer/model"
 )
@@ -141,4 +142,17 @@ func (s *Server) handleProjection(w http.ResponseWriter,r *http.Request){
  if e!=nil{s.fail(w,409,CodeConflict,"canonical projection snapshot unavailable");return}
  encoded,e:=s.encodeEnvelope(batch);if e!=nil||len(encoded)>MaxResponseBytes-1{s.fail(w,503,CodeUnavailable,"projection response exceeds bound");return}
  s.writeRaw(w,200,encoded)
+}
+
+
+// JournalProjectionHandler provides only the two private read-only history
+// routes, for an owner deployment that mounts them separately from its
+// existing Media API. No stub Backend and no additional service authority.
+func JournalProjectionHandler(indexer ProjectionIndexer,journal *MediaHistoryJournal,token string)(http.Handler,error){
+ s:=&Server{Now:time.Now}
+ if err:=s.ConfigureJournalProjection(indexer,journal,token);err!=nil{return nil,err}
+ mux:=http.NewServeMux()
+ mux.HandleFunc("GET /v1/projection/checkpoint",s.handleProjection)
+ mux.HandleFunc("GET /v1/projection/blocks",s.handleProjection)
+ return s.common(mux),nil
 }

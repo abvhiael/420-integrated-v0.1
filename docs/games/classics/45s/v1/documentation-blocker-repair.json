@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "milestone": "FF-01",
+  "baseline": "3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d",
+  "failedRun": 52804692236,
+  "failedJob": 163450838759,
+  "classification": "Existing MkDocs-relative references to repository evidence outside docs. Evidence targets confirmed via pinned directory inventory.",
+  "validation": {
+    "distinctWarningLinks": 54,
+    "distinctTargets": 43,
+    "affectedDocuments": 8,
+    "scope": "link destinations only",
+    "strictMkdocsRecheck": "pending"
+  },
+  "links": [
+    {
+      "doc": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "old": "../qualification/rum01/CLOSURE.json",
+      "target": "qualification/rum01/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum01/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "old": "../qualification/rum03/CLOSURE.json",
+      "target": "qualification/rum03/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum03/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "old": "../qualification/rum04/CLOSURE.json",
+      "target": "qualification/rum04/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum04/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "old": "../qualification/rum05/CLOSURE.json",
+      "target": "qualification/rum05/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum05/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "old": "../qualification/rum06/CLOSURE.json",
+      "target": "qualification/rum06/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum06/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-ROADMAP.md",
+      "old": "../qualification/rum01/CLOSURE.json",
+      "target": "qualification/rum01/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum01/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-ROADMAP.md",
+      "old": "../qualification/rum03/CLOSURE.json",
+      "target": "qualification/rum03/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum03/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-ROADMAP.md",
+      "old": "../qualification/rum04/CLOSURE.json",
+      "target": "qualification/rum04/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum04/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-ROADMAP.md",
+      "old": "../qualification/rum05/CLOSURE.json",
+      "target": "qualification/rum05/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum05/CLOSURE.json"
+    },
+    {
+      "doc": "docs/BONG-GOGGLES-ROADMAP.md",
+      "old": "../qualification/rum06/CLOSURE.json",
+      "target": "qualification/rum06/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum06/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-03/final-qualification.json",
+      "target": "qualification/abl-gfx05-03/final-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-03/final-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-03/archive-and-reconciliation.json",
+      "target": "qualification/abl-gfx05-03/archive-and-reconciliation.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-03/archive-and-reconciliation.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-03/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-03/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-03/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "target": "qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-03/abl-contact-gfx-05-racket-raccoon-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-03/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-03/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-03/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-04/final-native-qualification.json",
+      "target": "qualification/abl-gfx05-04/final-native-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-04/final-native-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-04/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-04/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-04/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png",
+      "target": "qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-04/abl-contact-gfx-05-marigold-marten-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-04/inventory-and-corrective-disposition.json",
+      "target": "qualification/abl-gfx05-04/inventory-and-corrective-disposition.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-04/inventory-and-corrective-disposition.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-04/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-04/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-04/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/final-native-qualification.json",
+      "target": "qualification/abl-gfx05-05/final-native-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/final-native-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-05/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
+      "target": "qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/abl-contact-gfx-05-catastrophe-jack-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/inventory-and-corrective-disposition.json",
+      "target": "qualification/abl-gfx05-05/inventory-and-corrective-disposition.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/inventory-and-corrective-disposition.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/independent-readback.json",
+      "target": "qualification/abl-gfx05-05/independent-readback.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/independent-readback.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-05/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-05/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-05/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/final-native-qualification.json",
+      "target": "qualification/abl-gfx05-06/final-native-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/final-native-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-06/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
+      "target": "qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/abl-contact-gfx-05-prickly-pete-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/inventory-and-corrective-disposition.json",
+      "target": "qualification/abl-gfx05-06/inventory-and-corrective-disposition.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/inventory-and-corrective-disposition.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/independent-readback.json",
+      "target": "qualification/abl-gfx05-06/independent-readback.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/independent-readback.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-06/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-06/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-06/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/final-native-qualification.json",
+      "target": "qualification/abl-gfx05-07/final-native-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/final-native-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-07/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
+      "target": "qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/abl-contact-gfx-05-skunky-brewster-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+      "target": "qualification/abl-gfx05-07/inventory-and-corrective-disposition.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/inventory-and-corrective-disposition.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/independent-readback.json",
+      "target": "qualification/abl-gfx05-07/independent-readback.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/independent-readback.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-07/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-07/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-07/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/final-native-qualification.json",
+      "target": "qualification/abl-gfx05-08/final-native-qualification.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/final-native-qualification.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/final-anchor-calibration.json",
+      "target": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/final-anchor-calibration.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
+      "target": "qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+      "target": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/inventory-and-corrective-disposition.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/independent-readback.json",
+      "target": "qualification/abl-gfx05-08/independent-readback.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/independent-readback.json"
+    },
+    {
+      "doc": "docs/games/a-buds-life/graphics-roadmap.md",
+      "old": "../../../qualification/abl-gfx05-08/merge-and-closure.json",
+      "target": "qualification/abl-gfx05-08/merge-and-closure.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/abl-gfx05-08/merge-and-closure.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-01-ARTWORK.md",
+      "old": "../../../qualification/rum01/CLOSURE.json",
+      "target": "qualification/rum01/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum01/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-03-ENGINES.md",
+      "old": "../../../qualification/rum03/FINAL.json",
+      "target": "qualification/rum03/FINAL.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum03/FINAL.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-03-ENGINES.md",
+      "old": "../../../qualification/rum03/CLOSURE.json",
+      "target": "qualification/rum03/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum03/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-04-TABLETOP.md",
+      "old": "../../../qualification/rum04/FINAL.json",
+      "target": "qualification/rum04/FINAL.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum04/FINAL.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-04-TABLETOP.md",
+      "old": "../../../qualification/rum04/CLOSURE.json",
+      "target": "qualification/rum04/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum04/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-05-AI.md",
+      "old": "../../../qualification/rum05/FINAL.json",
+      "target": "qualification/rum05/FINAL.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum05/FINAL.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-05-AI.md",
+      "old": "../../../qualification/rum05/CLOSURE.json",
+      "target": "qualification/rum05/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum05/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-06-LOCAL.md",
+      "old": "../../../qualification/rum05/CLOSURE.json",
+      "target": "qualification/rum05/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum05/CLOSURE.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-06-LOCAL.md",
+      "old": "../../../qualification/rum06/FINAL.json",
+      "target": "qualification/rum06/FINAL.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum06/FINAL.json"
+    },
+    {
+      "doc": "docs/games/classics/RUM-06-LOCAL.md",
+      "old": "../../../qualification/rum06/CLOSURE.json",
+      "target": "qualification/rum06/CLOSURE.json",
+      "replacement": "https://github.com/abvhiael/420-integrated-v0.1/blob/3b2945c6f93eac1ea011a8b6f9da72dfbd3c461d/qualification/rum06/CLOSURE.json"
+    }
+  ]
+}

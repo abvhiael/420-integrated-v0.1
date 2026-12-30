@@ -1,4 +1,4 @@
-name: DT-R19 Cloudflare upload-only configuration verification
+name: DT-R19 Cloudflare Node pin readback correction
 on:
   push:
     branches: [dt-r19-deployment-only]
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
-      - name: Verify exact Worker and reconcile build settings
+      - name: Verify retained settings and reconcile only Node pin
         env:
           BUILDS_TOKEN: ${{ secrets.DOOBTUBE_CLOUDFLARE_BUILDS_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -43,7 +43,10 @@ jobs:
               p=cfg.get("production_settings") or {}
               g=cfg.get("git_repository") or {}
               r={k:p.get(k)==v for k,v in desired.items() if k!="environment_variables"}
-              r["node_version"]=(p.get("environment_variables") or {}).get("NODE_VERSION")==desired["environment_variables"]["NODE_VERSION"]
+              env=p.get("environment_variables") or {}
+              node=env.get("NODE_VERSION") if isinstance(env,dict) else None
+              r["node_version"]=(node=="22.16.0" if isinstance(node,str) else isinstance(node,dict) and node.get("value")=="22.16.0" and node.get("is_secret") is not True)
+              report["node_readback_shape"]={"type":type(node).__name__,"present":node is not None,"value_matches":r["node_version"],"explicit_secret":isinstance(node,dict) and node.get("is_secret") is True}
               r["production_branch"]=g.get("branch")=="main"
               r["previews_disabled"]=cfg.get("previews_enabled") is False
               r["repository_match"]=repo_match(g)
@@ -61,12 +64,6 @@ jobs:
               if len(found)==1 and valid_tag(found[0].get("tag")):
                   require(not valid_tag(tag) or tag==found[0]["tag"],"WORKER_IDENTITY_CONFLICT")
                   tag=found[0]["tag"]
-              report["historical_builds"]=[]
-              for build,sha in [("cf828fad-b90f-4eb0-a730-9c30f986cfba","c06952d7f04edfecf68774e716706aeb4289077d"),("21f57e81-5f19-49fd-b41e-65430f14c0c5","7d9a0527361407a86095ce27e66447310ea88f30"),("0c0b1f32-c44b-4ca4-8657-81479187b80b","bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d")]:
-                  status,v=api("/builds/builds/"+build)
-                  meta=(v.get("build_trigger_metadata") or {}) if isinstance(v,dict) else {}
-                  tr=(v.get("trigger") or {}) if isinstance(v,dict) else {}
-                  report["historical_builds"].append({"build":build,"http":status,"commit_match":meta.get("commit_hash")==sha,"worker_tag_match":valid_tag(tag) and tr.get("external_script_id")==tag})
               require(valid_tag(tag),"EXACT_WORKER_IDENTITY_NOT_CONFIRMED")
               report["identity_verified"]=True
               path="/builds/workers/"+tag
@@ -78,8 +75,9 @@ jobs:
               c,dep=api("/workers/scripts/doobtube/deployments")
               report["deployment_before_http"]=c
               signature=deployment_signature(dep)
-              if not all(report["before"].values()):
-                  patch={"production_settings":desired,"git_repository":{"branch":"main"},"previews_enabled":False}
+              require(all(v for k,v in report["before"].items() if k!="node_version"),"PREVIOUSLY_VERIFIED_BUILD_SETTINGS_CHANGED")
+              if not report["before"]["node_version"]:
+                  patch={"production_settings":{"environment_variables":desired["environment_variables"]}}
                   report["patch_attempted"]=True
                   c,value=api(path,"PATCH",patch)
                   report["patch_http"]=c

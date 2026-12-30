@@ -18,7 +18,7 @@ function setChildren(sel,nodes=[]){const n=$(sel);if(n)n.replaceChildren(...node
 function clearSensitive(){
   stopCapture();pendingLiveCreate=null;liveSessions=[];setChildren('#live-session',[new Option('Select a session','')]);
   clearPlayback('Session changed. Refresh playback to continue.');state.selected=null;
-  state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
+  caseEpoch++;caseSnapshot=null;setChildren('#case-history',[]);state.session=null;state.authorityEpoch++;state.live=null;state.assets=[];state.assetCursor='';
   libraryEpoch++;preferencesEpoch++;subscriptionsEpoch++;subscriptionItems=[];setChildren('#subscription-list',[]);setChildren('#subscription-notices',[]);savedPreferences={};applyPreferences({});
   resetAuthorityState();setChildren('#library-grid',[]);show('#retry-upload',false);
   if($('#upload-file'))$('#upload-file').value='';
@@ -60,6 +60,7 @@ function route(){
   if(r.name==='creator')renderCreator(r.param);
   if(r.name==='library')loadLibrary();
   if(r.name==='status')renderStatus();
+  if(r.name==='moderation'&&/^dt-[0-9a-f]{64}$/.test(r.param))$('#case-target').value=r.param;
   if(r.name==='subscriptions'){void loadPreferences();void loadSubscriptions();}
   if(r.name==='live'){void refreshPublicLive();scheduleLivePoll();if(state.session?.walletVerified)void refreshLive();}
   else{stopCapture();clearLiveViewer();clearTimeout(livePoll);}
@@ -476,17 +477,37 @@ async function savePreferences(event){
   applyPreferences(v.preferences);status('#preferences-state','Preferences saved.','success');
  }catch(e){if(ticket===preferencesEpoch)status('#preferences-state',e.message||String(e),'error');}
 }
+let caseEpoch=0,caseSnapshot=null;
+function caseTarget(){const id=$('#case-target').value.trim();if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Enter the exact publication ID.');return id;}
+function renderCases(data,id){
+ if(data.asset_id!==id||!Array.isArray(data.events)||!Number.isSafeInteger(data.revision)||typeof data.restricted!=='boolean')throw Error('Case response unavailable');
+ caseSnapshot=data;
+ setChildren('#case-history',data.events.map(e=>{const d=document.createElement('div');d.className='card';const title=document.createElement('strong'),detail=document.createElement('small');title.textContent=e.action+' · '+e.case_id;detail.textContent=(e.category||'')+' '+(e.reason||'')+' · '+e.created_at;d.append(title,detail);return d;}));
+ status('#moderation-state',(data.restricted?'Restricted · ':'')+data.events.length+' case event(s), revision '+data.revision+'.','success');
+}
+async function refreshCases(){
+ const ticket=++caseEpoch,epoch=state.authorityEpoch;caseSnapshot=null;setChildren('#case-history',[]);
+ try{requireWallet('moderation');const id=caseTarget();const out=await state.media.cases(id);if(ticket===caseEpoch&&epoch===state.authorityEpoch&&caseTarget()===id&&parseRoute(location.hash).name==='moderation')renderCases(out,id);}
+ catch(e){if(ticket===caseEpoch&&epoch===state.authorityEpoch)status('#moderation-state',e.message||String(e),'error');}
+}
 async function report(event){
-  event.preventDefault();
-  try{const w=requireWallet('moderation'),f=new FormData(event.currentTarget);if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'report-'+crypto.randomUUID(),reporter_ref:w.account,target_kind:'MediaAsset',target_id:String(f.get('targetId')).trim(),reason:String(f.get('reason')).trim(),evidence_ref:String(f.get('evidenceRef')).trim()};await state.media.report(payload,idempotencyKey('report'));status('#moderation-state','Report submitted. The report itself does not hide/delete/transfer media.','success');}
-  catch(e){status('#moderation-state',e.message||String(e),'error');}
+ event.preventDefault();const ticket=++caseEpoch,epoch=state.authorityEpoch;
+ try{requireWallet('moderation');const id=caseTarget(),f=new FormData(event.currentTarget);
+ const payload={id:'report-'+crypto.randomUUID(),action:'REPORT',expected_revision:0,category:String(f.get('category')),reason:String(f.get('reason')).trim(),evidence_sha256:String(f.get('evidenceRef')).trim(),right_id:String(f.get('rightId')).trim()};
+ const out=await state.media.caseCommand(id,payload,idempotencyKey('case-report'));
+ if(ticket===caseEpoch&&epoch===state.authorityEpoch&&caseTarget()===id){renderCases(out,id);status('#moderation-state','Report recorded. No automatic restriction or transfer. Case '+payload.id,'success');}}
+ catch(e){if(ticket===caseEpoch&&epoch===state.authorityEpoch)status('#moderation-state',e.message||String(e),'error');}
 }
 async function appeal(event){
-  event.preventDefault();
-  try{const w=requireWallet('moderation'),f=new FormData(event.currentTarget),decision=String(f.get('decisionId')).trim();if(!state.media)throw Error('Media moderation service unavailable.');const payload={id:'appeal-'+crypto.randomUUID(),appellant_ref:w.account,reason:String(f.get('reason')).trim()};await state.media.appeal(decision,payload,idempotencyKey('appeal'));status('#moderation-state','Appeal submitted without rewriting prior decision history.','success');}
-  catch(e){status('#moderation-state',e.message||String(e),'error');}
+ event.preventDefault();const ticket=++caseEpoch,epoch=state.authorityEpoch;
+ try{requireWallet('moderation');const id=caseTarget(),f=new FormData(event.currentTarget);
+ if(!caseSnapshot||caseSnapshot.asset_id!==id)throw Error('Check current case status before appealing.');
+ const payload={id:'appeal-'+crypto.randomUUID(),action:'APPEAL',case_id:String(f.get('decisionId')).trim(),expected_revision:caseSnapshot.revision,reason:String(f.get('reason')).trim()};
+ const out=await state.media.caseCommand(id,payload,idempotencyKey('case-appeal'));if(ticket===caseEpoch&&epoch===state.authorityEpoch&&caseTarget()===id)renderCases(out,id);}
+ catch(e){if(ticket===caseEpoch&&epoch===state.authorityEpoch)status('#moderation-state',e.message||String(e),'error');}
 }
-
+$('#case-refresh').addEventListener('click',refreshCases);
+$('#case-target').addEventListener('input',()=>{caseEpoch++;caseSnapshot=null;setChildren('#case-history',[]);});
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
 $('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault();try{requireWallet();const v=await state.auth.profile($('#identity-profile-id').value.trim().toLowerCase());text('#identity-profile-state','Verified active profile '+v.profileId+' (display only).');}catch{ text('#identity-profile-state','Identity presentation unavailable; wallet-only viewing remains available.');}});

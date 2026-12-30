@@ -191,7 +191,9 @@ var dt11Broadcast=regexp.MustCompile("^/native/media/v1/broadcasts(/[0-9a-f]{8}-
 var dt11BroadcastMutation=regexp.MustCompile("^/native/media/v1/broadcasts/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/(grant|clip|stop)$")
 var dt12Subscription=regexp.MustCompile("^/native/media/v1/creator-subscriptions/dt-sub-[0-9a-f]{64}$")
 var dt12Notices=regexp.MustCompile("^/native/media/v1/creator-subscriptions/dt-sub-[0-9a-f]{64}/notices$")
+var dt13CaseRoute=regexp.MustCompile("^/native/media/v1/moderation/cases/dt-[0-9a-f]{64}$")
 func mediaRoute(method,path string)bool{
+ if (method=="GET"||method=="POST")&&dt13CaseRoute.MatchString(path){return true}
  if (method=="GET"||method=="POST")&&path=="/native/media/v1/creator-subscriptions"||method=="DELETE"&&dt12Subscription.MatchString(path)||method=="GET"&&dt12Notices.MatchString(path){return true}
  if method=="GET"&&path=="/native/media/v1/library"{return true}
  if method=="GET"&&dt11Broadcast.MatchString(path)||method=="POST"&&(path=="/native/media/v1/broadcasts"||dt11BroadcastMutation.MatchString(path)){return true}

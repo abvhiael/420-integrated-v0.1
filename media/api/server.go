@@ -158,7 +158,8 @@ func (s *Server) handleListAssets(w http.ResponseWriter, r *http.Request) {
 		s.backendError(w, err)
 		return
 	}
-	s.write(w, http.StatusOK, normalizeAssetPage(page))
+	items:=[]Asset{};for _,item:=range page.Items{if s.scopedProjectionAllowed(r.Context(),item.ID){items=append(items,item)}};page.Items=items
+ s.write(w, http.StatusOK, normalizeAssetPage(page))
 }
 
 func (s *Server) handleGetAsset(w http.ResponseWriter, r *http.Request) {
@@ -167,7 +168,8 @@ func (s *Server) handleGetAsset(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, http.StatusBadRequest, CodeInvalidRequest, "asset id is required")
 		return
 	}
-	item, err := s.Backend.GetAsset(r.Context(), id)
+	if !s.scopedProjectionAllowed(r.Context(),id){s.fail(w,404,CodeNotFound,"asset unavailable");return}
+ item, err := s.Backend.GetAsset(r.Context(), id)
 	if err != nil {
 		s.backendError(w, err)
 		return
@@ -270,9 +272,7 @@ func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
 		s.backendError(w, err)
 		return
 	}
-	for i := range page.Items {
-		page.Items[i].Provenance = normalizeProvenance(page.Items[i].Provenance)
-	}
+	filtered:=[]SearchItem{};for _,item:=range page.Items{if !s.scopedProjectionAllowed(r.Context(),item.ID)||strings.HasPrefix(item.CanonicalURL,"/media/")&&!s.scopedProjectionAllowed(r.Context(),strings.TrimPrefix(item.CanonicalURL,"/media/")){continue};item.Provenance=normalizeProvenance(item.Provenance);filtered=append(filtered,item)};page.Items=filtered
 	s.write(w, http.StatusOK, page)
 }
 
@@ -606,4 +606,11 @@ func validateLivestreamEndpoint(protocol, endpoint string) error {
 	default:
 		return mediasecurity.ErrInvalidEndpoint
 	}
+}
+
+// Never return stale scoped entries from the legacy indexer projection.
+func(s *Server) scopedProjectionAllowed(ctx context.Context,id string)bool{
+ if !publicationID.MatchString(id){return true}
+ if s.videoPublications==nil||s.Security==nil{return false}
+ v,e:=s.videoPublications.View(ctx,id);return e==nil&&v.ID==id&&v.Status=="PUBLISHED"&&v.Visibility=="PUBLIC"
 }

@@ -219,6 +219,19 @@ class MediaClient:
             raise NativeError("SIGNING_INTENT_EXPIRED",502) from None
         return value
 
+    def publication_cases(self,method,asset_id,session,key=None,payload=None):
+        if not session or not isinstance(asset_id,str) or not re.fullmatch(r"dt-[0-9a-f]{64}",asset_id) or method not in ("GET","POST"):
+            raise NativeError("INVALID_CASE_REQUEST",400)
+        if method=="POST" and (not key or not isinstance(payload,dict) or payload.get("action") not in ("REPORT","APPEAL")):
+            raise NativeError("INVALID_CASE_REQUEST",400)
+        data=self._call(method,"/v1/moderation/cases/"+asset_id,payload=payload,session=session,key=key)
+        if data.get("asset_id")!=asset_id or type(data.get("revision")) is not int or not 0<=data["revision"]<=64 or type(data.get("restricted")) is not bool or not isinstance(data.get("events"),list) or len(data["events"])>64:
+            raise NativeError("CASE_RESPONSE_SCOPE",502)
+        for event in data["events"]:
+            if not isinstance(event,dict) or any(k in event for k in ("actor","digest","previous")) or not isinstance(event.get("id"),str) or not isinstance(event.get("case_id"),str):
+                raise NativeError("CASE_RESPONSE_SCOPE",502)
+        return data
+
     def report(self,payload,session,key):
         return self._call("POST","/v1/moderation/reports",payload=payload,session=session,key=key)
 
@@ -392,7 +405,7 @@ class NativeRuntime:
             "ecosystem_search":deps["420Registry"] and deps["420Search"],
             "identity_profile":False,
             "upload":bool(media_ready and self.gateway_configured and features.get("media.scoped_upload_v1") is True),"livestream":bool(media_ready and self.gateway_configured and features.get("media.browser_broadcast_v1") is True),"subscriptions":bool(media_ready and self.gateway_configured and deps["420Notifications"] and features.get("media.channel_publications_v1") is True),
-            "moderation":False,"preferences":self.gateway_configured,
+            "moderation":bool(media_ready and self.gateway_configured and features.get("media.publication_cases_v1") is True),"preferences":self.gateway_configured,
         }
         return {"dependencies":deps,"discovered":discovered,"workflows":workflows,
                 "media_features":{k:v for k,v in features.items() if isinstance(k,str) and type(v) is bool},

@@ -6,6 +6,8 @@ import (
  "errors"
  "strings"
  "time"
+
+ medianode "github.com/420integrated/420-integrated/media/node"
 )
 
 var ErrComputeBinding = errors.New("420media: canonical Compute binding unavailable or mismatched")
@@ -113,4 +115,24 @@ func(f *ComputeFunding) Observe(ctx context.Context,mediaJob [32]byte)(ObservedC
  status,err:=wordUint64(terms[128:]);if err!=nil||status!=uint64(j.Status){return ObservedComputeBinding{},ErrComputeBinding}
  if err=f.check(ctx);err!=nil{return ObservedComputeBinding{},err}
  return result,nil
+}
+
+// VerifyBoundJob is the worker-side authorization gate. The job supplied by
+// the worker is checked against canonical Media and Compute adapter evidence
+// immediately before processing or a result-side effect.
+func (f *ComputeFunding) VerifyBoundJob(ctx context.Context, job medianode.Job) error {
+ observed, err := f.Observe(ctx, job.ID)
+ if err != nil { return err }
+ current, _, err := f.job(ctx, job.ID)
+ if err != nil { return err }
+ normalized, err := normalize(current)
+ if err != nil { return err }
+ if normalized.ID != job.ID || normalized.OperatorID != job.OperatorID ||
+  normalized.InputRef != job.InputRef || normalized.CapabilityID != job.CapabilityID ||
+  normalized.Status != job.Status || !strings.EqualFold(normalized.Requester,job.Requester) ||
+  normalized.MaxSpend != job.MaxSpend || normalized.FundedAmount != job.FundedAmount ||
+  !normalized.Deadline.Equal(job.Deadline) || observed.FundedCeiling != job.FundedAmount {
+  return ErrComputeBinding
+ }
+ return ctx.Err()
 }

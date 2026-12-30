@@ -19,7 +19,8 @@ import (
  "github.com/420integrated/420-integrated/media/security"
 )
 
-type dt09FixtureChain struct{ job medianode.Job; submitted [32]byte }
+type dt09FixtureChain struct{ job medianode.Job; submitted [32]byte; denyFunding bool }
+func(c *dt09FixtureChain) VerifyBoundJob(_ context.Context,j medianode.Job)error{if c.denyFunding||j.ID!=c.job.ID||j.FundedAmount!=c.job.FundedAmount{return ErrAccessDenied};return nil}
 func(c *dt09FixtureChain) PendingJobs(context.Context)([]medianode.Job,error){return nil,nil}
 func(c *dt09FixtureChain) AcceptJob(context.Context,[32]byte)error{return errors.New("unexpected accept")}
 func(c *dt09FixtureChain) RefreshJob(_ context.Context,id [32]byte)(medianode.Job,error){if id!=c.job.ID{return medianode.Job{},ErrAccessDenied};return c.job,nil}
@@ -36,17 +37,20 @@ func qualifyDT09CanonicalDerivatives(t *testing.T,u *ScopedVideoUploads,sourceID
  root:=t.TempDir();if err:=os.Chmod(root,0700);err!=nil{t.Fatal(err)}
  cfg:=mediaprocessor.IsolatedConfig{Root:root,Image:image,User:strconv.Itoa(os.Getuid())+":"+strconv.Itoa(os.Getgid()),CPUs:1,Pids:64,MemoryBytes:512<<20,TempBytes:16<<20,MaxInputBytes:16<<20,MaxOutputBytes:16<<20,MaxMediaSeconds:30}
  chain:=&dt09FixtureChain{job:medianode.Job{ID:dt08word(9011),InputRef:word(sourceID),Requester:source.wallet,OperatorID:dt08word(9012),Status:medianode.JobRunning,MaxSpend:100,FundedAmount:100,Deadline:time.Now().Add(5*time.Minute)}}
- rt,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{});if err!=nil{t.Fatal(err)}
+ rt,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{},chain);if err!=nil{t.Fatal(err)}
  ctx,cancel:=context.WithTimeout(context.Background(),2*time.Minute);defer cancel()
  chain.job.FundedAmount=0
  if _,err=rt.Generate(ctx,chain.job.ID);err==nil{t.Fatal("unfunded source admitted")}
  chain.job.FundedAmount=100
+ chain.denyFunding=true
+ if _,err=rt.Generate(ctx,chain.job.ID);err==nil{t.Fatal("unverified Compute binding admitted")}
+ chain.denyFunding=false
  chain.job.Requester=dt08wallet(dt08word(9999))
  if _,err=rt.Generate(ctx,chain.job.ID);err==nil{t.Fatal("foreign source admitted")}
  chain.job.Requester=source.wallet
  set,err:=rt.Generate(ctx,chain.job.ID);if err!=nil{t.Fatal(err)}
  if len(set.Items)!=3||set.SourceSHA256!=source.admission.Digest||chain.submitted!=([32]byte{}){t.Fatal("invalid staging receipt")}
- restored,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{});if err!=nil{t.Fatal(err)}
+ restored,err:=NewCanonicalDerivativeRuntime(u,chain,chain.job.OperatorID,cfg,dt09CleanScanner{},chain);if err!=nil{t.Fatal(err)}
  replay,err:=restored.Generate(ctx,chain.job.ID);if err!=nil||replay.EvidenceSHA256!=set.EvidenceSHA256{t.Fatal("restart receipt mismatch",err)}
  var plans []DerivativePlacement
  for i,item:=range set.Items{

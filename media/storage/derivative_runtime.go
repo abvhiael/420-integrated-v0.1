@@ -25,9 +25,14 @@ import (
 // browser API. It reads the current Media job and the existing canonical
 // upload/placement and Rights authority. It never signs as a requester,
 // creates reservations, publishes an asset, or asserts Compute settlement.
+type ComputeBindingVerifier interface {
+ VerifyBoundJob(context.Context,medianode.Job)error
+}
+
 type CanonicalDerivativeRuntime struct {
  uploads *ScopedVideoUploads
  chain medianode.ChainAdapter
+ funding ComputeBindingVerifier
  operator [32]byte
  codec *mediaprocessor.IsolatedExecutor
  root string
@@ -47,8 +52,8 @@ type derivativeJournal struct {
  Placements []DerivativePlacement
 }
 
-func NewCanonicalDerivativeRuntime(u *ScopedVideoUploads,chain medianode.ChainAdapter,operator [32]byte,cfg mediaprocessor.IsolatedConfig,scanner security.Scanner)(*CanonicalDerivativeRuntime,error){
- if u==nil||chain==nil||operator==([32]byte{})||u.Guard.Rights==nil{return nil,ErrAccessDenied}
+func NewCanonicalDerivativeRuntime(u *ScopedVideoUploads,chain medianode.ChainAdapter,operator [32]byte,cfg mediaprocessor.IsolatedConfig,scanner security.Scanner,funding ComputeBindingVerifier)(*CanonicalDerivativeRuntime,error){
+ if u==nil||chain==nil||operator==([32]byte{})||u.Guard.Rights==nil||funding==nil{return nil,ErrAccessDenied}
  codec,err:=mediaprocessor.NewIsolatedExecutor(cfg,scanner)
  if err!=nil{return nil,err}
  // Keep upload records separate from codec staging and journals.
@@ -56,7 +61,7 @@ func NewCanonicalDerivativeRuntime(u *ScopedVideoUploads,chain medianode.ChainAd
  if err!=nil||rel=="."||rel!=".."&&!strings.HasPrefix(rel,".."+string(os.PathSeparator)){return nil,ErrAccessDenied}
  reverse,err:=filepath.Rel(cfg.Root,u.Root)
  if err!=nil||reverse=="."||reverse!=".."&&!strings.HasPrefix(reverse,".."+string(os.PathSeparator)){return nil,ErrAccessDenied}
- return &CanonicalDerivativeRuntime{uploads:u,chain:chain,operator:operator,codec:codec,root:filepath.Clean(cfg.Root)},nil
+ return &CanonicalDerivativeRuntime{uploads:u,chain:chain,funding:funding,operator:operator,codec:codec,root:filepath.Clean(cfg.Root)},nil
 }
 
 func (r *CanonicalDerivativeRuntime) job(ctx context.Context,id [32]byte)(medianode.Job,error){
@@ -65,6 +70,7 @@ func (r *CanonicalDerivativeRuntime) job(ctx context.Context,id [32]byte)(median
  if err!=nil{return j,err}
  if j.ID!=id||j.OperatorID!=r.operator||j.Status!=medianode.JobRunning||j.FundedAmount==0||j.FundedAmount>j.MaxSpend||j.InputRef==([32]byte{})||!scopedWallet.MatchString(strings.ToLower(j.Requester))||j.Deadline.IsZero()||!time.Now().Before(j.Deadline){return j,ErrAccessDenied}
  if err=r.uploads.Provider.Reader.Backend.VerifyMediaChain(ctx,r.uploads.ChainID);err!=nil{return j,err}
+ if err=r.funding.VerifyBoundJob(ctx,j);err!=nil{return j,err}
  return j,nil
 }
 

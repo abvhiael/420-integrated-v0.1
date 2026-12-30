@@ -1,0 +1,17 @@
+{
+  "milestone": "FF-03",
+  "source": "42ee591b597882fb0f191f03f95468f363e2c11f",
+  "runId": 52832501507,
+  "jobId": 163545491945,
+  "workflowConclusion": "failure",
+  "qualificationStep": "success",
+  "originalArchiveStep": "failure: git add outside sparse checkout",
+  "artifactId": 18273488317,
+  "artifactName": "ff03-failure-diagnostics",
+  "artifactBytes": 2573,
+  "artifactSha256": "4287f478524f3f7b8cc9bdef948bb738adc49fbf3459de19f0348cfc6cccb82e",
+  "archiveGitBlob": "0ae2946953f9662da876b493cb200384a04956ca",
+  "verifiedInternalChecksums": 4,
+  "extractedGitBlobMatches": 5,
+  "recovery": "Downloaded original artifact, independently verified ZIP and internal SHA256SUMS, staged exact archive and byte-identical evidence files through Git object API; no test rerun."
+}

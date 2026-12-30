@@ -23,6 +23,8 @@ services:
       DOOBTUBE_OPERATOR_KEY: ${DOOBTUBE_OPERATOR_KEY:?independent operator key required}
     stop_grace_period: 35s
     pids_limit: 160
+    mem_limit: 512m
+    cpus: 2.0
     healthcheck:
       test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8420/v1/health', timeout=2).close()"]
       interval: 30s

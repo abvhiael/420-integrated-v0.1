@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "milestone": "FF-01",
+  "qualifiedSource": "2b679b82329deb339cff845932b5825bd63772d2",
+  "sourceBlobs": {
+    "profile.json": "a9c95a80b0ba325e12a26c20625d924a2550ee51",
+    "fixtures.json": "deaed0dc91dc36b3b89e7a0279f17d182eff94da",
+    "qualification.json": "78696c49dfaf474bda0f87bc3326191b7b0d4a13"
+  },
+  "qualification": {
+    "specificationAssertions": 62,
+    "initialPass": 62,
+    "independentReadbackPass": 62
+  },
+  "supplementary": {
+    "status": "passed",
+    "method": "Specification simulation performed in preceding execution session against exact committed profile; historical result retained, not rerun.",
+    "matrix": {
+      "seatCounts": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "trumpSuits": [
+        "C",
+        "D",
+        "H",
+        "S"
+      ],
+      "dealPackets": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ruleOptions": [
+        {
+          "renege": true,
+          "voluntaryTrump": true
+        },
+        {
+          "renege": false,
+          "voluntaryTrump": false
+        }
+      ]
+    },
+    "hands": 112,
+    "tricks": 560,
+    "cardPlays": 3040,
+    "exchanges": 50,
+    "cardConservationFailures": 0,
+    "scoringInconsistencies": 0,
+    "deadlocks": 0,
+    "limitations": "Not production engine qualification; does not replace FF-03 or FF-04 or browser/Go parity. Counts preserved from actual preceding execution."
+  },
+  "ci": {
+    "workflowRun": 52804692236,
+    "pr": 1923,
+    "qualifiedHead": "2b679b82329deb339cff845932b5825bd63772d2",
+    "statusAtArchivalPreparation": "in_progress",
+    "manualDispatches": 0,
+    "reruns": 0
+  }
+}

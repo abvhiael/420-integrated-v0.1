@@ -1,0 +1,66 @@
+{
+  "receipts": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false
+    }
+  ],
+  "access": {
+    "engine": "firefox",
+    "layouts": [
+      {
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 820,
+        "height": 1180
+      },
+      {
+        "width": 1180,
+        "height": 820
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "fullscreen": "entry-exit-restoration",
+    "reducedMotion": true,
+    "keyboardFocusAndTouch": true,
+    "completedMoves": 28
+  },
+  "privateIsolation": true,
+  "identicalRetry": true,
+  "deadlineContinuity": true,
+  "avatars": 25,
+  "backs": 6,
+  "felt": 4,
+  "abandonment": false,
+  "chat": true
+}

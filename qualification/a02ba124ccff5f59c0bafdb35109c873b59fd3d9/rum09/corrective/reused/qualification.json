@@ -1,0 +1,15 @@
+{
+  "source": "bb3260efeaafd1c5209d318bff9e1495078fdab3",
+  "run": 52652271764,
+  "artifact": 18200571853,
+  "reused": [
+    "14 model tests",
+    "Chromium complete local",
+    "Firefox complete local"
+  ],
+  "changed": [
+    "worker loader and generated worker",
+    "local browser test harness",
+    "restored Go fixture timeout"
+  ]
+}

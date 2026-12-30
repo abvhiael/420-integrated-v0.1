@@ -1,0 +1,10 @@
+=== RUN   TestRUM08AuthenticatedBrowser
+    rum08_browser_integration_test.go:33: RUM09 authenticated progress webkit 10 15 active
+        RUM09 authenticated progress webkit 20 25 active
+        RUM09 authenticated progress webkit 30 35 active
+        RUM09 authenticated progress webkit 40 45 active
+        RUM09 authenticated progress webkit 50 55 active
+        RUM08 AUTHENTICATED BROWSER RESPONSIVE AND RECOVERY PASS {"engine":"webkit","layouts":[{"width":1280,"height":800},{"width":1920,"height":1080},{"width":820,"height":1180},{"width":1180,"height":820},{"width":390,"height":844},{"width":844,"height":390}],"fullscreen":"entry-exit-restoration","reducedMotion":true,"keyboardFocusAndTouch":true,"completedMoves":55}
+--- PASS: TestRUM08AuthenticatedBrowser (37.68s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	38.730s

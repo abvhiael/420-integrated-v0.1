@@ -43775,56 +43775,1090 @@
       "stageId": "germination",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "7a117816506693e0dcb46441fe037ef88a146ced",
+      "sha256": "e7ea7ab983629792052e2fc10e4fe74910c77fd86a990cb97c9e31582640cc60",
+      "width": 313,
+      "height": 463,
+      "byteLength": 198771,
+      "alphaBounds": [
+        12,
+        12,
+        301,
+        451
+      ],
+      "scalePerBuddyHeight": 0.0025423784,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            172,
+            65
+          ],
+          [
+            216,
+            56
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            131,
+            162
+          ],
+          [
+            160,
+            264
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 44.911,
+          "neutralTorso": 119.57,
+          "poseTorso": 106.042
+        },
+        "ratios": [
+          1.38015,
+          1.12757
+        ],
+        "secondaryDeviation": 0.18301,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            179,
+            450
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              131,
+              162
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              98,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              260,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              69,
+              218
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              275,
+              69
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "909dd2a50e3aa7e58f2b3e88cbdd3fc69e426430",
+      "sha256": "7c6b64a3bddda042f1378d8d8604b6b2e15643b640fefd772ab19ad66b504a3d",
+      "width": 314,
+      "height": 452,
+      "byteLength": 174324,
+      "alphaBounds": [
+        12,
+        12,
+        302,
+        440
+      ],
+      "scalePerBuddyHeight": 0.001918802,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            236,
+            113
+          ],
+          [
+            261,
+            167
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            148,
+            136
+          ],
+          [
+            129,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 59.506,
+          "neutralTorso": 119.57,
+          "poseTorso": 132.371
+        },
+        "ratios": [
+          1.04164,
+          0.9033
+        ],
+        "secondaryDeviation": 0.13281,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            174,
+            440
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              174,
+              440
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              174,
+              440
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              148,
+              136
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              129,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125,
+              440
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              223,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              160,
+              298
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              207,
+              298
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "cb7a4e408409850fbc33770f2d17c254ab0efc0f",
+      "sha256": "6e0147b649c95710baa034d2f3a797374aa102101ef136470bd68183137e32e5",
+      "width": 355,
+      "height": 462,
+      "byteLength": 195120,
+      "alphaBounds": [
+        12,
+        12,
+        343,
+        450
+      ],
+      "scalePerBuddyHeight": 0.001900376,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            213,
+            83
+          ],
+          [
+            270,
+            102
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            135,
+            143
+          ],
+          [
+            149,
+            268
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 60.083,
+          "neutralTorso": 119.57,
+          "poseTorso": 125.782
+        },
+        "ratios": [
+          1.03163,
+          0.95062
+        ],
+        "secondaryDeviation": 0.07853,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            183.5,
+            450
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              183.5,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              183.5,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              135,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              149,
+              268
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              117,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              250,
+              444
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              224,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              320,
+              226
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "c301fd251da6c370a4f136c76042da3827514502",
+      "sha256": "f4184feda84f3bce175c931194e1cda46b45c1ed017407857a88fcc87baa87df",
+      "width": 460,
+      "height": 378,
+      "byteLength": 228334,
+      "alphaBounds": [
+        12,
+        12,
+        448,
+        366
+      ],
+      "scalePerBuddyHeight": 0.0020760148,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            207,
+            72
+          ],
+          [
+            262,
+            72
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            152,
+            166
+          ],
+          [
+            216,
+            284
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 55,
+          "neutralTorso": 119.57,
+          "poseTorso": 134.239
+        },
+        "ratios": [
+          1.12698,
+          0.89073
+        ],
+        "secondaryDeviation": 0.20963,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            250,
+            357
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              250,
+              357
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              250,
+              357
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              152,
+              166
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              216,
+              284
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              379,
+              366
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              83,
+              333
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              345,
+              234
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "a5242ba79b0d4657335bd214c3a1c1bbe400ce23",
+      "sha256": "29193d8bab3443e584353ec168d4b6515e7baa335c9ae93da07a23cd0c8f1188",
+      "width": 324,
+      "height": 466,
+      "byteLength": 211487,
+      "alphaBounds": [
+        12,
+        12,
+        312,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0017566279,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            159,
+            75
+          ],
+          [
+            224,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            100,
+            144
+          ],
+          [
+            168,
+            261
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 65,
+          "neutralTorso": 119.57,
+          "poseTorso": 135.326
+        },
+        "ratios": [
+          0.9536,
+          0.88357
+        ],
+        "secondaryDeviation": 0.07343,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            171.3,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              171.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              171.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              100,
+              144
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              168,
+              261
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              101,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              241.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              52,
+              177
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              282,
+              158
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "f49d5081fcdad6f1af2f01bad506bbd1b830470c",
+      "sha256": "da1907785f7bd60ca57aad4c5b0e60721339b95d25a35f80d0faf6e8573c7333",
+      "width": 267,
+      "height": 463,
+      "byteLength": 173012,
+      "alphaBounds": [
+        12,
+        12,
+        255,
+        451
+      ],
+      "scalePerBuddyHeight": 0.0020131104,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            150,
+            65
+          ],
+          [
+            206,
+            74
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            107,
+            167
+          ],
+          [
+            134,
+            259
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 56.719,
+          "neutralTorso": 119.57,
+          "poseTorso": 95.88
+        },
+        "ratios": [
+          1.09283,
+          1.24708
+        ],
+        "secondaryDeviation": 0.14114,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            169.5,
+            451
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              169.5,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              169.5,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              107,
+              167
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              259
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              116,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              223,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              184,
+              125
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "germination",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/germination",
+      "gitBlob": "8e78e4cfe53131fd7d3587e751b8f61e438f9210",
+      "sha256": "04c3413aa2495b9d8ca7a1801aa42d6ec5868b15a9b4596b3e93a215455967fb",
+      "width": 413,
+      "height": 464,
+      "byteLength": 205766,
+      "alphaBounds": [
+        12,
+        12,
+        401,
+        452
+      ],
+      "scalePerBuddyHeight": 0.0025273863,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            246,
+            192
+          ],
+          [
+            305,
+            211
+          ]
+        ],
+        "poseFace": [
+          [
+            190,
+            60
+          ],
+          [
+            235,
+            56
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            171,
+            267
+          ],
+          [
+            230,
+            371
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            136,
+            153
+          ],
+          [
+            182,
+            264
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 61.984,
+          "poseFace": 45.177,
+          "neutralTorso": 119.57,
+          "poseTorso": 120.154
+        },
+        "ratios": [
+          1.37201,
+          0.99514
+        ],
+        "secondaryDeviation": 0.27468,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            203.5,
+            452
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              203.5,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203.5,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              153
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              182,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              130.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              276.5,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              41,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              376,
+              148
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
@@ -43842,56 +44876,1090 @@
       "stageId": "taking-root",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "8494e55baa487e031028fb34b805f2b17e865ec0",
+      "sha256": "a6e44255a0a092b8d57548cad52a16fb0675a7e2775bf999305d63ccd6df3c18",
+      "width": 313,
+      "height": 466,
+      "byteLength": 222255,
+      "alphaBounds": [
+        12,
+        12,
+        301,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0022649392,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            169,
+            65
+          ],
+          [
+            222,
+            56
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            125,
+            158
+          ],
+          [
+            153,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 53.759,
+          "neutralTorso": 124.342,
+          "poseTorso": 111.571
+        },
+        "ratios": [
+          1.22954,
+          1.11447
+        ],
+        "secondaryDeviation": 0.09359,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            179,
+            451
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              125,
+              158
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              153,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              103,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              255,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              53,
+              219
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              275,
+              56
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "89d6443c0b8e487d9f6433152d8e5e62b7731a95",
+      "sha256": "c5eb986f247dc8a75c180459a4e0a4d2897d885437e9b64f5f02e49f438bf34a",
+      "width": 320,
+      "height": 458,
+      "byteLength": 189107,
+      "alphaBounds": [
+        12,
+        12,
+        308,
+        446
+      ],
+      "scalePerBuddyHeight": 0.0022973629,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            234,
+            124
+          ],
+          [
+            262,
+            169
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            141,
+            142
+          ],
+          [
+            134,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 53,
+          "neutralTorso": 124.342,
+          "poseTorso": 124.197
+        },
+        "ratios": [
+          1.24714,
+          1.00117
+        ],
+        "secondaryDeviation": 0.19723,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            174.8,
+            443
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              174.8,
+              443
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              174.8,
+              443
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              142
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              124,
+              443
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              225.5,
+              438
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              154,
+              302
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              205,
+              302
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "29e72465a4033fa81fcd0ac28edd0763d8cdfae9",
+      "sha256": "f4a9c0cc7982990b975b4302400c7d427bd55e711c934ae75309564d353fe221",
+      "width": 372,
+      "height": 465,
+      "byteLength": 216033,
+      "alphaBounds": [
+        12,
+        12,
+        360,
+        453
+      ],
+      "scalePerBuddyHeight": 0.0018314469,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            219,
+            84
+          ],
+          [
+            283,
+            102
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            141,
+            149
+          ],
+          [
+            160,
+            270
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 66.483,
+          "neutralTorso": 124.342,
+          "poseTorso": 122.483
+        },
+        "ratios": [
+          0.99421,
+          1.01518
+        ],
+        "secondaryDeviation": 0.02109,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            191.5,
+            450
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191.5,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191.5,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              149
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              270
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              121,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              262,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              242,
+              251
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              331,
+              223
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "4155079b76c0aaf7d51263cef2e6fceaaf61c5ee",
+      "sha256": "ee12f6c1a2798460eb6d3ddf9a60d130dba83cf029498bb8adf49da2df0fb501",
+      "width": 480,
+      "height": 392,
+      "byteLength": 239596,
+      "alphaBounds": [
+        12,
+        12,
+        468,
+        380
+      ],
+      "scalePerBuddyHeight": 0.0019288183,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            211,
+            78
+          ],
+          [
+            274,
+            82
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            154,
+            172
+          ],
+          [
+            226,
+            298
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 63.127,
+          "neutralTorso": 124.342,
+          "poseTorso": 145.121
+        },
+        "ratios": [
+          1.04707,
+          0.85682
+        ],
+        "secondaryDeviation": 0.1817,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            258,
+            368
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              258,
+              368
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              258,
+              368
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              172
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              226,
+              298
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              427,
+              368
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              86,
+              341
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              360,
+              239
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "b66bde971dd3600235280bfb951fdf0cd0a74bff",
+      "sha256": "12f63a6dd9f892c36af5e8697132910c318c168306ffc4770704c5a4b23f46c8",
+      "width": 333,
+      "height": 470,
+      "byteLength": 227157,
+      "alphaBounds": [
+        12,
+        12,
+        321,
+        458
+      ],
+      "scalePerBuddyHeight": 0.0018173169,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            163,
+            75
+          ],
+          [
+            230,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            110,
+            155
+          ],
+          [
+            170,
+            268
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 67,
+          "neutralTorso": 124.342,
+          "poseTorso": 127.941
+        },
+        "ratios": [
+          0.98654,
+          0.97187
+        ],
+        "secondaryDeviation": 0.01487,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            176.5,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              176.5,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              176.5,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              110,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              170,
+              268
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              102.5,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              250.5,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              50,
+              179
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              286,
+              160
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "400b662f243b8ef900d95313141263fb907a8032",
+      "sha256": "218eb11562601ff54de7778f693bb483e3df97df442390bf261822f998b2f13f",
+      "width": 279,
+      "height": 469,
+      "byteLength": 187768,
+      "alphaBounds": [
+        12,
+        12,
+        267,
+        457
+      ],
+      "scalePerBuddyHeight": 0.0021687644,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            153,
+            66
+          ],
+          [
+            209,
+            70
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            112,
+            169
+          ],
+          [
+            142,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 56.143,
+          "neutralTorso": 124.342,
+          "poseTorso": 102.489
+        },
+        "ratios": [
+          1.17733,
+          1.21323
+        ],
+        "secondaryDeviation": 0.03049,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            175.8,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              175.8,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              175.8,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              112,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              229.5,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              127
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "taking-root",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/taking-root",
+      "gitBlob": "3f558faefba1586dba4703e2480747fbbd17d5d6",
+      "sha256": "12932d933451dda36dd25c82b058252e235c03911cb7b227b029ec037158d522",
+      "width": 422,
+      "height": 469,
+      "byteLength": 224138,
+      "alphaBounds": [
+        12,
+        12,
+        410,
+        457
+      ],
+      "scalePerBuddyHeight": 0.002351127,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            248,
+            190
+          ],
+          [
+            311,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            198,
+            61
+          ],
+          [
+            249,
+            52
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            164,
+            269
+          ],
+          [
+            229,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            139,
+            155
+          ],
+          [
+            190,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 66.098,
+          "poseFace": 51.788,
+          "neutralTorso": 124.342,
+          "poseTorso": 123.065
+        },
+        "ratios": [
+          1.27633,
+          1.01038
+        ],
+        "secondaryDeviation": 0.20837,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            210.3,
+            454
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210.3,
+              454
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210.3,
+              454
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              138,
+              454
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              282.5,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              42,
+              188
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              388,
+              155
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
@@ -43909,56 +45977,1090 @@
       "stageId": "vegetative-growth",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "09ed8bc01df6ef388299287dfe6ae039e26632e7",
+      "sha256": "dc8d2234b16c530cef4ed3e3516b42a27bda0a7898c4b341295f08f7c6445074",
+      "width": 321,
+      "height": 468,
+      "byteLength": 234843,
+      "alphaBounds": [
+        12,
+        12,
+        309,
+        456
+      ],
+      "scalePerBuddyHeight": 0.0024532136,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            173,
+            66
+          ],
+          [
+            225,
+            61
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            125,
+            154
+          ],
+          [
+            154,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 52.24,
+          "neutralTorso": 121.264,
+          "poseTorso": 116.662
+        },
+        "ratios": [
+          1.33174,
+          1.03945
+        ],
+        "secondaryDeviation": 0.21948,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            181.5,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              181.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              181.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              125,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              100,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              263,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              61,
+              220
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              282,
+              66
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "ed84e97e33a7cb0d04ceb48389c81aa138e443d2",
+      "sha256": "68a3715843d6f4cc555338aa7f66caa67f087b0a1b8c5a66fb7ab5484845e80d",
+      "width": 327,
+      "height": 460,
+      "byteLength": 203327,
+      "alphaBounds": [
+        12,
+        12,
+        315,
+        448
+      ],
+      "scalePerBuddyHeight": 0.0020611339,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            239,
+            115
+          ],
+          [
+            268,
+            170
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            141,
+            143
+          ],
+          [
+            134,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 62.177,
+          "neutralTorso": 121.264,
+          "poseTorso": 124.197
+        },
+        "ratios": [
+          1.1189,
+          0.97638
+        ],
+        "secondaryDeviation": 0.12737,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            175,
+            445
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              175,
+              445
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              175,
+              445
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              445
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              230,
+              438
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              154,
+              308
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              209,
+              304
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "8850b14ce09b86b6b05fc800df2eb5f04e33c32e",
+      "sha256": "be0e3982102d5dc566a83f02acd945a42d6339c1a2d5112ab188cc986e35cfaf",
+      "width": 373,
+      "height": 469,
+      "byteLength": 226993,
+      "alphaBounds": [
+        12,
+        12,
+        361,
+        457
+      ],
+      "scalePerBuddyHeight": 0.0019559452,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            220,
+            80
+          ],
+          [
+            283,
+            98
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            142,
+            150
+          ],
+          [
+            160,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 65.521,
+          "neutralTorso": 121.264,
+          "poseTorso": 118.377
+        },
+        "ratios": [
+          1.0618,
+          1.02439
+        ],
+        "secondaryDeviation": 0.03523,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            183,
+            454
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              183,
+              454
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              183,
+              454
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              150
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              110,
+              454
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              256,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              239,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              336,
+              230
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "5d8360e02fb59608554f35e14bb418b799c11bf5",
+      "sha256": "be253b6e6b62179b82429dd99eff17d63e4024bbc790ccf77d396fef21e5c072",
+      "width": 482,
+      "height": 391,
+      "byteLength": 256262,
+      "alphaBounds": [
+        12,
+        12,
+        470,
+        379
+      ],
+      "scalePerBuddyHeight": 0.001881387,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            212,
+            78
+          ],
+          [
+            280,
+            82
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            154,
+            172
+          ],
+          [
+            227,
+            297
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 68.118,
+          "neutralTorso": 121.264,
+          "poseTorso": 144.755
+        },
+        "ratios": [
+          1.02132,
+          0.83772
+        ],
+        "secondaryDeviation": 0.17977,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            263,
+            369
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              263,
+              369
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              263,
+              369
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              172
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              227,
+              297
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              400.5,
+              373
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              87,
+              340
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              362,
+              239
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "8713b83e456cc3ba5bbf7a72190343094ad4cd85",
+      "sha256": "2f66cb4bdd3adef0ba3cf01620c2949d47395ef7d9385a54d73cd0594a25336f",
+      "width": 337,
+      "height": 468,
+      "byteLength": 240954,
+      "alphaBounds": [
+        12,
+        12,
+        325,
+        456
+      ],
+      "scalePerBuddyHeight": 0.0020024292,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            165,
+            75
+          ],
+          [
+            229,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            104,
+            154
+          ],
+          [
+            172,
+            271
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 64,
+          "neutralTorso": 121.264,
+          "poseTorso": 135.326
+        },
+        "ratios": [
+          1.08703,
+          0.89609
+        ],
+        "secondaryDeviation": 0.17565,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            177.5,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              177.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              177.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              104,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              172,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              101.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              51,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              290,
+              159
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "1a8bfc531ec2146548af4640f9312879605ff178",
+      "sha256": "5bfa83181fbf1dd0b6969587bb8602dff5a363f9740b367f933ca80b40aa9c28",
+      "width": 285,
+      "height": 468,
+      "byteLength": 200875,
+      "alphaBounds": [
+        12,
+        12,
+        273,
+        456
+      ],
+      "scalePerBuddyHeight": 0.0022428258,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            157,
+            66
+          ],
+          [
+            214,
+            70
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            114,
+            164
+          ],
+          [
+            145,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 57.14,
+          "neutralTorso": 121.264,
+          "poseTorso": 107.564
+        },
+        "ratios": [
+          1.21753,
+          1.12737
+        ],
+        "secondaryDeviation": 0.07406,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            178.5,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              178.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              178.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              114,
+              164
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              145,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              235,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              191,
+              126
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "vegetative-growth",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/vegetative-growth",
+      "gitBlob": "a1e0110272acbcc6f5c059187ba6f15db9e2422a",
+      "sha256": "d14894f3635cd47ca25d53e4d7fb995aeb6cab691e4831da511a4c7792fbd00b",
+      "width": 420,
+      "height": 468,
+      "byteLength": 238244,
+      "alphaBounds": [
+        12,
+        12,
+        408,
+        456
+      ],
+      "scalePerBuddyHeight": 0.0025008623,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            187
+          ],
+          [
+            301,
+            209
+          ]
+        ],
+        "poseFace": [
+          [
+            197,
+            56
+          ],
+          [
+            248,
+            51
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            168,
+            272
+          ],
+          [
+            232,
+            375
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            139,
+            154
+          ],
+          [
+            189,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.57,
+          "poseFace": 51.245,
+          "neutralTorso": 121.264,
+          "poseTorso": 123.568
+        },
+        "ratios": [
+          1.35761,
+          0.98136
+        ],
+        "secondaryDeviation": 0.27714,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            207.3,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              207.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              207.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              131.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              283,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              42,
+              187
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              386,
+              150
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
@@ -43976,56 +47078,1090 @@
       "stageId": "flowering",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "be8c7eabcb69fdf61f921677b710650ae67ea41e",
+      "sha256": "db2073a8295beb715f93a4201ba74ad95ca128b0e3960aa9566a2b3de51b5ebb",
+      "width": 324,
+      "height": 466,
+      "byteLength": 235439,
+      "alphaBounds": [
+        12,
+        12,
+        312,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0024473487,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            178,
+            65
+          ],
+          [
+            230,
+            61
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            130,
+            154
+          ],
+          [
+            159,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 52.154,
+          "neutralTorso": 123.175,
+          "poseTorso": 115.694
+        },
+        "ratios": [
+          1.32856,
+          1.06466
+        ],
+        "secondaryDeviation": 0.19863,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            186.8,
+            452
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              186.8,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              186.8,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              130,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              105.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              268,
+              449
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              65,
+              219
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              285,
+              65
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "71ab9f4d584d970c5335cd472965e8487f94f294",
+      "sha256": "d03a9a41ebcbecefee6f3cf4b67e54bd6f184a32b2f3833885ffc33c0855f189",
+      "width": 329,
+      "height": 451,
+      "byteLength": 206825,
+      "alphaBounds": [
+        12,
+        12,
+        317,
+        439
+      ],
+      "scalePerBuddyHeight": 0.0020662179,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            240,
+            113
+          ],
+          [
+            270,
+            167
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            141,
+            140
+          ],
+          [
+            135,
+            262
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 61.774,
+          "neutralTorso": 123.175,
+          "poseTorso": 122.147
+        },
+        "ratios": [
+          1.12166,
+          1.00841
+        ],
+        "secondaryDeviation": 0.10097,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            179.5,
+            437
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179.5,
+              437
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179.5,
+              437
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              140
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              135,
+              262
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              437
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              237,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              158,
+              302
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              211,
+              298
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "cdc426c6e728d1a0a6821fb7850b437677ed0f18",
+      "sha256": "26ea7df0066c4ef2662d0c49af821eaf2e57400f235f2adf45391ec45daf2e6e",
+      "width": 385,
+      "height": 465,
+      "byteLength": 231092,
+      "alphaBounds": [
+        12,
+        12,
+        373,
+        453
+      ],
+      "scalePerBuddyHeight": 0.001858435,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            227,
+            79
+          ],
+          [
+            293,
+            98
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            146,
+            149
+          ],
+          [
+            166,
+            265
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 68.68,
+          "neutralTorso": 123.175,
+          "poseTorso": 117.712
+        },
+        "ratios": [
+          1.00886,
+          1.04641
+        ],
+        "secondaryDeviation": 0.03722,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            197,
+            452
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              197,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              197,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              146,
+              149
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              166,
+              265
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              123.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270.5,
+              449
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              245,
+              246
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              346,
+              228
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "071a4d104ded4a62c3cfc5c9ca4038ffa552410a",
+      "sha256": "ed3543487eaf77d5d27f2267904787cb7ec394d670408050db6b485f98a421af",
+      "width": 488,
+      "height": 388,
+      "byteLength": 261083,
+      "alphaBounds": [
+        12,
+        12,
+        476,
+        376
+      ],
+      "scalePerBuddyHeight": 0.0018752067,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            78
+          ],
+          [
+            283,
+            81
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            156,
+            171
+          ],
+          [
+            229,
+            295
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 68.066,
+          "neutralTorso": 123.175,
+          "poseTorso": 143.892
+        },
+        "ratios": [
+          1.01797,
+          0.85602
+        ],
+        "secondaryDeviation": 0.15909,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            263.5,
+            369
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              263.5,
+              369
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              263.5,
+              369
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              156,
+              171
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              229,
+              295
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              407,
+              371
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              338
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              366,
+              237
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "ee870e1aa8589cd73a69c5a22ee9bf41def12475",
+      "sha256": "d02ae3179bc006e1fd8298df2b98f1fcb111060c5097c737de9020e6a8d31ada",
+      "width": 336,
+      "height": 468,
+      "byteLength": 236058,
+      "alphaBounds": [
+        12,
+        12,
+        324,
+        456
+      ],
+      "scalePerBuddyHeight": 0.0019050462,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            165,
+            75
+          ],
+          [
+            232,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            104,
+            154
+          ],
+          [
+            171,
+            271
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 67,
+          "neutralTorso": 123.175,
+          "poseTorso": 134.826
+        },
+        "ratios": [
+          1.03417,
+          0.91358
+        ],
+        "secondaryDeviation": 0.1166,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            181,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              181,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              181,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              104,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              103,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              259,
+              452
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              50,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              292,
+              159
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "40d8a231562a6585da8c10dcc5821426e2c21556",
+      "sha256": "8ce67131d47fa818566cf657a834fa0f10c70e4af2de2ced1634f5faeeb6483d",
+      "width": 280,
+      "height": 466,
+      "byteLength": 200493,
+      "alphaBounds": [
+        12,
+        12,
+        268,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0022702206,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            154,
+            65
+          ],
+          [
+            210,
+            70
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            112,
+            163
+          ],
+          [
+            143,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 56.223,
+          "neutralTorso": 123.175,
+          "poseTorso": 107.564
+        },
+        "ratios": [
+          1.23241,
+          1.14513
+        ],
+        "secondaryDeviation": 0.07082,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            176.3,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              176.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              176.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              112,
+              163
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              232.5,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              188,
+              126
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "flowering",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/flowering",
+      "gitBlob": "291c70debd67748888861aeca534618fa59f54d6",
+      "sha256": "0e0c5927c99b3b3d9592a76a4dadc376714d8c77293d42dae49599d58f034775",
+      "width": 432,
+      "height": 466,
+      "byteLength": 240858,
+      "alphaBounds": [
+        12,
+        12,
+        420,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0024433098,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            236,
+            190
+          ],
+          [
+            301,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            203,
+            56
+          ],
+          [
+            255,
+            51
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            270
+          ],
+          [
+            233,
+            374
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            143,
+            154
+          ],
+          [
+            194,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 69.289,
+          "poseFace": 52.24,
+          "neutralTorso": 123.175,
+          "poseTorso": 123.065
+        },
+        "ratios": [
+          1.32637,
+          1.00089
+        ],
+        "secondaryDeviation": 0.24539,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            214.8,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              214.8,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              214.8,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              292,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              43,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              149
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
@@ -44043,56 +48179,1090 @@
       "stageId": "ripening",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "0af0cdac03f7628a124a35f1734fd0abb97aefee",
+      "sha256": "43e24ab974f490138937a24e70b7dc636dc8425bd17b40e460b0a51526101d2b",
+      "width": 347,
+      "height": 464,
+      "byteLength": 248965,
+      "alphaBounds": [
+        12,
+        12,
+        335,
+        452
+      ],
+      "scalePerBuddyHeight": 0.0023962463,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            191,
+            65
+          ],
+          [
+            246,
+            60
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            139,
+            153
+          ],
+          [
+            170,
+            264
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 55.227,
+          "neutralTorso": 122.874,
+          "poseTorso": 115.248
+        },
+        "ratios": [
+          1.30082,
+          1.06617
+        ],
+        "secondaryDeviation": 0.18038,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            198.5,
+            451
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              198.5,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198.5,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              153
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              170,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              285,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              69,
+              218
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              302,
+              65
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "13a2c09aea695b1e7ecdbd21fff76603f4c0ddcf",
+      "sha256": "540f312796d33427bb32dfc473b468133652543b9b348ce76436f31dab50d609",
+      "width": 332,
+      "height": 455,
+      "byteLength": 220437,
+      "alphaBounds": [
+        12,
+        12,
+        320,
+        443
+      ],
+      "scalePerBuddyHeight": 0.0021422848,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            242,
+            114
+          ],
+          [
+            272,
+            168
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            143,
+            141
+          ],
+          [
+            136,
+            264
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 61.774,
+          "neutralTorso": 122.874,
+          "poseTorso": 123.199
+        },
+        "ratios": [
+          1.16295,
+          0.99736
+        ],
+        "secondaryDeviation": 0.14239,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            182,
+            442
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              182,
+              442
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              182,
+              442
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              141
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              124,
+              442
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              240,
+              441
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              159,
+              305
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              212,
+              300
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "c8fce1bf269f62918c2be673dcb3fbc3dad7750a",
+      "sha256": "a875456e591a553c6a65ea8c6504efa9c24e1e3e06699c63984664c88b697a18",
+      "width": 389,
+      "height": 464,
+      "byteLength": 242143,
+      "alphaBounds": [
+        12,
+        12,
+        377,
+        452
+      ],
+      "scalePerBuddyHeight": 0.0019344542,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            230,
+            79
+          ],
+          [
+            296,
+            97
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            148,
+            148
+          ],
+          [
+            167,
+            264
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 68.411,
+          "neutralTorso": 122.874,
+          "poseTorso": 117.546
+        },
+        "ratios": [
+          1.05013,
+          1.04533
+        ],
+        "secondaryDeviation": 0.00457,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            196,
+            451
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              148,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              167,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              119,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              273,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              249,
+              246
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              350,
+              227
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "070481bee8e94bbc6fe2fdf7c280cfcb98098452",
+      "sha256": "d35c15cd557b84bcd03752fbccac3fde7038ad76b9059a13f0f36caa6390828e",
+      "width": 490,
+      "height": 399,
+      "byteLength": 288978,
+      "alphaBounds": [
+        12,
+        12,
+        478,
+        387
+      ],
+      "scalePerBuddyHeight": 0.0019427745,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            216,
+            80
+          ],
+          [
+            284,
+            84
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            157,
+            176
+          ],
+          [
+            230,
+            303
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 68.118,
+          "neutralTorso": 122.874,
+          "poseTorso": 146.485
+        },
+        "ratios": [
+          1.05465,
+          0.83881
+        ],
+        "secondaryDeviation": 0.20465,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            216,
+            381
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              216,
+              381
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              381
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              157,
+              176
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              230,
+              303
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              409,
+              386
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              347
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              368,
+              243
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "006224a406bf6a65fba3d257d6a60b3ce0f9048a",
+      "sha256": "b7141339c9ded47d609e9edc2f758ea2561c656d39838310dbc9883a9831a67f",
+      "width": 347,
+      "height": 468,
+      "byteLength": 250354,
+      "alphaBounds": [
+        12,
+        12,
+        335,
+        456
+      ],
+      "scalePerBuddyHeight": 0.001917928,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            170,
+            75
+          ],
+          [
+            239,
+            75
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            108,
+            154
+          ],
+          [
+            177,
+            271
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 69,
+          "neutralTorso": 122.874,
+          "poseTorso": 135.831
+        },
+        "ratios": [
+          1.04116,
+          0.90461
+        ],
+        "secondaryDeviation": 0.13115,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            188.3,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              188.3,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188.3,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              108,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              177,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              109,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              267.5,
+              454
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              52,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              302,
+              159
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "81caa31ac83b924057eb72ff99afaf201a8e4227",
+      "sha256": "e754bee906c65c89f553bed3f46bce648fa71e4e74269773a68b7d297e563602",
+      "width": 288,
+      "height": 469,
+      "byteLength": 215833,
+      "alphaBounds": [
+        12,
+        12,
+        276,
+        457
+      ],
+      "scalePerBuddyHeight": 0.0022762661,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            158,
+            66
+          ],
+          [
+            216,
+            70
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            115,
+            164
+          ],
+          [
+            147,
+            267
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 58.138,
+          "neutralTorso": 122.874,
+          "poseTorso": 107.856
+        },
+        "ratios": [
+          1.23569,
+          1.13924
+        ],
+        "secondaryDeviation": 0.07805,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            178.5,
+            455
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              178.5,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              178.5,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              115,
+              164
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              147,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              237,
+              453
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              193,
+              127
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "ripening",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/ripening",
+      "gitBlob": "9836a94a9f1d605d6670de670902a7f17725dbc9",
+      "sha256": "45c25da3105aeeffc2eafd14ee999200db2724fe7252a2f0b20bf198d73a36fd",
+      "width": 432,
+      "height": 466,
+      "byteLength": 258694,
+      "alphaBounds": [
+        12,
+        12,
+        420,
+        454
+      ],
+      "scalePerBuddyHeight": 0.0025332591,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            249,
+            190
+          ],
+          [
+            318,
+            210
+          ]
+        ],
+        "poseFace": [
+          [
+            203,
+            56
+          ],
+          [
+            255,
+            51
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            167,
+            273
+          ],
+          [
+            234,
+            376
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            143,
+            154
+          ],
+          [
+            194,
+            266
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 71.84,
+          "poseFace": 52.24,
+          "neutralTorso": 122.874,
+          "poseTorso": 123.065
+        },
+        "ratios": [
+          1.3752,
+          0.99845
+        ],
+        "secondaryDeviation": 0.27396,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            217.8,
+            453
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              217.8,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              217.8,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              298.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              43,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              149
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
@@ -44110,56 +49280,1090 @@
       "stageId": "harvest",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "b0667ddd4632b6ccd33e925ddf09c844c56f68c7",
+      "sha256": "a95a61f6829b623935b01dbdd5d8001f5f38b5d865dc5eaa782f734780e84b70",
+      "width": 355,
+      "height": 484,
+      "byteLength": 295987,
+      "alphaBounds": [
+        12,
+        12,
+        343,
+        472
+      ],
+      "scalePerBuddyHeight": 0.0023721112,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            195,
+            68
+          ],
+          [
+            252,
+            63
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            142,
+            160
+          ],
+          [
+            174,
+            276
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 57.219,
+          "neutralTorso": 124.169,
+          "poseTorso": 120.333
+        },
+        "ratios": [
+          1.28772,
+          1.03188
+        ],
+        "secondaryDeviation": 0.19867,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            196.3,
+            472
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196.3,
+              472
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196.3,
+              472
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              160
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              174,
+              276
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              107.5,
+              472
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              285,
+              472
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              71,
+              227
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              312,
+              68
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "c5e61896bc55fe9216d79e717c79e3f8b03fd037",
+      "sha256": "c0c09f0b9f4ac0d89c14afab6916764782471c7f89c93eff8fae244821b8ba3e",
+      "width": 331,
+      "height": 475,
+      "byteLength": 253638,
+      "alphaBounds": [
+        12,
+        12,
+        319,
+        463
+      ],
+      "scalePerBuddyHeight": 0.0021223291,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            242,
+            119
+          ],
+          [
+            271,
+            176
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            142,
+            147
+          ],
+          [
+            136,
+            276
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 63.953,
+          "neutralTorso": 124.169,
+          "poseTorso": 129.139
+        },
+        "ratios": [
+          1.15212,
+          0.96151
+        ],
+        "secondaryDeviation": 0.16544,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            180.5,
+            463
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              180.5,
+              463
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              180.5,
+              463
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              147
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              276
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              119,
+              463
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              242,
+              462
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              159,
+              318
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              212,
+              314
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "9afde08ab8a4df61bddc4e02d4add894b5dce528",
+      "sha256": "0fec3953495e8585a7e8eec0dd26cf23af654a526b51fc62f0bfd0529829e1ec",
+      "width": 398,
+      "height": 483,
+      "byteLength": 284029,
+      "alphaBounds": [
+        12,
+        12,
+        386,
+        471
+      ],
+      "scalePerBuddyHeight": 0.0019489626,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            235,
+            82
+          ],
+          [
+            302,
+            101
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            151,
+            155
+          ],
+          [
+            171,
+            275
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 69.642,
+          "neutralTorso": 124.169,
+          "poseTorso": 121.655
+        },
+        "ratios": [
+          1.05801,
+          1.02066
+        ],
+        "secondaryDeviation": 0.0353,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            193,
+            471
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193,
+              471
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193,
+              471
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              151,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              275
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              471
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              274,
+              471
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              255,
+              255
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              358,
+              237
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "f9ba6ee5a1303b99bafdd852c31d1d4ee16782d4",
+      "sha256": "fcd11d10639327fae888d0250420658cd9f38e6d758132719d186c08714f7e4e",
+      "width": 494,
+      "height": 426,
+      "byteLength": 335919,
+      "alphaBounds": [
+        12,
+        12,
+        482,
+        414
+      ],
+      "scalePerBuddyHeight": 0.0019358354,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            217,
+            85
+          ],
+          [
+            287,
+            89
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            158,
+            187
+          ],
+          [
+            232,
+            324
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 70.114,
+          "neutralTorso": 124.169,
+          "poseTorso": 155.708
+        },
+        "ratios": [
+          1.05088,
+          0.79745
+        ],
+        "secondaryDeviation": 0.24116,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "seat",
+          "pixel": [
+            226,
+            407
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              226,
+              407
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              407
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              158,
+              187
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              232,
+              324
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              412.5,
+              413
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              89,
+              371
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              370,
+              260
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Ground-seated visual support, separate visible boot support; no furniture binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "1c4f211f81792db7527c75233b389402f2fe9879",
+      "sha256": "d75f8bdea4d7d80a2019f0a949a5a70ce4fdad351e6fdcb678328a2fdb8c0509",
+      "width": 358,
+      "height": 447,
+      "byteLength": 266763,
+      "alphaBounds": [
+        12,
+        12,
+        346,
+        435
+      ],
+      "scalePerBuddyHeight": 0.0018851325,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            175,
+            72
+          ],
+          [
+            247,
+            72
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            111,
+            148
+          ],
+          [
+            183,
+            259
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 72,
+          "neutralTorso": 124.169,
+          "poseTorso": 132.306
+        },
+        "ratios": [
+          1.02336,
+          0.9385
+        ],
+        "secondaryDeviation": 0.08292,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            191,
+            435
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              435
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              435
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              111,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              183,
+              259
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              435
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              54,
+              165
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              311,
+              152
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "e30f2866f18b576425333757f08a57427a4a7756",
+      "sha256": "1de47ac783c96bec8918debb9c9fc27cdcae9692933b425a94c7aaaa2b605cf0",
+      "width": 311,
+      "height": 448,
+      "byteLength": 236088,
+      "alphaBounds": [
+        12,
+        12,
+        299,
+        436
+      ],
+      "scalePerBuddyHeight": 0.0023182164,
+      "scaleStatus": "accepted-art-only",
+      "scaleDisposition": "Primary face and secondary torso scale agree within 10%; static art only.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            171,
+            63
+          ],
+          [
+            229,
+            71
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            124,
+            157
+          ],
+          [
+            159,
+            255
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 58.549,
+          "neutralTorso": 124.169,
+          "poseTorso": 104.062
+        },
+        "ratios": [
+          1.25846,
+          1.19322
+        ],
+        "secondaryDeviation": 0.05184,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            191,
+            436
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              436
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              436
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              124,
+              157
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              255
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              436
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253,
+              436
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              208,
+              121
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "possum-malone",
       "stageId": "harvest",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "possum-malone/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "possum-malone/harvest",
+      "gitBlob": "33e70769d618d53b9a0b989fd3567fc1a2df5dc3",
+      "sha256": "77ea8588bba6f6c43c29aae9ed5ccd35537e24ee280d04c2ff02597cab90bde1",
+      "width": 473,
+      "height": 449,
+      "byteLength": 285313,
+      "alphaBounds": [
+        12,
+        12,
+        461,
+        437
+      ],
+      "scalePerBuddyHeight": 0.0023721112,
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "scaleDisposition": "Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            191
+          ],
+          [
+            310,
+            214
+          ]
+        ],
+        "poseFace": [
+          [
+            222,
+            54
+          ],
+          [
+            279,
+            49
+          ]
+        ],
+        "neutralShoulderHip": [
+          [
+            169,
+            273
+          ],
+          [
+            232,
+            380
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            156,
+            148
+          ],
+          [
+            213,
+            256
+          ]
+        ],
+        "lengths": {
+          "neutralFace": 73.682,
+          "poseFace": 57.219,
+          "neutralTorso": 124.169,
+          "poseTorso": 122.119
+        },
+        "ratios": [
+          1.28772,
+          1.01679
+        ],
+        "secondaryDeviation": 0.21039,
+        "threshold": 0.1,
+        "precision": "Approximate visual native-grid projected landmarks; near amber lens centre and nose centre, including tilted-face projection."
+      },
+      "anchors": {
+        "primaryContact": {
+          "type": "ground",
+          "pixel": [
+            235.8,
+            436
+          ]
+        },
+        "units": "native pixel-edge, top-left",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              235.8,
+              436
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235.8,
+              436
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              156,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              213,
+              256
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              155.5,
+              436
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              316,
+              435
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              49,
+              177
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              435,
+              144
+            ]
+          }
+        ],
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+        "note": "Visible art contacts only; hidden hand omitted; no tested grip or scene binding."
+      },
+      "evidenceRef": "qualification/abl-gfx05-08/final-native-qualification.json"
     },
     {
       "characterId": "fox-mulderp",
@@ -46627,5 +52831,15 @@
     "independentReadback": "qualification/abl-gfx05-07/independent-readback.json",
     "mergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
     "closureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
+  },
+  "possumMaloneQualification": {
+    "status": "closed; native artwork and art-only calibration qualified",
+    "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+    "calibrationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+    "reviewRepositoryPath": "qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
+    "projectionExceptions": 27,
+    "independentReadback": "qualification/abl-gfx05-08/independent-readback.json",
+    "mergeCommit": "d2895713de88f75dbe1b801255e0165b6fc4bc3b",
+    "closureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
   }
 }

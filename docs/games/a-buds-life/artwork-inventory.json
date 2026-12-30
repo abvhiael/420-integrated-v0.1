@@ -59,7 +59,16 @@
     "gfx05SkunkyIndependentReadback": "qualification/abl-gfx05-07/independent-readback.json",
     "gfx05SkunkyStatus": "closed",
     "gfx05SkunkyMergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
-    "gfx05SkunkyClosureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
+    "gfx05SkunkyClosureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json",
+    "gfx05PossumSourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+    "gfx05PossumQualification": "qualification/abl-gfx05-08/final-native-qualification.json",
+    "gfx05PossumReconciliation": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+    "gfx05PossumCalibration": "qualification/abl-gfx05-08/final-anchor-calibration.json",
+    "gfx05PossumConsolidatedReview": "qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
+    "gfx05PossumIndependentReadback": "qualification/abl-gfx05-08/independent-readback.json",
+    "gfx05PossumStatus": "closed",
+    "gfx05PossumMergeCommit": "d2895713de88f75dbe1b801255e0165b6fc4bc3b",
+    "gfx05PossumClosureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -37301,6 +37310,5526 @@
         "independentReadbackRef": "qualification/abl-gfx05-07/independent-readback.json"
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 313,
+      "height": 463,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 198771,
+      "sha256": "e7ea7ab983629792052e2fc10e4fe74910c77fd86a990cb97c9e31582640cc60",
+      "gitBlob": "7a117816506693e0dcb46441fe037ef88a146ced",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        301,
+        451
+      ],
+      "transparentPixels": 79535,
+      "opaquePixels": 64479,
+      "intermediatePixels": 905,
+      "renderScalePerBuddyHeight": 0.0025423784,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          179,
+          450
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              131,
+              162
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              98,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              260,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              69,
+              218
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              275,
+              69
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "7a117816506693e0dcb46441fe037ef88a146ced",
+        "previousSourceBlob": "d2fb4fca07d9a041496c62aae37d5dcba5263227",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 314,
+      "height": 452,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 174324,
+      "sha256": "7c6b64a3bddda042f1378d8d8604b6b2e15643b640fefd772ab19ad66b504a3d",
+      "gitBlob": "909dd2a50e3aa7e58f2b3e88cbdd3fc69e426430",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        302,
+        440
+      ],
+      "transparentPixels": 82879,
+      "opaquePixels": 58397,
+      "intermediatePixels": 652,
+      "renderScalePerBuddyHeight": 0.001918802,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          174,
+          440
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              174,
+              440
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              174,
+              440
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              148,
+              136
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              129,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              125,
+              440
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              223,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              160,
+              298
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              207,
+              298
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "909dd2a50e3aa7e58f2b3e88cbdd3fc69e426430",
+        "previousSourceBlob": "ae06348ad299c7bc6f2bb99b5be5f9d049b5e999",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 355,
+      "height": 462,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 195120,
+      "sha256": "6e0147b649c95710baa034d2f3a797374aa102101ef136470bd68183137e32e5",
+      "gitBlob": "cb7a4e408409850fbc33770f2d17c254ab0efc0f",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        343,
+        450
+      ],
+      "transparentPixels": 99224,
+      "opaquePixels": 63910,
+      "intermediatePixels": 876,
+      "renderScalePerBuddyHeight": 0.001900376,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          183.5,
+          450
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              183.5,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              183.5,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              135,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              149,
+              268
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              117,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              250,
+              444
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              224,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              320,
+              226
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "cb7a4e408409850fbc33770f2d17c254ab0efc0f",
+        "previousSourceBlob": "536ccc1762bc3f34882473963d21da8b39644300",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 460,
+      "height": 378,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 228334,
+      "sha256": "f4184feda84f3bce175c931194e1cda46b45c1ed017407857a88fcc87baa87df",
+      "gitBlob": "c301fd251da6c370a4f136c76042da3827514502",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        448,
+        366
+      ],
+      "transparentPixels": 96471,
+      "opaquePixels": 76624,
+      "intermediatePixels": 785,
+      "renderScalePerBuddyHeight": 0.0020760148,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          250,
+          357
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              250,
+              357
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              250,
+              357
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              152,
+              166
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              216,
+              284
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              379,
+              366
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              83,
+              333
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              345,
+              234
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "c301fd251da6c370a4f136c76042da3827514502",
+        "previousSourceBlob": "a93e3772275c04553e207bb1e616ba85a5d237f1",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 324,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 211487,
+      "sha256": "29193d8bab3443e584353ec168d4b6515e7baa335c9ae93da07a23cd0c8f1188",
+      "gitBlob": "a5242ba79b0d4657335bd214c3a1c1bbe400ce23",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        312,
+        454
+      ],
+      "transparentPixels": 81181,
+      "opaquePixels": 68853,
+      "intermediatePixels": 950,
+      "renderScalePerBuddyHeight": 0.0017566279,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          171.3,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              171.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              171.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              100,
+              144
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              168,
+              261
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              101,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              241.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              52,
+              177
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              282,
+              158
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "a5242ba79b0d4657335bd214c3a1c1bbe400ce23",
+        "previousSourceBlob": "b16b094981d93455c198bdcab2e2f16349a749b2",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 267,
+      "height": 463,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 173012,
+      "sha256": "da1907785f7bd60ca57aad4c5b0e60721339b95d25a35f80d0faf6e8573c7333",
+      "gitBlob": "f49d5081fcdad6f1af2f01bad506bbd1b830470c",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        255,
+        451
+      ],
+      "transparentPixels": 65101,
+      "opaquePixels": 57758,
+      "intermediatePixels": 762,
+      "renderScalePerBuddyHeight": 0.0020131104,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          169.5,
+          451
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              169.5,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              169.5,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              107,
+              167
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              259
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              116,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              223,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              184,
+              125
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "f49d5081fcdad6f1af2f01bad506bbd1b830470c",
+        "previousSourceBlob": "a9b3ad3f98ddbb358c75544641c26be21aded99b",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-germination-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 413,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 205766,
+      "sha256": "04c3413aa2495b9d8ca7a1801aa42d6ec5868b15a9b4596b3e93a215455967fb",
+      "gitBlob": "8e78e4cfe53131fd7d3587e751b8f61e438f9210",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        401,
+        452
+      ],
+      "transparentPixels": 123633,
+      "opaquePixels": 67085,
+      "intermediatePixels": 914,
+      "renderScalePerBuddyHeight": 0.0025273863,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          203.5,
+          452
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              203.5,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203.5,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              153
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              182,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              130.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              276.5,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              41,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              376,
+              148
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "8e78e4cfe53131fd7d3587e751b8f61e438f9210",
+        "previousSourceBlob": "52c290bb1192a9f0c5b1e8905a0256095e5ceb80",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 313,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 222255,
+      "sha256": "a6e44255a0a092b8d57548cad52a16fb0675a7e2775bf999305d63ccd6df3c18",
+      "gitBlob": "8494e55baa487e031028fb34b805f2b17e865ec0",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        301,
+        454
+      ],
+      "transparentPixels": 69725,
+      "opaquePixels": 61885,
+      "intermediatePixels": 14248,
+      "renderScalePerBuddyHeight": 0.0022649392,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          179,
+          451
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              125,
+              158
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              153,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              103,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              255,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              53,
+              219
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              275,
+              56
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "8494e55baa487e031028fb34b805f2b17e865ec0",
+        "previousSourceBlob": "8494e55baa487e031028fb34b805f2b17e865ec0",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 320,
+      "height": 458,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 189107,
+      "sha256": "c5eb986f247dc8a75c180459a4e0a4d2897d885437e9b64f5f02e49f438bf34a",
+      "gitBlob": "89d6443c0b8e487d9f6433152d8e5e62b7731a95",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        308,
+        446
+      ],
+      "transparentPixels": 80239,
+      "opaquePixels": 55592,
+      "intermediatePixels": 10729,
+      "renderScalePerBuddyHeight": 0.0022973629,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          174.8,
+          443
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              174.8,
+              443
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              174.8,
+              443
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              142
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              124,
+              443
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              225.5,
+              438
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              154,
+              302
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              205,
+              302
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "89d6443c0b8e487d9f6433152d8e5e62b7731a95",
+        "previousSourceBlob": "89d6443c0b8e487d9f6433152d8e5e62b7731a95",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 372,
+      "height": 465,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 216033,
+      "sha256": "f4a9c0cc7982990b975b4302400c7d427bd55e711c934ae75309564d353fe221",
+      "gitBlob": "29e72465a4033fa81fcd0ac28edd0763d8cdfae9",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        360,
+        453
+      ],
+      "transparentPixels": 99243,
+      "opaquePixels": 59526,
+      "intermediatePixels": 14211,
+      "renderScalePerBuddyHeight": 0.0018314469,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          191.5,
+          450
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191.5,
+              450
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191.5,
+              450
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              149
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              270
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              121,
+              450
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              262,
+              446
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              242,
+              251
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              331,
+              223
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "29e72465a4033fa81fcd0ac28edd0763d8cdfae9",
+        "previousSourceBlob": "29e72465a4033fa81fcd0ac28edd0763d8cdfae9",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 480,
+      "height": 392,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 239596,
+      "sha256": "ee12f6c1a2798460eb6d3ddf9a60d130dba83cf029498bb8adf49da2df0fb501",
+      "gitBlob": "4155079b76c0aaf7d51263cef2e6fceaaf61c5ee",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        468,
+        380
+      ],
+      "transparentPixels": 103545,
+      "opaquePixels": 72207,
+      "intermediatePixels": 12408,
+      "renderScalePerBuddyHeight": 0.0019288183,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          258,
+          368
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              258,
+              368
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              258,
+              368
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              172
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              226,
+              298
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              427,
+              368
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              86,
+              341
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              360,
+              239
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "4155079b76c0aaf7d51263cef2e6fceaaf61c5ee",
+        "previousSourceBlob": "4155079b76c0aaf7d51263cef2e6fceaaf61c5ee",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 333,
+      "height": 470,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 227157,
+      "sha256": "12f63a6dd9f892c36af5e8697132910c318c168306ffc4770704c5a4b23f46c8",
+      "gitBlob": "b66bde971dd3600235280bfb951fdf0cd0a74bff",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        321,
+        458
+      ],
+      "transparentPixels": 79220,
+      "opaquePixels": 62416,
+      "intermediatePixels": 14874,
+      "renderScalePerBuddyHeight": 0.0018173169,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          176.5,
+          455
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              176.5,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              176.5,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              110,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              170,
+              268
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              102.5,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              250.5,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              50,
+              179
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              286,
+              160
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "b66bde971dd3600235280bfb951fdf0cd0a74bff",
+        "previousSourceBlob": "b66bde971dd3600235280bfb951fdf0cd0a74bff",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 279,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 187768,
+      "sha256": "218eb11562601ff54de7778f693bb483e3df97df442390bf261822f998b2f13f",
+      "gitBlob": "400b662f243b8ef900d95313141263fb907a8032",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        267,
+        457
+      ],
+      "transparentPixels": 65542,
+      "opaquePixels": 53965,
+      "intermediatePixels": 11344,
+      "renderScalePerBuddyHeight": 0.0021687644,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          175.8,
+          455
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              175.8,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              175.8,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              112,
+              169
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              229.5,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              187,
+              127
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "400b662f243b8ef900d95313141263fb907a8032",
+        "previousSourceBlob": "400b662f243b8ef900d95313141263fb907a8032",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-taking-root-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 422,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 224138,
+      "sha256": "12932d933451dda36dd25c82b058252e235c03911cb7b227b029ec037158d522",
+      "gitBlob": "3f558faefba1586dba4703e2480747fbbd17d5d6",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        410,
+        457
+      ],
+      "transparentPixels": 121874,
+      "opaquePixels": 61692,
+      "intermediatePixels": 14352,
+      "renderScalePerBuddyHeight": 0.002351127,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          210.3,
+          454
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              210.3,
+              454
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210.3,
+              454
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              190,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              138,
+              454
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              282.5,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              42,
+              188
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              388,
+              155
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "3f558faefba1586dba4703e2480747fbbd17d5d6",
+        "previousSourceBlob": "3f558faefba1586dba4703e2480747fbbd17d5d6",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 321,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 234843,
+      "sha256": "dc8d2234b16c530cef4ed3e3516b42a27bda0a7898c4b341295f08f7c6445074",
+      "gitBlob": "09ed8bc01df6ef388299287dfe6ae039e26632e7",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        309,
+        456
+      ],
+      "transparentPixels": 72694,
+      "opaquePixels": 40710,
+      "intermediatePixels": 36824,
+      "renderScalePerBuddyHeight": 0.0024532136,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          181.5,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              181.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              181.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              125,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              100,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              263,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              61,
+              220
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              282,
+              66
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "09ed8bc01df6ef388299287dfe6ae039e26632e7",
+        "previousSourceBlob": "09ed8bc01df6ef388299287dfe6ae039e26632e7",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 327,
+      "height": 460,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 203327,
+      "sha256": "68a3715843d6f4cc555338aa7f66caa67f087b0a1b8c5a66fb7ab5484845e80d",
+      "gitBlob": "ed84e97e33a7cb0d04ceb48389c81aa138e443d2",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        315,
+        448
+      ],
+      "transparentPixels": 81535,
+      "opaquePixels": 40570,
+      "intermediatePixels": 28315,
+      "renderScalePerBuddyHeight": 0.0020611339,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          175,
+          445
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              175,
+              445
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              175,
+              445
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              143
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              134,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              445
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              230,
+              438
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              154,
+              308
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              209,
+              304
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "ed84e97e33a7cb0d04ceb48389c81aa138e443d2",
+        "previousSourceBlob": "ed84e97e33a7cb0d04ceb48389c81aa138e443d2",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 373,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 226993,
+      "sha256": "be0e3982102d5dc566a83f02acd945a42d6339c1a2d5112ab188cc986e35cfaf",
+      "gitBlob": "8850b14ce09b86b6b05fc800df2eb5f04e33c32e",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        361,
+        457
+      ],
+      "transparentPixels": 99449,
+      "opaquePixels": 38858,
+      "intermediatePixels": 36630,
+      "renderScalePerBuddyHeight": 0.0019559452,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          183,
+          454
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              183,
+              454
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              183,
+              454
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              150
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              160,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              110,
+              454
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              256,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              239,
+              249
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              336,
+              230
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "8850b14ce09b86b6b05fc800df2eb5f04e33c32e",
+        "previousSourceBlob": "8850b14ce09b86b6b05fc800df2eb5f04e33c32e",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 482,
+      "height": 391,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 256262,
+      "sha256": "be253b6e6b62179b82429dd99eff17d63e4024bbc790ccf77d396fef21e5c072",
+      "gitBlob": "5d8360e02fb59608554f35e14bb418b799c11bf5",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        470,
+        379
+      ],
+      "transparentPixels": 100882,
+      "opaquePixels": 49556,
+      "intermediatePixels": 38024,
+      "renderScalePerBuddyHeight": 0.001881387,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          263,
+          369
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              263,
+              369
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              263,
+              369
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              154,
+              172
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              227,
+              297
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              400.5,
+              373
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              87,
+              340
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              362,
+              239
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "5d8360e02fb59608554f35e14bb418b799c11bf5",
+        "previousSourceBlob": "5d8360e02fb59608554f35e14bb418b799c11bf5",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 337,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 240954,
+      "sha256": "2f66cb4bdd3adef0ba3cf01620c2949d47395ef7d9385a54d73cd0594a25336f",
+      "gitBlob": "8713b83e456cc3ba5bbf7a72190343094ad4cd85",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        325,
+        456
+      ],
+      "transparentPixels": 78780,
+      "opaquePixels": 42482,
+      "intermediatePixels": 36454,
+      "renderScalePerBuddyHeight": 0.0020024292,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          177.5,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              177.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              177.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              104,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              172,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              101.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              51,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              290,
+              159
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "8713b83e456cc3ba5bbf7a72190343094ad4cd85",
+        "previousSourceBlob": "8713b83e456cc3ba5bbf7a72190343094ad4cd85",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 285,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 200875,
+      "sha256": "5bfa83181fbf1dd0b6969587bb8602dff5a363f9740b367f933ca80b40aa9c28",
+      "gitBlob": "1a8bfc531ec2146548af4640f9312879605ff178",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        273,
+        456
+      ],
+      "transparentPixels": 66071,
+      "opaquePixels": 39515,
+      "intermediatePixels": 27794,
+      "renderScalePerBuddyHeight": 0.0022428258,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          178.5,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              178.5,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              178.5,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              114,
+              164
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              145,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              235,
+              447
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              191,
+              126
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "1a8bfc531ec2146548af4640f9312879605ff178",
+        "previousSourceBlob": "1a8bfc531ec2146548af4640f9312879605ff178",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 420,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 238244,
+      "sha256": "d14894f3635cd47ca25d53e4d7fb995aeb6cab691e4831da511a4c7792fbd00b",
+      "gitBlob": "a1e0110272acbcc6f5c059187ba6f15db9e2422a",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        408,
+        456
+      ],
+      "transparentPixels": 118851,
+      "opaquePixels": 41271,
+      "intermediatePixels": 36438,
+      "renderScalePerBuddyHeight": 0.0025008623,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          207.3,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              207.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              207.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              189,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              131.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              283,
+              448
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              42,
+              187
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              386,
+              150
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "a1e0110272acbcc6f5c059187ba6f15db9e2422a",
+        "previousSourceBlob": "a1e0110272acbcc6f5c059187ba6f15db9e2422a",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 324,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 235439,
+      "sha256": "db2073a8295beb715f93a4201ba74ad95ca128b0e3960aa9566a2b3de51b5ebb",
+      "gitBlob": "be8c7eabcb69fdf61f921677b710650ae67ea41e",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        312,
+        454
+      ],
+      "transparentPixels": 72057,
+      "opaquePixels": 133,
+      "intermediatePixels": 78794,
+      "renderScalePerBuddyHeight": 0.0024473487,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          186.8,
+          452
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              186.8,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              186.8,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              130,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              105.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              268,
+              449
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              65,
+              219
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              285,
+              65
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "be8c7eabcb69fdf61f921677b710650ae67ea41e",
+        "previousSourceBlob": "fed3bf47d4e10fb62bc345c8e8b752039efebd98",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 329,
+      "height": 451,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 206825,
+      "sha256": "d03a9a41ebcbecefee6f3cf4b67e54bd6f184a32b2f3833885ffc33c0855f189",
+      "gitBlob": "71ab9f4d584d970c5335cd472965e8487f94f294",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        317,
+        439
+      ],
+      "transparentPixels": 77909,
+      "opaquePixels": 122,
+      "intermediatePixels": 70348,
+      "renderScalePerBuddyHeight": 0.0020662179,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          179.5,
+          437
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              179.5,
+              437
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              179.5,
+              437
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              141,
+              140
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              135,
+              262
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              122,
+              437
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              237,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              158,
+              302
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              211,
+              298
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "71ab9f4d584d970c5335cd472965e8487f94f294",
+        "previousSourceBlob": "691e242c7fb4b47029237fdd69c5da8fe8770706",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 385,
+      "height": 465,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 231092,
+      "sha256": "26ea7df0066c4ef2662d0c49af821eaf2e57400f235f2adf45391ec45daf2e6e",
+      "gitBlob": "cdc426c6e728d1a0a6821fb7850b437677ed0f18",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        373,
+        453
+      ],
+      "transparentPixels": 101613,
+      "opaquePixels": 141,
+      "intermediatePixels": 77271,
+      "renderScalePerBuddyHeight": 0.001858435,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          197,
+          452
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              197,
+              452
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              197,
+              452
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              146,
+              149
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              166,
+              265
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              123.5,
+              452
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270.5,
+              449
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              245,
+              246
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              346,
+              228
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "cdc426c6e728d1a0a6821fb7850b437677ed0f18",
+        "previousSourceBlob": "fd27983ec5324d35edca0cb784f528ce6696f2c0",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 488,
+      "height": 388,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 261083,
+      "sha256": "ed3543487eaf77d5d27f2267904787cb7ec394d670408050db6b485f98a421af",
+      "gitBlob": "071a4d104ded4a62c3cfc5c9ca4038ffa552410a",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        476,
+        376
+      ],
+      "transparentPixels": 99382,
+      "opaquePixels": 174,
+      "intermediatePixels": 89788,
+      "renderScalePerBuddyHeight": 0.0018752067,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          263.5,
+          369
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              263.5,
+              369
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              263.5,
+              369
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              156,
+              171
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              229,
+              295
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              407,
+              371
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              338
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              366,
+              237
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "071a4d104ded4a62c3cfc5c9ca4038ffa552410a",
+        "previousSourceBlob": "a780c3ddbac091eda22503c01cfe398a14492249",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 336,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 236058,
+      "sha256": "d02ae3179bc006e1fd8298df2b98f1fcb111060c5097c737de9020e6a8d31ada",
+      "gitBlob": "ee870e1aa8589cd73a69c5a22ee9bf41def12475",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        324,
+        456
+      ],
+      "transparentPixels": 78776,
+      "opaquePixels": 62,
+      "intermediatePixels": 78410,
+      "renderScalePerBuddyHeight": 0.0019050462,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          181,
+          455
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              181,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              181,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              104,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              103,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              259,
+              452
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              50,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              292,
+              159
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "ee870e1aa8589cd73a69c5a22ee9bf41def12475",
+        "previousSourceBlob": "e504662e2384a73c532caad6c0943525baf4433d",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 280,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 200493,
+      "sha256": "8ce67131d47fa818566cf657a834fa0f10c70e4af2de2ced1634f5faeeb6483d",
+      "gitBlob": "40d8a231562a6585da8c10dcc5821426e2c21556",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        268,
+        454
+      ],
+      "transparentPixels": 62321,
+      "opaquePixels": 53,
+      "intermediatePixels": 68106,
+      "renderScalePerBuddyHeight": 0.0022702206,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          176.3,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              176.3,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              176.3,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              112,
+              163
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              232.5,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              188,
+              126
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "40d8a231562a6585da8c10dcc5821426e2c21556",
+        "previousSourceBlob": "2411b6ed1239870467d538e3e015cdccfb36f676",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-flowering-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 432,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 240858,
+      "sha256": "0e0c5927c99b3b3d9592a76a4dadc376714d8c77293d42dae49599d58f034775",
+      "gitBlob": "291c70debd67748888861aeca534618fa59f54d6",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        420,
+        454
+      ],
+      "transparentPixels": 121401,
+      "opaquePixels": 152,
+      "intermediatePixels": 79759,
+      "renderScalePerBuddyHeight": 0.0024433098,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          214.8,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              214.8,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              214.8,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137.5,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              292,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              43,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              149
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "291c70debd67748888861aeca534618fa59f54d6",
+        "previousSourceBlob": "5c4f17d48ad2dadbbe757665336669599e781420",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 347,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 248965,
+      "sha256": "43e24ab974f490138937a24e70b7dc636dc8425bd17b40e460b0a51526101d2b",
+      "gitBlob": "0af0cdac03f7628a124a35f1734fd0abb97aefee",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        335,
+        452
+      ],
+      "transparentPixels": 78767,
+      "opaquePixels": 122,
+      "intermediatePixels": 82119,
+      "renderScalePerBuddyHeight": 0.0023962463,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          198.5,
+          451
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              198.5,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              198.5,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              139,
+              153
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              170,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              285,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              69,
+              218
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              302,
+              65
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "0af0cdac03f7628a124a35f1734fd0abb97aefee",
+        "previousSourceBlob": "af1446d7b5400993d93746187a1fb8e73c1d4490",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 332,
+      "height": 455,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 220437,
+      "sha256": "540f312796d33427bb32dfc473b468133652543b9b348ce76436f31dab50d609",
+      "gitBlob": "13a2c09aea695b1e7ecdbd21fff76603f4c0ddcf",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        320,
+        443
+      ],
+      "transparentPixels": 76175,
+      "opaquePixels": 128,
+      "intermediatePixels": 74757,
+      "renderScalePerBuddyHeight": 0.0021422848,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          182,
+          442
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              182,
+              442
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              182,
+              442
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              141
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              124,
+              442
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              240,
+              441
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              159,
+              305
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              212,
+              300
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "13a2c09aea695b1e7ecdbd21fff76603f4c0ddcf",
+        "previousSourceBlob": "c2af60468ec925965833a4e8acd65ac3535c96e8",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 389,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 242143,
+      "sha256": "a875456e591a553c6a65ea8c6504efa9c24e1e3e06699c63984664c88b697a18",
+      "gitBlob": "c8fce1bf269f62918c2be673dcb3fbc3dad7750a",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        377,
+        452
+      ],
+      "transparentPixels": 99990,
+      "opaquePixels": 127,
+      "intermediatePixels": 80379,
+      "renderScalePerBuddyHeight": 0.0019344542,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          196,
+          451
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196,
+              451
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196,
+              451
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              148,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              167,
+              264
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              119,
+              451
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              273,
+              450
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              249,
+              246
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              350,
+              227
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "c8fce1bf269f62918c2be673dcb3fbc3dad7750a",
+        "previousSourceBlob": "a68d97a7d23c5a80bb08c77b124daa65bfa740df",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 490,
+      "height": 399,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 288978,
+      "sha256": "d35c15cd557b84bcd03752fbccac3fde7038ad76b9059a13f0f36caa6390828e",
+      "gitBlob": "070481bee8e94bbc6fe2fdf7c280cfcb98098452",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        478,
+        387
+      ],
+      "transparentPixels": 97575,
+      "opaquePixels": 215,
+      "intermediatePixels": 97720,
+      "renderScalePerBuddyHeight": 0.0019427745,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          216,
+          381
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              216,
+              381
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              381
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              157,
+              176
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              230,
+              303
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              409,
+              386
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              88,
+              347
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              368,
+              243
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "070481bee8e94bbc6fe2fdf7c280cfcb98098452",
+        "previousSourceBlob": "f423b687bf3bb92bd5ac49b960f713048a98d79b",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 347,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 250354,
+      "sha256": "b7141339c9ded47d609e9edc2f758ea2561c656d39838310dbc9883a9831a67f",
+      "gitBlob": "006224a406bf6a65fba3d257d6a60b3ce0f9048a",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        335,
+        456
+      ],
+      "transparentPixels": 79791,
+      "opaquePixels": 75,
+      "intermediatePixels": 82530,
+      "renderScalePerBuddyHeight": 0.001917928,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          188.3,
+          455
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              188.3,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188.3,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              108,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              177,
+              271
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              109,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              267.5,
+              454
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              52,
+              173
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              302,
+              159
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "006224a406bf6a65fba3d257d6a60b3ce0f9048a",
+        "previousSourceBlob": "bcf1fc1ba512f59bceb8bcdbddc341c303aba311",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 288,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 215833,
+      "sha256": "e754bee906c65c89f553bed3f46bce648fa71e4e74269773a68b7d297e563602",
+      "gitBlob": "81caa31ac83b924057eb72ff99afaf201a8e4227",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        276,
+        457
+      ],
+      "transparentPixels": 62344,
+      "opaquePixels": 76,
+      "intermediatePixels": 72652,
+      "renderScalePerBuddyHeight": 0.0022762661,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          178.5,
+          455
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              178.5,
+              455
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              178.5,
+              455
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              115,
+              164
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              147,
+              267
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              120,
+              455
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              237,
+              453
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              193,
+              127
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "81caa31ac83b924057eb72ff99afaf201a8e4227",
+        "previousSourceBlob": "bafe83b8681469e9479e2088e036fa4bafff2c06",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-ripening-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 432,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 258694,
+      "sha256": "45c25da3105aeeffc2eafd14ee999200db2724fe7252a2f0b20bf198d73a36fd",
+      "gitBlob": "9836a94a9f1d605d6670de670902a7f17725dbc9",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        420,
+        454
+      ],
+      "transparentPixels": 116111,
+      "opaquePixels": 127,
+      "intermediatePixels": 85074,
+      "renderScalePerBuddyHeight": 0.0025332591,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          217.8,
+          453
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              217.8,
+              453
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              217.8,
+              453
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              143,
+              154
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              194,
+              266
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              137,
+              453
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              298.5,
+              451
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              43,
+              186
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              397,
+              149
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "9836a94a9f1d605d6670de670902a7f17725dbc9",
+        "previousSourceBlob": "90faa8b73c4c6a0999614b32180b28bed5703112",
+        "origin": "Reconstructed exact original cutout cells and isolated primary silhouette; restored missing seated-tail pixels from adjacent uploaded cells."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-celebrating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 355,
+      "height": 484,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 295987,
+      "sha256": "a95a61f6829b623935b01dbdd5d8001f5f38b5d865dc5eaa782f734780e84b70",
+      "gitBlob": "b0667ddd4632b6ccd33e925ddf09c844c56f68c7",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "celebrating",
+      "alphaBounds": [
+        12,
+        12,
+        343,
+        472
+      ],
+      "transparentPixels": 76212,
+      "opaquePixels": 94849,
+      "intermediatePixels": 759,
+      "renderScalePerBuddyHeight": 0.0023721112,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          196.3,
+          472
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              196.3,
+              472
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196.3,
+              472
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              160
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              174,
+              276
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              107.5,
+              472
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              285,
+              472
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              71,
+              227
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              312,
+              68
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "b0667ddd4632b6ccd33e925ddf09c844c56f68c7",
+        "previousSourceBlob": "b0667ddd4632b6ccd33e925ddf09c844c56f68c7",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-disappointed.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 331,
+      "height": 475,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 253638,
+      "sha256": "c0c09f0b9f4ac0d89c14afab6916764782471c7f89c93eff8fae244821b8ba3e",
+      "gitBlob": "c5e61896bc55fe9216d79e717c79e3f8b03fd037",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "disappointed",
+      "alphaBounds": [
+        12,
+        12,
+        319,
+        463
+      ],
+      "transparentPixels": 73865,
+      "opaquePixels": 82778,
+      "intermediatePixels": 582,
+      "renderScalePerBuddyHeight": 0.0021223291,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          180.5,
+          463
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              180.5,
+              463
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              180.5,
+              463
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              142,
+              147
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              136,
+              276
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              119,
+              463
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              242,
+              462
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              159,
+              318
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              212,
+              314
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "c5e61896bc55fe9216d79e717c79e3f8b03fd037",
+        "previousSourceBlob": "c5e61896bc55fe9216d79e717c79e3f8b03fd037",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-working.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 398,
+      "height": 483,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 284029,
+      "sha256": "0fec3953495e8585a7e8eec0dd26cf23af654a526b51fc62f0bfd0529829e1ec",
+      "gitBlob": "9afde08ab8a4df61bddc4e02d4add894b5dce528",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "working",
+      "alphaBounds": [
+        12,
+        12,
+        386,
+        471
+      ],
+      "transparentPixels": 100215,
+      "opaquePixels": 91225,
+      "intermediatePixels": 794,
+      "renderScalePerBuddyHeight": 0.0019489626,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          193,
+          471
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              193,
+              471
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193,
+              471
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              151,
+              155
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              171,
+              275
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              471
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              274,
+              471
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              255,
+              255
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              358,
+              237
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "9afde08ab8a4df61bddc4e02d4add894b5dce528",
+        "previousSourceBlob": "9afde08ab8a4df61bddc4e02d4add894b5dce528",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-relaxing.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 494,
+      "height": 426,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 335919,
+      "sha256": "fcd11d10639327fae888d0250420658cd9f38e6d758132719d186c08714f7e4e",
+      "gitBlob": "f9ba6ee5a1303b99bafdd852c31d1d4ee16782d4",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "relaxing",
+      "alphaBounds": [
+        12,
+        12,
+        482,
+        414
+      ],
+      "transparentPixels": 99670,
+      "opaquePixels": 110112,
+      "intermediatePixels": 662,
+      "renderScalePerBuddyHeight": 0.0019358354,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "seat",
+        "pixel": [
+          226,
+          407
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "seat",
+            "type": "seat",
+            "pixel": [
+              226,
+              407
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              407
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              158,
+              187
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              232,
+              324
+            ]
+          },
+          {
+            "id": "foot-support",
+            "type": "ground-proxy",
+            "pixel": [
+              412.5,
+              413
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              89,
+              371
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              370,
+              260
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "f9ba6ee5a1303b99bafdd852c31d1d4ee16782d4",
+        "previousSourceBlob": "f9ba6ee5a1303b99bafdd852c31d1d4ee16782d4",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-surprised.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 358,
+      "height": 447,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 266763,
+      "sha256": "d75f8bdea4d7d80a2019f0a949a5a70ce4fdad351e6fdcb678328a2fdb8c0509",
+      "gitBlob": "1c4f211f81792db7527c75233b389402f2fe9879",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "surprised",
+      "alphaBounds": [
+        12,
+        12,
+        346,
+        435
+      ],
+      "transparentPixels": 74178,
+      "opaquePixels": 85141,
+      "intermediatePixels": 707,
+      "renderScalePerBuddyHeight": 0.0018851325,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          191,
+          435
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              435
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              435
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              111,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              183,
+              259
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              112,
+              435
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              270,
+              434
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              54,
+              165
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              311,
+              152
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "1c4f211f81792db7527c75233b389402f2fe9879",
+        "previousSourceBlob": "1c4f211f81792db7527c75233b389402f2fe9879",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-contemplating.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 311,
+      "height": 448,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 236088,
+      "sha256": "1de47ac783c96bec8918debb9c9fc27cdcae9692933b425a94c7aaaa2b605cf0",
+      "gitBlob": "e30f2866f18b576425333757f08a57427a4a7756",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        299,
+        436
+      ],
+      "transparentPixels": 62612,
+      "opaquePixels": 76190,
+      "intermediatePixels": 526,
+      "renderScalePerBuddyHeight": 0.0023182164,
+      "scaleDisposition": "accepted-art-only; Primary face and secondary torso scale agree within 10%; static art only.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          191,
+          436
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              191,
+              436
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              191,
+              436
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              124,
+              157
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              159,
+              255
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              129,
+              436
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              253,
+              436
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              208,
+              121
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "e30f2866f18b576425333757f08a57427a4a7756",
+        "previousSourceBlob": "e30f2866f18b576425333757f08a57427a4a7756",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-possum-malone-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/poses/abl-character-possum-malone-harvest-affectionate.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Native static artwork and layout registration only; no runtime approval.",
+      "width": 473,
+      "height": 449,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "transparent",
+      "byteLength": 285313,
+      "sha256": "77ea8588bba6f6c43c29aae9ed5ccd35537e24ee280d04c2ff02597cab90bde1",
+      "gitBlob": "33e70769d618d53b9a0b989fd3567fc1a2df5dc3",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "pose": "affectionate",
+      "alphaBounds": [
+        12,
+        12,
+        461,
+        437
+      ],
+      "transparentPixels": 121232,
+      "opaquePixels": 90359,
+      "intermediatePixels": 786,
+      "renderScalePerBuddyHeight": 0.0023721112,
+      "scaleDisposition": "accepted-art-only-projection-exception; Art-only projected scale exception: tilted face, expression or torso posture affects independent secondary projection; retain standard primary facial ratio.",
+      "anchor": {
+        "type": "ground",
+        "pixel": [
+          235.8,
+          436
+        ],
+        "units": "pixel-edge",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "ground",
+            "type": "ground",
+            "pixel": [
+              235.8,
+              436
+            ]
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235.8,
+              436
+            ]
+          },
+          {
+            "id": "body-shoulder",
+            "type": "body-proxy",
+            "pixel": [
+              156,
+              148
+            ]
+          },
+          {
+            "id": "body-hip",
+            "type": "body-proxy",
+            "pixel": [
+              213,
+              256
+            ]
+          },
+          {
+            "id": "boot-contact-1",
+            "type": "ground",
+            "pixel": [
+              155.5,
+              436
+            ]
+          },
+          {
+            "id": "boot-contact-2",
+            "type": "ground",
+            "pixel": [
+              316,
+              435
+            ]
+          },
+          {
+            "id": "hand-1",
+            "type": "hand-proxy",
+            "pixel": [
+              49,
+              177
+            ]
+          },
+          {
+            "id": "hand-2",
+            "type": "hand-proxy",
+            "pixel": [
+              435,
+              144
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json"
+      },
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "33e70769d618d53b9a0b989fd3567fc1a2df5dc3",
+        "previousSourceBlob": "33e70769d618d53b9a0b989fd3567fc1a2df5dc3",
+        "origin": "Retained uploaded expressive candidate."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "archiveReconciliationRef": "qualification/abl-gfx05-08/inventory-and-corrective-disposition.json",
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-germination-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1840,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 1681636,
+      "sha256": "c69c720fd9efc63bbe68f57261244c9ccb1acd53b9ad58b433b04d9c33e9e44e",
+      "gitBlob": "ac221ecf0bf08027ff81e4f9e329916307506b8f",
+      "characterId": "possum-malone",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "ac221ecf0bf08027ff81e4f9e329916307506b8f",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-taking-root-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1920,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 1726679,
+      "sha256": "dd3de21d1f0ed0e5e6c7ed475cb1e4c93dc4b31011cd433650dbd1137dd15589",
+      "gitBlob": "7c1eb8d3677177d35995a5457a7ae2b43dcfff10",
+      "characterId": "possum-malone",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "7c1eb8d3677177d35995a5457a7ae2b43dcfff10",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-vegetative-growth-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1928,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 1837321,
+      "sha256": "2918ee8605f5c0a26e51c625afaed27f44ca489a8aabbbce1a5b64ed6e2495fe",
+      "gitBlob": "1127d0b114b38cf5d76a4cb2753994d8df03ddf1",
+      "characterId": "possum-malone",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "1127d0b114b38cf5d76a4cb2753994d8df03ddf1",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-flowering-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1952,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 1859066,
+      "sha256": "3c8c4d9591cd7d11c9f3203384a5a8a8874db32a741367b041d5b613c8000f40",
+      "gitBlob": "12e352cd50fa6b69f48c6f2c4cd25d5f222ab795",
+      "characterId": "possum-malone",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "12e352cd50fa6b69f48c6f2c4cd25d5f222ab795",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-ripening-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1960,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 1992790,
+      "sha256": "d162a2805ab2060aea051862b9e55e964427d33e47603f53305412c61abc7874",
+      "gitBlob": "5baa66a71c8de755541a9fd77303d25d7a66b137",
+      "characterId": "possum-malone",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "5baa66a71c8de755541a9fd77303d25d7a66b137",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-possum-malone-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/possum-malone/reference/abl-contact-gfx-05-possum-malone-harvest-poses.png",
+      "milestone": "GFX-05.08",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1976,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "explicit sRGB",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2242786,
+      "sha256": "175e9d42528635fddc1d7d247b9a1ddb4c6e230359ee0ef23be900a3c6a1049b",
+      "gitBlob": "e0425915e41626619fe083779ac4409f3ba84b44",
+      "characterId": "possum-malone",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
+        "sourceBlob": "e0425915e41626619fe083779ac4409f3ba84b44",
+        "origin": "Native exact-source assembly."
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-08/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-08/independent-readback.json"
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -37597,8 +43126,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 282,
-      "technicallyQualifiedCount": 282,
+      "registeredAssetCount": 324,
+      "technicallyQualifiedCount": 324,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -37994,8 +43523,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 42,
-      "technicallyQualifiedCount": 42,
+      "registeredAssetCount": 48,
+      "technicallyQualifiedCount": 48,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -38106,8 +43635,8 @@
           "character-pose"
         ],
         "status": "in-progress-native-candidates",
-        "registeredPhysicalAssets": 282,
-        "notes": "72 canonical neutral age sprites; 210 of 504 additional non-neutral native combinations qualified and integrated across five characters; no runtime approval."
+        "registeredPhysicalAssets": 324,
+        "notes": "72 canonical neutral age sprites; 252 of 504 additional non-neutral native combinations qualified and integrated across six characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",
@@ -38447,7 +43976,7 @@
           "evidence-preview"
         ],
         "status": "in-progress-source-only",
-        "registeredPhysicalAssets": 42,
+        "registeredPhysicalAssets": 48,
         "notes": "Source-only; not runtime."
       },
       {
@@ -38469,7 +43998,7 @@
       "total": 576,
       "neutral": 72,
       "additionalNonNeutral": 504,
-      "registered": 282
+      "registered": 324
     },
     "board": {
       "uniqueSpaces": 840,
@@ -39190,12 +44719,12 @@
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 464,
-    "technicallyQualified": 464,
-    "sourceOnly": 81,
+    "physicalAssets": 512,
+    "technicallyQualified": 512,
+    "sourceOnly": 87,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 428961933,
+    "totalArtworkBytes": 450091566,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -39231,7 +44760,13 @@
     "gfx05SkunkyRetainedNeutrals": 6,
     "gfx05SkunkyRuntimeApproved": 0,
     "gfx05SkunkyArtScaleAccepted": 42,
-    "gfx05SkunkyProjectionExceptions": 37
+    "gfx05SkunkyProjectionExceptions": 37,
+    "gfx05PossumExpressiveNativeCandidates": 42,
+    "gfx05PossumSourceMasters": 6,
+    "gfx05PossumRetainedNeutrals": 6,
+    "gfx05PossumRuntimeApproved": 0,
+    "gfx05PossumArtScaleAccepted": 42,
+    "gfx05PossumProjectionExceptions": 27
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

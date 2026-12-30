@@ -1,4 +1,4 @@
-name: DT-R09 derivative chapter mapping correction only
+name: DT-R09 corrected derivative and canonical provider custody qualification
 on:
   push:
     branches: [dt-r09-processing-only]
@@ -8,17 +8,20 @@ permissions:
 jobs:
   media-processing:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7e3d661fd6b12b3757da3461fc6d34f6e32c3166
+          ref: de898538542cf6019502e46965eed7ce70f08ad2
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /media/node/
-            /media/security/
-            /media/fixtures/
+            /media/
+            /execution/storage/
+            /sdk/storage420/
+            *.go
+            *.sql
+            *.json
             /go.mod
             /go.sum
       - uses: actions/setup-go@v5
@@ -29,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "7e3d661fd6b12b3757da3461fc6d34f6e32c3166"
+          test "$(git rev-parse HEAD)" = "de898538542cf6019502e46965eed7ce70f08ad2"
           mkdir -p "$RUNNER_TEMP/dt-r09"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dt-r09/source.txt"
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
@@ -60,10 +63,15 @@ jobs:
           set -euo pipefail
           go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09(ActualDerivatives)$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
           grep -F -- '--- PASS: TestDT09ActualDerivatives' "$RUNNER_TEMP/dt-r09/tests.log"
+      - name: Qualify canonical derivative custody with real provider fixture
+        run: |
+          set -euo pipefail
+          go test -race -tags ss07_canonical_fixture -count=1 -v ./media/storage -run '^TestDT08ScopedUploadCanonicalProviderRecovery$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/canonical-custody.log"
+          grep -F -- '--- PASS: TestDT08ScopedUploadCanonicalProviderRecovery/DT09CanonicalDerivatives' "$RUNNER_TEMP/dt-r09/canonical-custody.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dt-r09-derivative-correction-3
+          name: dt-r09-derivative-canonical-custody
           path: ${{ runner.temp }}/dt-r09/
           if-no-files-found: error
           retention-days: 7

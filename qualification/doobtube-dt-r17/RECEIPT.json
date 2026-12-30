@@ -50,6 +50,64 @@
       "source": "29b290c5fc4f143fbe33feac29a0107dfe2a249b",
       "path": "qualification/doobtube-dt-r17/dt-r17-18268893609.zip",
       "verification": "Downloaded original ZIP; independently checked SHA-256, CRC, source and Git blob."
+    },
+    {
+      "artifact_id": 18270150813,
+      "name": "dt17-corrective",
+      "run_id": 52819568147,
+      "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+      "bytes": 999,
+      "sha256": "a146a707d22604e98f42d0a8466c68d2fea5345f457d7d4a694c82370544ece8",
+      "git_blob": "07e804c672eadc07c9069addb957ecd786a5e10c",
+      "result": "PASS: corrected affected Node and Python tests and build",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18270150813.zip",
+      "verification": "Original ZIP downloaded; SHA-256, CRC, exact source and Git blob independently matched."
+    },
+    {
+      "artifact_id": 18268473504,
+      "name": "dt17-firefox",
+      "run_id": 52819568147,
+      "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+      "bytes": 542,
+      "sha256": "06c7820e893eccfa2239f83b71b4f91d78a030476da1ab449515fc30ea3358cc",
+      "git_blob": "f6245b65e8bfd2639f201755e658da14908b625d",
+      "result": "PASS: three Firefox owner scenarios",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18268473504.zip",
+      "verification": "Original ZIP downloaded; SHA-256, CRC, exact source and Git blob independently matched."
+    },
+    {
+      "artifact_id": 18269201455,
+      "name": "dt17-analysis-setup",
+      "run_id": 52819568147,
+      "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+      "bytes": 961,
+      "sha256": "4d905b1faf7e3f46120cd41f53e9b756f8b238dcb899e800a06884bd90885eab",
+      "git_blob": "a6a7e768aa716a7a50d621459a3edc326778b3fe",
+      "result": "DIAGNOSTIC: incomplete sparse package closure",
+      "path": "qualification/doobtube-dt-r17/dt-r17-18269201455.zip",
+      "verification": "Original ZIP downloaded; SHA-256, CRC, exact source and Git blob independently matched."
     }
-  ]
+  ],
+  "pending_originals": [
+    {
+      "artifact_id": 18269531457,
+      "run_id": 52820092334,
+      "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+      "bytes": 105918,
+      "sha256": "967c31c27739ce6b3ad49355503e4d8b43794f9b16ba787f9ed4e0957573b554",
+      "git_blob": "d5c73dcdcfcc6aae97456ba48d2011b508c715ee",
+      "verification": "Original downloaded, SHA-256, CRC, source and computed Git hash verified; not yet transferred into repository."
+    }
+  ],
+  "analysis": {
+    "run_id": 52820092334,
+    "source": "b5ca488c24ef54147a6ae9839fb4de1f43f0af9a",
+    "python_advisory": "PASS",
+    "secret_scan": "PASS",
+    "go_module_integrity": "PASS",
+    "node_static": "PASS",
+    "python_static": "review required; see DT-R17-STATIC-REVIEW.md",
+    "go_advisory": "patch qualification required",
+    "go_vet": "incomplete sparse test dependency closure"
+  }
 }

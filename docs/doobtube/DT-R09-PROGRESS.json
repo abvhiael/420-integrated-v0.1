@@ -1,5 +1,5 @@
 {
-  "status": "PARTIALLY_QUALIFIED_NOT_ACCEPTED",
+  "status": "OPEN_SCOPED_QUALIFICATION_PASSED",
   "candidate": "ad8afd2a51336cb72daadc92c96591446c665545",
   "run_id": 52666140318,
   "job_id": 162986086049,
@@ -161,5 +161,48 @@
     "Storage/Rights integration and end-to-end non-bypass qualification",
     "Adversarial resource limit and recovery coverage",
     "Permanent full artifact archival, final integration and milestone closure"
-  ]
+  ],
+  "latest_checkpoint": {
+    "schema": "doobtube-dt-r09-acceptance-v1",
+    "milestone": "DT-R09",
+    "status": "OPEN_SCOPED_QUALIFICATION_PASSED",
+    "qualified_code": "8f88e228dde248b1f77263cc3c7b894b20fc6fc7",
+    "evidence_head": "62f01f119170d4062cc834696181d857a697303c",
+    "archive": "qualification/doobtube-dt-r09/PARTIAL-RECEIPT.json",
+    "original_zip_count": 12,
+    "qualification": {
+      "codec_profiles": 15,
+      "node_lease_tests": 14,
+      "resource_bound_subcases": 6,
+      "real_clamd": "PASS_DETERMINISTIC_TEST_SIGNATURE_DATABASE",
+      "derivatives": "PASS_REAL_ENCODERS",
+      "canonical_custody": "PASS_ACTUAL_STORAGE_PROVIDER_WITH_CANONICAL_RPC_AND_RIGHTS_FIXTURES",
+      "compute_binding": "PASS_ABI_FIXTURE_AND_CUSTODY_GATE"
+    },
+    "runs": [
+      52666140318,
+      52666487913,
+      52667542823,
+      52667660151,
+      52668136408,
+      52668439494,
+      52669167454,
+      52669777497,
+      52670191720,
+      52670410391
+    ],
+    "unresolved": [
+      "Wire the explicit CanonicalDerivativeRuntime and ComputeFunding adapter into the executable owner worker and qualify its actual dispatch/result path.",
+      "Qualify the Compute binding and result submission against deployed canonical contract components, including confirmation and interrupted/duplicate transaction reconciliation; current adapter evidence uses RPC fixtures.",
+      "Provision authentic owner configuration, canonical funded jobs, rights and placements, provider credentials, production scanner definitions and live activation before release."
+    ],
+    "merge": {
+      "eligible_for_full_milestone": false,
+      "main": "48acb5bbc4bff82bfd94bbb729854fdc494b2fbb",
+      "intervening_paths": 10,
+      "overlap": 0,
+      "reason": "No overlapping changes; milestone acceptance remains incomplete. Retain scoped qualification and do not mark closed."
+    },
+    "live_ready": false
+  }
 }

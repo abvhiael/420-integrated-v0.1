@@ -108,3 +108,11 @@ Final source `03801b8b3dc68901669e4c925336cd504d3f53c8`. 38 distinct passing tes
 - Next active milestone: DT-R09 — Media processing and Compute integration.
 
 Permanent integration receipt: `qualification/doobtube-dt-r08-merge-receipt.json`.
+
+## DT-R09 scoped qualification checkpoint — 2026-12-29
+
+- Source: `8f88e228dde248b1f77263cc3c7b894b20fc6fc7`; retained archive checkpoint: `62f01f119170d4062cc834696181d857a697303c`.
+- All 15 codec profiles, real ClamAV deterministic signature check, 14 node/lease tests, actual derivative encoding and six resource-bound subcases passed. Actual Storage provider custody/restart/duplicate ingestion and Rights/funding rejection exercised with canonical RPC/Rights fixtures. Compute binding ABI fixture and affected custody qualification passed.
+- Twelve original ZIPs (including failed attempts) archived and independently verified by SHA-256, CRC and Git blob identity in `qualification/doobtube-dt-r09/`. Successful unaffected results retained; ten branch runs confined to the DT-R09 workflow, no manual dispatch or unrelated runs observed.
+- Exact final code matches final resource qualification; later evidence-only changes do not alter runtime. Current main has ten intervening changed paths and zero overlap. Temporary qualification workflow/request must not be integrated.
+- DT-R09 remains OPEN: executable Media owner worker dispatch/result composition and actual canonical contract interaction/confirmation/reconciliation qualification are not yet demonstrated. Live owner configuration and authentic jobs/placements/rights, provider credentials and production scanner signatures remain release gates. No merge or formal closure asserted. See `DT-R09-ACCEPTANCE.json`.

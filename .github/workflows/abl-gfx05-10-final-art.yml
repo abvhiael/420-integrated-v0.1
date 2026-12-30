@@ -1,0 +1,34 @@
+name: GFX-05.10 Final Affected Artwork Qualification
+on:
+  push:
+    branches:
+      - art/abl-gfx05-10-prairie-dawn-tail-final
+    paths:
+      - '.github/workflows/abl-gfx05-10-final-art.yml'
+permissions:
+  contents: write
+jobs:
+  native-artwork-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn
+            qualification/abl-gfx05-10
+            docs/games/a-buds-life
+      - name: Correct seven source tails and qualify static art
+        run: |
+          python3 -c 'import PIL,numpy' || python3 -m pip install --disable-pip-version-check Pillow numpy
+          python3 qualification/abl-gfx05-10/final-static-art.py
+      - name: Archive exact affected artwork
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-*.png bong-goggles/web/assets/games/a-buds-life/characters/prairie-dawn/reference/abl-contact-gfx-05-prairie-dawn-vegetative-growth-poses.png qualification/abl-gfx05-10/final-native-qualification.json qualification/abl-gfx05-10/final-anchor-calibration.json qualification/abl-gfx05-10/abl-contact-gfx-05-prairie-dawn-all-poses.png
+          test "$(git diff --cached --name-only | wc -l)" -eq 11
+          git commit -m 'GFX-05.10: archive seven localized tail corrections and final static-art registration [skip ci] [CF-Pages-Skip]'
+          git push origin HEAD:refs/heads/art/abl-gfx05-10-prairie-dawn-tail-final

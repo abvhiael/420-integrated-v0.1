@@ -25,6 +25,30 @@
       "result": "PASS nine actual service and relay tests, bounded concurrent fixture and suspension",
       "path": "qualification/doobtube-dt-r18/dt-r18-18273498971.zip",
       "verification": "Original ZIP SHA-256 matched GitHub; CRC, pinned source, independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273639321,
+      "name": "dt18-recovery",
+      "run_id": 52831003467,
+      "source": "68a81305be32ac42761172487708154f0e359a1c",
+      "bytes": 555,
+      "sha256": "8a9f1a9606fb6bdafe5d237ce7ada3242f281c2c2bb446832c6e5b6228eb266d",
+      "git_blob": "69b1b586013f08aa87d9666c2385d5ccccd6498e",
+      "result": "PASS three telemetry, alert, restored service and worker retry tests",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273639321.zip",
+      "verification": "Original ZIP SHA-256, CRC, pinned source and independently computed Git blob matched."
+    },
+    {
+      "artifact_id": 18273397492,
+      "name": "dt18-live-endurance",
+      "run_id": 52831003467,
+      "source": "68a81305be32ac42761172487708154f0e359a1c",
+      "bytes": 510,
+      "sha256": "ec49f948ecd69f0835e303730e1bb353da90ed3a7d52246b8ca69cba995e04f9",
+      "git_blob": "ec1093a9d8d4b2faabc19325ac733faf7e153d72",
+      "result": "PASS actual owner journal endurance with controlled authority and normalized clip fixture",
+      "path": "qualification/doobtube-dt-r18/dt-r18-18273397492.zip",
+      "verification": "Original ZIP SHA-256, CRC, pinned source and independently computed Git blob matched."
     }
   ],
   "initial": {
@@ -45,5 +69,18 @@
       "elapsed_seconds": 0.117
     },
     "storage": "256 MiB persisted staging admission budget refused and recovered"
-  }
+  },
+  "recovery": {
+    "run": 52831003467,
+    "source": "68a81305be32ac42761172487708154f0e359a1c",
+    "python_tests": 3,
+    "go_tests": 1,
+    "recovery_elapsed_seconds": 0.067,
+    "logical_live_seconds": 183,
+    "confirmed_clips": 60,
+    "codec_outage_recovered": true,
+    "cold_reconnect": true,
+    "retention_clips_max": 2
+  },
+  "invalid_workflow_without_jobs": 52830726323
 }

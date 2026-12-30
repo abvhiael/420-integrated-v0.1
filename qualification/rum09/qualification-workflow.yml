@@ -112,7 +112,9 @@ jobs:
         run: |
           set -euo pipefail
           for browser in chromium firefox webkit; do
-            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser
+            RUM09_BROWSER="$browser" RUMMY_TABLETOP_EVIDENCE="$PWD/rum09-output/$browser" go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestRUM08AuthenticatedBrowser$' | tee "rum09-output/$browser/postgres.log"
+            grep -q 'RUM08 AUTHENTICATED BROWSER RESPONSIVE AND RECOVERY PASS' "rum09-output/$browser/postgres.log"
+          done
       - name: Seal exact-source evidence
         if: always()
         run: |
@@ -131,37 +133,6 @@ jobs:
           set -euo pipefail
           mkdir -p qualification/rum09/receipts
           cp -R rum09-output/. qualification/rum09/receipts/
-          (cd qualification/rum09/receipts && sha256sum -c SHA256SUMS)
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/rum09/receipts/
-          git commit -m 'RUM-09: archive authenticated multiplayer and responsive evidence [skip ci]'
-          git push origin HEAD:refs/heads/implementation/rum-09-accessibility
-          git fetch --depth=1 origin refs/heads/implementation/rum-09-accessibility
-          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
-          git checkout --detach FETCH_HEAD
-          (cd qualification/rum09/receipts && sha256sum -c SHA256SUMS)
- | tee "rum09-output/$browser/postgres.log"
-            grep -q 'RUM08 AUTHENTICATED BROWSER RESPONSIVE AND RECOVERY PASS' "rum09-output/$browser/postgres.log"
-          done
-      - name: Seal exact-source evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          cd rum09-output
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rum09-authenticated-multiplayer
-          path: rum09-output/
-      - name: Archive and independently verify passing receipts
-        if: success()
-        run: |
-          set -euo pipefail
-          mkdir -p qualification/rum09/receipts
-          cp rum09-output/* qualification/rum09/receipts/
           (cd qualification/rum09/receipts && sha256sum -c SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

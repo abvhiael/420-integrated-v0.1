@@ -66,7 +66,9 @@
     "gfx05PossumCalibration": "qualification/abl-gfx05-08/final-anchor-calibration.json",
     "gfx05PossumConsolidatedReview": "qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
     "gfx05PossumIndependentReadback": "qualification/abl-gfx05-08/independent-readback.json",
-    "gfx05PossumStatus": "qualified-pending-merge; static art only"
+    "gfx05PossumStatus": "closed",
+    "gfx05PossumMergeCommit": "d2895713de88f75dbe1b801255e0165b6fc4bc3b",
+    "gfx05PossumClosureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -43634,7 +43636,7 @@
         ],
         "status": "in-progress-native-candidates",
         "registeredPhysicalAssets": 324,
-        "notes": "72 canonical neutral age sprites; 252 of 504 additional non-neutral native combinations qualified across six characters (Possum integration pending); no runtime approval."
+        "notes": "72 canonical neutral age sprites; 252 of 504 additional non-neutral native combinations qualified and integrated across six characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",

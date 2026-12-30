@@ -52833,11 +52833,13 @@
     "closureReceipt": "qualification/abl-gfx05-07/merge-and-closure.json"
   },
   "possumMaloneQualification": {
-    "status": "qualified-pending-merge; native artwork and art-only calibration",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b",
     "calibrationRef": "qualification/abl-gfx05-08/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-08/abl-contact-gfx-05-possum-malone-all-poses.png",
     "projectionExceptions": 27,
-    "independentReadback": "qualification/abl-gfx05-08/independent-readback.json"
+    "independentReadback": "qualification/abl-gfx05-08/independent-readback.json",
+    "mergeCommit": "d2895713de88f75dbe1b801255e0165b6fc4bc3b",
+    "closureReceipt": "qualification/abl-gfx05-08/merge-and-closure.json"
   }
 }

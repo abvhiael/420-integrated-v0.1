@@ -141,6 +141,7 @@ class Handler(BaseHTTPRequestHandler):
     def _protected(self):
         parsed=urlparse(self.path)
         path=parsed.path
+        if self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/broadcast-viewers/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/[1-9][0-9]{0,2}",path):return False
         prefs=path=="/v1/preferences" and self.command in ("GET","PUT")
         optional=self.command in ("GET","HEAD") and re.fullmatch(r"/native/media/v1/(?:publications/dt-[0-9a-f]{64}(?:/locator)?|playback/dt-[0-9a-f]{64}/[A-Za-z0-9_-]{1,512}\.[A-Za-z0-9_-]{43})",path)
         if optional and not self.headers.get("X-DoobTube-Assertion"):return False
@@ -248,6 +249,12 @@ class Handler(BaseHTTPRequestHandler):
         suffix=target.suffix.lower()
         ctype={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json"}.get(suffix,"application/octet-stream")
         self._file(target,ctype)
+
+    def do_HEAD(self):
+        if self._protected():return
+        parsed=urlparse(self.path)
+        if parsed.path.startswith("/native/media/v1/broadcast-viewers/"):return self._native(parsed)
+        self.send_error(405)
 
     def do_POST(self):
         if self._protected():return

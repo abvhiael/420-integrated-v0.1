@@ -67,3 +67,14 @@ Permanent integration receipt: `qualification/doobtube-dt-r04-r05-merge-receipt.
 ## DT-R06 repository qualification — 2026-12-29
 
 Exact final source `7dc733163a6380f00c16e1c23b9bb6c4482fb59e`. 64 distinct passing tests (21 new persistence tests across SQLite and real PostgreSQL 16, 43 affected existing regressions); initial 58 of 59 passed, one launcher test lacked web build; corrective 28 of 28 passed including new cross-replica replay, worker completion fencing and actual PostgreSQL service composition. Previously successful unaffected tests and container build on `f5f62387d05b294a75f8b68b879a291a818d3bbf` retained; final source has unchanged build inputs, changed runtime code qualified directly. Three original ZIPs independently checked against GitHub SHA-256 and Git blob identities. Schema v3 inventories ten tables, transaction-safe migration, pool ownership, role denial, leases and dead letters, durable local idempotency and owner-reconciled job effects, shared edge nonce replay, logical backup and restore. Live DB and owner-specific external adapters remain unprovisioned; no live readiness claim. See `DT-R06-ACCEPTANCE.json` and `qualification/doobtube-dt-r06/RECEIPT.json`. Integration pending; DT-R07 follows.
+
+## DT-R06 final closure — 2026-12-29
+
+- Merge: `326066fd07192a5532fee8a4d6afa42f45fcca99`; prior main `7fff9fe2477ad1872af65cfc842b24e10069e35b`; qualified parent `2073e5010181b3861c5d53b2d85c9a28d4c7e79e`.
+- All 35 integration paths and three subtree identities verified; 165 intervening paths across 45 commits preserved without overlap or runtime dependency drift. The DoobTube runtime tree is identical to qualified source `7dc733163a6380f00c16e1c23b9bb6c4482fb59e`.
+- Three original ZIP blob identities match retained independent SHA-256 receipts; 14 archived evidence files retained. Qualification: 64 distinct passing tests (21 persistence, 43 affected regressions), 0 unresolved failures. Initial missing launcher fixture corrected by the targeted run. Container and Compose build acceptance retained from `f5f62387d05b294a75f8b68b879a291a818d3bbf`; no claim of a final-source image build.
+- Non-force two-parent merge accepted and verified on main; no protection changes, no PR, no new qualification or merge-triggered workflow observed.
+- DT-R06 CLOSED at repository scope; DT-F07, DT-F26 and DT-F27 closed at repository scope. Live PostgreSQL, owner-specific external reconciliation adapters and physical/PITR backup infrastructure are not provisioned. Canonical projection rebuilding and worker registration remain DT-R07; DT-F05 and DT-F06 remain open. No live deployment or release readiness claimed.
+- Next active milestone: DT-R07 — Indexing and finality.
+
+Permanent integration receipt: `qualification/doobtube-dt-r06-merge-receipt.json`.

@@ -14,3 +14,5 @@ Entry: [RUM-11](RUM-11-LOCAL-PRODUCTION.md) closed on owner acceptance, with res
 - [ ] Permanently archive evidence, verify integration and close RUM-12 only on actual acceptance.
 
 No production activation or additional CI is initiated by this entry record.
+
+**RUM-UX01 reconciliation:** canonical overlay delivery and actual card/navigation browser evidence are verified by [RUM-UX01](RUM-UX01-CARD-FRONTS.md) (560/560 HTTP checks; all 54 card faces on all three viewports). RUM-11-F01 is narrowed to the separate outstanding final complete-match automated qualification, not rerun in this UX correction. Owner acceptance remains recorded; production multiplayer remains deferred.

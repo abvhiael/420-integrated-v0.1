@@ -18,7 +18,7 @@ async function json(response,label){
 function idem(key){key=bounded(key,128);if(!key)throw Error('idempotency key required');return {'content-type':'application/json','Idempotency-Key':key};}
 class Client{
   constructor(url,label,fetchImpl=globalThis.fetch,auth=null){this.base=baseURL(url,label);this.label=label;this.fetch=fetchImpl;this.auth=auth;if(auth&&new URL(this.base).origin!==globalThis.location?.origin)throw Error('Authenticated services must use same origin');}
-  async req(path,options={}){const auth=this.auth,epoch=auth?.epoch;const privateCall=options.method&&options.method!=='GET'||path==='/v1/preferences'||path.startsWith('/v1/livestreams/')||path.startsWith('/v1/uploads/');const response=await json(await this.fetch(this.base+path,{...options,cache:'no-store',credentials:auth?'same-origin':'omit',redirect:'error',headers:{accept:'application/json',...(options.headers||{})}}),this.label);if(auth&&privateCall&&epoch!==auth.epoch)throw Error('Authority changed during request');return response;}
+  async req(path,options={}){const auth=this.auth,epoch=auth?.epoch;const privateCall=options.method&&options.method!=='GET'||path==='/v1/preferences'||path.startsWith('/v1/livestreams/')||path.startsWith('/v1/uploads/')||path.startsWith('/v1/publications/');const response=await json(await this.fetch(this.base+path,{...options,cache:'no-store',credentials:auth?'same-origin':'omit',redirect:'error',headers:{accept:'application/json',...(options.headers||{})}}),this.label);if(auth&&privateCall&&epoch!==auth.epoch)throw Error('Authority changed during request');return response;}
 }
 export class DoobTubeService extends Client{
   constructor(args={}){super(args.baseUrl,'DoobTube',args.fetchImpl,args.auth);}
@@ -32,6 +32,9 @@ export class MediaService extends Client{
   compatibility(){return this.req('/v1/compatibility');}
   assets({cursor='',limit=24}={}){const q=new URLSearchParams({limit:String(limit)});if(cursor)q.set('cursor',bounded(cursor));return this.req('/v1/assets?'+q);}
   asset(id){id=bounded(id);if(!id)throw Error('asset id required');return this.req('/v1/assets/'+encodeURIComponent(id));}
+  publication(id){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id);}
+  playbackLocator(id){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id+'/locator');}
+  changePublication(id,payload,key){if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Invalid publication identity');return this.req('/v1/publications/'+id,{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   search(query,{cursor='',limit=24}={}){const q=new URLSearchParams({q:bounded(query,160),limit:String(limit)});if(cursor)q.set('cursor',bounded(cursor));return this.req('/v1/search?'+q);}
   admitUpload(payload,key){return this.req('/v1/uploads/admit',{method:'POST',headers:idem(key),body:JSON.stringify(payload)});}
   uploadStatus(id){return this.req('/v1/uploads/'+encodeURIComponent(bounded(id,64)));}

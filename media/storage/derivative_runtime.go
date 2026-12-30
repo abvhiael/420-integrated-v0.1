@@ -1,6 +1,7 @@
 package storage
 
 import (
+ "bytes"
  "context"
  "crypto/sha256"
  "encoding/hex"
@@ -53,6 +54,8 @@ func NewCanonicalDerivativeRuntime(u *ScopedVideoUploads,chain medianode.ChainAd
  // Keep upload records separate from codec staging and journals.
  rel,err:=filepath.Rel(u.Root,cfg.Root)
  if err!=nil||rel=="."||rel!=".."&&!strings.HasPrefix(rel,".."+string(os.PathSeparator)){return nil,ErrAccessDenied}
+ reverse,err:=filepath.Rel(cfg.Root,u.Root)
+ if err!=nil||reverse=="."||reverse!=".."&&!strings.HasPrefix(reverse,".."+string(os.PathSeparator)){return nil,ErrAccessDenied}
  return &CanonicalDerivativeRuntime{uploads:u,chain:chain,operator:operator,codec:codec,root:filepath.Clean(cfg.Root)},nil
 }
 
@@ -162,4 +165,102 @@ func (r *CanonicalDerivativeRuntime) Generate(parent context.Context,id [32]byte
  if err=r.save(journal);err!=nil{return zero,err}
  keep=true
  return set,nil
+}
+
+// CommitArtifacts verifies the exact three pre-existing owner-authorized
+// placements. The journal binds one immutable placement set before any
+// external storage operation; replay uses the same provider idempotency keys.
+// The returned reference is private processing evidence, not public readiness.
+func (r *CanonicalDerivativeRuntime) CommitArtifacts(parent context.Context,id [32]byte,placements []DerivativePlacement)(medianode.Result,error){
+ var zero medianode.Result
+ started:=time.Now()
+ j,err:=r.job(parent,id);if err!=nil{return zero,err}
+ ctx,cancel:=context.WithDeadline(parent,j.Deadline);defer cancel()
+ unlock,err:=r.lock(id);if err!=nil{return zero,err};defer unlock()
+ rec,_,err:=r.source(ctx,j,false);if err!=nil{return zero,err}
+ saved,err:=r.load(id);if err!=nil{return zero,err}
+ if err=r.validate(j,rec,saved);err!=nil{return zero,err}
+ if len(placements)!=3{return zero,ErrDependencyMismatch}
+ // Copy the caller's slice; no subsequent changes may alter the plan.
+ placements=append([]DerivativePlacement(nil),placements...)
+ if len(saved.Placements)!=0{
+  a,_:=json.Marshal(saved.Placements);b,_:=json.Marshal(placements)
+  if !bytes.Equal(a,b){return zero,ErrDependencyMismatch}
+ }
+ // Validate every placement and right before any provider mutation.
+ for i,p:=range placements{
+  item:=saved.Set.Items[i]
+  if p.Kind!=item.Kind||!strings.EqualFold(p.Placement.Consumer,j.Requester)||p.Placement.Object.ShardIndex!=0||p.Placement.Object.ShardRoot!=item.SHA256||p.Placement.Object.SizeBytes!=item.Size||hex.EncodeToString(p.Rights.ProvenanceHash[:])!=item.SHA256||p.Placement.Object.ObjectID==rec.Admission.ObjectID||p.Placement.Object.CommitmentID==rec.Admission.CommitmentID{return zero,ErrDependencyMismatch}
+  for k:=0;k<i;k++{if p.Placement.Object.ObjectID==placements[k].Placement.Object.ObjectID||p.Placement.Object.CommitmentID==placements[k].Placement.Object.CommitmentID{return zero,ErrDependencyMismatch}}
+  if err=r.checkPlacement(ctx,j,p);err!=nil{return zero,err}
+ }
+ if len(saved.Placements)==0{
+  saved.Placements=placements
+  if err=r.save(saved);err!=nil{return zero,err}
+ }
+ for i,p:=range placements{
+  current,x:=r.job(ctx,id);if x!=nil{return zero,x}
+  if current.InputRef!=j.InputRef||current.Requester!=j.Requester{return zero,ErrDependencyMismatch}
+  if _,_,x=r.source(ctx,current,false);x!=nil{return zero,x}
+  if x=r.checkPlacement(ctx,current,p);x!=nil{return zero,x}
+  body,x:=r.bytes(saved.Set.Items[i]);if x!=nil{return zero,x}
+  if saved.OutputRef==([32]byte{}){
+   idem:=hashID("420/MEDIA/DERIVATIVE/INGEST/V1",id,p.Kind,p.Placement.Object.CommitmentID)
+   plan,x:=r.uploads.Provider.Prepare(ctx,p.Placement,idem);if x!=nil{return zero,x}
+   if _,x=r.uploads.Provider.Ingest(ctx,p.Placement,plan,bytes.NewReader(body));x!=nil{return zero,x}
+  }
+  readback,ev,x:=r.uploads.Provider.ReadStored(ctx,p.Placement)
+  if x!=nil{return zero,x}
+  if !bytes.Equal(readback,body)||!wholeDerivative(p,ev){return zero,ErrDependencyMismatch}
+ }
+ current,err:=r.job(ctx,id);if err!=nil{return zero,err}
+ if current.InputRef!=j.InputRef||current.Requester!=j.Requester{return zero,ErrDependencyMismatch}
+ if _,_,err=r.source(ctx,current,false);err!=nil{return zero,err}
+ for _,p:=range placements{if err=r.checkPlacement(ctx,current,p);err!=nil{return zero,err}}
+ evidence:=word(saved.Set.EvidenceSHA256)
+ if evidence==([32]byte{}){return zero,ErrDependencyMismatch}
+ // Bind the result reference to the exact job, source, portable local
+ // processing evidence, canonical output placements and Rights records.
+ raw,err:=json.Marshal(struct{
+  Domain string
+  Job,Input [32]byte
+  Requester,Source,Evidence string
+  Placements []DerivativePlacement
+ }{"420/MEDIA/CANONICAL-DERIVATIVES/V1",id,j.InputRef,j.Requester,saved.Set.SourceSHA256,saved.Set.EvidenceSHA256,placements})
+ if err!=nil{return zero,err}
+ ref:=sha256.Sum256(raw)
+ if saved.OutputRef!=([32]byte{})&&saved.OutputRef!=ref{return zero,ErrDependencyMismatch}
+ if ctx.Err()!=nil{return zero,ctx.Err()}
+ saved.OutputRef=ref
+ if err=r.save(saved);err!=nil{return zero,err}
+ return medianode.Result{OutputRef:ref,EvidenceHash:evidence,StartedAt:started,FinishedAt:time.Now()},nil
+}
+func wholeDerivative(p DerivativePlacement,ev provider.MediaPlacementEvidence)bool{
+ now:=time.Now()
+ return ev.DataShards==1&&ev.TotalShards==1&&ev.ObjectSize==p.Placement.Object.SizeBytes&&ev.ObjectRoot=="0x"+p.Placement.Object.ShardRoot&&ev.Assignment.Active&&!ev.Assignment.StartTime.After(now)&&ev.Assignment.EndTime.After(now)
+}
+func (r *CanonicalDerivativeRuntime) checkPlacement(ctx context.Context,j medianode.Job,p DerivativePlacement)error{
+ if ctx.Err()!=nil{return ctx.Err()}
+ if !strings.EqualFold(p.Placement.Consumer,j.Requester){return ErrAccessDenied}
+ if err:=r.uploads.Guard.AuthorizePublication(ctx,authority.Actor{Wallet:j.Requester},p.Rights);err!=nil{return err}
+ ev,err:=r.uploads.Provider.Reader.VerifyMediaPlacement(ctx,p.Placement,false)
+ if err!=nil{return err}
+ if !wholeDerivative(p,ev){return ErrCanonicalNotReady}
+ return nil
+}
+
+// CommitResult is the explicit owner-side entrypoint for the canonical
+// Media market. It refuses to submit a result until every output is verified.
+func (r *CanonicalDerivativeRuntime) CommitResult(ctx context.Context,id [32]byte,placements []DerivativePlacement)(medianode.Result,error){
+ result,err:=r.CommitArtifacts(ctx,id,placements)
+ if err!=nil{return medianode.Result{},err}
+ j,err:=r.job(ctx,id)
+ if err!=nil{return medianode.Result{},err}
+ if _,_,err=r.source(ctx,j,false);err!=nil{return medianode.Result{},err}
+ for _,p:=range placements{if err=r.checkPlacement(ctx,j,p);err!=nil{return medianode.Result{},err}}
+ if err=ctx.Err();err!=nil{return medianode.Result{},err}
+ if err=r.chain.CommitResult(ctx,id,result.OutputRef);err!=nil{return medianode.Result{},err}
+ // The chain adapter submits the transaction; confirmation remains
+ // separate and must be observed from the canonical market.
+ return result,nil
 }

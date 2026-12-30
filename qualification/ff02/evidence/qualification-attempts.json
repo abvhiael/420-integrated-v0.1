@@ -1,0 +1,29 @@
+{
+  "source": "3cce6d91925801b29803e6557e35fd312446b752",
+  "attempts": [
+    {
+      "runId": 52825428822,
+      "conclusion": "failure",
+      "jobs": 0,
+      "diagnosis": "Job-level runner context configuration; corrected before attempt 2"
+    },
+    {
+      "runId": 52826037237,
+      "jobId": 163523542131,
+      "conclusion": "failure",
+      "passed": [
+        "Exact source and original master archive",
+        "Locked frontend dependencies and focused artwork tests (3/3)"
+      ],
+      "failure": "Sparse checkout omitted packages/rummy/tabletop/build-internal.mjs required by the existing shared publication build",
+      "archive": {
+        "artifactId": 18271477686,
+        "sha256": "38a8fb6671570b361f2f50469db8a041fe4e328117464e64a6594b17c0e29c53",
+        "bytes": 2139,
+        "blob": "b931d8c2b592c817437f91292187acfddc18e31e"
+      }
+    }
+  ],
+  "nextRun": 52826399314,
+  "qualificationStatus": "pending"
+}

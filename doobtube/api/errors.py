@@ -2,7 +2,8 @@
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True)
+# Exception traceback/context attributes must remain writable across transactions.
+@dataclass
 class APIError(Exception):
     code: str
     message: str

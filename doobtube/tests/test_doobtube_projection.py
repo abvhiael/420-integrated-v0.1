@@ -1,4 +1,4 @@
-import concurrent.futures,tempfile,threading,unittest
+import concurrent.futures,tempfile,threading,unittest,subprocess,sys,os
 from datetime import datetime,timezone
 from dataclasses import replace
 from pathlib import Path
@@ -76,6 +76,10 @@ class Checks:
         restarted=Store(self.path,dsn=self.dsn)
         try:self.assertEqual(ids(Projection(restarted)),{"a":"new"})
         finally:restarted.close()
+        script='from doobtube.api.persistence import Store;from doobtube.api.projection import Projection;import os;s=Store(os.environ["PROJECTION_PATH"],dsn=os.environ.get("PROJECTION_DSN"));assert Projection(s).local_page("",10)["items"][0]["title"]=="new";s.close()'
+        env={**os.environ,"PROJECTION_PATH":self.path};env.pop("PROJECTION_DSN",None)
+        if self.dsn:env["PROJECTION_DSN"]=self.dsn
+        subprocess.run([sys.executable,"-c",script],env=env,check=True,timeout=10)
     def test_owner_snapshot_visibility_expiry_and_consistency(self):
         class Owner:
             def __init__(self):self.rows={k:{"id":k,"status":"READY","visibility":"PUBLIC"} for k in ("a","b","c")}

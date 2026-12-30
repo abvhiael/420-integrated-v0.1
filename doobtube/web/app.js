@@ -159,6 +159,7 @@ async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
   try{
     const asset=await state.media.publication(id);
     if(epoch!==state.playbackEpoch||authority!==state.authorityEpoch||parseRoute(location.hash).param!==id)return;
+    if(asset.id!==id)throw Error('Publication identity mismatch');
     state.selected=asset;renderAsset(asset);
     if(asset.status!=='PUBLISHED'){text('#playback-state',asset.status);return;}
     const grant=await state.media.playbackLocator(id);

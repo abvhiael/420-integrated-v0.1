@@ -88,12 +88,12 @@ test('Media authority handshake rejects foreign chain, network and incompatible 
 });
 
 test('DT-R15 canonical share links are root-relative, current and privacy bounded',()=>{
- const id='dt-'+'a'.repeat(64),v={id,status:'PUBLISHED',visibility:'PUBLIC'};
+ const id='dt-'+'a'.repeat(64),v={id,status:'PUBLISHED',visibility:'PUBLIC',mime_type:'video/mp4'};
  assert.equal(canonicalWatchPath(id),'/#/watch/'+id);
  assert.equal(shareReference(v,id,DOOBTUBE_ORIGIN),DOOBTUBE_ORIGIN+'/#/watch/'+id);
  assert.equal(parseRoute(new URL(shareReference(v,id,DOOBTUBE_ORIGIN)).hash).param,id);
  assert.equal(shareReference({...v,visibility:'UNLISTED'},id,DOOBTUBE_ORIGIN),DOOBTUBE_ORIGIN+'/#/watch/'+id);
- for(const x of [{...v,visibility:'PRIVATE'},{...v,status:'UNAVAILABLE'},{...v,id:'dt-'+'b'.repeat(64)}])assert.throws(()=>shareReference(x,id,DOOBTUBE_ORIGIN),/not shareable/);
+ for(const x of [{...v,visibility:'PRIVATE'},{...v,status:'UNAVAILABLE'},{...v,mime_type:'image/jpeg'},{...v,id:'dt-'+'b'.repeat(64)}])assert.throws(()=>shareReference(x,id,DOOBTUBE_ORIGIN),/not shareable/);
  assert.throws(()=>shareReference(v,id,'https://other.example'),/unavailable/);
  for(const bad of ['legacy-asset','../private','dt-'+'A'.repeat(64),id+'/extra'])assert.throws(()=>canonicalWatchPath(bad),/Invalid/);
  assert.equal(parseRoute('#/watch/%ZZ').name,'home');

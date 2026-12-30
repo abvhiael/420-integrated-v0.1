@@ -21,7 +21,7 @@ export function canonicalWatchPath(id){
 // deployments must not advertise an unverified production reference.
 export function shareReference(current,id,origin){
  if(origin!==DOOBTUBE_ORIGIN)throw Error('Canonical DoobTube sharing unavailable on this origin.');
- if(current?.id!==id||current.status!=='PUBLISHED'||!['PUBLIC','UNLISTED'].includes(current.visibility))throw Error('Publication is not shareable.');
+ if(current?.id!==id||current.status!=='PUBLISHED'||!['PUBLIC','UNLISTED'].includes(current.visibility)||typeof current.mime_type!=='string'||!current.mime_type.startsWith('video/'))throw Error('Publication is not shareable.');
  return DOOBTUBE_ORIGIN+canonicalWatchPath(id);
 }
 // Bind an in-app destination to the selected current consent revision and

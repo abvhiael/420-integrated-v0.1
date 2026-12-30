@@ -67,3 +67,44 @@ class OwnerBrowser(unittest.TestCase):
             self.assertTrue(pref["autoplay"])
             page.locator("#disconnect-wallet").click();page.wait_for_function("document.querySelector('#subscription-list').children.length===0")
             browser.close()
+
+class EcosystemShareBrowser(unittest.TestCase):
+    def test_canonical_share_on_fallback_path(self):
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch()
+            page=browser.new_page()
+            page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.copied=value}}})")
+            visibility="PUBLIC"; current_id=ID
+            def route(r):
+                p=urlsplit(r.request.url).path
+                def reply(data,code=200,raw=False):
+                    r.fulfill(status=code,content_type="application/json",body=json.dumps(data if raw else {"version":"v1","data":data}))
+                if p=="/runtime-config.json":
+                    cfg=json.loads((ROOT/"runtime-config.json").read_text());cfg["network"]={"chainId":420,"network":"testnet"};cfg["services"]["doobtube"]["baseUrl"]=ORIGIN;cfg["services"]["media"]["baseUrl"]=ORIGIN+"/native/media";return reply(cfg,raw=True)
+                if p.endswith("/compatibility"):return reply({"service_id":"420/service/media/v1","api_version":"v1","compatibility_major":1,"minimum_client_major":1,"chain_id":420,"network":"testnet"})
+                if p.endswith("/capabilities"):return reply({"service_id":"420/service/media/v1","api_version":"v1","compatibility_major":1,"features":{"media.video_publication_v1":True}})
+                if p=="/v1/feed":return reply({"items":[],"next_cursor":""})
+                if p.endswith("/publications/"+ID):return reply({"id":current_id,"status":"PUBLISHED","visibility":visibility,"version":1,"mime_type":"video/mp4"})
+                if p.endswith("/locator"):return reply({},403)
+                file=ROOT/(p.lstrip("/") or "index.html")
+                if file.is_file():return r.fulfill(status=200,content_type=mimetypes.guess_type(file)[0] or "application/octet-stream",body=file.read_bytes())
+                return r.fulfill(status=404,body="")
+            page.route(ORIGIN+"/**",route)
+            page.goto(ORIGIN+"/404.html#/watch/"+ID)
+            page.wait_for_function("document.querySelector('#watch-state').textContent==='PUBLISHED'",timeout=15000)
+            page.locator("#share-media").click()
+            page.wait_for_function("window.copied!==undefined")
+            self.assertEqual(page.evaluate("window.copied"),ORIGIN+"/#/watch/"+ID)
+            visibility="UNLISTED";page.evaluate("delete window.copied")
+            page.locator("#share-media").click()
+            page.wait_for_function("window.copied!==undefined")
+            self.assertEqual(page.evaluate("window.copied"),ORIGIN+"/#/watch/"+ID)
+            visibility="PRIVATE";page.evaluate("delete window.copied")
+            page.locator("#share-media").click()
+            page.wait_for_function("document.querySelector('#global-status').textContent.includes('not shareable')")
+            self.assertIsNone(page.evaluate("window.copied"))
+            visibility="PUBLIC";current_id="dt-"+"b"*64
+            page.locator("#share-media").click()
+            page.wait_for_function("document.querySelector('#global-status').textContent.includes('not shareable')")
+            self.assertIsNone(page.evaluate("window.copied"))
+            browser.close()

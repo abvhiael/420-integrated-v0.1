@@ -1,9 +1,5 @@
 {
-  "candidate": "6aef65b185843644dd3ac3d8cdd30278ae497385",
-  "scope": "Authenticated Chromium Firefox WebKit only; preserve and independently archive completed local and worker receipts",
-  "priorRuns": [
-    52652271764,
-    52653232095
-  ],
+  "candidate": "562ab23f6620a2b9236a541b8d75a2e6cd5e4bb4",
+  "scope": "Prospective CI trigger and integration-only path preflight; no gameplay tests",
   "production": false
 }

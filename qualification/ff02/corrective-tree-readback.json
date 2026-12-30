@@ -1,0 +1,16 @@
+{
+  "milestone": "FF-02",
+  "source": "d7583d77078fbb034e59802fee2753e2ddbcf0ee",
+  "reconciledAgainst": "d49e09f4ca84baa02f219859b3069b1be5d61654",
+  "assetTree": "92c6886e3ca4cdc0d618bf79e7d19da3c4ad5cd6",
+  "qualificationTree": "bf012885ffedd13c1749d8fb3ef43b957fc2f377",
+  "manifestRows": 502,
+  "runtime": 453,
+  "correctiveAssets": 88,
+  "archiveParts": 28,
+  "assetMismatches": [],
+  "archiveMismatches": [],
+  "verifiedBy": "Independent Git tree readback of paths, byte lengths and Git blob SHA-1 values; all manifest rows and archive segments matched.",
+  "publication": "pending",
+  "browser": "pending"
+}

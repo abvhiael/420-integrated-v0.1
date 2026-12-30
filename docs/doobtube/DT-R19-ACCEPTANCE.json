@@ -26,8 +26,8 @@
   },
   "external_gates": {
     "cloudflare": "Authenticated list returned HTTP 200 with zero exact doobtube matches; named settings and all three historical build records returned HTTP 403; no change made",
-    "hosting": "Connected Render workspace has no dedicated DoobTube service; central 420ID is suspended; no dedicated live host or admitted ingress",
-    "persistence": "Dedicated Neon PostgreSQL 16 application and gateway databases provisioned; application schema v5/14 tables and gateway schema/3 tables verified with separate runtime and owner roles and cross-database CONNECT denial. Deployed DSN injection, TLS, process connectivity and backup/recovery remain open.",
+    "hosting": "Dedicated DoobTube host and admitted ingress remain absent. Shared 420ID Render service is suspended after crash-loop; its Neon acceptance branch is archived and existing compute start returned HTTP 423 quota exceeded.",
+    "persistence": "Dedicated application/gateway databases and role grants verified; provider snapshot and isolated PITR recovery of a synthetic record passed. Scheduled backup rejected by provider (HTTP 404); actual deployed process connectivity, TLS, backup SLA and full application recovery remain open.",
     "worker": "Repository process and deployment unit qualified; no trusted live history source or runtime credential",
     "gateway": "Dedicated gateway database and exact runtime grants qualified by live PostgreSQL readback; Go gateway compiled and isolated qualification retained. Live central issuer registration, secret injection and actual process remain open.",
     "dns_tls": "No verified canonical ingress target, public TLS or hostname-scoped HTTPS redirect",
@@ -38,11 +38,12 @@
     "base": "b478cdfd00390b02443b25e45305ebb397ac1b35",
     "status": "HOLD_MAIN_MERGE",
     "reason": "Existing Cloudflare automatic deployment settings cannot be verified. Merging the new static review Worker could cause an uncontrolled live activation. Preserve source-qualified candidate and require confirmed upload-only configuration before merge.",
-    "reconciled_main": "40d465d9c7d00b3fc42a0261fa544530e0661614",
+    "reconciled_main": "e6173b0b4dc67319cf3fed5662905bff257a1467",
     "synchronization_commit": "49d7e2e16d00003bdd3ff2314a44126ea90e101d"
   },
   "next": "DT-R19 remains active; DT-R20 remains not started",
   "evidence": "qualification/doobtube-dt-r19/receipt.json",
   "persistence_evidence": "qualification/doobtube-dt-r19/neon-persistence-readback.json",
-  "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json"
+  "gateway_persistence_evidence": "qualification/doobtube-dt-r19/neon-gateway-readback.json",
+  "recovery_and_issuer_evidence": "qualification/doobtube-dt-r19/neon-recovery-and-issuer-readback.json"
 }

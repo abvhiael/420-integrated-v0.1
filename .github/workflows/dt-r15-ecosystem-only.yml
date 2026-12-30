@@ -1,0 +1,90 @@
+name: DT-R15 scoped ecosystem interoperability
+on:
+  push:
+    branches: [dt-r15-ecosystem-only]
+    paths: [dt-r15-ecosystem.request]
+permissions:
+  contents: read
+jobs:
+  reference-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 16c09e803b262e36d0deb0ceab3719a4a4c17e89
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Qualify exact Media reference and SmokeSignals consumer persistence and reward isolation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+          d="$RUNNER_TEMP/dt-r15-consumer"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          go test -race -tags ss04_integration -v -count=1 -timeout 5m ./services/smoke-signals -run '^Test(DT12DoobTubeShareConsumer|SS13ActualSourceHTTPAndRewardIsolation)$' 2>&1 | tee "$d/tests.log"
+          grep -F -- '--- PASS: TestDT12DoobTubeShareConsumer' "$d/tests.log"
+          grep -F -- '--- PASS: TestSS13ActualSourceHTTPAndRewardIsolation' "$d/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r15-reference-consumer
+          path: ${{ runner.temp }}/dt-r15-consumer
+          if-no-files-found: error
+          retention-days: 7
+  web-interoperability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 16c09e803b262e36d0deb0ceab3719a4a4c17e89
+          persist-credentials: false
+          sparse-checkout: |
+            doobtube
+            services/420id/app-gateway
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify canonical browser route and notice validation; verify unchanged shared account client
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "16c09e803b262e36d0deb0ceab3719a4a4c17e89"
+          d="$RUNNER_TEMP/dt-r15-web"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          cmp doobtube/web/420id-client.mjs services/420id/app-gateway/client.mjs
+          git hash-object doobtube/web/420id-client.mjs > "$d/common-account-client.txt"
+          node --check doobtube/web/app.js
+          node --test doobtube/web/test/web.test.js 2>&1 | tee "$d/node.log"
+          node doobtube/web/scripts/build.mjs
+      - name: Qualify exact browser deep links and consent destination
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python -m unittest -v doobtube.tests.test_dt_r12_owner_browser 2>&1 | tee "$RUNNER_TEMP/dt-r15-web/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dt-r15-web-interoperability
+          path: ${{ runner.temp }}/dt-r15-web
+          if-no-files-found: error
+          retention-days: 7

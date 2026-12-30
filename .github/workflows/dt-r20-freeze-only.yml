@@ -1,0 +1,269 @@
+name: DT-R20 isolated final pre-testnet freeze
+on:
+  push:
+    branches: [dt-r20-final-freeze]
+    paths: [dt-r20-freeze.request]
+permissions:
+  contents: write
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: doobtube_test
+          POSTGRES_PASSWORD: doobtube_test
+          POSTGRES_DB: doobtube_test
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /doobtube/
+            /media/
+            /services/420id/
+            /cmd/420id-app-gateway/
+            /contracts/src/
+            /contracts/config/
+            /config/
+            /scripts/doobtube/
+            /docs/doobtube/
+            /docs/420-MEDIA-*.md
+            /wallet/deployment-inventory.json
+            /qualification/doobtube-*
+            *.go
+            *.mod
+            *.sum
+            *.sql
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Initialize exact-source evidence
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1"
+          mkdir -p "$RUNNER_TEMP/dt20"
+          git rev-parse HEAD > "$RUNNER_TEMP/dt20/source.txt"
+          git rev-parse HEAD^{tree} > "$RUNNER_TEMP/dt20/source-tree.txt"
+          { python --version; node --version; go version; docker --version; } > "$RUNNER_TEMP/dt20/toolchains.txt"
+      - name: Reconcile all historical acceptance and archived evidence
+        id: evidence
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python scripts/doobtube/freeze_evidence.py --source d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1 --output "$RUNNER_TEMP/dt20/retained-evidence.json" | tee "$RUNNER_TEMP/dt20/evidence.log"
+      - name: Compile and reconcile current canonical dependency ABI graph
+        id: contracts
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          npm install --prefix "$RUNNER_TEMP/dt20-solc" --ignore-scripts --no-audit --no-fund solc@0.8.24 js-sha3@0.9.3
+          cp "$RUNNER_TEMP/dt20-solc/package-lock.json" "$d/abi-compiler-lock.json"
+          export EXPECTED_SHA=d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1
+          node scripts/doobtube/contract-inventory.cjs "$RUNNER_TEMP/dt20-solc/node_modules/solc" "$RUNNER_TEMP/dt20-solc/node_modules/js-sha3" "$d/current-abi.json" | tee "$d/abi.log"
+          node scripts/doobtube/contract-abi-supplement.cjs "$RUNNER_TEMP/dt20-solc/node_modules/solc" "$RUNNER_TEMP/dt20-solc/node_modules/js-sha3" "$d/current-abi.json" "$d/current-descriptor-abi.json" | tee -a "$d/abi.log"
+          python - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"dt20"
+          old=json.loads(pathlib.Path("qualification/doobtube-dt-r02/abi/compiled-abi.json").read_text())
+          new=json.loads((d/"current-abi.json").read_text())
+          supplementary=json.loads((d/"current-descriptor-abi.json").read_text())
+          def index(doc):
+              return {(c["path"],c["name"]):c for c in doc["contracts"]}
+          a,b=index(old),index(new)
+          differences=[{"path":k[0],"name":k[1],"old_abi":a[k]["abi_sha256"],"current_abi":b[k]["abi_sha256"]} for k in sorted(a.keys() & b.keys()) if a[k]["abi_sha256"]!=b[k]["abi_sha256"]]
+          result={"source":new["source_sha"],"old_source":old["source_sha"],"compiled_contracts":len(b),"additional_contracts":len(supplementary["additionalContracts"]),"interface_pairs":len(supplementary["interfaceMatches"]),"interface_functions":sum(len(x["functions"]) for x in supplementary["interfaceMatches"]),"changed_abis":differences,"removed_contracts":[list(x) for x in sorted(a.keys()-b.keys())],"added_contracts":[list(x) for x in sorted(b.keys()-a.keys())],"live_addresses_verified":False}
+          (d/"contract-reconciliation.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - name: Reproducible frontend and complete app-owned Node tests
+        id: web
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          unset GITHUB_SHA
+          export DOOBTUBE_SOURCE_SHA=d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1 DOOBTUBE_RELEASE_BUILD=1
+          npm --prefix doobtube/web run check 2>&1 | tee "$d/web-check.log"
+          npm --prefix doobtube/web run build 2>&1 | tee "$d/web-build.log"
+          cp doobtube/web/dist/asset-manifest.json "$d/asset-manifest.json"
+          cp doobtube/web/dist/build-meta.json "$d/build-meta.json"
+          npm --prefix doobtube/web run build 2>&1 | tee -a "$d/web-build.log"
+          cmp "$d/asset-manifest.json" doobtube/web/dist/asset-manifest.json
+          cmp "$d/build-meta.json" doobtube/web/dist/build-meta.json
+          node --test doobtube/web/test/*.test.js doobtube/web/test/*.test.mjs 2>&1 | tee "$d/node-tests.tap"
+          CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.42.0 deploy --config doobtube/web/wrangler.jsonc --dry-run --outdir "$RUNNER_TEMP/dt20-worker" 2>&1 | tee "$d/wrangler.log"
+      - name: Final affected Python application qualification
+        id: python_app
+        continue-on-error: true
+        env:
+          DT_R06_TEST_ADMIN_DSN: postgresql://doobtube_test:doobtube_test@127.0.0.1:5432/doobtube_test?sslmode=disable
+          DOOBTUBE_SOURCE_SHA: d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          python -m pip install -r doobtube/deploy/requirements-postgres.txt
+          python -m compileall -q doobtube
+          python - <<'PY' 2>&1 | tee "$d/python-tests.log"
+          import importlib,pathlib,sys,unittest
+          suite=unittest.TestSuite()
+          ids=set()
+          for p in sorted(pathlib.Path("doobtube/tests").glob("test_*.py")):
+              if "browser" in p.stem or p.stem=="test_dt_r18_rollback":
+                  print("Retained separate real-browser or exact rollback evidence:",p.stem)
+                  continue
+              mod=importlib.import_module("doobtube.tests."+p.stem)
+              for obj in vars(mod).values():
+                  if isinstance(obj,type) and issubclass(obj,unittest.TestCase) and obj.__module__==mod.__name__:
+                      for test in unittest.defaultTestLoader.loadTestsFromTestCase(obj):
+                          if test.id() not in ids:
+                              ids.add(test.id());suite.addTest(test)
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
+          print("DT20_PYTHON_RESULT",result.testsRun,len(result.failures),len(result.errors),len(result.skipped))
+          sys.exit(not result.wasSuccessful())
+          PY
+      - name: Final owner API and dedicated gateway compatibility
+        id: go_app
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          go list -m all > "$d/go-modules.txt"
+          go test ./media/security ./media/api ./services/420id/app-gateway ./cmd/420id-app-gateway 2>&1 | tee "$d/go-tests.log"
+          go build -trimpath -buildvcs=true -o "$RUNNER_TEMP/dt20-gateway" ./cmd/420id-app-gateway
+          go version -m "$RUNNER_TEMP/dt20-gateway" > "$d/gateway-build.txt"
+          grep -q 'vcs.revision=d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1' "$d/gateway-build.txt"
+          sha256sum "$RUNNER_TEMP/dt20-gateway" | awk '{print $1}' > "$d/gateway-sha256.txt"
+          go build -trimpath -buildvcs=true -o "$RUNNER_TEMP/dt20-gateway-repeat" ./cmd/420id-app-gateway
+          cmp "$RUNNER_TEMP/dt20-gateway" "$RUNNER_TEMP/dt20-gateway-repeat"
+      - name: Exact-source backend runtime build and image manifest reconciliation
+        id: backend
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          unset GITHUB_SHA
+          export SOURCE_SHA=d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1 DOOBTUBE_SOURCE_SHA=d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1 DOOBTUBE_RELEASE_BUILD=1
+          export NODE_IMAGE=node@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b
+          export PYTHON_IMAGE=python@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+          export DOOBTUBE_CONFIG_DIR="$RUNNER_TEMP/dt20-config" DOOBTUBE_DATA_DIR="$RUNNER_TEMP/dt20-data"
+          mkdir -p "$DOOBTUBE_CONFIG_DIR" "$DOOBTUBE_DATA_DIR"
+          export DOOBTUBE_DATABASE_DSN='postgresql://runtime:fixture@db.example/db?sslmode=verify-full'
+          export DOOBTUBE_EDGE_KEY=fixture DOOBTUBE_OPERATOR_KEY=fixture DOOBTUBE_MEDIA_HISTORY_TOKEN=fixture
+          python -m doobtube.ops.release_manifest --source "$SOURCE_SHA" --root doobtube --manifest "$d/backend-build.json"
+          python -m doobtube.ops.release_manifest --source "$SOURCE_SHA" --root doobtube --manifest "$d/backend-build.json" --verify
+          docker compose -f doobtube/deploy/compose.service.yml --profile projection config --quiet
+          docker build -f doobtube/deploy/Dockerfile --build-arg SOURCE_SHA="$SOURCE_SHA" --build-arg NODE_IMAGE="$NODE_IMAGE" --build-arg PYTHON_IMAGE="$PYTHON_IMAGE" -t "doobtube-backend:$SOURCE_SHA" . 2>&1 | tee "$d/image-build.log"
+          img="doobtube-backend:$SOURCE_SHA"
+          docker image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{.Config.User}}' "$img" | tee "$d/image.txt"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$img")" = "$SOURCE_SHA"
+          test "$(docker image inspect --format '{{.Config.User}}' "$img")" = 10001:10001
+          docker run --rm --read-only --network none --entrypoint python "$img" -m doobtube.ops.release_manifest --source "$SOURCE_SHA" --root /app/doobtube --manifest /app/doobtube/backend-build.json --verify
+          docker run --rm --read-only --network none --entrypoint cat "$img" /app/doobtube/backend-build.json > "$d/image-backend-build.json"
+          cmp "$d/backend-build.json" "$d/image-backend-build.json"
+          docker run --rm --read-only --network none --entrypoint cat "$img" /app/doobtube/web/dist/asset-manifest.json > "$d/image-assets.json"
+          cmp "$d/asset-manifest.json" "$d/image-assets.json"
+          docker run --rm --read-only --network none --entrypoint python "$img" -c 'import importlib.metadata as m,json;print(json.dumps(sorted((x.metadata["Name"],x.version) for x in m.distributions())))' > "$d/python-packages.json"
+          docker run --rm --read-only --network none --entrypoint dpkg-query "$img" -W > "$d/os-packages.txt"
+          if docker run --rm --read-only --network none "$img" > "$d/unconfigured-start.log" 2>&1; then exit 1; fi
+          grep -q 'preflight rejected' "$d/unconfigured-start.log"
+      - name: Materialize final non-live deployment manifest and outcome
+        id: result
+        if: always()
+        env:
+          EVIDENCE_OUTCOME: ${{ steps.evidence.outcome }}
+          CONTRACTS_OUTCOME: ${{ steps.contracts.outcome }}
+          WEB_OUTCOME: ${{ steps.web.outcome }}
+          PYTHON_OUTCOME: ${{ steps.python_app.outcome }}
+          GO_OUTCOME: ${{ steps.go_app.outcome }}
+          BACKEND_OUTCOME: ${{ steps.backend.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"dt20"
+          d.mkdir(exist_ok=True)
+          outcomes={k.lower():os.environ[k+"_OUTCOME"] for k in ("EVIDENCE","CONTRACTS","WEB","PYTHON","GO","BACKEND")}
+          def digest(p):
+              f=d/p
+              return hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None
+          template=json.loads(pathlib.Path("doobtube/release/manifest-v1.json").read_text())
+          template["source_sha"]="d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1"
+          template["freeze"]={"status":"QUALIFIED_PRETESTNET" if all(x=="success" for x in outcomes.values()) else "QUALIFICATION_INCOMPLETE","run":int(os.environ["GITHUB_RUN_ID"]),"outcomes":outcomes,"node_toolchain":"22.16.0","go_toolchain":"1.26.12","solidity_compiler":"0.8.24","node_image":"node@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b","python_image":"python@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db","postgres_fixture_image":"postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d","manifest_sha256":{p:digest(p) for p in ["asset-manifest.json","backend-build.json","image-backend-build.json","gateway-sha256.txt","contract-reconciliation.json","retained-evidence.json","python-packages.json","os-packages.txt","go-modules.txt"]},"reproducibility_scope":"Frontend byte inventory, independently built host/container backend runtime manifest, repeat Go executable; OCI image layers and apt repository snapshot are not claimed bit-for-bit reproducible.","live_deployment":False,"live_gate_register":"qualification/doobtube-dt-r19/testnet-deferral.json","retained_browser_and_rollback":"DT-R10/R11/R12/R13/R14/R16/R17/R18/R19 exact-source qualification; runtime unchanged from DT-R19; not repeated."}
+          (d/"deployment-manifest.json").write_text(json.dumps(template,indent=2)+"\n")
+          (d/"outcomes.json").write_text(json.dumps(outcomes,indent=2)+"\n")
+          print("DT_R20_OUTCOMES="+json.dumps(outcomes))
+          PY
+      - name: Permanently retain checksummed evidence on isolated branch
+        if: always() && steps.result.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dt20"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"dt20"
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"dt20-final.zip"
+          files=sorted(p for p in d.iterdir() if p.is_file())
+          sums="".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in files)
+          (d/"SHA256SUMS").write_text(sums)
+          with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(d.iterdir()):
+                  if p.is_file():z.write(p,p.name)
+          with zipfile.ZipFile(out) as z:assert z.testzip() is None
+          b=out.read_bytes()
+          receipt={"schema":"dt-r20-final-evidence-v1","source":"d26f2de9539e2a2d5cf7fdd8b7092ae12b1ea2a1","run":int(os.environ["GITHUB_RUN_ID"]),"outcomes":json.loads((d/"outcomes.json").read_text()),"archive":{"path":"qualification/doobtube-dt-r20/final-qualification.zip","bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"git_blob":hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()},"live_ready":False}
+          if (d/"retained-evidence.json").exists():
+              r=json.loads((d/"retained-evidence.json").read_text())
+              receipt["retained"]={"phases":len(r["phases"]),"archives":len(r["original_archives"]),"files":len(r["files"]),"findings":len(r["findings"]),"errors":r["errors"]}
+          (d/"RECEIPT.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("DT_R20_ARCHIVE="+json.dumps(receipt))
+          PY
+          export GIT_INDEX_FILE="$RUNNER_TEMP/dt20-archive.index"
+          git read-tree "$GITHUB_SHA"
+          for f in "$d/RECEIPT.json" "$d/deployment-manifest.json" "$d/SHA256SUMS" "$d/outcomes.json" "$d/retained-evidence.json" "$d/contract-reconciliation.json"; do
+            if test -f "$f"; then
+              blob=$(git hash-object -w "$f")
+              git update-index --add --cacheinfo "100644,$blob,qualification/doobtube-dt-r20/$(basename "$f")"
+            fi
+          done
+          blob=$(git hash-object -w "$RUNNER_TEMP/dt20-final.zip")
+          git update-index --add --cacheinfo "100644,$blob,qualification/doobtube-dt-r20/final-qualification.zip"
+          tree=$(git write-tree)
+          git config user.name "DT-R20 qualification"
+          git config user.email "actions@users.noreply.github.com"
+          commit=$(printf '%s\n' 'DT-R20 archive final qualification evidence [skip ci]' | git commit-tree "$tree" -p "$GITHUB_SHA")
+          gh auth setup-git
+          git push origin "$commit:refs/heads/dt-r20-final-freeze"
+          printf 'DT_R20_ARCHIVE_COMMIT=%s\n' "$commit"
+      - name: Enforce final qualification result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"dt20"
+          o=json.loads((d/"outcomes.json").read_text())
+          assert all(v=="success" for v in o.values()),o
+          PY

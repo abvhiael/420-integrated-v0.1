@@ -1,9 +1,6 @@
 {
-  "candidate": "6aef65b185843644dd3ac3d8cdd30278ae497385",
-  "scope": "Authenticated Chromium Firefox WebKit only; preserve and independently archive completed local and worker receipts",
-  "priorRuns": [
-    52652271764,
-    52653232095
-  ],
+  "candidate": "816a6a59df6e2184c646a9d78395c30b03f3dc00",
+  "scope": "Outstanding authenticated browser matrix against reconciled main, prior local and worker receipts unchanged, prospective CI trigger preflight",
+  "priorArchive": "73b6d95251c267ef805fe60b1656980cb037449c",
   "production": false
 }

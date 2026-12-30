@@ -34,7 +34,7 @@ function acceptSession(value){
   const old=state.session;
   if(value?.walletVerified&&(!state.wallet||!validNetwork(state.wallet,state.config.network.chainId)||state.wallet.account.toLowerCase()!==value.wallet)){clearSensitive();return;}
   if(!value||old&&(old.account!==value.account||old.wallet!==value.wallet||old.moderator===true&&value.moderator!==true))clearSensitive();
-  state.session=value;show('#identity-profile-form',value?.walletVerified===true);if(parseRoute(location.hash).name==='data'&&dataAvailable())status('#data-state','Enter or check a publication ID.');
+  state.session=value;show('#identity-profile-form',value?.walletVerified===true);if(parseRoute(location.hash).name==='data'&&dataAvailable()&&!old?.walletVerified)status('#data-state','Enter or check a publication ID.');
   renderRuntime();if(value&&(value.account||value.walletVerified)&&state.dt){void loadPreferences();if(parseRoute(location.hash).name==='library')void loadLibrary();if(parseRoute(location.hash).name==='subscriptions')void loadSubscriptions();}
 }
 function requireWallet(scope){
@@ -592,7 +592,8 @@ $('#publication-refresh').addEventListener('click',refreshPublication);
 $('#publication-id').addEventListener('input',()=>{$('#publication-version').value='';status('#publication-status','Refresh the current publication revision.');});
 $('#playback-refresh').addEventListener('click',()=>{const id=parseRoute(location.hash).param;if(id)void loadAsset(id);});
 $('#data-form').addEventListener('submit',e=>{e.preventDefault();void manageData('status');});
-$('#data-id').addEventListener('input',()=>{state.dataEpoch++;status('#data-state','Check this publication before requesting deletion.');});
+$('#data-check').addEventListener('click',e=>{e.preventDefault();void manageData('status');});
+$('#data-id').addEventListener('input',()=>{state.dataEpoch++;$('#data-id').removeAttribute('aria-invalid');status('#data-state','Check this publication before requesting deletion.');});
 $('#export-data').addEventListener('click',()=>manageData('export'));$('#delete-media').addEventListener('click',()=>manageData('delete'));
 $('#caption-file').addEventListener('change',loadLocalCaptions);$('#caption-clear').addEventListener('click',clearLocalCaptions);
 $('#player').addEventListener('waiting',()=>{if($('#player').getAttribute('src'))text('#playback-state','Buffering…');});
@@ -638,7 +639,7 @@ function renderDataControls(){
  for(const id of ['#data-check','#export-data','#delete-media'])$(id).disabled=!enabled;
 }
 function resetData(keepRoute=false){
- state.dataEpoch++;const r=parseRoute(location.hash);$('#data-id').value=keepRoute&&r.name==='data'&&/^dt-[0-9a-f]{64}$/.test(r.param)?r.param:'';
+ state.dataEpoch++;const r=parseRoute(location.hash);$('#data-id').removeAttribute('aria-invalid');$('#data-id').value=keepRoute&&r.name==='data'&&/^dt-[0-9a-f]{64}$/.test(r.param)?r.param:'';
  status('#data-state',dataAvailable()?'Enter or check a publication ID.':'Connect a verified wallet and a qualified Media owner to manage data.');renderDataControls();
 }
 function deletionText(result,id,wallet){
@@ -653,10 +654,10 @@ async function manageData(action){
  if(state.dataBusy)return;
  const ticket=++state.dataEpoch,authority=state.authorityEpoch,id=$('#data-id').value.trim();
  const current=()=>ticket===state.dataEpoch&&authority===state.authorityEpoch&&parseRoute(location.hash).name==='data'&&$('#data-id').value.trim()===id;
- state.dataBusy=true;renderDataControls();
+ state.dataBusy=true;renderDataControls();status('#data-state','Checking canonical owner data…');
  try{
   if(!dataAvailable())throw Error('Qualified owner data capability unavailable.');
-  const wallet=requireWallet('library').account.toLowerCase();if(!/^dt-[0-9a-f]{64}$/.test(id))throw Error('Enter a canonical publication ID.');
+  const wallet=requireWallet('library').account.toLowerCase();if(!/^dt-[0-9a-f]{64}$/.test(id)){$('#data-id').setAttribute('aria-invalid','true');throw Error('Enter a canonical publication ID.');}$('#data-id').removeAttribute('aria-invalid');
   if(action==='delete'){
    const publication=await state.media.publication(id);if(!current())return;
    if(publication.id!==id||publication.owner_ref!==wallet||!Number.isSafeInteger(publication.version)||publication.version<1)throw Error('Owner publication revision unavailable.');

@@ -17,7 +17,7 @@ class OwnerFixture:
     def __init__(self):
         self.verified=False; self.offset=0; self.size=0; self.fail=True
         self.staged="RECEIVING"; self.version=1; self.deleted=False
-        self.broadcast=None; self.feed_calls=0; self.library_calls=0
+        self.broadcast=None; self.feed_calls=0; self.library_calls=0; self.deletion_calls=0
         self.prefs={"autoplay":False,"reduced_motion":True,"muted_creators":[]}
     def asset(self,id=ID,owner=A):
         return {"id":id,"owner_ref":owner,"creator_ref":owner,"title":"Video "+id[-6:],"status":"PUBLISHED","visibility":"PUBLIC","version":self.version,"mime_type":"video/webm"}
@@ -67,6 +67,7 @@ class OwnerFixture:
             return reply(self.asset())
         if p.endswith("/locator"):return reply({},403)
         if p.endswith("/deletion"):
+            self.deletion_calls+=1
             if not self.verified:return reply({},401)
             if method=="POST":
                 if json.loads(r.request.post_data)!={"version":self.version}:return reply({},409)
@@ -115,6 +116,43 @@ def wait(page, expression, arg=None, timeout=12000):
     raise AssertionError("Timed out: "+expression+"; "+page.url)
 
 class ResponsiveTests(unittest.TestCase):
+    def exercise_data(self,page,fixture):
+        page.locator('[data-route="data"]').click()
+        page.locator('[data-view="data"]').wait_for(state="visible")
+        page.locator("#data-id").fill("invalid")
+        before=fixture.deletion_calls
+        page.locator("#data-check").click()
+        wait(page,"document.querySelector('#data-id').getAttribute('aria-invalid')==='true'")
+        self.assertEqual(fixture.deletion_calls,before)
+        page.locator("#data-id").fill(ID)
+        self.assertEqual(page.locator("#data-id").input_value(),ID)
+        page.locator("#data-check").click()
+        try:page.get_by_text("NOT_REQUESTED · immutable records retained").wait_for()
+        except Exception:
+            print("DATA DIAGNOSTICS",ENGINE,page.locator("#data-state").text_content(),page.locator("#data-id").input_value(),page.locator("#data-check").is_disabled(),fixture.deletion_calls,page.url,flush=True)
+            raise
+        with page.expect_download() as dl:page.locator("#export-data").click()
+        self.assertEqual(dl.value.suggested_filename,ID+"-metadata.json")
+        page.once("dialog",lambda d:d.accept());page.locator("#delete-media").click()
+        page.get_by_text("RETENTION_PENDING · immutable records retained").wait_for()
+        self.assertTrue(fixture.deleted)
+    def test_data_form(self):
+        with sync_playwright() as pw:
+            browser=getattr(pw,ENGINE).launch()
+            page=browser.new_page(viewport={"width":390,"height":844})
+            page.set_default_timeout(12000);errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.add_init_script(wallet_script())
+            fixture=OwnerFixture();page.route(ORIGIN+"/**",fixture.route)
+            page.goto(ORIGIN+"/#/home");page.locator("#feed-grid a").first.wait_for()
+            page.locator("#connect-wallet").click()
+            wait(page,"document.querySelector('#wallet-state').textContent.includes('Wallet verified')")
+            self.exercise_data(page,fixture)
+            page.locator("#disconnect-wallet").click()
+            wait(page,"document.querySelector('#wallet-state').textContent.includes('disconnected')")
+            self.assertTrue(page.locator("#delete-media").is_disabled())
+            self.assertEqual(errors,[])
+            browser.close()
     def test_responsive_owner_and_navigation(self):
         with sync_playwright() as pw:
             browser=getattr(pw,ENGINE).launch()
@@ -168,13 +206,7 @@ class ResponsiveTests(unittest.TestCase):
             self.assertEqual(page.evaluate("document.activeElement.id"),"library-page-state")
             page.locator('[data-route="status"]').click();page.locator("#identity-profile-id").fill("0x"+"e"*64)
             page.locator("#identity-profile-form button").click();wait(page,"document.querySelector('#identity-profile-state').textContent.includes('Verified active profile')")
-            page.locator('[data-route="data"]').click();page.locator("#data-id").fill(ID);page.locator("#data-check").click()
-            page.get_by_text("NOT_REQUESTED · immutable records retained").wait_for()
-            with page.expect_download() as dl:page.locator("#export-data").click()
-            self.assertEqual(dl.value.suggested_filename,ID+"-metadata.json")
-            page.once("dialog",lambda d:d.accept());page.locator("#delete-media").click()
-            page.get_by_text("RETENTION_PENDING · immutable records retained").wait_for()
-            self.assertTrue(fixture.deleted)
+            self.exercise_data(page,fixture)
             page.locator('[data-route="upload"]').click();page.locator("#publication-id").fill(ID);page.locator("#publication-refresh").click()
             wait(page,"document.querySelector('#publication-version').value==='1'")
             page.locator("#publication-action").select_option("visibility");page.locator("#publication-form button[type=submit]").click()

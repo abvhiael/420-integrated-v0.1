@@ -58,22 +58,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09(ActualDerivatives|RemainingCodecMatrix) | tee "$RUNNER_TEMP/dt-r09/tests.log"
+          go test -race -count=1 -v ./media/node/mediaprocessor -run '^TestDT09(ActualDerivatives|RemainingCodecMatrix)$' 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
           grep -F -- '--- PASS: TestDT09ActualDerivatives' "$RUNNER_TEMP/dt-r09/tests.log"
           grep -F -- '--- PASS: TestDT09RemainingCodecMatrix' "$RUNNER_TEMP/dt-r09/tests.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dt-r09-derivatives-codecs
-          path: ${{ runner.temp }}/dt-r09/
-          if-no-files-found: error
-          retention-days: 7
- 2>&1 | tee "$RUNNER_TEMP/dt-r09/tests.log"
-          grep -F -- '--- PASS: TestDT09ActualIsolatedCodecs' "$RUNNER_TEMP/dt-r09/tests.log"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dt-r09-processing-correction-1
           path: ${{ runner.temp }}/dt-r09/
           if-no-files-found: error
           retention-days: 7

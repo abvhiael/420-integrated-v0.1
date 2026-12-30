@@ -23,6 +23,7 @@ try{
   assert.equal(await p.getByRole('button',{name:'Reveal hand',exact:true}).count(),0);assert(await link.isVisible());assert.deepEqual(errors,[]);
   if(!live&&name==='desktop'){
    // Deliberately fail the first request for one card; retry must recover.
+   await p.reload();await p.getByRole('heading',{name:'New game'}).waitFor();
    let attempts=0;const path='/assets/games/rummy/card-clubs-a.png';
    await ctx.route('**'+path+'?*',r=>{attempts++;return attempts===1?r.abort():r.continue()});
    const probe=await p.evaluate(async()=>{const {cardFace}=await import('/games/rummy/play/tabletop.mjs');const n=cardFace('clubs-a');n.id='retry-probe';document.body.append(n);return true});
@@ -31,7 +32,7 @@ try{
    await p.evaluate(async()=>{const {cardFace}=await import('/games/rummy/play/tabletop.mjs');document.body.append(cardFace('spades-k'))});
    await p.locator('.card-face-fallback[data-card-face="spades-k"]').waitFor();assert.equal(await p.locator('.card-face-fallback[data-card-face="spades-k"]').getAttribute('aria-label'),'King of spades');assert.equal(failures,2);
   }
-  if(live){await link.click();await p.waitForURL('**/games');await p.goBack();await p.getByRole('button',{name:'Resume saved game',exact:true}).waitFor()}
+  if(live){await link.click();await p.waitForURL('**/games');await p.goBack();await p.reload();await p.getByRole('button',{name:'Resume saved game',exact:true}).waitFor()}
   reports.push({device:name,viewport:[width,height],decoded:art.length,fronts:art,navigation:true,visibleHand:true,errors});await ctx.close()
  }
  await writeFile(resolve(evidence,live?'LIVE-CARD-BROWSER.json':'LOCAL-CARD-BROWSER.json'),JSON.stringify({status:'PASS',origin,reports},null,2)+'\n');

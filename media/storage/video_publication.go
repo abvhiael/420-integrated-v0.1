@@ -34,6 +34,7 @@ type VideoPublication struct{
 }
 func ConfigureVideoPublication(s *api.Server,u *ScopedVideoUploads,r *CanonicalDerivativeRuntime,key [32]byte)(*VideoPublication,error){
  if s==nil||s.Security==nil||u==nil||r==nil||r.uploads!=u||key==([32]byte{})||s.Security.ExpectedChainID!=u.ChainID||s.Security.ExpectedNetwork!=u.Network{return nil,unavailable()}
+ if age:=s.Security.MinimumContentAge;age!=0&&(age<18||age>21){return nil,invalid()}
  if _,ok:=r.chain.(interface{ObserveResult(context.Context,[32]byte,[32]byte)(bool,error)});!ok{return nil,unavailable()}
  v:=&VideoPublication{uploads:u,processing:r,key:key,now:time.Now}
  if s.Security.Moderation!=nil{v.moderator=s.Security.Moderation.Auth}
@@ -86,7 +87,7 @@ func(v *VideoPublication) ready(ctx context.Context,r scopedRecord,readback bool
 }
 func(v *VideoPublication) view(ctx context.Context,r scopedRecord)api.PublicationView{
  state:="UNAVAILABLE"
- if !r.Publication.Withdrawn{switch r.View.State{
+ if !r.Publication.Withdrawn&&!caseRestricted(r.Cases){switch r.View.State{
  case "RECEIVING":state="PENDING";if r.View.Offset==0{state="DRAFT"}
  case "INGESTING","STORED_PENDING_CONFIRM":state="PENDING"
  case "STORED":

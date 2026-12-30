@@ -44,6 +44,7 @@ type Service struct {
 	namesIdentity    *discovery.NamesIdentityDiscovery
 	assetsValidators *discovery.AssetValidatorDiscovery
 	publicEcosystem  *discovery.PublicEcosystemDiscovery
+ mediaVisibility *MediaVisibility
 }
 
 func New(reader Reader, publicCommonsVisibility []string) (*Service, error) {
@@ -72,6 +73,9 @@ func New(reader Reader, publicCommonsVisibility []string) (*Service, error) {
 	}
 	return &Service{reader: reader, chain: chain, registry: registry, namesIdentity: namesIdentity, assetsValidators: assetsValidators, publicEcosystem: publicEcosystem}, nil
 }
+
+// ConfigureMediaVisibility is startup-only and never grants publication authority.
+func(s *Service) ConfigureMediaVisibility(v *MediaVisibility)error{if v==nil||s.mediaVisibility!=nil{return errors.New("invalid Media visibility configuration")};s.mediaVisibility=v;return nil}
 
 func (s *Service) Search(ctx context.Context, req httpapi.SearchRequest) (httpapi.SearchResponse, error) {
 	ranked, snapshot, err := s.rankedPublicResults(ctx, req.Plan)
@@ -155,7 +159,8 @@ func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]s
 			return nil, pagination.Snapshot{}, publicBackendError(err)
 		}
 	}
-	ranked, err := ranking.Rank(plan, candidates)
+	candidates=filterMediaResults(ctx,s.mediaVisibility,snapshot.ChainID,candidates)
+ ranked, err := ranking.Rank(plan, candidates)
 	if err != nil {
 		return nil, pagination.Snapshot{}, publicBackendError(err)
 	}

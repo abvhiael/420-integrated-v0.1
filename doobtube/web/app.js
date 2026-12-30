@@ -10,7 +10,7 @@ import {SessionClient,AUTH_ORIGIN} from './core/auth.js';
 import {mountAppSession} from './420id-client.mjs';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null,playbackEpoch:0,playbackTimer:null,playbackRecoveries:0};
+const state={auth:null,accountPanel:null,session:null,authorityEpoch:0,config:null,dt:null,media:null,wallet:null,compat:null,caps:null,feed:[],feedCursor:'',assets:[],assetCursor:'',selected:null,live:null,disposeWallet:null,playbackEpoch:0,playbackTimer:null,visibilityTimer:null,playbackRecoveries:0};
 function text(sel,value){const n=$(sel);if(n)n.textContent=String(value??'—');}
 function show(sel,on=true){const n=$(sel);if(n)n.hidden=!on;}
 function status(sel,message,kind='pending'){const n=$(sel);if(n){n.textContent=message;n.dataset.state=kind;}}
@@ -170,6 +170,7 @@ async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
       if(playing)void p.play().catch(()=>{});
     },{once:true});
     p.load();if(!recovery&&savedPreferences.autoplay===true)void p.play().catch(()=>{});text('#playback-state','Ready');
+    const verifyCurrent=async()=>{if(epoch!==state.playbackEpoch)return;try{const current=await state.media.publication(id);if(epoch!==state.playbackEpoch)return;if(current.id!==id||current.status!=='PUBLISHED'||current.version!==asset.version||current.visibility!==asset.visibility)throw Error('Publication changed');state.visibilityTimer=setTimeout(verifyCurrent,15000);}catch{if(epoch===state.playbackEpoch){state.selected=null;clearPlayback('Publication unavailable or restricted.');text('#watch-name','Media unavailable');text('#watch-state','UNAVAILABLE');text('#watch-visibility','—');text('#watch-provenance','—');text('#watch-creator','—');}}};state.visibilityTimer=setTimeout(verifyCurrent,15000);
     // Refresh the authorization before expiry. Any failed renewal clears
     // the element and its buffered bytes rather than retaining a stale URL.
     state.playbackTimer=setTimeout(()=>{
@@ -180,7 +181,7 @@ async function loadAsset(id,{resume=0,playing=false,recovery=false}={}){
   }catch(e){if(epoch===state.playbackEpoch)clearPlayback('Media unavailable: '+(e.message||String(e)));}
 }
 function clearPlayback(message){
-  state.playbackEpoch++;clearTimeout(state.playbackTimer);state.playbackTimer=null;
+  state.playbackEpoch++;clearTimeout(state.playbackTimer);clearTimeout(state.visibilityTimer);state.playbackTimer=null;state.visibilityTimer=null;
   const p=$('#player');p.pause();p.removeAttribute('src');p.load();text('#playback-state',message||'Unavailable');
 }
 function renderAsset(asset){
@@ -536,7 +537,19 @@ $('#moderator-review').addEventListener('click',reviewCases);
 $('#moderator-form').addEventListener('submit',decideCase);
 $('#case-refresh').addEventListener('click',refreshCases);
 $('#case-target').addEventListener('input',()=>{caseEpoch++;caseSnapshot=null;reviewEpoch++;reviewSnapshot=null;setChildren('#case-history',[]);setChildren('#moderator-history',[]);});
-window.addEventListener('hashchange',route);
+function clearPublicLists(){
+ feedEpoch++;searchEpoch++;creatorEpoch++;state.feed=[];state.feedCursor='';nativeSearchItems=[];nativeSearchCursor='';creatorItems=[];creatorCursor='';renderItems('#feed-grid',[]);renderItems('#search-results',[]);renderItems('#creator-items',[]);show('#feed-more',false);show('#search-more',false);show('#creator-more',false);
+}
+function refreshVisiblePublic(){
+ if(document.visibilityState==='hidden'||!state.media)return;
+ const r=parseRoute(location.hash);
+ if(r.name==='home'){feedEpoch++;state.feed=[];state.feedCursor='';renderItems('#feed-grid',[]);void loadFeed();}
+ if(r.name==='search'&&$('#search-query').value.trim())void search(null);
+ if(r.name==='creator')void renderCreator(r.param);
+}
+window.addEventListener('hashchange',()=>{route();const r=parseRoute(location.hash);if(r.name==='home'||r.name==='search')refreshVisiblePublic();});
+setInterval(refreshVisiblePublic,60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearPublicLists();else refreshVisiblePublic();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearSensitive();state.auth?.invalidate();}else if(state.auth){void state.auth.refresh().then(s=>{if(s.walletVerified&&!state.wallet){clearSensitive();state.auth.invalidate();void state.auth.logout().catch(()=>{});}}).catch(()=>{});}});
 $('#identity-profile-form').addEventListener('submit',async e=>{e.preventDefault();try{requireWallet();const v=await state.auth.profile($('#identity-profile-id').value.trim().toLowerCase());text('#identity-profile-state','Verified active profile '+v.profileId+' (display only).');}catch{ text('#identity-profile-state','Identity presentation unavailable; wallet-only viewing remains available.');}});
 $('#disconnect-wallet').addEventListener('click',()=>{state.wallet=null;clearSensitive();void state.auth?.logout().then(()=>state.auth.refresh()).catch(()=>{});renderRuntime();});

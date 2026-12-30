@@ -1,6 +1,0 @@
-{
-  "candidate": "ab39a4d6db4ed55f08b628a692b1fe2bff568137",
-  "scope": "Authenticated browser settlement and configuration correction; exact-scope preflight; reuse previously verified local/worker evidence",
-  "production": false,
-  "reason": "Synchronize host membership revision before applying configuration"
-}

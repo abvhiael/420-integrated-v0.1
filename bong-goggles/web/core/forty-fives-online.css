@@ -26,3 +26,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 .ff-table .ff-score{font-size:.95rem}
 @media(min-width:1050px){.ff-trick-history summary{pointer-events:auto}}
 @media(max-width:540px){.ff-score{font-size:.82rem;padding:.4rem}.ff-table .ff-score{font-size:.82rem}.ff-roster{gap:.35rem}.ff-cards[aria-label="Your hand"] button{min-height:44px}}
+
+.ff-game-main,.ff-game-reference{display:grid;gap:.65rem;min-width:0;align-content:start}
+.ff-game-main>p{background:#15271e;color:#f7eedb;border:1px solid #817446;border-radius:7px;padding:.5rem;margin:0}
+@media(min-width:1050px){.ff-table{grid-template-columns:minmax(0,1fr) minmax(235px,290px)}.ff-table>.ff-score{grid-column:1/-1}.ff-game-main{grid-column:1}.ff-game-reference{grid-column:2}}

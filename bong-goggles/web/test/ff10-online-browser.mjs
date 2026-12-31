@@ -38,7 +38,7 @@ try{
  let actions=0,rob=0;
  for(const [width,height] of [[1440,900],[1280,720],[390,844],[844,390],[768,1024]]){
   await a.setViewportSize({width,height});
-  await a.locator('.ff-table').waitFor();assert.ok(await a.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'online layout '+width);
+  await a.locator('.ff-table').waitFor();await a.locator('[data-ff-reference="rank"]').waitFor({timeout:30000});await a.getByLabel('Your hand',{exact:true}).locator('button').first().waitFor();assert.ok(await a.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'online layout '+width);
   const cardTargets=await a.getByLabel('Your hand',{exact:true}).locator('button').evaluateAll(bs=>bs.map(b=>{const r=b.getBoundingClientRect();return [r.width,r.height]}));
   assert.ok(cardTargets.length>0&&cardTargets.every(([w,h])=>w>=43.5&&h>=43.5),'online touch targets '+JSON.stringify(cardTargets));
   for(const kind of ['rank','tricks']){const p=a.locator('[data-ff-reference="'+kind+'"]');await p.waitFor();assert.equal(await p.evaluate(n=>n.open),width>=1050);if(width<1050){await p.locator('summary').click();assert.equal(await p.evaluate(n=>n.open),true);await p.locator('summary').click();}}

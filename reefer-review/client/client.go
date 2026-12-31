@@ -26,6 +26,8 @@ type Client struct {
 	BaseURL string
 	HTTP    *http.Client
 	Session SessionTokenProvider
+	// HostedEdge binds mutations to the client's configured public origin.
+	HostedEdge bool
 }
 
 type Publication map[string]any
@@ -90,6 +92,10 @@ func (c Client) do(ctx context.Context, method, path string, mode authMode, in a
 		return err
 	}
 	req.Header.Set("Accept", "application/json")
+	// Same-origin edge policy applies equally to typed client mutations.
+	if c.HostedEdge && method != http.MethodGet && method != http.MethodHead {
+		req.Header.Set("Origin", u.Scheme+"://"+u.Host)
+	}
 	if in != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

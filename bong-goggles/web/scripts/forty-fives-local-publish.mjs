@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export const FF_RELEASE_EVIDENCE='ff10:0759a52125436bc19198fc1761cd43fd1f6e5591:53029519538';
 const flagSource=(local,online=false)=>'export const FF_LOCAL_ENABLED='+local+';\nexport const FF_ONLINE_ENABLED='+online+';\n';
-const enabled=flagSource(true),disabled=flagSource(false);
+const disabled=flagSource(false);
 const onlineModules=['forty-fives-online-entry.js','forty-fives-online.js','forty-fives-online-protocol.js','forty-fives-online.css'];
 const base='games/45s/';
 const engine=['engine.mjs','profile.mjs','bot.mjs','bot-observation.mjs','bot-policy.mjs','trick-bot-tools.mjs'];
@@ -15,7 +15,7 @@ export function fortyFivesReleaseMode({env=process.env,production=false}={}){
  if(!['disabled','production-local','production-online','restricted-local'].includes(mode))throw Error('Invalid Forty-Fives activation');
  if(mode==='restricted-local'&&(production||env.BG_FF09_RESTRICTED!=='1'||env.CF_PAGES==='1'||env.CF_PAGES_BRANCH))throw Error('Restricted local staging only');
  if(mode.startsWith('production-')&&(!production||env.CF_PAGES!=='1'||env.CF_PAGES_BRANCH!=='main'))throw Error('Forty-Fives production release requires main Cloudflare Pages');
- if(mode==='production-online'&&(env.BG_FORTY_FIVES_RELEASE_AUTHORIZATION!==FF_RELEASE_EVIDENCE||env.BG_ACCOUNT_SOCIAL_ACTIVATION!=='true'||env.BG_CLASSIC_ROOMS_ACTIVATION==='false'||env.BG_CLASSIC_COMMUNICATIONS_ACTIVATION==='false'||env.BG_SOCIAL_API_URL!=='https://bonggoggles-social.onrender.com'||env.BG_FF09_RESTRICTED==='1'))throw Error('FF-11 online release requires explicit evidence and production authenticated dependencies');
+ if(mode==='production-online'&&(env.BG_FORTY_FIVES_RELEASE_AUTHORIZATION!==FF_RELEASE_EVIDENCE||env.BG_ACCOUNT_SOCIAL_ACTIVATION!=='true'||![undefined,'true'].includes(env.BG_CLASSIC_ROOMS_ACTIVATION)||![undefined,'true'].includes(env.BG_CLASSIC_COMMUNICATIONS_ACTIVATION)||env.BG_SOCIAL_API_URL!=='https://bonggoggles-social.onrender.com'||env.BG_FF09_RESTRICTED==='1'))throw Error('FF-11 online release requires explicit evidence and production authenticated dependencies');
  return mode;
 }
 function sources(web,mode){
@@ -37,6 +37,9 @@ async function publishedBytes(source,name,online){
 export async function publishFortyFivesLocal(web,out,options={}){
  const mode=fortyFivesReleaseMode(options),flag=resolve(out,'core/forty-fives-release.js');
  await mkdir(dirname(flag),{recursive:true});
+ // Every non-online publication explicitly restores the disabled entry, even
+ // when invoked against a previously generated package.
+ if(mode!=='production-online')await writeFile(resolve(out,'core/forty-fives-online-entry.js'),await readFile(resolve(web,'core/forty-fives-online-entry.js')));
  if(mode==='disabled'){await writeFile(flag,disabled);return {enabled:false};}
  const records=[],online=mode==='production-online',onlineFiles=[];
  for(const [name,source] of sources(web,mode)){
@@ -51,6 +54,7 @@ export async function verifyFortyFivesLocal(web,out,options={}){
  const mode=fortyFivesReleaseMode(options),flag='core/forty-fives-release.js',paths=new Set([flag]);
  const online=mode==='production-online';
  assert.equal(await readFile(resolve(out,flag),'utf8'),flagSource(mode!=='disabled',online));
+ if(!online){const name='core/forty-fives-online-entry.js';assert.deepEqual(await readFile(resolve(out,name)),await readFile(resolve(web,name)),name);}
  const artRoot='assets/games/45s/',sourceManifest=JSON.parse(await readFile(resolve(web,artRoot,'asset-manifest.json'),'utf8'));
  const approved=sourceManifest.assets.filter(a=>a.role==='runtime');assert.equal(approved.length,453);
  const art=JSON.parse(await readFile(resolve(out,artRoot,'asset-manifest.json'),'utf8'));assert.equal(art.assets.length,approved.length);

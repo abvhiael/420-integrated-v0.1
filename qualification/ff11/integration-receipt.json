@@ -84,5 +84,13 @@
     "liveDatabaseVerified": false,
     "liveMultiplayerQualified": false,
     "coldRestartQualified": false
+  },
+  "postReleaseCorrection": {
+    "milestone": "FF-UX01",
+    "status": "closed",
+    "deployment": "8ef715d7-5bc8-4618-aa72-2e3d714b5a56",
+    "source": "0fdde246d2d5dbe3bd51bfbca4d384a18bb40f2d",
+    "receipt": "qualification/ffux01/integration-receipt.json",
+    "supersedesDeployment": "71ee4cde-8a4d-4e05-9340-a2d26fb53863"
   }
 }

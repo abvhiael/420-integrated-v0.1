@@ -1,4 +1,4 @@
-// Real Chromium frontend and real integrated HTTP/API. Only Wallet and
+// Real cross-engine frontend and real integrated HTTP/API. Only Wallet and
 // upstream Identity/Rights/Storage provider inputs are controlled fixtures.
 const engines = require("playwright");
 const AxeBuilder=require("@axe-core/playwright").default;
@@ -130,8 +130,8 @@ const profile=(n)=>"0x"+String(n).repeat(64), wallet=(n)=>"0x"+String(n).repeat(
   await navigate("news-admin");await expect(page.locator("#news-admin-list")).toContainText("RR14 fixture publisher");
   await page.locator("#news-admin-id").fill("rr14-admin-source");
   await page.locator("#news-admin-name").fill("New RR14 source");
-  await page.locator("#news-admin-feed").fill("https://publisher.example/feed");
-  await page.locator("#news-admin-home").fill("https://publisher.example/");
+  await page.locator("#news-admin-feed").fill("https://admin-publisher.example/feed");
+  await page.locator("#news-admin-home").fill("https://admin-publisher.example/");
   await page.locator("#news-admin-attribution").fill("RR14 source attribution");
   await page.locator('#news-admin-form button[type="submit"]').click();
   const source=page.locator("#news-admin-list article").filter({hasText:"New RR14 source"});

@@ -86179,7 +86179,7 @@
     "closureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json"
   },
   "bennyBeaverQualification": {
-    "status": "qualified; integration pending",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
     "calibrationRef": "qualification/abl-gfx05-14/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
@@ -86190,6 +86190,8 @@
       "Taking Root denim/plaid, weathered jackets, hoodie lettering variations, embedded accessories and minor source-edge imperfections retained as static art.",
       "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
     ],
-    "runtimeEligibility": false
+    "runtimeEligibility": false,
+    "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+    "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
   }
 }

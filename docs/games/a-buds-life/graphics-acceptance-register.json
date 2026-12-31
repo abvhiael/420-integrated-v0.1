@@ -1799,7 +1799,7 @@
           "id": "GFX-05.14",
           "title": "Benny Beaver — 42 additional standard poses",
           "predecessor": "GFX-05.13",
-          "status": "qualified-pending-integration",
+          "status": "closed",
           "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1817,7 +1817,8 @@
             "qualification/abl-gfx05-14/final-native-qualification.json",
             "qualification/abl-gfx05-14/final-anchor-calibration.json",
             "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
-            "qualification/abl-gfx05-14/independent-readback.json"
+            "qualification/abl-gfx05-14/independent-readback.json",
+            "qualification/abl-gfx05-14/merge-and-closure.json"
           ],
           "nativeArtworkQualified": true,
           "artScaleQualified": true,
@@ -1828,7 +1829,11 @@
             "Taking Root denim/plaid, weathered jackets, hoodie lettering variations, embedded accessories and minor source-edge imperfections retained as static art.",
             "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
           ],
-          "openIssues": []
+          "openIssues": [],
+          "closedAt": "2026-12-30",
+          "pullRequest": 1946,
+          "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+          "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
         }
       ]
     },
@@ -5706,7 +5711,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 closed; GFX-05.13 Ophelia integration outstanding; GFX-05.14 Benny qualified, integration pending. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 and GFX-05.14 closed; GFX-05.13 Ophelia integration outstanding. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

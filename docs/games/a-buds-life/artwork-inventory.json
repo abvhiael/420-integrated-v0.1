@@ -110,7 +110,9 @@
     "gfx05BennyCalibration": "qualification/abl-gfx05-14/final-anchor-calibration.json",
     "gfx05BennyConsolidatedReview": "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
     "gfx05BennyIndependentReadback": "qualification/abl-gfx05-14/independent-readback.json",
-    "gfx05BennyStatus": "Qualified static artwork; integration pending."
+    "gfx05BennyStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
+    "gfx05BennyMergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+    "gfx05BennyClosureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

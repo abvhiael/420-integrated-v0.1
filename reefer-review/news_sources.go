@@ -30,8 +30,8 @@ func ValidateNewsSourceRegistry(registry NewsSourceRegistry) error {
 	ids := map[string]struct{}{}
 	feeds := map[string]struct{}{}
 	for _, source := range registry.Sources {
-				source.Name = strings.TrimSpace(source.Name)
-		if !newsSourceIDPattern.MatchString(source.ID)||source.ID!=strings.TrimSpace(source.ID)||source.Name == "" || strings.TrimSpace(source.Attribution) == "" {
+		source.Name = strings.TrimSpace(source.Name)
+		if !newsSourceIDPattern.MatchString(source.ID) || source.ID != strings.TrimSpace(source.ID) || source.Name == "" || strings.TrimSpace(source.Attribution) == "" {
 			return fmt.Errorf("%w: incomplete news source", ErrInvalidInput)
 		}
 		if _, ok := ids[source.ID]; ok {
@@ -50,12 +50,15 @@ func ValidateNewsSourceRegistry(registry NewsSourceRegistry) error {
 		if err != nil || !strings.HasPrefix(home, "https://") {
 			return fmt.Errorf("%w: news source home must use https", ErrInvalidInput)
 		}
-		parsedHome,err:=url.Parse(home);if err!=nil||validateFeedEndpoint(parsedHome)!=nil{return fmt.Errorf("%w: invalid publisher home",ErrInvalidInput)}
- if _, ok := feeds[feed]; ok {
+		parsedHome, err := url.Parse(home)
+		if err != nil || validateFeedEndpoint(parsedHome) != nil {
+			return fmt.Errorf("%w: invalid publisher home", ErrInvalidInput)
+		}
+		if _, ok := feeds[feed]; ok {
 			return fmt.Errorf("%w: duplicate news feed url", ErrConflict)
 		}
 		feeds[feed] = struct{}{}
-		if source.PollIntervalMinutes < 5 || source.PollIntervalMinutes>1440 {
+		if source.PollIntervalMinutes < 5 || source.PollIntervalMinutes > 1440 {
 			return fmt.Errorf("%w: poll interval too short", ErrInvalidInput)
 		}
 	}

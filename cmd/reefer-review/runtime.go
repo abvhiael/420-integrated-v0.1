@@ -19,7 +19,9 @@ import (
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
 
-func composeRuntime(ctx context.Context,c runtimeConfig,client *http.Client)(runtime,error){return composeRuntimeWithFeed(ctx,c,client,reefer.FeedFetcher{})}
+func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (runtime, error) {
+	return composeRuntimeWithFeed(ctx, c, client, reefer.FeedFetcher{})
+}
 
 func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.Client, fetcher reefer.FeedFetcher) (runtime, error) {
 	serviceID := reefer.ServiceID

@@ -14,11 +14,11 @@ import (
 const feedOperationsSchema = "420-reefer-review-feed-operations-v1"
 
 type FeedSourceHealth struct {
-	ConfigDigest string `json:"config_digest,omitempty"`
- Enabled bool `json:"enabled"`
- State string `json:"state"`
- Stale bool `json:"stale"`
- SourceID            string    `json:"source_id"`
+	ConfigDigest        string    `json:"config_digest,omitempty"`
+	Enabled             bool      `json:"enabled"`
+	State               string    `json:"state"`
+	Stale               bool      `json:"stale"`
+	SourceID            string    `json:"source_id"`
 	LastAttempt         time.Time `json:"last_attempt,omitempty"`
 	LastSuccess         time.Time `json:"last_success,omitempty"`
 	NextAttempt         time.Time `json:"next_attempt,omitempty"`
@@ -75,8 +75,8 @@ func (o *FeedOperations) load() (feedOperationsDisk, error) {
 	return data, nil
 }
 
-func(o *FeedOperations) save(data feedOperationsDisk)error{return persistNewsJSON(o.Path,data)}
-func persistNewsJSON(path string,data any)error {
+func (o *FeedOperations) save(data feedOperationsDisk) error { return persistNewsJSON(o.Path, data) }
+func persistNewsJSON(path string, data any) error {
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return err
@@ -115,18 +115,21 @@ func persistNewsJSON(path string,data any)error {
 	return d.Sync()
 }
 
-func (o *FeedOperations) registry()(NewsSourceRegistry,error) {
+func (o *FeedOperations) registry() (NewsSourceRegistry, error) {
 	if o == nil || o.Path == "" || o.Ingestor.Store == nil {
-		return NewsSourceRegistry{},ErrInvalidInput
+		return NewsSourceRegistry{}, ErrInvalidInput
 	}
 	if o.SourcesPath != "" {
 		return LoadNewsSourceRegistry(o.SourcesPath)
 	}
-	return o.Sources,ValidateNewsSourceRegistry(o.Sources)
+	return o.Sources, ValidateNewsSourceRegistry(o.Sources)
 }
 
 func (o *FeedOperations) Health(ctx context.Context) ([]FeedSourceHealth, error) {
-	registry,err:=o.registry();if err!=nil{return nil,err}
+	registry, err := o.registry()
+	if err != nil {
+		return nil, err
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -136,8 +139,8 @@ func (o *FeedOperations) Health(ctx context.Context) ([]FeedSourceHealth, error)
 	}
 	out := make([]FeedSourceHealth, 0, len(registry.Sources))
 	for _, src := range registry.Sources {
-		h:=currentFeedHealth(state.Sources[src.ID],src,o.clock())
-  out=append(out,h)
+		h := currentFeedHealth(state.Sources[src.ID], src, o.clock())
+		out = append(out, h)
 	}
 	return out, nil
 }
@@ -145,10 +148,25 @@ func (o *FeedOperations) Health(ctx context.Context) ([]FeedSourceHealth, error)
 // PollDue applies per-source cadence, exponential backoff and a bounded circuit
 // breaker. Checkpoints are persisted after each source attempt, including 304s.
 func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error) {
-	if o==nil||o.Path==""{return nil,ErrInvalidInput}
- if o.SourcesPath!=""{p,_:=filepath.Abs(o.Path);q,_:=filepath.Abs(o.SourcesPath);if p==q{return nil,ErrInvalidInput}}
- unlock,err:=lockNewsFile(ctx,o.Path);if err!=nil{return nil,err};defer unlock()
- registry,err:=o.registry();if err!=nil{return nil,err}
+	if o == nil || o.Path == "" {
+		return nil, ErrInvalidInput
+	}
+	if o.SourcesPath != "" {
+		p, _ := filepath.Abs(o.Path)
+		q, _ := filepath.Abs(o.SourcesPath)
+		if p == q {
+			return nil, ErrInvalidInput
+		}
+	}
+	unlock, err := lockNewsFile(ctx, o.Path)
+	if err != nil {
+		return nil, err
+	}
+	defer unlock()
+	registry, err := o.registry()
+	if err != nil {
+		return nil, err
+	}
 	state, err := o.load()
 	if err != nil {
 		return nil, err
@@ -160,22 +178,46 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 		if err := ctx.Err(); err != nil {
 			return stats, err
 		}
-		now=o.clock()
-  h:=currentFeedHealth(state.Sources[src.ID],src,now)
+		now = o.clock()
+		h := currentFeedHealth(state.Sources[src.ID], src, now)
 		if now.Before(h.NextAttempt) || now.Before(h.CircuitOpenUntil) {
-   if h.Stale||h.ConsecutiveFailures>0{failures=append(failures,fmt.Errorf("source %s: %s",src.ID,h.State))}
+			if h.Stale || h.ConsecutiveFailures > 0 {
+				failures = append(failures, fmt.Errorf("source %s: %s", src.ID, h.State))
+			}
 			continue
 		}
-		now=o.clock()
-  h.LastAttempt = now
+		now = o.clock()
+		h.LastAttempt = now
 		entries, etag, modified, notModified, fetchErr := o.Ingestor.Fetcher.FetchConditional(ctx, src, h.ETag, h.LastModified)
-		if ctx.Err()!=nil{return stats,ctx.Err()}
-  // Serialize policy readback and ingestion against source administration.
-  // Do not admit a fetched batch under a superseded source definition.
-  release:=func(){};if o.SourcesPath!=""{release,err=lockNewsFile(ctx,o.SourcesPath);if err!=nil{return stats,err}}
-  latest,err:=o.registry();if err!=nil{release();return stats,err}
-  unchanged:=false;for _,v:=range latest.Sources{if v==src{unchanged=true;break}};if !unchanged{release();continue}
-  if fetchErr == nil && !notModified {
+		if ctx.Err() != nil {
+			return stats, ctx.Err()
+		}
+		// Serialize policy readback and ingestion against source administration.
+		// Do not admit a fetched batch under a superseded source definition.
+		release := func() {}
+		if o.SourcesPath != "" {
+			release, err = lockNewsFile(ctx, o.SourcesPath)
+			if err != nil {
+				return stats, err
+			}
+		}
+		latest, err := o.registry()
+		if err != nil {
+			release()
+			return stats, err
+		}
+		unchanged := false
+		for _, v := range latest.Sources {
+			if v == src {
+				unchanged = true
+				break
+			}
+		}
+		if !unchanged {
+			release()
+			continue
+		}
+		if fetchErr == nil && !notModified {
 			items := make([]ExternalNewsItem, 0, len(entries))
 			for _, entry := range entries {
 				item, e := normalizeNewsEntry(src, entry, now)
@@ -186,15 +228,16 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 			var result NewsIngestStats
 			result, fetchErr = o.Ingestor.Store.UpsertMany(ctx, items)
 			result.SourceID = src.ID
-   result.Fetched=len(entries);result.Rejected+=len(entries)-len(items)
+			result.Fetched = len(entries)
+			result.Rejected += len(entries) - len(items)
 			if fetchErr == nil {
 				stats = append(stats, result)
 			}
 		}
-  release()
-  now=o.clock()
-  if fetchErr != nil {
-   h.LastNotModified=false
+		release()
+		now = o.clock()
+		if fetchErr != nil {
+			h.LastNotModified = false
 			h.ConsecutiveFailures++
 			h.LastError = fetchErr.Error()
 			if len(h.LastError) > 256 {
@@ -232,8 +275,8 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 			s := stats[len(stats)-1]
 			log.Printf("reefer_rss source=%s result=success fetched=%d visible=%d rejected=%d inserted=%d updated=%d duplicates=%d", src.ID, s.Fetched, s.Visible, s.Rejected, s.Inserted, s.Updated, s.Duplicate)
 		}
-		h=currentFeedHealth(h,src,o.clock())
-  state.Sources[src.ID] = h
+		h = currentFeedHealth(h, src, o.clock())
+		state.Sources[src.ID] = h
 		if err := o.save(state); err != nil {
 			return stats, err
 		}
@@ -259,11 +302,27 @@ func (o *FeedOperations) Run(ctx context.Context, interval time.Duration) error 
 	}
 }
 
-func currentFeedHealth(h FeedSourceHealth,src NewsSource,now time.Time)FeedSourceHealth{
- raw,_:=json.Marshal(src);digest:=newsURLHash(string(raw))
- if h.ConfigDigest!=digest{h=FeedSourceHealth{SourceID:src.ID,ConfigDigest:digest}}
- h.Enabled=src.Enabled
- h.Stale=h.LastSuccess.IsZero()||now.Sub(h.LastSuccess)>2*time.Duration(src.PollIntervalMinutes)*time.Minute
- switch{case !src.Enabled:h.State="disabled";case now.Before(h.CircuitOpenUntil):h.State="circuit-open";case h.ConsecutiveFailures>0:h.State="backoff";case h.LastSuccess.IsZero():h.State="pending";case h.Stale:h.State="stale";default:h.State="fresh"}
- return h
+func currentFeedHealth(h FeedSourceHealth, src NewsSource, now time.Time) FeedSourceHealth {
+	raw, _ := json.Marshal(src)
+	digest := newsURLHash(string(raw))
+	if h.ConfigDigest != digest {
+		h = FeedSourceHealth{SourceID: src.ID, ConfigDigest: digest}
+	}
+	h.Enabled = src.Enabled
+	h.Stale = h.LastSuccess.IsZero() || now.Sub(h.LastSuccess) > 2*time.Duration(src.PollIntervalMinutes)*time.Minute
+	switch {
+	case !src.Enabled:
+		h.State = "disabled"
+	case now.Before(h.CircuitOpenUntil):
+		h.State = "circuit-open"
+	case h.ConsecutiveFailures > 0:
+		h.State = "backoff"
+	case h.LastSuccess.IsZero():
+		h.State = "pending"
+	case h.Stale:
+		h.State = "stale"
+	default:
+		h.State = "fresh"
+	}
+	return h
 }

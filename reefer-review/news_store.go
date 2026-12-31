@@ -30,21 +30,45 @@ type newsDiskState struct {
 	Items  map[string]ExternalNewsItem `json:"items"`
 }
 
-func OpenFileNewsStore(path string)(*FileNewsStore,error){
- path=strings.TrimSpace(path);if path==""{return nil,ErrInvalidInput}
- abs,e:=filepath.Abs(path);if e!=nil{return nil,e}
- s:=&FileNewsStore{path:abs};if _,e=s.snapshot();e!=nil{return nil,e};return s,nil
+func OpenFileNewsStore(path string) (*FileNewsStore, error) {
+	path = strings.TrimSpace(path)
+	if path == "" {
+		return nil, ErrInvalidInput
+	}
+	abs, e := filepath.Abs(path)
+	if e != nil {
+		return nil, e
+	}
+	s := &FileNewsStore{path: abs}
+	if _, e = s.snapshot(); e != nil {
+		return nil, e
+	}
+	return s, nil
 }
-func(s *FileNewsStore)snapshot()(map[string]ExternalNewsItem,error){
- b,e:=os.ReadFile(s.path);if errors.Is(e,os.ErrNotExist){return map[string]ExternalNewsItem{},nil};if e!=nil{return nil,e}
- var state newsDiskState
- if e=json.Unmarshal(b,&state);e!=nil{return nil,e}
- if state.Schema!="420-reefer-review-news-store-v1"||state.Items==nil{return nil,ErrInvalidInput}
- for id,item:=range state.Items{if id==""||item.ID!=id{return nil,ErrInvalidInput}}
- return state.Items,nil
+func (s *FileNewsStore) snapshot() (map[string]ExternalNewsItem, error) {
+	b, e := os.ReadFile(s.path)
+	if errors.Is(e, os.ErrNotExist) {
+		return map[string]ExternalNewsItem{}, nil
+	}
+	if e != nil {
+		return nil, e
+	}
+	var state newsDiskState
+	if e = json.Unmarshal(b, &state); e != nil {
+		return nil, e
+	}
+	if state.Schema != "420-reefer-review-news-store-v1" || state.Items == nil {
+		return nil, ErrInvalidInput
+	}
+	for id, item := range state.Items {
+		if id == "" || item.ID != id {
+			return nil, ErrInvalidInput
+		}
+	}
+	return state.Items, nil
 }
-func(s *FileNewsStore) persistLocked(items map[string]ExternalNewsItem)error{
- return persistNewsJSON(s.path,newsDiskState{Schema:"420-reefer-review-news-store-v1",Items:items})
+func (s *FileNewsStore) persistLocked(items map[string]ExternalNewsItem) error {
+	return persistNewsJSON(s.path, newsDiskState{Schema: "420-reefer-review-news-store-v1", Items: items})
 }
 func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsItem) (NewsIngestStats, error) {
 	select {
@@ -52,14 +76,23 @@ func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsI
 		return NewsIngestStats{}, ctx.Err()
 	default:
 	}
-	unlock,err:=lockNewsFile(ctx,s.path);if err!=nil{return NewsIngestStats{},err};defer unlock()
- items,err:=s.snapshot();if err!=nil{return NewsIngestStats{},err}
+	unlock, err := lockNewsFile(ctx, s.path)
+	if err != nil {
+		return NewsIngestStats{}, err
+	}
+	defer unlock()
+	items, err := s.snapshot()
+	if err != nil {
+		return NewsIngestStats{}, err
+	}
 
 	stats := NewsIngestStats{}
- urlIndex:=map[string]string{}
- guidIndex := map[string]string{}
+	urlIndex := map[string]string{}
+	guidIndex := map[string]string{}
 	for id, item := range items {
-  if item.CanonicalURL!=""{urlIndex[item.CanonicalURL]=id}
+		if item.CanonicalURL != "" {
+			urlIndex[item.CanonicalURL] = id
+		}
 		if item.SourceID != "" && item.FeedGUID != "" {
 			guidIndex[item.SourceID+"\x00"+item.FeedGUID] = id
 		}
@@ -80,12 +113,22 @@ func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsI
 				stats.Duplicate++
 			}
 		}
-		if canonicalID,ok:=urlIndex[item.CanonicalURL];ok&&item.CanonicalURL!=""&&canonicalID!=item.ID{stats.Duplicate++;continue}
- if old, ok := items[item.ID]; ok {
-  if old.SourceID!=item.SourceID||item.LastSeenAt.Before(old.LastSeenAt){stats.Duplicate++;continue}
-  if old.CanonicalURL!=item.CanonicalURL{delete(urlIndex,old.CanonicalURL)}
-  urlIndex[item.CanonicalURL]=item.ID
-  if item.FeedGUID!=""{guidIndex[item.SourceID+"\x00"+item.FeedGUID]=item.ID}
+		if canonicalID, ok := urlIndex[item.CanonicalURL]; ok && item.CanonicalURL != "" && canonicalID != item.ID {
+			stats.Duplicate++
+			continue
+		}
+		if old, ok := items[item.ID]; ok {
+			if old.SourceID != item.SourceID || item.LastSeenAt.Before(old.LastSeenAt) {
+				stats.Duplicate++
+				continue
+			}
+			if old.CanonicalURL != item.CanonicalURL {
+				delete(urlIndex, old.CanonicalURL)
+			}
+			urlIndex[item.CanonicalURL] = item.ID
+			if item.FeedGUID != "" {
+				guidIndex[item.SourceID+"\x00"+item.FeedGUID] = item.ID
+			}
 			item.DiscoveredAt = old.DiscoveredAt
 			if old.Status == NewsHidden || old.Status == NewsExpired {
 				item.Status = old.Status
@@ -99,7 +142,7 @@ func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsI
 		}
 		items[item.ID] = item
 		stats.Inserted++
-  urlIndex[item.CanonicalURL]=item.ID
+		urlIndex[item.CanonicalURL] = item.ID
 		if item.FeedGUID != "" {
 			guidIndex[item.SourceID+"\x00"+item.FeedGUID] = item.ID
 		}
@@ -116,7 +159,10 @@ func (s *FileNewsStore) Get(ctx context.Context, id string) (ExternalNewsItem, e
 		return ExternalNewsItem{}, ctx.Err()
 	default:
 	}
-	items,err:=s.snapshot();if err!=nil{return ExternalNewsItem{},err}
+	items, err := s.snapshot()
+	if err != nil {
+		return ExternalNewsItem{}, err
+	}
 	item, ok := items[id]
 	if !ok || item.Status != NewsVisible {
 		return ExternalNewsItem{}, ErrNotFound
@@ -202,11 +248,14 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 		return NewsPage{}, ErrInvalidInput
 	}
 
-	items,err:=s.snapshot();if err!=nil{return NewsPage{},err}
+	items, err := s.snapshot()
+	if err != nil {
+		return NewsPage{}, err
+	}
 	rows := make([]ExternalNewsItem, 0, len(items))
 	for _, item := range items {
-  item,visible:=publicNewsItem(item,opts.sources)
-		if visible&&newsMatches(item, opts) {
+		item, visible := publicNewsItem(item, opts.sources)
+		if visible && newsMatches(item, opts) {
 			rows = append(rows, item)
 		}
 	}
@@ -255,12 +304,19 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 	}
 }
 
-func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {return s.topicsForSources(ctx,nil)}
-func (s *FileNewsStore) topicsForSources(ctx context.Context,sources map[string]NewsSource) ([]string,error) {
-	items,err:=s.snapshot();if err!=nil{return nil,err}
+func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {
+	return s.topicsForSources(ctx, nil)
+}
+func (s *FileNewsStore) topicsForSources(ctx context.Context, sources map[string]NewsSource) ([]string, error) {
+	items, err := s.snapshot()
+	if err != nil {
+		return nil, err
+	}
 	set := map[string]string{}
 	for _, item := range items {
-		if _,visible:=publicNewsItem(item,sources);!visible{continue}
+		if _, visible := publicNewsItem(item, sources); !visible {
+			continue
+		}
 		for _, topic := range item.Topics {
 			k := strings.ToLower(topic)
 			if _, ok := set[k]; !ok {

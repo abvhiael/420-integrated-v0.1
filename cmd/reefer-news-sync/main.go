@@ -3,12 +3,12 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log"
 	"os"
- "os/signal"
- "syscall"
- "errors"
+	"os/signal"
 	"strings"
+	"syscall"
 	"time"
 
 	reeferreview "github.com/420integrated/420-integrated/reefer-review"
@@ -40,8 +40,10 @@ func main() {
 		Fetcher: reeferreview.FeedFetcher{},
 	}
 	mode := strings.ToLower(strings.TrimSpace(os.Getenv("REEFER_REVIEW_FEED_MODE")))
-	if mode!=""&&mode!="poll"&&mode!="health"&&mode!="once"{log.Fatal("invalid feed mode")}
- {
+	if mode != "" && mode != "poll" && mode != "health" && mode != "once" {
+		log.Fatal("invalid feed mode")
+	}
+	{
 		statePath := strings.TrimSpace(os.Getenv("REEFER_REVIEW_FEED_CHECKPOINT"))
 		if statePath == "" {
 			statePath = ".reefer-review/feed-operations.json"
@@ -59,12 +61,22 @@ func main() {
 			}
 			return
 		}
-		if mode=="poll"{
-   ctx,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
-   if err:=operations.Run(ctx,30*time.Second);err!=nil&&!errors.Is(err,context.Canceled){log.Fatal(err)}
-   return
-  }
-  ctx,cancel:=context.WithTimeout(context.Background(),2*time.Minute);defer cancel()
-  stats,err:=operations.PollDue(ctx);if e:=json.NewEncoder(os.Stdout).Encode(stats);e!=nil{log.Fatal(e)};if err!=nil{log.Fatal(err)}
- }
+		if mode == "poll" {
+			ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+			defer stop()
+			if err := operations.Run(ctx, 30*time.Second); err != nil && !errors.Is(err, context.Canceled) {
+				log.Fatal(err)
+			}
+			return
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		defer cancel()
+		stats, err := operations.PollDue(ctx)
+		if e := json.NewEncoder(os.Stdout).Encode(stats); e != nil {
+			log.Fatal(e)
+		}
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
 }

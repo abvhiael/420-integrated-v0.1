@@ -74,7 +74,7 @@ type RawNewsEntry struct {
 }
 
 type NewsListOptions struct {
- sources map[string]NewsSource
+	sources map[string]NewsSource
 
 	Limit  int
 	Cursor string
@@ -104,7 +104,7 @@ var trackingParams = map[string]struct{}{
 
 func canonicalNewsURL(raw string) (string, error) {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Scheme == "" || u.Host == "" || u.User!=nil || u.Opaque!="" {
+	if err != nil || u.Scheme == "" || u.Host == "" || u.User != nil || u.Opaque != "" {
 		return "", ErrInvalidInput
 	}
 	u.Scheme = strings.ToLower(u.Scheme)
@@ -131,21 +131,34 @@ func canonicalNewsURL(raw string) (string, error) {
 	return u.String(), nil
 }
 
-func publisherArticleURL(home,article string)bool{
- a,e:=url.Parse(article);h,e2:=url.Parse(home)
- if e!=nil||e2!=nil||a.User!=nil||a.Opaque!=""||a.Hostname()==""||h.Hostname()==""||a.Scheme!="https"{return false}
- host:=func(u *url.URL)string{return strings.TrimPrefix(strings.ToLower(u.Hostname()),"www.")}
- return host(a)==host(h)
+func publisherArticleURL(home, article string) bool {
+	a, e := url.Parse(article)
+	h, e2 := url.Parse(home)
+	if e != nil || e2 != nil || a.User != nil || a.Opaque != "" || a.Hostname() == "" || h.Hostname() == "" || a.Scheme != "https" {
+		return false
+	}
+	host := func(u *url.URL) string { return strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.") }
+	return host(a) == host(h)
 }
 
-func publicNewsItem(item ExternalNewsItem,sources map[string]NewsSource)(ExternalNewsItem,bool){
- if sources==nil{return item,item.Status==NewsVisible}
- src,ok:=sources[item.SourceID]
- if !ok||!src.Enabled||item.Status!=NewsVisible||!publisherArticleURL(src.HomeURL,item.CanonicalURL){return ExternalNewsItem{},false}
- item.SourceName=src.Name;item.SourceHomeURL=src.HomeURL;item.Attribution=src.Attribution
- if !src.AllowExcerpt{item.Summary=""}
- if !src.AllowImage{item.ImageURL=""}
- return item,true
+func publicNewsItem(item ExternalNewsItem, sources map[string]NewsSource) (ExternalNewsItem, bool) {
+	if sources == nil {
+		return item, item.Status == NewsVisible
+	}
+	src, ok := sources[item.SourceID]
+	if !ok || !src.Enabled || item.Status != NewsVisible || !publisherArticleURL(src.HomeURL, item.CanonicalURL) {
+		return ExternalNewsItem{}, false
+	}
+	item.SourceName = src.Name
+	item.SourceHomeURL = src.HomeURL
+	item.Attribution = src.Attribution
+	if !src.AllowExcerpt {
+		item.Summary = ""
+	}
+	if !src.AllowImage {
+		item.ImageURL = ""
+	}
+	return item, true
 }
 
 func newsURLHash(canonical string) string {

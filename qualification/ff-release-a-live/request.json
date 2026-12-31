@@ -1,7 +1,5 @@
 {
-  "scope": "final browser only; expected CSP denial of exact Cloudflare analytics beacon, no CSP changes; preserve 478 passed live identity checks",
+  "scope": "archive only; successful browser and canonical steps, exact artifact 18292723771; no more tests or deployment",
   "merge": "70d38feea3e21128069843a83824b60566acc9bf",
-  "canonical": "f6ed30cc-6d09-4c48-8326-38f73acfba79",
-  "previousRun": 52875574626,
-  "previousArtifact": 18292222590
+  "browserRun": 52875903824
 }

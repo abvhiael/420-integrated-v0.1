@@ -31,6 +31,12 @@ func NotificationAuthorityHandler(s Service,security SessionSecurity,base,creden
    if e!=nil{http.Error(w,"unavailable",503);return}
    if p.Status!=StatusPublished||p.Visibility!=VisibilityPublic||p.Revision!=q.Revision{writeJSON(w,200,approval);return}
    if e=s.VerifyPublicationRights(r.Context(),p);e!=nil{if errors.Is(e,ErrRightsInvalidated){writeJSON(w,200,approval);return};http.Error(w,"unavailable",503);return}
+   rows,e:=s.Store.ListRevisions(r.Context(),p.ID);if e!=nil{http.Error(w,"unavailable",503);return}
+   // Only the original public publication event is eligible; edits cannot
+   // synthesize a new publication event or revive an initially private one.
+   first:=0;public:=false
+   for _,rev:=range rows{if rev.RightsProvenance!=nil&&(first==0||rev.Number<first){first=rev.Number;public=rev.Visibility==VisibilityPublic}}
+   if first!=q.Revision||!public{writeJSON(w,200,approval);return}
    current,e:=notificationEvent(p,base)
    if e!=nil||current.Digest()!=q.Digest(){http.Error(w,"event mismatch",409);return}
    latest,e:=s.Store.Get(r.Context(),p.ID)

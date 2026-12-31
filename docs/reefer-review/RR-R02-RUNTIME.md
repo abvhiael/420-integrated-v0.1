@@ -30,3 +30,5 @@ RR-R05 supersedes the Storage binding above: integrated mode requires `storage_k
 RR-R06 supersedes the Rights binding: integrated mode requires the canonical revision-bound Rights gateway protocol and explicit revalidate path. See [RR-R06-RIGHTS.md](RR-R06-RIGHTS.md) for Registry, finalized evidence and live binding configuration.
 
 RR-R07 supersedes the Search binding: `search_source_token_env` is a separate secret used only for the authenticated source snapshot. Search must advertise the canonical ReeferReview projection protocol. See [RR-R07-SEARCH.md](RR-R07-SEARCH.md) for the exact consumer and Indexer bindings.
+
+RR-R08 supersedes Notifications transport: add `notification_source_token_env`, require canonical ReeferReview Notifications protocol, and bind the authenticated publication and session authority. See [RR-R08-NOTIFICATIONS.md](RR-R08-NOTIFICATIONS.md).

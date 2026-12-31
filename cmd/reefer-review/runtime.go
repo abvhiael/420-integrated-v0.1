@@ -141,7 +141,8 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		bundle.Reconciler.VerifyRights = svc.VerifyPublicationRights
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
-			return err
+ if err!=nil{return err}
+ return svc.ReconcileNotifications(ctx)
 		}})
 		r.publicationPath = store.Path()
 		mux := http.NewServeMux()

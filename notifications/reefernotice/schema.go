@@ -46,7 +46,8 @@ func Key(id string,revision int)string{
  h:=sha256.Sum256([]byte(strings.Join([]string{"420/REEFER-REVIEW/INTEGRATION/V1","notifications",id,fmt.Sprint(revision),""},"\x00")))
  return "reefer-notifications-"+hex.EncodeToString(h[:])
 }
-func (e Event) Valid(base,network string,chain uint64)bool{return pubID.MatchString(e.PublicationID)&&e.Revision>0&&e.EventID==EventID(e.PublicationID,e.Revision)&&e.IdempotencyKey==Key(e.PublicationID,e.Revision)&&e.TargetService==TargetService&&e.SourceService==SourceService&&e.Title==""&&HTTPS(base,false)&&e.CanonicalURL==base+"/articles/"+e.PublicationID&&e.ChainID==chain&&chain>0&&network!=""&&e.Network==network&&e.BlockNumber>0&&word.MatchString(e.BlockHash)&&word.MatchString(e.GenesisHash)&&word.MatchString(e.RightsClaim)&&!e.PublishedAt.IsZero()&&!e.PublishedAt.After(time.Now().Add(time.Minute))}
+func validWord(s string)bool{return word.MatchString(s)&&s!="0x"+strings.Repeat("0",64)}
+func (e Event) Valid(base,network string,chain uint64)bool{return pubID.MatchString(e.PublicationID)&&e.Revision>0&&e.EventID==EventID(e.PublicationID,e.Revision)&&e.IdempotencyKey==Key(e.PublicationID,e.Revision)&&e.TargetService==TargetService&&e.SourceService==SourceService&&e.Title==""&&HTTPS(base,false)&&e.CanonicalURL==base+"/articles/"+e.PublicationID&&e.ChainID==chain&&chain>0&&network!=""&&e.Network==network&&e.BlockNumber>0&&validWord(e.BlockHash)&&validWord(e.GenesisHash)&&validWord(e.RightsClaim)&&!e.PublishedAt.IsZero()&&!e.PublishedAt.After(time.Now().Add(time.Minute))}
 func (e Event) Digest()string{e.PublishedAt=e.PublishedAt.UTC();return Hash(e)}
 type Receipt struct{
  DeliveryID string

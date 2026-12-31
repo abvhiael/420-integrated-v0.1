@@ -67,7 +67,8 @@ BEGIN
   RAISE EXCEPTION 'invalid Forty-Fives partnership' USING ERRCODE='23514';
  END IF;
  RETURN NEW;
-END; $;
+END;
+$$;
 DROP TRIGGER IF EXISTS ff_classic_seat_bounds ON bg_account_social.classic_room_seats;
 CREATE TRIGGER ff_classic_seat_bounds BEFORE INSERT OR UPDATE OF room_id,seat_index,team ON bg_account_social.classic_room_seats
 FOR EACH ROW EXECUTE FUNCTION bg_account_social.ff_guard_classic_seat();

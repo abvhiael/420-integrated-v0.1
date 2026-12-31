@@ -124,6 +124,16 @@ func (s *DurableStore) commitChange(ctx context.Context, before, after Publicati
 			d.Moderation[before.ID] = append(events, *event)
 		}
 		d.Publications[before.ID] = after
+		if before.Status == StatusPublished && before.Visibility == VisibilityPublic || after.Status == StatusPublished && after.Visibility == VisibilityPublic || d.SearchPending[after.ID] != 0 {
+			if d.SearchGeneration == ^uint64(0) {
+				return ErrIntegrationConfiguration
+			}
+			d.SearchGeneration++
+			if d.SearchPending == nil {
+				d.SearchPending = map[string]uint64{}
+			}
+			d.SearchPending[after.ID] = d.SearchGeneration
+		}
 		if after.Status != StatusPublished || after.Visibility != VisibilityPublic || after.Revision != before.Revision {
 			delete(d.NotificationPending, after.ID)
 			delete(d.MailPending, after.ID)

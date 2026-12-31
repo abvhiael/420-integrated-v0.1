@@ -35,6 +35,8 @@ type durableStoreData struct {
 	Revisions            map[string][]PublicationRevision    `json:"revisions"`
 	Moderation           map[string][]ModerationEvent        `json:"moderation"`
 	InterruptedRevisions map[string][]PublicationRevision    `json:"interrupted_revisions,omitempty"`
+	SearchGeneration     uint64                              `json:"search_generation,omitempty"`
+	SearchPending        map[string]uint64                   `json:"search_pending,omitempty"`
 	MailPending          map[string]int                      `json:"mail_pending,omitempty"`
 	NotificationPending  map[string]int                      `json:"notification_pending,omitempty"`
 }
@@ -358,6 +360,11 @@ func (s *DurableStore) update(ctx context.Context, fn func(*durableStoreData) er
 }
 
 func validateDurableStoreData(d *durableStoreData) error {
+	for id, gen := range d.SearchPending {
+		if _, ok := d.Publications[id]; !ok || gen == 0 || gen > d.SearchGeneration {
+			return fmt.Errorf("invalid pending search %q", id)
+		}
+	}
 	for id, rev := range d.MailPending {
 		p, ok := d.Publications[id]
 		if !ok || p.Revision != rev || p.Status != StatusPublished || p.Visibility != VisibilityPublic || p.PublishedAt == nil || p.RightsProvenance == nil || ValidateRevisionRights(RightsRequestFromEvidence(*p.RightsProvenance), *p.RightsProvenance) != nil {

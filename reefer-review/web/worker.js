@@ -31,7 +31,7 @@ function classify(path) {
   }
   if (share.test(path)) return {methods:["GET","HEAD"],public:true};
   if (decision.test(path)) return {methods:["POST"],writeLimit:64<<10};
-  if (path==="/v1/admin/news/sources") return {methods:["GET","POST","PUT"],writeLimit:64<<10};
+  if (path==="/v1/admin/news/sources") return {methods:["GET","POST","PUT"],writeLimit:8192};
   if (path==="/v1/admin/news/health") return {methods:["GET"]};
   if (path==="/v1/wallet/session/config") return {methods:["GET"],public:true};
   if (path==="/v1/wallet/session/begin"||path==="/v1/wallet/session/complete")

@@ -148,7 +148,11 @@ func (s *DurableStore) commitChange(ctx context.Context, before, after Publicati
 			}
 			d.MailPending[after.ID] = after.Revision
 		}
-		for _,apply:=range additional{if err:=apply(d);err!=nil{return err}}
+		for _, apply := range additional {
+			if err := apply(d); err != nil {
+				return err
+			}
+		}
 		return nil
 	})
 }

@@ -30,8 +30,8 @@ func (h HTTP) Handler() http.Handler {
 	mux.HandleFunc("/v1/publications", h.publications)
 	mux.HandleFunc("/v1/publications/", h.publication)
 	mux.HandleFunc("/v1/editorial/publications", h.editorialPublications)
- mux.HandleFunc("/v1/moderation/cases",h.moderationCases)
- mux.HandleFunc("/v1/moderation/cases/",h.resolveModerationCase)
+	mux.HandleFunc("/v1/moderation/cases", h.moderationCases)
+	mux.HandleFunc("/v1/moderation/cases/", h.resolveModerationCase)
 	mux.HandleFunc("/v1/news", h.news)
 	mux.HandleFunc("/v1/news/sources", h.newsSources)
 	mux.HandleFunc("/v1/admin/news/sources", h.newsAdminSources)
@@ -68,8 +68,12 @@ func bearerToken(header string) string {
 }
 
 func sessionRequirements(method, path string) ([]string, bool) {
- if (path=="/v1/moderation/cases"&&method==http.MethodGet)||(strings.HasPrefix(path,"/v1/moderation/cases/")&&method==http.MethodPost){return []string{CapabilityModerator,CapabilityPublisher},true}
- if strings.HasPrefix(path,"/v1/publications/")&&strings.HasSuffix(path,"/cases")&&(method==http.MethodGet||method==http.MethodPost){return nil,true}
+	if (path == "/v1/moderation/cases" && method == http.MethodGet) || (strings.HasPrefix(path, "/v1/moderation/cases/") && method == http.MethodPost) {
+		return []string{CapabilityModerator, CapabilityPublisher}, true
+	}
+	if strings.HasPrefix(path, "/v1/publications/") && strings.HasSuffix(path, "/cases") && (method == http.MethodGet || method == http.MethodPost) {
+		return nil, true
+	}
 	if (path == "/v1/admin/news/sources" && (method == http.MethodGet || method == http.MethodPost || method == http.MethodPut)) || (path == "/v1/admin/news/health" && method == http.MethodGet) {
 		return []string{CapabilityModerator}, true
 	}
@@ -148,7 +152,7 @@ func (h HTTP) sessionMiddleware(next http.Handler) http.Handler {
 			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": code})
 			return
 		}
-		if protected && len(required)>0 && !HasAnyCapability(claims, required...) {
+		if protected && len(required) > 0 && !HasAnyCapability(claims, required...) {
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "CAPABILITY_DENIED"})
 			return
 		}
@@ -294,12 +298,23 @@ func (h HTTP) publication(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		var req PublishRequest
-  if r.Body!=nil{if err:=decodeEditorialRequest(w,r,&req,true);err!=nil{writeJSON(w,400,map[string]string{"error":"BAD_JSON"});return}}
-  var p Publication;var warnings []string;var err error
-  if req.ExpectedRevision!=0{p,warnings,err=h.Service.PublishAtRevision(r.Context(),actorFromContext(r.Context()),id,req.ExpectedRevision)}else{p,warnings,err=h.Service.Publish(r.Context(),actorFromContext(r.Context()),id)}
-  h.respond(w,p,warnings,err)
+		if r.Body != nil {
+			if err := decodeEditorialRequest(w, r, &req, true); err != nil {
+				writeJSON(w, 400, map[string]string{"error": "BAD_JSON"})
+				return
+			}
+		}
+		var p Publication
+		var warnings []string
+		var err error
+		if req.ExpectedRevision != 0 {
+			p, warnings, err = h.Service.PublishAtRevision(r.Context(), actorFromContext(r.Context()), id, req.ExpectedRevision)
+		} else {
+			p, warnings, err = h.Service.Publish(r.Context(), actorFromContext(r.Context()), id)
+		}
+		h.respond(w, p, warnings, err)
 	case "cases":
-  h.publicationCases(w,r,id)
+		h.publicationCases(w, r, id)
 	case "moderate":
 		if r.Method != http.MethodPost {
 			w.WriteHeader(http.StatusMethodNotAllowed)
@@ -375,7 +390,7 @@ func (h HTTP) respond(w http.ResponseWriter, v any, warns []string, err error) {
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "NOT_FOUND"})
 	case errors.Is(err, ErrRightsInvalidated), errors.Is(err, ErrRightsProvenance):
 		writeJSON(w, http.StatusForbidden, map[string]string{"error": "RIGHTS_INVALID"})
-	case errors.Is(err, ErrRightsUnavailable),errors.Is(err,ErrIntegrationConfiguration):
+	case errors.Is(err, ErrRightsUnavailable), errors.Is(err, ErrIntegrationConfiguration):
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "RIGHTS_UNAVAILABLE"})
 	case errors.Is(err, ErrConflict):
 		writeJSON(w, http.StatusConflict, map[string]string{"error": "CONFLICT"})

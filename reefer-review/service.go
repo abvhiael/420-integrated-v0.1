@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
- "reflect"
+	"reflect"
 	"strings"
 	"time"
 )
@@ -275,9 +275,16 @@ func stableID(actor, key string) string {
 	return "pub_" + hex.EncodeToString(h[:12])
 }
 
-func (s Service) Publish(ctx context.Context, actor,id string)(Publication,[]string,error){return s.publish(ctx,actor,id,0)}
-func (s Service) PublishAtRevision(ctx context.Context,actor,id string,expected int)(Publication,[]string,error){if expected<1{return Publication{},nil,ErrInvalidInput};return s.publish(ctx,actor,id,expected)}
-func (s Service) publish(ctx context.Context, actor, id string,expected int) (Publication, []string, error) {
+func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []string, error) {
+	return s.publish(ctx, actor, id, 0)
+}
+func (s Service) PublishAtRevision(ctx context.Context, actor, id string, expected int) (Publication, []string, error) {
+	if expected < 1 {
+		return Publication{}, nil, ErrInvalidInput
+	}
+	return s.publish(ctx, actor, id, expected)
+}
+func (s Service) publish(ctx context.Context, actor, id string, expected int) (Publication, []string, error) {
 	if err := s.validate(); err != nil {
 		return Publication{}, nil, err
 	}
@@ -291,7 +298,7 @@ func (s Service) publish(ctx context.Context, actor, id string,expected int) (Pu
 		return Publication{}, nil, err
 	}
 	before := p
-	if p.Status != StatusDraft || (expected>0&&expected!=p.Revision) {
+	if p.Status != StatusDraft || (expected > 0 && expected != p.Revision) {
 		return Publication{}, nil, ErrConflict
 	}
 	ok, err := s.Auth.CanPublish(ctx, actor, p)
@@ -492,7 +499,9 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 		if err := s.verifyPublishedRights(ctx, p); err != nil {
 			return Publication{}, ModerationEvent{}, err
 		}
-  if _,err:=s.getBody(ctx,p);err!=nil{return Publication{},ModerationEvent{},err}
+		if _, err := s.getBody(ctx, p); err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
 		p.Status = StatusPublished
 	default:
 		return Publication{}, ModerationEvent{}, ErrInvalidInput
@@ -500,7 +509,7 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 	now := s.now()
 	p.UpdatedAt = now
 	event := ModerationEvent{
-		PublicationID: p.ID, Revision:p.Revision, Actor: actor, Action: action, Reason: strings.TrimSpace(reason),
+		PublicationID: p.ID, Revision: p.Revision, Actor: actor, Action: action, Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: p.Status, CreatedAt: now,
 	}
 	if store, durable := s.Store.(*DurableStore); durable {
@@ -552,7 +561,7 @@ func (s Service) Tombstone(ctx context.Context, actor, id, reason string) (Publi
 	p.Status = StatusTombstoned
 	p.UpdatedAt = s.now()
 	event := ModerationEvent{
-		PublicationID: p.ID, Revision:p.Revision, Actor: actor, Action: "TOMBSTONE", Reason: strings.TrimSpace(reason),
+		PublicationID: p.ID, Revision: p.Revision, Actor: actor, Action: "TOMBSTONE", Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: StatusTombstoned, CreatedAt: p.UpdatedAt,
 	}
 	if store, durable := s.Store.(*DurableStore); durable {
@@ -610,7 +619,7 @@ func (s Service) GetForActor(ctx context.Context, actor, id string) (Publication
 		if p.Status != StatusPublished || (p.Visibility != VisibilityPublic && p.Visibility != VisibilityUnlisted) {
 			return Publication{}, nil, ErrNotFound
 		}
-		return s.readCurrentBody(ctx,p)
+		return s.readCurrentBody(ctx, p)
 	}
 	if _, err := s.requireActiveActor(ctx, actor); err != nil {
 		return Publication{}, nil, err
@@ -622,16 +631,24 @@ func (s Service) GetForActor(ctx context.Context, actor, id string) (Publication
 	if !ok {
 		return Publication{}, nil, ErrNotFound
 	}
-	return s.readCurrentBody(ctx,p)
+	return s.readCurrentBody(ctx, p)
 }
 
 // Refuse a stale authorized snapshot if publication state changes during
 // dependency verification or body retrieval.
-func(s Service) readCurrentBody(ctx context.Context,p Publication)(Publication,[]byte,error){
- body,err:=s.getBody(ctx,p);if err!=nil{return Publication{},nil,err}
- fresh,err:=s.Store.Get(ctx,p.ID);if err!=nil{return Publication{},nil,err}
- if !reflect.DeepEqual(p,fresh){return Publication{},nil,ErrConflict}
- return p,body,nil
+func (s Service) readCurrentBody(ctx context.Context, p Publication) (Publication, []byte, error) {
+	body, err := s.getBody(ctx, p)
+	if err != nil {
+		return Publication{}, nil, err
+	}
+	fresh, err := s.Store.Get(ctx, p.ID)
+	if err != nil {
+		return Publication{}, nil, err
+	}
+	if !reflect.DeepEqual(p, fresh) {
+		return Publication{}, nil, ErrConflict
+	}
+	return p, body, nil
 }
 
 func (s Service) List(ctx context.Context, offset, limit int) ([]Publication, int, error) {

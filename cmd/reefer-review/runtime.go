@@ -114,6 +114,9 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		if err != nil {
 			return r, err
 		}
+		store := svc.Store.(*reefer.DurableStore)
+		h.set("publication-state", true, true)
+		r.workers = append(r.workers, worker{"publication-state", true, c.interval, store.Check})
 		api, err := reefer.NewIdentityBoundHTTP(svc, news, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network})
 		if err != nil {
 			return r, err

@@ -82,10 +82,11 @@ type CreateDraftRequest struct {
 }
 
 type UpdatePublicationRequest struct {
-	Title      string     `json:"title"`
-	Summary    string     `json:"summary,omitempty"`
-	Body       string     `json:"body"`
-	Visibility Visibility `json:"visibility"`
+	Title            string     `json:"title"`
+	Summary          string     `json:"summary,omitempty"`
+	Body             string     `json:"body"`
+	Visibility       Visibility `json:"visibility"`
+	ExpectedRevision int        `json:"expected_revision,omitempty"`
 }
 
 type ModerateRequest struct {

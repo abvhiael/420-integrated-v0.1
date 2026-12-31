@@ -1,0 +1,121 @@
+{
+  "milestone": "RR-R03",
+  "implementation_sha": "dcc9bcded207327d58459141c15377657dd10a2c",
+  "pr": 1940,
+  "baseline": "ea891e3f835966b9270e4c26329495eb5fb3ef3f",
+  "prior_successful_application_head": "9fd402e553d0e083b187bee3a91fd4b50180688c",
+  "scope": "Repository-local Wallet and Identity gateway, editorial authorization, browser/Go session lifecycle, anonymous publication access, inherited docs-link correction; no live testnet or production acceptance",
+  "workflow_runs": [
+    {
+      "id": 52881074719,
+      "workflow_id": 377886192,
+      "name": "Reefer Review RR-7",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074719",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074746,
+      "workflow_id": 377746011,
+      "name": "Reefer Review RR-4",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074746",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074716,
+      "workflow_id": 377837047,
+      "name": "Reefer Review RR-5",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074716",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074739,
+      "workflow_id": 377708045,
+      "name": "Reefer Review Level 2 Integration",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074739",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074724,
+      "workflow_id": 377904479,
+      "name": "Reefer Review RR-9",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074724",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074736,
+      "workflow_id": 377672965,
+      "name": "Reefer Review RR-1",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074736",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881075025,
+      "workflow_id": 355414356,
+      "name": "420Docs Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881075025",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074594,
+      "workflow_id": 377852552,
+      "name": "Reefer Review RR-6",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074594",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074677,
+      "workflow_id": 377708046,
+      "name": "Reefer Review RR-3",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074677",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074685,
+      "workflow_id": 377687709,
+      "name": "Reefer Review RR-2",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074685",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074701,
+      "workflow_id": 377115572,
+      "name": "Reefer Review Audit",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074701",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    },
+    {
+      "id": 52881074659,
+      "workflow_id": 377893552,
+      "name": "Reefer Review RR-8",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52881074659",
+      "head_sha": "dcc9bcded207327d58459141c15377657dd10a2c"
+    }
+  ],
+  "manually_dispatched": 0,
+  "unrelated_resource_runs": 0,
+  "initial_correction": "Test signer import alias collision; initial core package tests passed.",
+  "second_correction": "Seven inherited strict-MkDocs link warnings corrected using verified commit-pinned evidence destinations; no app code changed from prior passing application head.",
+  "superseded_cancelled_runs": [
+    52880221031,
+    52880220870
+  ],
+  "artifact_count": 0,
+  "browser_tests": 5,
+  "limitations": [
+    "Canonical finalized-state reader exercised with deterministic RPC fixture, not a deployed contract.",
+    "Browser uses Wallet and gateway fixtures; separate Go runtime test uses genuine EIP-191 signing and actual gateway.",
+    "No Cloudflare deployment or live acceptance claimed; no additional paid infrastructure."
+  ]
+}

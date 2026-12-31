@@ -114,7 +114,10 @@ func cloneState(s *State)*State{
 func event(s *State,t string,fields map[string]any){fields["type"]=t;s.Events=append(s.Events,fields)}
 func clearHand(s *State){s.Hands=emptyHands(s.Config.Seats);s.Stock=Deck();s.Dead=[]string{};s.Current=[]Play{};s.Tricks=[]Trick{};s.Trump=nil;s.Turned=nil;s.RobbingSeat=nil;s.RobResolved=false}
 func deal(s *State){
- cards,rng:=Shuffle(s.RNG);s.RNG=rng;s.HandNo++;s.Hands=emptyHands(s.Config.Seats);k:=0;n:=s.Config.Seats
+ cards,rng:=Shuffle(s.RNG);s.RNG=rng;dealFromDeck(s,cards)
+}
+func dealFromDeck(s *State,cards []string){
+ s.HandNo++;s.Hands=emptyHands(s.Config.Seats);k:=0;n:=s.Config.Seats
  for _,count:=range s.Config.Options.DealPackets{for off:=1;off<=n;off++{i:=(s.Dealer+off)%n;s.Hands[i]=append(s.Hands[i],cards[k:k+count]...);k+=count}}
  s.Stock=slices.Clone(cards[k:]);s.Turned=ptr(cards[k]);s.Trump=ptr(PhysicalSuit(cards[k]));s.Dead=[]string{};s.Current=[]Play{};s.Tricks=[]Trick{}
  r:=Robber(s.Hands,*s.Turned,s.Dealer,s.Config.Options.Robbing);s.RobbingSeat=nil;s.RobResolved=r<0
@@ -127,7 +130,8 @@ func award(s *State,key string,a []int){
  event(s,"score",map[string]any{"key":key,"hand":s.HandNo,"award":slices.Clone(a),"credited":credit,"scores":slices.Clone(score)})
 }
 func finish(s *State){for _,h:=range s.Hands{s.Dead=append(s.Dead,h...)};s.Hands=emptyHands(s.Config.Seats);s.Phase="complete";s.Active=nil;event(s,"complete",map[string]any{"winners":slices.Clone(s.Winners),"scores":slices.Clone(s.Scores)})}
-func Apply(state *State,a Action)(*State,error){
+func Apply(state *State,a Action)(*State,error){return apply(state,a,nil)}
+func apply(state *State,a Action,privateDeck []string)(*State,error){
  if state==nil{return nil,fmt.Errorf("nil state")}
  if a.Type=="rematch"{
   if state.Phase!="complete"||a.Revision!=state.Revision||a.Seat<0||a.Seat>=state.Config.Seats||a.Card!=""||a.Seed==nil||*a.Seed==state.Config.Seed{return nil,fmt.Errorf("invalid rematch")}
@@ -136,7 +140,7 @@ func Apply(state *State,a Action)(*State,error){
  if a.Seed!=nil||!slices.Contains(legal(state),a){return nil,fmt.Errorf("illegal command")}
  s:=cloneState(state);s.Events=[]map[string]any{};n:=s.Config.Seats;o:=s.Config.Options
  switch a.Type{
- case "deal":deal(s)
+ case "deal":if privateDeck==nil{deal(s)}else{dealFromDeck(s,privateDeck)}
  case "next-hand":s.Dealer=(s.Dealer+1)%n;clearHand(s);s.Phase="deal";s.Active=ptr(s.Dealer);event(s,"next-hand",map[string]any{"dealer":s.Dealer})
  case "rob","decline":
   if a.Type=="rob"{h,stock,dead,e:=Exchange(s.Hands[a.Seat],s.Stock,*s.Turned,a.Card);if e!=nil{return nil,e};s.Hands[a.Seat]=h;s.Stock=stock;s.Dead=append(s.Dead,dead...)}

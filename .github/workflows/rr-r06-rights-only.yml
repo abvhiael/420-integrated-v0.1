@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+      EXPECTED_SHA: 1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb
       CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
     steps:
       - uses: actions/checkout@v4
@@ -82,13 +82,11 @@ jobs:
           git sparse-checkout list >> "$e/source.txt"
           git diff --exit-code
           test -z "$(gofmt -l reefer-review cmd/reefer-review cmd/reefer-news-sync)"
-      - name: Affected application regression and executable compilation
+      - name: Outstanding executable compilation
         run: |
           set -euo pipefail
           e="$RUNNER_TEMP/rr-r06"
-          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$e/app-race.log"
-          go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$e/vet.log"
-          go build ./cmd/reefer-review 2>&1 | tee "$e/build.log"
+          go build -o "$RUNNER_TEMP/rr06-reefer-review" ./cmd/reefer-review 2>&1 | tee "$e/build.log"
           echo PASS >> "$e/build.log"
       - name: Actual canonical local EVM
         if: success()

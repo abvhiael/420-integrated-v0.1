@@ -1,0 +1,107 @@
+name: RR-R08 isolated Notifications qualification
+on:
+  push:
+    branches: [qualification/rr-r08-notifications-only]
+    paths: ['.github/workflows/rr-r08-notifications-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPECTED_SHA: 90448d25075b787f8acce900837d3c08099c510d
+      CANDIDATE_BRANCH: reefer-review-rr-r08-integration-20261231
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            notifications
+            sdk/storage420
+            execution/storage
+            mail
+            search
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            scripts
+            docs/reefer-review
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Bind exact source and normalize affected Go files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rr08"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          files=(cmd/reefer-review/notification_integration_test.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_config.go cmd/reefer-review/runtime_config_test.go cmd/reefer-review/runtime_test.go notifications/cmd/notifications420/main.go notifications/reefernotice/schema.go notifications/runtime/reefer_notices.go notifications/runtime/service.go reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/notification_authority.go reefer-review/notification_recovery.go reefer-review/rr6_integrations.go reefer-review/rr6_outbox.go reefer-review/service.go)
+          gofmt -w "${files[@]}"
+          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "${files[@]}"
+            git commit -m 'RR-R08: normalize affected Go formatting [skip ci]'
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+          fi
+          test -z "$(gofmt -l "${files[@]}")"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr08/source.txt"
+          go version >> "$RUNNER_TEMP/rr08/source.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          git sparse-checkout list >> "$RUNNER_TEMP/rr08/source.txt"
+      - name: Compile canonical Notifications and ReeferReview executables
+        run: |
+          set -eo pipefail
+          { go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420 && go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS affected executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr08/build.log"
+      - name: Affected ReeferReview race and actual consented delivery
+        run: |
+          set -eo pipefail
+          export RR08_NOTIFICATIONS_BIN="$RUNNER_TEMP/notifications420" RR08_REQUIRE_ACTUAL=1
+          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr08/reefer-tests.log"
+          grep -q -- '--- PASS: TestRRR08ActualConsentedDelivery' "$RUNNER_TEMP/rr08/reefer-tests.log"
+          grep -q 'RR08 actual 420Notifications executable' "$RUNNER_TEMP/rr08/reefer-tests.log"
+          grep -q 'PASS actual Notifications lifecycle' "$RUNNER_TEMP/rr08/reefer-tests.log"
+      - name: Scoped Notifications startup and subscription regressions
+        run: |
+          set -eo pipefail
+          go test -race -count=1 -v ./notifications/runtime -run '^(TestConfigValidation|TestServiceFailsClosedUntilQualified|TestServiceRejectsWrongChainAndIndexerFailure|TestHealthIsNonCanonical|TestHTTPIndexerProbe)$' 2>&1 | tee "$RUNNER_TEMP/rr08/notifications-runtime.log"
+          go test -race -count=1 -v ./notifications/subscriptions ./notifications/reefernotice 2>&1 | tee "$RUNNER_TEMP/rr08/consent.log"
+      - name: Vet affected packages
+        run: |
+          set -eo pipefail
+          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./notifications/reefernotice ./notifications/runtime ./notifications/cmd/notifications420 && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr08/vet.log"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr08"
+          cd "$RUNNER_TEMP/rr08"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r08-qualification
+          path: ${{ runner.temp }}/rr08
+          if-no-files-found: error

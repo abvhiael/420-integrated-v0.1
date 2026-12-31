@@ -32,7 +32,8 @@ jobs:
             services
             cmd
             internal
-            execution/storage
+            execution
+            indexer
             qualification/ff08
       - uses: actions/setup-go@v5
         with:
@@ -58,6 +59,16 @@ jobs:
           cmp "$d/SOURCE" "$d/original-run/SOURCE"
           cmp "$d/source-tree.txt" "$d/original-run/source-tree.txt"
           cp "$d/original-run/"{rules.txt,backend.txt} "$d/"
+      - name: Retain the preceding checkout diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=qualification/ff08/evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18295147611/zip" > "$RUNNER_TEMP/checkout-diagnostic.zip"
+          echo '4ab401e0cf7805a8f28a89b17421e7c887bcd71bdd56b3c04f0220ef3e4684ef  '"$RUNNER_TEMP/checkout-diagnostic.zip" | sha256sum -c -
+          mkdir -p "$d/checkout-diagnostic"
+          unzip -q "$RUNNER_TEMP/checkout-diagnostic.zip" postgres.txt -d "$d/checkout-diagnostic"
       - name: Authenticated PostgreSQL lifecycle and endurance
         run: |
           set -euo pipefail

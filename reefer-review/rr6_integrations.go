@@ -15,6 +15,7 @@ import (
 	mail420 "github.com/420integrated/420-integrated/mail"
 	notifyarch "github.com/420integrated/420-integrated/notifications/architecture"
 	searcharch "github.com/420integrated/420-integrated/search/architecture"
+	"github.com/420integrated/420-integrated/search/reeferprojection"
 	searchresult "github.com/420integrated/420-integrated/search/result"
 )
 
@@ -87,6 +88,10 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 	if err != nil {
 		return searchresult.Result{}, err
 	}
+	finality := searchresult.FinalityUnknown
+	if ValidateRevisionRights(RightsRequestFromEvidence(*rp), *rp) == nil && rp.PublicationID == p.ID && rp.Revision == p.Revision {
+		finality = searchresult.FinalityFinalized
+	}
 	var blockNumber *uint64
 	if rp.BlockNumber > 0 {
 		v := rp.BlockNumber
@@ -98,17 +103,17 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 		searcharch.SearchModeDiscovery,
 		searchresult.Provenance{
 			Source:      searcharch.SourceRights,
-			Authority:   "ReeferReview PUBLIC publication derived from qualified 420Rights provenance; ReeferReview remains publication authority",
+			Authority:   reeferprojection.Authority,
 			ChainID:     rp.ChainID,
 			BlockNumber: blockNumber,
 			BlockHash:   strings.ToLower(strings.TrimSpace(rp.BlockHash)),
-			Finality:    searchresult.FinalityUnknown,
-			IndexedAt:   a.now(),
+			Finality:    finality,
+			IndexedAt:   searchProjectionTime(p, a.now()),
 		},
 		searchresult.Presentation{
-			Title:        strings.TrimSpace(p.Title),
-			Subtitle:     strings.TrimSpace(p.Author),
-			Snippet:      strings.TrimSpace(p.Summary),
+			Title:        boundedSearchText(p.Title, 1024),
+			Subtitle:     boundedSearchText(p.Author, 256),
+			Snippet:      boundedSearchText(p.Summary, 4096),
 			Category:     ReeferSearchCategory,
 			CanonicalURL: canonicalURL,
 			Tags:         []string{"reefer-review", "article"},
@@ -121,6 +126,17 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 		return searchresult.Result{}, err
 	}
 	return result, nil
+}
+
+func boundedSearchText(s string, n int) string {
+	s = strings.TrimSpace(s)
+	if len(s) <= n {
+		return s
+	}
+	for n > 0 && (s[n]&0xc0) == 0x80 {
+		n--
+	}
+	return strings.TrimSpace(s[:n])
 }
 
 func (a Search420Adapter) Upsert(ctx context.Context, p Publication) error {
@@ -181,7 +197,7 @@ func (a Search420Adapter) Reconcile(ctx context.Context, store Store) (SearchRec
 	}
 	sort.Slice(actual, func(i, j int) bool { return actual[i].ID < actual[j].ID })
 	for _, item := range actual {
-		if item.Presentation.Category != ReeferSearchCategory || !strings.HasPrefix(strings.ToLower(item.SourceKey), ReeferSearchPrefix) {
+		if item.Validate() != nil || item.Domain != searcharch.DomainAsset || item.Provenance.Source != searcharch.SourceRights || item.Presentation.Category != ReeferSearchCategory || !strings.HasPrefix(strings.ToLower(item.SourceKey), ReeferSearchPrefix) {
 			continue
 		}
 		if _, ok := desired[item.ID]; ok {

@@ -11,6 +11,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+
+	"github.com/420integrated/420-integrated/search/reeferprojection"
 	"time"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
@@ -63,6 +65,9 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			protocol := reefer.WalletSessionProtocol
 			if name == "rights" {
 				protocol = reefer.CanonicalRightsProtocol
+			}
+			if name == "search" {
+				protocol = reeferprojection.Protocol
 			}
 			if name == "storage" {
 				protocol = reefer.CanonicalStorageProtocol
@@ -176,6 +181,8 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	c.integrated.Rights = bind("rights", "assert", "revalidate")
 	c.integrated.Storage = bind("storage", "put", "get")
 	c.integrated.Search = bind("search", "upsert", "delete", "list")
+	c.integrated.SearchSourceTokenEnv = "RR07_TEST_SOURCE_TOKEN"
+	t.Setenv(c.integrated.SearchSourceTokenEnv, strings.Repeat("s", 48))
 	c.integrated.Notifications = bind("notifications", "publish")
 	c.integrated.Mail = bind("mail", "recipients", "send")
 	return c, client, &identityDown

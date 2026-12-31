@@ -13,10 +13,11 @@ function node(tag,cls='',value=''){const e=document.createElement(tag);if(cls)e.
 function img(src,alt=''){const i=node('img');i.src=src;i.alt=alt;i.draggable=false;return i;}
 function option(name,values){for(const [value,label] of values){const o=node('option','',label);o.value=value;field(name).append(o);}}
 function pretty(s){return s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());}
-const wide=window.matchMedia('(min-width: 1050px)');
-function syncReferencePanels(){for(const id of ['rank-panel','trick-panel'])el(id).open=wide.matches;}
+const wide=window.matchMedia('(min-width: 1050px) and (min-height: 650px)');
+const referenceIds=['info-panel','rank-panel','chat-panel','trick-panel'];
+function syncReferencePanels(){for(const id of referenceIds)el(id).open=wide.matches;}
 syncReferencePanels();wide.addEventListener('change',syncReferencePanels);
-for(const id of ['rank-panel','trick-panel'])el(id).addEventListener('toggle',()=>{if(wide.matches&&!el(id).open)el(id).open=true;});
+for(const id of referenceIds)el(id).addEventListener('toggle',()=>{if(wide.matches&&!el(id).open)el(id).open=true;});
 const cardLabel=c=>c.slice(0,-1)+symbols[c.at(-1)];
 const cardImage=c=>img(ffCard(suitNames[c.at(-1)],c.slice(0,-1)),cardLabel(c));
 const seatName=i=>i===0?'You':'Computer '+i;
@@ -86,8 +87,30 @@ function summaryContent(s,teams){
  if(s.winners.length)wrap.append(node('strong','',s.winners.map(i=>sideName(i,teams)).join(' & ')+' win'+(s.winners.length===1?'s':'')+' the match.'));
  return wrap;
 }
+let chatEvent='',chatHand=0,chatLines=0;
+function chatLine(who,message,system=false){
+ const log=el('chat-log'),nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<35;
+ const line=node('p','chat-line'+(system?' system':''));line.append(node('strong','',who+': '),document.createTextNode(message));log.append(line);
+ while(log.children.length>80)log.firstElementChild.remove();
+ if(nearBottom||who==='You')log.scrollTop=log.scrollHeight;
+}
+function resetChat(){el('chat-log').replaceChildren();chatEvent='';chatHand=0;chatLines=0;chatLine('Table','Welcome to Forty-Fives. Local chat stays on this device.',true);}
+function sendChat(message){
+ const value=message.trim().slice(0,160);if(!value||!latest)return;
+ chatLine('You',value);
+ const responses=/good luck/i.test(value)?['Good luck to everyone!','Let’s play.']:/nice trick|well played|good game/i.test(value)?['Thanks!','Well played.']:['Ready for the next trick.','Let’s see who takes this one.'];
+ const opponent=1+chatLines%Math.max(1,latest.seatCount-1);chatLine('Computer '+opponent,responses[chatLines++%responses.length]);
+}
+el('chat-form').addEventListener('submit',e=>{e.preventDefault();const input=el('chat-input');sendChat(input.value);input.value='';});
+for(const b of document.querySelectorAll('[data-chat]'))b.addEventListener('click',()=>sendChat(b.dataset.chat));
+function updateInfo(v){
+ const data=[['Mode','Local / computer'],['Players',String(v.seatCount)],['Difficulty',pretty(preferences.difficulty)],['Rules',pretty(preferences.preset)],['Hand',String(v.handNo)],['Tricks',v.tricks+' / 5'],['Dealer',seatName(v.dealer)],['Trump',v.trump?symbols[v.trump]+' '+pretty(suitNames[v.trump]):'Dealing'],['Turn',v.stage==='human'?'You':v.stage==='bot'?seatName(v.active):pretty(v.stage)],['Target','45 points']];
+ el('game-info').replaceChildren(...data.flatMap(([k,value])=>[node('dt','',k),node('dd','',value)]));
+ if(chatHand!==v.handNo){chatHand=v.handNo;chatEvent='';chatLine('Table','Hand '+v.handNo+(v.trump?' · '+pretty(suitNames[v.trump])+' are trump.':'.'),true);}
+ if(['hold','hand-summary','game-summary','finished'].includes(v.stage)){const signature=v.handNo+':'+v.tricks+':'+v.stage;if(signature!==chatEvent){chatEvent=signature;chatLine('Table',v.announcement,true);}}
+}
 function render(v){
- latest=v;const rob=v.stage==='human'&&v.legal.some(a=>a.type==='rob');
+ latest=v;updateInfo(v);const rob=v.stage==='human'&&v.legal.some(a=>a.type==='rob');
  if(!rob)discard=null;
  el('stage').dataset.stage=v.stage;el('stage').dataset.table=preferences.table;
  el('score').replaceChildren(...v.scores.map((score,i)=>node('span','',sideName(i,v.teams)+': '+score+' / 45')));
@@ -120,16 +143,17 @@ function start(p,restored=null){
   const options={finish:p.finish,dealPackets:p.packets.split(',').map(Number),robbing:p.robbing,renege:p.renege,voluntaryTrump:p.voluntaryTrump,aceHigh:p.aceHigh,doubleSweep:p.doubleSweep};
   const config={seed:randomSeed(),seats:p.seats,preset:p.preset,options};E.optionsFor(p.seats,options,p.preset);
   if(p.remember)try{localStorage.setItem(key,JSON.stringify(preferences));}catch{}else try{localStorage.removeItem(key);}catch{}
-  session?.dispose();discard=null;el('setup').hidden=true;el('game').hidden=false;el('setup-error').textContent='';el('game-error').textContent='';
+  session?.dispose();discard=null;resetChat();el('setup').hidden=true;el('game').hidden=false;document.body.classList.add('in-game');el('setup-error').textContent='';el('game-error').textContent='';
   session=createTable({config,difficulty:restored?.difficulty??p.difficulty,botSeed:restored?.botSeed??randomSeed(),restored,notify:render,checkpoint:v=>{try{writeSave(localStorage,{...v,preferences});}catch(e){el('game-error').textContent='Match could not be saved: '+e.message;}}});session.start();
  }catch(e){el('setup-error').textContent=e.message;el('game-error').textContent=e.message;}
 }
 form.addEventListener('submit',e=>{e.preventDefault();start(read());});
 el('confirm-rob').addEventListener('click',()=>{if(discard)session.human('rob',discard);});
 el('decline-rob').addEventListener('click',()=>session.human('decline'));
-el('setup-return').addEventListener('click',()=>{if(!['finished','game-summary'].includes(latest?.stage)&&!confirm('End this match and return to setup?'))return;session?.dispose();session=null;latest=null;try{clearSave(localStorage);}catch(e){el('setup-error').textContent=e.message;}el('game').hidden=true;el('setup').hidden=false;write(preferences??defaults);});
+el('setup-return').addEventListener('click',()=>{if(!['finished','game-summary'].includes(latest?.stage)&&!confirm('End this match and return to setup?'))return;session?.dispose();session=null;latest=null;try{clearSave(localStorage);}catch(e){el('setup-error').textContent=e.message;}el('game').hidden=true;el('setup').hidden=false;document.body.classList.remove('in-game');write(preferences??defaults);});
 function openDialog(dialog){session?.pause();dialog.showModal();}
 for(const id of ['rules','history'])el(id).addEventListener('close',()=>session?.resume());
+el('info-rules').addEventListener('click',()=>el('rules-open').click());
 el('rules-open').addEventListener('click',()=>{
  const p=latest?latest.options:E.optionsFor(Number(field('seats').value),{finish:field('finish').value,doubleSweep:field('doubleSweep').checked,robbing:field('robbing').checked,renege:field('renege').checked,voluntaryTrump:field('voluntaryTrump').checked,aceHigh:field('aceHigh').checked,dealPackets:field('packets').value.split(',').map(Number)},field('preset').value);
  const content=el('rules-content');content.replaceChildren(node('p','','Forty-Fives uses a standard 52-card deck. Each player receives five cards; the next card establishes trump. The player clockwise after the dealer leads; each trick winner leads next. The Ace of Hearts is always an effective trump, even when hearts are not trump.'));

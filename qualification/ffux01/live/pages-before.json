@@ -1,0 +1,21 @@
+{
+  "project": "bonggoggles",
+  "branch": "main",
+  "previousDeployment": "f0b2b6a1-0cfa-4720-8288-52ed28f80175",
+  "previousURL": "https://f0b2b6a1.bonggoggles.pages.dev",
+  "productionDeploymentsEnabled": true,
+  "variableNames": [
+    "BG_ACCOUNT_SOCIAL_ACTIVATION",
+    "BG_BACKGAMMON_ACTIVATION",
+    "BG_BACKGAMMON_RELEASE_AUTHORIZATION",
+    "BG_GO_ACTIVATION",
+    "BG_HEARTS_ACTIVATION",
+    "BG_HEARTS_RELEASE_AUTHORIZATION",
+    "BG_SOCIAL_API_URL",
+    "NODE_VERSION"
+  ],
+  "domains": [
+    "bonggoggles.pages.dev",
+    "bonggoggles.420integrated.org"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "milestone": "RR-R03",
+  "status": "CLOSED_REPOSITORY_LOCAL",
+  "repository": "abvhiael/420-integrated-v0.1",
+  "pr": 1940,
+  "qualified_head": "dcc9bcded207327d58459141c15377657dd10a2c",
+  "merge_sha": "4fbb46f6719647be380659dad78936f71756e29d",
+  "merge_time": "2026-12-31T01:55:06Z",
+  "merge_parents": [
+    "b94c912eff71eec42dbd16c7d6fec8a000bfb82a",
+    "dcc9bcded207327d58459141c15377657dd10a2c"
+  ],
+  "main_verified": true,
+  "changed_file_blob_matches": 23,
+  "changed_files_expected": 23,
+  "qualification": {
+    "passed": 12,
+    "expected": 12,
+    "browser_tests_passed": 5,
+    "archive_commit": "f14a3f375e3e4c5b96cea6c8949ac6cd8a015d65",
+    "archive_path": "qualification/dcc9bcded207327d58459141c15377657dd10a2c",
+    "checksummed_files_verified": 25,
+    "sha256sums_digest": "cfd775b1603ff0f4f380e7316e5bd1cb3c703eebd3b8840659699768cd436f9a"
+  },
+  "ci": {
+    "manual_dispatches": 0,
+    "resource_protocol_runs": 0,
+    "resource_8a8_runs": 0,
+    "main_push_workflows_observed": [],
+    "corrections": [
+      "Go test alias collision",
+      "Inherited documentation relative links; replaced with pinned verified URLs"
+    ],
+    "external_failed_checks": [
+      "Workers Builds: reeferreview",
+      "Workers Builds: 420-integrated-status",
+      "Workers Builds: 420-integrated-explorer",
+      "Workers Builds: shutterbud"
+    ],
+    "scope": "Required ReeferReview and documentation gates passed. External builds are not local acceptance gates. No branch protections changed."
+  },
+  "acceptance_scope": "Canonical app-scoped gateway and Wallet signing; local canonical RPC reader integration, editorial role and audience controls, session lifecycle, browser and Go client parity, public access and regressions.",
+  "limitations": [
+    "Finalized Identity420 state is a deterministic RPC fixture, not deployed-contract validation.",
+    "Browser wallet/gateway fixtures; real signing and actual gateway are exercised separately through Go integrated runtime.",
+    "Explicit operator publication entitlements; no automatic membership source or legacy author remapping.",
+    "Cloudflare routes, deployment, real Wallet smart-account and live testnet verification remain separate.",
+    "No paid infrastructure provisioned."
+  ],
+  "next": "RR-R04 — Durable Application State and Persistence"
+}

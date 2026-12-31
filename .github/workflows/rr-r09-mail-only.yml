@@ -83,36 +83,7 @@ jobs:
       - name: Actual local Mail delivery and affected ReeferReview race regressions
         run: |
           set -eo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
-          grep -q -- '--- PASS: TestRRR09ActualInternalMailLifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
-          grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
-      - name: Canonical Mail delivery and mailbox regressions
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./mail -run '^(TestSendInboxReadAndIdempotency|TestAuthorizationAndPolicyFailures|TestIdempotencyConflict|TestSenderCannotMarkReadOrForeignRead|TestDurableServiceRequiresPrivateBlobSecurityProfile|TestHTTPMailboxLifecycleRoutes|TestDurableStoreRestartRecoveryAndIndexes|TestDurableStoreDistributedIdempotency|TestDurableStoreDistributedIdempotencyConflict|TestDurableStoreTransactionRollback|TestDurableStoreFilePermissions)$' 2>&1 | tee "$RUNNER_TEMP/rr09/mail-tests.log"
-      - name: Verify external channel restrictions and vet affected packages
-        run: |
-          set -eo pipefail
-          python3 - <<'PY' | tee "$RUNNER_TEMP/rr09/policy.log"
-          import json
-          assert json.load(open('config/420mail-service-v1.json'))['featureFlags']['mail.external_smtp'] is False
-          assert json.load(open('config/reefer-review.json'))['feature_flags']['publishing.paid_external_newsletters'] is False
-          print('PASS external SMTP and paid external newsletters disabled')
-          PY
-          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./mail ./mail/client ./mail/reefermail && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr09/vet.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr09"
-          cd "$RUNNER_TEMP/rr09"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r09-qualification
-          path: ${{ runner.temp }}/rr09
-          if-no-files-found: error
- ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
+          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
           grep -q -- '--- PASS: TestRRR09ActualInternalMailLifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
           grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
       - name: Canonical Mail delivery and mailbox regressions

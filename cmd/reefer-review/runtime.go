@@ -30,7 +30,8 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 	}
 	h := newHealth(serviceID)
 	r := runtime{health: h}
-	if c.interval < time.Second {
+	if err:=c.validateHosting();err!=nil{return r,err}
+ if c.interval < time.Second {
 		return r, errors.New("invalid supervision interval")
 	}
 	if c.mode == "integrated" {
@@ -153,7 +154,7 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
 		mux.Handle(reefernotice.SourcePath, reefer.NotificationAuthorityHandler(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.NotificationSourceTokenEnv)))
 		mux.Handle(reefermail.AuthorityPath, reefer.MailPublicationAuthority(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.MailSourceTokenEnv)))
-		mux.Handle("/", api.Handler())
+		mux.Handle("/", c.hostedIngress(api.Handler(),origin))
 		r.handler = h.wrap(mux, c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")

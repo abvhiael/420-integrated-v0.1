@@ -158,7 +158,7 @@ func TestRRR02StandaloneAndWorkerHealth(t *testing.T) {
 	if rec := runtimeRequest(r.handler, "GET", "/v1/publications", "", ""); rec.Code != http.StatusNotFound {
 		t.Fatalf("news-only exposes publishing: %d", rec.Code)
 	}
-	h := newHealth()
+	h := newHealth(reefer.ServiceID)
 	h.set("authority", true, true)
 	h.set("delivery", false, false)
 	wrapped := h.wrap(http.NotFoundHandler(), "integrated")

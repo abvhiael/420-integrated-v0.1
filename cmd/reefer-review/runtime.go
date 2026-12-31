@@ -2,127 +2,23 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
-	"sync"
 	"time"
 
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
 
-type runtimeHealth struct {
-	mu       sync.RWMutex
-	critical map[string]bool
-	optional map[string]bool
-	stopping bool
-}
-
-func newHealth() *runtimeHealth {
-	return &runtimeHealth{critical: map[string]bool{}, optional: map[string]bool{}}
-}
-
-func (h *runtimeHealth) set(name string, critical, ok bool) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if critical {
-		h.critical[name] = ok
-	} else {
-		h.optional[name] = ok
-	}
-}
-
-func (h *runtimeHealth) stop() {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.stopping = true
-}
-
-func (h *runtimeHealth) wrap(handler http.Handler, mode string) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/livez" && r.URL.Path != "/readyz" && r.URL.Path != "/healthz" {
-			handler.ServeHTTP(w, r)
-			return
-		}
-		if r.Method != http.MethodGet {
-			w.WriteHeader(http.StatusMethodNotAllowed)
-			return
-		}
-		h.mu.RLock()
-		defer h.mu.RUnlock()
-		ready, degraded := !h.stopping, false
-		for _, ok := range h.critical {
-			ready = ready && ok
-		}
-		for _, ok := range h.optional {
-			degraded = degraded || !ok
-		}
-		status, code := "ready", http.StatusOK
-		if r.URL.Path == "/livez" {
-			status = "alive"
-		} else if !ready {
-			status, code = "not_ready", http.StatusServiceUnavailable
-		} else if degraded {
-			status = "degraded"
-		}
-		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Cache-Control", "no-store")
-		w.Header().Set("X-Content-Type-Options", "nosniff")
-		w.WriteHeader(code)
-		service := reefer.ServiceID
-		if mode == "news-only" {
-			service = "reefer-review-news-only"
-		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"status": status, "service": service, "mode": mode})
-	})
-}
-
-type worker struct {
-	name     string
-	critical bool
-	interval time.Duration
-	run      func(context.Context) error
-}
-
-type runtime struct {
-	handler http.Handler
-	health  *runtimeHealth
-	workers []worker
-}
-
-func (r runtime) supervise(ctx context.Context) *sync.WaitGroup {
-	wg := new(sync.WaitGroup)
-	for _, w := range r.workers {
-		wg.Add(1)
-		go func(w worker) {
-			defer wg.Done()
-			ticker := time.NewTicker(w.interval)
-			defer ticker.Stop()
-			for {
-				if ctx.Err() != nil {
-					return
-				}
-				err := w.run(ctx)
-				r.health.set(w.name, w.critical, err == nil)
-				if err != nil && ctx.Err() == nil {
-					log.Printf("reefer worker=%s status=degraded", w.name)
-				}
-				select {
-				case <-ctx.Done():
-					return
-				case <-ticker.C:
-				}
-			}
-		}(w)
-	}
-	return wg
-}
-
 func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (runtime, error) {
-	h := newHealth()
+	serviceID := reefer.ServiceID
+	if c.mode == "news-only" {
+		serviceID = "reefer-review-news-only"
+	}
+	h := newHealth(serviceID)
 	r := runtime{health: h}
 	if c.interval < time.Second {
 		return r, errors.New("invalid supervision interval")
@@ -232,36 +128,11 @@ func run(ctx context.Context, c runtimeConfig) error {
 	if err != nil {
 		return err
 	}
-	workerCtx, cancel := context.WithCancel(ctx)
-	defer cancel()
-	wg := r.supervise(workerCtx)
-	server := &http.Server{Addr: c.addr, Handler: r.handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second}
-	errs := make(chan error, 1)
-	go func() { errs <- server.ListenAndServe() }()
-	log.Printf("ReeferReview mode=%s listening on %s", c.mode, c.addr)
-	select {
-	case err = <-errs:
-	case <-ctx.Done():
+	listener, err := net.Listen("tcp", c.addr)
+	if err != nil {
+		return err
 	}
-	r.health.stop()
-	cancel()
-	shutdownCtx, stop := context.WithTimeout(context.Background(), 15*time.Second)
-	defer stop()
-	shutdownErr := server.Shutdown(shutdownCtx)
-	if shutdownErr != nil {
-		_ = server.Close()
-	}
-	done := make(chan struct{})
-	go func() { wg.Wait(); close(done) }()
-	select {
-	case <-done:
-	case <-shutdownCtx.Done():
-		shutdownErr = errors.Join(shutdownErr, shutdownCtx.Err())
-	}
-	if errors.Is(err, http.ErrServerClosed) {
-		err = nil
-	}
-	return errors.Join(err, shutdownErr)
+	return serveRuntime(ctx, listener, c.mode, r)
 }
 
 // Keep the main executable's exit path in one place.

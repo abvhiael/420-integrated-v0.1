@@ -1,49 +1,97 @@
-name: RR-R16 readiness checkout correction only
+name: RR-R16 permanent evidence archive only
 on:
   push:
     branches: [qualification/rr-r16-integrated-only]
     paths: ['.github/workflows/rr-r16-integrated-only.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  verify:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
+      GH_TOKEN: ${{ github.token }}
       ORIGINAL_SHA: 8c8cc1887e4451160f316cbe6ef46b4562eb0370
-      EXPECTED_SHA: bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3
+      ORIGINAL_TREE: 788abc0fa36cdbb2b427e0f0c27c1efa9d6d6547
+      FINAL_SHA: bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3
+      FINAL_TREE: 2de8fa4dc19b31eb458d9644946c3ec980d476e2
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 2
-          sparse-checkout: |
-            scripts
-            config
-            developer-hub/manifests
-            testnet/services
-            testnet/public/metadata
-            docs/audit
-            .github/workflows
-      - name: Verify only changed workflow and previously blocked readiness check
+      - name: Validate original and corrective evidence
         shell: bash
         run: |
           set -euo pipefail
-          export PYTHONDONTWRITEBYTECODE=1
-          e="$RUNNER_TEMP/rr16-correction"
+          e="$RUNNER_TEMP/rr16-archive"
           mkdir -p "$e"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          test "$(git diff --name-only "$ORIGINAL_SHA" HEAD)" = ".github/workflows/reefer-review-rr16.yml"
-          git rev-parse HEAD HEAD^{tree} > "$e/source.txt"
-          git diff --name-only "$ORIGINAL_SHA" HEAD > "$e/retained-source-delta.txt"
-          test -f .github/workflows/reefer-review-live-testnet.yml
-          grep -q '^            .github/workflows$' .github/workflows/reefer-review-rr16.yml
-          python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee "$e/live-readiness.txt"
-          grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' "$e/live-readiness.txt"
-          grep -q 'liveQualificationComplete=false' "$e/live-readiness.txt"
-          (cd "$e"; sha256sum source.txt retained-source-delta.txt live-readiness.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+          while read -r label run job artifact digest; do
+            d="$e/$label"
+            mkdir -p "$d/files"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$d/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/original.zip"
+            printf '%s  %s\n' "$digest" "$d/original.zip" | sha256sum -c -
+            unzip -q "$d/original.zip" -d "$d/files"
+            (cd "$d/files"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          integrated 53056262985 164290186462 18367134106 192cd6b6d1272fc64e2a3fe44931da608455a9848463866823464fc9d2d55e29
+          correction 53056436564 164290745535 18366924983 4ddf9211623516ba0f722b5d97ddbd6ca8600344ea647b8a0feb4f1daaa05bb0
+          EOF
+          gh api "/repos/$GITHUB_REPOSITORY/compare/$ORIGINAL_SHA...$FINAL_SHA" > "$e/source-comparison.json"
+          gh api "/repos/$GITHUB_REPOSITORY/contents/scripts/verify-reefer-review-rr16-evidence.py?ref=$FINAL_SHA" --jq .content | base64 -d > "$RUNNER_TEMP/rr16-validator.py"
+          python3 "$RUNNER_TEMP/rr16-validator.py" verify "$e/integrated/files"
+          python3 - <<'PY'
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr16-archive'
+          for name,run,job,artifact,conclusion,sha,tree in [
+              ('integrated',53056262985,164290186462,18367134106,'failure',os.environ['ORIGINAL_SHA'],os.environ['ORIGINAL_TREE']),
+              ('correction',53056436564,164290745535,18366924983,'success',os.environ['FINAL_SHA'],os.environ['FINAL_TREE'])]:
+              d=e/name
+              r,j,a=[json.loads((d/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+              assert r['id']==run and r['conclusion']==conclusion
+              assert j['id']==job and j['run_id']==run and j['conclusion']==conclusion
+              assert a['id']==artifact and a['workflow_run']['id']==run
+              assert (d/'files/source.txt').read_text().splitlines()[:2]==[sha,tree]
+              steps={s['name']:s['conclusion'] for s in j['steps']}
+              if name=='integrated':
+                  assert steps['Run executable and recovery evidence generation']=='success'
+                  assert steps['Validate local and live evidence harness']=='failure'
+                  log=(d/'files/validator-tests.log').read_text()
+                  assert 'Ran 7 tests' in log and log.strip().endswith('OK')
+              else:
+                  assert steps['Verify only changed workflow and previously blocked readiness check']=='success'
+                  assert (d/'files/retained-source-delta.txt').read_text().strip()=='.github/workflows/reefer-review-rr16.yml'
+                  ready=(d/'files/live-readiness.txt').read_text()
+                  assert 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' in ready and 'liveQualificationComplete=false' in ready
+          delta=json.loads((e/'source-comparison.json').read_text())
+          assert delta['status']=='ahead' and delta['ahead_by']==1 and delta['behind_by']==0
+          assert [f['filename'] for f in delta['files']]==['.github/workflows/reefer-review-rr16.yml']
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R16',functional_source_sha=os.environ['ORIGINAL_SHA'],functional_tree=os.environ['ORIGINAL_TREE'],final_source_sha=os.environ['FINAL_SHA'],final_tree=os.environ['FINAL_TREE'],original_run_id=53056262985,corrective_run_id=53056436564,archive_run_id=int(os.environ['GITHUB_RUN_ID']),functional_journeys=2,validator_tests=7,readiness='BLOCKED_OFFICIAL_TESTNET_MANIFEST',liveQualificationComplete=False),indent=2)+'\n')
+          PY
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
         with:
-          name: rr-r16-readiness-correction
-          path: ${{ runner.temp }}/rr16-correction
-          if-no-files-found: error
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent archive and independent readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="qualification/$FINAL_SHA/rr-r16"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr16-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R16: permanently archive integrated and corrective qualification [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr16-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr16-readback"
+          d="$RUNNER_TEMP/rr16-readback/$p"
+          (cd "$d"; sha256sum -c SHA256SUMS; for label in integrated correction; do (cd "$label/files"; sha256sum -c SHA256SUMS); done)
+          python3 "$RUNNER_TEMP/rr16-validator.py" verify "$d/integrated/files"
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

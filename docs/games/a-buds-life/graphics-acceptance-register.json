@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "GFX-05.10 closed; 168 additional expressive native combinations remain across four characters. GFX-05.11 Molasses Mortimer ready. Runtime binding remains outside art-only qualification."
+        "All 576 character-stage-pose combinations qualified at static-art scope; Ophelia integration pending. Overall GFX-05 expression studies, modular props, scene reuse and applicable acceptance gates require separate reconciliation; runtime binding not approved."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1788,12 +1788,78 @@
         {
           "id": "GFX-05.13",
           "title": "Ophelia Opossum — 42 additional standard poses",
-          "status": "planned-ready",
+          "status": "qualified-pending-integration",
           "predecessor": "GFX-05.12",
-          "deliverableRefs": [],
-          "evidenceRefs": [],
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-harvest-poses.png",
+            "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-13/upload-reconciliation.json",
+            "qualification/abl-gfx05-13/final-native-qualification.json",
+            "qualification/abl-gfx05-13/final-anchor-calibration.json",
+            "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
+            "qualification/abl-gfx05-13/independent-readback.json"
+          ],
           "openIssues": [],
-          "predecessorClosureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json"
+          "predecessorClosureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json",
+          "qualifiedSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 42,
+          "visualVariations": [
+            "21 early-stage extractions corrected; 21 other expressive sprites retained; six original canonical neutrals unchanged.",
+            "Native resolution, wardrobe variations, seated working, embedded accessories and minor source-edge imperfections retained as static art.",
+            "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+          ]
+        },
+        {
+          "id": "GFX-05.14",
+          "title": "Benny Beaver — 42 additional standard poses",
+          "predecessor": "GFX-05.13",
+          "status": "closed",
+          "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-harvest-poses.png",
+            "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-14/upload-reconciliation.json",
+            "qualification/abl-gfx05-14/final-native-qualification.json",
+            "qualification/abl-gfx05-14/final-anchor-calibration.json",
+            "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
+            "qualification/abl-gfx05-14/independent-readback.json",
+            "qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 42,
+          "visualVariations": [
+            "Seven Ripening extractions corrected; 35 other expressive sprites retained; six original canonical neutrals unchanged.",
+            "Taking Root denim/plaid, weathered jackets, hoodie lettering variations, embedded accessories and minor source-edge imperfections retained as static art.",
+            "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+          ],
+          "openIssues": [],
+          "closedAt": "2026-12-30",
+          "pullRequest": 1946,
+          "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+          "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
         }
       ]
     },
@@ -5671,7 +5737,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 closed; GFX-05.13 Ophelia Opossum ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 and GFX-05.14 closed; GFX-05.13 Ophelia qualified, integration pending. GFX-05 parent acceptance remains separate; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

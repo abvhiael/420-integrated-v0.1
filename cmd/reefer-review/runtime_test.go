@@ -35,6 +35,8 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	if err := os.WriteFile(c.newsSources, []byte(`{"schema":"420-reefer-review-news-sources-v1","sources":[]}`), 0600); err != nil {
 		t.Fatal(err)
 	}
+	c.integrated.StorageKeyEnv = "RR_R02_STORAGE_KEY"
+	t.Setenv(c.integrated.StorageKeyEnv, strings.Repeat("07", 32))
 	var identityDown atomic.Bool
 	var mu sync.Mutex
 	blobs := map[string][]byte{}
@@ -58,7 +60,14 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if op == "health" {
-			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: reefer.WalletSessionProtocol, Origin: "https://reefer.example"})
+			protocol := reefer.WalletSessionProtocol
+			if name == "rights" {
+				protocol = reefer.CanonicalRightsProtocol
+			}
+			if name == "storage" {
+				protocol = reefer.CanonicalStorageProtocol
+			}
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example"})
 			return
 		}
 		switch name + "/" + op {
@@ -68,7 +77,7 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 				w.WriteHeader(http.StatusUnauthorized)
 				return
 			}
-			_ = json.NewEncoder(w).Encode(reefer.SessionClaims{SessionID: "session", Subject: "writer.420", Wallet: "0x1111111111111111111111111111111111111111", Audience: reefer.ServiceID, ChainID: 420, Network: "local", ExpiresAt: time.Now().Add(time.Hour), IdentityActive: true, Capabilities: map[string]bool{reefer.CapabilityAuthor: true}})
+			_ = json.NewEncoder(w).Encode(reefer.SessionClaims{SessionID: "session", Subject: actor, Wallet: wallet, Audience: reefer.ServiceID, ChainID: 420, Network: "local", ExpiresAt: time.Now().Add(time.Hour), IdentityActive: true, Capabilities: map[string]bool{reefer.CapabilityAuthor: true}})
 		case "storage/put":
 			var in struct {
 				Digest string
@@ -105,12 +114,28 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 				w.WriteHeader(http.StatusForbidden)
 				return
 			}
+			subject, right, err := reefer.RevisionRightsIDs(in)
+			if err != nil {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+			word := "0x" + strings.Repeat("a", 64)
+			addr := "0x" + strings.Repeat("a", 40)
 			_ = json.NewEncoder(w).Encode(reefer.RightsProvenance{
-				ServiceID: reefer.RightsServiceID, SubjectID: in.PublicationID, RightID: "right", ClaimID: "claim",
-				HolderWallet: in.Wallet, EvidenceHash: "evidence", ProvenanceHash: "provenance", BodyDigest: in.BodyDigest,
-				ChainID: 420, Network: "local", RegistryRef: "registry", RouterRef: "router",
-				BlockNumber: 42, BlockHash: "0x" + strings.Repeat("a", 64), VerifiedAt: time.Now().UTC(),
+				ServiceID: reefer.RightsServiceID, SubjectID: subject, RightID: right, ClaimID: right,
+				Actor: in.Actor, PublicationID: in.PublicationID, Revision: in.Revision,
+				HolderWallet: in.Wallet, EvidenceHash: word, ProvenanceHash: "0x" + in.BodyDigest, BodyDigest: in.BodyDigest,
+				ChainID: 420, Network: "local", RegistryRef: addr, RouterRef: addr,
+				GenesisHash: word, ManifestHash: word, DependencyRoot: word, InterfaceHash: word, RouterCodeHash: word, RegistryVersion: 1,
+				BlockNumber: 42, BlockHash: word, VerifiedAt: time.Now().UTC(),
 			})
+		case "rights/revalidate":
+			var e reefer.RightsProvenance
+			if json.NewDecoder(r.Body).Decode(&e) != nil || reefer.ValidateRevisionRights(reefer.RightsRequestFromEvidence(e), e) != nil {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+			w.WriteHeader(http.StatusNoContent)
 		case "search/upsert", "search/delete":
 			w.WriteHeader(http.StatusNoContent)
 		case "notifications/publish":
@@ -148,7 +173,7 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 		return providerConfig{URL: server.URL, TokenEnv: key, Paths: paths}
 	}
 	c.integrated.Identity = bind("identity", "verify", "begin", "complete", "logout")
-	c.integrated.Rights = bind("rights", "assert")
+	c.integrated.Rights = bind("rights", "assert", "revalidate")
 	c.integrated.Storage = bind("storage", "put", "get")
 	c.integrated.Search = bind("search", "upsert", "delete", "list")
 	c.integrated.Notifications = bind("notifications", "publish")

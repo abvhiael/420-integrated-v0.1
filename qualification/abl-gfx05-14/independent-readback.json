@@ -1,0 +1,399 @@
+{
+  "milestone": "GFX-05.14",
+  "status": "pass",
+  "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
+  "finalAffectedRun": 52911590428,
+  "verificationMethod": "Independent GitHub directory metadata readback matched 55 Git blob IDs and byte lengths; SHA-256 retained from qualification, not independently recomputed.",
+  "verifiedAssets": 55,
+  "calibrationBlobMatches": 42,
+  "exactMasterCells": 48,
+  "reviewCells": 48,
+  "entries": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-celebrating.png",
+      "gitBlob": "1434f4420399b15edd2b7d16278bfe9098537c52",
+      "sha256": "d2fd84030ff6d0e531289b92e35cb1ade53e89c980bbd1d0d441a3d834a3cd8d",
+      "bytes": 311466,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-disappointed.png",
+      "gitBlob": "cc078865ae118bfbaf73e3672c0f44a93e7f934a",
+      "sha256": "24ece9997804ac0d8986f8e14f3364de24807e068b3874bfdae7f6e2b7490bb4",
+      "bytes": 265351,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-working.png",
+      "gitBlob": "a0a987b3bb0222a51b0849ca3b122edd4de6f3f0",
+      "sha256": "9894e4a5aeeb47af6c8ee1829b1157b26f0de810ee6458f449f3f845f47d79be",
+      "bytes": 367929,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-relaxing.png",
+      "gitBlob": "7d40be17cfeb14a7e9e60585c33f2c6cb09faadb",
+      "sha256": "fc34b16d612ab6cfa073427f69269c11efb3fd71e8cf4a18574001ca8bc70b07",
+      "bytes": 433186,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-surprised.png",
+      "gitBlob": "5aabeb3d98a5e834aa92d1777cf1d3eead8cedd6",
+      "sha256": "c74440dc6cff063fd96f45b0570e96ee1966b318730d782974227216324fc40f",
+      "bytes": 289825,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-contemplating.png",
+      "gitBlob": "55867081c492e780718a53a7de11ac5860f6afb5",
+      "sha256": "8f4da2e910cf0d529d2023471314ef3ce2f54af54318a59831ff41c45012f9d0",
+      "bytes": 258208,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-affectionate.png",
+      "gitBlob": "993dc8cc008b9f4d921a5409d7d4cef81157b897",
+      "sha256": "b2446db5eaa5401c95f9f95e0804f8b2f856f6b1384663eacd4153efbc86f72f",
+      "bytes": 372314,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-germination-neutral.png",
+      "gitBlob": "040bb94ba89e16e231ee6a39a2918b8562563f40",
+      "sha256": "b06560bf4101e01d3e7fa23978a723ad560968b16423d3f038ae0a7d282deaf6",
+      "bytes": 316948,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-celebrating.png",
+      "gitBlob": "f1f3e7130a2e35090504fd185fd4c8c6825f16f1",
+      "sha256": "59653b8ff15525ee70ed65e92887eef4c6c34151ff99b95f33bd9c576e1f3d3b",
+      "bytes": 358604,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-disappointed.png",
+      "gitBlob": "270420a942f58c00d9f416c52352a5da6fb7f3fb",
+      "sha256": "09d90606adf47a2be0b628e49ecbac9d686e20112ffde9bd8f55812607c02fc0",
+      "bytes": 292493,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-working.png",
+      "gitBlob": "65a0e15616ed9cb76bd16f33286edcd69c4a5b2b",
+      "sha256": "7f149ea0a2a5170d95e2e0b53e8ce075aaf425580d0503d2b12338747d83cc41",
+      "bytes": 388141,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-relaxing.png",
+      "gitBlob": "cf99311e64c6d6fd32466f1b4dacfa49e21bc4bb",
+      "sha256": "d0693ee8a5e30d321a7a24f9fe31b99a73cc0a369a5d2cc76ca6796f6a3fb104",
+      "bytes": 473474,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-surprised.png",
+      "gitBlob": "262e72f5901268c06d6daf069307197c24668d02",
+      "sha256": "949ef82938b1904559abb815e7cef68b1a16b63f1f4854be0592889a6bd0ba17",
+      "bytes": 309092,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-contemplating.png",
+      "gitBlob": "2cc264469b2903189fa498f652f43425d74d98b4",
+      "sha256": "894f3753bdd49d26c3823c3fa55e554d8f2c53e4b7f08574f2d32ae139318658",
+      "bytes": 272470,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-affectionate.png",
+      "gitBlob": "c99509346de579b15c7d771f527b7f8f89445c90",
+      "sha256": "cc56fdea14dc313bf23bc004fb95e1fcdb32e0c45a19a6cece7b2fc7ff182cc5",
+      "bytes": 406206,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-neutral.png",
+      "gitBlob": "b05138a67c18f0834bd1626a1eab2bce7bce739c",
+      "sha256": "342fdb466eb7a5c83ef61d47e65e23a169f1f47ef2d32114bec03b0eedd58c51",
+      "bytes": 324698,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-celebrating.png",
+      "gitBlob": "0fe92e41c3f6a2063d25ce506cf2ae2414da7bdd",
+      "sha256": "4a584a911b933e762e8793c6856765d42fd5fbaf1ccf7ffa36bb230674607722",
+      "bytes": 338641,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-disappointed.png",
+      "gitBlob": "f51e0431b3473fe439ff97f490bee7e43f3c959d",
+      "sha256": "45097d59970199c017d21bcdb57a3d63a8ffb4e37308cb3aa13b8296b1b8a562",
+      "bytes": 285670,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-working.png",
+      "gitBlob": "2772f10cfea98da5b98197300d06f1fc9b7704ec",
+      "sha256": "514726479a2717c425d1adb5a2b720081eca2ec1d7b59761357a3c55413aa046",
+      "bytes": 303294,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-relaxing.png",
+      "gitBlob": "5ee0b25be03134ae18270a89a1375eed94c343c4",
+      "sha256": "3bf3b7e234a7ddc62621773daed6a5ea011597fc088e9eb91d1691e7c6ecb207",
+      "bytes": 301943,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-surprised.png",
+      "gitBlob": "2d17f5e6e433c9f5d53e47dc526fa3fc412f1867",
+      "sha256": "5ebcd35051ea6060005296155c4fe2fb0dc8d3edae122fe2e11a6a1f66870f0c",
+      "bytes": 333567,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-contemplating.png",
+      "gitBlob": "ed20e1ef204675f47d4c6c4491b4c3dc5e9dc0c2",
+      "sha256": "a6aa1e82d4a6ec67453662bd16dfcd868ec89e5e67825af015632cfd444fe188",
+      "bytes": 293566,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-affectionate.png",
+      "gitBlob": "56c7bb06e35cb7b953617009b16c6a5a1d3dd937",
+      "sha256": "9b8cb33d9dbebaae428e8123c54583ecd5cbc213122c31d0f3da5b75bf0f77f6",
+      "bytes": 307259,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-neutral.png",
+      "gitBlob": "f77264310f98ed47e09b17a234434245f32dd06d",
+      "sha256": "905567ef82accd3c2c24fad680b31ce306adee4c00a6c04cd0e782a4ff97ed53",
+      "bytes": 331825,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-celebrating.png",
+      "gitBlob": "ee7f779d1a7ed64aa09f32f9155a2e0061715e4e",
+      "sha256": "7b514af85abe5aed18ab40846067b55107660944eb4a81a2bf7286b6bbf0f0bf",
+      "bytes": 380162,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-disappointed.png",
+      "gitBlob": "0815a5d0878acf73478467f231f8c11004b8a04e",
+      "sha256": "dc366ab8ecc42b142d9099c3f8a118106ddf11231175de2bb3af0d4cfde218c2",
+      "bytes": 318697,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-working.png",
+      "gitBlob": "515ce5b0b5b3a978c03e502dfac8ffd319aeaa58",
+      "sha256": "9959cddf5c24370c2ec778fd3591eea12100c882ff5c3305a1b4df8fe79bd398",
+      "bytes": 393946,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-relaxing.png",
+      "gitBlob": "4a4d5534be5851f422135e2c01c789a879de2a49",
+      "sha256": "765beee764aa659049cd5a8a79f6456cdcb267f8106aed91d8677f3956ecbf5d",
+      "bytes": 485019,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-surprised.png",
+      "gitBlob": "31f275ef2aac4880e414199d6cdd03ae55a167fb",
+      "sha256": "1923403a5dc725a505b367f6f6801dfec80b6174c1025118ce86bbc9ea74d87b",
+      "bytes": 310798,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-contemplating.png",
+      "gitBlob": "31f17b0557bb69de35dcb8f22d4ca903db53cc7b",
+      "sha256": "a97f6289ea5d8dc4f846ecf1c4dcd9213b66542d56839281ca7bb898bec52560",
+      "bytes": 285102,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-affectionate.png",
+      "gitBlob": "56b05154220585411f3235eb471456d99b864c83",
+      "sha256": "ecc73fa7957ac1f14cb6cfc46340638eed0851b9f15fee411aa685b178951a68",
+      "bytes": 392584,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-flowering-neutral.png",
+      "gitBlob": "108911ee6682b15e22d4f39102db23018ccd6f05",
+      "sha256": "b278c6b3b286d25eed8461dafa7f03003272ec43d7b291c6bd95030b042e0840",
+      "bytes": 256212,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-celebrating.png",
+      "gitBlob": "80e8f08f6907db3ccc08b2913d467005e6079afa",
+      "sha256": "88d5e2e9a340a0b8982eca399a4a3993f80b650cbfebd6a8753842a2591576e3",
+      "bytes": 402480,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-disappointed.png",
+      "gitBlob": "82a4d95c8bc7a09b701bfd77012c4cf00870f231",
+      "sha256": "4ca16c85da816c998865b2c928737f8d1756f1079892f220eab2e597fbc3ae2a",
+      "bytes": 344757,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-working.png",
+      "gitBlob": "917bee3443a94950bba2831234096f32bda9925c",
+      "sha256": "597499f80c79d025c3901bd41e87ec26b91aa45d135f038b64c57fae0c69b767",
+      "bytes": 445767,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-relaxing.png",
+      "gitBlob": "52a1deee17aafa3f7156526e3bea69a7e6ebf89b",
+      "sha256": "963b8ffa4a12426d613ff2316d4b70dd1ba507a1c5f493a309e85b09e7ad42d7",
+      "bytes": 506801,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-surprised.png",
+      "gitBlob": "5139b7a857c70c8b16add7e9cd00bfd97ea8a8bf",
+      "sha256": "07d98857ffc2c8275a8118e8bed293eeffadedb644b33f112124318f703d7600",
+      "bytes": 315863,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-contemplating.png",
+      "gitBlob": "60749d3eab0080f0e4500fc8b37c87e7b9754c2b",
+      "sha256": "b67a0a2efae43e4d8bf15c00efe9e84da74c24cdb4d9ccad4352af98aee6d590",
+      "bytes": 299198,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-affectionate.png",
+      "gitBlob": "0bae077b746fb3c88d693f22d2ea6f1d7e906bae",
+      "sha256": "bd181f919d30d6595c5cda3cea7d4edcc80ae3c70242e938f045e4ab2bd03ac6",
+      "bytes": 403879,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-ripening-neutral.png",
+      "gitBlob": "9f6d15c7fdbd5b16d5238987fb5c7b71c1d2127e",
+      "sha256": "2b8b4be056d2d71711ae70e7ea6f97f50d69d6e4c574f65fe552fd5ca3791c58",
+      "bytes": 270628,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-celebrating.png",
+      "gitBlob": "e1d60a7efca4335ff734574ff7f3c94100744e20",
+      "sha256": "cf8bc45bb74537416a7679019753b79cc3d04578278086a8bf981fe15c0df434",
+      "bytes": 439188,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-disappointed.png",
+      "gitBlob": "d0eb3df51b4026500ce2e6f896d3a371ae7b2a9d",
+      "sha256": "9069ec2c63b82bf2b0d540c689d802f3cf426abee52c1610091b9ff2289e7c02",
+      "bytes": 354996,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-working.png",
+      "gitBlob": "287d723b672974113551b73c9bc5cef2399c2271",
+      "sha256": "4977e277d02729db1f76a8fe9f61351807b2dafaf930f9e38d382e614c39e3c8",
+      "bytes": 464889,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-relaxing.png",
+      "gitBlob": "0e861f4c102d957a0c7f79a5ce4ff60b0f6a5daf",
+      "sha256": "9b3d6ab3c0717595dfd1485a04f0ccc5819244390a800bd3e92e2f2c3031515d",
+      "bytes": 514297,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-surprised.png",
+      "gitBlob": "1a70139f0961efc57f02f48ece3e31a3449b308b",
+      "sha256": "0de8adf159c6d6e4cb8fb4b2bb1b628fa1647651f3ab1d538c0211aadb25e58c",
+      "bytes": 333811,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-contemplating.png",
+      "gitBlob": "680bf80e6d00107189bc5952b660a414cd0ac4e2",
+      "sha256": "640e099f7a3adc41e1a1139a5d4a21e70594a1660200f8de37d97bc220bfaf75",
+      "bytes": 306602,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-affectionate.png",
+      "gitBlob": "48a2c369b6ebe22ee060d2a9ad4af83747cdc267",
+      "sha256": "5a7e44548d8ab5d879d9813cfb49e5dceba14e1b4263f8ad2136db570a9a25c3",
+      "bytes": 421681,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/poses/abl-character-benny-beaver-harvest-neutral.png",
+      "gitBlob": "3f026dd2d2aec82bb397e457214fbb6e8352f29d",
+      "sha256": "42ff9b343edf158e59e8954f46d85f786d70b08aa9ba4d18c3ed748539a368a8",
+      "bytes": 297785,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-germination-poses.png",
+      "gitBlob": "e089d2b13bbb4c6ef59d59c78b3049956e64b787",
+      "sha256": "fb6b7e48fa51cbe2f0239a1e38d3f3c7ae36e6b39169a08dc0b60ef9ae381743",
+      "bytes": 2632768,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-taking-root-poses.png",
+      "gitBlob": "470513e1196d38d76e54accef02c018a79858ce3",
+      "sha256": "0ee3520421f0c56a47cad65b4f2b39d30486627ca51ec9fd842db64ae344bd1b",
+      "bytes": 2842189,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-vegetative-growth-poses.png",
+      "gitBlob": "5811140d39f66f64ec2a03ad1d97fe7d322aae37",
+      "sha256": "74e1053629b395b87ae9f4803f66f17dcfd4e7375e4f3718957fe70b5328c4bb",
+      "bytes": 2510995,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-flowering-poses.png",
+      "gitBlob": "b899fdf454140fcbae7b48fc96feea03a419c675",
+      "sha256": "03203d49547c72ae09e1aa3191b2677d2dcd825cadb123f6df63959cf26048f0",
+      "bytes": 2838933,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-ripening-poses.png",
+      "gitBlob": "f89d0b6a3ef17085e5ba30d3c1fd56f419daa3ab",
+      "sha256": "98179c8179d4c7390d3cef8668130fd438f6500be5bba29af4f70e01b80199f9",
+      "bytes": 3004158,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-harvest-poses.png",
+      "gitBlob": "7d6a6c0471f0702cf1c73628cb410fcadfed895c",
+      "sha256": "75a59bfe839a6ca76dba70b1ba12301c6657cbb5e67c5ca83b31e00d5efe6851",
+      "bytes": 3147804,
+      "verified": true
+    },
+    {
+      "path": "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
+      "gitBlob": "f403f3ce9f0ba69d2e9d7976f1c8ea7faa5dd280",
+      "sha256": "3a205b547cb777013bbf0675bdc0c7a83f05cd631b78277e4c80e4b7f1c9b8ce",
+      "bytes": 9711620,
+      "verified": true
+    }
+  ],
+  "runtimeEligibility": false
+}

@@ -1,0 +1,68 @@
+{
+  "milestone": "GFX-05.14",
+  "status": "closed",
+  "closedAt": "2026-12-30",
+  "character": "Benny Beaver",
+  "pullRequest": 1946,
+  "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+  "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
+  "qualifiedIntegrationHead": "2b70ff257b7bdf689f720e7a881f45ea30c22cf0",
+  "nativeArtwork": {
+    "expressiveQualified": 42,
+    "correctedExtractions": 7,
+    "retainedOtherExpressive": 35,
+    "retainedCanonicalNeutrals": 6,
+    "exactSourceMasters": 6,
+    "pixelExactMasterCells": 48,
+    "reviewCells": 48
+  },
+  "registration": {
+    "expressiveRegistered": 42,
+    "acceptedProjectionExceptions": 42,
+    "scope": "Approximate static-art layout registration only; no independent anatomical cross-check or runtime interaction approval."
+  },
+  "postMergeReadback": {
+    "commit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+    "artworkAndReviewFilesMatched": 55,
+    "expected": 55,
+    "calibrationBlobMatches": 42,
+    "canonicalRecordsMatched": 4,
+    "evidenceFilesMatched": 6,
+    "method": "Independent GitHub directory metadata readback against qualified manifest and integration blob IDs; SHA-256 retained from qualification report, not independently recomputed."
+  },
+  "qualificationWorkflows": {
+    "finalAffectedRun": {
+      "id": 52911590428,
+      "conclusion": "success"
+    },
+    "temporaryTriggerRemoved": true,
+    "automaticWebVerificationRun": 52911590359,
+    "automaticWebVerificationDisposition": "Automatically triggered by earlier branch reconciliation, not an artwork qualification gate; no success assertion."
+  },
+  "evidenceRefs": [
+    "qualification/abl-gfx05-14/upload-reconciliation.json",
+    "qualification/abl-gfx05-14/final-native-qualification.json",
+    "qualification/abl-gfx05-14/final-anchor-calibration.json",
+    "qualification/abl-gfx05-14/independent-readback.json",
+    "qualification/abl-gfx05-14/final-static-art.py",
+    "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png"
+  ],
+  "progress": {
+    "expressiveIntegrated": 462,
+    "expressiveTarget": 504,
+    "totalRegisteredPoseCombinations": 534,
+    "totalTarget": 576,
+    "characterMilestonesClosed": 11,
+    "characterTarget": 12
+  },
+  "limitations": [
+    "Seven Ripening extractions corrected; 35 other expressive sprites retained; six original canonical neutrals unchanged.",
+    "Taking Root denim/plaid, weathered jackets, hoodie lettering variations, embedded accessories and minor source-edge imperfections retained as static art.",
+    "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+  ],
+  "remainingMilestone": {
+    "id": "GFX-05.13",
+    "character": "Ophelia Opossum",
+    "status": "qualification passed; integration outstanding"
+  }
+}

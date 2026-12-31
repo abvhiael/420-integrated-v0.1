@@ -43,6 +43,7 @@ type rrStorageConfig struct {
 	WriteTokenEnv  string                        `json:"write_token_env"`
 	DiscoveryFile  string                        `json:"discovery_file"`
 	PlacementFile  string                        `json:"placement_file"`
+	IntentDir      string                        `json:"intent_dir"`
 }
 
 type rrStorageBinding struct {
@@ -209,6 +210,9 @@ func (g rrStorageGateway) ready(ctx context.Context) error {
 	if _, err := g.catalog(); err != nil {
 		return err
 	}
+	if err := g.checkIntentDir(); err != nil {
+		return err
+	}
 	ep, err := g.provider.Discovery.DiscoverResources(ctx, canonical.ResourceDiscoveryRequest{Capabilities: []canonical.ResourceCapability{canonical.ResourceCapabilityStore}})
 	if err != nil {
 		return errRRStorage
@@ -223,12 +227,31 @@ func (g rrStorageGateway) ready(ctx context.Context) error {
 	if matches != 1 {
 		return errRRStorage
 	}
+	// Discovery is routing evidence, not proof that the provider is reachable.
+	for _, path := range []string{"/healthz", "/v1/capacity"} {
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, g.provider.Origin+path, nil)
+		if err != nil {
+			return errRRStorage
+		}
+		if path == "/v1/capacity" {
+			req.Header.Set("Authorization", "Bearer "+g.provider.ReadToken)
+		}
+		resp, err := g.provider.Client.Do(req)
+		if err != nil {
+			return errRRStorage
+		}
+		status := resp.StatusCode
+		_ = resp.Body.Close()
+		if status != http.StatusOK {
+			return errRRStorage
+		}
+	}
 	return nil
 }
 
 func (g rrStorageGateway) verify(ctx context.Context, b rrStorageBinding) error {
 	current, err := g.find(b.Owner, b.Placement.Object.ShardRoot)
-	if err != nil || current != b {
+	if err != nil || current != b || g.readIntent(b) != nil {
 		return errRRStorage
 	}
 	if err := g.provider.Reader.Backend.VerifyMediaChain(ctx, g.config.ChainID); err != nil {
@@ -247,13 +270,25 @@ func (g rrStorageGateway) verify(ctx context.Context, b rrStorageBinding) error 
 // The approved placement is immutable for an owner/ciphertext digest.
 // Identical retries use the same provider plan and commitment, including
 // after a lost response or an application metadata transaction failure.
-func (g rrStorageGateway) put(ctx context.Context, owner, digest string, body []byte) (storage420.ObjectRef, error) {
+func (g rrStorageGateway) put(ctx context.Context, owner, wallet, digest string, delegated bool, body []byte) (storage420.ObjectRef, error) {
 	if len(body) <= 16 || len(body) > rrStorageCipherLimit || rrStorageDigest(body) != digest {
 		return storage420.ObjectRef{}, errRRStorage
 	}
 	b, err := g.find(owner, digest)
-	if err != nil || b.Placement.Object.SizeBytes != uint64(len(body)) {
+	if err != nil || b.Placement.Object.SizeBytes != uint64(len(body)) ||
+		(!delegated && wallet != b.Placement.Consumer) || (delegated && wallet != "") {
 		return storage420.ObjectRef{}, errRRStorage
+	}
+	// Independently verify the approved canonical placement before recording
+	// a durable intent. The application service is not a wallet signer.
+	if err := g.provider.Reader.Backend.VerifyMediaChain(ctx, g.config.ChainID); err != nil {
+		return storage420.ObjectRef{}, errRRStorage
+	}
+	if _, err := g.provider.Reader.VerifyMediaPlacement(ctx, b.Placement, false); err != nil {
+		return storage420.ObjectRef{}, errRRStorage
+	}
+	if err := g.pinIntent(b); err != nil {
+		return storage420.ObjectRef{}, err
 	}
 	if err := g.verify(ctx, b); err != nil {
 		return storage420.ObjectRef{}, err
@@ -332,14 +367,16 @@ func (g rrStorageGateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: rrStorageServiceID, ChainID: g.config.ChainID, Network: g.config.Network, Ready: true, Protocol: reefer.CanonicalStorageProtocol, Storage: reefer.BlobSecurityProfile{Qualified420Storage: true, EncryptedAtRest: true, ExternalKeyCustody: true, OwnerScopedAccess: true, SHA256Integrity: true}})
 	case "/put":
 		var in struct {
-			Owner  string `json:"owner"`
-			Digest string `json:"digest"`
-			Body   []byte `json:"body"`
+			Owner       string `json:"owner"`
+			OwnerWallet string `json:"owner_wallet"`
+			Digest      string `json:"digest"`
+			Delegated   bool   `json:"delegated"`
+			Body        []byte `json:"body"`
 		}
 		if !rrStorageRequest(w, r, &in) {
 			return
 		}
-		ref, err := g.put(r.Context(), in.Owner, in.Digest, in.Body)
+		ref, err := g.put(r.Context(), in.Owner, in.OwnerWallet, in.Digest, in.Delegated, in.Body)
 		if err != nil {
 			w.WriteHeader(http.StatusServiceUnavailable)
 			return
@@ -378,7 +415,7 @@ func newRRStorageGateway(c rrStorageConfig, client *http.Client) (rrStorageGatew
 	if c.ChainID == 0 || c.Network != "local" || c.Listen == "" || c.ProviderID == "" ||
 		!rrStorageRPCURL(c.RPCURL) || !httpsURL(c.ProviderOrigin, true) || strings.HasSuffix(c.ProviderOrigin, "/") ||
 		len(token) < 32 || len(read) < 32 || len(write) < 32 || token == read || token == write || read == write ||
-		strings.ContainsAny(token+read+write, " \t\r\n,") || c.DiscoveryFile == c.PlacementFile {
+		strings.ContainsAny(token+read+write, " \t\r\n,") || c.DiscoveryFile == c.PlacementFile || !filepath.IsAbs(c.IntentDir) || filepath.Clean(c.IntentDir) != c.IntentDir {
 		return g, errRRStorage
 	}
 	for _, addr := range []string{c.Contracts.Agreement, c.Contracts.Commitment, c.Contracts.Capacity, c.Contracts.Settlement, c.Contracts.Scheme, c.Contracts.Manifest} {
@@ -389,6 +426,13 @@ func newRRStorageGateway(c rrStorageConfig, client *http.Client) (rrStorageGatew
 	if client == nil {
 		client = providerHTTPClient()
 		client.Timeout = 45 * time.Second
+	}
+	// Use a copy, including when a test supplies its own trusted TLS client.
+	transport := *client
+	transport.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	client = &transport
+	if err := g.checkIntentDir(); err != nil {
+		return g, err
 	}
 	g.token = token
 	g.provider = canonical.MediaProvider{Reader: canonical.RPCStorageReader{Backend: canonical.RPCBackend{URL: c.RPCURL, Client: client}, Contracts: c.Contracts},

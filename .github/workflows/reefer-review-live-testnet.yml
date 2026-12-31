@@ -11,10 +11,9 @@ on:
         description: Reviewed REEFER-AUDIT-7 live evidence draft
         required: true
         default: docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.json
-      timeout_seconds:
-        description: Health-probe timeout in seconds
+      release_sha:
+        description: Exact deployed application source SHA approved by the official manifest
         required: true
-        default: '15'
 
 permissions:
   contents: read
@@ -37,18 +36,19 @@ jobs:
         env:
           MANIFEST_PATH: ${{ inputs.manifest_path }}
           DRAFT_PATH: ${{ inputs.evidence_draft_path }}
-          RELEASE_SHA: ${{ github.sha }}
-          TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
         run: |
           set -euo pipefail
           test "$MANIFEST_PATH" = developer-hub/manifests/testnet.json
           test "$DRAFT_PATH" = docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.json
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$RELEASE_SHA^{commit}"
+          git merge-base --is-ancestor "$RELEASE_SHA" HEAD
           mkdir -p artifacts/reefer-review
           python3 scripts/qualify-reefer-review-testnet.py \
             --manifest "$MANIFEST_PATH" \
             --evidenceDraft "$DRAFT_PATH" \
             --repositorySha "$RELEASE_SHA" \
-            --timeoutSeconds "$TIMEOUT_SECONDS" \
             --output artifacts/reefer-review/reefer-audit-7-live-testnet.json
 
       - name: Upload REEFER-AUDIT-7 live evidence

@@ -36,9 +36,9 @@ liveQualificationComplete=false
 ## Repository-side implementation
 
 - `docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.example.json` — hostile-by-default evidence template covering all six dependencies and required positive/negative/recovery journeys.
-- `scripts/qualify-reefer-review-testnet.py` — manual live-evidence validator. It requires the official testnet environment, exact SHA binding, credential-free HTTPS service/health URLs, live health probes, complete dependency identity evidence and all required journey evidence before it can emit PASS.
+- `scripts/qualify-reefer-review-testnet.py` — manual live-evidence validator. It validates a reviewed official-testnet observation package: exact approved release SHA, manifest/configuration digests, deployed dependency identities/versions, credential-free HTTPS endpoints and unique checksum-bound retained receipts for every required criterion. It does not perform live health probes or transactions; those observations must be collected and independently reviewed during the authorized live journey. See [RR-R16 qualification](../reefer-review/RR-R16-QUALIFICATION.md).
 - `scripts/verify-reefer-audit-7-testnet-readiness.py` — fail-closed readiness verifier. It rejects retained PASS evidence before the official manifest exists and requires PASS evidence once the official manifest is present.
-- `.github/workflows/reefer-review-live-testnet.yml` — manual-only live qualification workflow pinned to the dispatched SHA.
+- `.github/workflows/reefer-review-live-testnet.yml` — manual-only reviewed-evidence validation workflow pinned to the dispatched evidence checkout, with a separate approved deployed release SHA input.
 - `.github/workflows/reefer-review-audit-7.yml` — targeted Level 1 repository-harness qualification including exact-head assertion, Python syntax, hostile-template rejection, retained Reefer Review regressions and static/service-registry checks.
 
 ## Live criterion matrix
@@ -63,8 +63,8 @@ liveQualificationComplete=false
 1. Freeze one approved release SHA and official testnet manifest.
 2. Deploy Reefer Review with real production-equivalent adapters; staging/production must continue to fail closed if any adapter is absent.
 3. Populate a reviewed `REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.json` with real non-secret endpoint identities and evidence for every required journey.
-4. Dispatch **Reefer Review live testnet qualification** on the exact release SHA.
-5. Retain the generated PASS artifact as `docs/audit/REEFER-AUDIT-7-LIVE-TESTNET-EVIDENCE.json` after review.
+4. After recording actual live observations, dispatch **Reefer Review live testnet qualification** on the reviewed evidence checkout with the exact approved deployed release SHA (an ancestor of that checkout).
+5. Retain the validated PASS artifact as `docs/audit/REEFER-AUDIT-7-LIVE-TESTNET-EVIDENCE.json` with its exact `live-receipts/` directory after independent review. Validation alone is not execution or launch approval.
 6. Rerun the readiness verifier.
 7. Only then mark REEFER-AUDIT-7 COMPLETE and advance to REEFER-AUDIT-8.
 

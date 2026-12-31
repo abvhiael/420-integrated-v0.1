@@ -47,8 +47,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee /tmp/reefer-audit-7-readiness.txt
-          grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' /tmp/reefer-audit-7-readiness.txt
-          grep -q 'liveQualificationComplete=false' /tmp/reefer-audit-7-readiness.txt
+          if test -f developer-hub/manifests/testnet.json; then
+            grep -q 'REEFER_AUDIT_7_READINESS=LIVE_EVIDENCE_RETAINED' /tmp/reefer-audit-7-readiness.txt
+            grep -q 'liveQualificationComplete=true' /tmp/reefer-audit-7-readiness.txt
+          else
+            grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' /tmp/reefer-audit-7-readiness.txt
+            grep -q 'liveQualificationComplete=false' /tmp/reefer-audit-7-readiness.txt
+          fi
 
       - name: Hostile template cannot satisfy live qualification
         shell: bash

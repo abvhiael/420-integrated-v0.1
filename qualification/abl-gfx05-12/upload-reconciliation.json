@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "repairs": [
+    {
+      "stage": "germination",
+      "reconstructedVisiblePixelsSHA256": "1694e6ca1e9a4e80ea73a1bb7bd082c959e752b305b649df3fe8307c0f83f194",
+      "corrected": 7,
+      "method": "Reconstruct exact visible source from original uploaded grid crops; contour seams, retain primary components, remove low-alpha backdrop on Ripening; 16px transparent padding; match locally visually reviewed RGBA digests."
+    },
+    {
+      "stage": "ripening",
+      "reconstructedVisiblePixelsSHA256": "dd9505d9438548108786364d8af322c95ef28a0c15bbecb9744344bd06c74cef",
+      "corrected": 7,
+      "method": "Reconstruct exact visible source from original uploaded grid crops; contour seams, retain primary components, remove low-alpha backdrop on Ripening; 16px transparent padding; match locally visually reviewed RGBA digests."
+    }
+  ],
+  "retainedExpressive": 28,
+  "retainedCanonicalNeutrals": 6,
+  "reviewOnlyDuplicatesRemoved": 2,
+  "originalSourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755"
+}

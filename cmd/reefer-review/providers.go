@@ -15,8 +15,8 @@ import (
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
-	searchresult "github.com/420integrated/420-integrated/search/result"
 	storage420 "github.com/420integrated/420-integrated/sdk/storage420"
+	searchresult "github.com/420integrated/420-integrated/search/result"
 )
 
 // These private, explicitly configured provider bindings implement the existing
@@ -35,7 +35,7 @@ type providerHealth struct {
 	ServiceID string                     `json:"service_id"`
 	ChainID   uint64                     `json:"chain_id"`
 	Network   string                     `json:"network"`
-	Ready     bool                     `json:"ready"`
+	Ready     bool                       `json:"ready"`
 	Storage   reefer.BlobSecurityProfile `json:"storage_security"`
 }
 

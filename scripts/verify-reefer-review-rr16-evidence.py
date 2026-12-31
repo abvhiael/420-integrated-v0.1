@@ -51,6 +51,12 @@ def main():
     if sys.argv[1] == "generate":
         sha, tree = subprocess.check_output(["git", "rev-parse", "HEAD", "HEAD^{tree}"], text=True).splitlines()
         require([sha, tree] == [result["repositorySha"], result["treeSha"]], "checkout mismatch")
+        expected = subprocess.check_output(["git", "ls-tree", "HEAD", "reefer-review", "cmd/reefer-review", "config", "deployments/reefer-review", "go.mod", "go.sum"], text=True)
+        require((root / "source-components.txt").read_text() == expected, "component tree binding mismatch")
+        config_files = {"go.mod", "go.sum", "config/reefer-review.json", "config/reefer-review-news-sources.json", "deployments/reefer-review/render-settings.json"}
+        rows = [line.split() for line in (root / "config-digests.txt").read_text().splitlines()]
+        require(len(rows) == len(config_files) and all(len(row) == 2 for row in rows) and {row[1] for row in rows} == config_files, "configuration inventory mismatch")
+        require(all(digest(pathlib.Path(name)) == expected_digest for expected_digest, name in rows), "configuration digest mismatch")
         require(not target.exists(), "refusing to overwrite evidence")
         target.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     else:

@@ -50,7 +50,6 @@ jobs:
             --repositorySha "$RELEASE_SHA" \
             --timeoutSeconds "$TIMEOUT_SECONDS" \
             --output artifacts/reefer-review/reefer-audit-7-live-testnet.json
-          cp -r docs/audit/live-receipts artifacts/reefer-review/live-receipts
 
       - name: Upload REEFER-AUDIT-7 live evidence
         if: always()

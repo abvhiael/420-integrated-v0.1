@@ -5,6 +5,7 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
 import urllib.parse
 
 DEPENDENCIES = {
@@ -55,6 +56,7 @@ def verify_receipt(item, label, binding, evidence_dir, seen):
     require(isinstance(refs, list) and len(refs) > 0, label + " missing retained receipts")
     for ref in refs:
         require(isinstance(ref, dict) and set(ref) == {"path", "sha256"} and hex_digest(ref["sha256"]), label + " invalid receipt reference")
+        require(isinstance(ref["path"], str), label + " invalid receipt path")
         relative = pathlib.PurePosixPath(ref["path"])
         require(not relative.is_absolute() and ".." not in relative.parts and len(relative.parts) >= 2 and relative.parts[0] == "live-receipts", label + " receipt must be retained under live-receipts")
         path = evidence_dir.joinpath(*relative.parts)
@@ -69,7 +71,7 @@ def verify_receipt(item, label, binding, evidence_dir, seen):
         require(isinstance(receipt.get("observedAt"), str) and bool(receipt["observedAt"]), label + " observation time missing")
 
 def validate(manifest, manifest_digest, evidence, repository_sha, evidence_dir, retained=False):
-    require(hex_digest(repository_sha, 40), "exact repository SHA required")
+    require(hex_digest(repository_sha, 40) and hex_digest(manifest_digest), "exact repository SHA and manifest digest required")
     require(manifest.get("network", {}).get("environment") == "testnet", "official testnet manifest required")
     chain = str(manifest["network"].get("chainId", ""))
     require(chain.isdigit() and int(chain) > 0, "official chain ID required")
@@ -128,6 +130,18 @@ def main():
         output = pathlib.Path(args.output)
         require(not output.exists(), "refusing to overwrite evidence")
         output.parent.mkdir(parents=True, exist_ok=True)
+        # Copy only explicitly validated receipt files into the portable package.
+        rows = list(evidence["dependencies"]) + list(evidence["journeys"]) + [evidence[k] for k in BLOCKS]
+        for row in rows:
+            for ref in row["evidence"]:
+                relative = pathlib.PurePosixPath(ref["path"])
+                target = output.parent.joinpath(*relative.parts)
+                source = draft.parent.joinpath(*relative.parts)
+                if target.resolve() != source.resolve():
+                    require(not target.exists(), "refusing to overwrite retained receipt")
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, target)
+                    require(sha256(target) == ref["sha256"], "copied receipt digest mismatch")
         output.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     except (ValueError, TypeError, KeyError, OSError) as exc:
         raise SystemExit("ERROR: " + str(exc))

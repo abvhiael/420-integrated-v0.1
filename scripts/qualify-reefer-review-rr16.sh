@@ -13,7 +13,7 @@ sha256sum go.mod go.sum config/reefer-review.json config/reefer-review-news-sour
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 export RR16_BINARY="$work/reefer-review"
-go build -trimpath -o "$RR16_BINARY" ./cmd/reefer-review
+go build -trimpath -buildvcs=true -o "$RR16_BINARY" ./cmd/reefer-review
 go version -m "$RR16_BINARY" > "$RR16_EVIDENCE/build-info.txt"
 sha256sum "$RR16_BINARY" | cut -d' ' -f1 > "$RR16_EVIDENCE/binary.sha256"
 go test -json -count=1 -timeout=3m ./cmd/reefer-review -run '^(TestRRR16ExecutableLifecycle|TestRRR10IntegratedDependencyOutage)$' | tee "$RR16_EVIDENCE/journeys.jsonl"

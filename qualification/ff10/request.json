@@ -1,0 +1,10 @@
+{
+  "source": "b86d8e2282a942eb416de695a34a0bd34a34525b",
+  "scope": "FF-10 exact-source engine, browser, PostgreSQL concurrency and evidence; eight-hour continuous soak requires long-duration runner",
+  "browserGames": {
+    "chromium": 34,
+    "firefox": 33,
+    "webkit": 33
+  },
+  "rooms": 25
+}

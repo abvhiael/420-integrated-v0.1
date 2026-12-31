@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 )
@@ -31,6 +32,7 @@ type integratedConfig struct {
 	StorageKeyEnv              string         `json:"storage_key_env"`
 	OutboxDB                   string         `json:"outbox_db"`
 	ArticleURL                 string         `json:"article_url"`
+	MailSourceTokenEnv         string         `json:"mail_source_token_env"`
 	MailSender                 string         `json:"mail_sender"`
 	Identity                   providerConfig `json:"identity"`
 	Rights                     providerConfig `json:"rights"`
@@ -113,7 +115,7 @@ func httpsURL(raw string, originOnly bool) bool {
 func (c runtimeConfig) validateIntegrated() error {
 	i := c.integrated
 	if c.mode != "integrated" || i.Network != "local" || i.ChainID == 0 ||
-		!reeferprojection.ValidArticleBase(i.ArticleURL) || strings.TrimSpace(i.MailSender) == "" {
+		!reeferprojection.ValidArticleBase(i.ArticleURL) || !reefermail.ValidIdentity(i.MailSender) {
 		return errors.New("local integrated mode, chain, HTTPS article URL and Mail sender required")
 	}
 	if i.StorageTopology != "" && i.StorageTopology != "single-instance-local" {
@@ -170,6 +172,16 @@ func (c runtimeConfig) validateIntegrated() error {
 	if !reefernotice.ValidSecret(n) || n == sourceToken || credentials[n] {
 		return errors.New("distinct Notifications source credential required")
 	}
+	m := os.Getenv(i.MailSourceTokenEnv)
+	if !reefernotice.ValidSecret(m) || m == n || m == sourceToken || credentials[m] {
+		return errors.New("distinct Mail source credential required")
+	}
+	if !reefernotice.HTTPS(strings.TrimRight(i.Mail.URL, "/"), true) {
+		return errors.New("canonical Mail HTTPS origin required")
+	}
+	if i.Mail.Paths["health"] != reefermail.ProviderPath+"health" || i.Mail.Paths["publish"] != reefermail.ProviderPath+"publish" {
+		return errors.New("canonical Mail paths required")
+	}
 	return nil
 }
 
@@ -186,6 +198,6 @@ func providerSpecs(c integratedConfig) []providerSpec {
 		{"storage", "420/service/resource-protocol/v1", c.Storage, []string{"health", "put", "get"}},
 		{"search", "420/service/search/v1", c.Search, []string{"health", "upsert", "delete", "list"}},
 		{"notifications", "420/service/notifications/v1", c.Notifications, []string{"health", "publish"}},
-		{"mail", "420/service/mail/v1", c.Mail, []string{"health", "recipients", "send"}},
+		{"mail", "420/service/mail/v1", c.Mail, []string{"health", "publish"}},
 	}
 }

@@ -14,10 +14,12 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
+	mailclient "github.com/420integrated/420-integrated/mail/client"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 	storage420 "github.com/420integrated/420-integrated/sdk/storage420"
 	searchresult "github.com/420integrated/420-integrated/search/result"
@@ -27,13 +29,14 @@ import (
 // ReeferReview consumer interfaces. Upstream gateway adoption and authority
 // qualification belong to RR-R03 and RR-R05 through RR-R09.
 type provider struct {
-	spec    providerSpec
-	token   string
-	client  *http.Client
-	chainID uint64
-	network string
-	ready   atomic.Bool
-	origin  string
+	spec       providerSpec
+	token      string
+	client     *http.Client
+	chainID    uint64
+	network    string
+	ready      atomic.Bool
+	origin     string
+	mailSender string
 }
 
 type providerResponseError struct {
@@ -51,6 +54,7 @@ type providerHealth struct {
 	Storage   reefer.BlobSecurityProfile `json:"storage_security"`
 	Protocol  string                     `json:"protocol"`
 	Origin    string                     `json:"origin"`
+	Sender    string                     `json:"sender"`
 }
 
 func newProvider(spec providerSpec, c integratedConfig, client *http.Client) *provider {
@@ -58,7 +62,7 @@ func newProvider(spec providerSpec, c integratedConfig, client *http.Client) *pr
 	if u, err := url.Parse(c.ArticleURL); err == nil {
 		origin = u.Scheme + "://" + u.Host
 	}
-	return &provider{spec: spec, token: os.Getenv(spec.config.TokenEnv), client: client, chainID: c.ChainID, network: c.Network, origin: origin}
+	return &provider{spec: spec, token: os.Getenv(spec.config.TokenEnv), client: client, chainID: c.ChainID, network: c.Network, origin: origin, mailSender: c.MailSender}
 }
 
 func providerHTTPClient() *http.Client {
@@ -143,6 +147,9 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 		return h, reefer.ErrRightsUnavailable
 	}
 	if p.spec.name == "search" && h.Protocol != reeferprojection.Protocol {
+		return h, reefer.ErrIntegrationConfiguration
+	}
+	if p.spec.name == "mail" && (h.Protocol != reefermail.Protocol || h.Sender != p.mailSender) {
 		return h, reefer.ErrIntegrationConfiguration
 	}
 	if p.spec.name == "notifications" && h.Protocol != reefernotice.Protocol {
@@ -271,4 +278,11 @@ func (p *provider) VerifyRevision(ctx context.Context, e reefer.RightsProvenance
 		return reefer.ErrRightsInvalidated
 	}
 	return rightsProviderError(p.call(ctx, http.MethodPost, "revalidate", e, nil))
+}
+
+func (p *provider) PublishReeferReviewMail(ctx context.Context, event reefermail.Event) (reefermail.Receipt, error) {
+	if !p.ready.Load() {
+		return reefermail.Receipt{}, reefer.ErrIntegrationConfiguration
+	}
+	return (mailclient.Client{BaseURL: strings.TrimRight(p.spec.config.URL, "/"), HTTP: p.client, AuthHeader: func(context.Context) (string, error) { return "Bearer " + p.token, nil }}).PublishReeferReview(ctx, event)
 }

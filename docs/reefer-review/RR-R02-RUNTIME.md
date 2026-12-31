@@ -32,3 +32,5 @@ RR-R06 supersedes the Rights binding: integrated mode requires the canonical rev
 RR-R07 supersedes the Search binding: `search_source_token_env` is a separate secret used only for the authenticated source snapshot. Search must advertise the canonical ReeferReview projection protocol. See [RR-R07-SEARCH.md](RR-R07-SEARCH.md) for the exact consumer and Indexer bindings.
 
 RR-R08 supersedes Notifications transport: add `notification_source_token_env`, require canonical ReeferReview Notifications protocol, and bind the authenticated publication and session authority. See [RR-R08-NOTIFICATIONS.md](RR-R08-NOTIFICATIONS.md).
+
+RR-R09 supersedes Mail transport: add `mail_source_token_env`, canonical Mail provider protocol, sender and scoped publication endpoints. See [RR-R09-MAIL.md](RR-R09-MAIL.md).

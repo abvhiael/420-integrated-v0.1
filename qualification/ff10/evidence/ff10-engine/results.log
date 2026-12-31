@@ -1,0 +1,49 @@
+TAP version 13
+# {"checks":9787,"commands":7161,"checkpoints":178,"rotations":192}
+# {"recoveryChecks":82,"stages":["dealing","bot","human","hold","hand-summary","game-summary","finished"],"migration":true}
+# Subtest: sixteen canonical JSON fixture families and all full-state replay fingerprints
+ok 1 - sixteen canonical JSON fixture families and all full-state replay fingerprints
+  ---
+  duration_ms: 3139.542868
+  type: 'test'
+  ...
+# Subtest: save every committed action; recovery of all presentation stages and legacy migration
+ok 2 - save every committed action; recovery of all presentation stages and legacy migration
+  ---
+  duration_ms: 270.99247
+  type: 'test'
+  ...
+# FF10 progress {"deterministicGames":1000,"randomizedLegalPlays":100067,"computerGames":0,"saveResumeCycles":250,"actions":108350}
+# FF10 progress {"deterministicGames":2000,"randomizedLegalPlays":200264,"computerGames":0,"saveResumeCycles":250,"actions":216867}
+# FF10 progress {"deterministicGames":3000,"randomizedLegalPlays":302479,"computerGames":0,"saveResumeCycles":250,"actions":327459}
+# FF10 progress {"deterministicGames":4000,"randomizedLegalPlays":403594,"computerGames":0,"saveResumeCycles":250,"actions":437018}
+# FF10 progress {"deterministicGames":5000,"randomizedLegalPlays":503017,"computerGames":0,"saveResumeCycles":250,"actions":544802}
+# FF10 progress {"deterministicGames":6000,"randomizedLegalPlays":605387,"computerGames":0,"saveResumeCycles":250,"actions":655729}
+# FF10 progress {"deterministicGames":7000,"randomizedLegalPlays":706147,"computerGames":0,"saveResumeCycles":250,"actions":764872}
+# FF10 progress {"deterministicGames":8000,"randomizedLegalPlays":807380,"computerGames":0,"saveResumeCycles":250,"actions":874551}
+# FF10 progress {"deterministicGames":9000,"randomizedLegalPlays":907416,"computerGames":0,"saveResumeCycles":250,"actions":982902}
+# FF10 progress {"deterministicGames":10000,"randomizedLegalPlays":1010242,"computerGames":0,"saveResumeCycles":250,"actions":1094183}
+# FF10 progress {"deterministicGames":10000,"randomizedLegalPlays":1010242,"computerGames":1000,"saveResumeCycles":250,"actions":1207740}
+# FF10_ENGINE_PASS {"deterministicGames":10000,"randomizedLegalPlays":1010242,"computerGames":1000,"saveResumeCycles":250,"actions":1207740}
+# Subtest: FF10 seeded complete games, randomized legal actions, bots and persisted replay
+ok 3 - FF10 seeded complete games, randomized legal actions, bots and persisted replay
+  ---
+  duration_ms: 103584.192482
+  type: 'test'
+  ...
+# {"games":7,"humanActions":123,"botActions":502,"tricks":120,"handSummaries":17,"gameSummaries":7,"robPrompts":3,"pauses":502}
+# Subtest: exact deal, bot, trick hold, summary and disposal boundaries for every table size
+ok 4 - exact deal, bot, trick hold, summary and disposal boundaries for every table size
+  ---
+  duration_ms: 114.140063
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103648.307769

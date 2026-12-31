@@ -1794,6 +1794,41 @@
           "evidenceRefs": [],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.14",
+          "title": "Benny Beaver — 42 additional standard poses",
+          "predecessor": "GFX-05.13",
+          "status": "qualified-pending-integration",
+          "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
+          "deliverableRefs": [
+            "docs/games/a-buds-life/artwork-inventory.json",
+            "docs/games/a-buds-life/pose-reference-registry.json",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-germination-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-taking-root-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-vegetative-growth-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-flowering-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-ripening-poses.png",
+            "bong-goggles/web/assets/games/a-buds-life/characters/benny-beaver/reference/abl-contact-gfx-05-benny-beaver-harvest-poses.png",
+            "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png"
+          ],
+          "evidenceRefs": [
+            "qualification/abl-gfx05-14/upload-reconciliation.json",
+            "qualification/abl-gfx05-14/final-native-qualification.json",
+            "qualification/abl-gfx05-14/final-anchor-calibration.json",
+            "qualification/abl-gfx05-14/abl-contact-gfx-05-benny-beaver-all-poses.png",
+            "qualification/abl-gfx05-14/independent-readback.json"
+          ],
+          "nativeArtworkQualified": true,
+          "artScaleQualified": true,
+          "interactionAnchorsQualifiedArtOnly": true,
+          "acceptedProjectionExceptions": 42,
+          "visualVariations": [
+            "Seven Ripening extractions corrected; 35 other expressive sprites retained; six original canonical neutrals unchanged.",
+            "Taking Root denim/plaid, weathered jackets, hoodie lettering variations, embedded accessories and minor source-edge imperfections retained as static art.",
+            "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+          ],
+          "openIssues": []
         }
       ]
     },
@@ -5671,7 +5706,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 closed; GFX-05.13 Ophelia Opossum ready. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 closed; GFX-05.13 Ophelia integration outstanding; GFX-05.14 Benny qualified, integration pending. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

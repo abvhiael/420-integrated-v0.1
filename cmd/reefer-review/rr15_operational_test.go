@@ -45,10 +45,10 @@ func TestRRR15OperationalAlertsAndRecovery(t *testing.T) {
 	}
 	for event, expected := range map[string]int{
 		"reefer_dependency_unavailable": 2,
-		"reefer_dependency_recovered": 2,
-		"reefer_operational_metrics": 2,
-		"reefer_http_error_alert": 1,
-		"reefer_http_rate_limit_alert": 1,
+		"reefer_dependency_recovered":   2,
+		"reefer_operational_metrics":    2,
+		"reefer_http_error_alert":       1,
+		"reefer_http_rate_limit_alert":  1,
 	} {
 		if counts[event] != expected {
 			t.Errorf("%s: got %d, want %d", event, counts[event], expected)

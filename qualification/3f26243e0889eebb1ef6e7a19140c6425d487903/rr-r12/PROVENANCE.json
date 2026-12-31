@@ -1,0 +1,14 @@
+{
+  "milestone": "RR-R12",
+  "qualified_source_sha": "3f26243e0889eebb1ef6e7a19140c6425d487903",
+  "qualified_tree": "f5c98b205b95ce86c725ca952b7e1779909b91c5",
+  "runs": [
+    53033474667,
+    53033736553
+  ],
+  "archive_run_id": 53034020626,
+  "passed_entries": 55,
+  "live_deployment": false,
+  "correction": "browser runner Ubuntu 24.04; exact source unchanged",
+  "scope": "affected editorial state and authority race tests, real integrated typed client and actual Chromium UI against real runtime with controlled local provider fixtures"
+}

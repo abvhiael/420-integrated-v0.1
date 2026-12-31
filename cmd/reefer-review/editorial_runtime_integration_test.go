@@ -98,6 +98,8 @@ func TestRRR12IntegratedTypedEditorialLifecycle(t *testing.T){
  if len(rows)!=3||rows[0].(map[string]any)["rights_claim"]==rows[1].(map[string]any)["rights_claim"]{t.Fatal("published revision did not preserve fresh Rights")}
  reportReq:=reefer.SubmitModerationCaseRequest{Kind:"REPORT",Reason:"Review requested",ExpectedRevision:3}
  report,e:=other.SubmitModerationCase(ctx,id,reportReq);require(e)
+ readerReport,e:=reader.SubmitModerationCase(ctx,id,reportReq);require(e)
+ _,e=reviewer.ResolveModerationCase(ctx,readerReport.ID,reefer.ResolveModerationCaseRequest{Decision:"DISMISS",Reason:"Independent duplicate review"});require(e)
  replay,e:=other.SubmitModerationCase(ctx,id,reportReq);require(e);if !reflect.DeepEqual(report,replay){t.Fatal("report replay")}
  changed:=reportReq;changed.Reason="changed";_,e=other.SubmitModerationCase(ctx,id,changed);status(e,409)
  own,e:=author.ListModerationCases(ctx,id,"",10);require(e);if len(own.Items)!=0{t.Fatal("report disclosed to author")}
@@ -125,6 +127,7 @@ func TestRRR12IntegratedTypedEditorialLifecycle(t *testing.T){
  stale,e:=author.SubmitModerationCase(ctx,id,appealReq);require(e)
  _,e=author.Tombstone(ctx,id,"Withdraw");require(e)
  _,e=reviewer.ResolveModerationCase(ctx,stale.ID,decision);status(e,409)
+ upheld,e:=reviewer.ResolveModerationCase(ctx,stale.ID,reefer.ResolveModerationCaseRequest{Decision:"UPHOLD",Reason:"Original decision upheld; publication withdrawn"});require(e);if upheld.Decision!="UPHOLD"||upheld.ResolvedEventID!=""{t.Fatal("upheld appeal altered publication")}
  _,e=anonymous.GetPublication(ctx,id);status(e,404);_,e=author.GetPublication(ctx,id);status(e,404)
  status(update(id,3,"cannot-edit",reefer.VisibilityPublic),409)
  _,e=author.PublishAtRevision(ctx,id,3);status(e,409)

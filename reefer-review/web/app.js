@@ -588,7 +588,9 @@ function caseSubmission(item,kind){
    if(kind==="APPEAL")void showOwnCases(item.id);
   }catch(e){setStatus(`Case submission failed: ${e.message}`,true);}finally{send.disabled=false;}
  });
- box.append(textElement("label","",kind==="REPORT"?"Report this publication":"Appeal the current hide decision"),reason,send);return box;
+ box.append(textElement("p","",kind==="REPORT"?"Report this publication":"Appeal the current hide decision"),reason,send);
+ if(kind==="REPORT"){const history=document.createElement("div");history.className="case-history";const view=button("My reports","secondary");view.addEventListener("click",()=>showOwnCases(item.id,history));box.append(view,history);}
+ return box;
 }
 function moderationCaseCard(c,review=false){
  const row=document.createElement("article");row.className="story-card";row.dataset.caseId=c.id;
@@ -618,8 +620,7 @@ async function loadModerationCases(append=false){
   moderationCaseCursor=page.next_cursor||"";renderList(container,page.items||[],c=>moderationCaseCard(c,true),"No reports or appeals.",append);more.hidden=!moderationCaseCursor;
  }catch(e){container.replaceChildren(emptyCard("Moderation cases unavailable."));more.hidden=true;}
 }
-async function showOwnCases(id){
- const container=$("#editorial-case-history");
+async function showOwnCases(id,container=$("#editorial-case-history")){
  try{const page=await getJSON(`/v1/publications/${encodeURIComponent(id)}/cases?limit=100`,{headers:authHeaders()});renderList(container,page.items||[],c=>moderationCaseCard(c),"No submitted reports or appeals.");}
  catch(e){container.replaceChildren(emptyCard("Case history unavailable."));}
 }

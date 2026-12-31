@@ -1,0 +1,144 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"os"
+	"time"
+
+	reefer "github.com/420integrated/420-integrated/reefer-review"
+)
+
+func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (runtime, error) {
+	serviceID := reefer.ServiceID
+	if c.mode == "news-only" {
+		serviceID = "reefer-review-news-only"
+	}
+	h := newHealth(serviceID)
+	r := runtime{health: h}
+	if c.interval < time.Second {
+		return r, errors.New("invalid supervision interval")
+	}
+	if c.mode == "integrated" {
+		if err := c.validateIntegrated(); err != nil {
+			return r, err
+		}
+	}
+	newsStore, err := reefer.OpenFileNewsStore(c.newsDB)
+	if err != nil {
+		return r, err
+	}
+	registry, err := reefer.LoadNewsSourceRegistry(c.newsSources)
+	if err != nil {
+		return r, err
+	}
+	news := &reefer.NewsService{Store: newsStore, Sources: registry, SourcesPath: c.newsSources}
+	if c.poll && c.mode != "development" {
+		ops := &reefer.FeedOperations{Path: c.checkpoint, Sources: registry, SourcesPath: c.newsSources, Ingestor: reefer.NewsIngestor{Store: newsStore, Fetcher: reefer.FeedFetcher{}}}
+		h.set("rss", false, false)
+		r.workers = append(r.workers, worker{"rss", false, c.interval, func(ctx context.Context) error {
+			_, err := ops.PollDue(ctx)
+			return err
+		}})
+	}
+	r.workers = append(r.workers, worker{"news-registry", true, c.interval, func(context.Context) error {
+		_, err := reefer.LoadNewsSourceRegistry(c.newsSources)
+		return err
+	}})
+	h.set("news-registry", true, true)
+	switch c.mode {
+	case "news-only":
+		r.handler = h.wrap((reefer.HTTP{News: news, NewsAdminKey: []byte(c.newsAdmin), NewsFeedCheckpointPath: c.checkpoint}).NewsOnlyHandler(), c.mode)
+	case "development":
+		mem := reefer.NewMemory()
+		svc := reefer.Service{Identity: reefer.AllowIdentity{}, Auth: reefer.DevAuthorizer{}, Rights: reefer.DevRights{}, Blobs: reefer.MemoryBlob{M: mem}, Store: mem, Search: reefer.NoopSearch{}, Notifications: reefer.NoopNotifications{}, Mail: reefer.NoopMail{}}
+		// Preserve development's existing fail-closed readiness and auth.
+		legacy := (reefer.HTTP{Service: svc, News: news}).Handler()
+		r.handler = http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+			if req.URL.Path == "/livez" {
+				h.wrap(legacy, c.mode).ServeHTTP(w, req)
+				return
+			}
+			legacy.ServeHTTP(w, req)
+		})
+	case "integrated":
+		if client == nil {
+			client = providerHTTPClient()
+		}
+		i := c.integrated
+		providers := map[string]*provider{}
+		var storageProfile reefer.BlobSecurityProfile
+		for _, spec := range providerSpecs(i) {
+			p := newProvider(spec, i, client)
+			providers[spec.name] = p
+			info, err := p.health(ctx)
+			if err != nil {
+				return r, fmt.Errorf("startup: %s provider unavailable or identity mismatch", spec.name)
+			}
+			if spec.name == "storage" {
+				storageProfile = info.Storage
+			}
+			critical := spec.name == "identity" || spec.name == "rights" || spec.name == "storage"
+			h.set(spec.name, critical, true)
+			r.workers = append(r.workers, worker{spec.name, critical, c.interval, func(ctx context.Context) error {
+				_, err := p.health(ctx)
+				return err
+			}})
+		}
+		search := reefer.Search420Adapter{Writer: providers["search"], ArticleBaseURL: i.ArticleURL}
+		notify := reefer.Notifications420Adapter{Authority: providers["notifications"], ArticleBaseURL: i.ArticleURL}
+		mail := reefer.Mail420Adapter{Sender: providers["mail"], Audience: providers["mail"], FromIdentity: i.MailSender, ArticleBaseURL: i.ArticleURL}
+		bundle, err := reefer.NewEcosystemIntegrationBundle(i.OutboxDB, search, notify, mail)
+		if err != nil {
+			return r, err
+		}
+		base := reefer.Service{
+			Identity: reefer.SessionIdentity{}, Auth: reefer.SessionAuthorizer{},
+			Rights: providers["rights"], Blobs: reefer.Storage420BlobAdapter{Provider: privateStorage{providers["storage"], storageProfile}},
+			Search: bundle.Search, Notifications: bundle.Notifications, Mail: bundle.Mail,
+		}
+		svc, err := reefer.NewDurablePublishingService(base, i.PublicationDB)
+		if err != nil {
+			return r, err
+		}
+		api, err := reefer.NewIdentityBoundHTTP(svc, news, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network})
+		if err != nil {
+			return r, err
+		}
+		api.NewsFeedCheckpointPath = c.checkpoint
+		h.set("outbox", false, false)
+		bundle.Reconciler.Store = svc.Store
+		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
+			_, err := bundle.Reconciler.ReconcileOnce(ctx)
+			return err
+		}})
+		r.handler = h.wrap(api.Handler(), c.mode)
+	default:
+		return r, errors.New("unknown runtime mode")
+	}
+	return r, nil
+}
+
+func run(ctx context.Context, c runtimeConfig) error {
+	r, err := composeRuntime(ctx, c, nil)
+	if err != nil {
+		return err
+	}
+	listener, err := net.Listen("tcp", c.addr)
+	if err != nil {
+		return err
+	}
+	return serveRuntime(ctx, listener, c.mode, r)
+}
+
+// Keep the main executable's exit path in one place.
+func exitOnError(err error) {
+	if err != nil {
+		log.Print(err)
+		os.Exit(1)
+	}
+}

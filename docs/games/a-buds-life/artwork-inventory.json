@@ -101,7 +101,9 @@
     "gfx05BuddyCalibration": "qualification/abl-gfx05-12/final-anchor-calibration.json",
     "gfx05BuddyConsolidatedReview": "qualification/abl-gfx05-12/abl-contact-gfx-05-buddy-badger-all-poses.png",
     "gfx05BuddyIndependentReadback": "qualification/abl-gfx05-12/independent-readback.json",
-    "gfx05BuddyStatus": "Qualified static artwork; integration pending."
+    "gfx05BuddyStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
+    "gfx05BuddyMergeCommit": "2693918abb84cd8b4b19bef9910141ee5e98072b",
+    "gfx05BuddyClosureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

@@ -80323,7 +80323,7 @@
     "closureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
   },
   "buddyBadgerQualification": {
-    "status": "qualified; integration pending",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
     "calibrationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-12/abl-contact-gfx-05-buddy-badger-all-poses.png",
@@ -80334,6 +80334,8 @@
       "Six canonical GFX-04 neutrals preserved byte-for-byte. Fourteen Germination/Ripening extractions corrected; 28 other expressive sprites retained.",
       "All 42 approximate projected layout registrations accepted for static art only; no independent anatomical cross-check, production rig, modular attachment or runtime approval."
     ],
-    "runtimeEligibility": false
+    "runtimeEligibility": false,
+    "mergeCommit": "2693918abb84cd8b4b19bef9910141ee5e98072b",
+    "closureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json"
   }
 }

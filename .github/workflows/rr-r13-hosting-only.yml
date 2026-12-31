@@ -1,146 +1,79 @@
-name: RR-R13 isolated hosting and routing qualification
+name: RR-R13 permanent evidence archive only
 on:
   push:
     branches: [qualification/rr-r13-hosting-only]
     paths: ['.github/workflows/rr-r13-hosting-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 26c509f338412baa7b06e0b6ae20d55848e55a2b
-      CANDIDATE_BRANCH: reefer-review-rr-r13-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: eb4c4805a17588dd451005dbc5f4a7f8d31268b2
+      FINAL_TREE: 088f26d9f52ebefd9c69f88f2adcf8cd5908fa1f
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 1
-          sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            docs/reefer-review
-            deployments/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind and format exact affected source
+      - name: Verify original qualification evidence
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr13"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(cmd/reefer-review/hosting.go cmd/reefer-review/hosting_test.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_config.go reefer-review/client/client.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add "${files[@]}"
-            git commit -m 'RR-R13: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr13/source.txt"
-          go version >> "$RUNNER_TEMP/rr13/source.txt"
+          e="$RUNNER_TEMP/rr13-archive"
+          mkdir -p "$e/files"
+          run=53038461510; job=164231763499; artifact=18360735151
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/run.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$e/job.json"
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$e/job.log"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/artifact.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$e/original.zip"
+          printf '%s  %s\n' 9f0a52436aa00f137d7f572ceda6447c19ac74aa2587aeda1b9fe028e8f180f3 "$e/original.zip" | sha256sum -c -
+          unzip -q "$e/original.zip" -d "$e/files"
+          (cd "$e/files"; sha256sum -c SHA256SUMS)
           python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr13-archive'
+          r,j,a=[json.loads((e/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+          assert r['id']==53038461510 and r['conclusion']=='success'
+          assert j['id']==164231763499 and j['run_id']==r['id'] and j['conclusion']=='success'
+          assert a['id']==18360735151 and a['workflow_run']['id']==r['id']
+          f=e/'files'
+          assert (f/'source.txt').read_text().splitlines()[:2]==[os.environ['FINAL_SHA'],os.environ['FINAL_TREE']]
+          logs=[(f/n).read_text() for n in ('runtime-tests.log','client-tests.log')]
+          assert sum(t.count('--- PASS:') for t in logs)==11
+          assert all('--- FAIL:' not in t for t in logs)
+          assert '# pass 2' in (f/'edge-tests.log').read_text()
+          assert '# fail 0' in (f/'edge-tests.log').read_text()
+          assert 'PASS RR13 actual Worker-to-integrated-runtime TLS routing' in logs[0]
+          assert 'PASS actual executable Render preview startup' in (f/'build.log').read_text()
+          assert 'PASS all three Wrangler configurations dry-run; no publication' in (f/'wrangler.log').read_text()
+          steps={s['name']:s['conclusion'] for s in j['steps']}
+          for step in ['Exact Worker route and boundary tests','Actual integrated TLS edge and hosted configuration','Affected typed-client and ingress regressions','Executable build and preview startup contract','Wrangler configuration and asset dry runs']:
+              assert steps[step]=='success',step
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R13',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],run_id=r['id'],job_id=j['id'],artifact_id=a['id'],archive_run_id=int(os.environ['GITHUB_RUN_ID']),go_pass_entries=11,worker_test_groups=2,wrangler_version='4.177.0',live_integrated_deployment=False,scope='exact Worker code against actual local TLS integrated backend, hosted configuration, executable preview startup and Wrangler dry-run'),indent=2)+'\n')
           PY
-          git sparse-checkout list >> "$RUNNER_TEMP/rr13/source.txt"
-      - uses: actions/setup-node@v4
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
         with:
-          node-version: '22'
-      - name: Exact Worker route and boundary tests
-        id: edge
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
+        shell: bash
         run: |
-          set -eo pipefail
-          node --test reefer-review/web/rr13.edge.test.cjs 2>&1 | tee "$RUNNER_TEMP/rr13/edge-tests.log"
-      - name: Actual integrated TLS edge and hosted configuration
-        id: runtime
-        if: (!cancelled())
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./cmd/reefer-review -run '^(TestRRR13|TestRRR02ModeConfiguration|TestRRR02ExplicitProviderConfiguration|TestRRR02IntegratedStartupAndDurableDraft|TestRRR02ProviderBackedPublishAndRead|TestRRR02StandaloneAndWorkerHealth)' 2>&1 | tee "$RUNNER_TEMP/rr13/runtime-tests.log"
-          grep -q 'PASS RR13 actual Worker-to-integrated-runtime TLS routing' "$RUNNER_TEMP/rr13/runtime-tests.log"
-      - name: Affected typed-client and ingress regressions
-        id: client
-        if: (!cancelled())
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./reefer-review/client 2>&1 | tee "$RUNNER_TEMP/rr13/client-tests.log"
-      - name: Executable build and preview startup contract
-        id: build
-        if: (!cancelled())
-        run: |
-          set -eo pipefail
-          {
-            go vet ./cmd/reefer-review ./reefer-review/client
-            mkdir -p bin
-            go build -trimpath -o bin/reefer-review-api ./cmd/reefer-review
-            sh -n deployments/reefer-review/render-start.sh
-            root="$(mktemp -d)"
-            printf '%s\n' '{"schema":"420-reefer-review-news-sources-v1","sources":[]}' > "$root/news-sources.json"
-            export PORT=18796 REEFER_REVIEW_HOSTING_PROFILE=render-preview REEFER_REVIEW_STATE_ROOT="$root"
-            sh deployments/reefer-review/render-start.sh > "$RUNNER_TEMP/rr13/preview.log" 2>&1 &
-            pid=$!
-            trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
-            for i in $(seq 1 30); do if curl --fail --silent "http://127.0.0.1:$PORT/livez" > "$RUNNER_TEMP/rr13/preview-health.json"; then break; fi; sleep 1; done
-            python3 -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["mode"]=="news-only" and x["status"]=="alive"' "$RUNNER_TEMP/rr13/preview-health.json"
-            curl --fail --silent "http://127.0.0.1:$PORT/v1/news?limit=5" > "$RUNNER_TEMP/rr13/preview-news.json"
-            test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/v1/publications")" = 404
-            test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/v1/admin/news/sources")" = 503
-            kill -TERM "$pid"; wait "$pid"; trap - EXIT
-            echo 'PASS actual executable Render preview startup, health, public news, protected route isolation and graceful shutdown; vet'
-          } 2>&1 | tee "$RUNNER_TEMP/rr13/build.log"
-      - name: Wrangler configuration and asset dry runs
-        id: dryrun
-        if: (!cancelled())
-        run: |
-          set -eo pipefail
-          {
-            cd reefer-review/web
-            npx --yes wrangler@4 --version
-            for config in wrangler.jsonc wrangler.preview.jsonc wrangler.integrated.jsonc; do
-              npx --yes wrangler@4 deploy --config "$config" --dry-run --outdir "$RUNNER_TEMP/rr13-bundle/${config%.jsonc}"
-            done
-            echo 'PASS all three Wrangler configurations dry-run; no publication'
-          } 2>&1 | tee "$RUNNER_TEMP/rr13/wrangler.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr13"
-          cd "$RUNNER_TEMP/rr13"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r13-qualification
-          path: ${{ runner.temp }}/rr13
-          if-no-files-found: error
+          set -euo pipefail
+          p="qualification/$FINAL_SHA/rr-r13"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr13-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R13: permanently archive qualified source evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr13-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr13-readback"
+          (cd "$RUNNER_TEMP/rr13-readback/$p"; sha256sum -c SHA256SUMS; cd files; sha256sum -c SHA256SUMS)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

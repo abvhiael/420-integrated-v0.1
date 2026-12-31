@@ -12,6 +12,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 
 	reefer "github.com/420integrated/420-integrated/reefer-review"
@@ -140,11 +141,12 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		bundle.Reconciler.VerifyRights = svc.VerifyPublicationRights
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
-			return err
+			return errors.Join(err, svc.ReconcileNotifications(ctx))
 		}})
 		r.publicationPath = store.Path()
 		mux := http.NewServeMux()
 		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
+		mux.Handle(reefernotice.SourcePath, reefer.NotificationAuthorityHandler(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.NotificationSourceTokenEnv)))
 		mux.Handle("/", api.Handler())
 		r.handler = h.wrap(mux, c.mode)
 	default:

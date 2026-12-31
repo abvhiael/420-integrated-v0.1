@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 )
 
@@ -23,21 +24,22 @@ type providerConfig struct {
 }
 
 type integratedConfig struct {
-	ChainID              uint64         `json:"chain_id"`
-	Network              string         `json:"network"`
-	PublicationDB        string         `json:"publication_db"`
-	StorageTopology      string         `json:"storage_topology,omitempty"`
-	StorageKeyEnv        string         `json:"storage_key_env"`
-	OutboxDB             string         `json:"outbox_db"`
-	ArticleURL           string         `json:"article_url"`
-	MailSender           string         `json:"mail_sender"`
-	Identity             providerConfig `json:"identity"`
-	Rights               providerConfig `json:"rights"`
-	Storage              providerConfig `json:"storage"`
-	SearchSourceTokenEnv string         `json:"search_source_token_env"`
-	Search               providerConfig `json:"search"`
-	Notifications        providerConfig `json:"notifications"`
-	Mail                 providerConfig `json:"mail"`
+	ChainID                    uint64         `json:"chain_id"`
+	Network                    string         `json:"network"`
+	PublicationDB              string         `json:"publication_db"`
+	StorageTopology            string         `json:"storage_topology,omitempty"`
+	StorageKeyEnv              string         `json:"storage_key_env"`
+	OutboxDB                   string         `json:"outbox_db"`
+	ArticleURL                 string         `json:"article_url"`
+	MailSender                 string         `json:"mail_sender"`
+	Identity                   providerConfig `json:"identity"`
+	Rights                     providerConfig `json:"rights"`
+	Storage                    providerConfig `json:"storage"`
+	SearchSourceTokenEnv       string         `json:"search_source_token_env"`
+	Search                     providerConfig `json:"search"`
+	NotificationSourceTokenEnv string         `json:"notification_source_token_env"`
+	Notifications              providerConfig `json:"notifications"`
+	Mail                       providerConfig `json:"mail"`
 }
 
 type runtimeConfig struct {
@@ -163,6 +165,10 @@ func (c runtimeConfig) validateIntegrated() error {
 	sourceToken := os.Getenv(i.SearchSourceTokenEnv)
 	if !reeferprojection.ValidToken(sourceToken) || credentials[sourceToken] {
 		return errors.New("distinct Search source credential required")
+	}
+	n := os.Getenv(i.NotificationSourceTokenEnv)
+	if !reefernotice.ValidSecret(n) || n == sourceToken || credentials[n] {
+		return errors.New("distinct Notifications source credential required")
 	}
 	return nil
 }

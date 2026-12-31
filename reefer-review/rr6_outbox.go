@@ -442,6 +442,22 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 			if op.Kind != IntegrationSearchDelete {
 				if r.VerifyRights != nil {
 					if err := r.VerifyRights(ctx, current); err != nil {
+						if op.Kind == IntegrationNotifications && errors.Is(err, ErrRightsInvalidated) {
+							if store, ok := r.Store.(*DurableStore); ok {
+								if e := store.CompleteNotification(ctx, op.PublicationID, op.Revision); e != nil {
+									report.Failed++
+									errs = append(errs, e)
+									continue
+								}
+							}
+							if e := r.Outbox.Complete(ctx, op.ID); e != nil {
+								report.Failed++
+								errs = append(errs, e)
+							} else {
+								report.Completed++
+							}
+							continue
+						}
 						report.Failed++
 						_ = r.Outbox.MarkFailed(ctx, op.ID, err)
 						errs = append(errs, err)
@@ -469,6 +485,15 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 			_ = r.Outbox.MarkFailed(ctx, op.ID, deliverErr)
 			errs = append(errs, fmt.Errorf("%s: %w", op.ID, deliverErr))
 			continue
+		}
+		if op.Kind == IntegrationNotifications {
+			if store, ok := r.Store.(*DurableStore); ok {
+				if e := store.CompleteNotification(ctx, op.PublicationID, op.Revision); e != nil {
+					report.Failed++
+					errs = append(errs, e)
+					continue
+				}
+			}
 		}
 		if err := r.Outbox.Complete(ctx, op.ID); err != nil {
 			report.Failed++

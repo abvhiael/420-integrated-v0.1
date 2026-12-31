@@ -12,6 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 	"time"
 
@@ -68,6 +69,9 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			}
 			if name == "search" {
 				protocol = reeferprojection.Protocol
+			}
+			if name == "notifications" {
+				protocol = reefernotice.Protocol
 			}
 			if name == "storage" {
 				protocol = reefer.CanonicalStorageProtocol
@@ -149,7 +153,7 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 				w.WriteHeader(http.StatusBadRequest)
 				return
 			}
-			_ = json.NewEncoder(w).Encode(reefer.NotificationPublishReceipt{DeliveryID: "notice", Accepted: true, AcceptedAt: time.Now().UTC()})
+			_ = json.NewEncoder(w).Encode(reefernotice.NewReceipt(in, true, time.Now()))
 		case "mail/recipients":
 			_ = json.NewEncoder(w).Encode([]string{"reader.420"})
 		case "mail/send":
@@ -184,6 +188,8 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	c.integrated.SearchSourceTokenEnv = "RR07_TEST_SOURCE_TOKEN"
 	t.Setenv(c.integrated.SearchSourceTokenEnv, strings.Repeat("s", 48))
 	c.integrated.Notifications = bind("notifications", "publish")
+	c.integrated.NotificationSourceTokenEnv = "RR08_SOURCE_TOKEN"
+	t.Setenv(c.integrated.NotificationSourceTokenEnv, strings.Repeat("n", 48))
 	c.integrated.Mail = bind("mail", "recipients", "send")
 	return c, client, &identityDown
 }

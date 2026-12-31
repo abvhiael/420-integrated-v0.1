@@ -124,6 +124,15 @@ func (s *DurableStore) commitChange(ctx context.Context, before, after Publicati
 			d.Moderation[before.ID] = append(events, *event)
 		}
 		d.Publications[before.ID] = after
+		if after.Status != StatusPublished || after.Visibility != VisibilityPublic || after.Revision != before.Revision {
+			delete(d.NotificationPending, after.ID)
+		}
+		if before.Status == StatusDraft && after.Status == StatusPublished && after.Visibility == VisibilityPublic && after.RightsProvenance != nil && ValidateRevisionRights(RightsRequestFromEvidence(*after.RightsProvenance), *after.RightsProvenance) == nil {
+			if d.NotificationPending == nil {
+				d.NotificationPending = map[string]int{}
+			}
+			d.NotificationPending[after.ID] = after.Revision
+		}
 		return nil
 	})
 }

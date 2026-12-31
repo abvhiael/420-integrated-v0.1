@@ -343,8 +343,14 @@ func (s Service) publishProjections(ctx context.Context, p Publication) []string
 			warnings = append(warnings, "search:"+err.Error())
 		}
 	}
-	if err := s.Notifications.Published(ctx, p); err != nil {
-		warnings = append(warnings, "notifications:"+err.Error())
+	if p.Visibility == VisibilityPublic {
+		if err := s.Notifications.Published(ctx, p); err != nil {
+			warnings = append(warnings, "notifications:"+err.Error())
+		} else if store, ok := s.Store.(*DurableStore); ok {
+			if err := store.CompleteNotification(ctx, p.ID, p.Revision); err != nil {
+				warnings = append(warnings, "notifications:"+err.Error())
+			}
+		}
 	}
 	if err := s.Mail.Published(ctx, p); err != nil {
 		warnings = append(warnings, "mail:"+err.Error())

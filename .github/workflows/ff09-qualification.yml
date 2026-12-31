@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9e656177ea0b8c5b6aae0bbc8a44b89e29028851
+          ref: ca0d5fdf0854fffcbad724cd4472e6b7fca77859
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -37,7 +37,7 @@ jobs:
       - name: Exact-source qualification manifest
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "9e656177ea0b8c5b6aae0bbc8a44b89e29028851"
+          test "$(git rev-parse HEAD)" = "ca0d5fdf0854fffcbad724cd4472e6b7fca77859"
           echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff09-web" >> "$GITHUB_ENV"
           mkdir -p qualification/ff09/evidence
           git rev-parse HEAD > qualification/ff09/evidence/SOURCE
@@ -67,6 +67,12 @@ jobs:
           unzip -q "$RUNNER_TEMP/ff09-label.zip" SOURCE browser.txt corrective-files.txt -d "$d/label-diagnostic"
           test "$(cat "$d/label-diagnostic/SOURCE")" = "3ddafd211a897372d82645cd73de9c5845d01005"
           printf '%s\n' bong-goggles/web/core/forty-fives-online.js bong-goggles/web/test/ff09-browser.mjs > "$d/corrective-files.txt"
+          mkdir -p "$d/appearance-diagnostic"
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18305991999/zip > "$RUNNER_TEMP/ff09-appearance.zip"
+          echo 'e079730486abdd688c50ed359df4e0efa7ee53d063bfacad600fcfa7e6debd61  '"$RUNNER_TEMP/ff09-appearance.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/ff09-appearance.zip"
+          unzip -q "$RUNNER_TEMP/ff09-appearance.zip" SOURCE browser.txt corrective-files.txt -d "$d/appearance-diagnostic"
+          test "$(cat "$d/appearance-diagnostic/SOURCE")" = "9e656177ea0b8c5b6aae0bbc8a44b89e29028851"
           node --check bong-goggles/web/core/forty-fives-online.js
           node --check bong-goggles/web/test/ff09-browser.mjs
       - name: Stage restricted candidate and install Chromium

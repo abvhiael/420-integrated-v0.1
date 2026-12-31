@@ -1,7 +1,7 @@
 {
-  "source": "9e656177ea0b8c5b6aae0bbc8a44b89e29028851",
-  "scope": "Only browser qualification; previous passing server and protocol evidence retained; preserve both browser failure diagnostics",
-  "priorRun": 52904018173,
-  "priorArtifact": 18303834285,
-  "correction": "Retain appearance panel open state across rerenders, explicitly check visibility in browser"
+  "source": "ca0d5fdf0854fffcbad724cd4472e6b7fca77859",
+  "scope": "Browser-only; retain original passing evidence and three browser diagnostics",
+  "priorRun": 52906265426,
+  "priorArtifact": 18305991999,
+  "correction": "Coherent room and lobby revision; explicit current revision consent; persistent action error and browser diagnostics"
 }

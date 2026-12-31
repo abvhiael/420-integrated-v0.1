@@ -426,7 +426,7 @@ func validateDurableStoreData(d *durableStoreData) error {
 			return errors.New("orphan moderation history")
 		}
 		for i, e := range rows {
-			if e.PublicationID != pid || e.ID != fmt.Sprintf("mod_%s_%06d", pid, i+1) || e.Actor == "" || !validModerationTransition(e) {
+			if e.PublicationID != pid || e.ID != fmt.Sprintf("mod_%s_%06d", pid, i+1) || e.Actor == "" || e.Revision<0 || e.Revision>p.Revision || !validModerationTransition(e) {
 				return fmt.Errorf("invalid moderation %q[%d]", pid, i)
 			}
 			if i > 0 && rows[i-1].ToStatus != e.FromStatus {

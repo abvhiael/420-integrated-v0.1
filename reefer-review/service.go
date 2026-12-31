@@ -500,7 +500,7 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 	now := s.now()
 	p.UpdatedAt = now
 	event := ModerationEvent{
-		PublicationID: p.ID, Actor: actor, Action: action, Reason: strings.TrimSpace(reason),
+		PublicationID: p.ID, Revision:p.Revision, Actor: actor, Action: action, Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: p.Status, CreatedAt: now,
 	}
 	if store, durable := s.Store.(*DurableStore); durable {
@@ -552,7 +552,7 @@ func (s Service) Tombstone(ctx context.Context, actor, id, reason string) (Publi
 	p.Status = StatusTombstoned
 	p.UpdatedAt = s.now()
 	event := ModerationEvent{
-		PublicationID: p.ID, Actor: actor, Action: "TOMBSTONE", Reason: strings.TrimSpace(reason),
+		PublicationID: p.ID, Revision:p.Revision, Actor: actor, Action: "TOMBSTONE", Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: StatusTombstoned, CreatedAt: p.UpdatedAt,
 	}
 	if store, durable := s.Store.(*DurableStore); durable {

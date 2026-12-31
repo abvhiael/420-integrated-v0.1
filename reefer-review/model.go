@@ -63,6 +63,7 @@ type PublicationRevision struct {
 }
 
 type ModerationEvent struct {
+ Revision int `json:"revision,omitempty"`
 	ID            string    `json:"id"`
 	PublicationID string    `json:"publication_id"`
 	Actor         string    `json:"actor"`

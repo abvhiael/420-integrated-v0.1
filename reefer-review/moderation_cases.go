@@ -21,7 +21,7 @@ func validateModerationCases(d *durableStoreData)error{
   if !ok||id!=c.ID||c.Submitter==""||strings.ContainsRune(c.Submitter,0)||c.Revision<1||c.Revision>p.Revision||!caseReason(c.Reason)||c.CreatedAt.IsZero()||id!=caseID(c.Kind,c.PublicationID,c.Submitter,c.Revision,c.TargetEventID){return fmt.Errorf("invalid moderation case %q",id)}
   switch c.Kind{
   case "REPORT":if c.TargetEventID!=""{return ErrInvalidInput}
-  case "APPEAL":e,ok:=moderationEvent(*d,c.PublicationID,c.TargetEventID);if !ok||e.Action!="HIDE"||c.Submitter!=p.Author||c.CreatedAt.Before(e.CreatedAt){return ErrInvalidInput}
+  case "APPEAL":e,ok:=moderationEvent(*d,c.PublicationID,c.TargetEventID);if !ok||e.Action!="HIDE"||(e.Revision!=0&&e.Revision!=c.Revision)||c.Submitter!=p.Author||c.CreatedAt.Before(e.CreatedAt){return ErrInvalidInput}
   default:return ErrInvalidInput
   }
   switch c.Status{
@@ -71,7 +71,7 @@ func(s Service) ListModerationCases(ctx context.Context,actor,pid string,offset,
  store,ok:=s.Store.(*DurableStore);if !ok{return nil,0,ErrIntegrationConfiguration}
  rows:=[]ModerationCase{}
  err=store.view(ctx,func(d durableStoreData)error{
-  if pid!=""{if _,ok:=d.Publications[pid];!ok{return ErrNotFound}}
+  if pid!=""{p,ok:=d.Publications[pid];if !ok{return ErrNotFound};own:=false;for _,c:=range d.Cases{if c.PublicationID==pid&&c.Submitter==actor{own=true;break}};if !own{read,e:=s.Auth.CanRead(ctx,actor,p);if e!=nil{return e};moderate,e:=s.Auth.CanModerate(ctx,actor,p);if e!=nil{return e};if !read&&!moderate&&p.Author!=actor{return ErrNotFound}}}
   if pid==""{allowed,e:=s.Auth.CanModerate(ctx,actor,Publication{});if e!=nil{return e};if !allowed{return ErrUnauthorized}}
   for _,c:=range d.Cases{
    if pid!=""&&c.PublicationID!=pid{continue}
@@ -102,7 +102,7 @@ func(s Service) ResolveModerationCase(ctx context.Context,actor,id string,req Re
   if err:=s.verifyPublishedRights(ctx,p);err!=nil{return ModerationCase{},err}
   if _,err:=s.getBody(ctx,p);err!=nil{return ModerationCase{},err}
   after:=p;after.Status=StatusPublished;after.UpdatedAt=now
-  event:=ModerationEvent{PublicationID:p.ID,Actor:actor,Action:"RESTORE",Reason:req.Reason,FromStatus:StatusHidden,ToStatus:StatusPublished,CreatedAt:now}
+  event:=ModerationEvent{PublicationID:p.ID,Revision:p.Revision,Actor:actor,Action:"RESTORE",Reason:req.Reason,FromStatus:StatusHidden,ToStatus:StatusPublished,CreatedAt:now}
   err=store.commitChange(ctx,p,after,nil,&event,func(d *durableStoreData)error{
    if !reflect.DeepEqual(d.Cases[id],c){return ErrConflict}
    rows:=d.Moderation[p.ID];if len(rows)<2||rows[len(rows)-2].ID!=c.TargetEventID{return ErrConflict}

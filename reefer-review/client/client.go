@@ -30,6 +30,10 @@ type Client struct {
 
 type Publication map[string]any
 
+// HTTPError exposes a stable status for conflict and permission handling.
+type HTTPError struct {Status int; Body string}
+func(e *HTTPError)Error()string{return fmt.Sprintf("reefer review http %d: %s",e.Status,e.Body)}
+
 type authMode uint8
 
 const (
@@ -105,7 +109,7 @@ func (c Client) do(ctx context.Context, method, path string, mode authMode, in a
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		b, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
-		return fmt.Errorf("reefer review http %d: %s", resp.StatusCode, string(b))
+		return &HTTPError{Status:resp.StatusCode,Body:string(b)}
 	}
 	return json.NewDecoder(io.LimitReader(resp.Body, 2<<20)).Decode(out)
 }

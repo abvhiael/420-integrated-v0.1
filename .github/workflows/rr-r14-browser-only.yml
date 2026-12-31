@@ -1,167 +1,85 @@
-name: RR-R14 isolated integrated cross-engine browser qualification
+name: RR-R14 permanent evidence archive only
 on:
   push:
     branches: [qualification/rr-r14-browser-only]
     paths: ['.github/workflows/rr-r14-browser-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  prepare:
-    outputs:
-      qualified_sha: ${{ steps.bind.outputs.sha }}
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 41159f101461d6f3972a833c633d5d0faf60373c
-      CANDIDATE_BRANCH: reefer-review-rr-r14-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: 41159f101461d6f3972a833c633d5d0faf60373c
+      FINAL_TREE: 4a489f6de6b9f33edade493095c31be7bb1a3a1e
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 1
-          sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            docs/reefer-review
-            deployments/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind and format exact affected source
-        id: bind
+      - name: Verify original cross-engine evidence
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr14"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(cmd/reefer-review/browser_ux_integration_test.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add "${files[@]}"
-            git commit -m 'RR-R14: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr14/source.txt"
-          go version >> "$RUNNER_TEMP/rr14/source.txt"
+          e="$RUNNER_TEMP/rr14-archive"
+          mkdir -p "$e"
+          run=53041840630
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/run.json"
+          while read -r engine job artifact digest; do
+            d="$e/$engine"
+            mkdir -p "$d/files"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$d/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/original.zip"
+            printf '%s  %s\n' "$digest" "$d/original.zip" | sha256sum -c -
+            unzip -q "$d/original.zip" -d "$d/files"
+            (cd "$d/files"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          chromium 164243042684 18361711434 9478d8a80039ffc20c87ff31854aafa167f452385b06e1e560bc1df77372d450
+          firefox 164243042783 18361875725 a12fe9be0e9e6da00c65fc24add11609942ab75a8a0a1f4715ed445fe4e5a6da
+          webkit 164243042737 18361656549 949ec76f31b3519ec95bd768f48ed2f6300774c85fcb44805edb084114b1fd23
+          EOF
           python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr14-archive'
+          r=json.loads((e/'run.json').read_text())
+          assert r['id']==53041840630 and r['conclusion']=='success'
+          engines={}
+          for engine,job,artifact in [('chromium',164243042684,18361711434),('firefox',164243042783,18361875725),('webkit',164243042737,18361656549)]:
+              d=e/engine
+              j,a=[json.loads((d/(n+'.json')).read_text()) for n in ('job','artifact')]
+              assert j['id']==job and j['run_id']==r['id'] and j['conclusion']=='success'
+              assert a['id']==artifact and a['workflow_run']['id']==r['id']
+              f=d/'files'
+              assert (f/'source.txt').read_text().splitlines()[:2]==[os.environ['FINAL_SHA'],os.environ['FINAL_TREE']]
+              log=(f/'browser.log').read_text()
+              assert '--- PASS: TestRRR14BrowserUX' in log and '--- FAIL:' not in log
+              assert 'PASS RR14 '+engine+' integrated browser journeys' in log
+              assert log.count('PASS accessibility ')==6
+              assert any(s['name']=='Actual integrated browser journeys and accessibility' and s['conclusion']=='success' for s in j['steps'])
+              engines[engine]=dict(job_id=job,artifact_id=artifact,accessibility_checks=6,conclusion='success')
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R14',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],run_id=r['id'],archive_run_id=int(os.environ['GITHUB_RUN_ID']),engines=engines,live_integrated_deployment=False),indent=2)+'\n')
           PY
-          git sparse-checkout list >> "$RUNNER_TEMP/rr14/source.txt"
-  qualify:
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, firefox, webkit]
-    permissions:
-      contents: read
-    env:
-      RR14_ENGINE: ${{ matrix.engine }}
-      EXPECTED_SHA: ${{ needs.prepare.outputs.qualified_sha }}
-    steps:
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.prepare.outputs.qualified_sha }}
+          ref: qualification-evidence
           fetch-depth: 1
           sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            docs/reefer-review
-            deployments/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind exact source and Go dependencies
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
+        shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          mkdir -p "$RUNNER_TEMP/rr14"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr14/source.txt"
-          python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
-          PY
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install only assigned browser engine
-        run: |
-          npm install --no-save --package-lock=false @playwright/test@1.56.1 @axe-core/playwright@4.11.0
-          npx playwright install --with-deps "$RR14_ENGINE"
-      - name: Actual integrated browser journeys and accessibility
-        run: |
-          set -eo pipefail
-          node --check reefer-review/web/app.js
-          node --check reefer-review/web/rr14.browser.cjs
-          RR14_BROWSER_EVIDENCE="$RUNNER_TEMP/rr14" go test -count=1 -v ./cmd/reefer-review -run '^TestRRR14BrowserUX$' 2>&1 | tee "$RUNNER_TEMP/rr14/browser.log"
-          grep -q "PASS RR14 $RR14_ENGINE integrated browser journeys" "$RUNNER_TEMP/rr14/browser.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr14"
-          cd "$RUNNER_TEMP/rr14"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r14-${{ matrix.engine }}
-          path: ${{ runner.temp }}/rr14
-          if-no-files-found: error
+          p="qualification/$FINAL_SHA/rr-r14"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr14-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R14: permanently archive qualified cross-engine evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr14-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr14-readback"
+          (cd "$RUNNER_TEMP/rr14-readback/$p"; sha256sum -c SHA256SUMS; for engine in chromium firefox webkit; do (cd "$engine/files"; sha256sum -c SHA256SUMS); done)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

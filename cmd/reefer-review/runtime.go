@@ -161,7 +161,14 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		mem := reefer.NewMemory()
 		svc := reefer.Service{Identity: reefer.AllowIdentity{}, Auth: reefer.DevAuthorizer{}, Rights: reefer.DevRights{}, Blobs: reefer.MemoryBlob{M: mem}, Store: mem, Search: reefer.NoopSearch{}, Notifications: reefer.NoopNotifications{}, Mail: reefer.NoopMail{}}
 		// Preserve development's existing fail-closed readiness and auth.
-		r.handler = (reefer.HTTP{Service: svc, News: news}).Handler()
+		legacy := (reefer.HTTP{Service: svc, News: news}).Handler()
+		r.handler = http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+			if req.URL.Path == "/livez" {
+				h.wrap(legacy, c.mode).ServeHTTP(w, req)
+				return
+			}
+			legacy.ServeHTTP(w, req)
+		})
 	case "integrated", "testnet":
 		if client == nil {
 			client = providerHTTPClient()
@@ -182,10 +189,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			critical := spec.name == "identity" || spec.name == "rights" || spec.name == "storage"
 			h.set(spec.name, critical, true)
 			r.workers = append(r.workers, worker{spec.name, critical, c.interval, func(ctx context.Context) error {
-				info, err := p.health(ctx)
-				if err == nil && p.spec.name == "storage" && info.Storage != storageProfile {
-					err = reefer.ErrStorageSecurity
-				}
+				_, err := p.health(ctx)
 				return err
 			}})
 		}

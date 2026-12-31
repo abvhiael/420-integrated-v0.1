@@ -55,7 +55,7 @@ func loadRuntimeConfig() (runtimeConfig, error) {
 		newsSources: envDefault("REEFER_REVIEW_NEWS_SOURCES", "config/reefer-review-news-sources.json"),
 		checkpoint:  envDefault("REEFER_REVIEW_FEED_CHECKPOINT", ".reefer-review/feed-operations.json"),
 		newsAdmin:   strings.TrimSpace(os.Getenv("REEFER_REVIEW_NEWS_ADMIN_KEY")),
-		poll:        strings.EqualFold(os.Getenv("REEFER_REVIEW_FEED_MODE"), "poll") && strings.EqualFold(os.Getenv("REEFER_REVIEW_EMBEDDED_POLLING"), "true"),
+		poll:        strings.EqualFold(strings.TrimSpace(os.Getenv("REEFER_REVIEW_FEED_MODE")), "poll") && strings.EqualFold(strings.TrimSpace(os.Getenv("REEFER_REVIEW_EMBEDDED_POLLING")), "true"),
 		interval:    30 * time.Second,
 	}
 	mode := c.mode
@@ -99,7 +99,7 @@ func httpsURL(raw string, originOnly bool) bool {
 
 func (c runtimeConfig) validateIntegrated() error {
 	i := c.integrated
-	if i.ChainID == 0 || strings.TrimSpace(i.Network) == "" || i.Network != strings.TrimSpace(i.Network) ||
+	if (c.mode == "testnet" && i.Network != "testnet") || i.ChainID == 0 || strings.TrimSpace(i.Network) == "" || i.Network != strings.TrimSpace(i.Network) ||
 		!httpsURL(i.ArticleURL, false) || strings.TrimSpace(i.MailSender) == "" {
 		return errors.New("chain, network, HTTPS article URL and Mail sender required")
 	}

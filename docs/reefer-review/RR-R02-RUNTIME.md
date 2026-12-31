@@ -1,0 +1,22 @@
+# RR-R02 — Integrated executable runtime (implementation candidate)
+
+Modes: development (existing non-live development adapters, protected routes fail closed), news-only (independent RSS, optional separately scoped source-admin key), integrated and testnet (all-or-nothing configured HTTPS provider bindings). Staging and production remain refused pending later acceptance. No default external endpoint or secret is supplied.
+
+Set REEFER_REVIEW_DEPLOYMENT_MODE=integrated or testnet, REEFER_REVIEW_RUNTIME_CONFIG to a private JSON file, REEFER_REVIEW_LISTEN_ADDR, REEFER_REVIEW_NEWS_DB, REEFER_REVIEW_NEWS_SOURCES, REEFER_REVIEW_FEED_CHECKPOINT to explicit distinct absolute state paths. For embedded polling set REEFER_REVIEW_FEED_MODE=poll and REEFER_REVIEW_EMBEDDED_POLLING=true; do not start another writer against the same news store. Single-instance topology only until RR-R04/R11 qualification. Do not set REEFER_REVIEW_NEWS_ADMIN_KEY in integrated mode; moderation uses the verified session capability.
+
+JSON keys: chain_id (nonzero number), network (testnet mode requires testnet), publication_db, outbox_db, article_url (HTTPS), mail_sender, identity, rights, storage, search, notifications, mail. Each provider has url (HTTPS root origin), token_env (name of distinct service bearer secret, minimum 32 characters), paths (map of explicit origin-relative operation paths). No browser credentials or secret material in checked-in configuration. Configure paths only to reviewed, approved upstream adapters implementing the contract below; these are consumer-side adapter bindings, not claims of existing native provider routes.
+
+| Provider | Expected service ID | Operations and input/output |
+|---|---|---|
+| Identity | 420/service/identity/v1 | GET health; POST verify with token and audience -> SessionClaims |
+| Rights | 420/service/rights/v1 | GET health; POST assert RightsAssertionRequest -> RightsProvenance |
+| Storage | 420/service/resource-protocol/v1 | GET health; POST put {owner,digest,body} -> ObjectRef; POST get {owner,object} -> {body} |
+| Search | 420/service/search/v1 | GET health; POST upsert Result; POST delete {id}; GET list -> []Result |
+| Notifications | 420/service/notifications/v1 | GET health; POST publish NotificationPublishRequest -> NotificationPublishReceipt |
+| Mail | 420/service/mail/v1 | GET health; POST recipients {publication_id,revision} -> []string; POST send SendRequest -> Message |
+
+Health JSON must include service_id, chain_id, network, ready and (Storage only) storage_security using the existing BlobSecurityProfile fields. Successful startup requires all six identity/health checks and qualified Storage profile. TLS verification, no redirects, finite timeouts and bounded JSON response decoding apply. This handshake is not independent provider attestation; later milestones must connect and qualify actual canonical services and Registry-backed resolution. Service credentials must be scoped server-side to ReeferReview. The Identity gateway must verify bearer credentials, not issue new claims merely because the caller is ReeferReview. The fixture transports in tests are local test doubles, not provider implementation or live evidence.
+
+The executable constructs NewEcosystemIntegrationBundle, NewDurablePublishingService and NewIdentityBoundHTTP. Supervisor retries RSS polling, provider checks and outbox reconciliation; signals stop intake, cancel workers and drain HTTP with bounded shutdown. /livez reports process liveness, /readyz and /healthz distinguish critical unavailability (503) from optional degradation (200). Existing development readiness remains fail closed. No user secrets returned in health. Replay checks current publication metadata before queued effects; stronger concurrency/order and withdrawal guarantees remain RR-R10. News-only does not mount editorial or chain routes. Provider-side consent, storage authority, registry and full local end-to-end release acceptance remain explicitly RR-R03–R12, not qualified by startup probes.
+
+Affected tests: go test -race ./cmd/reefer-review/... ./reefer-review/...; go vet ./cmd/reefer-review/... ./reefer-review/...; go build ./cmd/reefer-review; python3 scripts/verify-reefer-review-audit.py. Runtime fixture verifies actual HTTP composition, authenticated durable draft/reopen, missing provider rejection, independent news-only routing, readiness and supervision. No claim of completed tests until exact-head results are observed. No paid resources or public testnet deployment required or authorized here.

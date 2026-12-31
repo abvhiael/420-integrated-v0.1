@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
@@ -27,6 +28,7 @@ type provider struct {
 	client  *http.Client
 	chainID uint64
 	network string
+	ready atomic.Bool
 }
 
 type providerHealth struct {
@@ -51,6 +53,9 @@ func providerHTTPClient() *http.Client {
 }
 
 func (p *provider) call(ctx context.Context, method, operation string, in, out any) error {
+	if operation != "health" && !p.ready.Load() {
+		return errors.New("provider not ready")
+	}
 	path := p.spec.config.Paths[operation]
 	if path == "" {
 		return errors.New("provider operation not configured")
@@ -92,12 +97,20 @@ func (p *provider) call(ctx context.Context, method, operation string, in, out a
 
 func (p *provider) health(ctx context.Context) (providerHealth, error) {
 	var h providerHealth
+	p.ready.Store(false)
 	if err := p.call(ctx, http.MethodGet, "health", nil, &h); err != nil {
 		return h, err
 	}
 	if !h.Ready || h.ServiceID != p.spec.service || h.ChainID != p.chainID || h.Network != p.network {
 		return h, fmt.Errorf("%s identity or readiness mismatch", p.spec.name)
 	}
+	if p.spec.name == "storage" {
+		s := h.Storage
+		if !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
+			return h, reefer.ErrStorageSecurity
+		}
+	}
+	p.ready.Store(true)
 	return h, nil
 }
 
@@ -125,7 +138,12 @@ type privateStorage struct {
 	profile  reefer.BlobSecurityProfile
 }
 
-func (s privateStorage) SecurityProfile() reefer.BlobSecurityProfile { return s.profile }
+func (s privateStorage) SecurityProfile() reefer.BlobSecurityProfile {
+	if !s.provider.ready.Load() {
+		return reefer.BlobSecurityProfile{}
+	}
+	return s.profile
+}
 
 func (s privateStorage) PutPrivate(ctx context.Context, owner, digest string, body []byte) (storage420.ObjectRef, error) {
 	var out storage420.ObjectRef

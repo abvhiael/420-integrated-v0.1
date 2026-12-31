@@ -52,3 +52,22 @@ CREATE TABLE IF NOT EXISTS bg_account_social.ff_results(
  result jsonb NOT NULL, completed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  FOREIGN KEY(match_id,revision) REFERENCES bg_account_social.ff_events(match_id,revision)
 );
+
+-- Maintain the original per-room seat bounds despite widening the shared
+-- physical seat index for Forty-Fives. All other games retain 0..3.
+CREATE OR REPLACE FUNCTION bg_account_social.ff_guard_classic_seat() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE n integer; game text;
+BEGIN
+ SELECT seat_count,game_id INTO n,game FROM bg_account_social.classic_rooms WHERE id=NEW.room_id;
+ IF NOT FOUND OR NEW.seat_index>=n OR (game<>'45s' AND (NEW.seat_index>3 OR NEW.team>3)) THEN
+  RAISE EXCEPTION 'classic seat outside room bounds' USING ERRCODE='23514';
+ END IF;
+ IF game='45s' AND NEW.team<>CASE WHEN n>=4 AND n%2=0 THEN NEW.seat_index%2 ELSE NEW.seat_index END THEN
+  RAISE EXCEPTION 'invalid Forty-Fives partnership' USING ERRCODE='23514';
+ END IF;
+ RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS ff_classic_seat_bounds ON bg_account_social.classic_room_seats;
+CREATE TRIGGER ff_classic_seat_bounds BEFORE INSERT OR UPDATE OF room_id,seat_index,team ON bg_account_social.classic_room_seats
+FOR EACH ROW EXECUTE FUNCTION bg_account_social.ff_guard_classic_seat();

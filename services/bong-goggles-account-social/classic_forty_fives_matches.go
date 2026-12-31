@@ -135,7 +135,7 @@ func ffProject(m *ffMatch,viewer string,accepted int64)FFView{
  counts:=make([]int,len(s.Hands));for i,h:=range s.Hands{counts[i]=len(h)}
  // Explicit allowlist: never serialize authority record, seed, stock, dead cards,
  // hidden hands, private rob discard, or the raw event/command history.
- hand:=[]string{};legal:=[]ff.Action{};if own{hand=slices.Clone(s.Hands[seat]);if s.Active!=nil&&*s.Active==seat&&p.Status=="active"{for _,a:=range ff.LegalActions(s){if a.Type=="play"||a.Type=="rob"||a.Type=="decline"{legal=append(legal,a)}}}}
+ hand:=[]string{};legal:=[]ff.Action{};if own{hand=slices.Clone(s.Hands[seat]);if s.Active!=nil&&*s.Active==seat&&p.Status=="active"&&p.Presence[seat].DisconnectUntil==0{for _,a:=range ff.LegalActions(s){if a.Type=="play"||a.Type=="rob"||a.Type=="decline"{legal=append(legal,a)}}}}
  roster:=slices.Clone(m.Seats);presence:=make([]map[string]any,len(roster));for i:=range roster{if p.Presence[i].Substituted{roster[i].Subject="";roster[i].Difficulty="medium"};presence[i]=map[string]any{"seat":i,"connected":!ffIsBot(m,i)&&p.Presence[i].DisconnectUntil==0,"substituted":p.Presence[i].Substituted}}
  // The public turned card is already revealed by the deal; no rob discard.
  state:=map[string]any{"profile":s.Profile,"phase":s.Phase,"engineRevision":s.Revision,"active":s.Active,"dealer":s.Dealer,"handNo":s.HandNo,"trump":s.Trump,"turned":s.Turned,"hand":hand,"handCounts":counts,"current":s.Current,"tricks":s.Tricks,"scores":s.Scores,"winners":s.Winners,"teams":s.Teams,"ledger":s.Ledger,"legalActions":legal,"deadlineMs":p.Deadline,"presence":presence}
@@ -176,7 +176,7 @@ func ffSchedule(m *ffMatch,now int64,reset bool){
 func ffApply(m *ffMatch,a ff.Action,now int64)error{
  if len(m.Private.Replay.Steps)>=ffMaxActions{return ErrUnavailable}
  next,e:=ff.RecordAuthority(&m.Private.Replay,m.Engine,a);if e!=nil{return ErrConflict};m.Engine=next
- if next.Phase=="complete"{m.Private.Status="complete"}
+ if next.Phase=="complete"{m.Private.Status="complete"}else if len(m.Private.Replay.Steps)>=ffMaxActions{m.Private.Status="abandoned"}
  ffSchedule(m,now,true);return nil
 }
 func ffWorkTime(p ffPrivate)any{if p.WorkAt==0{return nil};return time.UnixMilli(p.WorkAt)}
@@ -247,7 +247,7 @@ func(s *FortyFivesMatches)Act(ctx context.Context,viewer,id string,x FFRequest)(
   pr.LastSeen=now
   if e=ffApply(m,a,now);e!=nil{return v,e};record=p.Replay.Steps[len(p.Replay.Steps)-1]
  }
- if x.Type=="abandon"&&m.Engine.Active!=nil&&*m.Engine.Active==seat{p.Deadline=0}
+ if x.Type=="abandon"{if m.Engine.Active!=nil&&*m.Engine.Active==seat{p.Deadline=0};if ffAllHumansGone(m){p.Status="abandoned"}}
  ffSchedule(m,now,false)
  if e=ffPersist(ctx,tx,m,x.Type,record);e!=nil{return v,e}
  if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.ff_requests(match_id,subject,request_id,fingerprint,revision) VALUES($1,$2,$3,$4,$5)",id,viewer,x.RequestID,fingerprint,p.Revision);e!=nil{return v,e}
@@ -270,12 +270,15 @@ func ffBotAction(m *ffMatch)(ff.Action,error){
  for _,a:=range legal{if order(a.Card)>order(chosen.Card){chosen=a}}
  return chosen,nil
 }
-func(s *FortyFivesMatches)work(ctx context.Context,id string)error{
+func ffAllHumansGone(m *ffMatch)bool{for i:=range m.Seats{if !ffIsBot(m,i){return false}};return true}
+func(s *FortyFivesMatches)work(ctx context.Context,id string)error{return s.workWithClock(ctx,id,ffNow)}
+// Internal clock seam for isolated database qualification; production always uses PostgreSQL time.
+func(s *FortyFivesMatches)workWithClock(ctx context.Context,id string,clock func(context.Context,*sql.Tx)(int64,error))error{
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();m,e:=ffReadMatch(ctx,tx,id);if e!=nil{return e}
- p:=&m.Private;if p.Status!="active"{return nil};now,e:=ffNow(ctx,tx);if e!=nil{return e};if p.WorkAt==0||p.WorkAt>now{return nil}
+ p:=&m.Private;if p.Status!="active"{return nil};now,e:=clock(ctx,tx);if e!=nil{return e};if p.WorkAt==0||p.WorkAt>now{return nil}
  expired:=[]int{};for i,pr:=range p.Presence{if !ffIsBot(m,i)&&(pr.DisconnectUntil>0&&pr.DisconnectUntil<=now||pr.DisconnectUntil==0&&pr.LastSeen+ffDisconnectGrace.Milliseconds()<=now){expired=append(expired,i)}}
  if m.Engine.Active!=nil&&p.Deadline>0&&p.Deadline<=now&&!ffIsBot(m,*m.Engine.Active)&&!slices.Contains(expired,*m.Engine.Active){expired=append(expired,*m.Engine.Active)}
- if len(expired)>0{for _,i:=range expired{p.Presence[i].Substituted=true;p.Presence[i].DisconnectUntil=0};if m.Engine.Active!=nil&&ffIsBot(m,*m.Engine.Active){p.Deadline=0};ffSchedule(m,now,false);if e=ffPersist(ctx,tx,m,"substitution",map[string]any{"seats":expired,"at":now});e!=nil{return e};return tx.Commit()}
+ if len(expired)>0{for _,i:=range expired{p.Presence[i].Substituted=true;p.Presence[i].DisconnectUntil=0};if ffAllHumansGone(m){p.Status="abandoned"};if m.Engine.Active!=nil&&ffIsBot(m,*m.Engine.Active){p.Deadline=0};ffSchedule(m,now,false);if e=ffPersist(ctx,tx,m,"substitution",map[string]any{"seats":expired,"at":now});e!=nil{return e};return tx.Commit()}
  if m.Engine.Active==nil{return ErrUnavailable}
  if len(p.Replay.Steps)>=ffMaxActions{p.Status="abandoned";ffSchedule(m,now,true);if e=ffPersist(ctx,tx,m,"action-limit",map[string]any{"at":now});e!=nil{return e};return tx.Commit()}
  if !ffIsBot(m,*m.Engine.Active)&&m.Engine.Phase!="setup"&&m.Engine.Phase!="deal"&&m.Engine.Phase!="hand-settlement"{return fmt.Errorf("unexpected due Forty-Fives turn")}

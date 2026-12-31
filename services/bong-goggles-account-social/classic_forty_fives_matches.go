@@ -11,7 +11,7 @@ import (
  "slices"
  "sort"
  "time"
- ff "bonggoggles/forty-fives/rules"
+ ff "github.com/420integrated/420-integrated/packages/forty-fives/rulesgo"
 )
 
 const ffGame="45s"
@@ -45,6 +45,7 @@ type ffPrivate struct{
  Config FFConfig `json:"config"`
  Replay ff.AuthorityRecord `json:"replay"`
  Presence []ffPresence `json:"presence"`
+ RosterDigest []byte `json:"rosterDigest"`
  Deadline int64 `json:"deadline"`
  WorkAt int64 `json:"workAt"`
 }
@@ -156,9 +157,8 @@ func ffReadMatch(ctx context.Context,tx *sql.Tx,id string)(*ffMatch,error){
  p:=&m.Private
  if json.Unmarshal(raw,p)!=nil||p.Version!=1||p.ID!=id||p.Room!=room||p.Revision!=rev||p.Status!=status||!bytes.Equal(ffDigest(*p),m.Digest)||len(p.Replay.Steps)>ffMaxActions||p.WorkAt!=0&&(!work.Valid||work.Time.UnixMilli()!=p.WorkAt)||p.WorkAt==0&&work.Valid{return nil,ErrUnavailable}
  m.Seats,e=ffReadSeats(ctx,tx,id,false);if e!=nil{return nil,e};n:=p.Replay.Config.Seats
- if !ffSeatsOK(m.Seats,n)||len(p.Presence)!=n||!ffValidConfig(p.Config,n)||!bytes.Equal(ffJSON(ffRules(p.Config,n).Options),ffJSON(p.Replay.Config.Options))||p.Config.Preset!=p.Replay.Config.Preset{return nil,ErrUnavailable}
- var tip []byte
- if e=tx.QueryRowContext(ctx,"SELECT after_digest FROM bg_account_social.ff_events WHERE match_id=$1 AND revision=$2",id,rev).Scan(&tip);e!=nil||!bytes.Equal(tip,m.Digest){return nil,ErrUnavailable}
+ if !ffSeatsOK(m.Seats,n)||!bytes.Equal(p.RosterDigest,ffDigest(m.Seats))||len(p.Presence)!=n||!ffValidConfig(p.Config,n)||!bytes.Equal(ffJSON(ffRules(p.Config,n).Options),ffJSON(p.Replay.Config.Options))||p.Config.Preset!=p.Replay.Config.Preset{return nil,ErrUnavailable}
+ if e=ffVerifyJournal(ctx,tx,m);e!=nil{return nil,e}
  m.Engine,e=ff.ReplayAuthority(p.Replay);if e!=nil{return nil,ErrUnavailable}
  if (p.Status=="complete")!=(m.Engine.Phase=="complete")||p.Status!="active"&&p.WorkAt!=0{return nil,ErrUnavailable}
  return m,nil
@@ -205,7 +205,7 @@ func(s *FortyFivesMatches)Start(ctx context.Context,viewer,id string,expected in
  if e=ffPeerCheck(ctx,tx,seats,"",true);e!=nil{return v,e}
  now,e:=ffNow(ctx,tx);if e!=nil{return v,e};matchID,e:=newID();if e!=nil{return v,e}
  rec,engine,e:=ff.NewAuthority(ffRules(lobby.Config,r.SeatCount));if e!=nil{return v,ErrUnavailable}
- m:=&ffMatch{Private:ffPrivate{Version:1,ID:matchID,Room:id,Revision:1,Status:"active",Config:lobby.Config,Replay:rec,Presence:make([]ffPresence,len(seats))},Seats:seats,Engine:engine,Visibility:r.Visibility}
+ m:=&ffMatch{Private:ffPrivate{Version:1,ID:matchID,Room:id,Revision:1,Status:"active",Config:lobby.Config,Replay:rec,Presence:make([]ffPresence,len(seats)),RosterDigest:ffDigest(seats)},Seats:seats,Engine:engine,Visibility:r.Visibility}
  for i:=range seats{m.Private.Presence[i].LastSeen=now}
  if e=ffApply(m,ff.LegalActions(engine)[0],now);e!=nil{return v,e}
  p:=m.Private;m.Digest=ffDigest(p)
@@ -286,4 +286,29 @@ func(s *FortyFivesMatches)Sweep(ctx context.Context)error{
  rows,e:=s.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.ff_matches WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 16");if e!=nil{return e}
  ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return e}
  var combined error;for _,id:=range ids{if e=ctx.Err();e!=nil{return e};if e=s.work(ctx,id);e!=nil{combined=errors.Join(combined,e)}};return combined
+}
+
+func ffVerifyJournal(ctx context.Context,tx *sql.Tx,m *ffMatch)error{
+ p:=m.Private
+ rows,e:=tx.QueryContext(ctx,"SELECT revision,kind,record,before_digest,after_digest FROM bg_account_social.ff_events WHERE match_id=$1 ORDER BY revision",p.ID)
+ if e!=nil{return e};defer rows.Close()
+ var prev []byte;var count int64;steps:=0
+ for rows.Next(){if e=ctx.Err();e!=nil{return e};var rev int64;var kind string;var raw,before,after []byte
+  if e=rows.Scan(&rev,&kind,&raw,&before,&after);e!=nil{return e};count++
+  if rev!=count||!bytes.Equal(before,prev)||len(after)!=32{return ErrUnavailable}
+  switch kind{
+  case "started","server-action","play","rob","decline":
+   if steps>=len(p.Replay.Steps)||rev==1&&kind!="started"||rev>1&&kind=="started"{return ErrUnavailable}
+   var step ff.AuthorityStep;if json.Unmarshal(raw,&step)!=nil||!bytes.Equal(ffJSON(step),ffJSON(p.Replay.Steps[steps])){return ErrUnavailable};steps++
+  case "heartbeat","reconnect","disconnect","abandon","substitution","action-limit":
+   if rev==1{return ErrUnavailable};var record map[string]any;if json.Unmarshal(raw,&record)!=nil||record==nil{return ErrUnavailable}
+  default:return ErrUnavailable
+  };prev=slices.Clone(after)
+ }
+ if e=rows.Err();e!=nil{return e};if count!=p.Revision||steps!=len(p.Replay.Steps)||!bytes.Equal(prev,m.Digest){return ErrUnavailable};return nil
+}
+func(s *FortyFivesMatches)ByRoom(ctx context.Context,viewer,room string)(FFView,error){
+ if !uuid.MatchString(viewer)||!uuid.MatchString(room){return FFView{},ErrInvalid}
+ var id string;e:=s.Store.DB.QueryRowContext(ctx,"SELECT id FROM bg_account_social.ff_matches WHERE room_id=$1",room).Scan(&id)
+ if errors.Is(e,sql.ErrNoRows){return FFView{},ErrNotFound};if e!=nil{return FFView{},e};return s.Get(ctx,viewer,id)
 }

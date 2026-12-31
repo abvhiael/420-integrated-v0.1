@@ -53,6 +53,7 @@ func(h *Handler)fortyFivesHTTP(ctx context.Context,w http.ResponseWriter,r *http
  }
  p:=strings.Split(strings.TrimPrefix(r.URL.Path,base+"/"),"/")
  if len(p)==3&&p[0]=="rooms"&&uuid.MatchString(p[1]){
+  if p[2]=="match"&&r.Method=="GET"{v,e:=s.ByRoom(ctx,viewer,p[1]);respond(map[string]any{"match":v},e,200);return}
   if p[2]=="ready"&&r.Method=="GET"{v,e:=s.Lobby(ctx,viewer,p[1]);respond(v,e,200);return}
   if p[2]=="ready"&&r.Method=="POST"{var x struct{ExpectedRevision int64 `json:"expectedRevision"`;Ready *bool `json:"ready"`};if strictJSON(r,&x)!=nil||x.ExpectedRevision<1||x.Ready==nil{deny(w,400);return};v,e:=s.Ready(ctx,viewer,p[1],x.ExpectedRevision,*x.Ready);respond(v,e,200);return}
   if p[2]=="config"&&r.Method=="POST"{var x struct{ExpectedRevision int64 `json:"expectedRevision"`;Config json.RawMessage `json:"config"`};if strictJSON(r,&x)!=nil||x.ExpectedRevision<1{deny(w,400);return};c,ok:=ffWireConfig(x.Config);if !ok{deny(w,400);return};v,e:=s.Configure(ctx,viewer,p[1],x.ExpectedRevision,c);respond(v,e,200);return}

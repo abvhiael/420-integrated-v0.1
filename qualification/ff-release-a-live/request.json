@@ -1,8 +1,7 @@
 {
-  "scope": "live catalogue delivery reconciliation and browser only; preserve previous diagnostics, retain exact package, no rebuild or redeploy",
+  "scope": "reconcile superseding canonical deployment; restore exact candidate only if affected delivery mismatches, then verify live files and browser; preserve existing config and main",
   "merge": "70d38feea3e21128069843a83824b60566acc9bf",
-  "publicationRun": 52873910772,
-  "previousBrowserRun": 52874391319,
-  "previousBrowserArtifact": 18291712939,
-  "deployment": "01c9d3b7-aaf6-4251-99cb-ca3224e969f0"
+  "previousRun": 52874826796,
+  "observedReplacement": "0e630c6f-bbf8-4ad7-a6e4-a07321ad145d",
+  "candidateArtifact": 18291135280
 }

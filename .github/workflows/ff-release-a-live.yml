@@ -1,4 +1,4 @@
-name: FF-A final catalogue delivery and live browser verification
+name: FF-A canonical delivery reconciliation and final live acceptance
 on:
   push:
     branches: ['qualification/ff-release-a-live-only']
@@ -41,23 +41,8 @@ jobs:
           cmp "$d/publication/published-files.json" qualification/ff-release-a/evidence/published-files.json
           jq -e '.assets==453 and .verified==478 and .failed==0' "$d/publication/live-assets.json"
           jq -e '.commit=="70d38feea3e21128069843a83824b60566acc9bf" and .deployment=="01c9d3b7-aaf6-4251-99cb-ca3224e969f0"' "$d/publication/pages-after.json"
-      - name: Confirm exact canonical deployment remains live
-        working-directory: bong-goggles/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          node --input-type=module - <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFile} from 'node:fs/promises';
-          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
-          const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();
-          assert.ok(r.ok&&j.success);const c=j.result.canonical_deployment;
-          assert.equal(c.id,'01c9d3b7-aaf6-4251-99cb-ca3224e969f0');assert.equal(c.deployment_trigger.metadata.commit_hash,'70d38feea3e21128069843a83824b60566acc9bf');assert.equal(c.latest_stage.status,'success');
-          const cfg=await fetch('https://bonggoggles.420integrated.org/runtime-config.json',{cache:'no-store'});assert.equal(cfg.status,200);
-          assert.deepEqual(await cfg.json(),JSON.parse(await readFile('../../qualification/ff-release-a/live/publication/previous-runtime.json','utf8')));
-          JS
-      - name: Verify current catalogue delivery, including ordinary cache behavior
+      - name: Reconcile current canonical production and qualified source
+        id: canonical
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -65,34 +50,65 @@ jobs:
         run: |
           set -euo pipefail
           node --input-type=module - <<'JS'
-          import {readFile,writeFile} from 'node:fs/promises';
-          import {createHash} from 'node:crypto';
           import assert from 'node:assert/strict';
+          import {readFile,writeFile,appendFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
           import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
-          const dir='../../qualification/ff-release-a/live',origin='https://bonggoggles.420integrated.org',immutable='https://01c9d3b7.bonggoggles.pages.dev';
-          const sums=Object.fromEntries((await readFile(dir+'/publication/package.sha256','utf8')).trim().split('\n').map(l=>[l.slice(66).replace(/^\.\//,''),l.slice(0,64)]));
-          const paths=['app.js','core/classics.js','core/games-ui.js','core/classics-ui.js','core/forty-fives-release.js'];
-          const probe=async(base,path,refresh=false)=>{
-            const r=await fetch(base+'/'+path,{...(refresh?{cache:'no-store',headers:{'Cache-Control':'no-cache'}}:{}),signal:AbortSignal.timeout(30000)});
-            const b=Buffer.from(await r.arrayBuffer());return {path,base,refresh,status:r.status,sha256:createHash('sha256').update(b).digest('hex'),expected:sums[path],cache:r.headers.get('cf-cache-status'),age:r.headers.get('age')};
-          };
-          const ok=r=>r.status===200&&r.sha256===r.expected;
-          const before=await Promise.all(paths.flatMap(p=>[probe(origin,p),probe(immutable,p,true)]));
-          assert.ok(before.filter(x=>x.base===immutable).every(ok),'immutable deployment mismatch');
-          const bad=before.filter(x=>x.base===origin&&!ok(x));let purge=null;
-          if(bad.length){
-            const {token}=cloudflareCredentials();
-            const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
-            const q=await fetch('https://api.cloudflare.com/client/v4/zones?name=420integrated.org',{headers,signal:AbortSignal.timeout(30000)}),zones=await q.json();
-            if(q.ok&&zones.success&&zones.result.length===1){
-              const urls=[...new Set([...bad.map(x=>origin+'/'+x.path),origin+'/games',origin+'/games/45s'])];
-              const r=await fetch('https://api.cloudflare.com/client/v4/zones/'+zones.result[0].id+'/purge_cache',{method:'POST',headers,body:JSON.stringify({files:urls}),signal:AbortSignal.timeout(30000)}),body=await r.json();purge={urls,status:r.status,success:r.ok&&body.success};
-            }else purge={success:false,status:q.status,reason:'zone cache permissions unavailable'};
-          }
-          let after=[];for(let i=0;i<4;i++){after=await Promise.all(paths.map(p=>probe(origin,p)));if(after.every(ok))break;await new Promise(r=>setTimeout(r,3000));}
-          await writeFile(dir+'/catalogue-delivery.json',JSON.stringify({before,purge,after},null,2));
-          assert.ok(after.every(ok),'ordinary catalogue module delivery does not match qualified package');
+          const d='../../qualification/ff-release-a/live',origin='https://bonggoggles.420integrated.org',merge='70d38feea3e21128069843a83824b60566acc9bf',{token,account}=cloudflareCredentials();
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();
+          assert.ok(r.ok&&j.success);const c=j.result.canonical_deployment,commit=c.deployment_trigger.metadata.commit_hash;assert.equal(c.latest_stage.status,'success');assert.match(commit,/^[a-f0-9]{40}$/);assert.equal(j.result.production_branch,'main');
+          const previous=JSON.parse(await readFile(d+'/publication/pages-before.json','utf8'));assert.deepEqual(j.result.domains,previous.domains);
+          const cfg=await fetch(origin+'/runtime-config.json',{cache:'no-store'});assert.equal(cfg.status,200);assert.deepEqual(await cfg.json(),JSON.parse(await readFile(d+'/publication/previous-runtime.json','utf8')));
+          const gh=async p=>{const r=await fetch('https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+p,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(30000)});assert.ok(r.ok);return r.json();};
+          const relation=await gh('/compare/'+commit+'...'+merge);assert.ok(['ahead','identical'].includes(relation.status)&&relation.behind_by===0,'current production source not an ancestor of release');
+          const head=await gh('/branches/main');assert.equal(head.commit.sha,merge,'main changed; do not overwrite newer work');
+          const manifest=JSON.parse(await readFile(d+'/publication/published-files.json','utf8'));
+          const paths=['core/forty-fives-release.js','core/classics.js','core/games-ui.js','games/45s/play/index.html'];
+          const probe=async(base,p)=>{const expect=manifest.files.find(x=>x.path===p);assert.ok(expect);const res=await fetch(base+'/'+p,{cache:'no-store',signal:AbortSignal.timeout(30000)});const b=Buffer.from(await res.arrayBuffer());return {base,path:p,status:res.status,sha256:createHash('sha256').update(b).digest('hex'),expected:expect.sha256};};
+          const probes=await Promise.all(paths.flatMap(p=>[probe(c.url,p),probe(origin,p)]));
+          const matches=probes.every(p=>p.status===200&&p.sha256===p.expected);
+          await writeFile(d+'/replacement-reconciliation.json',JSON.stringify({deployment:c.id,commit,url:c.url,relation:relation.status,configurationIdentical:true,domainsIdentical:true,probes,matches},null,2));
+          await appendFile(process.env.GITHUB_OUTPUT,'restore='+!matches+'\ncanonical='+c.id+'\n');
           JS
+      - name: Restore exact qualified candidate only if current delivery differs
+        if: steps.canonical.outputs.restore == 'true'
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          d="$PWD/../../qualification/ff-release-a/live"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291135280/zip" > "$RUNNER_TEMP/qualified.zip"
+          echo '7c1d414d39eeb9b541e87351aacb41b57feba9de4b9df2b15b4972ce18e55851  '"$RUNNER_TEMP/qualified.zip" | sha256sum -c -
+          mkdir -p dist
+          unzip -q "$RUNNER_TEMP/qualified.zip" -d dist
+          (cd dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/restored-package.sha256"
+          cmp "$d/restored-package.sha256" "$d/publication/package.sha256"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "70d38feea3e21128069843a83824b60566acc9bf"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();assert.ok(r.ok&&j.success);assert.equal(j.result.canonical_deployment.id,'${{ steps.canonical.outputs.canonical }}');
+          JS
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash=70d38feea3e21128069843a83824b60566acc9bf --commit-message="FF-A restore qualified single-player delivery" | tee "$d/restore-deployment.txt"
+      - name: Verify current canonical and all affected live files
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FF_A_ORIGIN: https://bonggoggles.420integrated.org
+        run: |
+          set -euo pipefail
+          export FF_A_EVIDENCE="$PWD/../../qualification/ff-release-a/live"
+          cp "$FF_A_EVIDENCE/publication/published-files.json" "$FF_A_EVIDENCE/"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';const {token,account}=cloudflareCredentials(),url='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',headers={Authorization:'Bearer '+token},d=process.env.FF_A_EVIDENCE;
+          const prior=JSON.parse(await readFile(d+'/replacement-reconciliation.json','utf8'));
+          let c,project;
+          for(let i=0;i<8;i++){const r=await fetch(url,{headers,signal:AbortSignal.timeout(30000)}),j=await r.json();assert.ok(r.ok&&j.success);project=j.result;c=project.canonical_deployment;if(c.latest_stage.status==='success'&&('${{ steps.canonical.outputs.restore }}'==='false'?c.id===prior.deployment:c.id!==prior.deployment&&c.deployment_trigger.metadata.commit_hash==='70d38feea3e21128069843a83824b60566acc9bf'))break;if(i===7)throw Error('canonical delivery not confirmed');await new Promise(r=>setTimeout(r,3000));}
+          await writeFile(d+'/pages-after.json',JSON.stringify({project:project.name,production:true,deployment:c.id,commit:c.deployment_trigger.metadata.commit_hash,url:c.url,domains:project.domains,restored:'${{ steps.canonical.outputs.restore }}'==='true'},null,2));
+          const cfg=await fetch(process.env.FF_A_ORIGIN+'/runtime-config.json',{cache:'no-store'});assert.equal(cfg.status,200);assert.deepEqual(await cfg.json(),JSON.parse(await readFile(d+'/publication/previous-runtime.json','utf8')));
+          JS
+          node scripts/qualify-ff-release-a.mjs | tee "$FF_A_EVIDENCE/live-assets.txt"
       - name: Correct browser harness only and prove telemetry independence
         working-directory: bong-goggles/web
         env:
@@ -127,6 +143,15 @@ jobs:
           npm install --prefix "$FF_A_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
           "$FF_A_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
           node scripts/qualify-ff-release-a-browser.mjs | tee "$FF_A_EVIDENCE/live-browser.txt"
+      - name: Confirm no canonical replacement during live browser acceptance
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();assert.ok(r.ok&&j.success);const p=JSON.parse(await readFile('../../qualification/ff-release-a/live/pages-after.json','utf8'));assert.equal(j.result.canonical_deployment.id,p.deployment);
+          JS
       - name: Seal complete live evidence
         run: |
           set -euo pipefail

@@ -1,5 +1,0 @@
-{
-  "source": "513101a6d7376a625240a89f3540aa31bdd3210b",
-  "scope": "Production activation gates, one actual Pages-shaped production-local build, dormant online packaging and rollback, production-shaped Forty-Fives catalogue/local gameplay. Preserve FF-10 engine, browser multiplayer and PostgreSQL evidence. No production mutation; Neon quota prevents live backend and multiplayer qualification.",
-  "correction": "Workflow syntax: runner temporary directory resolved inside step rather than unavailable job-level runner context; zero jobs executed in invalid initial workflow #53039477062."
-}

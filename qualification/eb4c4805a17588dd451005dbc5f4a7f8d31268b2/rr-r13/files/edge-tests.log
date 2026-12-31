@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: explicit route and method matrix, isolated news preview, no asset fallback
+ok 1 - explicit route and method matrix, isolated news preview, no asset fallback
+  ---
+  duration_ms: 36.09158
+  type: 'test'
+  ...
+# Subtest: fails closed on origin, configuration, size, encoding and upstream responses
+ok 2 - fails closed on origin, configuration, size, encoding and upstream responses
+  ---
+  duration_ms: 3.090722
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.36801

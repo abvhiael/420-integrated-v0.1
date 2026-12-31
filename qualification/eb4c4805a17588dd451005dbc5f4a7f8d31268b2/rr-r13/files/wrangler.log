@@ -1,0 +1,41 @@
+4.177.0
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+✨ Read 23 files from the assets directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/reefer-review/web
+Total Upload: 8.86 KiB / gzip: 2.89 KiB
+Your Worker has access to the following bindings:
+Binding                                                                   Resource                  
+env.ASSETS                                                                Assets                    
+env.REEFER_ROUTING_MODE ("news-preview")                                  Environment Variable      
+env.REEFER_NEWS_ORIGIN ("https://reeferreview-rss-preview.onre...")       Environment Variable      
+
+--dry-run: exiting now.
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+✨ Read 23 files from the assets directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/reefer-review/web
+Total Upload: 8.86 KiB / gzip: 2.89 KiB
+Your Worker has access to the following bindings:
+Binding                                                                   Resource                  
+env.ASSETS                                                                Assets                    
+env.REEFER_ROUTING_MODE ("news-preview")                                  Environment Variable      
+env.REEFER_NEWS_ORIGIN ("https://reeferreview-rss-preview.onre...")       Environment Variable      
+
+--dry-run: exiting now.
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+✨ Read 23 files from the assets directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/reefer-review/web
+Total Upload: 8.86 KiB / gzip: 2.89 KiB
+Your Worker has access to the following bindings:
+Binding                                      Resource                  
+env.ASSETS                                   Assets                    
+env.REEFER_ROUTING_MODE ("integrated")       Environment Variable      
+env.REEFER_API_ORIGIN ("")                   Environment Variable      
+env.REEFER_PUBLIC_ORIGIN ("")                Environment Variable      
+
+--dry-run: exiting now.
+PASS all three Wrangler configurations dry-run; no publication

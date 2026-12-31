@@ -1,0 +1,14 @@
+{
+  "milestone": "RR-R13",
+  "qualified_source_sha": "eb4c4805a17588dd451005dbc5f4a7f8d31268b2",
+  "qualified_tree": "088f26d9f52ebefd9c69f88f2adcf8cd5908fa1f",
+  "run_id": 53038461510,
+  "job_id": 164231763499,
+  "artifact_id": 18360735151,
+  "archive_run_id": 53038817034,
+  "go_pass_entries": 11,
+  "worker_test_groups": 2,
+  "wrangler_version": "4.177.0",
+  "live_integrated_deployment": false,
+  "scope": "exact Worker code against actual local TLS integrated backend, hosted configuration, executable preview startup and Wrangler dry-run"
+}

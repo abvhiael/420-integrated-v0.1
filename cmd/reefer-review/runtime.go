@@ -7,6 +7,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"time"
 
@@ -72,12 +73,20 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		i := c.integrated
 		providers := map[string]*provider{}
 		var storageProfile reefer.BlobSecurityProfile
+		articleURL, err := url.Parse(i.ArticleURL)
+		if err != nil {
+			return r, err
+		}
+		origin := articleURL.Scheme + "://" + articleURL.Host
 		for _, spec := range providerSpecs(i) {
 			p := newProvider(spec, i, client)
 			providers[spec.name] = p
 			info, err := p.health(ctx)
 			if err != nil {
 				return r, fmt.Errorf("startup: %s provider unavailable or identity mismatch", spec.name)
+			}
+			if spec.name == "identity" && info.Origin != origin {
+				return r, errors.New("Wallet gateway origin does not match publication origin")
 			}
 			if spec.name == "storage" {
 				storageProfile = info.Storage
@@ -110,6 +119,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			return r, err
 		}
 		api.NewsFeedCheckpointPath = c.checkpoint
+		api.WalletSession = walletSessionProxy(providers["identity"], origin)
 		h.set("outbox", false, false)
 		bundle.Reconciler.Store = svc.Store
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {

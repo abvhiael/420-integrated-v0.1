@@ -150,3 +150,22 @@ func TestRR4SecureCompositionFailsClosedWithoutVerifier(t *testing.T) {
 		t.Fatalf("want session verifier requirement, got %v", err)
 	}
 }
+
+func TestRRR03PublicationScopedAudienceGrant(t *testing.T) {
+	claims := rr4Claims("reader.420")
+	claims.PublicationGrants = map[string]map[Visibility]bool{"pub_allowed": {VisibilityCommunityOnly: true}}
+	ctx := withSessionClaims(context.Background(), claims)
+	p := Publication{ID: "pub_allowed", Author: "writer.420", Status: StatusPublished, Visibility: VisibilityCommunityOnly}
+	if allowed, _ := (SessionAuthorizer{}).CanRead(ctx, claims.Subject, p); !allowed {
+		t.Fatal("explicit publication grant denied")
+	}
+	p.ID = "pub_other"
+	if allowed, _ := (SessionAuthorizer{}).CanRead(ctx, claims.Subject, p); allowed {
+		t.Fatal("publication grant leaked to unrelated publication")
+	}
+	p.ID = "pub_allowed"
+	p.Visibility = VisibilityOrganizationMembers
+	if allowed, _ := (SessionAuthorizer{}).CanRead(ctx, claims.Subject, p); allowed {
+		t.Fatal("publication grant leaked across visibility")
+	}
+}

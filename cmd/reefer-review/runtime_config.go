@@ -145,7 +145,7 @@ type providerSpec struct {
 
 func providerSpecs(c integratedConfig) []providerSpec {
 	return []providerSpec{
-		{"identity", "420/service/identity/v1", c.Identity, []string{"health", "verify"}},
+		{"identity", "420/service/identity/v1", c.Identity, []string{"health", "verify", "begin", "complete", "logout"}},
 		{"rights", "420/service/rights/v1", c.Rights, []string{"health", "assert"}},
 		{"storage", "420/service/resource-protocol/v1", c.Storage, []string{"health", "put", "get"}},
 		{"search", "420/service/search/v1", c.Search, []string{"health", "upsert", "delete", "list"}},

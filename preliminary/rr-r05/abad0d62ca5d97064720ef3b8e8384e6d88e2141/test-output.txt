@@ -1,0 +1,10 @@
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/verified
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/unavailable
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/corrupt
+--- PASS: TestRRR05StorageWriteRequiresVerifiedReadback (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/verified (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/unavailable (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/corrupt (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review	0.006s

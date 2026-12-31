@@ -1,0 +1,18 @@
+{
+  "schema": "rr-r05-preliminary-evidence-v1",
+  "status": "PRELIMINARY_ISOLATED_HARNESS_ONLY_NOT_EXACT_HEAD_QUALIFICATION",
+  "pr": 1944,
+  "repository_candidate": "abad0d62ca5d97064720ef3b8e8384e6d88e2141",
+  "implementation_commit": "1b7f8b838a9f8ce1edb1570d3153fbdf06f5813d",
+  "go": "go1.23.2 linux/amd64",
+  "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test ./reefer-review -run TestRRR05StorageWriteRequiresVerifiedReadback -v -count=1",
+  "scope": "Copied adapter logic and canonical ObjectRef field layout with minimal BlobStore interface in isolated local module; not a repository checkout. Regression test blob identical to candidate.",
+  "test_git_blob": "5869dcd7436a27da7a7cc065979dd12eade9c652",
+  "test_sha256": "3b9e78202a441eae4ff390cfd243154bc9c2af8863a7bd0edae4330896da639b",
+  "result": {
+    "passed_cases": 3,
+    "failed_cases": 0
+  },
+  "formal_qualification": false,
+  "log_sha256": "f60659ee56c93ab9ff7559fd2720421be49738e18d92d857a187f629786e9c2d"
+}

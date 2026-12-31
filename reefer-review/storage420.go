@@ -1,6 +1,7 @@
 package reeferreview
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/base64"
@@ -76,6 +77,18 @@ func (a Storage420BlobAdapter) PutForOwner(ctx context.Context, owner, digest st
 	}
 	if err := validateStorageObject(object, body); err != nil {
 		return "", err
+	}
+	// A valid-looking receipt does not prove the provider persisted the body.
+	// Verify the exact returned reference under the same owner before committing metadata.
+	persisted, err := a.Provider.GetPrivate(ctx, strings.TrimSpace(owner), object)
+	if err != nil {
+		return "", err
+	}
+	if err := validateStorageObject(object, persisted); err != nil {
+		return "", err
+	}
+	if !bytes.Equal(persisted, body) {
+		return "", ErrStorageIntegrity
 	}
 	raw, err := json.Marshal(object)
 	if err != nil {

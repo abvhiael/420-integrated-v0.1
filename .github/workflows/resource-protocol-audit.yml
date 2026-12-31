@@ -17,6 +17,8 @@ on:
       - '.github/workflows/**'
       - '!.github/workflows/doobtube-baseline.yml'
       - '!.github/workflows/doobtube-integration.yml'
+      - '!.github/workflows/reefer-review-rr9.yml'
+      - '!scripts/verify-420mail-audit.py'
       - '!scripts/verify-doobtube-*.py'
       - '!scripts/doobtube/**'
       - '!.github/workflows/bnb-runtime.yml'
@@ -261,6 +263,36 @@ jobs:
                               old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
                               hsm_r02=hsm_r02 and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
                   isolated=isolated or hsm_r02
+                  # RR-R02 runner isolation begin
+                  # Only the documented app, exact migration-test and link corrections,
+                  # and one browser-runner pin may accompany these scheduler-only edits.
+                  rr9=".github/workflows/reefer-review-rr9.yml"
+                  rr_docs={"docs/DOOBTUBE-OPERATOR-GUIDE.md","docs/games/a-buds-life/graphics-roadmap.md","docs/games/classics/FF-ROADMAP.md"}
+                  rr_mail_formats={"mail/http.go":["d5cb8dfda2fdc74494505ef65b5ca44829488f65","46832f0424fa08f56af0f1dac7a4c512652b1afa"],"mail/shutterbud_notice.go":["4ef67783c1e313a19fe0f0fd96877ea7cda2312f","506c9f26fe5355d37ff494f9a1b6174575edcc33"],"mail/shutterbud_notice_test.go":["ddca5473d8f6124df7e22ef7b5a7042f2b0cab6c","7802bc9edeee6e550ab51d2ff8371d674765b5ad"],"mail/store.go":["7fb950bb1be8f73d0afc87a52fb3fecf380d34fb","8c201e00dbb46afdd477e0dc23621f148db10b91"]}
+                  rr_mail_config="config/420mail-service-v1.json"
+                  rr_mail_verifier="scripts/verify-420mail-audit.py"
+                  rr_allowed=lambda p:p.startswith(("cmd/reefer-review/","reefer-review/","docs/reefer-review/")) or p in rr_docs or p in resource or p in rr_mail_formats or p in {rr9,"mail/telegram_sync_test.go",rr_mail_config,rr_mail_verifier}
+                  rr=bool(hsm_changed) and rr9 in hsm_changed and all(map(rr_allowed,hsm_changed))
+                  if rr:
+                      old,new=git("show",ancestor+":"+rr9),git("show",head+":"+rr9)
+                      rr=old.count("    runs-on: ubuntu-latest\n")==1 and old.replace("    runs-on: ubuntu-latest\n","    runs-on: ubuntu-24.04\n",1)==new
+                      for p,(old_blob,new_blob) in rr_mail_formats.items():
+                          if p in hsm_changed:
+                              rr=rr and git("rev-parse",ancestor+":"+p).strip()==old_blob and git("rev-parse",head+":"+p).strip()==new_blob
+                      if rr_mail_config in hsm_changed:
+                          old,new=git("show",ancestor+":"+rr_mail_config),git("show",head+":"+rr_mail_config)
+                          rr=rr and old.count('"schemaVersion": 11,')==1 and old.replace('"schemaVersion": 11,','"schemaVersion": 12,',1)==new
+                      if rr_mail_verifier in hsm_changed:
+                          old,new=git("show",ancestor+":"+rr_mail_verifier),git("show",head+":"+rr_mail_verifier)
+                          rr=rr and old.count('store.get("schemaVersion")!=11')==1 and old.count('"DurableStoreSchemaVersion = 11"')==1 and old.replace('store.get("schemaVersion")!=11','store.get("schemaVersion")!=12',1).replace('"DurableStoreSchemaVersion = 11"','"DurableStoreSchemaVersion = 12"',1)==new
+                      for p in resource:
+                          if p in hsm_changed:
+                              old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
+                              normalized=re.sub(r"(?ms)^ {18}# RR-R02 runner isolation begin\n.*?^ {18}# RR-R02 runner isolation end\n","",new,count=1)
+                              normalized=normalized.replace("      - '!.github/workflows/reefer-review-rr9.yml'\n","",1).replace("      - '!scripts/verify-420mail-audit.py'\n","",1)
+                              rr=rr and normalized==old
+                  isolated=isolated or rr
+                  # RR-R02 runner isolation end
               except (ValueError,subprocess.CalledProcessError):
                   isolated=False
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:

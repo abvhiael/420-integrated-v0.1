@@ -5,12 +5,12 @@ Canadian Classics, game ID 45s. Free, ad-free, wallet-free single-player first; 
 | Milestone | Scope | Status |
 |---|---|---|
 | FF-01 | Canonical rules, presets and deterministic fixtures | Closed — [integration receipt](45s/v1/integration-receipt.json) |
-| FF-02 | Artwork reconciliation, complete 52 faces, avatars, frames, four backs and four table options, UI registry | Closed — [integration receipt](../../../qualification/ff02/integration-receipt.json) |
-| FF-03 | Deterministic deck, seating, game state, tricks, score, replay and invariants | Closed — [integration receipt](../../../qualification/ff03/integration-receipt.json) |
-| FF-04 | Effective suits, rank, robbing, reneging, legal actions and scoring scenarios | Closed — [integration receipt](../../../qualification/ff04/integration-receipt.json) |
-| FF-05 | Three bot difficulties, public-information-only inference | Closed — [integration receipt](../../../qualification/ff05/integration-receipt.json) |
-| FF-06 | Single-player setup, avatar/frame/back/table choice, gameplay, rules, 500 ms bot pace, 1000 ms trick retention, return navigation | Closed — [integration receipt](../../../qualification/ff06/integration-receipt.json) |
-| FF-07 | Save/recover, JSON parity, Go runtime, single-player qualification | Closed — [integration receipt](../../../qualification/ff07/integration-receipt.json) |
+| FF-02 | Artwork reconciliation, complete 52 faces, avatars, frames, four backs and four table options, UI registry | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff02/integration-receipt.json) |
+| FF-03 | Deterministic deck, seating, game state, tricks, score, replay and invariants | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff03/integration-receipt.json) |
+| FF-04 | Effective suits, rank, robbing, reneging, legal actions and scoring scenarios | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff04/integration-receipt.json) |
+| FF-05 | Three bot difficulties, public-information-only inference | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff05/integration-receipt.json) |
+| FF-06 | Single-player setup, avatar/frame/back/table choice, gameplay, rules, 500 ms bot pace, 1000 ms trick retention, return navigation | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff06/integration-receipt.json) |
+| FF-07 | Save/recover, JSON parity, Go runtime, single-player qualification | Closed — [integration receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff07/integration-receipt.json) |
 | FF-08 | Authoritative multiplayer, rooms, hidden state, transactional persistence, reconnect | Open |
 | FF-09 | Multiplayer UI, invitations, social, stats and achievements | Open |
 | FF-10 | Responsive, accessibility, affected regression and endurance | Open |
@@ -32,4 +32,4 @@ FF-07 closure: [PR #1936](https://github.com/abvhiael/420-integrated-v0.1/pull/1
 
 ### Release Checkpoint A — wallet-free single-player
 
-**Eligible for separate production release qualification.** FF-01 through FF-07 are formally closed; the restricted candidate includes artwork, rules, bots, playable tabletop, persistent local saves and cross-runtime parity. The separate single-player release requires applicable responsive/publication/live checks, but does not depend on FF-08 multiplayer infrastructure or database provisioning. The catalogue and public activation remain locked until that release is qualified and authorized. Multiplayer stays unavailable pending its own gates. See [checkpoint record](../../../qualification/ff07/release-checkpoint-a.json).
+**Eligible for separate production release qualification.** FF-01 through FF-07 are formally closed; the restricted candidate includes artwork, rules, bots, playable tabletop, persistent local saves and cross-runtime parity. The separate single-player release requires applicable responsive/publication/live checks, but does not depend on FF-08 multiplayer infrastructure or database provisioning. The catalogue and public activation remain locked until that release is qualified and authorized. Multiplayer stays unavailable pending its own gates. See [checkpoint record](https://github.com/abvhiael/420-integrated-v0.1/blob/7da97929400990487129d3ec5b7fbbb4fb738f82/qualification/ff07/release-checkpoint-a.json).

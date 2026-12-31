@@ -48,6 +48,10 @@ function clearSession() {
   $("#session-disconnect").disabled = true;
   $("#editorial-list").replaceChildren();
   $("#moderation-list").replaceChildren();
+  $("#moderation-history").replaceChildren();
+  $("#moderation-cases").replaceChildren();
+  $("#editorial-case-history").replaceChildren();
+  $("#moderation-cases-more").hidden=true;
   $("#article-content").replaceChildren();
   clearEdit();
   $("#draft-form").reset();
@@ -408,6 +412,7 @@ async function loadArticle(id) {
     container.append(meta);
     if (p.summary) container.append(textElement("p","section-note",p.summary));
     container.append(textElement("div","article-body",data.body || ""));
+    if(state.sessionSubject && p.status==="PUBLISHED") container.append(caseSubmission(p,"REPORT"));
     setStatus(`Loaded “${p.title || "article"}”.`);
   } catch(error) {
     container.append(emptyCard("This article is unavailable to the current reader."));
@@ -449,6 +454,8 @@ async function runSearch(query) {
   setStatus(`${combined.length} result${combined.length===1?"":"s"} for “${q}”.`);
 }
 
+function canReview(){return state.sessionCapabilities.includes("reefer.moderator")||state.sessionCapabilities.includes("reefer.publisher");}
+function canWrite(item){return state.sessionCapabilities.includes("reefer.publisher")||(state.sessionCapabilities.includes("reefer.author")&&item.author===state.sessionSubject);}
 function editorialCard(item, moderation=false) {
   const article=document.createElement("article"); article.className="story-card";
   const meta=document.createElement("div"); meta.className="meta";
@@ -458,17 +465,19 @@ function editorialCard(item, moderation=false) {
   const actions=document.createElement("div"); actions.className="editorial-actions";
   const read=textElement("a","read-original","Read"); read.href=`#article/${encodeURIComponent(item.id)}`; actions.append(read);
   if(!moderation) {
-    if(item.status==="DRAFT"||item.status==="PUBLISHED") {
+    if(canWrite(item)&&(item.status==="DRAFT"||item.status==="PUBLISHED")) {
       const edit=button("Edit","secondary"); edit.addEventListener("click",()=>selectForEdit(item.id)); actions.append(edit);
     }
-    if(item.status==="DRAFT") {
-      const publish=button("Publish"); publish.addEventListener("click",()=>publishPublication(item.id)); actions.append(publish);
+    if(canWrite(item)&&item.status==="DRAFT") {
+      const publish=button("Publish"); publish.addEventListener("click",()=>publishPublication(item.id,item.revision)); actions.append(publish);
     }
-    if(item.status!=="TOMBSTONED") {
+    if(canWrite(item)&&item.status!=="TOMBSTONED") {
       const tombstone=button("Tombstone","secondary"); tombstone.addEventListener("click",()=>tombstonePublication(item.id)); actions.append(tombstone);
     }
     const revisions=button("Revisions","secondary"); revisions.addEventListener("click",()=>showRevisions(item.id)); actions.append(revisions);
-  } else {
+    const cases=button("Case history","secondary");cases.addEventListener("click",()=>showOwnCases(item.id));actions.append(cases);
+    if(item.status==="HIDDEN"&&item.author===state.sessionSubject&&canWrite(item)) article.append(caseSubmission(item,"APPEAL"));
+  } else if(canReview()) {
     const reason=document.createElement("input"); reason.className="reason-field"; reason.placeholder="Moderation reason"; reason.setAttribute("aria-label",`Moderation reason for ${item.title}`);
     article.append(reason);
     if(item.status==="PUBLISHED") {
@@ -484,7 +493,7 @@ function editorialCard(item, moderation=false) {
 
 async function loadEditorial({moderation=false,append=false}={}) {
   const container=moderation?$("#moderation-list"):$("#editorial-list");
-  if(!state.sessionSubject) {renderList(container,[],editorialCard,"Connect a verified Wallet session first.");return;}
+  if(!state.sessionSubject || (moderation&&!canReview())) {renderList(container,[],editorialCard,"Connect a verified Wallet session with the required scope first.");if(moderation)$("#moderation-cases").replaceChildren();return;}
   try {
     const params=new URLSearchParams({limit:"40"});
     if(append&&state.editorialCursor) params.set("cursor",state.editorialCursor);
@@ -493,6 +502,7 @@ async function loadEditorial({moderation=false,append=false}={}) {
     state.editorialCursor=page.next_cursor||"";
     renderList(container,items,(item)=>editorialCard(item,moderation),"No editorial records are available.",append);
     if(!moderation) $("#editorial-more").hidden=!state.editorialCursor;
+    if(moderation) void loadModerationCases();
     setStatus(`Loaded ${items.length} editorial record${items.length===1?"":"s"}.`);
   } catch(error) {
     renderList(container,[],editorialCard,"Editorial workspace is unavailable to this actor.");
@@ -512,9 +522,9 @@ async function selectForEdit(id) {
 function clearEdit() {
   $("#edit-id").value=""; delete $("#edit-id").dataset.revision; $("#edit-title").value=""; $("#edit-summary").value=""; $("#edit-body").value=""; $("#edit-visibility").value="PUBLIC";
 }
-async function publishPublication(id) {
+async function publishPublication(id,revision) {
   try {
-    await getJSON(`/v1/publications/${encodeURIComponent(id)}/publish`,{method:"POST",headers:authHeaders()});
+    await getJSON(`/v1/publications/${encodeURIComponent(id)}/publish`,{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({expected_revision:revision})});
     setStatus("Publication published."); state.editorialCursor=""; loadEditorial();
   } catch(error) { setStatus(`Publish failed: ${error.message}`,true); }
 }
@@ -556,6 +566,63 @@ async function showModerationHistory(id) {
       container.append(row);
     });
   } catch(error) { container.append(emptyCard(`History unavailable: ${error.message}`)); }
+}
+
+
+// Cases are never injected as markup and are cleared with the session.
+function caseSubmission(item,kind){
+ const box=document.createElement("div");box.className="case-submission";
+ const reason=document.createElement("textarea");reason.rows=2;reason.maxLength=2000;reason.setAttribute("aria-label",kind==="REPORT"?"Report reason":"Appeal reason");
+ const send=button(kind==="REPORT"?"Report article":"Appeal hide decision","secondary");
+ send.addEventListener("click",async()=>{
+  if(!reason.value.trim()){setStatus("Enter a reason.",true);return;}
+  send.disabled=true;
+  try{
+   const req={kind,reason:reason.value,expected_revision:item.revision};
+   if(kind==="APPEAL"){
+    const data=await getJSON(`/v1/publications/${encodeURIComponent(item.id)}/moderation`,{headers:authHeaders()});
+    const event=data.items?.[0];if(event?.action!=="HIDE")throw new Error("Current hide decision is no longer available");req.target_event_id=event.id;
+   }
+   const result=await getJSON(`/v1/publications/${encodeURIComponent(item.id)}/cases`,{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify(req)});
+   reason.value="";setStatus(`${kind==="REPORT"?"Report":"Appeal"} submitted: ${result.data.status}.`);
+   if(kind==="APPEAL")void showOwnCases(item.id);
+  }catch(e){setStatus(`Case submission failed: ${e.message}`,true);}finally{send.disabled=false;}
+ });
+ box.append(textElement("p","",kind==="REPORT"?"Report this publication":"Appeal the current hide decision"),reason,send);
+ if(kind==="REPORT"){const history=document.createElement("div");history.className="case-history";const view=button("My reports","secondary");view.addEventListener("click",()=>showOwnCases(item.id,history));box.append(view,history);}
+ return box;
+}
+function moderationCaseCard(c,review=false){
+ const row=document.createElement("article");row.className="story-card";row.dataset.caseId=c.id;
+ row.append(textElement("h3","",`${c.kind} · ${c.status}`),textElement("p","",`Publication ${c.publication_id} · Revision ${c.revision}`),textElement("p","",c.reason));
+ if(review)row.append(textElement("small","",`Submitted by ${c.submitter}`));
+ if(c.status==="RESOLVED")row.append(textElement("p","",`${c.decision}: ${c.decision_reason}`),textElement("small","",`Reviewed by ${c.reviewer} · ${formatDate(c.resolved_at)}`));
+ if(review&&c.status==="OPEN"&&c.submitter!==state.sessionSubject){
+  const reason=document.createElement("textarea");reason.rows=2;reason.maxLength=2000;reason.setAttribute("aria-label","Decision reason");
+  row.append(reason);
+  for(const decision of c.kind==="APPEAL"?["UPHOLD","RESTORE"]:["REVIEWED","DISMISS"]){
+   const btn=button(decision,"secondary");btn.addEventListener("click",async()=>{
+    if(!reason.value.trim()){setStatus("Enter a decision reason.",true);return;}
+    btn.disabled=true;
+    try{await getJSON(`/v1/moderation/cases/${encodeURIComponent(c.id)}`,{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({decision,reason:reason.value})});setStatus("Case decision recorded.");void loadEditorial({moderation:true});}
+    catch(e){setStatus(`Case decision failed: ${e.message}`,true);}finally{btn.disabled=false;}
+   });row.append(btn);
+  }
+ }return row;
+}
+let moderationCaseCursor="";
+async function loadModerationCases(append=false){
+ const container=$("#moderation-cases"),more=$("#moderation-cases-more");
+ if(!canReview()){container.replaceChildren();more.hidden=true;return;}
+ try{
+  const params=new URLSearchParams({limit:"40"});if(append&&moderationCaseCursor)params.set("cursor",moderationCaseCursor);
+  const page=await getJSON(`/v1/moderation/cases?${params}`,{headers:authHeaders()});
+  moderationCaseCursor=page.next_cursor||"";renderList(container,page.items||[],c=>moderationCaseCard(c,true),"No reports or appeals.",append);more.hidden=!moderationCaseCursor;
+ }catch(e){container.replaceChildren(emptyCard("Moderation cases unavailable."));more.hidden=true;}
+}
+async function showOwnCases(id,container=$("#editorial-case-history")){
+ try{const page=await getJSON(`/v1/publications/${encodeURIComponent(id)}/cases?limit=100`,{headers:authHeaders()});renderList(container,page.items||[],c=>moderationCaseCard(c),"No submitted reports or appeals.");}
+ catch(e){container.replaceChildren(emptyCard("Case history unavailable."));}
 }
 
 function parseRoute() {
@@ -665,6 +732,7 @@ $("#news-more").addEventListener("click",()=>loadNews({append:true}));
 $("#originals-more").addEventListener("click",()=>loadOriginals({append:true}));
 $("#editorial-more").addEventListener("click",()=>loadEditorial({append:true}));
 $("#editorial-refresh").addEventListener("click",()=>{state.editorialCursor="";loadEditorial();});
+$("#moderation-cases-more").addEventListener("click",()=>loadModerationCases(true));
 $("#moderation-refresh").addEventListener("click",()=>{state.editorialCursor="";loadEditorial({moderation:true});});
 $("#edit-clear").addEventListener("click",clearEdit);
 $$("[data-refresh]").forEach((node)=>node.addEventListener("click",()=>{

@@ -1,6 +1,0 @@
-{
-  "source": "ca012680f9aeb36bc0264bf50947174df0f80325",
-  "originalRun": 52866257157,
-  "originalArtifact": 18289221898,
-  "scope": "Corrected SPA route and exact artifact-ID recovery; no additional previous tests"
-}

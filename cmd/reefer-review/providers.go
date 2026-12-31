@@ -130,7 +130,7 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	}
 	if p.spec.name == "storage" {
 		s := h.Storage
-		if !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
+		if h.Protocol != reefer.CanonicalStorageProtocol || !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
 			return h, reefer.ErrStorageSecurity
 		}
 	}

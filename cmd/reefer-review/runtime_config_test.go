@@ -46,6 +46,8 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 		}
 		return providerConfig{URL: "https://" + name + ".example", TokenEnv: key, Paths: paths}
 	}
+	c.StorageKeyEnv = "RR_CONFIG_STORAGE_KEY"
+	t.Setenv(c.StorageKeyEnv, strings.Repeat("07", 32))
 	c.Identity = bind("identity", "verify", "begin", "complete", "logout")
 	c.Rights = bind("rights", "assert")
 	c.Storage = bind("storage", "put", "get")

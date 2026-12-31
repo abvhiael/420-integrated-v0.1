@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -23,6 +25,7 @@ type integratedConfig struct {
 	Network         string         `json:"network"`
 	PublicationDB   string         `json:"publication_db"`
 	StorageTopology string         `json:"storage_topology,omitempty"`
+	StorageKeyEnv   string         `json:"storage_key_env"`
 	OutboxDB        string         `json:"outbox_db"`
 	ArticleURL      string         `json:"article_url"`
 	MailSender      string         `json:"mail_sender"`
@@ -130,7 +133,11 @@ func (c runtimeConfig) validateIntegrated() error {
 			return errors.New("integrated state path overlaps reserved lock path")
 		}
 	}
-	credentials := map[string]bool{}
+	key, err := hex.DecodeString(os.Getenv(i.StorageKeyEnv))
+	if i.StorageKeyEnv == "" || err != nil || len(key) != 32 || bytes.Equal(key, make([]byte, 32)) {
+		return errors.New("externally supplied 256-bit Storage encryption key required")
+	}
+	credentials := map[string]bool{os.Getenv(i.StorageKeyEnv): true}
 	for _, spec := range providerSpecs(i) {
 		p := spec.config
 		if !httpsURL(p.URL, true) || p.TokenEnv == "" {

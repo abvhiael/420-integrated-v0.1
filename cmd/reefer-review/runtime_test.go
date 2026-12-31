@@ -35,6 +35,8 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	if err := os.WriteFile(c.newsSources, []byte(`{"schema":"420-reefer-review-news-sources-v1","sources":[]}`), 0600); err != nil {
 		t.Fatal(err)
 	}
+	c.integrated.StorageKeyEnv = "RR_R02_STORAGE_KEY"
+	t.Setenv(c.integrated.StorageKeyEnv, strings.Repeat("07", 32))
 	var identityDown atomic.Bool
 	var mu sync.Mutex
 	blobs := map[string][]byte{}
@@ -58,7 +60,11 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if op == "health" {
-			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: reefer.WalletSessionProtocol, Origin: "https://reefer.example"})
+			protocol := reefer.WalletSessionProtocol
+			if name == "storage" {
+				protocol = reefer.CanonicalStorageProtocol
+			}
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example"})
 			return
 		}
 		switch name + "/" + op {

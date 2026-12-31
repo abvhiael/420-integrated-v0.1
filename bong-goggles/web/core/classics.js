@@ -1,4 +1,4 @@
-import {FF_LOCAL_ENABLED} from './forty-fives-release.js';
+import {FF_LOCAL_ENABLED,FF_ONLINE_ENABLED} from './forty-fives-release.js';
 import {RUMMY_LOCAL_ENABLED} from './rummy-release.js';
 import {TB_LOCAL_ENABLED,TB_LOCAL_ONLY} from './tarabish-release.js';
 const item=(id,title,players,status='planned',description='')=>Object.freeze({id,title,players,status,description});
@@ -31,7 +31,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
  Object.freeze({id:'canadian',title:'Canadian Classics',games:Object.freeze([
   item('500','500 — Cinq Cent','4','playable','Québécois partnership 500: local computer or four-seat play, no wallet required.'),
   item('tarabish','Tarabish','4',TB_LOCAL_ENABLED?'local':'planned',TB_LOCAL_ENABLED?(TB_LOCAL_ONLY?'Cape Breton partnership Tarabish; play with three computer players. No account, wallet or wagers. Online multiplayer deferred.':'Cape Breton partnership Tarabish; local computer opponents or four-seat online tables. Local: no account; online: existing 420ID. No wallet or wagers.'):'Cape Breton partnership card tradition.'),
-  item('45s','Forty-Fives (45s)','2, 3, 4, 5, 6, 8 or 10',FF_LOCAL_ENABLED?'local':'planned',FF_LOCAL_ENABLED?'Maritime trick-taking with computer opponents, house rules and saved matches. No account or wallet. Online multiplayer deferred.':'Maritime trick-taking tradition; selectable local rules planned.'),
+  item('45s','Forty-Fives (45s)','2, 3, 4, 5, 6, 8 or 10',FF_LOCAL_ENABLED?'local':'planned',FF_LOCAL_ENABLED?(FF_ONLINE_ENABLED?'Maritime trick-taking with computer opponents, house rules, saved matches and authenticated online tables. Local: no account; online: 420ID. No wallet or wagers.':'Maritime trick-taking with computer opponents, house rules and saved matches. No account or wallet. Online multiplayer deferred.'):'Maritime trick-taking tradition; selectable local rules planned.'),
   item('120s','120s','4','planned','Newfoundland tradition; variant rules to be specified.'),
   item('hola','Hola','2 or 4','planned','Ukrainian-Canadian Prairie card tradition.'),
   item('rook','Rook','4','planned','Traditional numbered-deck partnership game.'),

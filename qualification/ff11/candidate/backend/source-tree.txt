@@ -1,0 +1,3 @@
+040000 tree b2859a575bccb770fea29b70e88cae5dfc1bab7a	cmd/bong-goggles-social
+040000 tree f5cc8623b1db589684e9809302cca04bac5297cc	packages/forty-fives
+040000 tree 192c129db2b7f1ff03afbbc747aafa08a2dc34c5	services/bong-goggles-account-social

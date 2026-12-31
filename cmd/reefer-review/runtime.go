@@ -10,12 +10,10 @@ import (
 	"net/http"
 	"net/url"
 	"os"
- "strings"
 	"time"
 
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
  "github.com/420integrated/420-integrated/mail/reefermail"
- mailclient "github.com/420integrated/420-integrated/mail/client"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 
 	reefer "github.com/420integrated/420-integrated/reefer-review"
@@ -107,7 +105,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		}
 		search := reefer.Search420Adapter{Writer: providers["search"], ArticleBaseURL: i.ArticleURL}
 		notify := reefer.Notifications420Adapter{Authority: providers["notifications"], ArticleBaseURL: i.ArticleURL}
-		mail := reefer.CanonicalMailAdapter{Client:mailclient.Client{BaseURL:strings.TrimRight(i.Mail.URL,"/"),HTTP:client,AuthHeader:func(context.Context)(string,error){return "Bearer "+os.Getenv(i.Mail.TokenEnv),nil}},Sender:i.MailSender,ArticleBaseURL:i.ArticleURL}
+		mail := reefer.CanonicalMailAdapter{Client:providers["mail"],Sender:i.MailSender,ArticleBaseURL:i.ArticleURL}
 		bundle, err := reefer.NewEcosystemIntegrationBundle(i.OutboxDB, search, notify, mail)
 		if err != nil {
 			return r, err
@@ -144,7 +142,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		bundle.Reconciler.VerifyRights = svc.VerifyPublicationRights
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
-			return errors.Join(err, svc.ReconcileNotifications(ctx))
+			return errors.Join(err, svc.ReconcileNotifications(ctx),svc.ReconcileMail(ctx))
 		}})
 		r.publicationPath = store.Path()
 		mux := http.NewServeMux()

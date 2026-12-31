@@ -174,6 +174,7 @@ func (c runtimeConfig) validateIntegrated() error {
 	}
  m:=os.Getenv(i.MailSourceTokenEnv)
  if !reefernotice.ValidSecret(m)||m==n||m==sourceToken||credentials[m]{return errors.New("distinct Mail source credential required")}
+ if !reefernotice.HTTPS(strings.TrimRight(i.Mail.URL,"/"),true){return errors.New("canonical Mail HTTPS origin required")}
  if i.Mail.Paths["health"]!=reefermail.ProviderPath+"health"||i.Mail.Paths["publish"]!=reefermail.ProviderPath+"publish"{return errors.New("canonical Mail paths required")}
  return nil
 }

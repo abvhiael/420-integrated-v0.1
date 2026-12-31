@@ -352,9 +352,7 @@ func (s Service) publishProjections(ctx context.Context, p Publication) []string
 			}
 		}
 	}
-	if err := s.Mail.Published(ctx, p); err != nil {
-		warnings = append(warnings, "mail:"+err.Error())
-	}
+	if p.Visibility==VisibilityPublic{if err := s.Mail.Published(ctx,p);err!=nil{warnings=append(warnings,"mail:"+err.Error())}else if store,ok:=s.Store.(*DurableStore);ok{if err:=store.CompleteMail(ctx,p.ID,p.Revision);err!=nil{warnings=append(warnings,"mail:"+err.Error())}}}
 	return warnings
 }
 

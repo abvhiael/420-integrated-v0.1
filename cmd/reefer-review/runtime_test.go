@@ -80,7 +80,7 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			if name == "storage" {
 				protocol = reefer.CanonicalStorageProtocol
 			}
-			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example"})
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example", Sender:"publisher.420"})
 			return
 		}
 		switch name + "/" + op {

@@ -5,13 +5,13 @@ import(
  "github.com/420integrated/420-integrated/mail/reefermail"
  "github.com/420integrated/420-integrated/notifications/reefernotice"
 )
-type MailPublicationClient interface{PublishReeferReview(context.Context,reefermail.Event)(reefermail.Receipt,error)}
+type MailPublicationClient interface{PublishReeferReviewMail(context.Context,reefermail.Event)(reefermail.Receipt,error)}
 type CanonicalMailAdapter struct{Client MailPublicationClient;Sender,ArticleBaseURL string}
 func(a CanonicalMailAdapter) Published(ctx context.Context,p Publication)error{
  if a.Client==nil||!reefermail.ValidIdentity(a.Sender){return ErrIntegrationConfiguration}
  proof,e:=notificationEvent(p,a.ArticleBaseURL);if e!=nil{return e}
  event:=reefermail.NewEvent(proof,a.Sender)
- receipt,e:=a.Client.PublishReeferReview(ctx,event);if e!=nil{return e};if !receipt.Valid(event){return ErrIntegrationConfiguration};return nil
+ receipt,e:=a.Client.PublishReeferReviewMail(ctx,event);if e!=nil{return e};if !receipt.Valid(event){return ErrIntegrationConfiguration};return nil
 }
 // Reuse the already qualified publication provenance authority with a
 // distinct Mail-only credential and fixed publication-only path; no session

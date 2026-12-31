@@ -97,3 +97,39 @@ type ModerateRequest struct {
 type TombstoneRequest struct {
 	Reason string `json:"reason,omitempty"`
 }
+
+type PublishRequest struct { ExpectedRevision int `json:"expected_revision"` }
+
+// ModerationCase is restricted to its submitter and scoped reviewers.
+// The original report or appeal is immutable; a decision appends its
+// reviewer, reason, time and optional canonical moderation-event binding.
+type ModerationCase struct {
+ ID string `json:"id"`
+ PublicationID string `json:"publication_id"`
+ Revision int `json:"revision"`
+ Kind string `json:"kind"`
+ Submitter string `json:"submitter"`
+ Reason string `json:"reason"`
+ TargetEventID string `json:"target_event_id,omitempty"`
+ CreatedAt time.Time `json:"created_at"`
+ Status string `json:"status"`
+ Decision string `json:"decision,omitempty"`
+ Reviewer string `json:"reviewer,omitempty"`
+ DecisionReason string `json:"decision_reason,omitempty"`
+ ResolvedAt *time.Time `json:"resolved_at,omitempty"`
+ ResolvedEventID string `json:"resolved_event_id,omitempty"`
+}
+type SubmitModerationCaseRequest struct {
+ Kind string `json:"kind"`
+ Reason string `json:"reason"`
+ ExpectedRevision int `json:"expected_revision"`
+ TargetEventID string `json:"target_event_id,omitempty"`
+}
+type ResolveModerationCaseRequest struct {
+ Decision string `json:"decision"`
+ Reason string `json:"reason"`
+}
+type ModerationCasePage struct {
+ Items []ModerationCase `json:"items"`
+ NextCursor string `json:"next_cursor"`
+}

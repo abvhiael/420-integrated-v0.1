@@ -94,7 +94,7 @@ func (s Service) createDurableDraft(ctx context.Context, store *DurableStore, ac
 // Compare the complete original committed publication, not merely its
 // revision number: publish, hide, restore and tombstone do not increment it.
 // External blob and Rights operations happen before this atomic local commit.
-func (s *DurableStore) commitChange(ctx context.Context, before, after Publication, revision *PublicationRevision, event *ModerationEvent) error {
+func (s *DurableStore) commitChange(ctx context.Context, before, after Publication, revision *PublicationRevision, event *ModerationEvent, additional ...func(*durableStoreData) error) error {
 	return s.update(ctx, func(d *durableStoreData) error {
 		current, ok := d.Publications[before.ID]
 		if !ok {
@@ -148,6 +148,7 @@ func (s *DurableStore) commitChange(ctx context.Context, before, after Publicati
 			}
 			d.MailPending[after.ID] = after.Revision
 		}
+		for _,apply:=range additional{if err:=apply(d);err!=nil{return err}}
 		return nil
 	})
 }

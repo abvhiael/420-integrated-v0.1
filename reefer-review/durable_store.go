@@ -34,6 +34,7 @@ type durableStoreData struct {
 	Idempotency          map[string]durableIdempotencyRecord `json:"idempotency"`
 	Revisions            map[string][]PublicationRevision    `json:"revisions"`
 	Moderation           map[string][]ModerationEvent        `json:"moderation"`
+ Cases map[string]ModerationCase `json:"moderation_cases,omitempty"`
 	InterruptedRevisions map[string][]PublicationRevision    `json:"interrupted_revisions,omitempty"`
 	SearchGeneration     uint64                              `json:"search_generation,omitempty"`
 	SearchPending        map[string]uint64                   `json:"search_pending,omitempty"`
@@ -360,6 +361,7 @@ func (s *DurableStore) update(ctx context.Context, fn func(*durableStoreData) er
 }
 
 func validateDurableStoreData(d *durableStoreData) error {
+ if err:=validateModerationCases(d);err!=nil{return err}
 	for id, gen := range d.SearchPending {
 		if _, ok := d.Publications[id]; !ok || gen == 0 || gen > d.SearchGeneration {
 			return fmt.Errorf("invalid pending search %q", id)

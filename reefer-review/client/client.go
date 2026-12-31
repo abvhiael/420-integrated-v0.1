@@ -276,3 +276,19 @@ func (c Client) EndWalletSession(ctx context.Context) error {
 	}
 	return nil
 }
+
+func(c Client) PublishAtRevision(ctx context.Context,id string,revision int)(map[string]any,error){
+ if revision<1{return nil,reefer.ErrInvalidInput};var out map[string]any
+ err:=c.do(ctx,http.MethodPost,"/v1/publications/"+url.PathEscape(id)+"/publish",authRequired,reefer.PublishRequest{ExpectedRevision:revision},&out);return out,err
+}
+func(c Client) SubmitModerationCase(ctx context.Context,id string,req reefer.SubmitModerationCaseRequest)(reefer.ModerationCase,error){
+ var out struct{Data reefer.ModerationCase `json:"data"`};err:=c.do(ctx,http.MethodPost,"/v1/publications/"+url.PathEscape(id)+"/cases",authRequired,req,&out);return out.Data,err
+}
+func(c Client) ListModerationCases(ctx context.Context,id,cursor string,limit int)(reefer.ModerationCasePage,error){
+ path:="/v1/moderation/cases";if id!=""{path="/v1/publications/"+url.PathEscape(id)+"/cases"}
+ q:=url.Values{};if cursor!=""{q.Set("cursor",cursor)};if limit>0{q.Set("limit",fmt.Sprint(limit))}
+ var out reefer.ModerationCasePage;err:=c.do(ctx,http.MethodGet,path+"?"+q.Encode(),authRequired,nil,&out);return out,err
+}
+func(c Client) ResolveModerationCase(ctx context.Context,id string,req reefer.ResolveModerationCaseRequest)(reefer.ModerationCase,error){
+ var out struct{Data reefer.ModerationCase `json:"data"`};err:=c.do(ctx,http.MethodPost,"/v1/moderation/cases/"+url.PathEscape(id),authRequired,req,&out);return out.Data,err
+}

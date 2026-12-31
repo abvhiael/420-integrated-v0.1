@@ -1,0 +1,110 @@
+name: RR-R07 isolated Search qualification
+on:
+  push:
+    branches: [qualification/rr-r07-search-only]
+    paths: ['.github/workflows/rr-r07-search-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+      CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            search
+            420-indexer
+            sdk/storage420
+            execution/storage
+            mail
+            notifications
+            config
+            scripts
+            docs/reefer-review
+            docs/audit
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bind exact source and format affected files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rr07"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          files=(search/reeferprojection/projection.go reefer-review/search_projection.go reefer-review/rr6_integrations.go cmd/reefer-review/runtime_config.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_test.go search/cmd/search420/main.go cmd/reefer-review/runtime_config_test.go search/indexerclient/client.go search/indexerclient/client_test.go cmd/reefer-review/search_projection_integration_test.go search/cmd/search420/main_test.go)
+          gofmt -w "${files[@]}"
+          for file in "${files[@]}"; do
+            git show "$EXPECTED_SHA:$file" | gofmt | cmp - "$file"
+          done
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "${files[@]}"
+            git commit -m 'RR-R07: normalize affected Go formatting [skip ci]'
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+          fi
+          test -z "$(gofmt -l "${files[@]}")"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr07/source.txt"
+          go version >> "$RUNNER_TEMP/rr07/source.txt"
+          node --version >> "$RUNNER_TEMP/rr07/source.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          git sparse-checkout list >> "$RUNNER_TEMP/rr07/source.txt"
+      - name: Build canonical Indexer HTTP adapter
+        run: |
+          set -eo pipefail
+          npm --prefix 420-indexer ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/rr07/indexer-install.log"
+          npm --prefix 420-indexer run build 2>&1 | tee "$RUNNER_TEMP/rr07/indexer-build.log"
+      - name: Build affected executables
+        run: |
+          set -eo pipefail
+          { go build -o "$RUNNER_TEMP/search420" ./search/cmd/search420 && go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS affected executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr07/go-build.log"
+      - name: Qualify affected packages and actual lifecycle
+        run: |
+          set -eo pipefail
+          export RR07_SEARCH_BIN="$RUNNER_TEMP/search420" RR07_INDEXER_DIST="$PWD/420-indexer/dist" RR07_REQUIRE_ACTUAL=1
+          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... ./search/indexerclient/... ./search/reeferprojection ./search/cmd/search420/... 2>&1 | tee "$RUNNER_TEMP/rr07/tests.log"
+          grep -q -- '--- PASS: TestRRR07ActualSearchLifecycle' "$RUNNER_TEMP/rr07/tests.log"
+          grep -q 'RR07 actual 420Search executable' "$RUNNER_TEMP/rr07/tests.log"
+          grep -q 'RR07 actual canonical Indexer HTTP' "$RUNNER_TEMP/rr07/tests.log"
+          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./search/indexerclient/... ./search/reeferprojection ./search/cmd/search420/... && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr07/vet.log"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr07"
+          cd "$RUNNER_TEMP/rr07"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r07-qualification
+          path: ${{ runner.temp }}/rr07
+          if-no-files-found: error

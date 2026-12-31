@@ -344,9 +344,13 @@ func (s Service) publishProjections(ctx context.Context, p Publication) []string
 		}
 	}
 	if p.Visibility == VisibilityPublic {
-  if err:=s.syncCommunication(ctx,p,IntegrationNotifications);err!=nil{warnings=append(warnings,"notifications:"+err.Error())}
-  if err:=s.syncCommunication(ctx,p,IntegrationMail);err!=nil{warnings=append(warnings,"mail:"+err.Error())}
- }
+		if err := s.syncCommunication(ctx, p, IntegrationNotifications); err != nil {
+			warnings = append(warnings, "notifications:"+err.Error())
+		}
+		if err := s.syncCommunication(ctx, p, IntegrationMail); err != nil {
+			warnings = append(warnings, "mail:"+err.Error())
+		}
+	}
 	return warnings
 }
 

@@ -87,7 +87,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			p := newProvider(spec, i, client)
 			providers[spec.name] = p
 			critical := spec.name == "identity" || spec.name == "rights" || spec.name == "storage"
- info, err := p.health(ctx)
+			info, err := p.health(ctx)
 			if err != nil && critical {
 				return r, fmt.Errorf("startup: %s provider unavailable or identity mismatch", spec.name)
 			}
@@ -97,7 +97,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			if spec.name == "storage" {
 				storageProfile = info.Storage
 			}
-			h.set(spec.name, critical, err==nil)
+			h.set(spec.name, critical, err == nil)
 			r.workers = append(r.workers, worker{spec.name, critical, c.interval, func(ctx context.Context) error {
 				_, err := p.health(ctx)
 				return err

@@ -412,7 +412,9 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 	if r.Outbox == nil || r.Search == nil || r.Notifications == nil || r.Mail == nil {
 		return IntegrationReconcileReport{}, ErrIntegrationConfiguration
 	}
- if store,ok:=r.Store.(*DurableStore);ok&&r.VerifyRights!=nil{return r.reconcileDurable(ctx,store)}
+	if store, ok := r.Store.(*DurableStore); ok && r.VerifyRights != nil {
+		return r.reconcileDurable(ctx, store)
+	}
 	pending, err := r.Outbox.Pending(ctx)
 	if err != nil {
 		return IntegrationReconcileReport{}, err
@@ -489,7 +491,7 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 		}
 		if op.Kind == IntegrationNotifications || op.Kind == IntegrationMail {
 			if store, ok := r.Store.(*DurableStore); ok {
-				if e := completeCommunicationIntent(ctx,store,op);e!=nil{
+				if e := completeCommunicationIntent(ctx, store, op); e != nil {
 					report.Failed++
 					errs = append(errs, e)
 					continue

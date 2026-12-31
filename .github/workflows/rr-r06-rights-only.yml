@@ -1,0 +1,164 @@
+name: RR-R06 isolated application and canonical local EVM
+on:
+  push:
+    branches: ['qualification/rr-r06-rights-only']
+    paths: ['.github/workflows/rr-r06-rights-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+      CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            cmd/reefer-news-sync
+            sdk/storage420
+            execution/storage
+            mail
+            search
+            config
+            scripts
+            docs/reefer-review
+            docs/audit
+            contracts/src
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Exact source, formatting and Go import closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r06"
+          mkdir -p "$e"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD > "$e/original-source.txt"
+          go version > "$e/go-version.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')):
+                          dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          gofmt -w reefer-review cmd/reefer-review cmd/reefer-news-sync
+          git diff > "$e/format.diff"
+          if ! git diff --quiet; then
+            git diff --ignore-all-space --exit-code
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add reefer-review cmd/reefer-review cmd/reefer-news-sync
+            git commit -m 'RR-R06: normalize affected Go formatting [skip ci]'
+            test "$(git rev-parse HEAD^)" = "$EXPECTED_SHA"
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH" --force-with-lease="refs/heads/$CANDIDATE_BRANCH:$EXPECTED_SHA"
+          fi
+          git rev-parse HEAD > "$e/source.txt"
+          git rev-parse HEAD^{tree} >> "$e/source.txt"
+          git sparse-checkout list >> "$e/source.txt"
+          git diff --exit-code
+          test -z "$(gofmt -l reefer-review cmd/reefer-review cmd/reefer-news-sync)"
+      - name: Affected application regression and executable compilation
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r06"
+          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$e/app-race.log"
+          go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$e/vet.log"
+          go build ./cmd/reefer-review 2>&1 | tee "$e/build.log"
+          echo PASS >> "$e/build.log"
+      - name: Actual canonical local EVM
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r06"
+          root="$RUNNER_TEMP/rr06-solidity"
+          mkdir -p "$root/src"
+          python3 - "$root" <<'PY'
+          import pathlib,re,shutil,sys
+          src=pathlib.Path('contracts/src').resolve()
+          dst=pathlib.Path(sys.argv[1])/'src'
+          fixture=pathlib.Path('cmd/reefer-review/testdata/RR06RightsFixture.sol')
+          shutil.copyfile(fixture,dst/'RR06RightsFixture.sol')
+          pending=[(src/'RR06RightsFixture.sol',fixture.read_text())]
+          done=set()
+          while pending:
+              path,raw=pending.pop()
+              if path in done: continue
+              done.add(path)
+              for spec in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',raw):
+                  dep=(path.parent/spec).resolve()
+                  rel=dep.relative_to(src)
+                  target=dst/rel
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(dep,target)
+                  pending.append((dep,dep.read_text()))
+          PY
+          cat > "$root/foundry.toml" <<'TOML'
+          [profile.default]
+          src = "src"
+          out = "out"
+          solc_version = "0.8.24"
+          evm_version = "cancun"
+          optimizer = true
+          optimizer_runs = 200
+          via_ir = true
+          TOML
+          forge --version | tee "$e/forge-version.txt"
+          anvil --version | tee "$e/anvil-version.txt"
+          anvil --host 127.0.0.1 --port 18546 --chain-id 420 --slots-in-an-epoch 1 --disable-code-size-limit --gas-limit 100000000 --silent > "$e/anvil.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for n in {1..30}; do cast chain-id --rpc-url http://127.0.0.1:18546 >/dev/null 2>&1 && break; sleep 1; done
+          test "$(cast chain-id --rpc-url http://127.0.0.1:18546)" = 420
+          (
+            cd "$root"
+            forge create src/RR06RightsFixture.sol:RR06RightsFixture --broadcast --unlocked --from 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 --rpc-url http://127.0.0.1:18546 --json > "$e/deployment.json"
+          )
+          export RR06_LOCAL_FIXTURE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["deployedTo"])' "$e/deployment.json")"
+          test -n "$RR06_LOCAL_FIXTURE"
+          go test -race -count=1 -v -run '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review 2>&1 | tee "$e/evm.log"
+          grep -q -- '--- PASS: TestRRR06LocalCanonicalRightsEVM' "$e/evm.log"
+      - name: Affected static verifiers
+        if: always()
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r06"
+          for n in 3 4 5 6; do python3 "scripts/verify-reefer-review-rr$n.py"; done 2>&1 | tee "$e/verifiers.log"
+          python3 scripts/verify-reefer-review-audit.py 2>&1 | tee -a "$e/verifiers.log"
+      - name: Retain exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/rr-r06"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs -r sha256sum > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r06-exact-source
+          path: ${{ runner.temp }}/rr-r06
+          if-no-files-found: error

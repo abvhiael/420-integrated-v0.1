@@ -54,8 +54,19 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		ops := &reefer.FeedOperations{Path: c.checkpoint, Sources: registry, SourcesPath: c.newsSources, Ingestor: reefer.NewsIngestor{Store: newsStore, Fetcher: fetcher}}
 		h.set("rss", false, false)
 		r.workers = append(r.workers, worker{"rss", false, c.interval, func(ctx context.Context) error {
-			_, err := ops.PollDue(ctx)
-			return err
+			if _, err := ops.PollDue(ctx); err != nil {
+				return err
+			}
+			states, err := ops.Health(ctx)
+			if err != nil {
+				return err
+			}
+			for _, state := range states {
+				if state.Enabled && state.State != "fresh" {
+					return errors.New("enabled news source requires operational attention")
+				}
+			}
+			return nil
 		}})
 	}
 	r.workers = append(r.workers, worker{"news-registry", true, c.interval, func(context.Context) error {

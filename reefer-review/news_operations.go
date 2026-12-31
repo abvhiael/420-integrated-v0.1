@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"os"
 	"path/filepath"
 	"time"
@@ -268,12 +267,12 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 			}
 		}
 		if fetchErr != nil {
-			log.Printf("reefer_rss source=%s result=failed failures=%d error=%q next_attempt=%s", src.ID, h.ConsecutiveFailures, h.LastError, h.NextAttempt.Format(time.RFC3339))
+			operationalHTTPLogger.Warn("reefer_rss", "source", src.ID, "result", "failed", "failures", h.ConsecutiveFailures, "next_attempt", h.NextAttempt, "action", "review source health and retry schedule")
 		} else if notModified {
-			log.Printf("reefer_rss source=%s result=not_modified next_attempt=%s", src.ID, h.NextAttempt.Format(time.RFC3339))
+			operationalHTTPLogger.Info("reefer_rss", "source", src.ID, "result", "not_modified", "next_attempt", h.NextAttempt)
 		} else if len(stats) > 0 && stats[len(stats)-1].SourceID == src.ID {
 			s := stats[len(stats)-1]
-			log.Printf("reefer_rss source=%s result=success fetched=%d visible=%d rejected=%d inserted=%d updated=%d duplicates=%d", src.ID, s.Fetched, s.Visible, s.Rejected, s.Inserted, s.Updated, s.Duplicate)
+			operationalHTTPLogger.Info("reefer_rss", "source", src.ID, "result", "success", "fetched", s.Fetched, "visible", s.Visible, "rejected", s.Rejected, "inserted", s.Inserted, "updated", s.Updated, "duplicates", s.Duplicate)
 		}
 		h = currentFeedHealth(h, src, o.clock())
 		state.Sources[src.ID] = h
@@ -292,7 +291,7 @@ func (o *FeedOperations) Run(ctx context.Context, interval time.Duration) error 
 	defer ticker.Stop()
 	for {
 		if _, err := o.PollDue(ctx); err != nil {
-			log.Printf("reefer_rss poll_cycle=failed error=%q", err)
+			operationalHTTPLogger.Warn("reefer_rss_poll_failed", "action", "review source checkpoint and retry schedule")
 		}
 		select {
 		case <-ctx.Done():

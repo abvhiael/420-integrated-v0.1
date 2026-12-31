@@ -13,7 +13,7 @@ export function mountFortyFivesOnline(root,{enabled=false,client=createAccountSo
  const link=(label,href)=>{const a=el('a',label);a.href=href;return a};
  const picture=(src,alt,cls)=>{const i=el('img',undefined,cls);i.src=src;i.alt=alt;i.draggable=false;return i};
  const select=(items,current)=>{const s=el('select');for(const [value,label] of items){const o=el('option',label);o.value=String(value);o.selected=String(value)===String(current);s.append(o)}return s};
- const label=(name,control)=>{const l=el('label',name);l.append(control);return l};
+ const label=(name,control)=>{const l=el('label',name);control.setAttribute('aria-label',name);l.append(control);return l};
  const params=new URLSearchParams(win.location.search);let roomId=params.get('room'),matchId=params.get('match');const historyMode=params.get('view')==='history';
  const header=el('header'),nav=el('nav'),status=el('p','', 'ff-status'),panel=el('main'),chat=el('aside');
  header.append(picture(ffAsset(FF_ART.logo),'Forty-Fives','ff-logo'),el('h1','Forty-Fives — Online tables'));nav.append(link('Return to games','/games'),link('Local play (no account)','/games/45s/play/'),link('Multiplayer lobby',ROUTE));header.append(nav);status.setAttribute('role','status');root.replaceChildren(header,status,panel,chat);

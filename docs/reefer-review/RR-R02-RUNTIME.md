@@ -26,3 +26,5 @@ The extracted supervisor and lifecycle tests also passed locally under Go 1.23.2
 Qualification candidate also exercises public publication, Rights provenance, Storage readback after restart, and Search, Notifications and Mail transports against a local TLS fixture. No fixture receipt constitutes canonical live service evidence. The original audit verifier is retained unchanged; the executable independently enforces supported deployment modes. Qualification and main integration remain pending.
 
 RR-R05 supersedes the Storage binding above: integrated mode requires `storage_key_env` and the canonical encrypted owner gateway protocol. See [RR-R05-STORAGE.md](RR-R05-STORAGE.md) for exact admission, backup and retention configuration. Existing news-only mode is unchanged.
+
+RR-R06 supersedes the Rights binding: integrated mode requires the canonical revision-bound Rights gateway protocol and explicit revalidate path. See [RR-R06-RIGHTS.md](RR-R06-RIGHTS.md) for Registry, finalized evidence and live binding configuration.

@@ -10,9 +10,12 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+ "strings"
 	"time"
 
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
+ "github.com/420integrated/420-integrated/mail/reefermail"
+ mailclient "github.com/420integrated/420-integrated/mail/client"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 
 	reefer "github.com/420integrated/420-integrated/reefer-review"
@@ -104,7 +107,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		}
 		search := reefer.Search420Adapter{Writer: providers["search"], ArticleBaseURL: i.ArticleURL}
 		notify := reefer.Notifications420Adapter{Authority: providers["notifications"], ArticleBaseURL: i.ArticleURL}
-		mail := reefer.Mail420Adapter{Sender: providers["mail"], Audience: providers["mail"], FromIdentity: i.MailSender, ArticleBaseURL: i.ArticleURL}
+		mail := reefer.CanonicalMailAdapter{Client:mailclient.Client{BaseURL:strings.TrimRight(i.Mail.URL,"/"),HTTP:client,AuthHeader:func(context.Context)(string,error){return "Bearer "+os.Getenv(i.Mail.TokenEnv),nil}},Sender:i.MailSender,ArticleBaseURL:i.ArticleURL}
 		bundle, err := reefer.NewEcosystemIntegrationBundle(i.OutboxDB, search, notify, mail)
 		if err != nil {
 			return r, err
@@ -147,7 +150,8 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		mux := http.NewServeMux()
 		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
 		mux.Handle(reefernotice.SourcePath, reefer.NotificationAuthorityHandler(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.NotificationSourceTokenEnv)))
-		mux.Handle("/", api.Handler())
+		mux.Handle(reefermail.AuthorityPath,reefer.MailPublicationAuthority(svc,reefer.SessionSecurity{Verifier:providers["identity"],ExpectedChainID:i.ChainID,ExpectedNetwork:i.Network},i.ArticleURL,os.Getenv(i.MailSourceTokenEnv)))
+ mux.Handle("/", api.Handler())
 		r.handler = h.wrap(mux, c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")

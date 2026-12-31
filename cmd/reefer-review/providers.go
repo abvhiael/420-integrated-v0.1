@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
+ "github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
@@ -145,7 +146,8 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	if p.spec.name == "search" && h.Protocol != reeferprojection.Protocol {
 		return h, reefer.ErrIntegrationConfiguration
 	}
-	if p.spec.name == "notifications" && h.Protocol != reefernotice.Protocol {
+	if p.spec.name=="mail"&&h.Protocol!=reefermail.Protocol{return h,reefer.ErrIntegrationConfiguration}
+ if p.spec.name == "notifications" && h.Protocol != reefernotice.Protocol {
 		return h, reefer.ErrIntegrationConfiguration
 	}
 	if p.spec.name == "storage" {

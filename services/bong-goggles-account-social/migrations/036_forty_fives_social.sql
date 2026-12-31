@@ -21,3 +21,8 @@ CREATE TABLE IF NOT EXISTS bg_account_social.ff_rematches(
  match_id uuid PRIMARY KEY REFERENCES bg_account_social.ff_results(match_id),
  room_id uuid NOT NULL UNIQUE REFERENCES bg_account_social.classic_rooms(id)
 );
+CREATE TABLE IF NOT EXISTS bg_account_social.ff_appearance(
+ subject uuid PRIMARY KEY REFERENCES bg_account_social.members(subject),
+ avatar smallint NOT NULL CHECK(avatar BETWEEN 0 AND 19),
+ frame smallint NOT NULL CHECK(frame BETWEEN 0 AND 9)
+);

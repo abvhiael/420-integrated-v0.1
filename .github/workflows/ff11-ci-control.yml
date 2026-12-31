@@ -1,0 +1,125 @@
+name: FF-11 external CI conservation control
+on:
+  push:
+    branches: ['qualification/ff11-only']
+    paths: ['qualification/ff11/ci-control.json']
+permissions:
+  contents: read
+  checks: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only FF-11-triggered unrelated builds and prevent evidence-triggered repeats
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ff11-ci-control"
+          python3 - <<'PY'
+          import os,re,json,urllib.request,urllib.error,concurrent.futures
+          from pathlib import Path
+          account=os.environ.get('CLOUDFLARE_ACCOUNT_ID','').strip().lower()
+          token=os.environ.get('CLOUDFLARE_API_TOKEN','').strip()
+          repo=os.environ['GITHUB_REPOSITORY']
+          shas=['1f93ed960ba146f88a44a932f6ba96e1db1dbe82','afba672ed4fa34fb26eddf53853454cca95b15d1',os.environ['GITHUB_SHA']]
+          workers={'reeferreview','420-integrated-explorer','shutterbud','420-integrated-status'}
+          excludes=['.github/workflows/ff11-qualification.yml','.github/workflows/ff11-ci-control.yml','.github/workflows/ff11-live-publication.yml','qualification/ff11/*','qualification/ff11-live/*']
+          report={'scope':'Only builds caused by these exact Forty-Fives qualification commits and only FF-11 trigger/evidence path filters','commits':shas,'builds':[],'workers':[]}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def request(url,auth,method='GET',body=None):
+              try:
+                  q=urllib.request.Request(url,method=method,data=None if body is None else json.dumps(body).encode(),headers={'Authorization':'Bearer '+auth,'Accept':'application/json','Content-Type':'application/json','User-Agent':'FF11-scope-control'})
+                  with opener.open(q,timeout=12) as response:
+                      return response.status,json.loads(response.read(8<<20))
+              except urllib.error.HTTPError as e:return e.code,None
+              except (OSError,ValueError):return 0,None
+          def cf(path,method='GET',body=None):
+              code,j=request('https://api.cloudflare.com/client/v4/accounts/'+account+path,token,method,body)
+              return code,j.get('result') if isinstance(j,dict) and j.get('success') is True else None
+          def get_checks(sha):
+              code,j=request('https://api.github.com/repos/'+repo+'/commits/'+sha+'/check-runs?per_page=100',os.environ['GH_TOKEN'])
+              if code!=200 or not isinstance(j,dict):return []
+              result=[]
+              for c in j.get('check_runs',[]):
+                  m=re.fullmatch(r'Workers Builds: (.+)',c.get('name',''))
+                  if not m or m[1] not in workers:continue
+                  u=re.fullmatch(r'https://dash\.cloudflare\.com/'+account+r'/workers/services/view/([^/]+)/production/builds/([a-f0-9-]{36})',c.get('details_url',''))
+                  if not u or u[1]!=m[1]:continue
+                  result.append((sha,m[1],u[2],c.get('status'),c.get('conclusion')))
+              return result
+          def cancel(check):
+              sha,name,build,status,conclusion=check
+              result={'worker':name,'build':build,'commit':sha,'githubStatus':status,'githubConclusion':conclusion,'cancelled':False}
+              if status=='completed':return result
+              code,b=cf('/builds/builds/'+build)
+              result['lookupHTTP']=code
+              if not isinstance(b,dict):return result
+              meta=b.get('build_trigger_metadata') or {}
+              if meta.get('commit_hash')!=sha or meta.get('branch')!='qualification/ff11-only' or str(meta.get('provider_account_name','')).lower()!='abvhiael' or meta.get('repo_name')!='420-integrated-v0.1':
+                  result['identityMismatch']=True;return result
+              if b.get('build_outcome') is not None or b.get('status') in ('stopped','completed','cancelled','failed','success'):return result
+              code,_=cf('/builds/builds/'+build+'/cancel','PUT')
+              result['cancelHTTP']=code
+              code,after=cf('/builds/builds/'+build)
+              result['readbackHTTP']=code
+              if isinstance(after,dict):
+                  result['outcome']=after.get('build_outcome')
+                  result['cancelled']=after.get('build_outcome') in ('cancelled','terminated') or after.get('status')=='cancelled'
+              return result
+          if not re.fullmatch(r'[0-9a-f]{32}',account) or not re.fullmatch(r'[A-Za-z0-9_-]+',token) or repo!='abvhiael/420-integrated-v0.1':
+              report['blocker']='Cloudflare credential or repository identity unavailable'
+          else:
+              checks=[c for sha in shas for c in get_checks(sha)]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:report['builds']=list(ex.map(cancel,checks))
+              code,scripts=cf('/workers/scripts')
+              report['workersLookupHTTP']=code
+              if isinstance(scripts,list):
+                  for name in sorted(workers):
+                      row={'worker':name,'verified':False,'changed':False}
+                      report['workers'].append(row)
+                      matches=[x for x in scripts if x.get('id')==name and re.fullmatch(r'[0-9a-f]{32}',str(x.get('tag','')))]
+                      if len(matches)!=1:continue
+                      path='/builds/workers/'+matches[0]['tag']
+                      code,config=cf(path);row['readHTTP']=code
+                      if not isinstance(config,dict):continue
+                      linked=config.get('git_repository') or {}
+                      if linked.get('provider_type')!='github' or str(linked.get('provider_account_name','')).lower()!='abvhiael' or linked.get('repo_name')!='420-integrated-v0.1' or linked.get('branch')!='main':continue
+                      patch={}
+                      previous={}
+                      for k in ('production_settings','previews_base_config'):
+                          settings=config.get(k)
+                          if not isinstance(settings,dict):continue
+                          old=settings.get('path_excludes') or []
+                          if not isinstance(old,list) or not all(isinstance(x,str) for x in old):continue
+                          new=list(dict.fromkeys(old+excludes))
+                          previous[k]={'excludes':old,'includes':settings.get('path_includes'),'root':settings.get('root_directory'),'build':settings.get('build_command'),'deploy':settings.get('deploy_command')}
+                          if new!=old:patch[k]={'path_excludes':new}
+                      if not previous:continue
+                      if patch:
+                          code,_=cf(path,'PATCH',patch);row['patchHTTP']=code
+                          if code not in (200,201):continue
+                          row['changed']=True
+                      code,after=cf(path);row['readbackHTTP']=code
+                      if not isinstance(after,dict):continue
+                      row['verified']=all(isinstance(after.get(k),dict) and set(old['excludes']+excludes).issubset(set(after[k].get('path_excludes') or [])) and after[k].get('path_includes')==old['includes'] and after[k].get('root_directory')==old['root'] and after[k].get('build_command')==old['build'] and after[k].get('deploy_command')==old['deploy'] for k,old in previous.items()) and after.get('previews_enabled')==config.get('previews_enabled')
+                      row['settingsChecked']=list(previous)
+              # Catch checks on the corrective request itself if they were registered late.
+              existing={x['build'] for x in report['builds']}
+              late=[c for c in get_checks(shas[-1]) if c[2] not in existing]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:report['builds']+=list(ex.map(cancel,late))
+          out=Path(os.environ['RUNNER_TEMP'])/'ff11-ci-control'/'result.json'
+          out.write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff11-ci-control
+          path: ${{ runner.temp }}/ff11-ci-control/result.json
+          retention-days: 7

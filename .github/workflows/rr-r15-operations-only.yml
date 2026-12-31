@@ -1,94 +1,73 @@
-name: RR-R15 isolated operational resilience qualification
+name: RR-R15 permanent evidence archive only
 on:
   push:
     branches: [qualification/rr-r15-operations-only]
     paths: ['.github/workflows/rr-r15-operations-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 3708079ffcd1f9c10eaf8f6db64a18ce91195af8
-      CANDIDATE_BRANCH: reefer-review-rr-r15-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: 816296db678b884bb7d4a280327a8dc5eaa34eb4
+      FINAL_TREE: 81a9f5b6253b341d95034a5fde14428d543c9414
     steps:
+      - name: Verify original operational qualification evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr15-archive"
+          mkdir -p "$e/files"
+          run=53054616755; job=164284879220; artifact=18365089998
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/run.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$e/job.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/artifact.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$e/original.zip"
+          printf '%s  %s\n' 00e2bd00cfe04239979412dc46d77884a1abb4fa399871982737e41632d7e9b8 "$e/original.zip" | sha256sum -c -
+          unzip -q "$e/original.zip" -d "$e/files"
+          (cd "$e/files"; sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr15-archive'
+          r,j,a=[json.loads((e/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+          assert r['id']==53054616755 and r['conclusion']=='success'
+          assert j['id']==164284879220 and j['run_id']==r['id'] and j['conclusion']=='success'
+          assert a['id']==18365089998 and a['workflow_run']['id']==r['id']
+          f=e/'files'
+          assert (f/'source.txt').read_text().splitlines()[:2]==[os.environ['FINAL_SHA'],os.environ['FINAL_TREE']]
+          log=(f/'operations.log').read_text()
+          assert log.count('--- PASS: Test')==42
+          assert '--- FAIL:' not in log and 'WARNING: DATA RACE' not in log
+          for name in ['MetricsConcurrentAndRedacted','RuntimeOwnedAPIMetrics','OperationalAlertsAndRecovery','TelemetrySupervisorCancellation','RSSOperationalHealth']:
+              assert '--- PASS: TestRRR15'+name in log
+          assert any(s['name']=='Focused operational, backup, runtime and retained boundary regressions' and s['conclusion']=='success' for s in j['steps'])
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R15',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],run_id=r['id'],job_id=j['id'],artifact_id=a['id'],archive_run_id=int(os.environ['GITHUB_RUN_ID']),pass_entries=42,new_test_entries=5,live_security_review=False,scope='local race-enabled operational, recovery and affected boundary regression tests'),indent=2)+'\n')
+          PY
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.EXPECTED_SHA }}
+          ref: qualification-evidence
           fetch-depth: 1
           sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            cmd/reefer-backup
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            docs/reefer-review
-            deployments/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind affected source and dependencies
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr15"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(reefer-review/http_metrics.go reefer-review/http.go reefer-review/news_standalone.go reefer-review/news_operations.go reefer-review/rr15_operational_metrics_test.go cmd/reefer-review/runtime.go cmd/reefer-review/supervisor.go cmd/reefer-review/rr15_operational_test.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git add "${files[@]}"
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R15: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr15/source.txt"
-          go version >> "$RUNNER_TEMP/rr15/source.txt"
-          python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
-          PY
-      - name: Focused operational, backup, runtime and retained boundary regressions
-        shell: bash
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -v ./reefer-review ./cmd/reefer-review ./cmd/reefer-backup -run '^(TestRRR15|TestRR9HTTPMetrics|TestRR9SecurityHeaders|TestRR9NoImplicitCORS|TestRR9RateLimit|TestRR9EncryptedBackup|TestRR9Backup|TestRRR04AtomicConcurrentLifecycleAndBackup|TestRRR04PublicationRuntimeLease|TestRRR04IntegratedHTTPRevisionConflictAndRestart|TestRRR02HealthTransitions|TestRRR02WorkerRetriesAndCancels|TestRRR02GracefulHTTPShutdown|TestRRR02StandaloneAndWorkerHealth|TestRRR02IntegratedStartupAndDurableDraft|TestRR8|TestRRR11|TestNewsSourceRegistry|TestRR7|TestRR4Session|TestRRR13HostedIngress|TestRRR10IntegratedDependencyOutage)' 2>&1 | tee "$RUNNER_TEMP/rr15/operations.log"
-          grep -q -- '--- PASS: TestRRR15MetricsConcurrentAndRedacted' "$RUNNER_TEMP/rr15/operations.log"
-          grep -q -- '--- PASS: TestRRR15OperationalAlertsAndRecovery' "$RUNNER_TEMP/rr15/operations.log"
-          grep -q -- '--- PASS: TestRRR15RSSOperationalHealth' "$RUNNER_TEMP/rr15/operations.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr15"
-          cd "$RUNNER_TEMP/rr15"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r15-operations
-          path: ${{ runner.temp }}/rr15
-          if-no-files-found: error
+          p="qualification/$FINAL_SHA/rr-r15"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr15-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R15: permanently archive qualified operational evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr15-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr15-readback"
+          (cd "$RUNNER_TEMP/rr15-readback/$p"; sha256sum -c SHA256SUMS; cd files; sha256sum -c SHA256SUMS)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

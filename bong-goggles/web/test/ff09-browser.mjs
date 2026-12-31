@@ -9,7 +9,21 @@ async function openAppearance(p){const details=p.locator('details').filter({has:
 const ready=p=>p.getByText('Connected · server authoritative',{exact:true}).waitFor({timeout:30000});
 async function get(p,path){const r=await p.request.get(path);assert.equal(r.status(),200,path);return r.json()}
 async function create(p,visibility){await p.goto(root);await ready(p);await p.getByLabel('Seats',{exact:true}).selectOption('2');await p.getByLabel('Visibility',{exact:true}).selectOption(visibility);await p.getByRole('button',{name:'Create room',exact:true}).click();await p.waitForURL(/\?room=/);await ready(p);return new URL(p.url()).searchParams.get('room')}
-async function start(a,b,id){await a.getByRole('button',{name:'Ready',exact:true}).click();await b.getByRole('button',{name:'Ready',exact:true}).click();await a.getByRole('button',{name:'Start synchronized match'}).click({timeout:30000});await a.waitForURL(/\?match=/);await ready(a);await b.goto(a.url());await ready(b);return new URL(a.url()).searchParams.get('match')}
+async function start(a,b,id){
+ const path=ff+'/rooms/'+id+'/ready',current=await get(a,path);
+ for(const p of [a,b]){
+  await p.locator('[data-ff-room-revision="'+current.revision+'"]').waitFor({timeout:30000});
+  const response=p.waitForResponse(r=>r.url()===path&&r.request().method()==='POST',{timeout:30000});
+  await p.getByRole('button',{name:'Ready',exact:true}).click();
+  const result=await response;assert.equal(result.status(),200,'ready consent HTTP '+result.status());const body=await result.json();assert.equal(body.revision,current.revision);assert.ok(body.ready.length>=1);
+  await p.getByRole('button',{name:'Not ready',exact:true}).waitFor({timeout:30000});
+ }
+ const confirmed=await get(a,path);assert.equal(confirmed.revision,current.revision);assert.equal(confirmed.ready.length,2,'both participants consented to exact rules revision');
+ console.log('FF09_BROWSER_READY_PASS revision='+current.revision);
+ const response=a.waitForResponse(r=>r.url()===ff&&r.request().method()==='POST',{timeout:30000});
+ await a.getByRole('button',{name:'Start synchronized match'}).click({timeout:30000});const started=await response;assert.equal(started.status(),201,'start HTTP '+started.status());
+ await a.waitForURL(/\?match=/);await ready(a);await b.goto(a.url());await ready(b);return new URL(a.url()).searchParams.get('match')
+}
 async function read(p,id){return (await get(p,ff+'/'+id)).match}
 async function move(p,id,a){const button=a.type==='decline'?p.getByRole('button',{name:'Decline robbing'}):p.getByRole('button',{name:new RegExp((a.type==='rob'?'Discard ':'Play ')+a.card+'$')});await button.waitFor({timeout:30000});const response=p.waitForResponse(r=>r.url()===ff+'/'+id+'/action'&&r.request().method()==='POST'&&r.request().postDataJSON()?.type===a.type&&r.request().postDataJSON()?.card===a.card,{timeout:30000});await button.click();const r=await response;assert.ok([200,409].includes(r.status()),'move status '+r.status());return r.status()}
 try{
@@ -33,4 +47,4 @@ try{
  await c.goto(a.url());await ready(c);await c.getByText('Spectator — concealed hands remain private',{exact:true}).waitFor();assert.equal(await c.getByLabel('Your hand',{exact:true}).count(),0);assert.equal(await c.getByRole('button',{name:'Abandon match'}).count(),0);assert.equal(await c.getByRole('heading',{name:'Room chat'}).count(),0);const spec=await read(c,match);assert.equal(spec.seat,-1);assert.deepEqual(spec.state.hand,[]);assert.deepEqual(spec.state.legalActions,[]);
  await a.getByRole('button',{name:'Abandon match'}).click();await b.getByText('Abandoned — computer substituted',{exact:true}).waitFor({timeout:30000});await b.getByRole('button',{name:'Abandon match'}).click();await b.getByText('Match abandoned',{exact:true}).waitFor({timeout:30000});
  assert.deepEqual(errors,[]);console.log('FF09_BROWSER_PASS actual two-browser complete game; actions='+actions+' robDecisions='+rob+'; private invitations, public joins, profile art, chat, recovery, rematch, history, spectator and abandonment');
-}finally{await browser.close()}
+}catch(e){for(const [i,c] of contexts.entries()){for(const p of c.pages()){try{console.error('FF09 browser '+i+' '+new URL(p.url()).pathname+' status: '+(await p.locator('#ff-online').innerText({timeout:1000})).slice(0,1800))}catch{}}}throw e}finally{await browser.close()}

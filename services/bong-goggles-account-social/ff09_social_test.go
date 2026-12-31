@@ -7,7 +7,7 @@ func ff09Deck(s *ff.State,hands [][]string,turned string)[]string{
 }
 type ff09Deal struct{Hands [][]string;Turned string}
 func ff09Replay(t *testing.T,deals []ff09Deal,choose func(*ff.State,[]ff.Action)ff.Action)(ff.AuthorityRecord,*ff.State){
- t.Helper();c:=ffRules(ffDefaultConfig(),2);s,e:=ff.CreateGame(c);if e!=nil{t.Fatal(e)}
+ t.Helper();c:=ffRules(ffDefaultConfig(),2);c.Seed=1;s,e:=ff.CreateGame(c);if e!=nil{t.Fatal(e)}
  rec:=ff.AuthorityRecord{Version:1,Config:c,Steps:[]ff.AuthorityStep{}}
  for i:=0;i<500&&s.Phase!="complete";i++{legal:=ff.LegalActions(s);if len(legal)==0{t.Fatal("fixture deadlock")};a:=choose(s,legal);step:=ff.AuthorityStep{Action:a};if a.Type=="deal"{d:=deals[min(s.HandNo,len(deals)-1)];step.Deck=ff09Deck(s,d.Hands,d.Turned)}
   s,e=ff.ApplyAuthority(s,step);if e!=nil{t.Fatal("fixture",s.Phase,a,e)};rec.Steps=append(rec.Steps,step)

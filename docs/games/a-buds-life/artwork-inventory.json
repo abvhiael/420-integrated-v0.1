@@ -94,7 +94,14 @@
     "gfx05MortimerIndependentReadback": "qualification/abl-gfx05-11/independent-readback.json",
     "gfx05MortimerStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
     "gfx05MortimerMergeCommit": "49497446c4f99a068554630c1e00014dbefc28da",
-    "gfx05MortimerClosureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
+    "gfx05MortimerClosureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json",
+    "gfx05BuddySourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+    "gfx05BuddyQualification": "qualification/abl-gfx05-12/final-native-qualification.json",
+    "gfx05BuddyReconciliation": "qualification/abl-gfx05-12/upload-reconciliation.json",
+    "gfx05BuddyCalibration": "qualification/abl-gfx05-12/final-anchor-calibration.json",
+    "gfx05BuddyConsolidatedReview": "qualification/abl-gfx05-12/abl-contact-gfx-05-buddy-badger-all-poses.png",
+    "gfx05BuddyIndependentReadback": "qualification/abl-gfx05-12/independent-readback.json",
+    "gfx05BuddyStatus": "Qualified static artwork; integration pending."
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -60146,6 +60153,5892 @@
         "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 392,
+      "height": 482,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 336758,
+      "sha256": "3ebcde95fdf3de6b1d0dc7fab839147e4453ae708f1d0cc3c4c474a072de2d4f",
+      "gitBlob": "4f90feb8edede77902dc90a0ac0d743832ad1f76",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "4f90feb8edede77902dc90a0ac0d743832ad1f76",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        376,
+        466
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          215,
+          456
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              192,
+              70
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              249,
+              70
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              156,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              192,
+              290
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              63,
+              61
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              325,
+              56
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              156,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              274,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              215,
+              456
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0022993702168800706
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 358,
+      "height": 481,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 289829,
+      "sha256": "823482f1d9d98c27623064093c686751a577357d8138b798872cb740e3b193a0",
+      "gitBlob": "5c1a39a63468987fb32f5e2e588135e21804c6b9",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "5c1a39a63468987fb32f5e2e588135e21804c6b9",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        342,
+        465
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          206,
+          455
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              243,
+              141
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              292,
+              182
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              146,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              195,
+              303
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              156,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              266,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              146,
+              455
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              266,
+              455
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              206,
+              455
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020513853857771006
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 502,
+      "height": 474,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 396609,
+      "sha256": "b2afa2dd294497298bca2e02c81e45527f5aec99d8be260877bb2847166d99f6",
+      "gitBlob": "0854b7eb2d9b0c3b7a6336ba243b5e33b5a61562",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "0854b7eb2d9b0c3b7a6336ba243b5e33b5a61562",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        486,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          250,
+          356
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              297,
+              131
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              330,
+              162
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              222,
+              162
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              321,
+              281
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              274,
+              223
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              401,
+              219
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              302,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              419,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              250,
+              356
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              250,
+              356
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0028947217674967344
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 540,
+      "height": 482,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 497078,
+      "sha256": "484c9b36403dd84cf658454b1e632f61e2e2a61e9a80048811e24f87900fac2c",
+      "gitBlob": "d74637194bd10ec434b7f379a484c874b02030e3",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "d74637194bd10ec434b7f379a484c874b02030e3",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        524,
+        466
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          346,
+          330
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              290,
+              97
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              351,
+              101
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              244,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              366,
+              258
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              290,
+              249
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              411,
+              124
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              411,
+              339
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              477,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              346,
+              330
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              346,
+              330
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0021439873002151917
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 396,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 301759,
+      "sha256": "69b12b4f82e4a94628df5d93052605549de89819c0c3eddefeb4dd9dab851d2c",
+      "gitBlob": "1ba17c34885b931bf8a2c0233ea548f87ee59a12",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "1ba17c34885b931bf8a2c0233ea548f87ee59a12",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        380,
+        453
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          214,
+          443
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              205,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              266,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              161,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              201,
+              295
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              67,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              332,
+              203
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              158,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              270,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              214,
+              443
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0021014011073285602
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 362,
+      "height": 477,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 289664,
+      "sha256": "355c478d73c2a54de60bec949e67c2f55a76e478f608a740f7288de8da802fe8",
+      "gitBlob": "50f50ae676b767a8cd4b8f5e0e35057ca1038101",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "50f50ae676b767a8cd4b8f5e0e35057ca1038101",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        346,
+        461
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          204,
+          451
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              207,
+              69
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              273,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              151,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              194,
+              300
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              243,
+              154
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              204,
+              229
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              148,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              259,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              204,
+              451
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019425966288877019
+    },
+    {
+      "assetId": "abl-character-buddy-badger-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-germination-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 460,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 398968,
+      "sha256": "e63e8e9ba518b734c7373c34a53a7d28e592f1d54b147b25270791c7dc44abc7",
+      "gitBlob": "b549a309b2fc5d73657a0f2ecf8dad52e236a6a1",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "b549a309b2fc5d73657a0f2ecf8dad52e236a6a1",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        444,
+        450
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          251,
+          414
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              200,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              259,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              153,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              234,
+              328
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              247,
+              319
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              298,
+              315
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              191,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              298,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              251,
+              414
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              251,
+              414
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00221633773773009
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 387,
+      "height": 486,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 360000,
+      "sha256": "7c3a5be80dd483df02fad2698958f6a690f142f49aba765d6ed49ff39dfdf5bb",
+      "gitBlob": "4474951da0239b1b1752b0cc304663b8dcc31bc6",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "4474951da0239b1b1752b0cc304663b8dcc31bc6",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        371,
+        470
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          212,
+          460
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              189,
+              70
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              246,
+              70
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              154,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              189,
+              292
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              62,
+              61
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              320,
+              57
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              154,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              271,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212,
+              460
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0022363377572306685
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 373,
+      "height": 492,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 316637,
+      "sha256": "5067f9e6a2094271b6bebe38846a6228216e5c4180da04645d6132882a8ca04d",
+      "gitBlob": "7fbbdfc8a502b0317b745bec79d176df2ed73a9d",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "7fbbdfc8a502b0317b745bec79d176df2ed73a9d",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        357,
+        476
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          215,
+          466
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              254,
+              145
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              305,
+              186
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              152,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              203,
+              310
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              162,
+              268
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              278,
+              268
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              152,
+              466
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              278,
+              466
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              215,
+              466
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019479998561253175
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 527,
+      "height": 490,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 400900,
+      "sha256": "84366c5c2e7a3aad0ff0a11de2bd0100b12eb8303c437458632217e8ea7490ec",
+      "gitBlob": "dda1f3783f1e16c8cee9801cbd1835dc893d96ec",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "dda1f3783f1e16c8cee9801cbd1835dc893d96ec",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        511,
+        474
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          263,
+          368
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              312,
+              135
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              347,
+              167
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              233,
+              167
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              337,
+              290
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              288,
+              231
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              421,
+              226
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              317,
+              464
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              441,
+              464
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              263,
+              368
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              263,
+              368
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.002687927337076354
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 540,
+      "height": 493,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 496151,
+      "sha256": "70c9e1084e5f578182202aebc6e879914b2b0211304f9520647938d10d17e772",
+      "gitBlob": "189a08a31a63940eb0fbd0285551a52c76305941",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "189a08a31a63940eb0fbd0285551a52c76305941",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        524,
+        477
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          346,
+          338
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              290,
+              99
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              351,
+              103
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              244,
+              172
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              366,
+              264
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              290,
+              255
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              411,
+              126
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              411,
+              347
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              477,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              346,
+              338
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              346,
+              338
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020852143405597377
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 393,
+      "height": 472,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 307639,
+      "sha256": "8dd9ebbeb1b0396e0d90de150f2e0049c059cd9e73a823fd531f3c07a65610a9",
+      "gitBlob": "c6213ca81053d6fc4848611820bd2042875c3d85",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "c6213ca81053d6fc4848611820bd2042875c3d85",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        377,
+        456
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          212,
+          446
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              203,
+              69
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              264,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              160,
+              148
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              200,
+              297
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              66,
+              200
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              329,
+              205
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              156,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              268,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212,
+              446
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020437955597170836
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 358,
+      "height": 470,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 297598,
+      "sha256": "cac863d8a68f45c2495ff9b13651a9ecf61f1732e521a103620ef2a2173b29ae",
+      "gitBlob": "cbe7995c59db8bcbd9580744c738f86116049aae",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "cbe7995c59db8bcbd9580744c738f86116049aae",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        342,
+        454
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          201,
+          444
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              204,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              270,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              149,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              192,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              240,
+              151
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              201,
+              226
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              146,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              256,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              444
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0018893443762810851
+    },
+    {
+      "assetId": "abl-character-buddy-badger-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 469,
+      "height": 467,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 404642,
+      "sha256": "e7ca27ca25b3f1eb8561c9b0471ac7b2e1878d580601dd2f90a99f8ccfd776da",
+      "gitBlob": "1595a6d05b088479c1c05adc4e3464705cfc809a",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "1595a6d05b088479c1c05adc4e3464705cfc809a",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        453,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          256,
+          415
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              203,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              265,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              156,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              238,
+              328
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              251,
+              320
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              304,
+              315
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              195,
+              433
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              304,
+              433
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              256,
+              415
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              256,
+              415
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020517223983630307
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 395,
+      "height": 490,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 366416,
+      "sha256": "76329b40f749b5972507a1e875f8d64b4bf4d47ce3d640cc18c5db5358665265",
+      "gitBlob": "506249b63bdeaa0e983993f058f3df60829b9e81",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "506249b63bdeaa0e983993f058f3df60829b9e81",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        379,
+        474
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          217,
+          464
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              193,
+              71
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              251,
+              71
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              157,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              193,
+              295
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              63,
+              62
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              327,
+              57
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              157,
+              464
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              277,
+              464
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              217,
+              464
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0022334325402691376
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 378,
+      "height": 486,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 309974,
+      "sha256": "258cb63a26f45bee08dce4e38ad007f9fc994cf04a73b5f3d2679a61bedcbdb2",
+      "gitBlob": "955e6c2c8867a900335cbaf505be6139b96df7c0",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "955e6c2c8867a900335cbaf505be6139b96df7c0",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        362,
+        470
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          218,
+          460
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              258,
+              143
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              309,
+              184
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              154,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              206,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              164,
+              265
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              282,
+              265
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              154,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              282,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              218,
+              460
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001979600256624017
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 553,
+      "height": 485,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 415837,
+      "sha256": "62c8684200e0b64fac73482f40547d25fd5b61d3b52a2b6d15239803868f6e73",
+      "gitBlob": "3e551f59e6469baca3a0a49901e780ed21b9cb2c",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "3e551f59e6469baca3a0a49901e780ed21b9cb2c",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        537,
+        469
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          276,
+          364
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              328,
+              134
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              364,
+              165
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              245,
+              165
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              354,
+              287
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              302,
+              228
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              442,
+              224
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              333,
+              459
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              463,
+              459
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              276,
+              364
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              276,
+              364
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.002726685529673845
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 540,
+      "height": 496,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 482018,
+      "sha256": "21b049cff579e0ca3071bc8f337753c3d97d00a2e5e91bfe5fb8022ad958b448",
+      "gitBlob": "5654a87a960de2466f9f87a617e3da1b66eafbf7",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "5654a87a960de2466f9f87a617e3da1b66eafbf7",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        524,
+        480
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          346,
+          340
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              290,
+              99
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              351,
+              104
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              244,
+              173
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              366,
+              266
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              290,
+              257
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              411,
+              127
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              411,
+              349
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              477,
+              470
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              346,
+              340
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              346,
+              340
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.002116493535845985
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 417,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 320429,
+      "sha256": "8d8bc51d6ac05a390eb9f6410eac2fc96ddfe3e06fc59db9752836612d62751b",
+      "gitBlob": "792a6568660ab1dbe44032c12f3f57c6e28111f1",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "792a6568660ab1dbe44032c12f3f57c6e28111f1",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        401,
+        452
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          226,
+          442
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              216,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              281,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              170,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              212,
+              294
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              70,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              350,
+              203
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              166,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              285,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              442
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001954208089045193
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 358,
+      "height": 467,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 302304,
+      "sha256": "44ce99b7f088c3cbf04425057b8452d07e92707d62a3d126f59149ca2033b4cf",
+      "gitBlob": "a29d8168c10e0fc2419f58a1cfcac75af772c818",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "a29d8168c10e0fc2419f58a1cfcac75af772c818",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        342,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          201,
+          441
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              204,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              270,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              149,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              192,
+              294
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              240,
+              151
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              201,
+              224
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              146,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              256,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              441
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019257129065351863
+    },
+    {
+      "assetId": "abl-character-buddy-badger-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 485,
+      "height": 465,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 413187,
+      "sha256": "05fe05311a13ce5c447b23e1c125924e68c23f1d7884957618821d88625f2fe8",
+      "gitBlob": "9904252848c13a26e76e4594d784fa88265f308b",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "9904252848c13a26e76e4594d784fa88265f308b",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        469,
+        449
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          265,
+          413
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              210,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              274,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              161,
+              167
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              247,
+              327
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              260,
+              318
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              314,
+              314
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              201,
+              431
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              314,
+              431
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              265,
+              413
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              265,
+              413
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020201065645254
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 427,
+      "height": 500,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 422269,
+      "sha256": "16ed739789dad279d7045c2cd1d68d6f55163e6c4cd50b56a76848f51adadf42",
+      "gitBlob": "4a71e3628d2fef2821025ddc815e7a38059ab642",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "4a71e3628d2fef2821025ddc815e7a38059ab642",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        411,
+        484
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          235,
+          474
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              209,
+              72
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              272,
+              72
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              170,
+              151
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              209,
+              301
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              67,
+              63
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              58
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              170,
+              474
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              300,
+              474
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              235,
+              474
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0018247153928376966
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 402,
+      "height": 500,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 357298,
+      "sha256": "6036900edb86f8b4913e7d04b89f8ee66e98044363c13eb73a91d0d2b166d019",
+      "gitBlob": "8c832ea483989c3589e6433de1f72b6dcd2b2d69",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "8c832ea483989c3589e6433de1f72b6dcd2b2d69",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        386,
+        484
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          232,
+          474
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              274,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              330,
+              189
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              164,
+              151
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              219,
+              315
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              175,
+              273
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              300,
+              273
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              164,
+              474
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              300,
+              474
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              474
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016422438535539272
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 561,
+      "height": 502,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 456617,
+      "sha256": "ebf3cc80cb36d7999c8223788754fbd4eeb93058e1930ca1ec7ed19e9058aed8",
+      "gitBlob": "25cd3d596b338b64406541ae45a4628199e6de0a",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "25cd3d596b338b64406541ae45a4628199e6de0a",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        545,
+        486
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          280,
+          377
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              333,
+              138
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              370,
+              171
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              248,
+              171
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              359,
+              297
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              306,
+              236
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              449,
+              232
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              338,
+              476
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              470,
+              476
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              280,
+              377
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              280,
+              377
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.002318700981442943
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 545,
+      "height": 500,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 526033,
+      "sha256": "b8f2310706d80ec568513cdb6fd66df1a87a302b22fc3713353530f529710f0a",
+      "gitBlob": "65ed87b7bdb850adb572a812a48729ad72219974",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "65ed87b7bdb850adb572a812a48729ad72219974",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        529,
+        484
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          349,
+          343
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              292,
+              100
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              354,
+              105
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              246,
+              175
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              369,
+              268
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              292,
+              259
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              415,
+              128
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              415,
+              352
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              482,
+              474
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              349,
+              343
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              349,
+              343
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001848146185473571
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 423,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 351784,
+      "sha256": "097ce4e74e225e6b7cf7a5dd054ac933cddf9ce9d1a0218a25da866cd4c9e1f8",
+      "gitBlob": "2be4769c4384a37f9a4710ca1d7cf8fa489dc297",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "2be4769c4384a37f9a4710ca1d7cf8fa489dc297",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        407,
+        453
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          228,
+          443
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              219,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              285,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              172,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              215,
+              295
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              71,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              203
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              168,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              289,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              443
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0017089383402798318
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 396,
+      "height": 471,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 350523,
+      "sha256": "73eaa83894f0264424f998833b8c0c8130506b92ddb519c77253ba4dc329fa04",
+      "gitBlob": "db40ade60f01a2c4f50b5479a3020ef22e144772",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "db40ade60f01a2c4f50b5479a3020ef22e144772",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        380,
+        455
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          223,
+          445
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              227,
+              69
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              299,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              165,
+              147
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              212,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              266,
+              152
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              223,
+              226
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              161,
+              445
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              285,
+              445
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              223,
+              445
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015712202345464783
+    },
+    {
+      "assetId": "abl-character-buddy-badger-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 513,
+      "height": 469,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 458827,
+      "sha256": "c0a116e066786710c42c02499738e833ae5b46f8b46c67bbd3e97335cd409371",
+      "gitBlob": "bb34bb5ca726c3edae6051e6abf4fbc48ce8a312",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "bb34bb5ca726c3edae6051e6abf4fbc48ce8a312",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        497,
+        453
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          280,
+          417
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              222,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              290,
+              86
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              170,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              261,
+              330
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              275,
+              321
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              333,
+              317
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              213,
+              435
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              333,
+              435
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              280,
+              417
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              280,
+              417
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001685993562374798
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 424,
+      "height": 493,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 423015,
+      "sha256": "297c24b731f91330005dd14c09c7d95e74897aedac4116b4d7815ac805db810d",
+      "gitBlob": "6d572fa97f936b27728e69c2a7f551d71804f384",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "6d572fa97f936b27728e69c2a7f551d71804f384",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        408,
+        477
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          233,
+          467
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              208,
+              71
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              270,
+              71
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              168,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              208,
+              297
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              67,
+              62
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              352,
+              57
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              168,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              298,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              233,
+              467
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019223520172150128
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 395,
+      "height": 493,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 358292,
+      "sha256": "c8b5d5627613253180bae53014073e7a1c23b4512b1d688e2dbce933d441d8e3",
+      "gitBlob": "d11787ffaa60ec0a05550b3af92e715f57ba945a",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "d11787ffaa60ec0a05550b3af92e715f57ba945a",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        379,
+        477
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          228,
+          467
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              269,
+              145
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              324,
+              186
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              161,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              215,
+              310
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              172,
+              269
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              295,
+              269
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              161,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              295,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              467
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0017373953139819401
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 565,
+      "height": 494,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 466704,
+      "sha256": "03a6c5a5911c06d96b2f8ebb7176a5d57ff75d3dbc2972d5f9c3a3f2e3fbc13d",
+      "gitBlob": "eb46dc957ea36c77c4205ef284accaf4fd54e219",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "eb46dc957ea36c77c4205ef284accaf4fd54e219",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        549,
+        478
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          282,
+          371
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              335,
+              136
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              372,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              250,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              362,
+              293
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              309,
+              233
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              452,
+              228
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              341,
+              468
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              474,
+              468
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              282,
+              371
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              282,
+              371
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0024364261826825035
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 545,
+      "height": 503,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 534815,
+      "sha256": "c8bae0de284e68b94304e3fe0fb2ffcfc9c7947eed64f6f446cabd5a69a4eb55",
+      "gitBlob": "8bba04fdd5928c8aa4704c97313002e04d67d581",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "8bba04fdd5928c8aa4704c97313002e04d67d581",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        529,
+        487
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          349,
+          345
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              292,
+              101
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              354,
+              105
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              246,
+              176
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              369,
+              270
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              292,
+              260
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              415,
+              129
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              415,
+              354
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              482,
+              477
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              349,
+              345
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              349,
+              345
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019183637307254309
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 440,
+      "height": 467,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 362873,
+      "sha256": "cd972d812a7b2f56db8e0ce70d981c821153484daee5b6e87917b2812f478b55",
+      "gitBlob": "1a863ba9e197b754abe07f3037c54ba77568b2bd",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "1a863ba9e197b754abe07f3037c54ba77568b2bd",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        424,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          238,
+          441
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              228,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              297,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              179,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              224,
+              294
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              73,
+              198
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              370,
+              203
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              175,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              301,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              238,
+              441
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016974662478746094
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 401,
+      "height": 474,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 352970,
+      "sha256": "3224657c23e2750b5b93c8f7987b1553c0bc6b674f32a0ed0adbb670067edbb2",
+      "gitBlob": "8d1fe78d1125290d8fdccb2a195668d938731181",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "8d1fe78d1125290d8fdccb2a195668d938731181",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        385,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          226,
+          448
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              229,
+              69
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              303,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              167,
+              148
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              215,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              270,
+              153
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              226,
+              228
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              163,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              288,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              448
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015863267002163759
+    },
+    {
+      "assetId": "abl-character-buddy-badger-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-ripening-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 513,
+      "height": 471,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 459781,
+      "sha256": "67aea5293efdf7a2d7257ca7cb47a7f9b28afe7088db3710d1c16d5c4e122e7a",
+      "gitBlob": "aa7d32147b9ba4f9e0310e33040ccca87b5c2d64",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "aa7d32147b9ba4f9e0310e33040ccca87b5c2d64",
+        "origin": "Reconciled contour extraction"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        497,
+        455
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          280,
+          419
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              222,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              290,
+              86
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              170,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              261,
+              331
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              275,
+              323
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              333,
+              318
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              213,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              333,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              280,
+              419
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              280,
+              419
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001749708158976976
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-celebrating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 451,
+      "height": 497,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 439106,
+      "sha256": "a377b01d0d96c5d5cc4caf4ba477283f85819cf2a8c2ca70fe6f0a72822e754b",
+      "gitBlob": "da592a29616a0ed24dc7aa413785b77e257bdb1c",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "da592a29616a0ed24dc7aa413785b77e257bdb1c",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        16,
+        16,
+        435,
+        481
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          248,
+          471
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              221,
+              72
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              288,
+              72
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              179,
+              151
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              221,
+              299
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              70,
+              62
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              375,
+              58
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              179,
+              471
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              317,
+              471
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              248,
+              471
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.00208601323767532
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-disappointed.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 394,
+      "height": 493,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 362916,
+      "sha256": "b9336eb0cef1b55fdb2676cfcba97067ac46e994cc636c9dc96dfaf1b19bcee1",
+      "gitBlob": "367af9dbdff7f8de2763eff6fa680b683f258a75",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "367af9dbdff7f8de2763eff6fa680b683f258a75",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        16,
+        16,
+        378,
+        477
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          227,
+          467
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              269,
+              145
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              323,
+              186
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              160,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              215,
+              310
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              171,
+              269
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              294,
+              269
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              160,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              294,
+              467
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              227,
+              467
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0020613636380226023
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-working.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 563,
+      "height": 497,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 469100,
+      "sha256": "7b09871d868c9b68fcd75006fe53bf00876b49d402039c54b576c3f39542927b",
+      "gitBlob": "108fb5630732f8b86a51107c52f81ae0998efe48",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "108fb5630732f8b86a51107c52f81ae0998efe48",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        16,
+        16,
+        547,
+        481
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          281,
+          373
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              334,
+              137
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              371,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              249,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              360,
+              294
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              308,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              451,
+              229
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              339,
+              471
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              472,
+              471
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              281,
+              373
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              281,
+              373
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0028570675822998195
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-relaxing.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 549,
+      "height": 508,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 531289,
+      "sha256": "dda8d557c338ff406a4d0e20663e9cc41c9e597c70dcfd91383188fd0c7f0bf0",
+      "gitBlob": "365b4a63cd4562d0d0eaa399840c576428645188",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "365b4a63cd4562d0d0eaa399840c576428645188",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        533,
+        492
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          351,
+          348
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              295,
+              102
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              357,
+              106
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              248,
+              178
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              372,
+              272
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              295,
+              263
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              418,
+              130
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              418,
+              358
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              486,
+              482
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              351,
+              348
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              351,
+              348
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0022495632599387467
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-surprised.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 453,
+      "height": 474,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 372771,
+      "sha256": "4719949c16d9b58a17098aa1b5c35a8d00616033237ed3ecb072b1e9e7278dd7",
+      "gitBlob": "c669f90226e067d288c4d75c4347d0a36add58c3",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "c669f90226e067d288c4d75c4347d0a36add58c3",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        16,
+        16,
+        437,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          245,
+          448
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              234,
+              69
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              306,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              184,
+              148
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              230,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              75,
+              201
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              381,
+              206
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              180,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              310,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              245,
+              448
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0019102633396442124
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-contemplating.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 401,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 352807,
+      "sha256": "b2305fd2b3c08567c17d9226abac12907581c638d2314bdbf3a1abd19614e5bb",
+      "gitBlob": "a259104d2b36b4f67c879808bbbb68572fcd2cab",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "a259104d2b36b4f67c879808bbbb68572fcd2cab",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        16,
+        16,
+        385,
+        450
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          226,
+          440
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              229,
+              68
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              303,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              167,
+              146
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              215,
+              293
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              270,
+              150
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              226,
+              224
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              163,
+              440
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              288,
+              440
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              440
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0018602010692295452
+    },
+    {
+      "assetId": "abl-character-buddy-badger-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-harvest-affectionate.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Owner-approved static artwork and approximate layout registration only; no runtime approval.",
+      "width": 534,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 468288,
+      "sha256": "a6511927830c4007828f20db6ac2653bf6102d8f26ecd8ba36940c2d063f3b7e",
+      "gitBlob": "32c05df154f5391b94749fb20198eff2381de7ac",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "32c05df154f5391b94749fb20198eff2381de7ac",
+        "origin": "Retained uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        16,
+        16,
+        518,
+        450
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          292,
+          414
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              231,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              302,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              176,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              272,
+              328
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              287,
+              319
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              347,
+              315
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              221,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              347,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              292,
+              414
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              292,
+              414
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-12/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001965374812429414
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-germination-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2160,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2801212,
+      "sha256": "f0fc0f54b430f99151c216406412f9436b41285cb5982d4c038b845f654f390a",
+      "gitBlob": "310c4a3e1dfd6e50dcd8e25206cb0403cb29955c",
+      "characterId": "buddy-badger",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "310c4a3e1dfd6e50dcd8e25206cb0403cb29955c",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-taking-root-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2160,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2904918,
+      "sha256": "f7e2072b54c6f4090bbb2d084cc8efaeb34805d3449918b6cec71364da1cd873",
+      "gitBlob": "0f521d623b0663185687ca2a1ac07dcbcdd26061",
+      "characterId": "buddy-badger",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "0f521d623b0663185687ca2a1ac07dcbcdd26061",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-vegetative-growth-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2212,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2955857,
+      "sha256": "7c2baa3a7d48cf6ca3b8045c47d1a633e11e490a89e491c219697f7b1c80987a",
+      "gitBlob": "c768fd1dbb4ba1b06de917015dbe88a74b98c905",
+      "characterId": "buddy-badger",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "c768fd1dbb4ba1b06de917015dbe88a74b98c905",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-flowering-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2244,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3197933,
+      "sha256": "4d4ab9ab06b5ddb067da5b6ab97abc4953fc9c9e54a77a30676a40c93154a8bc",
+      "gitBlob": "d9bd30074de80b8165a3ee075274516aabf85b90",
+      "characterId": "buddy-badger",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "d9bd30074de80b8165a3ee075274516aabf85b90",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-ripening-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2260,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3249484,
+      "sha256": "fc16a8ccef7e40f1b11183ab1aaa3172eb2b9ed3ddc1ae7c049416c92371d302",
+      "gitBlob": "584b0f4fc461a86b0d1378adf856ce07bb08e544",
+      "characterId": "buddy-badger",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "584b0f4fc461a86b0d1378adf856ce07bb08e544",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-buddy-badger-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/reference/abl-contact-gfx-05-buddy-badger-harvest-poses.png",
+      "milestone": "GFX-05.12",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2252,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3310493,
+      "sha256": "650d2e8f45af8db0485a666c7b30cf90962fe761d4d46fc32ef7b9ddf11bb51b",
+      "gitBlob": "7e3592f54d16b7515dd527492036e0736e3de8e5",
+      "characterId": "buddy-badger",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755",
+        "sourceBlob": "7e3592f54d16b7515dd527492036e0736e3de8e5",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-12/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-12/independent-readback.json"
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -60442,8 +66335,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 450,
-      "technicallyQualifiedCount": 450,
+      "registeredAssetCount": 492,
+      "technicallyQualifiedCount": 492,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -60839,8 +66732,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 66,
-      "technicallyQualifiedCount": 66,
+      "registeredAssetCount": 72,
+      "technicallyQualifiedCount": 72,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -60951,8 +66844,8 @@
           "character-pose"
         ],
         "status": "in-progress-native-candidates",
-        "registeredPhysicalAssets": 450,
-        "notes": "72 retained canonical neutrals; 378 of 504 additional non-neutral native combinations qualified across nine characters; no runtime approval."
+        "registeredPhysicalAssets": 492,
+        "notes": "72 retained canonical neutrals; 420 of 504 additional non-neutral native combinations qualified across ten characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",
@@ -61314,7 +67207,7 @@
       "total": 576,
       "neutral": 72,
       "additionalNonNeutral": 504,
-      "registered": 450
+      "registered": 492
     },
     "board": {
       "uniqueSpaces": 840,
@@ -62030,17 +67923,17 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 551,
-    "sourceOnlyAssets": 105,
+    "runtimeCandidateAssets": 593,
+    "sourceOnlyAssets": 111,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 656,
-    "technicallyQualified": 656,
-    "sourceOnly": 105,
+    "physicalAssets": 704,
+    "technicallyQualified": 704,
+    "sourceOnly": 111,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 626802288,
+    "totalArtworkBytes": 661804660,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -62100,7 +67993,13 @@
     "gfx05MortimerRetainedNeutrals": 6,
     "gfx05MortimerRuntimeApproved": 0,
     "gfx05MortimerArtScaleAccepted": 42,
-    "gfx05MortimerProjectionExceptions": 36
+    "gfx05MortimerProjectionExceptions": 36,
+    "gfx05BuddyExpressiveNativeCandidates": 42,
+    "gfx05BuddySourceMasters": 6,
+    "gfx05BuddyRetainedNeutrals": 6,
+    "gfx05BuddyRuntimeApproved": 0,
+    "gfx05BuddyArtScaleAccepted": 42,
+    "gfx05BuddyProjectionExceptions": 42
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

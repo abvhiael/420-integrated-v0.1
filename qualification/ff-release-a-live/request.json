@@ -1,7 +1,6 @@
 {
-  "scope": "reconcile superseding canonical deployment; restore exact candidate only if affected delivery mismatches, then verify live files and browser; preserve existing config and main",
+  "scope": "targeted public cache reconciliation only if immutable deployment matches; no redeploy; final public browser acceptance",
   "merge": "70d38feea3e21128069843a83824b60566acc9bf",
-  "previousRun": 52874826796,
-  "observedReplacement": "0e630c6f-bbf8-4ad7-a6e4-a07321ad145d",
-  "candidateArtifact": 18291135280
+  "restorationRun": 52875244499,
+  "restorationArtifact": 18292152844
 }

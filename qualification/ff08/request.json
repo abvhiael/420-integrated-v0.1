@@ -1,6 +1,0 @@
-{
-  "source": "a57c20ce4768ef54e634cc9bf12cc2e829f15bba",
-  "priorRun": 52887087822,
-  "priorArtifact": 18297657169,
-  "scope": "two PostgreSQL tests only; restored literal function delimiters; preserve prior Go evidence"
-}

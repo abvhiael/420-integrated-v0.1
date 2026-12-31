@@ -1,0 +1,115 @@
+{
+  "milestone": "RR-R04",
+  "implementation_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+  "pr": 1941,
+  "baseline": "4fbb46f6719647be380659dad78936f71756e29d",
+  "scope": "Single-instance durable publication metadata, revisions, idempotency, moderation and tombstone, optimistic editing, migration, process interruption and encrypted backup/restore.",
+  "workflow_runs": [
+    {
+      "id": 52887904953,
+      "workflow_id": 377893552,
+      "name": "Reefer Review RR-8",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887904953",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903870,
+      "workflow_id": 377687709,
+      "name": "Reefer Review RR-2",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903870",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903780,
+      "workflow_id": 377837047,
+      "name": "Reefer Review RR-5",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903780",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903797,
+      "workflow_id": 377708046,
+      "name": "Reefer Review RR-3",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903797",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903790,
+      "workflow_id": 377672965,
+      "name": "Reefer Review RR-1",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903790",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903808,
+      "workflow_id": 377115572,
+      "name": "Reefer Review Audit",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903808",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903782,
+      "workflow_id": 377886192,
+      "name": "Reefer Review RR-7",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903782",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903817,
+      "workflow_id": 377852552,
+      "name": "Reefer Review RR-6",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903817",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903837,
+      "workflow_id": 377746011,
+      "name": "Reefer Review RR-4",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903837",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903794,
+      "workflow_id": 377708045,
+      "name": "Reefer Review Level 2 Integration",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903794",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887904104,
+      "workflow_id": 355414356,
+      "name": "420Docs Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887904104",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    },
+    {
+      "id": 52887903778,
+      "workflow_id": 377904479,
+      "name": "Reefer Review RR-9",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52887903778",
+      "head_sha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+    }
+  ],
+  "manually_dispatched": 0,
+  "unrelated_resource_runs": 0,
+  "artifact_count": 0,
+  "browser_tests": 5,
+  "limitations": [
+    "Repository-local legacy fixtures, not an inspected live production dataset.",
+    "Single-instance local filesystem; no shared filesystem or multi-instance claim.",
+    "External provider content and Rights recovery and ecosystem delivery remain separate.",
+    "No live deployment or additional paid infrastructure."
+  ]
+}

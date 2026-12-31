@@ -86,7 +86,13 @@
     "gfx05PrairieStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
     "gfx05PrairieCalibration": "qualification/abl-gfx05-10/final-anchor-calibration.json",
     "gfx05PrairieMergeCommit": "b181db0c6f0fd2002e1a341db542e41a3116d85e",
-    "gfx05PrairieClosureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json"
+    "gfx05PrairieClosureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json",
+    "gfx05MortimerSourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+    "gfx05MortimerQualification": "qualification/abl-gfx05-11/final-native-qualification.json",
+    "gfx05MortimerCalibration": "qualification/abl-gfx05-11/final-anchor-calibration.json",
+    "gfx05MortimerConsolidatedReview": "qualification/abl-gfx05-11/abl-contact-gfx-05-molasses-mortimer-all-poses.png",
+    "gfx05MortimerIndependentReadback": "qualification/abl-gfx05-11/independent-readback.json",
+    "gfx05MortimerStatus": "Qualified static artwork; integration pending."
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -54268,6 +54274,5876 @@
         "independentReadbackRef": "qualification/abl-gfx05-10/independent-readback.json"
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 850,
+      "height": 1552,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 1991182,
+      "sha256": "9d1de39f2b3c766a1b668cbf79f729cc98b764fec0b5f0e7316e5678d60b3d9c",
+      "gitBlob": "0a9c378ac4e8a044220463df2361e361b1705fac",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "0a9c378ac4e8a044220463df2361e361b1705fac",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        14,
+        14,
+        836,
+        1538
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          438,
+          1497
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              396,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              562,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              305,
+              569
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              462,
+              933
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              313,
+              743
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              753,
+              229
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              238,
+              1497
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              637,
+              1472
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              438,
+              1497
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005096401473126975
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 894,
+      "height": 1536,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 1704277,
+      "sha256": "84d532925903b191f8e2f8e95602d4aad5c25e20b37e896636345609305c7507",
+      "gitBlob": "3a3bf006e47c834a533b9bd20917d5284429cab7",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "3a3bf006e47c834a533b9bd20917d5284429cab7",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        14,
+        14,
+        880,
+        1522
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          414,
+          1489
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              537,
+              416
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              725,
+              514
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              414,
+              620
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              422,
+              973
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              267,
+              1071
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              545,
+              1063
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              284,
+              1489
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              545,
+              1481
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              414,
+              1489
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0003990400943795861
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 873,
+      "height": 1532,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 1834164,
+      "sha256": "68ab13503f64576e7a59279e86a8fcf1c5598d4ec11013846251b9bfa51d82a2",
+      "gitBlob": "3804502e06e160a6f9b302bc385e2075f0b88916",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "3804502e06e160a6f9b302bc385e2075f0b88916",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        14,
+        14,
+        859,
+        1518
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          461,
+          1485
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              457,
+              308
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              613,
+              349
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              309,
+              570
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              465,
+              938
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              572,
+              684
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              785,
+              652
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              301,
+              1485
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              621,
+              1477
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              461,
+              1485
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005244971251914855
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 1029,
+      "height": 1392,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 2232356,
+      "sha256": "8152b75a9da5c676c7e2f128f58f14a61f79081557328b4673eb8cb759c3395e",
+      "gitBlob": "2531c39e0b725c091d81bf2f2f7020218df1d26a",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "2531c39e0b725c091d81bf2f2f7020218df1d26a",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        16,
+        16,
+        1013,
+        1376
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          496,
+          1110
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              437,
+              326
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              592,
+              378
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              326,
+              585
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              548,
+              992
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              127,
+              1073
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              843,
+              666
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              659,
+              1280
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              887,
+              1132
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              496,
+              1110
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              496,
+              1110
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005174642666893561
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 907,
+      "height": 1546,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 2063488,
+      "sha256": "d88fb271b624e0d6ebe072c90adcdb0572e61b148a7a8610698030d583069a31",
+      "gitBlob": "c8150eab35bdbccffafa32aeca2bb39fc97a16bf",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "c8150eab35bdbccffafa32aeca2bb39fc97a16bf",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        15,
+        15,
+        892,
+        1531
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          449,
+          1498
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              429,
+              287
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              602,
+              369
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              280,
+              600
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              462,
+              946
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              189,
+              592
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              776,
+              600
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              238,
+              1498
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              660,
+              1490
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              449,
+              1498
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0004418928323113749
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 758,
+      "height": 1529,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 1778235,
+      "sha256": "3200d076b019703aa247b8f45c2c5fc53390c4cf2be1a9ea71f5de8fad7d52dc",
+      "gitBlob": "4c61013b3a0353eaa7875dd4ae4ba21d1a2be342",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "4c61013b3a0353eaa7875dd4ae4ba21d1a2be342",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        12,
+        12,
+        746,
+        1517
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          388,
+          1484
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              420,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              575,
+              331
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              257,
+              585
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              444,
+              936
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              542,
+              519
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              314,
+              797
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              208,
+              1484
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              567,
+              1476
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              388,
+              1484
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0005388442573681435
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-germination-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 1038,
+      "height": 1545,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 1982623,
+      "sha256": "f2ec3d7ba2b162c83bb81964bc8a35e71affdd95cf601b95d77ddc40d885b464",
+      "gitBlob": "a01e563a0247a3ca60912628d8a5edcdef4822f7",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "a01e563a0247a3ca60912628d8a5edcdef4822f7",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        17,
+        17,
+        1021,
+        1528
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          511,
+          1495
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              494,
+              313
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              651,
+              337
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              363,
+              600
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              519,
+              920
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              132,
+              658
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              906,
+              608
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              338,
+              1495
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              684,
+              1487
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              511,
+              1495
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0005326674183946978
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 348,
+      "height": 457,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 296205,
+      "sha256": "8e68a5eb2a24000bb53e5039b2dc12770000fcde5cf56a015b53ac2269209ade",
+      "gitBlob": "8d7121dbdf0f1881d78e688b4eda693099e23536",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "8d7121dbdf0f1881d78e688b4eda693099e23536",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        340,
+        449
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          222,
+          439
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              190,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              240,
+              75
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              142,
+              154
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              213,
+              269
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              37,
+              101
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              290,
+              42
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              144,
+              439
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              299,
+              435
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              439
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016621049724294499
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 327,
+      "height": 459,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 240640,
+      "sha256": "5dab830b441708c43e4ba01b96c4183232391acc2be96788fe23ed00bce19ffa",
+      "gitBlob": "f108abef4646d3e9210892f74711aff3ffa337cb",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "f108abef4646d3e9210892f74711aff3ffa337cb",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        319,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          188,
+          439
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              239,
+              143
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              280,
+              174
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              129,
+              184
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              182,
+              273
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              112,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              201,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              141,
+              439
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              235,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188,
+              439
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0017077185629822888
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 437,
+      "height": 456,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 321638,
+      "sha256": "cef5020951d3f2a5ecbc93d2d312d812e00a87ed6c87a7915c274c0bd63583ac",
+      "gitBlob": "52be5f630be82680fa34b03e4434d62ba9740596",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "52be5f630be82680fa34b03e4434d62ba9740596",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        8,
+        429,
+        448
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          196,
+          356
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              249,
+              136
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              279,
+              163
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              181,
+              183
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              261,
+              290
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              224,
+              238
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              314,
+              238
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              276,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              386,
+              433
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              196,
+              356
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              196,
+              356
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.002174814218820048
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 480,
+      "height": 459,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 385954,
+      "sha256": "9a82e3ea59475c3559ca5a517c5ad58e5e4ca83cd8e7e79d6c7759a7b00f51dd",
+      "gitBlob": "75b37058a70748e27653e9b0e817863da349c915",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "75b37058a70748e27653e9b0e817863da349c915",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        8,
+        8,
+        472,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          207,
+          326
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              204,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              257,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              130,
+              163
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              246,
+              263
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              204,
+              254
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              315,
+              141
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              406,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              337,
+              335
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              207,
+              326
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              207,
+              326
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016561773323906734
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 348,
+      "height": 458,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 257545,
+      "sha256": "87ff94314436ce69476dd703876f18b1f7d19eb07ab0d79fe2a971ab5f31e834",
+      "gitBlob": "49311811170a6d2a7992e34cc719293fb12e2b23",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "49311811170a6d2a7992e34cc719293fb12e2b23",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        8,
+        8,
+        340,
+        450
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          188,
+          440
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              188,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              237,
+              94
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              145,
+              164
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              193,
+              289
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              68,
+              227
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              304,
+              224
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              116,
+              440
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              261,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188,
+              440
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0017224504251342242
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 304,
+      "height": 456,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 227954,
+      "sha256": "b094ffe69e2fcf54eec68f9a832c8f05523adbac19ba84edf501f40b24ba2c69",
+      "gitBlob": "78803ceeebb2b8d3ddc4ce1875e070145ed63275",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "78803ceeebb2b8d3ddc4ce1875e070145ed63275",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        296,
+        448
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          192,
+          438
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              147,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              198,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              118,
+              166
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              193,
+              293
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              195,
+              137
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              157,
+              226
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              135,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              250,
+              434
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              192,
+              438
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0017198035539198239
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-taking-root-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 394,
+      "height": 433,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 301950,
+      "sha256": "fd3ba4936b7be1e7602c7804188d1aab30062b0fed63ec780c98127c334c8341",
+      "gitBlob": "0917a97e53678bfaaa19fb9d6220b4c86e05c9ab",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "0917a97e53678bfaaa19fb9d6220b4c86e05c9ab",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        8,
+        386,
+        425
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          203,
+          396
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              198,
+              74
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              257,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              144,
+              160
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              221,
+              289
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              305,
+              246
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              262,
+              248
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              175,
+              416
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              325,
+              411
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              203,
+              396
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203,
+              396
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014773906739165676
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 356,
+      "height": 462,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 317581,
+      "sha256": "83aa2098f1ec9839b79570e76379261e0760a8348b0e4648b25bcc660986262d",
+      "gitBlob": "4c989f0dcec352020b07d18440d02bd326eb09a5",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "4c989f0dcec352020b07d18440d02bd326eb09a5",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        348,
+        454
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          222,
+          444
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              195,
+              90
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              246,
+              73
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              144,
+              161
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              222,
+              277
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              40,
+              105
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              304,
+              35
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              146,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              299,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              444
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001566115186960465
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 334,
+      "height": 462,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 265753,
+      "sha256": "8b2e418d87d359931e9f27c2978ead0bf81db47304a15d473e748263afe1ae0d",
+      "gitBlob": "3e501bc931bb756940dba7583032b54ec99491e1",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "3e501bc931bb756940dba7583032b54ec99491e1",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        326,
+        454
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          183,
+          442
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              239,
+              132
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              280,
+              180
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              129,
+              183
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              180,
+              275
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              115,
+              236
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              205,
+              236
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              127,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              239,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              183,
+              442
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0013337009469942779
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 480,
+      "height": 459,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 367501,
+      "sha256": "2c8757526032116f3edc2a770f6d48919a616839092d412d558b59db023279d7",
+      "gitBlob": "582ac51437abb070d19f798d983857b52e93aaf8",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "582ac51437abb070d19f798d983857b52e93aaf8",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        8,
+        472,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          190,
+          362
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              273,
+              110
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              309,
+              149
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              168,
+              166
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              304,
+              293
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              196,
+              207
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              348,
+              218
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              295,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              422,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              190,
+              362
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              190,
+              362
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015862776268843893
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 496,
+      "height": 460,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 419601,
+      "sha256": "332762d0e362eed910eb774258498ce1935b2fe983032b50b4e4e46d36e0eda2",
+      "gitBlob": "d2f48f938ad1c85af9965776dd51dfaac27fe5e9",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "d2f48f938ad1c85af9965776dd51dfaac27fe5e9",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        8,
+        8,
+        488,
+        452
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          219,
+          343
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              234,
+              94
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              291,
+              91
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              157,
+              148
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              262,
+              277
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              268,
+              280
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              337,
+              140
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              437,
+              432
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              342,
+              329
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              219,
+              343
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              219,
+              343
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014750171926054788
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 371,
+      "height": 456,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 278963,
+      "sha256": "87d322cf90ed683d0a0dc77c48a493f412ae186b1912ba6e43d0e0dbd0458699",
+      "gitBlob": "521aa1bf39dfdfa0ced498a2e985386fe3652e46",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "521aa1bf39dfdfa0ced498a2e985386fe3652e46",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        8,
+        8,
+        363,
+        448
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          204,
+          438
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              200,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              250,
+              89
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              142,
+              156
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              207,
+              285
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              68,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              337,
+              202
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              123,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              284,
+              434
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              204,
+              438
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016572141015528791
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 327,
+      "height": 457,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 270439,
+      "sha256": "240a90d7046d26d644de29c510e29efef08c4427ac5a4184109a5f0518ac835c",
+      "gitBlob": "de43bb0f65e86fd248c921676fc4916e2ba2eece",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "de43bb0f65e86fd248c921676fc4916e2ba2eece",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        319,
+        449
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          206,
+          439
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              173,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              223,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              125,
+              161
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              221,
+              286
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              214,
+              135
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              164,
+              221
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              147,
+              439
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              264,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              206,
+              439
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001680824197940296
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-vegetative-growth-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 408,
+      "height": 446,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 347221,
+      "sha256": "62b42cc2a65e0d64cde355fd6ae0bb168fa682ccb23a63cba05a25c7f77ba4a7",
+      "gitBlob": "8173d7dc6b442c92617300d2dbe6af1dfc0fc8cb",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "8173d7dc6b442c92617300d2dbe6af1dfc0fc8cb",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        8,
+        400,
+        438
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          213,
+          412
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              195,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              253,
+              90
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              132,
+              169
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              239,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              307,
+              263
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              274,
+              274
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              153,
+              429
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              344,
+              429
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              213,
+              412
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              213,
+              412
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014304862271541834
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 350,
+      "height": 462,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 306997,
+      "sha256": "56a139d4d09175b30988031fd8d0f461b00a2f2dd6063e0cd6874e8caee2348c",
+      "gitBlob": "414b8964e479139ceb92268b4fd080e132811986",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "414b8964e479139ceb92268b4fd080e132811986",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        342,
+        454
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          220,
+          444
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              190,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              238,
+              76
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              139,
+              158
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              214,
+              275
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              37,
+              105
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              286,
+              47
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              144,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              296,
+              439
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              220,
+              444
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001581293355346796
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 340,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 256182,
+      "sha256": "1d8cce8e8323289fb0c92a4a0cc623282e53c4d92bb1f31b03ef130e85909e9e",
+      "gitBlob": "87d8477612992b618c194d1b3a5840f2176795b5",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "87d8477612992b618c194d1b3a5840f2176795b5",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        332,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          195,
+          446
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              241,
+              138
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              283,
+              177
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              131,
+              184
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              182,
+              275
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              116,
+              238
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              202,
+              235
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              141,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              249,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              195,
+              446
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014049019569616786
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 448,
+      "height": 468,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 330573,
+      "sha256": "6cba07b05d6c9960edf821d9c53c33b8d3c32aeed8d2997ff3931c0af3d10c68",
+      "gitBlob": "79861dfea5d9d59ee80c09b0564e73067346668e",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "79861dfea5d9d59ee80c09b0564e73067346668e",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        8,
+        440,
+        460
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          201,
+          365
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              255,
+              139
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              288,
+              172
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              185,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              265,
+              301
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              227,
+              242
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              327,
+              247
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              283,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              396,
+              445
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              201,
+              365
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              365
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0017253800284061092
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 464,
+      "height": 470,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 397244,
+      "sha256": "eab4cfce41e0a1872c2e3782f2541ada263f74667a56cf85143a562007d52e59",
+      "gitBlob": "0227455b464e155cc419c44ad433f6fefc265b8f",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "0227455b464e155cc419c44ad433f6fefc265b8f",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        8,
+        8,
+        456,
+        462
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          200,
+          350
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              213,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              269,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              144,
+              168
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              240,
+              283
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              200,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              317,
+              166
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              405,
+              449
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              320,
+              353
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              200,
+              350
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              350
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014378900464615475
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 350,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 269692,
+      "sha256": "8ef36fa858c1fe077f42f8f45a1edc31a5fe28c225d0b2724d3260adf595e97c",
+      "gitBlob": "95b4a9977ee2889f69396a4522741e017f821952",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "95b4a9977ee2889f69396a4522741e017f821952",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        8,
+        8,
+        342,
+        456
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          197,
+          446
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              191,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              240,
+              91
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              145,
+              161
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              201,
+              293
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              74,
+              230
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              310,
+              227
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              118,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              276,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              197,
+              446
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016101148612605394
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 322,
+      "height": 459,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 238920,
+      "sha256": "41f451e12175db14447c892df6ed1df62ba0a4a24654f1dc4b1d2a3af618364b",
+      "gitBlob": "3e854bca984b287a9519d551c9a682c9c48a588f",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "3e854bca984b287a9519d551c9a682c9c48a588f",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        314,
+        451
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          201,
+          441
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              162,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              213,
+              85
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              128,
+              162
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              203,
+              295
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              203,
+              138
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              160,
+              227
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              141,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              261,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              441
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001577647016853754
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-flowering-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 402,
+      "height": 439,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 311692,
+      "sha256": "68de395771f84d0979904c91c0782c850e31197fe6a55c0ce57d69e4106117b2",
+      "gitBlob": "864f7236177dd382c527669641032a91558db0ee",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "864f7236177dd382c527669641032a91558db0ee",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        8,
+        394,
+        431
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          203,
+          401
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              203,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              258,
+              86
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              141,
+              164
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              224,
+              291
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              309,
+              252
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              272,
+              256
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              171,
+              422
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              330,
+              417
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              203,
+              401
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203,
+              401
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0014601769696294218
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 353,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 328614,
+      "sha256": "373886e900da37fa96a9e36b1a8461f2730c8fad52878fe7840aef282cff50e4",
+      "gitBlob": "c5e653ce7112851f6a15291d4307a26774e8c090",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "c5e653ce7112851f6a15291d4307a26774e8c090",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        345,
+        456
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          222,
+          446
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              191,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              242,
+              76
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              140,
+              159
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              216,
+              276
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              35,
+              105
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              303,
+              45
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              145,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              299,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              446
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0014691513374399572
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 360,
+      "height": 465,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 286352,
+      "sha256": "d440e09be3e9515526e070f561f9c737f8cad5f89652bb853f35dbd495821c7f",
+      "gitBlob": "a71c74eb24067ce79cd681eef0e247d94b361389",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "a71c74eb24067ce79cd681eef0e247d94b361389",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        352,
+        457
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          201,
+          447
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              252,
+              135
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              296,
+              179
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              142,
+              186
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              186,
+              274
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              125,
+              237
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              218,
+              237
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              150,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              252,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              201,
+              447
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0012692517821763203
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 487,
+      "height": 465,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 399511,
+      "sha256": "bfe723e3432e6cc586fc31ed556a15b48a5288c1c95c52180dadfd8dd96bae51",
+      "gitBlob": "0cfd76a739e0fe46f960b1dabb187a2c08a3aa34",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "0cfd76a739e0fe46f960b1dabb187a2c08a3aa34",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        8,
+        479,
+        457
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          213,
+          353
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              269,
+              117
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              314,
+              154
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              187,
+              160
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              297,
+              280
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              246,
+              230
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              350,
+              230
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              316,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              429,
+              440
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              213,
+              353
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              213,
+              353
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0013556873299038737
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 510,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 460659,
+      "sha256": "d287497d8cc38d0e2d281e7b6f8de648ca36ec3f515aee2df7c6b29f5fc507fd",
+      "gitBlob": "7a2e8fea1e12385506dceb860003f3566d31585f",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "7a2e8fea1e12385506dceb860003f3566d31585f",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        8,
+        8,
+        502,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          226,
+          334
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              229,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              299,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              158,
+              158
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              270,
+              261
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              284,
+              276
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              132
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              452,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              373,
+              337
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              226,
+              334
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              226,
+              334
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001127246615788856
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 368,
+      "height": 456,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 290311,
+      "sha256": "3c5511d79d9ebf8fdd045e5fa41feafa8d71c5db72a4914250b4adf03bd02ced",
+      "gitBlob": "8b808699963aadc6a7a6c2bd37b39e6bc8d9a3a9",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "8b808699963aadc6a7a6c2bd37b39e6bc8d9a3a9",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        8,
+        8,
+        360,
+        448
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          203,
+          438
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              202,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              252,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              147,
+              156
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              209,
+              285
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              68,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              334,
+              202
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              123,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              283,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              203,
+              438
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015643377961136816
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 341,
+      "height": 455,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 286851,
+      "sha256": "8467b62200dccea13366c294290af04c81a747a02386ce59a6203a4ac21fae6a",
+      "gitBlob": "aca6dcf0b37b4c7b1d1d8ce8ae6baacc93cfe943",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "aca6dcf0b37b4c7b1d1d8ce8ae6baacc93cfe943",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        333,
+        447
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          212,
+          437
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              168,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              225,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              132,
+              161
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              223,
+              292
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              216,
+              139
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              170,
+              230
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              154,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              271,
+              435
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212,
+              437
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0013803083609818336
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-ripening-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 440,
+      "height": 443,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 376186,
+      "sha256": "0cb3f47ab1c8976b95ed7fc68e899e65849d8fb3a08669120de7ea7713d19006",
+      "gitBlob": "b8f7042c664b09fdea47afe7d8c97e06eb186ac5",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "b8f7042c664b09fdea47afe7d8c97e06eb186ac5",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        8,
+        432,
+        435
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          228,
+          407
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              210,
+              74
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              268,
+              76
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              139,
+              157
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              255,
+              278
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              334,
+              246
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              296,
+              253
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              164,
+              425
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              361,
+              420
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              228,
+              407
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              407
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001360910029727086
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-celebrating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-celebrating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 389,
+      "height": 466,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 383924,
+      "sha256": "9d34e89b60532b2b8b80d9b671566cdad67444f768f95ac0707b72af783b8ea7",
+      "gitBlob": "f722def92ec6895ec0a3aac1cf9312293d03295e",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "f722def92ec6895ec0a3aac1cf9312293d03295e",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "celebrating",
+      "alphaBounds": [
+        8,
+        8,
+        381,
+        458
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          246,
+          448
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              210,
+              94
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              262,
+              76
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              154,
+              165
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              240,
+              277
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              47,
+              106
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              344,
+              50
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              166,
+              448
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              325,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              246,
+              448
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015959030958909422
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-disappointed",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-disappointed.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 381,
+      "height": 463,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 319461,
+      "sha256": "76b4c79ce07a1975cc0cac65c273d1034fb2416c541996d4aaa8214795f2d202",
+      "gitBlob": "a596c7d3379d244f24a1817092fb2e9cc746f7c9",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "a596c7d3379d244f24a1817092fb2e9cc746f7c9",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "disappointed",
+      "alphaBounds": [
+        8,
+        8,
+        373,
+        455
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          210,
+          443
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              261,
+              139
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              302,
+              180
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              149,
+              183
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              205,
+              273
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              137,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              229,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              159,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              261,
+              440
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              210,
+              443
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015145569146666209
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-working",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-working.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 522,
+      "height": 464,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 423944,
+      "sha256": "3def693dfcf13e03436bf89737b2c75682da20e6970b02d6bcef74bf15f5e66c",
+      "gitBlob": "6a5a04ffab7825ab1daa745a3fe218fbe8ef9bd0",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "6a5a04ffab7825ab1daa745a3fe218fbe8ef9bd0",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "working",
+      "alphaBounds": [
+        8,
+        8,
+        514,
+        456
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          234,
+          342
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              288,
+              119
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              345,
+              158
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              201,
+              152
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              318,
+              276
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              264,
+              240
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              378,
+              230
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              336,
+              441
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              460,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              234,
+              342
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234,
+              342
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.001271526053023961
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-relaxing",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-relaxing.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 526,
+      "height": 467,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 509012,
+      "sha256": "ff21fe09d17d55bdb52125b774aa543de5a30ef11d3690263cc8e051ec6c993e",
+      "gitBlob": "affe4e544a5f07059b9c25ce3cd0b1d6c7047bf2",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "affe4e544a5f07059b9c25ce3cd0b1d6c7047bf2",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "relaxing",
+      "alphaBounds": [
+        8,
+        8,
+        518,
+        459
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          233,
+          332
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              245,
+              81
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              318,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              166,
+              150
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              278,
+              265
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              290,
+              271
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              384,
+              126
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              469,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              390,
+              335
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              233,
+              332
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              233,
+              332
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projected-scale",
+      "renderScalePerBuddyHeight": 0.0012019742612574514
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-surprised",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-surprised.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 399,
+      "height": 456,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 328762,
+      "sha256": "f1c73105d95a2472d1562fab16e7acb41dce48f34695aad63abc66cbdcbe3e10",
+      "gitBlob": "ff0ebdd486a3480d27a52f1bd7499899e9fc061a",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "ff0ebdd486a3480d27a52f1bd7499899e9fc061a",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "surprised",
+      "alphaBounds": [
+        8,
+        8,
+        391,
+        448
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          220,
+          438
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              216,
+              80
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              271,
+              89
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              166,
+              156
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              223,
+              290
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              87,
+              199
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              350,
+              202
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              140,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              300,
+              434
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              220,
+              438
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0015757369785871973
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-contemplating",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-contemplating.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 382,
+      "height": 455,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 332500,
+      "sha256": "3a6e72297ebfbc819f71b40c3ee03f10fbcd7fe94743947cbd0cdfbbb393d9dd",
+      "gitBlob": "0ab2262125f38a27ead5bf8491290c551a05dfaf",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "0ab2262125f38a27ead5bf8491290c551a05dfaf",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "contemplating",
+      "alphaBounds": [
+        8,
+        8,
+        374,
+        447
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "ground-proxy",
+        "pixel": [
+          234,
+          437
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              192,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              245,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              154,
+              161
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              242,
+              292
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              240,
+              137
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              192,
+              228
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              175,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              293,
+              433
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234,
+              437
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.0016496223410086598
+    },
+    {
+      "assetId": "abl-character-molasses-mortimer-harvest-affectionate",
+      "category": "character-pose",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-affectionate.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Static artwork and approximate layout registration only; no runtime approval.",
+      "width": 480,
+      "height": 444,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "transparent",
+      "byteLength": 422303,
+      "sha256": "2f0d58ed8ac6bafb3492d77bb69d61b51750d7feb0364f9ccc1b9b036e90616e",
+      "gitBlob": "a58f7d8f87cf4ef1d86e519a30e6c669f0c9efd1",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "a58f7d8f87cf4ef1d86e519a30e6c669f0c9efd1",
+        "origin": "Reconciled uploaded native artwork"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false,
+      "pose": "affectionate",
+      "alphaBounds": [
+        8,
+        8,
+        472,
+        436
+      ],
+      "productionBaseline": [
+        1536,
+        2048
+      ],
+      "baselineMet": false,
+      "nativeResolutionDisposition": "Native candidate; no artificial upscaling.",
+      "anchor": {
+        "type": "seat-proxy",
+        "pixel": [
+          251,
+          403
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              221,
+              77
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              279,
+              77
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              154,
+              154
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              281,
+              284
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              356,
+              254
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              320,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              182,
+              425
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              397,
+              419
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              251,
+              403
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              251,
+              403
+            ]
+          }
+        ],
+        "qualificationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json"
+      },
+      "scaleDisposition": "accepted-art-only-projection-exception",
+      "renderScalePerBuddyHeight": 0.001514106622724257
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-germination-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-germination-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 4152,
+      "height": 3104,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 13987330,
+      "sha256": "ba86a33d646607b50577afe0c987075c5d4fa7cff42ca286781d9502049971f8",
+      "gitBlob": "8c35e5f7200f9d3d10d4618e6a03ddef63f9d4cf",
+      "characterId": "molasses-mortimer",
+      "stage": "germination",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "8c35e5f7200f9d3d10d4618e6a03ddef63f9d4cf",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-taking-root-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-taking-root-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1920,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2336357,
+      "sha256": "523f173c6f70a954208320279379fb55ae55d3eeafa198cd176bd2d4b3810347",
+      "gitBlob": "112f3426ed93496daab5bccf89b1a84771c0f8a8",
+      "characterId": "molasses-mortimer",
+      "stage": "taking-root",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "112f3426ed93496daab5bccf89b1a84771c0f8a8",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-vegetative-growth-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-vegetative-growth-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1984,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2582954,
+      "sha256": "76729384218a70515a288e3949858cc70ce5a33bb6ef5a74a4e6ff5c57334384",
+      "gitBlob": "2d94e2546a7b79589ce7bab338e7016953c9fb32",
+      "characterId": "molasses-mortimer",
+      "stage": "vegetative-growth",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "2d94e2546a7b79589ce7bab338e7016953c9fb32",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-flowering-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-flowering-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 1856,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2353017,
+      "sha256": "1768ac511fd546ab7948e4e8009be4130861dcf330fe20e5807c979b4c066a41",
+      "gitBlob": "839c4272aba313c35e54d54bbb682a16fe781900",
+      "characterId": "molasses-mortimer",
+      "stage": "flowering",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "839c4272aba313c35e54d54bbb682a16fe781900",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-ripening-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-ripening-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2040,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2686825,
+      "sha256": "60c422b307d71adbc4c100d7be7b70cb1577983b3a7b1c95afbf88b77bc2a13c",
+      "gitBlob": "67c13c2364f7e30520a29d9c2ee854d129305a74",
+      "characterId": "molasses-mortimer",
+      "stage": "ripening",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "67c13c2364f7e30520a29d9c2ee854d129305a74",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-contact-gfx-05-molasses-mortimer-harvest-poses",
+      "category": "contact-sheet",
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/molasses-mortimer/reference/abl-contact-gfx-05-molasses-mortimer-harvest-poses.png",
+      "milestone": "GFX-05.11",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "approved",
+      "approvalScope": "Eight pixel-exact source rectangles.",
+      "width": 2104,
+      "height": 1152,
+      "format": "PNG",
+      "colourSpace": "Source encoding retained; explicit sRGB profile not independently qualified.",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 2997376,
+      "sha256": "90b0003fc2acfcb53d9f6daec1c54109042099af339528714c3c283d2127d1c0",
+      "gitBlob": "bd1823d276456134034092686f1ea57029bf3a7c",
+      "characterId": "molasses-mortimer",
+      "stage": "harvest",
+      "provenance": {
+        "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
+        "sourceBlob": "bd1823d276456134034092686f1ea57029bf3a7c",
+        "origin": "Pixel-exact native source assembly"
+      },
+      "technicalQualification": {
+        "status": "pass-native-candidate",
+        "reportRef": "qualification/abl-gfx05-11/final-native-qualification.json",
+        "repositoryGitBlobMatch": true,
+        "repositoryByteLengthMatch": true,
+        "independentReadbackRef": "qualification/abl-gfx05-11/independent-readback.json"
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -54564,8 +60440,8 @@
     {
       "category": "character-pose",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 408,
-      "technicallyQualifiedCount": 408,
+      "registeredAssetCount": 450,
+      "technicallyQualifiedCount": 450,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-04",
@@ -54961,8 +60837,8 @@
     {
       "category": "contact-sheet",
       "defaultClassification": "source-only",
-      "registeredAssetCount": 60,
-      "technicallyQualifiedCount": 60,
+      "registeredAssetCount": 66,
+      "technicallyQualifiedCount": 66,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-01–40"
@@ -55073,8 +60949,8 @@
           "character-pose"
         ],
         "status": "in-progress-native-candidates",
-        "registeredPhysicalAssets": 408,
-        "notes": "72 retained canonical neutrals; 336 of 504 additional non-neutral native combinations qualified and integrated across eight characters; no runtime approval."
+        "registeredPhysicalAssets": 450,
+        "notes": "72 retained canonical neutrals; 378 of 504 additional non-neutral native combinations qualified across nine characters; no runtime approval."
       },
       {
         "planId": "character-age-portraits",
@@ -55436,7 +61312,7 @@
       "total": 576,
       "neutral": 72,
       "additionalNonNeutral": 504,
-      "registered": 366
+      "registered": 450
     },
     "board": {
       "uniqueSpaces": 840,
@@ -56152,17 +62028,17 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 341,
-    "sourceOnlyAssets": 75,
+    "runtimeCandidateAssets": 551,
+    "sourceOnlyAssets": 105,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 608,
-    "technicallyQualified": 608,
-    "sourceOnly": 99,
+    "physicalAssets": 656,
+    "technicallyQualified": 656,
+    "sourceOnly": 105,
     "actualProductionMasters": 29,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 574713469,
+    "totalArtworkBytes": 626802288,
     "excludedNonArtwork": 29,
     "categoryCount": 33,
     "gfx04CandidateAssets": 168,
@@ -56216,7 +62092,13 @@
     "gfx05PrairieRetainedNeutrals": 6,
     "gfx05PrairieRuntimeApproved": 0,
     "gfx05PrairieArtScaleAccepted": 42,
-    "gfx05PrairieProjectionExceptions": 22
+    "gfx05PrairieProjectionExceptions": 22,
+    "gfx05MortimerExpressiveNativeCandidates": 42,
+    "gfx05MortimerSourceMasters": 6,
+    "gfx05MortimerRetainedNeutrals": 6,
+    "gfx05MortimerRuntimeApproved": 0,
+    "gfx05MortimerArtScaleAccepted": 42,
+    "gfx05MortimerProjectionExceptions": 36
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",

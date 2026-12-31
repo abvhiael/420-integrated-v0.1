@@ -1,0 +1,5 @@
+=== RUN   TestFF09PostgresSocial
+    ff09_social_integration_test.go:33: FF09_SOCIAL_PASS complete history, ten achievement predicates, appearance, privacy and one unanimous rematch
+--- PASS: TestFF09PostgresSocial (11.39s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	12.454s

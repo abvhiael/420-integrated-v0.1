@@ -190,6 +190,7 @@ func ffPersist(ctx context.Context,tx *sql.Tx,m *ffMatch,kind string,record any)
  if e=ffEvent(ctx,tx,m,kind,before,record);e!=nil{return e}
  if p.Status!="active"{
   if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.ff_results(match_id,revision,status,result) VALUES($1,$2,$3,$4)",p.ID,p.Revision,p.Status,string(ffJSON(map[string]any{"scores":m.Engine.Scores,"winners":m.Engine.Winners,"teams":m.Engine.Teams,"hands":m.Engine.HandNo,"substitutions":ffSubstitutions(p.Presence)})));e!=nil{return e}
+  if e=ffStorePlayerResults(ctx,tx,m);e!=nil{return e}
   if _,e=tx.ExecContext(ctx,"UPDATE bg_account_social.classic_rooms SET status='completed',revision=revision+1,updated_at=clock_timestamp() WHERE id=$1 AND status='in_game'",p.Room);e!=nil{return e}
  };return nil
 }

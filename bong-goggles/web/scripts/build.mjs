@@ -1,5 +1,6 @@
 import {publishFortyFivesArt} from './forty-fives-art-publish.mjs';
 import {publishFortyFivesLocal} from './forty-fives-local-publish.mjs';
+import {publishFF09Restricted} from './forty-fives-restricted-publish.mjs';
 import {publishRummyLocal} from './rummy-local-publish.mjs';
 import {publishTarabishArt} from './tarabish-art-publish.mjs';
 import {publishTarabishLocal} from './tarabish-local-publish.mjs';
@@ -186,7 +187,11 @@ await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
 await publishTarabishArt(root,out);
 await publishFortyFivesArt(root,out);
-await publishFortyFivesLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
+if(process.env.BG_FF09_RESTRICTED==='1'){
+ if(runtimeConfig.environment==='production'||!runtimeConfig.features.classicRooms||!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||process.env.CF_PAGES==='1'||process.env.CF_PAGES_BRANCH)throw Error('Forty-Fives restricted candidate requires non-production authenticated dependencies');
+ await publishFortyFivesLocal(root,out,{production:false,env:{...process.env,BG_FORTY_FIVES_ACTIVATION:'restricted-local'}});
+ await publishFF09Restricted(root,out);
+}else await publishFortyFivesLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await publishRummyLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'?'production-local':'disabled'),production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});

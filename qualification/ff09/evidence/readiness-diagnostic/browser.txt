@@ -1,0 +1,226 @@
+=== RUN   TestFF09BrowserToBrowser
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42486: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42512: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42540: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42522: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42536: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42566: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42588: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42600: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42612: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42626: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42640: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42632: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42666: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42650: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42678: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42690: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42710: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42696: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42726: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42746: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42740: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42752: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42760: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42774: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42784: remote error: tls: unknown certificate
+2026/12/31 05:17:29 http: TLS handshake error from 127.0.0.1:42802: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42822: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42830: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42832: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42846: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42868: remote error: tls: unknown certificate
+2026/12/31 05:17:30 http: TLS handshake error from 127.0.0.1:42854: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49432: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49444: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49446: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49456: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49470: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49484: remote error: tls: unknown certificate
+2026/12/31 05:17:39 http: TLS handshake error from 127.0.0.1:49500: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49504: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49518: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49546: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49556: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49568: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49570: remote error: tls: unknown certificate
+2026/12/31 05:17:40 http: TLS handshake error from 127.0.0.1:49572: remote error: tls: unknown certificate
+2026/12/31 05:17:43 http: TLS handshake error from 127.0.0.1:49588: remote error: tls: unknown certificate
+2026/12/31 05:17:43 http: TLS handshake error from 127.0.0.1:49592: remote error: tls: unknown certificate
+2026/12/31 05:17:43 http: TLS handshake error from 127.0.0.1:49596: remote error: tls: unknown certificate
+2026/12/31 05:17:44 http: TLS handshake error from 127.0.0.1:49606: remote error: tls: unknown certificate
+2026/12/31 05:17:44 http: TLS handshake error from 127.0.0.1:49612: remote error: tls: unknown certificate
+2026/12/31 05:17:44 http: TLS handshake error from 127.0.0.1:49622: remote error: tls: unknown certificate
+2026/12/31 05:17:45 http: TLS handshake error from 127.0.0.1:49638: remote error: tls: unknown certificate
+2026/12/31 05:17:45 http: TLS handshake error from 127.0.0.1:49644: remote error: tls: unknown certificate
+2026/12/31 05:17:49 http: TLS handshake error from 127.0.0.1:47940: remote error: tls: unknown certificate
+2026/12/31 05:17:49 http: TLS handshake error from 127.0.0.1:47950: remote error: tls: unknown certificate
+2026/12/31 05:17:49 http: TLS handshake error from 127.0.0.1:47954: remote error: tls: unknown certificate
+2026/12/31 05:17:49 http: TLS handshake error from 127.0.0.1:47964: remote error: tls: unknown certificate
+2026/12/31 05:17:49 http: TLS handshake error from 127.0.0.1:47974: remote error: tls: unknown certificate
+2026/12/31 05:17:53 http: TLS handshake error from 127.0.0.1:47978: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53572: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53588: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53596: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53608: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53624: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53640: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53690: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53682: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53706: remote error: tls: unknown certificate
+2026/12/31 05:18:30 http: TLS handshake error from 127.0.0.1:53718: remote error: tls: unknown certificate
+2026/12/31 05:18:55 http: TLS handshake error from 127.0.0.1:54690: remote error: tls: unknown certificate
+2026/12/31 05:18:57 http: TLS handshake error from 127.0.0.1:55698: remote error: tls: unknown certificate
+    ff09_browser_integration_test.go:18: browser qualification exit status 1 FF09_BROWSER_APPEARANCE_PASS
+        FF09_BROWSER_READY_PASS revision=4
+        FF09_BROWSER_READY_PASS revision=2
+        FF09 browser 0 /games/45s/online/ status: Forty-Fives — Online tables
+        Return to games
+        Local play (no account)
+        Multiplayer lobby
+        
+        Sign in with 420ID to continue.
+        
+        Sign in
+        FF09 browser 1 /games/45s/online/ status: Forty-Fives — Online tables
+        Return to games
+        Local play (no account)
+        Multiplayer lobby
+        
+        Connected · server authoritative
+        
+        State changed; refresh before choosing again.
+        
+        Hand 1 · dealing
+        
+        Waiting for deal
+        
+        Avatar, frame and table appearance
+        Seat 1 · You
+        
+        Side 1 · Dealer
+        
+        Connected
+        
+        Seat 2 · Member
+        
+        Side 2
+        
+        Connected
+        
+        Side 1: 0
+        Side 2: 0
+        
+        Trump: spades
+        
+        Untimed / automatic action
+        
+        Play JD
+        Play 3D
+        Play 7H
+        Play AD
+        Play 6C
+        Reconnect
+        Abandon match
+        Room chat
+        
+        Connected · only room participants
+        
+        Message
+        Send
+        FF09 browser 2 /games/45s/online/ status: Forty-Fives — Online tables
+        Return to games
+        Local play (no account)
+        Multiplayer lobby
+        
+        Connected · server authoritative
+        
+        Hand 1 · rob
+        
+        Your turn
+        
+        Avatar, frame and table appearance
+        Seat 1 · Member
+        
+        Side 1 · Dealer
+        
+        Connected
+        
+        Seat 2 · You
+        
+        Side 2
+        
+        Connected
+        
+        Side 1: 0
+        Side 2: 0
+        
+        Trump: spades
+        
+        Turn time: 30 seconds
+        
+        Discard 8C
+        Discard QD
+        Discard AS
+        Discard 4D
+        Discard KC
+        
+        Rob the turned trump: choose a discard or decline.
+        
+        Decline robbing
+        Reconnect
+        Abandon match
+        Room chat
+        
+        Connected · only room participants
+        
+        Message
+        Send
+        FF09 browser 3 /games/45s/online/ status: Forty-Fives — Online tables
+        Return to games
+        Local play (no account)
+        Multiplayer lobby
+        
+        Connected · server authoritative
+        
+        Hand 1 · dealing
+        
+        Spectator — concealed hands remain private
+        
+        Avatar, frame and table appearance
+        Seat 1 · Member
+        
+        Side 1 · Dealer
+        
+        Connected
+        
+        Seat 2 · Member
+        
+        Side 2
+        
+        Connected
+        
+        Side 1: 0
+        Side 2: 0
+        
+        Trump: spades
+        
+        Untimed / automatic action
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        locator.waitFor: Timeout 30000ms exceeded.
+        Call log:
+          - waiting for getByText('Abandoned — computer substituted', { exact: true }) to be visible
+        
+            at /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/test/ff09-browser.mjs:48:128 {
+          name: 'TimeoutError'
+        }
+        
+        Node.js v22.23.5
+        
+--- FAIL: TestFF09BrowserToBrowser (91.88s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	91.922s
+FAIL

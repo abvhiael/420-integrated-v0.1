@@ -12,7 +12,7 @@ cribbage:[2,4],'labyrinth-cribbage':[2,4],chess:[2,2],scrabble:[2,4],
 checkers:[2,2],backgammon:[2,2],dominoes:[2,4],'crazy-eights':[2,4],
 euchre:[4,4],'rollin-stoned':[2,4],'go-fish':[2,4],hearts:[4,4],
 go:[2,2],mahjong:[4,4],spades:[4,4],'500':[3,4],
-canasta:[2,4],tarabish:[4,4],'45s':[2,4],'120s':[4,4],
+canasta:[2,4],tarabish:[4,4],'45s':[2,10],'120s':[4,4],
 'deux-cents':[4,4],hola:[2,4],rook:[4,4],nines:[3,4],kaiser:[4,4]
 });
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -24,7 +24,7 @@ const types=new Set(['empty','invited','human','bot']);
 const modes=new Set(['open','ready','in_game','completed','cancelled']);
 const difficulties=new Set(['easy','medium','hard']);
 const validCount=(game,n)=>Number.isSafeInteger(n)&&
-(game==='russian-cribbage'?n===2:Object.hasOwn(ROOM_LIMITS,game)&&
+(game==='45s'?[2,3,4,5,6,8,10].includes(n):game==='russian-cribbage'?n===2:Object.hasOwn(ROOM_LIMITS,game)&&
  n>=ROOM_LIMITS[game][0]&&n<=ROOM_LIMITS[game][1]);
 export function validDominoesFormat(format,seats){
  if(!Number.isInteger(seats)||seats<2||seats>4||typeof format!=='string')return false;
@@ -50,6 +50,7 @@ if(s.controller!=='bot'&&s.difficulty)return null;
 return Object.freeze({index,controller:s.controller,team:s.team,subject:s.subject??'',difficulty:s.difficulty??''});
 });
 if(seats.some(s=>!s))return null;
+if(r.gameId==='45s'&&seats.some((s,i)=>s.team!==(r.seatCount>=4&&r.seatCount%2===0?i%2:i)))return null;
 const invites=r.invites.map(v=>{
 if(!v||!id(v.id)||!id(v.target)||!Number.isSafeInteger(v.seat)||v.seat<(r.gameId==='go'&&r.goRematch===true?0:1)||v.seat>=r.seatCount||
 !['pending','accepted','declined','cancelled','expired'].includes(v.status))return null;

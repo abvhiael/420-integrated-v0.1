@@ -9,7 +9,8 @@ const engine=['engine.mjs','profile.mjs','bot.mjs','bot-observation.mjs','bot-po
 const play=['index.html','table.css','entry.mjs','controller.mjs','persistence.mjs'];
 export function fortyFivesReleaseMode({env=process.env,production=false}={}){
  const mode=env.BG_FORTY_FIVES_ACTIVATION??(production&&env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'?'production-local':'disabled');
- if(!['disabled','production-local'].includes(mode))throw Error('Invalid Forty-Fives activation');
+ if(!['disabled','production-local','restricted-local'].includes(mode))throw Error('Invalid Forty-Fives activation');
+ if(mode==='restricted-local'&&(production||env.BG_FF09_RESTRICTED!=='1'||env.CF_PAGES==='1'||env.CF_PAGES_BRANCH))throw Error('Restricted local staging only');
  if(mode==='production-local'&&(!production||env.CF_PAGES!=='1'||env.CF_PAGES_BRANCH!=='main'))throw Error('Forty-Fives production release requires main Cloudflare Pages');
  return mode;
 }
@@ -31,7 +32,7 @@ export async function publishFortyFivesLocal(web,out,options={}){
 }
 export async function verifyFortyFivesLocal(web,out,options={}){
  const mode=fortyFivesReleaseMode(options),flag='core/forty-fives-release.js',paths=new Set([flag]);
- assert.equal(await readFile(resolve(out,flag),'utf8'),mode==='production-local'?enabled:disabled);
+ assert.equal(await readFile(resolve(out,flag),'utf8'),mode!=='disabled'?enabled:disabled);
  const artRoot='assets/games/45s/',sourceManifest=JSON.parse(await readFile(resolve(web,artRoot,'asset-manifest.json'),'utf8'));
  const approved=sourceManifest.assets.filter(a=>a.role==='runtime');assert.equal(approved.length,453);
  const art=JSON.parse(await readFile(resolve(out,artRoot,'asset-manifest.json'),'utf8'));assert.equal(art.assets.length,approved.length);
@@ -57,5 +58,5 @@ export async function verifyFortyFivesLocal(web,out,options={}){
   assert.deepEqual((await walk(resolve(out,base))).sort(),['artwork/index.html','local-manifest.json',...expected.keys()].sort());
  }
  let bytes=0;for(const name of paths)bytes+=(await stat(resolve(out,name))).size;
- return {enabled:mode==='production-local',assets:453,paths,bytes};
+ return {enabled:mode!=='disabled',assets:453,paths,bytes};
 }

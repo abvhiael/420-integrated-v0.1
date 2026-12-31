@@ -66,6 +66,7 @@ export function renderAccountSocial(state,{enabled=false}={}){
  return '<section class="account-social">'+heading('Your BongGoggles community')+
  '<p>Wallet-free conversations are off-chain, app-scoped and visible only to signed-in community members. Nothing here issues rewards or on-chain posts.</p>'+
  '<p>Signed in as <strong>'+escapeHtml(profile.displayName??'Member')+'</strong></p>'+
+ (state.fortyFivesOnline?'<p><a href="/games/45s/online/?view=history">Forty-Fives statistics and achievements</a> · <a href="/games/45s/online/">Online Forty-Fives tables</a></p>':'')+
  '<form data-social-profile><label>Display name<input name="displayName" required maxlength="80" value="'+escapeHtml(profile.displayName??'Member')+'"></label>'+
  '<label>Bio<textarea name="bio" maxlength="500">'+escapeHtml(profile.bio??'')+'</textarea></label><button type="submit">Save profile</button></form>'+
  '<form data-social-post><label>Write a post<textarea name="body" required maxlength="2000"></textarea></label><button type="submit">Publish off-chain post</button></form>'+

@@ -1,7 +1,7 @@
 {
-  "source": "3ddafd211a897372d82645cd73de9c5845d01005",
-  "scope": "Browser-only corrective qualification; preserve initial passing FF09 evidence",
-  "priorRun": 52900786401,
-  "priorArtifact": 18303786683,
-  "correction": "Explicit accessible control labels"
+  "source": "9e656177ea0b8c5b6aae0bbc8a44b89e29028851",
+  "scope": "Only browser qualification; previous passing server and protocol evidence retained; preserve both browser failure diagnostics",
+  "priorRun": 52904018173,
+  "priorArtifact": 18303834285,
+  "correction": "Retain appearance panel open state across rerenders, explicitly check visibility in browser"
 }

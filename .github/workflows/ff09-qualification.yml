@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3ddafd211a897372d82645cd73de9c5845d01005
+          ref: 9e656177ea0b8c5b6aae0bbc8a44b89e29028851
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -37,7 +37,7 @@ jobs:
       - name: Exact-source qualification manifest
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "3ddafd211a897372d82645cd73de9c5845d01005"
+          test "$(git rev-parse HEAD)" = "9e656177ea0b8c5b6aae0bbc8a44b89e29028851"
           echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff09-web" >> "$GITHUB_ENV"
           mkdir -p qualification/ff09/evidence
           git rev-parse HEAD > qualification/ff09/evidence/SOURCE
@@ -60,7 +60,15 @@ jobs:
           grep -F -- '--- PASS: TestFF09AchievementThresholds' "$d/initial/achievements.txt"
           grep -F 'FF09_STAGED 453' "$d/initial/staging.txt"
           printf "%s\n" bong-goggles/web/core/forty-fives-online.js > "$d/corrective-files.txt"
+          mkdir -p "$d/label-diagnostic"
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18303834285/zip > "$RUNNER_TEMP/ff09-label.zip"
+          echo '073a0f91cb861c0b5903e27d88560cd7bfb0f556f1534de300d43a0e3b6a242e  '"$RUNNER_TEMP/ff09-label.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/ff09-label.zip"
+          unzip -q "$RUNNER_TEMP/ff09-label.zip" SOURCE browser.txt corrective-files.txt -d "$d/label-diagnostic"
+          test "$(cat "$d/label-diagnostic/SOURCE")" = "3ddafd211a897372d82645cd73de9c5845d01005"
+          printf '%s\n' bong-goggles/web/core/forty-fives-online.js bong-goggles/web/test/ff09-browser.mjs > "$d/corrective-files.txt"
           node --check bong-goggles/web/core/forty-fives-online.js
+          node --check bong-goggles/web/test/ff09-browser.mjs
       - name: Stage restricted candidate and install Chromium
         working-directory: bong-goggles/web
         run: |

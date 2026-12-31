@@ -83,7 +83,7 @@ func(h *ReeferMailHandler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if len(r.Header.Values("Authorization"))!=1||!strings.HasPrefix(r.Header.Get("Authorization"),"Bearer ")||subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")),[]byte("Bearer "+h.cfg.ProviderToken))==1{http.Error(w,"unauthorized",401);return}
   owner,e:=h.auth(r);if e!=nil||!reefermail.ValidIdentity(owner)||owner==h.cfg.Sender{http.Error(w,"unauthorized",401);return}
   if h.service.Identities.ResolveIdentity(r.Context(),owner)!=nil{http.Error(w,"identity unavailable",503);return}
-  h.mu.Lock();defer h.mu.Unlock();if h.lock==nil||h.failed{http.Error(w,"unavailable",503);return};p:=h.disk.Preferences[owner]
+  h.mu.Lock();defer h.mu.Unlock();if h.lock==nil||h.failed||r.Context().Err()!=nil{http.Error(w,"unavailable",503);return};fresh,e:=h.auth(r);if e!=nil||fresh!=owner{http.Error(w,"unauthorized",401);return};p:=h.disk.Preferences[owner]
   if r.Method=="GET"{writeJSON(w,200,p);return}
   var q reefermail.PreferenceUpdate
   if r.Method!="PUT"||!decode(&q)||q.Muted&&!q.Enabled{http.Error(w,"invalid preference",400);return}

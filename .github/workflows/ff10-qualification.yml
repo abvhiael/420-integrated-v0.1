@@ -1,4 +1,4 @@
-name: FF-10 isolated responsive and endurance qualification
+name: FF-10 corrective multiplayer qualification
 on:
   push:
     branches: ['qualification/ff10-only']
@@ -6,43 +6,12 @@ on:
 permissions:
   contents: read
 env:
-  FF10_SOURCE: b86d8e2282a942eb416de695a34a0bd34a34525b
+  FF10_SOURCE: 3b780bb0e9ec024ef8b37b58b086eaadc92a06e6
+  ACCOUNT420_TEST_DSN: postgres://ff10:ff10_ci@localhost:5432/account420_test?sslmode=disable
 jobs:
-  engine:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.FF10_SOURCE }}
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Engine, legal play, bot and persisted-state endurance
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$FF10_SOURCE"
-          mkdir -p "$RUNNER_TEMP/ff10-engine"
-          node --test packages/forty-fives/ff10-endurance.test.mjs packages/forty-fives/tabletop/controller.test.mjs packages/forty-fives/ff07.test.mjs | tee "$RUNNER_TEMP/ff10-engine/results.log"
-          grep -F 'FF10_ENGINE_PASS' "$RUNNER_TEMP/ff10-engine/results.log"
-      - name: Seal evidence
-        if: always()
-        run: |
-          d="$RUNNER_TEMP/ff10-engine"; mkdir -p "$d"
-          git rev-parse HEAD > "$d/SOURCE"
-          git ls-tree -r HEAD packages/forty-fives > "$d/source-tree.txt"
-          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ff10-engine
-          path: ${{ runner.temp }}/ff10-engine/
-          retention-days: 7
   multiplayer:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 90
     services:
       postgres:
         image: postgres:16
@@ -53,8 +22,6 @@ jobs:
         ports:
           - 5432:5432
         options: --health-cmd "pg_isready -U ff10 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://ff10:ff10_ci@localhost:5432/account420_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,39 +31,33 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Durable concurrent matches and reconnects
+      - name: Affected durable authority, lock ordering, reconnect and concurrency
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$FF10_SOURCE"
-          mkdir -p "$RUNNER_TEMP/ff10-multiplayer"
-          go test -race -tags account420_integration -count=1 -parallel=25 -timeout=100m -v ./services/bong-goggles-account-social -run '^TestFF10ConcurrentMultiplayerEndurance$' | tee "$RUNNER_TEMP/ff10-multiplayer/results.log"
-          grep -F 'FF10_MULTIPLAYER_PASS matches=100 reconnects=100 concurrent_rooms=25' "$RUNNER_TEMP/ff10-multiplayer/results.log"
+          d="$RUNNER_TEMP/ff10-corrective"; mkdir -p "$d"
+          go test -race -tags account420_integration -count=1 -parallel=25 -timeout=75m -v ./services/bong-goggles-account-social -run '^(TestFF08AuthenticatedLifecycle|TestFF10ConcurrentMultiplayerEndurance)$' | tee "$d/results.log"
+          grep -F 'FF10_MULTIPLAYER_PASS matches=100 reconnects=100 concurrent_rooms=25' "$d/results.log"
       - name: Seal evidence
         if: always()
         run: |
-          d="$RUNNER_TEMP/ff10-multiplayer"; mkdir -p "$d"
+          d="$RUNNER_TEMP/ff10-corrective"; mkdir -p "$d"
           git rev-parse HEAD > "$d/SOURCE"
           git ls-tree -r HEAD packages/forty-fives/rulesgo services/bong-goggles-account-social > "$d/source-tree.txt"
           (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ff10-multiplayer
-          path: ${{ runner.temp }}/ff10-multiplayer/
+          name: ff10-corrective-multiplayer
+          path: ${{ runner.temp }}/ff10-corrective/
           retention-days: 7
-  browsers:
+  online:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - browser: chromium
-            games: 34
-          - browser: firefox
-            games: 33
-          - browser: webkit
-            games: 33
+        browser: [chromium, firefox, webkit]
     services:
       postgres:
         image: postgres:16
@@ -108,11 +69,7 @@ jobs:
           - 5432:5432
         options: --health-cmd "pg_isready -U ff10 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      ACCOUNT420_TEST_DSN: postgres://ff10:ff10_ci@localhost:5432/account420_test?sslmode=disable
       FF10_BROWSER: ${{ matrix.browser }}
-      FF10_GAME_COUNT: ${{ matrix.games }}
-      FF10_PLAYWRIGHT: ${{ github.workspace }}/bong-goggles/web
-      FF_INTERNAL_TABLETOP: '1'
       FF09_BROWSER_SCRIPT: ${{ github.workspace }}/bong-goggles/web/test/ff10-online-browser.mjs
     steps:
       - uses: actions/checkout@v4
@@ -126,52 +83,42 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Stage only approved Forty-Fives runtime and selected browser
-        id: stage
+      - name: Stage exact restricted multiplayer candidate
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$FF10_SOURCE"
-          d="$RUNNER_TEMP/ff10-browser"; mkdir -p "$d"
-          echo "FF10_EVIDENCE=$d" >> "$GITHUB_ENV"
-          echo "FF10_CANDIDATE=$RUNNER_TEMP/ff10-local" >> "$GITHUB_ENV"
+          d="$RUNNER_TEMP/ff10-corrective"; mkdir -p "$d"
           echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff10-online" >> "$GITHUB_ENV"
           FF09_WEB_ROOT="$RUNNER_TEMP/ff10-online" node test/ff09-stage.mjs | tee "$d/staging.log"
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps "$FF10_BROWSER"
           node --check core/forty-fives-online.js
-          node --check core/forty-fives-online-entry.js
-          node --test test/forty-fives-online.test.js | tee "$d/protocol.log"
-      - name: Actual local browser layout and complete-game endurance
+      - name: Qualify online-only offline recovery and affected authentication boundary
         run: |
           set -euo pipefail
-          node packages/forty-fives/tabletop/ff10-browser.mjs | tee "$FF10_EVIDENCE/local.log"
-          grep -F 'FF10_BROWSER_PASS' "$FF10_EVIDENCE/local.log"
-      - name: Actual restricted online browser layout and network interruption
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
-        run: |
-          set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestFF09BrowserToBrowser$' | tee "$FF10_EVIDENCE/online.log"
-          grep -F 'FF10_ONLINE_LAYOUT_PASS' "$FF10_EVIDENCE/online.log"
-          grep -F 'FF09_BROWSER_PASS' "$FF10_EVIDENCE/online.log"
+          d="$RUNNER_TEMP/ff10-corrective"
+          go test -race -tags account420_integration -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestFF09BrowserToBrowser$' | tee "$d/online.log"
+          grep -F 'FF10_OFFLINE_RECOVERY_PASS' "$d/online.log"
+          grep -F 'FF09_BROWSER_PASS' "$d/online.log"
       - name: Seal evidence
         if: always()
         run: |
-          d="$RUNNER_TEMP/ff10-browser"; mkdir -p "$d"
+          d="$RUNNER_TEMP/ff10-corrective"; mkdir -p "$d"
           git rev-parse HEAD > "$d/SOURCE"
-          git ls-tree -r HEAD packages/forty-fives bong-goggles/web/core/forty-fives-online.js bong-goggles/web/core/forty-fives-online-entry.js bong-goggles/web/core/forty-fives-online.css bong-goggles/web/test/ff10-online-browser.mjs bong-goggles/web/scripts/forty-fives-local-publish.mjs bong-goggles/web/scripts/forty-fives-restricted-publish.mjs services/bong-goggles-account-social/ff09_browser_integration_test.go > "$d/source-tree.txt"
+          git ls-tree -r HEAD packages/forty-fives bong-goggles/web/core/forty-fives-online.js bong-goggles/web/test/ff10-online-browser.mjs services/bong-goggles-account-social > "$d/source-tree.txt"
           (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ff10-${{ matrix.browser }}
-          path: ${{ runner.temp }}/ff10-browser/
+          name: ff10-corrective-${{ matrix.browser }}
+          path: ${{ runner.temp }}/ff10-corrective/
           retention-days: 7
   archive:
-    needs: [engine, multiplayer, browsers]
+    needs: [multiplayer, online]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
       actions: read
@@ -182,23 +129,24 @@ jobs:
           fetch-depth: 1
       - uses: actions/download-artifact@v4
         with:
-          pattern: ff10-*
-          path: qualification/ff10/evidence
+          pattern: ff10-corrective-*
+          path: qualification/ff10/corrective
           merge-multiple: false
-      - name: Verify and permanently retain actual outcomes
+      - name: Verify original retained results and archive corrective outcomes
         run: |
           set -euo pipefail
-          d=qualification/ff10/evidence
-          for x in engine multiplayer chromium firefox webkit; do
-            test "$(cat "$d/ff10-$x/SOURCE")" = "$FF10_SOURCE"
-            (cd "$d/ff10-$x"; sha256sum -c SHA256SUMS)
+          (cd qualification/ff10/evidence; sha256sum -c ARCHIVE.sha256)
+          d=qualification/ff10/corrective
+          for x in multiplayer chromium firefox webkit; do
+            test "$(cat "$d/ff10-corrective-$x/SOURCE")" = "$FF10_SOURCE"
+            (cd "$d/ff10-corrective-$x"; sha256sum -c SHA256SUMS)
           done
-          printf '{"source":"%s","run":"%s","engine":"%s","multiplayer":"%s","browsers":"%s","eightHourSoak":"not_run"}\n' "$FF10_SOURCE" "$GITHUB_RUN_ID" "${{ needs.engine.result }}" "${{ needs.multiplayer.result }}" "${{ needs.browsers.result }}" > "$d/STATUS.json"
+          printf '{"source":"%s","run":"%s","multiplayer":"%s","online":"%s","originalRun":"52987258185","eightHourSoak":"not_run"}\n' "$FF10_SOURCE" "$GITHUB_RUN_ID" "${{ needs.multiplayer.result }}" "${{ needs.online.result }}" > "$d/STATUS.json"
           (cd "$d"; find . -type f ! -name ARCHIVE.sha256 -print0 | sort -z | xargs -0 sha256sum > ARCHIVE.sha256; sha256sum -c ARCHIVE.sha256)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f "$d"
-          git commit -m 'FF-10: retain actual qualification outcomes [skip ci]'
+          git commit -m 'FF-10: retain corrective multiplayer qualification evidence [skip ci]'
           git push origin HEAD:refs/heads/implementation/ff-10-responsive-endurance
           git fetch --depth=1 origin refs/heads/implementation/ff-10-responsive-endurance
           test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"

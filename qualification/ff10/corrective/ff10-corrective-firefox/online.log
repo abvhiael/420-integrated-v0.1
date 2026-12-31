@@ -1,0 +1,11 @@
+=== RUN   TestFF09BrowserToBrowser
+    ff09_browser_integration_test.go:19: FF09_BROWSER_APPEARANCE_PASS
+        FF09_BROWSER_READY_PASS revision=4
+        FF10_ONLINE_LAYOUT_PASS
+        FF10_OFFLINE_RECOVERY_PASS
+        FF09_BROWSER_READY_PASS revision=2
+        FF09_BROWSER_ABANDONMENT_PASS both authoritative substitutions and terminal spectator notice
+        FF09_BROWSER_PASS actual two-browser complete game; actions=30 robDecisions=0; private invitations, public joins, profile art, chat, recovery, rematch, history, spectator and abandonment
+--- PASS: TestFF09BrowserToBrowser (69.59s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	70.648s

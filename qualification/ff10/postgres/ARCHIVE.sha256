@@ -1,0 +1,9 @@
+1d3d3f1d33501f648963dbb322a821cf079e7392f2256658e6a4a861aae0ab46  ./STATUS.json
+d93ffc5b4c3f34699218e37ba8bfbaac2aa6a10fac81408cfa7c47224eac29fd  ./ff10-postgres-endurance/SHA256SUMS
+70e6a891572e917e57ea9ac359feaaec8a2c0f2ad612b56cde810945f6674713  ./ff10-postgres-endurance/SOURCE
+7267fcf525156a3683476ff2624cb672de8377322a8d2102e219f29193a6a5d2  ./ff10-postgres-endurance/results.log
+21b59e1f45177ad6a07f8d05c01bb6f10f49d2c8b723bee4b403e7c773c3587e  ./ff10-postgres-endurance/source-tree.txt
+4e97077dc1c3281bb6cba4980b69f4bb5aa638292996420ca0a9eab43c0b9a0a  ./ff10-postgres-lifecycle/SHA256SUMS
+70e6a891572e917e57ea9ac359feaaec8a2c0f2ad612b56cde810945f6674713  ./ff10-postgres-lifecycle/SOURCE
+82ceab7ff133e7cf4a6be48c930043557ec5e9d96b1989985cdd9146453c626b  ./ff10-postgres-lifecycle/results.log
+21b59e1f45177ad6a07f8d05c01bb6f10f49d2c8b723bee4b403e7c773c3587e  ./ff10-postgres-lifecycle/source-tree.txt

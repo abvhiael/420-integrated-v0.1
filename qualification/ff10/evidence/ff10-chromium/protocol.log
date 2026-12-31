@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: all seven canonical room topologies; unrelated games remain bounded
+ok 1 - all seven canonical room topologies; unrelated games remain bounded
+  ---
+  duration_ms: 1.79726
+  type: 'test'
+  ...
+# Subtest: private projection and commands cannot manufacture card or actor authority
+ok 2 - private projection and commands cannot manufacture card or actor authority
+  ---
+  duration_ms: 1.539899
+  type: 'test'
+  ...
+# Subtest: ten approved achievement definitions and profile capability; no local awards
+ok 3 - ten approved achievement definitions and profile capability; no local awards
+  ---
+  duration_ms: 1.017316
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.638421

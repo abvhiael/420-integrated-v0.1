@@ -1,115 +1,79 @@
-name: RR-R10 isolated integration and sharing qualification
+name: RR-R10 permanent archive only
 on:
   push:
     branches: [qualification/rr-r10-integrations-only]
     paths: ['.github/workflows/rr-r10-integrations-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 44dccd22ddc08e2436c2e37f9cdf36d19ff287f8
-      CANDIDATE_BRANCH: reefer-review-rr-r10-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: 5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc
+      FINAL_TREE: e85de1f207ee4e7164de9a72ca973a3ab302da61
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 1
-          sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            services/smoke-signals
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            docs/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind and format exact affected source
+      - name: Verify original qualification evidence
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr10"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/integration_recovery.go reefer-review/integration_recovery_test.go reefer-review/service.go reefer-review/rr6_outbox.go reefer-review/ecosystem_share.go cmd/reefer-review/runtime.go cmd/reefer-review/integration_outage_test.go services/smoke-signals/reefer_share_compatibility_test.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add "${files[@]}"
-            git commit -m 'RR-R10: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr10/source.txt"
-          go version >> "$RUNNER_TEMP/rr10/source.txt"
+          e="$RUNNER_TEMP/rr10-archive"
+          mkdir -p "$e/files"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/52992591764" > "$e/run.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/164078682159" > "$e/job.json"
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/164078682159/logs" > "$e/job.log"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/18341721641" > "$e/artifact.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/18341721641/zip" > "$e/original.zip"
+          printf '%s  %s\n' '635eb8b25a85c9d6fff729b62254cbb040e07cac9f6d6ba847c9a056a9bffb38' "$e/original.zip" | sha256sum -c -
+          unzip -q "$e/original.zip" -d "$e/files"
+          (cd "$e/files"; sha256sum -c SHA256SUMS)
           python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr10-archive'
+          r,j,a=[json.loads((e/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+          assert r['id']==52992591764 and r['status']=='completed' and r['conclusion']=='success'
+          assert j['id']==164078682159 and j['run_id']==r['id'] and j['conclusion']=='success'
+          assert a['id']==18341721641 and a['workflow_run']['id']==r['id']
+          steps={s['name']:s['conclusion'] for s in j['steps']}
+          for n in ['Bind and format exact affected source','Compile affected runtime','Publication state and outbox race qualification','Integrated outage and affected runtime regressions','Actual consuming app projection contract','Static analysis of affected publication packages','Evidence manifest','Run actions/upload-artifact@v4']:
+              assert steps[n]=='success',n
+          f=e/'files'
+          assert (f/'source.txt').read_text().splitlines()[:2]==[os.environ['FINAL_SHA'],os.environ['FINAL_TREE']]
+          logs=[(f/n).read_text() for n in ['state-tests.log','runtime-tests.log','consumer-tests.log']]
+          assert sum(t.count('--- PASS:') for t in logs)==115
+          assert all('--- FAIL:' not in t for t in logs)
+          for marker in ['PASS supervised integrated outage','PASS actual Search lifecycle','PASS actual Notifications lifecycle','PASS actual canonical Mail lifecycle']:
+              assert marker in logs[1],marker
+          assert '--- PASS: TestRRR10SearchIntentGenerationAndCurrentState' in logs[0]
+          assert 'PASS actual SmokeSignals consumer' in logs[2]
+          assert 'PASS ReeferReview executable build' in (f/'build.log').read_text()
+          assert 'PASS affected vet' in (f/'vet.log').read_text()
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R10',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],run_id=r['id'],job_id=j['id'],artifact_id=a['id'],archive_run_id=int(os.environ['GITHUB_RUN_ID']),passed_entries=115,live_deployment=False,scope='actual integrated runtime and supervised outage, affected canonical service handler regressions, existing SmokeSignals resolver consuming real source HTTP projection'),indent=2)+'\n')
           PY
-          git sparse-checkout list >> "$RUNNER_TEMP/rr10/source.txt"
-      - name: Compile affected runtime
-        run: |
-          set -eo pipefail
-          { go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS ReeferReview executable build'; } 2>&1 | tee "$RUNNER_TEMP/rr10/build.log"
-      - name: Publication state and outbox race qualification
-        run: |
-          set -eo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v ./reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr10/state-tests.log"
-          grep -q -- '--- PASS: TestRRR10SearchIntentGenerationAndCurrentState' "$RUNNER_TEMP/rr10/state-tests.log"
-      - name: Integrated outage and affected runtime regressions
-        run: |
-          set -eo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr10/runtime-tests.log"
-          grep -q -- '--- PASS: TestRRR10IntegratedDependencyOutage' "$RUNNER_TEMP/rr10/runtime-tests.log"
-          grep -q 'PASS supervised integrated outage' "$RUNNER_TEMP/rr10/runtime-tests.log"
-          grep -q 'PASS actual Search lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
-          grep -q 'PASS actual Notifications lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
-          grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
-      - name: Actual consuming app projection contract
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./services/smoke-signals -run '^TestRRR10ReeferConsumerProjectionAndWithdrawal$' 2>&1 | tee "$RUNNER_TEMP/rr10/consumer-tests.log"
-          grep -q 'PASS actual SmokeSignals consumer' "$RUNNER_TEMP/rr10/consumer-tests.log"
-      - name: Static analysis of affected publication packages
-        run: |
-          set -eo pipefail
-          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr10/vet.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr10"
-          cd "$RUNNER_TEMP/rr10"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
         with:
-          name: rr-r10-qualification
-          path: ${{ runner.temp }}/rr10
-          if-no-files-found: error
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="qualification/$FINAL_SHA/rr-r10"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr10-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R10: permanently archive qualified source evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr10-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr10-readback"
+          (cd "$RUNNER_TEMP/rr10-readback/$p"; sha256sum -c SHA256SUMS; cd files; sha256sum -c SHA256SUMS)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

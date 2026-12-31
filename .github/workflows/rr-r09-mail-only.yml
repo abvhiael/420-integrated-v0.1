@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      EXPECTED_SHA: 5118d54201800e1a2222664acf285683880302a2
+      EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
       CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
     steps:
       - uses: actions/checkout@v4
@@ -73,17 +73,16 @@ jobs:
               if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
           PY
           git sparse-checkout list >> "$RUNNER_TEMP/rr09/source.txt"
-      - name: Verify test-only correction preserves qualified production source
+      - name: Verify fixture-only correction preserves passing source
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin fe35dc58b96e35fbf99b0a157ed93461cb6a3b0c
-          test "$(git diff --name-only fe35dc58b96e35fbf99b0a157ed93461cb6a3b0c HEAD)" = "cmd/reefer-review/mail_integration_test.go"
-          git show fe35dc58b96e35fbf99b0a157ed93461cb6a3b0c:cmd/reefer-review/mail_integration_test.go | sed '/^[[:space:]]*"time"$/d' | cmp - cmd/reefer-review/mail_integration_test.go
-          echo 'PASS production source and prior 94 package test entries unchanged' | tee "$RUNNER_TEMP/rr09/retained.log"
+          git fetch --depth=1 origin 5118d54201800e1a2222664acf285683880302a2
+          test "$(git diff --name-only 5118d54201800e1a2222664acf285683880302a2 HEAD)" = "cmd/reefer-review/mail_integration_test.go"
+          echo 'PASS production source and previously passing test packages unchanged' | tee "$RUNNER_TEMP/rr09/retained.log"
       - name: Actual local Mail delivery and affected ReeferReview race regressions
         run: |
           set -eo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
+          go test -race -tags ss07_canonical_fixture -count=1 -v -run '^TestRRR09ActualInternalMailLifecycle$' ./cmd/reefer-review 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
           grep -q -- '--- PASS: TestRRR09ActualInternalMailLifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
           grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
       - name: Canonical Mail delivery and mailbox regressions

@@ -1,0 +1,2396 @@
+{
+  "assets": 453,
+  "files": [
+    {
+      "path": "assets/games/45s/asset-manifest.json",
+      "bytes": 101132,
+      "sha256": "f9f13c1708ad30624a0e4421bc68abfeab9b866f8c4b557ed98fca39a4fd7ba0"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-01.png",
+      "bytes": 126714,
+      "sha256": "89205e5f49568af963871291cc1fb502d25eeddcd888e6453c1ab9b5cd3b5d33"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-02.png",
+      "bytes": 126748,
+      "sha256": "52bd08af7daf2f1e6456b6a110bcfb0db29d55ab70abb90ecdf75e1e1fded8ae"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-03.png",
+      "bytes": 119101,
+      "sha256": "1fd637e5a260414ee4000f10cd20009787bad659d6060d90185c630540ff5f50"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-04.png",
+      "bytes": 124669,
+      "sha256": "93e562c0ec40e5dc17498febfd8983a822e4686b25e6638f52ee0f2ae770a1df"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-05.png",
+      "bytes": 123995,
+      "sha256": "4db693380507d936dfe3108b8c6adcb311cae28b70cbb49d7f44160b4539a512"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-06.png",
+      "bytes": 133135,
+      "sha256": "48867438421f388223695efbeb3687bfa45086b8bbdb7308a8a98e71d4ed1f4e"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-07.png",
+      "bytes": 121919,
+      "sha256": "b9a3099d5662f2255d7a8272fb4da9820d842de44a94a517dbe0079927fd67b3"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-08.png",
+      "bytes": 119922,
+      "sha256": "6261d7ad4d1c0d2198b45999efc789efa77923c07c6c40c335711d0fedd9b5f8"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-09.png",
+      "bytes": 130265,
+      "sha256": "f4864b69d07f37b35a912d3bbf424b6e37a8d4202ebbfe7eabe3e2c085651399"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-10.png",
+      "bytes": 123071,
+      "sha256": "20e1a4af477b5dc1d750b787cbcb0390d9ef90af899dbd54597c4e2be47b3275"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-11.png",
+      "bytes": 119273,
+      "sha256": "6b4244004f36d2f59455f077513f7d849274770b7959a7ac6833803719f7c07a"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-12.png",
+      "bytes": 117176,
+      "sha256": "5def03a2e31319448a61b1827924026da2f3ffdb38803197dfedc4b5b721f114"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-13.png",
+      "bytes": 123133,
+      "sha256": "b35fe1dc042bca19dfd80169eb761a6e58c6a65704d53923a617829897d63fa2"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-14.png",
+      "bytes": 126004,
+      "sha256": "847097ad705d270389307152a1e79a975c8175c88ded0ea498204fe6f51c3886"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-15.png",
+      "bytes": 128468,
+      "sha256": "b2098d21c31271e2d5a9937bbab28e49e01c2760f7a8182365368cabf2e90427"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-16.png",
+      "bytes": 122912,
+      "sha256": "3ab00d911bdeeed5d53b49537107ff3a22015f1038fb9d87b5e99510b7f3dfa3"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-17.png",
+      "bytes": 126754,
+      "sha256": "31e659d26f4645712879760176e9b6cb7ad7106203456344b918ecd6374db0fa"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-18.png",
+      "bytes": 121336,
+      "sha256": "334a16db5cb266359faf7a8a4bf4b193f90becda120c9d1e7a8a06aa731ceef6"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-19.png",
+      "bytes": 119431,
+      "sha256": "8396305c2b56cd5e0c101d7a2fe585db5b85e27ba6677b7df2bd079f963073a5"
+    },
+    {
+      "path": "assets/games/45s/avatars/avatar-20.png",
+      "bytes": 121379,
+      "sha256": "4fbd797d75bd128c3f1cbec9ec6e591589431e492092fe7419cfa03c119547f1"
+    },
+    {
+      "path": "assets/games/45s/card-backs/atlantic-lobster.png",
+      "bytes": 350443,
+      "sha256": "98c671c54e4980fbe68eb4877586b82b37b754cb4cc1cb40052147e52da9ecb9"
+    },
+    {
+      "path": "assets/games/45s/card-backs/celtic-clover.png",
+      "bytes": 350443,
+      "sha256": "2e09818c181d4e4a52c7c6f3bbac7b076c15b0d5fb64c6faa679fcb3b2dc4bf8"
+    },
+    {
+      "path": "assets/games/45s/card-backs/heritage-tartan.png",
+      "bytes": 350443,
+      "sha256": "b43cb005d9a9758ec26b8548a78a62d6e951b9fad03d5cc77f5a032200642961"
+    },
+    {
+      "path": "assets/games/45s/card-backs/maritime-anchor.png",
+      "bytes": 350443,
+      "sha256": "c4d5a9aaea13dabd3b85fb12df7c310261a1432bd1d7fda721d5361bf42db416"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/10.png",
+      "bytes": 350443,
+      "sha256": "0776cd2f0378ecd0b0707bda9f16525f88fd925d85c379daa3990ed17159929b"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/2.png",
+      "bytes": 350443,
+      "sha256": "79982e16cf863e3ad145e0b975b48b270c4ed53f7158a9987d057752584dd097"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/3.png",
+      "bytes": 350443,
+      "sha256": "b73ace4e3a2b7bf38c9748d13779fddf5d0b696ccd4484d3f7421e3dde32c4e2"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/4.png",
+      "bytes": 350443,
+      "sha256": "40d9a91b63b88ad13f52de4ea06a5735f833c196a2942b170916f5c297dd952e"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/5.png",
+      "bytes": 350443,
+      "sha256": "f17a2775e9c8e957ae0c223713cb99009b89af5a56c265ce620920bab49b0952"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/6.png",
+      "bytes": 350443,
+      "sha256": "801bc58f9fe28326da6c7045d0de6f9a0ab6a395d2183bcaaabc062f56d89cb1"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/7.png",
+      "bytes": 350443,
+      "sha256": "83ac106c2761da7fcda9d9f17b35ecb9ec62b4aa9bd30cf9935d003fc9766518"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/8.png",
+      "bytes": 350443,
+      "sha256": "acced256992396367920fca4eaa8eafb997cee2e557bf740e675155d0053c89e"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/9.png",
+      "bytes": 350443,
+      "sha256": "4cdbb0fc16ebdc6b270fc6260b64046259f74e415e49e2f4c8459be0ffdc3b14"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/a.png",
+      "bytes": 163530,
+      "sha256": "3ff8dabdf1e1ca5c666827f54ab0fab01a9bd407fabacd86b17e09b478ea403d"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/j.png",
+      "bytes": 176669,
+      "sha256": "4b051329d2545cb9af8fa4b3e4cad02137fc647ef102cf87090dbd6bb18eecb8"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/k.png",
+      "bytes": 176809,
+      "sha256": "f58254229a641d50fe501d628b61bb535fd2ebd3e713eb9a098f8514665a5b00"
+    },
+    {
+      "path": "assets/games/45s/cards/clubs/q.png",
+      "bytes": 178667,
+      "sha256": "46906f260f9f0b85a84faf6d0e008fba4fb50accd94fe89b7341001f7449b628"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/10.png",
+      "bytes": 350443,
+      "sha256": "36fdc9eb088c18ecd9445fb175f56d985b38e87f35de673b30dcb0091423d74b"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/2.png",
+      "bytes": 350443,
+      "sha256": "2baea360ec4d3e464f6c6f1ce67e48888e0fa85212771e621829aaf81f321184"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/3.png",
+      "bytes": 350443,
+      "sha256": "2b2306d0298ad20f0ec85e31e4fc0992d5eabb4477be88439869b2b6440627c2"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/4.png",
+      "bytes": 350443,
+      "sha256": "1a929b4fe2897e202c31f471494791088436e1c067bf622e2ff87549dc88e9bf"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/5.png",
+      "bytes": 350443,
+      "sha256": "8fafd50913ec621607485594199a0284c9f1f0be16c60546ea41e17685335b46"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/6.png",
+      "bytes": 350443,
+      "sha256": "9ba1ed3f3ccd41a07cbeed167f6c8198c8b0a408c261ce10ef2e5adf45c05e62"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/7.png",
+      "bytes": 350443,
+      "sha256": "3c06df36cc7a424189f9bce40db04281faefa801efcad1da7dcf276755c5468f"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/8.png",
+      "bytes": 350443,
+      "sha256": "72986c9c748f144499383c8b6e71ee1e1175e49cade9bf2455b1310fcd297c79"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/9.png",
+      "bytes": 350443,
+      "sha256": "cc0c34e3bb8863e5877865f55fbccf5aa09f7ce999fdbd3a8746f79562478d48"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/a.png",
+      "bytes": 156342,
+      "sha256": "f2980ce9005de23d91a0f1394e3c4abd67be3ce44dbb5b3b2fa4663db75cea9a"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/j.png",
+      "bytes": 167323,
+      "sha256": "04f19df0e3635c31f3acbfdcfb9eb59f2a97748b39fc04abde274218736b2f12"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/k.png",
+      "bytes": 175817,
+      "sha256": "d4f8a10966d1f24f55fa1cc7395e49f84e81f1cf736649c1e3db00c3446cceaa"
+    },
+    {
+      "path": "assets/games/45s/cards/diamonds/q.png",
+      "bytes": 172295,
+      "sha256": "e9b7b278bc403943f72f3a56457339d1796f40cce0ee48e498373215258ac0e9"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/10.png",
+      "bytes": 350443,
+      "sha256": "c26d097cf68c2d9941b91d2c5eab96d812d017dddcf11dfae1d5031268ac3f81"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/2.png",
+      "bytes": 350443,
+      "sha256": "d0c9bdabca9f89b3886ba2a8438306b374e9f7e25ce166a36f7ae5e6209dbf74"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/3.png",
+      "bytes": 350443,
+      "sha256": "0e2883b34cf79de78f17ce0963d996808a3677d9e35cfd34908dc4ba7b7f76be"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/4.png",
+      "bytes": 350443,
+      "sha256": "2333a6e0d3f40db20fff1ae609e8aaeb739201cee572d0e159809d55df187251"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/5.png",
+      "bytes": 350443,
+      "sha256": "3e8b96e278b4fae8fbc48fe24217940cf0011db22ef17fdcd0e87721eca72f15"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/6.png",
+      "bytes": 350443,
+      "sha256": "e3d1a156c1de364ae5c4bbbc04eca7151b3dad7de387a8e00cd88cfd3e38980b"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/7.png",
+      "bytes": 350443,
+      "sha256": "a1bef80421bff5b646f2daec44ace4cc7df37e1553bcfa5eba2790750e91012b"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/8.png",
+      "bytes": 350443,
+      "sha256": "ac4e13bbe899c1ab37707cf1fb1c8c05a8a05c2c0be0f982782c902fa033f325"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/9.png",
+      "bytes": 350443,
+      "sha256": "d8b18fe2027933d3bf434077bf2f11459c4f93d00ad45bca4ab42ddf1fdbdb4c"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/a.png",
+      "bytes": 163317,
+      "sha256": "2a953152d346374272d80394e48a88d5daa372c634b82c6c6a8e20830b481ff1"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/j.png",
+      "bytes": 173853,
+      "sha256": "0ca8de6c498384a29c9a161b2526cda155f16b9c7a67f72ccca65a632770d407"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/k.png",
+      "bytes": 185406,
+      "sha256": "8c011ddcc49293705167f653526d773bb20e8ecd7633714bddcabaf3518d059a"
+    },
+    {
+      "path": "assets/games/45s/cards/hearts/q.png",
+      "bytes": 181482,
+      "sha256": "c335decf192506295c4ad9d847ccceccc9503bf25f3db0e858fb4bb50aaec31c"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/10.png",
+      "bytes": 350443,
+      "sha256": "8724298b3707c352ac69c33b589c23bc4b9831d824b0096aa93362cd2e793063"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/2.png",
+      "bytes": 350443,
+      "sha256": "9157be683dfb4643d7abc2cda925af72bee63fa68517647ccb3b4b12bc88de1d"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/3.png",
+      "bytes": 350443,
+      "sha256": "f0706255ba7d3150aa0065e540fa9752e28711530ad9cd4f8661490317b053ce"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/4.png",
+      "bytes": 350443,
+      "sha256": "161670ec511d4f8218005187b0a4e85d5b22bfd11d7496f840f2028b85fe47b2"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/5.png",
+      "bytes": 350443,
+      "sha256": "4e8c79b7394cce8eacfbe9359e87e5696923ac3227fd89f580a3cf812d6db466"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/6.png",
+      "bytes": 350443,
+      "sha256": "f45e6eef85e13ef60d1fa00ed901ef14c410e5620afa7a564f5dbe15ec25745f"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/7.png",
+      "bytes": 350443,
+      "sha256": "b043fc6bbbbc35210d87d58dcbdb65fd2454c3aa21c456e1d5acdc22ba1dd107"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/8.png",
+      "bytes": 350443,
+      "sha256": "5822d53804810c81e354168691362ce0f6898727b4d6fcdc662bee04313c8a18"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/9.png",
+      "bytes": 350443,
+      "sha256": "b3b61604bbd96b05c07b18dbad4e689726d95c382cacc6e8866d4c6a654b8489"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/a.png",
+      "bytes": 163992,
+      "sha256": "dd3149e61f2cef09206366b2a53d8bb54f21b0c13a08a5e03dd2fb67252d0c32"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/j.png",
+      "bytes": 182381,
+      "sha256": "2efe320f22ef2f0eb80438c60135e205fc3a8127043e20ce5cf07b0a969db2bd"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/k.png",
+      "bytes": 173292,
+      "sha256": "7dcb6eaa913e1b82e1918fd19a268312abb733b108eaeb03f5fb84f033636304"
+    },
+    {
+      "path": "assets/games/45s/cards/spades/q.png",
+      "bytes": 182845,
+      "sha256": "fa885a4a33544394167c16fee503d0ed8dfcd9a243f0ed8d21c6d9219481c382"
+    },
+    {
+      "path": "assets/games/45s/logo.png",
+      "bytes": 2897897,
+      "sha256": "4c76985162474fec693c99ea42b90499f4de6d2d30fa0afe0ab04cd0da3faece"
+    },
+    {
+      "path": "assets/games/45s/table-colors/burgundy.png",
+      "bytes": 512423,
+      "sha256": "bbebbc1da52a63bde1181bb27afe9099653335db9793285f335c94c86c573d58"
+    },
+    {
+      "path": "assets/games/45s/table-colors/emerald.png",
+      "bytes": 512423,
+      "sha256": "22926c2cbacec7c51182f2685224c55b295d14f9fc101ac6c962f79bb4cc61e6"
+    },
+    {
+      "path": "assets/games/45s/table-colors/felt-mask.png",
+      "bytes": 1575683,
+      "sha256": "1408e83ccfbfcfb77d0964425e59331efaca10acdc7b2d2e6d34d9754e17be59"
+    },
+    {
+      "path": "assets/games/45s/table-colors/navy.png",
+      "bytes": 512423,
+      "sha256": "23b052f7f3080fbd46af8e85e43ad427c950e17cd2217e9fcb8a0288d7ab9101"
+    },
+    {
+      "path": "assets/games/45s/table-colors/plum.png",
+      "bytes": 512423,
+      "sha256": "23bf4c78e0bce12fa5c25ca227a2bd66cc4ecc8b507a8af5ec3189acde694959"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-001.png",
+      "bytes": 108547,
+      "sha256": "605479620090637d2e9341d49032fc34ea8101dd05124e6ba2ad52158a256be7"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-002.png",
+      "bytes": 98882,
+      "sha256": "1d03bea5c0a7bffe3c666f60d0031af2751436dbcde8b4682769a799fe166149"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-003.png",
+      "bytes": 80161,
+      "sha256": "c75b63c0ec28e7f3e8b051cf9a9d9e4532c815ca5192fb7bb4729f8e0bac6c80"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-004.png",
+      "bytes": 38858,
+      "sha256": "9fe654da83b5d4dc81eed7596fad441de77febff200265124eea7d276b36720b"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-005-disabled.png",
+      "bytes": 14614,
+      "sha256": "f6b591658bd5046c524268997d734515a2f4ab9e8e5ce636f473bca3cee5b9b0"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-005-hover.png",
+      "bytes": 15021,
+      "sha256": "bac21fae8d91f3eb6fb90d5489ee68f282967d849847b418f57675187eec725f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-005-normal.png",
+      "bytes": 15866,
+      "sha256": "1df2c5057b10c8a13daacdc017c4536a5b153705c07e8a2849ed51b05cbca9c2"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-005-pressed.png",
+      "bytes": 13958,
+      "sha256": "a3be4e62cf2356d99db9ad87e9391ba14ee5c49cc0d0a965e86dd9439e28d44d"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-006.png",
+      "bytes": 84552,
+      "sha256": "49ace3c6f68327ecbe264ec0eab839705cc71530dc74b7facd381ecb64b36f92"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-007.png",
+      "bytes": 70137,
+      "sha256": "41aac7e678a35c0bf0e0bc120f2513236ee24570337fb2f7876811ec83dac20f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-008.png",
+      "bytes": 64324,
+      "sha256": "ed2c068e8d8c3a2840475eea55d06f0d5bbd267d1064e476865b9356ab8a429e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-009.png",
+      "bytes": 34118,
+      "sha256": "41a9afe7455c3f5a8acca543873c43c5bdba7d75641658d80fdc0319df044d8c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-010-disabled.png",
+      "bytes": 14465,
+      "sha256": "9fd0000a4125a31655bed39ca19225be8edd77eebaa139fb06b3b53d7aa29c8f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-010-hover.png",
+      "bytes": 14386,
+      "sha256": "79361701a86c2756f6d307a0b0fef5b593c1ceda4aa5cfc8b3c2b2ca6a54f44b"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-010-normal.png",
+      "bytes": 15431,
+      "sha256": "34f3e24b378a0ff7a029dcf65af5f4552fafec484eb433ca74aa7364a7e5f482"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-010-pressed.png",
+      "bytes": 13617,
+      "sha256": "771c29a4892c56a9030e02ea08b1612bafd715ee1e6aebe2a842c5f00187d28c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-011.png",
+      "bytes": 85740,
+      "sha256": "270a95a166a22b501a85b97c7a3a719de699a042d8eae3eccd74994b530685b1"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-012.png",
+      "bytes": 78268,
+      "sha256": "b3672304951e81763604f8163efcad6258aeeade2a08084b4f093cea6c58c352"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-013.png",
+      "bytes": 64329,
+      "sha256": "38c9eb91248e5acb7631ba7773226aca45b23998108b8fffa88214f18d4d1532"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-014.png",
+      "bytes": 37599,
+      "sha256": "d0ffcd071afac32654d9d60347e1b7bc6a906e5266c89d4545d408f284ee6411"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-015-disabled.png",
+      "bytes": 14760,
+      "sha256": "dde5192b310b6c9ad3aa0c12e54e1910fd663e54360735e419f43ea7f549bd5f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-015-hover.png",
+      "bytes": 14411,
+      "sha256": "0f5197f16618d65e287d101a7715bccc432e8e39c8e9c9285a7e43ccdac7e471"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-015-normal.png",
+      "bytes": 15432,
+      "sha256": "04c6177081cb6b11561babd938993e0e8d1c14da75614e9e10d866c29cf7e8a4"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-015-pressed.png",
+      "bytes": 14153,
+      "sha256": "5b4978193b0c8d7bb5a6fe33d5094dc198415acb0d07aa5592885a5213fb419e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-016.png",
+      "bytes": 81998,
+      "sha256": "80a557906e8a789eecc9ab9d1881318b6960b1f9022823124e30d7c1d4aad025"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-017.png",
+      "bytes": 74445,
+      "sha256": "5f56ba3bf35f989f899531f1d9b3ec896456af8cdc34e05fc8dfecd3e55c303e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-018.png",
+      "bytes": 59278,
+      "sha256": "89ec98694152c67fabcbc2b425f54c8c36dc972dd8566a5b338961be9d7890b3"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-019-disabled.png",
+      "bytes": 14879,
+      "sha256": "2e266c2b1c3e4ca656d1af09190e81d7de2f5737a49084ea2b641d5b2d2fbecb"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-019-hover.png",
+      "bytes": 14593,
+      "sha256": "3ad61468431f5708f2bd77efe88fbd8279b207443447fafe7d9d0318da1639d6"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-019-normal.png",
+      "bytes": 15760,
+      "sha256": "9cfddba1285df6d64d46780ce1a469ae849f18a36901bf4652cb581c11a80ec4"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-019-pressed.png",
+      "bytes": 14353,
+      "sha256": "a2c180610387f960d49e4004f621e104082dca4f23ddf63f8dc737eb6ab4b5a9"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-020.png",
+      "bytes": 36388,
+      "sha256": "0240b5ec649f150047fd765d4057c5990ceb14bf18ad042e2901abc16c15c488"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-021-disabled.png",
+      "bytes": 15535,
+      "sha256": "4424013977e349a3e60465de3fc7f9a356e01a6fb47c8c66dd5d885b75ff5f14"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-021-hover.png",
+      "bytes": 15479,
+      "sha256": "48c68798eb85ed97cd1be96875ff095051c4604cc7511940fe481ea7b69f3872"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-021-normal.png",
+      "bytes": 16493,
+      "sha256": "155e23ae192b00ec50c2441c6f5a830122ab4b178cefaee43d8fca5ff706ea68"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-021-pressed.png",
+      "bytes": 15310,
+      "sha256": "d83d77384cd59450927cbc9f31760469156246d500ceffa08588797d159d99a2"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-022.png",
+      "bytes": 76161,
+      "sha256": "56ea2471a58faf8d3563bde6d560b986aa91bd6827b01bc0535c5218992e7e20"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-023.png",
+      "bytes": 65135,
+      "sha256": "2bdac8056b26d01ab6d88aea4c69bf1cd3b7a9e0560232d2867f168d9313c6b7"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-024.png",
+      "bytes": 57553,
+      "sha256": "6456ad49266e554726a5d88c8df4acff2042ff0edc6063947cf73e0aa23d296b"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-025.png",
+      "bytes": 31024,
+      "sha256": "71a3fec0d885edbb3aea0e012a723aa0366eff72d50407754ed31b42da78dc74"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-026.png",
+      "bytes": 19235,
+      "sha256": "5b3777d4e8c69671578c22c632e7478a9b8c35dc73762f3ecfcff9dc39ce7dd6"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-027.png",
+      "bytes": 19325,
+      "sha256": "363dc6bf46f0fb9409869588603edd4c86f4903874d68c5127de4bfc9fd4adea"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-028.png",
+      "bytes": 18301,
+      "sha256": "394e828da5f13b10f13b65bdc9c9adb8791927a4f87b33ea2b67e766ec51f9f1"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-029.png",
+      "bytes": 19540,
+      "sha256": "c8d811fbb8d1f18e5b778d2879860df318ada11d9f8576fba3f2c18dbc53f73e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-030.png",
+      "bytes": 20449,
+      "sha256": "c312f3792133562566f754b37bb9476e0cfb99c4c5f313394bd3a947b20823aa"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-031.png",
+      "bytes": 19673,
+      "sha256": "8535dd6f30f24eed517c3488f32b64b30fe62ac46d7dfde7cf40ee1d647e580e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-032.png",
+      "bytes": 20764,
+      "sha256": "7533b3f8c06b362f5b9be5a4cc1d027c8494ee80d7ce81102c1a19748c9d4908"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-033.png",
+      "bytes": 38214,
+      "sha256": "755a14561f83695c64734146072115828efb698bde4c06bd2d52fbb76141ce52"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-034.png",
+      "bytes": 40273,
+      "sha256": "40e4885d6d5644a917830b6d377fd6f76a0123a88c59ecaffd74c8a21ad0dc89"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-035.png",
+      "bytes": 36989,
+      "sha256": "02604f47a3a4c1190f33c643a2f0ace7217fa20d35522dedb821550425791350"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-036.png",
+      "bytes": 34181,
+      "sha256": "0b6e40dfff1e2696c6a86a1d4ceae01f0b1049ecc471342261b45dc7ffa980cb"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-037.png",
+      "bytes": 35705,
+      "sha256": "ebe9951ae49abdd38cd0798563709728b2f25b983a9cf04437e5df50fbe9d207"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-038.png",
+      "bytes": 33137,
+      "sha256": "4bc127625b546e5b07aaaf78c3182f6b737388f381a1a98c0f1aef8a70f1c47f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-039.png",
+      "bytes": 37155,
+      "sha256": "6f748c2c8d984c77fe3a8759c88508c47199e091891a7fa221e688300e5f57e4"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-040.png",
+      "bytes": 32566,
+      "sha256": "68c9ae8040e375906ef94b97e96d5653393ca199eb4930f211591416f50735f0"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-041.png",
+      "bytes": 33242,
+      "sha256": "6b0942e348629cd641f7041f27dc3049e5ab0ca699bf77c6c33e46645b78e6f6"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-042.png",
+      "bytes": 19027,
+      "sha256": "f4ea4cbcdcc466f4c9572938ce42274f310d3be988a231aadd278fb389e30b21"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-043.png",
+      "bytes": 18985,
+      "sha256": "7eb1bda75780db0cbf691323c67ab4e354a98c5bc7d22196cef8c2e676be1019"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-044.png",
+      "bytes": 17917,
+      "sha256": "2ebef16fc12ff18086511c86f93ffd9eb7e1f0f35aa39107f64b9fd430dd1fa9"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-045.png",
+      "bytes": 18963,
+      "sha256": "43f3d2e724f245f22a25fe4308e988c900ff324d96a3182a5724904eff2be8d0"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-046.png",
+      "bytes": 16286,
+      "sha256": "864182454507f4be05189369787acf4bb2731dba9339b4e09cb5e4ded257955c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-047.png",
+      "bytes": 15470,
+      "sha256": "7522130c52e9d6bb5182bfb9c7998419acd77db5855565a72fae71fd38f79b5f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-048.png",
+      "bytes": 15783,
+      "sha256": "7a973de7ac92559c1341ab3a92e96691501af799c581f6f901575fbc8c19ce61"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-049.png",
+      "bytes": 29750,
+      "sha256": "f8e8d81f921cda1c26dc258977ab7463ec6729ba948f209fae27ae211aa65286"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-050.png",
+      "bytes": 29903,
+      "sha256": "e06556f5710b315249876bae00b6a5371fdce909f0ac1ea4477e4212552b8bf3"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-051.png",
+      "bytes": 29443,
+      "sha256": "e6ee342090188fdba68fe75af4836dd80845891722db05ee90e1411348bf2dfe"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-052.png",
+      "bytes": 16045,
+      "sha256": "3485c646d4522509f68e82e83d536598791272d2ec43ca818eed16d8006c1f41"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-053.png",
+      "bytes": 15180,
+      "sha256": "ea339feca9034ad61780305812b6c50968506cac5a217a3c831df92879af4789"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-054.png",
+      "bytes": 15448,
+      "sha256": "96c26607741bc1b3a28ef07d3a1f9253ab74ce29101992c8844a1da90b5b3aa9"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-055.png",
+      "bytes": 12254,
+      "sha256": "801292bda5d050483a05e913e531037a41f549bb7286ffffd096488a17f11a08"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-056.png",
+      "bytes": 11394,
+      "sha256": "e451fa5534f4a13846739cd013e2e9a8076af0b408bedf33e0fed6b094b4fb31"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-057.png",
+      "bytes": 12404,
+      "sha256": "841fa82eb51fb9fdbf572a41b79084b2336101fe9a780c384e59b1d0fd990d92"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-058.png",
+      "bytes": 12637,
+      "sha256": "9ce97121a89ad8637f7ef5159c7b96009f54ff72ef140ceb6bf59e010a67b70c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-059.png",
+      "bytes": 11525,
+      "sha256": "deb9f6a2fdc706ee773b442350c6f2e1dd76b663aaea36fcced7c92d8a40ee1a"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-060.png",
+      "bytes": 12149,
+      "sha256": "0abf7618e52536f65f9c202cd2322ec8e234469aab6722d971df6eee8a96ca47"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-061.png",
+      "bytes": 12194,
+      "sha256": "dc59b466441e4471b2d0f024d6fba59173ef4d76ae7da983c8d66f0aafa03246"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-062.png",
+      "bytes": 11248,
+      "sha256": "b6f904dcb31578a0b188da1e0d0fd3621b9e92940a74ef2ca07f659fd77edd91"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-063.png",
+      "bytes": 11677,
+      "sha256": "ae34d225b32b3a010a2a91c9c4784047a314ac7881591fd34dbdb08e805a4b4f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-064.png",
+      "bytes": 11186,
+      "sha256": "aa1d0d67dbde1d01c2e37c4b6998959ecdd55d4e2db905e0e38238a79d96d904"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-065.png",
+      "bytes": 10793,
+      "sha256": "1e0655848b885c059ca08d43b8ee4548a86c26ac95ad4e7218ea89f1567f3e59"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-066.png",
+      "bytes": 11169,
+      "sha256": "1b780308b3c10171765b2b8848fe5fad94a6f43b44ebdacd08879518580c7b15"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-067.png",
+      "bytes": 10841,
+      "sha256": "7680fcaec4af94935f8bb588ca12e224302447986ec4c479a948f25d917fa048"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-068.png",
+      "bytes": 10406,
+      "sha256": "4bd8d274a0df0f909cdaa46fd63b03ba8b50ae7b2542f848fdb163a3aaec7621"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-069.png",
+      "bytes": 10531,
+      "sha256": "93c0867d6bee0a6e0e0a74e90040a911bd6fd5669685a41c862bccd51d9d3d5e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-070.png",
+      "bytes": 11005,
+      "sha256": "44964fcc9d813ad900602bd849379f65cb409845779039b6c94194f32a305968"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-071.png",
+      "bytes": 10663,
+      "sha256": "0f11dde42fd47710bfe1e3ec2345b5901c83bd66c2a236f604421421496d5e61"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-072.png",
+      "bytes": 11007,
+      "sha256": "47d0206ca2630b2a6cc9bb13e3283480b992a84df2307a7931e6243b2fd88dba"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-073.png",
+      "bytes": 17300,
+      "sha256": "68ba5daa9dd5ff7b2145c118a567f4c28ccd807e5f49a4a04a5a4b08330b800c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-074.png",
+      "bytes": 15180,
+      "sha256": "f9de77467bc8cdc456768399da65aa76c1817269c0ea0a28e1a7e0a6141c17ed"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-075.png",
+      "bytes": 15878,
+      "sha256": "7c90f26b8bc6dca9cab076a85764609e55e99c10497f992b8ffe02d1311fdd4f"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-076.png",
+      "bytes": 15953,
+      "sha256": "5e48d48c73fede89e92738ec0dad44a28333fca9be8405e6cbc940eb7af110dc"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-077.png",
+      "bytes": 18833,
+      "sha256": "82736b8765dcb8ecc28a17f92cf477b33fcd1679ae567f25425fe6fd0d29866e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-078.png",
+      "bytes": 17541,
+      "sha256": "6e47feeea03cb036f175d0d991570e036b9210fce8131f98c5cbd331ca66d384"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-079.png",
+      "bytes": 18505,
+      "sha256": "2b722b8bd844d1a00a26ef2a974857acda68b47c946750c7084ffc571a77ba74"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-080.png",
+      "bytes": 14400,
+      "sha256": "8a84a76a1cf33ca5d27092b2b687e6dc271fb37af5c65f058bb0b5c96ce957d0"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-081.png",
+      "bytes": 15131,
+      "sha256": "b74848efe2a50a1c1a9e6a10e5fc382f03d47c5a1eebca3ae49eee1e1984da30"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-082.png",
+      "bytes": 13502,
+      "sha256": "99e3632a8f37c8390055027e109b0ab87632e996e48f98b8dcb8820e36bc6cb6"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-083.png",
+      "bytes": 8692,
+      "sha256": "0b89c24c255145af1e1cfc795b3fd30b7f9ce67dd1b02aa23e3c120346630bad"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-084.png",
+      "bytes": 8789,
+      "sha256": "e917baa702453f8839b8930042122c6277a1dab9945967d390cac28e5fbefb40"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-085.png",
+      "bytes": 17283,
+      "sha256": "ef5bd11a9db2ec31246fb7f8035a8a7d7ed65fd6ae5a6f2c3a8d675f4c02e65e"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-086.png",
+      "bytes": 15622,
+      "sha256": "c35ad1e065ca159ba0fc377917f7b9e010fd9ca8aa9c79da7bcbaa1af4ca548c"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-087.png",
+      "bytes": 16030,
+      "sha256": "70915e03cbc5ef39ba0980f2a1ce58c880a58436b16e3aedd1632958445b031d"
+    },
+    {
+      "path": "assets/games/45s/ui/buttons/button-088.png",
+      "bytes": 17431,
+      "sha256": "47a66869e330f454229c06d507e008895693fcb7991a89c3a40d6c1d308b50cb"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-001.png",
+      "bytes": 225874,
+      "sha256": "748c6b227eaecbdaeb47a38fe7f1fe4564ca3c28805220a6a6d2e256c1a1c2d5"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-002.png",
+      "bytes": 177026,
+      "sha256": "438f1dd0dde45f91abb42c11de346e40a6d762a1b13a6d0a761606ac4e1ca645"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-003.png",
+      "bytes": 71162,
+      "sha256": "a6fee722bbc045e436a5db0f4eaa351f4ee1f3ad0bc241ce41ac6dc9e13b9b3c"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-004.png",
+      "bytes": 96424,
+      "sha256": "b8a38424e1a4c157f9e239054ca56c4698428bbef89482ddf56cc792587282a1"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-005.png",
+      "bytes": 43516,
+      "sha256": "8925b801362943135a8c9dbcabffc8e0a6b1d3e7c91ee42d60feaa0a2b08c1bd"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-006.png",
+      "bytes": 36611,
+      "sha256": "bdf38674d065d624f64366365c7621ac5d2cf89ca3b080e1468996c22daea4af"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-007.png",
+      "bytes": 32342,
+      "sha256": "9a0797adb93de45ceb372c156ddaf015c160979bec106cfd1dc01cacf354e60d"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-008.png",
+      "bytes": 20623,
+      "sha256": "f16610c99e0d50b476b3c7dcbb7c4c24764399ad429fe2faca63e4521a72b8cc"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-009.png",
+      "bytes": 21647,
+      "sha256": "a0f4773ae35bfdbb7eb5639e5e906f0628135161ba116e15dd3526dd823e1370"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-010.png",
+      "bytes": 15277,
+      "sha256": "e66c41079be3163af010092869723b4c6eeeda5c1ba535f2da16fc995c34b4d6"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-011.png",
+      "bytes": 14146,
+      "sha256": "359223763262717e70c7135900b27dd18624800c0983b66435f3d24671b59e8a"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-012.png",
+      "bytes": 13930,
+      "sha256": "6ebf927e70b3477fdc66e91974f2efb3d27468938b7236be926053ca801f4e25"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-013.png",
+      "bytes": 14609,
+      "sha256": "a4158f49cb91203b02bccfaa1cd2a7be4cdb8f035a46877add89444680d70d93"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-014.png",
+      "bytes": 15050,
+      "sha256": "0b8408aede0fa6cd6a4accc2ac76a76526691c8b28133bb3ed4d547624b472df"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-015.png",
+      "bytes": 15181,
+      "sha256": "dcb16c240425b7769ba75bddcbca5b71939dee7c9b030c5d012ad93396ed271f"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-016.png",
+      "bytes": 42457,
+      "sha256": "d49684b152ec8ba2aabee766739375a31c8bd1339ab7308b8a471a19f83463f9"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-017.png",
+      "bytes": 37411,
+      "sha256": "8250f69879de52fcab1d20c39c8de7a7a83bef2411bf00f48821dac6c5f784ba"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-018.png",
+      "bytes": 36053,
+      "sha256": "ba8f34473c0edf28d78cabea8d8ccee8a76f82b33cdd955871ba21e51e4fec27"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-019.png",
+      "bytes": 20683,
+      "sha256": "8ec17f200d75fb661a9211791df250ce0fab6a23a40780ca5ca01b0d471f4702"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-020.png",
+      "bytes": 19454,
+      "sha256": "969024dc72e64b979e5c066b3a4f49b1b5723e066539125e1aa632b5cd053aaf"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-021.png",
+      "bytes": 175745,
+      "sha256": "06458a5259f4f31ca9100e663b4bf2d25f771c2d8d845295ec16186f4334f83d"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-022.png",
+      "bytes": 177444,
+      "sha256": "5c676b872dfbad119d88c47515527303c3c9087433b5801e4bc2ad8eac5ccad5"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-023.png",
+      "bytes": 164821,
+      "sha256": "6467ac722c63e3f4726b3f7c6bd7f4d47fca7c678dfda2c4139cdc4a0a8de226"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-024-part-01.png",
+      "bytes": 65050,
+      "sha256": "aa7b6e4408cbb7accd005594ee6c70ad97288da634001080c31521ad188ccfd4"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-024-part-02.png",
+      "bytes": 111805,
+      "sha256": "8ef8cb7929c1a68222e09af698b948f92f236d3ec6acecaadbf3e9028819682e"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-025.png",
+      "bytes": 28418,
+      "sha256": "5ce7cff6be01f86deaf48ca6f422ec9ffcd50233a7421392e3f4e348c639b6a7"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-026.png",
+      "bytes": 23980,
+      "sha256": "fca7ec4e5ed5b067af762838f0a461c081637e41dcc37c0ff1a7f1960ce502fd"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-027.png",
+      "bytes": 26570,
+      "sha256": "9d6e0bdf94eca719247e1b7b36b2c2c05c944e31f5260ebd4b1406b7db8d3aea"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-028.png",
+      "bytes": 26486,
+      "sha256": "4fc1c51d4b537e3197b3b1752f1b21d31e1e25549da732d8ae5f7e007c19c4dc"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-029.png",
+      "bytes": 57557,
+      "sha256": "0b1dfb75858a8c12895b8d2e0de28026737b540a1350fc109410b5796ef736d2"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-030.png",
+      "bytes": 57422,
+      "sha256": "3ad834ce00a62a7cddf96e30b983f3222592a5b17dda02272ee47018e62f4613"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-031.png",
+      "bytes": 53987,
+      "sha256": "1f830a253440eeb9f8e004c81735f0f61177da4d7ef2f78c57c2d717fd2ed3e8"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-032.png",
+      "bytes": 45885,
+      "sha256": "fec72846ceb62879e3d2cd89695908b299050ff16b624c0b930a421bef845913"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-033.png",
+      "bytes": 54701,
+      "sha256": "c013a51c354a2e9880bf1b427d24b44f1967228bb0f8e7ea3bc6e127686c9fe2"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-034.png",
+      "bytes": 49296,
+      "sha256": "8cdeded2c963b44319a0f92350f39681520ed27637aea7f3696946e2371c130a"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-035.png",
+      "bytes": 44507,
+      "sha256": "d5dd0c7ee81a447cf0e485fde0f6c217ce286cd2b25b5c971ab0f6b0674778e3"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-036.png",
+      "bytes": 42991,
+      "sha256": "cb2b0bf768d3b3f1e4c8e8fb62e7386f04eebf99657a659d62b0f9f4f0c64508"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-037.png",
+      "bytes": 38241,
+      "sha256": "82d5f7dbd0cc4425a97c50165e300f93aa5055a523f7e17fed383ec560b60b41"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-038.png",
+      "bytes": 40003,
+      "sha256": "55d54a45cbbc6b4a49beffe70f937221b54389b0a9b7dec50dab523e5c439e29"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-039.png",
+      "bytes": 14958,
+      "sha256": "50d8cdff003348f6dd63c59d7ca10d23789c2309fd2d3180f0165ed7275d1244"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-040.png",
+      "bytes": 14351,
+      "sha256": "8afdee7ee39d5e15a19058e27db691da7a7015b836ca61ce73e65227894acc31"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-041.png",
+      "bytes": 13447,
+      "sha256": "1479532d6c685ba6c29c2a8edf6dc290453dde5e10008c59b92b293a283f615f"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-042.png",
+      "bytes": 13628,
+      "sha256": "0c1b3b5602148d8f1011d511b22ffdcc68d9408026710eb86f6f8bddc5796490"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-043.png",
+      "bytes": 14804,
+      "sha256": "a2d877c1f2ea7914dc61fabf29b6227f430f015ba614e78b7f1af5529e9b4c49"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-044.png",
+      "bytes": 16135,
+      "sha256": "03fd3ec5c07ba752a54e1a5a975f64e64060d95ab0e0b507d6b092c6352b13ae"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-045.png",
+      "bytes": 15869,
+      "sha256": "4022dd3c8c869e9d6e9a20f20f51e989db532db021ec8f72b789e2831a6a1fc4"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-046.png",
+      "bytes": 15293,
+      "sha256": "e856f58564e3d547ce52216bf78dccede7751cfa167045f8b15aa6c92baae255"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-047.png",
+      "bytes": 36689,
+      "sha256": "199b5e80af9247aaa92074b2307e29067fb03a454a29a66a335b423710c0018f"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-048.png",
+      "bytes": 8962,
+      "sha256": "13bdbe46a5776d66d5b1cbbe5e63b52a012c38e0e75ed24974d927600ffe0ea2"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-049.png",
+      "bytes": 9338,
+      "sha256": "2ae0c5fd3bb74039ef1721fe9618ba19ef0e9725ff666e7d9d7fec3dfb8ea2a9"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-050.png",
+      "bytes": 6167,
+      "sha256": "42a6ba32bbc2de02777894fc1b5edece95881abd37b7e224d60aa2c9ebdeaf64"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-051.png",
+      "bytes": 5744,
+      "sha256": "7631ba8bb902f6ceb76af989487c394cf57b3537f10cd0c5ceb0adda7909961d"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-052.png",
+      "bytes": 5923,
+      "sha256": "343ef122b15f9df63358b04aeb473c4e3af5cbbf620b3afd70e9af59a871cfe2"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-053.png",
+      "bytes": 5720,
+      "sha256": "80fd45bad3d6b7726d45f070ba5a45c1859fd60f7dcecef321f8351667630c06"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-054.png",
+      "bytes": 25091,
+      "sha256": "b7058a06d7a0b23c03739a478ffa21d70a710b4d7de8ca2fb1585a42d620924f"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-055.png",
+      "bytes": 8889,
+      "sha256": "febb41b1c457878407a5dde55960ff9983d89cce021798a53a01fbad094e4237"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-056.png",
+      "bytes": 9317,
+      "sha256": "6e2bd871b027a3381237c0f51a53f3c870216ba4287fc9795608d8647913488a"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-057.png",
+      "bytes": 6473,
+      "sha256": "ffe6109bbcfacc782a5c42f3f863a0004c742d845ecd12c53628c0c589bfbef2"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-058.png",
+      "bytes": 5772,
+      "sha256": "a6e552953cd0b0b070b1427b6200ab9541ff980ec53710f638252f33f85edca5"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-059.png",
+      "bytes": 5887,
+      "sha256": "2fbdfbc95234b01ded7e4799fca07f7adbab0d07e3416fc9e46419f6f6668c2e"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-060.png",
+      "bytes": 6011,
+      "sha256": "ea50ade65bf3ca7d2e802661de62affb32541756a38db39726622c2fdf9c1c19"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-061.png",
+      "bytes": 14144,
+      "sha256": "5a8125279ed9c261fe3446c6937be9dc815420f357f58992e39a2d6acc1eccfb"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-062.png",
+      "bytes": 13528,
+      "sha256": "6f0b4d1efb8f7e12a907836020dac1604e2c23d6d3b62eb1f0dcf4860979238e"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-063.png",
+      "bytes": 13444,
+      "sha256": "77de1f7b423af7b5cf780e625af5d92ae899d09ecc0ed7f6e34bb869afcb84ff"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-064.png",
+      "bytes": 14197,
+      "sha256": "1c0fd494ee7a5b0ea189a9a91c9df2dca0ca269c34c2921c15c69862c497a12b"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-065.png",
+      "bytes": 8765,
+      "sha256": "2ccd6d45caf9ada6580cb14d8f99244f2e24c5e3e30f60777513d0988e0f3756"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-066.png",
+      "bytes": 9326,
+      "sha256": "9ffec0a03331bd2f26028a8a1ebd485721414f339164a9d0edcc9d1d697611ec"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-067.png",
+      "bytes": 10246,
+      "sha256": "f5088af67fb5c2b92721129e06ea41e65cea864908c313b712b45034fb993530"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-068.png",
+      "bytes": 10846,
+      "sha256": "43ba4201537279a34e0f62dcba0d0105717fff849ec76480340cc7c5bbcdedad"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-069.png",
+      "bytes": 26829,
+      "sha256": "c9af305bf04b01dc4c82951c9433ab77f07fb6d26001f1ac77f362746465c392"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-070.png",
+      "bytes": 8202,
+      "sha256": "9bc4e310bbf1bca1670d61cd47c1825271a234cdc6fa902647ec2e40c3647771"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-071.png",
+      "bytes": 6323,
+      "sha256": "58eafe3c099a413953555f7452134b43aae798cc09972b37b1afe397d2d3fc24"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-072.png",
+      "bytes": 12491,
+      "sha256": "c3439daf39411e5c24123d45c3c747a079e4eaa1fc075374e08403f1293ae3b7"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-073.png",
+      "bytes": 6280,
+      "sha256": "03f655722ce3983f0849bc2dc948bff13a85ec99d9ad5cfd40c0482c8e764c67"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-074.png",
+      "bytes": 9946,
+      "sha256": "8d184f92bb72786c3de5536d010e9c9395c55eb0c90a441dc4235f60ce1bf14e"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-075-part-01.png",
+      "bytes": 7078,
+      "sha256": "65f49e696b2895fef2c5328d69fc7d04c15a26365a3b502ee87c266c19edd640"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-075-part-02.png",
+      "bytes": 8429,
+      "sha256": "d65acf65fea3925fe7b14af5b91b658da1bd3c9cf733f3cb039221db8e190b47"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-076.png",
+      "bytes": 44843,
+      "sha256": "5d31bf9b0058f96c7ed8664f76a751d2f7a8a4ec38d81e1ed85012df5405051d"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-077.png",
+      "bytes": 30516,
+      "sha256": "e3db61dae406cc40b68c9c365432da06a2c545c44a962930e7d3d6622c48697c"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-078.png",
+      "bytes": 47325,
+      "sha256": "95fdb9f6c95b6631fef66ac1fa2a9dc4d66db7d5d2fb095169fcc6a8c0cd0e11"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-079.png",
+      "bytes": 18780,
+      "sha256": "221fe424aeed29de15c90594db97c12fe41bd06d9b7022af8e97ae759b25d525"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-080.png",
+      "bytes": 7411,
+      "sha256": "0941a2e27e8bc13a3e4e985a3325155a7bdaf7829917d79c70db47158d4ce123"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-081.png",
+      "bytes": 19099,
+      "sha256": "e21f5fee2096a89033757a031fc269acbcfcf62347f0305ed21b550292dcdd3a"
+    },
+    {
+      "path": "assets/games/45s/ui/elements/element-082.png",
+      "bytes": 16119,
+      "sha256": "d7c4a25d461d0808750a37b9bf20b57cb6baa36c9b87903f4b225572dfa49208"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-01-celtic-clover-a.png",
+      "bytes": 158495,
+      "sha256": "56c6b2bc92496c6bfa11de0a4d8b9efb3e6b5ea86d6516b565c003901ffc11df"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-02-celtic-clover-b.png",
+      "bytes": 153936,
+      "sha256": "d082b2c5b28ec863594be47cf05464309f922db9f9a0d439a852e725a5bb091b"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-03-ships-wheel.png",
+      "bytes": 157573,
+      "sha256": "7b8bee62fae345b1a0ade590890b75e2e8489f76bcd9f6c9e93b954b12725d73"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-04-green-knot-clover.png",
+      "bytes": 148593,
+      "sha256": "7c83e369f19b7b75ecc1b2cc51696567ec4c195b81e2a22e2f2d69249ac58782"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-05-rope-lighthouse.png",
+      "bytes": 164348,
+      "sha256": "ee8d0c5c46946953ade28e5908b51855e1a441b625ec38d4a5b49cd91ba92073"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-06-thistle-wreath.png",
+      "bytes": 171359,
+      "sha256": "061deed38077398e3f3809ed7a81138e26379328d8add1a106e9005123b4b406"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-07-maple-laurel.png",
+      "bytes": 168896,
+      "sha256": "40428f4e7587b68cc17b5b312ea0196d06411d0f5530ad4b48214ad36ff19c93"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-08-cannabis-laurel-open.png",
+      "bytes": 164700,
+      "sha256": "370fee65a9cfb35385d0a4331174e38fc962378c2bbc4590eb074be058a810de"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-09-gold-laurel-open.png",
+      "bytes": 149019,
+      "sha256": "2866aadfafe296926abc9512a31b9ec752c2a949e05865c38e344b2e7316434c"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/avatar-frame-10-cannabis-laurel-ring.png",
+      "bytes": 172627,
+      "sha256": "f282639daa81a9d3cbe453bedbd6e5b6a6fa4afb23ae91aeff48aef674011e72"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-001.png",
+      "bytes": 42151,
+      "sha256": "0d913cc3e9feee391846dbcf957a76758de7e49676301cb6f93af0bac09a536b"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-002.png",
+      "bytes": 47634,
+      "sha256": "a23d0bf8d6f3fbcafa31b19b883a349ac68c4268ac13c3aa91970a54175ca6ee"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-003.png",
+      "bytes": 47075,
+      "sha256": "14b861d087c498bd86e9ff8d4f3238aff903c0318640b9ef523af5e03d36c410"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-004.png",
+      "bytes": 48401,
+      "sha256": "94a760d772d1c1da73afd63dfcbffcf89a72c1c48a41ee719186ca03e4887820"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-005-part-01.png",
+      "bytes": 39510,
+      "sha256": "8bed15756337b7f83125302b4427208ca8088a6f5474243a6ab17e254c725756"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-005-part-02.png",
+      "bytes": 40721,
+      "sha256": "c484803d99c5686c42d9c0884118a880579fb82915cabdf3842c251c302c99ed"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-006.png",
+      "bytes": 46261,
+      "sha256": "40bc0aff6e25a2d4614885b79f85d395216f12a7a3116605b05f303c3f12fdaf"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-007.png",
+      "bytes": 36368,
+      "sha256": "a440879ee821261a002f6bfbef7e5b1126aad299088fa5153ca2518fd5bac594"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-008.png",
+      "bytes": 47459,
+      "sha256": "d32c432287ee016cec8ef28293bd9a05ff54965f96dffa6b30d4f9dac809296d"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-009.png",
+      "bytes": 42105,
+      "sha256": "98a013d22dc3102d37ec8d9d10c7ca4de0fcb7ce744a9953e940c7e1f3b5d909"
+    },
+    {
+      "path": "assets/games/45s/ui/frames/frame-detail-010.png",
+      "bytes": 45068,
+      "sha256": "d67f7d32ef3f65d8684ab3e92d53d322d9df1e0d98a476aa9e21abbaa3a41880"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-011.png",
+      "bytes": 23482,
+      "sha256": "3746969a58c7c2c836f95f021d7cdc3f96fbe07f124744539a8506123341dde3"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-012.png",
+      "bytes": 25010,
+      "sha256": "ae43ecd5d51e0e92db6a759a62de5aa4fa4b2c2299951d7458fa9e26983bf835"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-013.png",
+      "bytes": 21802,
+      "sha256": "1f49d219ddfa9972c6b880914e2601e858b60353c75aad56081794475fc9590b"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-014-part-01.png",
+      "bytes": 13648,
+      "sha256": "5139a2796d9ee24f7136621f1d26904716202090d3d1ae93de12b869b75292dd"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-014-part-02.png",
+      "bytes": 14009,
+      "sha256": "be3fddc5e623ea37d69f303e0883f2de88536c4edc9c44bdc8f3f992f3410a93"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-014-part-03.png",
+      "bytes": 13923,
+      "sha256": "9157889f838d781ce3937c9d778662ccf72b603ff426e21788cce2d50ca51cb9"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-015.png",
+      "bytes": 16149,
+      "sha256": "184a0714544680fade56852cf33c9bb1a6a892a489f80b4fa74e9db637644f09"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-016.png",
+      "bytes": 41237,
+      "sha256": "3add4141ef76fc729e456b136786eafd142e73cdfa2ef200ccca91f9c56e5d81"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-017.png",
+      "bytes": 30435,
+      "sha256": "945082703439ffabf1cc9adc46f19fe5237b21f528dd0f4a9194e3507cbbd014"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-018.png",
+      "bytes": 36431,
+      "sha256": "709e7bebe20fde402216c73df5b75ddb5a2f59cb3c426a75efe592069bc1a25e"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-019.png",
+      "bytes": 31745,
+      "sha256": "e09978ef44975b845aa84468c6ceeab051ae7cc44df94763bb94bcecc0382807"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-020.png",
+      "bytes": 33801,
+      "sha256": "e7e1dda2fe39ef3e2d619457c7c840ca82385702596b6a270e5039f02cabaac0"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-021.png",
+      "bytes": 31528,
+      "sha256": "4b771340a432356cafe33e8d64d3e41c67d56571697fb9a57a3771c15eb7706c"
+    },
+    {
+      "path": "assets/games/45s/ui/icons/status-icon-022.png",
+      "bytes": 32562,
+      "sha256": "88ccc29250fb726b0896eeff640a0754f75fe0b2c553e5ac192ebd7e592af6f3"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-001-part-01.png",
+      "bytes": 93387,
+      "sha256": "53c71b4033a4239c67f9024ac6e96b6ade44d8b31d75c68ba19b0e86cbeba30d"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-001-part-02.png",
+      "bytes": 33653,
+      "sha256": "8b1faa04b02ee0950ab9f3a429f6f641742c4ac3819b6cc6acd42ac01e45e822"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-002.png",
+      "bytes": 55312,
+      "sha256": "b53afc1bb779035a89f6da42fb8484ddca28c40cf5a0dc8b148dfaf1c78b8464"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-003.png",
+      "bytes": 67749,
+      "sha256": "c5392611e73a8003b76cf2da7283780fcbc5d13b3349008fbe888dc94fc594a5"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-004.png",
+      "bytes": 122278,
+      "sha256": "70ef9896d36d155a35a9e3822bc4bceb6aaee27a63f328d0bd0bc389e73fbee8"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-005.png",
+      "bytes": 185391,
+      "sha256": "4dbe50aa33ba5cf6680a43f68cc58cd1850bb5d29175c791d5400eba1f7ab312"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-006.png",
+      "bytes": 17812,
+      "sha256": "1d74c27f1da9f30692d4e678b9afcda12f12b79e422dff0adfb6377bd4116c74"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-007.png",
+      "bytes": 25963,
+      "sha256": "32714dc41b9426edf8e0d92aa954b9cdc22a6043989bbbbebb28d9fe41c299b0"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-008.png",
+      "bytes": 14667,
+      "sha256": "c6314f53a9baba3b72a587b622e87f106a2529889f978fe2b51c8ef99c6d2173"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-01.png",
+      "bytes": 197034,
+      "sha256": "bc381e171d72dec48cd8bbd09d744b0807e0c8c4396eb4a40e571b41728cc3d5"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-02.png",
+      "bytes": 284702,
+      "sha256": "9f4ddc77297453fb39739dea83f1deddcc554ab59711059137b91d650a1efd88"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-03.png",
+      "bytes": 176090,
+      "sha256": "0a6ccf8df9b3c92831bee349740620582dc55dabffd0a7cf9f56dfae2cfe8162"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-04.png",
+      "bytes": 96200,
+      "sha256": "78f13c9d27130aced7d24d5af20afc170aa950a1d628446679f24a4ef7bdaf06"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-05.png",
+      "bytes": 38547,
+      "sha256": "b092048845d85f10ceba24655e520a16e98259c15a82d00dec33dc12f193bb3c"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-06.png",
+      "bytes": 28746,
+      "sha256": "90382cfcbfdbaeb03a93f4c761726bbbcb0228b13a1cec35387c048675eb0dbb"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-07.png",
+      "bytes": 15844,
+      "sha256": "4c19a3b67eea72931ccb3a1b8444d09d10f64e4d6db578178501ead13aab9613"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-08.png",
+      "bytes": 16051,
+      "sha256": "0fa10da0d64d20e37d9f5ca43d7d0060dfbb8d30c1b7a41a6475feb8897cda39"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-09.png",
+      "bytes": 15865,
+      "sha256": "24e9dcb3789fc3c905f81a31aee921ea5025eae35e684344c65318ffcbf3e9ad"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-10.png",
+      "bytes": 15718,
+      "sha256": "b8634ac32b6dd434592b909bc66daf9614a2466087efb7ebe1fe3291e3bdb488"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-11.png",
+      "bytes": 14582,
+      "sha256": "e5af0754b6c376ab5bbbc2e9239588c8457d5c96d1ab7960eec2a1d04f573ac4"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-009-part-12.png",
+      "bytes": 143357,
+      "sha256": "8d625a3fa7be6d2e82522a13143ca9276b37d546a42693e56d8252ed151bb76b"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-010.png",
+      "bytes": 127144,
+      "sha256": "2a8d738feac71d941b63b3efddaffec7a1333990658d437002eeef3f88eb0b97"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-011-part-01.png",
+      "bytes": 149288,
+      "sha256": "6a2833bebf9461bebb6d0650535cc4b3283b5f110265fc8454e738325a4ae84b"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-011-part-02.png",
+      "bytes": 124003,
+      "sha256": "72796060e8f2408a3c2bf978222dacdfed1792216788a11ae3e40f1074e3583c"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-013.png",
+      "bytes": 35844,
+      "sha256": "06ad7c4d5bf748684c2af547d2e25b3e0e6c924921a2da049e5f19eb4a1f3f27"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-014.png",
+      "bytes": 123885,
+      "sha256": "b5095b3eecdec1b1d62cd546fa4351525ab1df32da2bbdcdabc407e07f86e1f9"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-015-part-01.png",
+      "bytes": 113729,
+      "sha256": "8ba498b7d828e97035168eef28967294d8cdd0f7d2a97948d61936d65731d32e"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-015-part-02.png",
+      "bytes": 115919,
+      "sha256": "641e5c1e0357b2eeaa30db908768ef08af6e3c49af96010f73a56a12a4dc5ca7"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-017.png",
+      "bytes": 17763,
+      "sha256": "1dd9c3459b1fdc01dd6e47cb14187d828cd6455be3f85bf4bbe80a994dad8ff4"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-018.png",
+      "bytes": 117321,
+      "sha256": "114fc9fe36a06bf4ec4134ea39aa017285c76953497a367c52a52029b2357881"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-019.png",
+      "bytes": 105753,
+      "sha256": "f11ddecb27e8def34cf3a308d119f7d3b8cd71ad02ccd8e7ed50892f38753746"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-020.png",
+      "bytes": 110620,
+      "sha256": "7e61c6a9d64856156c4653fc022638b1e12ba2effb21230681bcf9e30f1820ba"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-021.png",
+      "bytes": 30629,
+      "sha256": "69f9a08f18e0e889f56233ebff2e0878b326584d039dc71ebfd12be4498d7c61"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-022.png",
+      "bytes": 31075,
+      "sha256": "66d949d88cff84fa4fc3702a03fcd32117bd155a42b858d5ed9a81bc5cee8264"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-023.png",
+      "bytes": 8025,
+      "sha256": "027a8da72150ca1747cbb515fac5d48a2398e7ef89dadcea118e85728a4eaa19"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-024.png",
+      "bytes": 7685,
+      "sha256": "a7161ddd9836eb6fe5d347b7598a107e5a1d6179beddba10b527186437d09a0e"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-025.png",
+      "bytes": 77945,
+      "sha256": "ae85b842ee68dbe31d54047ee3cc34c78bb9e3b6f0517fd5538fc9109ceea81e"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-026.png",
+      "bytes": 23391,
+      "sha256": "ce796281e9d067b6ae219aaecadb8f1bb0d8f36eb0cdb85e9f2c4babc922b935"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-027.png",
+      "bytes": 51161,
+      "sha256": "49eb1fe9c0ba72fa962c675c82f1ea985911cadf31272ee2246228782eaa71bb"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-028.png",
+      "bytes": 38602,
+      "sha256": "ea08fbb5f900d6c1f9856b4c994b1b7ac72c87784a3f693d131d6d50222d3693"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-029.png",
+      "bytes": 15569,
+      "sha256": "e5bd60e1a9f6aad29e7fc5e59614459c818d00cc0516d069f287476b0aefe74a"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-030.png",
+      "bytes": 17099,
+      "sha256": "5fb421c01f5476afc71204757da17658bc9ac444be77c0828c4c1c8e37c632cc"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-031.png",
+      "bytes": 7136,
+      "sha256": "e774f1ede7f34570331c3c4f840345211c1443dc5765f439a153b84cc9ed8dfe"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-032.png",
+      "bytes": 6640,
+      "sha256": "05e1ae69e8b6d89c9fdc8acde3925b0cae2e6adf2ef5ac6a59bfd3997e2ca064"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-033.png",
+      "bytes": 6681,
+      "sha256": "8fcb3e4ca7c96f4422bf334d1834cbdda3b3a27a2fe4dda900475802b1547346"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-034.png",
+      "bytes": 6681,
+      "sha256": "bba8f5bb57a7abcb3847db32e4e4ec00c67a613a8a588b5a2352808b1c66b2f3"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-035.png",
+      "bytes": 6352,
+      "sha256": "abef82d63eb36911f220f3f307d7df8c071b0b0ee5c903396f64d01697bb7336"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-036.png",
+      "bytes": 6553,
+      "sha256": "50858f4839f5ab2ab6fb084029d9a9713b42717e3b1a97431e4a30e6d1b4804d"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-037.png",
+      "bytes": 6578,
+      "sha256": "d870bd1698f194aa3e5ae6de9dac38c074336cdd10dd2b8842da02b380297cc2"
+    },
+    {
+      "path": "assets/games/45s/ui/panels/panel-a-038.png",
+      "bytes": 6740,
+      "sha256": "2906aa76e3c0e2fe56819b13f227a24531b9fe0f6603b282b4cf18b3da065932"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-023.png",
+      "bytes": 25429,
+      "sha256": "2e40fede315861e6c832d50b9d1879804190c28ded33e4d753c740fe13f461a2"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-024.png",
+      "bytes": 25342,
+      "sha256": "03e60ab300396ef1a93d1400871d3d38c1b51a21fb2d3c6aa9bd2d202c918cc4"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-025.png",
+      "bytes": 30935,
+      "sha256": "4ad9d985ca8763f83f1cc6f8e913f399898cb433709cbe1a3eef6dbe25513c28"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-026.png",
+      "bytes": 23588,
+      "sha256": "bc467b85dfe5b05a29232df23714ff224c2161a9c721e686cccac185f02872d3"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-027.png",
+      "bytes": 13100,
+      "sha256": "b83639b48f62b12b2f5f1eb51dd08040b2328e4cd6940ab39d5812d82f8cb819"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-028.png",
+      "bytes": 19387,
+      "sha256": "30aa21d211cc8daa1c646954b92efa0f6979662848ed82e440de1827012f5b2a"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-029.png",
+      "bytes": 29740,
+      "sha256": "3d0cb6f0d402f8b8d074a129ba21af0b9314f54acbdc1ffa5b6948da1a55e3cc"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-030.png",
+      "bytes": 20582,
+      "sha256": "3704ca3d955f35e739ac1aae15b572e6e240aad7e7b0ae4c271b0c2b4f93aea4"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-031.png",
+      "bytes": 32788,
+      "sha256": "27661dbe4ca41701073f9c6846849b14a667fc8582ba11453d6663e75c9a26df"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-032-part-01.png",
+      "bytes": 15295,
+      "sha256": "438fccfc15230dcf096e1f17d6b57653b5f861697c0a8f92a0b9895d86b5b957"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-032-part-02.png",
+      "bytes": 18541,
+      "sha256": "dac58d5005a953301d7dac54f2cc1e2335a34d63fb305d3f5a835cf1d1b48692"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-033.png",
+      "bytes": 16657,
+      "sha256": "2ffcceddd9b06c8b5a96930a27f7c0ac4360d98a9fca1768c24faec54ed08008"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-034.png",
+      "bytes": 40934,
+      "sha256": "4d2d042c977f1644c34cf24ea696f11a8d0c5d57bb9b514887c101f57c763e2b"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-035.png",
+      "bytes": 30749,
+      "sha256": "794e49f256d3a8e821861031a22355ad312daf1a1a26f94d3ca3c322fc46714e"
+    },
+    {
+      "path": "assets/games/45s/ui/props/avatar-prop-036.png",
+      "bytes": 35316,
+      "sha256": "d25d18e281186476578d06a70a61b763416902c893cb91d3e689d01b6e80aaf9"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-001.png",
+      "bytes": 231567,
+      "sha256": "3bf6c0a7e3839f98964ad86746ace2d23d1c9387834f8eb0fee23780d692f791"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-002.png",
+      "bytes": 247966,
+      "sha256": "1cf2790e5e489970140f95ad9301bdbd06233ce78938c7fd43a49c97b739a1ab"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-003.png",
+      "bytes": 78130,
+      "sha256": "41f0fedfd03668c2c2157f78650ca20e1aee8ff2b3597b453aa28b2fe7e70724"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-004.png",
+      "bytes": 90457,
+      "sha256": "11556d35a4927f36b1ab1a935d2e25f51a32add2c5e003cedca6f027ef96be7e"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-005.png",
+      "bytes": 87212,
+      "sha256": "1bd5a9642591fffa30e06d1ad428ba96aa33c27895db32b000f8532a99655cf2"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-006-part-01.png",
+      "bytes": 64924,
+      "sha256": "54f5546def24ac55ba22bafb23d2f4ad9c8c3f49278f50e453115508b3afebc0"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-006-part-02.png",
+      "bytes": 75621,
+      "sha256": "db07fa10a4ec712516d93934b14fc9f7086ff22352190928f0ab7edb6138f773"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-007.png",
+      "bytes": 105223,
+      "sha256": "c7a6913d603aca94e7c15fecd04a17a91ff7a6325f8182a00727333b050122d5"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-008.png",
+      "bytes": 80251,
+      "sha256": "4d349a55f495bcb153229f9e5e4f8ba8d10f376e1ccd292529dababa86025a36"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-009.png",
+      "bytes": 107709,
+      "sha256": "31c4d6488619823d638535603fa8a233f659c2ffd8079c246d8156339000d204"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-010.png",
+      "bytes": 82899,
+      "sha256": "354e9f42878f06313b77ac2cbe829c578c7c8638e43b6910f7f62ba81ecb60d1"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-011.png",
+      "bytes": 75224,
+      "sha256": "e4a3c54a4d43848c7387bd6f6631830376372c42572f86c6fcc30d03aaa0f052"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-012.png",
+      "bytes": 50634,
+      "sha256": "da0111a014d13597e3b44311c8a6fdbb322ccf4c1c7b7c539854a60244413a0f"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-013-part-01.png",
+      "bytes": 33538,
+      "sha256": "60bbbebd09a0010507201dfab0813cc17f9e97d557d1faa1e1cac506f9903122"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-013-part-02.png",
+      "bytes": 21936,
+      "sha256": "f19392397817686ff04682eb56770da16c4ed16fef8070fe7f7b7704aa685bb3"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-014-part-01.png",
+      "bytes": 31207,
+      "sha256": "fff43e526e77f269322cb1fc7001ee222380a85356506be8580e765e4928e307"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-014-part-02.png",
+      "bytes": 12214,
+      "sha256": "2c7d220068a30f49421dc62fe3ec5d6a93632231ea8baae1c6aad77734d71f48"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-015.png",
+      "bytes": 19692,
+      "sha256": "55d746717683c013ca562915aeecdc10ec5a629c2f271bf03ddd1dd435915cf1"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-016-divider.png",
+      "bytes": 24782,
+      "sha256": "0b1424029c7c0c813d05355220726a91ec686795dc268bc3861a78daa25a1365"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-016-leaf.png",
+      "bytes": 13653,
+      "sha256": "9f6107278973114ebc34d1fc24bee20b35c32c7b1c2f762007704bd1ed7ed060"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-016-part-02.png",
+      "bytes": 13514,
+      "sha256": "c8d7a4b20f0b29260bbeeae35da9c03e85d31544d230b7162f62bc6d8e1505fa"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-016-part-03.png",
+      "bytes": 13579,
+      "sha256": "a7f4b45d904a4d4be75ccd9178c58d4652916f09bd2bd7011ab859a7a80ddc92"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-017.png",
+      "bytes": 10321,
+      "sha256": "dc2f5ac63522e7d6951811c9f7b5d26afbc3ba318123580360b0482fe8c0a6bb"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-020-part-01.png",
+      "bytes": 45397,
+      "sha256": "e0d5649bda98c53dc98ab42b939bcb0e78fdd693d65c971fa980bbc7c3dedfd3"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-020-part-02.png",
+      "bytes": 12951,
+      "sha256": "6e5e229afac6027a6482cee444251eebe632d1546fdc512d78d205d32213a1a2"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-020-part-03.png",
+      "bytes": 20881,
+      "sha256": "2146053f6b49dab1af5d5c46fa9083545c27467b0c9ac3db51311f986e96a1ca"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-021.png",
+      "bytes": 29171,
+      "sha256": "0c556642db30521495955e9983db24249c4732624aafb6b81f253fe84f5159a9"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-022-part-01.png",
+      "bytes": 54863,
+      "sha256": "686b9983a302da3d91734391aceaf72fbeeb4df5e77822ae03c5d12d236f8133"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-022-part-02.png",
+      "bytes": 15116,
+      "sha256": "979fca7ea463182e1699dd548578ac36685ba0c751f58f927e41577abff2d2ac"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-022-part-03.png",
+      "bytes": 18577,
+      "sha256": "9c4704ac7b315175d698624eef62b37c2e4d239e8aa8048f245ef19f6052dbbc"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-023.png",
+      "bytes": 27659,
+      "sha256": "f1210f3d6f2be88f910ee139399682ff2e3e6da066e4fdab46b07c385dd748b7"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-024.png",
+      "bytes": 20485,
+      "sha256": "5ae2a1bcd5bde4bf50768378325c6cf8f68554f47b8ff05209cec03a3023060b"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-025.png",
+      "bytes": 63492,
+      "sha256": "b10d9fc49ed7aede982c1b33ff8695e16477d688cee259b31ffffbe10cef4c14"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-026.png",
+      "bytes": 20457,
+      "sha256": "d7cd3a517b9448d30f0c2e7b458c992113d2c5ac8f062845018aea7f65e59b48"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-027.png",
+      "bytes": 51200,
+      "sha256": "6d0eeead0d3d5caa83bfda0c0f618061a1081dc3835eddd549464b9abd0212e5"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-028.png",
+      "bytes": 12686,
+      "sha256": "d8b8a675566a0dd06a2a10b57b3257e28aa57b235cc7b1218ce09089f0a42b3c"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-029.png",
+      "bytes": 19468,
+      "sha256": "3713b3b058e556e4c29d0d09743dabb39eaf90cbf51b321ab927e83323d8e6f6"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-030.png",
+      "bytes": 68186,
+      "sha256": "a58196f38d1b98778c239d3eaad1576469e3c1cb9d19a8f1448b3432f8c5b04d"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-031.png",
+      "bytes": 17302,
+      "sha256": "2adf4afbd7f068f2f72e9f460255699ad05fd0c527a9d390aef34737b944c633"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-032.png",
+      "bytes": 12205,
+      "sha256": "f37254a56282d23ce92170205399361b24770ccbd560737e68412fb1d53b63e0"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-033.png",
+      "bytes": 9108,
+      "sha256": "1a8ca624848b052d8003c685d00948fb6f245c0fd51af40ca6ca8c7bf56488a4"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-034.png",
+      "bytes": 24635,
+      "sha256": "ff4bdda21e676b154b722f7e6fbe1200f1ab1d0605f40c21293a63221d822b32"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-035.png",
+      "bytes": 22538,
+      "sha256": "a400d2309f3902f43c69e415e81667cb3b57e485dc03edf25ebd872ae94ea1a7"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-036.png",
+      "bytes": 18942,
+      "sha256": "bf933fe963c8d10b659e7c412ab085598769b0c6d747847c05239150da7cd474"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-037.png",
+      "bytes": 6394,
+      "sha256": "69cad8d7712ba32682bc82736763b0e1c809525010f13104bd748a22cba80d49"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-038.png",
+      "bytes": 6223,
+      "sha256": "bcfe52a9f99a686002165668ed2b0aeb79a565d5e15352ff6b481a415ceef9e0"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-039.png",
+      "bytes": 6438,
+      "sha256": "beb9b54e721fe03028afd109da5b09694827421b7da4ae998fbbf51334aace40"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-040.png",
+      "bytes": 16415,
+      "sha256": "129868d5cfdbab5d96126ebe3e2fc88a838c1a3577f8072c257d883727be8b22"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-041.png",
+      "bytes": 11362,
+      "sha256": "6e6f4447e0b18ecf1f6517c3d19f5e5544b76f29c92e6bb07236d8706cb0b40e"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-042.png",
+      "bytes": 22513,
+      "sha256": "10a2731747facdd4f432c1f586f42af847cb7749489c6e8f7a3246fae4434337"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-043.png",
+      "bytes": 34902,
+      "sha256": "d408e5b647a5d1c561b4565bac3ad38da26d06de6a9258b80537d897109a8809"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-044.png",
+      "bytes": 24047,
+      "sha256": "86e37d2ed4ca939dfc8d78128b33764eb7619b1d34650681cb24215385413590"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-045.png",
+      "bytes": 28430,
+      "sha256": "48b2ef7a02572c88e3837766fe35d64e1b21382286949eafb9213aeadb97a541"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-046.png",
+      "bytes": 36135,
+      "sha256": "c4d1792b2a660d5974f0f5df96988c0cdae0e014caf31bfe1e7796137f2581a9"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-047.png",
+      "bytes": 33803,
+      "sha256": "4e8d7f636436b71fa1308f72a7ab5b9da085dbb2265a3491a610e719e9823961"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-048-part-01.png",
+      "bytes": 29735,
+      "sha256": "ed5d36ac12bf3ba0c5918efb4b59746e4f656156d74d90e81b8397ac9d0b6084"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-048-part-02.png",
+      "bytes": 29213,
+      "sha256": "a0fac5b3114336600cf122bef4b37d10ebe353921a89b0911b25f3caf0cf109d"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-049.png",
+      "bytes": 23444,
+      "sha256": "599cd594d3e853ac3c2cf95d90c9e9cff0648c3b3fc2837c126c689e235ab3ad"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-050.png",
+      "bytes": 23715,
+      "sha256": "faf6a7d06250ea7aa462e113224f7108b4dad8d10704136bbf8651b78e68254b"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-051.png",
+      "bytes": 24077,
+      "sha256": "beeed87ce797af530bedd705d5bd0f0fe9cc639cc1edf6db97f52433f61519ed"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-052.png",
+      "bytes": 24031,
+      "sha256": "16ded1924638d1661daa168cf48cac7c9f1597b1507300ed773eb7d52d31d90e"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-053.png",
+      "bytes": 44497,
+      "sha256": "9349a2f1e0b17d8f89469e31cc1e9010f0d97557296400c702f74b1e35f3cb1a"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-054.png",
+      "bytes": 33831,
+      "sha256": "fb428323262577247c64cbacb3bf515e1a0b6cc5a8a9f11c529825f19e8f468b"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-055.png",
+      "bytes": 30837,
+      "sha256": "1cecc1137fb042a21fab6964231767c4df3f0e3bfc8a4b7b217ccffdfa8bfafa"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-056.png",
+      "bytes": 26260,
+      "sha256": "f04efb628a9140b304f923099b674879a13a41897a5849e4bff6a358c2730dae"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-057.png",
+      "bytes": 32135,
+      "sha256": "db13ccb573511d2db125975c893141a57ff091bfa431a3fb7b76c5dd37913d47"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-058.png",
+      "bytes": 60196,
+      "sha256": "7c101ed776d978a83a3463d3714b5218a392555f93b8a4f98913e53e4f6b0d20"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-059.png",
+      "bytes": 24203,
+      "sha256": "13b24daead0ae53e31637d92975df672e728e3263e476de4ceffee894e213efc"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-060.png",
+      "bytes": 24328,
+      "sha256": "fece64a7cf4382f283b37784bb1e300daff6b9c3e913acffcac48c4b5253c106"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-061.png",
+      "bytes": 33093,
+      "sha256": "00843d870bbc9846c5b7c548f0631ef9bda4f57bad4279bfc5e66ee4eee93535"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-062.png",
+      "bytes": 22084,
+      "sha256": "db633f8d1acd6b1081795923fb7a35910dc2b00b9e115c313fe1b2ae8b02e485"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-063.png",
+      "bytes": 39885,
+      "sha256": "18da6e3ba56432b8a7469cd270b7899f0b18d3eb4f55a89749024c455663e6a5"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-064.png",
+      "bytes": 53005,
+      "sha256": "55ba8b53093b8f4b035fc2a1f1396ed5cc0bc3a25e70f2dbaefdd88d363aa653"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-065.png",
+      "bytes": 43476,
+      "sha256": "26750362c2c1396bfb7fdbaa59e57f31e702201751e2bb6538ee12dd20c17fdb"
+    },
+    {
+      "path": "assets/games/45s/ui/props/prop-066.png",
+      "bytes": 159329,
+      "sha256": "6935e206d715c26631343093d91719ae6b43b0817f97c941c9e1eb3c37557a3c"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/avatar-disc.png",
+      "bytes": 77496,
+      "sha256": "50f481e026e546d1378a8c530f6c050cda3189153881c47f8e2d694f63880ebd"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/caption-panel.png",
+      "bytes": 231392,
+      "sha256": "ed753f372faa9972343369377e877aa3cb246e80fd5842f6a276abdaf8484789"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/chat-panel.png",
+      "bytes": 269588,
+      "sha256": "d104232f4dfd9c54e86b1b151c351d3af66773fd02e694deb846464a646f603d"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/clover-nameplate.png",
+      "bytes": 71626,
+      "sha256": "21043bddb898550f3ed41f3b50fde91ce3f45af3324189bd16f6a6d54dcc819f"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/scoreboard.png",
+      "bytes": 344853,
+      "sha256": "4b19422abd868cf3baa116eeb6954c2863673bc386b76c746f49e79cb1c69e25"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/selection-panel.png",
+      "bytes": 174621,
+      "sha256": "465d5309b2667c088b38c77dde4f420d298fa875906d44d9d9d44dd936bab0bb"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/tab-strip.png",
+      "bytes": 126892,
+      "sha256": "8b79a17cefc5cdf102c838d06ca94bcc18c6f78f269d4857e9528c83b741240b"
+    },
+    {
+      "path": "assets/games/45s/ui/qualified/tabbed-panel.png",
+      "bytes": 361377,
+      "sha256": "ddcc8b5c1ddb30195bd9b216f67ef126bd4f3e2f6d0639c9dfce125839d14a2f"
+    },
+    {
+      "path": "assets/games/45s/wallpaper.png",
+      "bytes": 3155816,
+      "sha256": "6d39703097f2805a267f619d5ef360890cc829e1eb451e9670f2f88e455b489c"
+    },
+    {
+      "path": "core/classic-rooms.js",
+      "bytes": 35688,
+      "sha256": "184fc2efc539c2ebb8d565629daabf31d2504ea46d848c4db488c3df5ca3943f"
+    },
+    {
+      "path": "core/classics-ui.js",
+      "bytes": 15896,
+      "sha256": "2a42458100acf81c37c246b05a12db16f92c79d39917b2cf81445c51418621d1"
+    },
+    {
+      "path": "core/classics.js",
+      "bytes": 6832,
+      "sha256": "040c1ff037fcaa48f1b1544e1f84ee256ef592225f07132ddae3e12d523c3cd3"
+    },
+    {
+      "path": "core/forty-fives-art.js",
+      "bytes": 37767,
+      "sha256": "15e1598097c8c9183742e26bc01629416b1b0628bb027db874683646e6e3d0aa"
+    },
+    {
+      "path": "core/forty-fives-artwork-preview.html",
+      "bytes": 1574,
+      "sha256": "81b4dce69ab9442e45de7f9e9a71988194323d50a7c78505d2f8d2eadebe134e"
+    },
+    {
+      "path": "core/forty-fives-artwork-preview.js",
+      "bytes": 2278,
+      "sha256": "6f3fe92cb47ece1efb11aa00af30eceedf3470911b3bd11eb523a68cdb806ef2"
+    },
+    {
+      "path": "core/forty-fives-artwork.css",
+      "bytes": 2477,
+      "sha256": "0ab297b2d8244c3b18e6580245215b7598361dd6b389f8ee136a22f78cc41f36"
+    },
+    {
+      "path": "core/forty-fives-release.js",
+      "bytes": 36,
+      "sha256": "523b2a76ff8361c7e316508c1c09aee6d5ef7a468fdf8af72013c7dbe4869012"
+    },
+    {
+      "path": "core/games-ui.js",
+      "bytes": 25765,
+      "sha256": "87a6723c607f46673383881870e198c2d3d27ff75b862156871bd74625a2213b"
+    },
+    {
+      "path": "games/45s/artwork/index.html",
+      "bytes": 1574,
+      "sha256": "81b4dce69ab9442e45de7f9e9a71988194323d50a7c78505d2f8d2eadebe134e"
+    },
+    {
+      "path": "games/45s/bot-observation.mjs",
+      "bytes": 1695,
+      "sha256": "1bdd85631c04f95e4ea44354e7a9442b104c3b812c5d0e89ccdcd115a8733c7f"
+    },
+    {
+      "path": "games/45s/bot-policy.mjs",
+      "bytes": 9606,
+      "sha256": "fbf6b5be6e2a0118b4c6396553b7454505a90c1892a14411a39e6e138390a3de"
+    },
+    {
+      "path": "games/45s/bot.mjs",
+      "bytes": 459,
+      "sha256": "561911e2814509c1e54d9801ff15f30dfbb5fc550e421d27870097f90bad2cf1"
+    },
+    {
+      "path": "games/45s/engine.mjs",
+      "bytes": 18975,
+      "sha256": "e51d1777227839ec4a4a146acc40c8e4159a4bb32201172414b4d3ceb1e60be6"
+    },
+    {
+      "path": "games/45s/local-manifest.json",
+      "bytes": 2047,
+      "sha256": "a5e85976c31f095c7cfd82b176da4e5334397f26daf6f366f6c420f2f04fb39d"
+    },
+    {
+      "path": "games/45s/online/index.html",
+      "bytes": 588,
+      "sha256": "4549cd28545c319370b3defbb08196af9af1a4196138e6a38acea7fa788c9203"
+    },
+    {
+      "path": "games/45s/play/art.mjs",
+      "bytes": 37767,
+      "sha256": "15e1598097c8c9183742e26bc01629416b1b0628bb027db874683646e6e3d0aa"
+    },
+    {
+      "path": "games/45s/play/controller.mjs",
+      "bytes": 4466,
+      "sha256": "212a84805eb2c5252ab4bd948693ffa00991570b92a9edd298d0e8c587bafe3f"
+    },
+    {
+      "path": "games/45s/play/entry.mjs",
+      "bytes": 14737,
+      "sha256": "6ba7dae3e629016310fc6f1a5658968416fdcfb706c99942a533b8626c485192"
+    },
+    {
+      "path": "games/45s/play/index.html",
+      "bytes": 3200,
+      "sha256": "b513287deca598ee3584f118e9d331c143972f1f575161e660d935f1728f9e4c"
+    },
+    {
+      "path": "games/45s/play/persistence.mjs",
+      "bytes": 4338,
+      "sha256": "25b4d9114fd194ea806944f1016a3b354d7af4727a70d14926ca237bc98c4080"
+    },
+    {
+      "path": "games/45s/play/table.css",
+      "bytes": 6860,
+      "sha256": "50405c219e43e49d04df0dfb4c0d01e77ed3766ae398d005e7932ea6041c1fab"
+    },
+    {
+      "path": "games/45s/profile.mjs",
+      "bytes": 5507,
+      "sha256": "2b8c8433ea3895c5e95ed003988dfb5422e9c5bf549a9d9c60f68acd3f7942ee"
+    },
+    {
+      "path": "games/45s/trick-bot-tools.mjs",
+      "bytes": 917,
+      "sha256": "14aa9ec0c8f19ec23c1a5e9ed02de7c7a0bee9042bb7c88963aa8865d15ba106"
+    }
+  ],
+  "localOnly": true
+}

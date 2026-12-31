@@ -102,7 +102,7 @@ var trackingParams = map[string]struct{}{
 
 func canonicalNewsURL(raw string) (string, error) {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Scheme == "" || u.Host == "" {
+	if err != nil || u.Scheme == "" || u.Host == "" || u.User!=nil || u.Opaque!="" {
 		return "", ErrInvalidInput
 	}
 	u.Scheme = strings.ToLower(u.Scheme)

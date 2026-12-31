@@ -19,7 +19,9 @@ import (
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
 
-func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (runtime, error) {
+func composeRuntime(ctx context.Context,c runtimeConfig,client *http.Client)(runtime,error){return composeRuntimeWithFeed(ctx,c,client,reefer.FeedFetcher{})}
+
+func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.Client, fetcher reefer.FeedFetcher) (runtime, error) {
 	serviceID := reefer.ServiceID
 	if c.mode == "news-only" {
 		serviceID = "reefer-review-news-only"
@@ -44,7 +46,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 	}
 	news := &reefer.NewsService{Store: newsStore, Sources: registry, SourcesPath: c.newsSources}
 	if c.poll && c.mode != "development" {
-		ops := &reefer.FeedOperations{Path: c.checkpoint, Sources: registry, SourcesPath: c.newsSources, Ingestor: reefer.NewsIngestor{Store: newsStore, Fetcher: reefer.FeedFetcher{}}}
+		ops := &reefer.FeedOperations{Path: c.checkpoint, Sources: registry, SourcesPath: c.newsSources, Ingestor: reefer.NewsIngestor{Store: newsStore, Fetcher: fetcher}}
 		h.set("rss", false, false)
 		r.workers = append(r.workers, worker{"rss", false, c.interval, func(ctx context.Context) error {
 			_, err := ops.PollDue(ctx)

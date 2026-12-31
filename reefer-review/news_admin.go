@@ -9,10 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sync"
 )
 
-var newsAdminMutex sync.Mutex
 var newsSourceIDPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
 var newsSectionIDs = map[string]bool{
 	"canada": true, "legalization-policy": true, "medical-research": true,
@@ -74,8 +72,7 @@ func (h HTTP) newsAdminSources(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "EXCERPT_PERMISSION_REQUIRED"})
 		return
 	}
-	newsAdminMutex.Lock()
-	defer newsAdminMutex.Unlock()
+	unlock,err:=lockNewsFile(r.Context(),h.News.SourcesPath);if err!=nil{writeJSON(w,503,map[string]string{"error":"SOURCE_REGISTRY_UNAVAILABLE"});return};defer unlock()
 	registry, err := LoadNewsSourceRegistry(h.News.SourcesPath)
 	if err != nil {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "SOURCE_REGISTRY_UNAVAILABLE"})

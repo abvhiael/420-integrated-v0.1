@@ -44,7 +44,7 @@ func (h HTTP) NewsOnlyHandler() http.Handler {
 				return
 			}
 			token := bearerToken(r.Header.Get("Authorization"))
-			if len(token) != len(h.NewsAdminKey) || subtle.ConstantTimeCompare([]byte(token), h.NewsAdminKey) != 1 {
+			if len(r.Header.Values("Authorization"))!=1||len(token) != len(h.NewsAdminKey) || subtle.ConstantTimeCompare([]byte(token), h.NewsAdminKey) != 1 {
 				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "SOURCE_ADMIN_REQUIRED"})
 				return
 			}

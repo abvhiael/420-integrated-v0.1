@@ -3,9 +3,11 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"log"
 	"os"
+ "os/signal"
+ "syscall"
+ "errors"
 	"strings"
 	"time"
 
@@ -14,7 +16,7 @@ import (
 
 func main() {
 	if strings.EqualFold(strings.TrimSpace(os.Getenv("REEFER_REVIEW_EMBEDDED_POLLING")), "true") {
-		log.Print("standalone RSS poller disabled; API process owns shared in-memory store")
+		log.Print("standalone RSS poller disabled; API process owns polling")
 		return
 	}
 	db := strings.TrimSpace(os.Getenv("REEFER_REVIEW_NEWS_DB"))
@@ -38,7 +40,8 @@ func main() {
 		Fetcher: reeferreview.FeedFetcher{},
 	}
 	mode := strings.ToLower(strings.TrimSpace(os.Getenv("REEFER_REVIEW_FEED_MODE")))
-	if mode == "poll" || mode == "health" {
+	if mode!=""&&mode!="poll"&&mode!="health"&&mode!="once"{log.Fatal("invalid feed mode")}
+ {
 		statePath := strings.TrimSpace(os.Getenv("REEFER_REVIEW_FEED_CHECKPOINT"))
 		if statePath == "" {
 			statePath = ".reefer-review/feed-operations.json"
@@ -56,26 +59,12 @@ func main() {
 			}
 			return
 		}
-		log.Print("RR-8 polling enabled; checkpoints and source health persisted")
-		if err := operations.Run(context.Background(), 30*time.Second); err != nil {
-			log.Fatal(err)
-		}
-		return
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-	defer cancel()
-	failed := 0
-	for _, source := range registry.EnabledSources() {
-		stats, err := ingestor.SyncSource(ctx, source)
-		if err != nil {
-			failed++
-			log.Printf("source %s failed: %v", source.ID, err)
-			continue
-		}
-		fmt.Printf("%s fetched=%d visible=%d rejected=%d inserted=%d updated=%d duplicate=%d\n",
-			source.ID, stats.Fetched, stats.Visible, stats.Rejected, stats.Inserted, stats.Updated, stats.Duplicate)
-	}
-	if failed > 0 {
-		log.Fatalf("%d news source(s) failed", failed)
-	}
+		if mode=="poll"{
+   ctx,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
+   if err:=operations.Run(ctx,30*time.Second);err!=nil&&!errors.Is(err,context.Canceled){log.Fatal(err)}
+   return
+  }
+  ctx,cancel:=context.WithTimeout(context.Background(),2*time.Minute);defer cancel()
+  stats,err:=operations.PollDue(ctx);if e:=json.NewEncoder(os.Stdout).Encode(stats);e!=nil{log.Fatal(e)};if err!=nil{log.Fatal(err)}
+ }
 }

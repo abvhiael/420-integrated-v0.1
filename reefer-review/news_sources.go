@@ -32,7 +32,7 @@ func ValidateNewsSourceRegistry(registry NewsSourceRegistry) error {
 	for _, source := range registry.Sources {
 		source.ID = strings.TrimSpace(source.ID)
 		source.Name = strings.TrimSpace(source.Name)
-		if source.ID == "" || source.Name == "" || strings.TrimSpace(source.Attribution) == "" {
+		if !newsSourceIDPattern.MatchString(source.ID)||source.ID!=strings.TrimSpace(source.ID)||source.Name == "" || strings.TrimSpace(source.Attribution) == "" {
 			return fmt.Errorf("%w: incomplete news source", ErrInvalidInput)
 		}
 		if _, ok := ids[source.ID]; ok {
@@ -55,7 +55,7 @@ func ValidateNewsSourceRegistry(registry NewsSourceRegistry) error {
 			return fmt.Errorf("%w: duplicate news feed url", ErrConflict)
 		}
 		feeds[feed] = struct{}{}
-		if source.PollIntervalMinutes < 5 {
+		if source.PollIntervalMinutes < 5 || source.PollIntervalMinutes>1440 {
 			return fmt.Errorf("%w: poll interval too short", ErrInvalidInput)
 		}
 	}

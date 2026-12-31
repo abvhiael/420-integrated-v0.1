@@ -175,6 +175,7 @@ func (f FeedFetcher) FetchConditional(ctx context.Context, source NewsSource, et
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode == http.StatusNotModified {
+  if req.Header.Get("If-None-Match")==""&&req.Header.Get("If-Modified-Since")==""{return nil,"","",false,ErrInvalidInput}
 		return nil, etag, modified, true, nil
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {

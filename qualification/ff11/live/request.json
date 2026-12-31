@@ -1,0 +1,11 @@
+{
+  "qualifiedSource": "513101a6d7376a625240a89f3540aa31bdd3210b",
+  "qualificationRun": 53039674834,
+  "publicationMode": "production-local",
+  "publicMultiplayer": false,
+  "mergeCommit": "e350c7ab85b09c4280480670315905aec0b8216f",
+  "packageArtifact": 18360833101,
+  "packageSHA256": "6bf030749343c8362ba7e694441d55b3a452f4dab992fdf3e7549292893fb01e",
+  "ownerDeferral": "2026-12-31: defer Neon-dependent production schema, backend, live multiplayer and cold-restart checks to testnet; close after verified wallet-free publication.",
+  "scope": "Exact previously qualified package; FF-11 only; no rebuild or paid infrastructure."
+}

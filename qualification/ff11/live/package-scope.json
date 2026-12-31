@@ -1,0 +1,28 @@
+{
+  "priorFiles": 2931,
+  "candidateFiles": 2936,
+  "byteIdentical": 2919,
+  "changedOrAdded": [
+    "./core/account-social-controller.js",
+    "./core/account-social.js",
+    "./core/classic-rooms.js",
+    "./core/classics-ui.js",
+    "./core/classics.js",
+    "./core/forty-fives-online-entry.js",
+    "./core/forty-fives-online-protocol.js",
+    "./core/forty-fives-online.css",
+    "./core/forty-fives-online.html",
+    "./core/forty-fives-online.js",
+    "./core/forty-fives-release.js",
+    "./core/games-ui.js",
+    "./games/45s/local-manifest.json",
+    "./games/45s/play/controller.mjs",
+    "./games/45s/play/entry.mjs",
+    "./games/45s/play/index.html",
+    "./games/45s/play/table.css"
+  ],
+  "removed": [],
+  "sourceDelta": [],
+  "sourceOnlyArtworkExcluded": true,
+  "candidateVerifiedAgainstCheckpointA": true
+}

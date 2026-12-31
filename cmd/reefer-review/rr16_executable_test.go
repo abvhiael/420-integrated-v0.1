@@ -59,17 +59,17 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 	}
 	t.Setenv("SSL_CERT_FILE", cert)
 	for k, v := range map[string]string{
-		"REEFER_REVIEW_DEPLOYMENT_MODE": "integrated",
-		"REEFER_REVIEW_RUNTIME_CONFIG": config,
-		"REEFER_REVIEW_LISTEN_ADDR": "127.0.0.1:0",
-		"REEFER_REVIEW_NEWS_DB": c.newsDB,
-		"REEFER_REVIEW_NEWS_SOURCES": c.newsSources,
-		"REEFER_REVIEW_FEED_CHECKPOINT": c.checkpoint,
-		"REEFER_REVIEW_FEED_MODE": "",
+		"REEFER_REVIEW_DEPLOYMENT_MODE":  "integrated",
+		"REEFER_REVIEW_RUNTIME_CONFIG":   config,
+		"REEFER_REVIEW_LISTEN_ADDR":      "127.0.0.1:0",
+		"REEFER_REVIEW_NEWS_DB":          c.newsDB,
+		"REEFER_REVIEW_NEWS_SOURCES":     c.newsSources,
+		"REEFER_REVIEW_FEED_CHECKPOINT":  c.checkpoint,
+		"REEFER_REVIEW_FEED_MODE":        "",
 		"REEFER_REVIEW_EMBEDDED_POLLING": "",
-		"REEFER_REVIEW_HOSTING_PROFILE": "",
-		"REEFER_REVIEW_NEWS_ADMIN_KEY": "",
-		"RENDER": "",
+		"REEFER_REVIEW_HOSTING_PROFILE":  "",
+		"REEFER_REVIEW_NEWS_ADMIN_KEY":   "",
+		"RENDER":                         "",
 	} {
 		t.Setenv(k, v)
 	}
@@ -94,7 +94,11 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 			return nil
 		}
 	}
-	t.Cleanup(func() { if cmd != nil { _ = stop(os.Kill) } })
+	t.Cleanup(func() {
+		if cmd != nil {
+			_ = stop(os.Kill)
+		}
+	})
 	start := func(expectReady bool) {
 		t.Helper()
 		log, err := os.CreateTemp(directory, "process-*.log")
@@ -113,7 +117,9 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 			select {
 			case err := <-done:
 				cmd = nil
-				if err == nil { t.Fatal("unavailable required provider accepted") }
+				if err == nil {
+					t.Fatal("unavailable required provider accepted")
+				}
 				return
 			case <-time.After(15 * time.Second):
 				t.Fatal("required provider failure did not stop startup")
@@ -135,7 +141,9 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 				res, err := client.Get(origin + "/readyz")
 				if err == nil {
 					res.Body.Close()
-					if res.StatusCode == 200 { return }
+					if res.StatusCode == 200 {
+						return
+					}
 				}
 			}
 			time.Sleep(25 * time.Millisecond)
@@ -145,11 +153,17 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 	request := func(method, path, token, body string, status int) []byte {
 		t.Helper()
 		req, err := http.NewRequestWithContext(context.Background(), method, origin+path, strings.NewReader(body))
-		if err != nil { t.Fatal(err) }
-		if token != "" { req.Header.Set("Authorization", "Bearer "+token) }
+		if err != nil {
+			t.Fatal(err)
+		}
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
 		req.Header.Set("Content-Type", "application/json")
 		res, err := client.Do(req)
-		if err != nil { t.Fatal(err) }
+		if err != nil {
+			t.Fatal(err)
+		}
 		defer res.Body.Close()
 		data, err := io.ReadAll(io.LimitReader(res.Body, 1<<20))
 		if err != nil || res.StatusCode != status {
@@ -160,8 +174,12 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 	draft := func(body string) string {
 		t.Helper()
 		data := request("POST", "/v1/publications", "writer", body, 200)
-		var v struct { Data reefer.Publication `json:"data"` }
-		if json.Unmarshal(data, &v) != nil || v.Data.ID == "" { t.Fatal("draft missing") }
+		var v struct {
+			Data reefer.Publication `json:"data"`
+		}
+		if json.Unmarshal(data, &v) != nil || v.Data.ID == "" {
+			t.Fatal("draft missing")
+		}
 		return v.Data.ID
 	}
 	start(true)
@@ -170,19 +188,29 @@ func TestRRR16ExecutableLifecycle(t *testing.T) {
 	id := draft(body)
 	path := "/v1/publications/" + id
 	request("POST", path+"/publish", "writer", "", 200)
-	if !strings.Contains(string(request("GET", path, "", "", 200)), "RR16 local body") { t.Fatal("public storage readback missing") }
+	if !strings.Contains(string(request("GET", path, "", "", 200)), "RR16 local body") {
+		t.Fatal("public storage readback missing")
+	}
 	private := draft(`{"idempotency_key":"rr16-private","title":"Private draft","body":"private body","visibility":"PRIVATE"}`)
 	request("GET", "/v1/publications/"+private, "", "", 404)
 	t.Log("RR16 PASS executable_publish_and_privacy")
-	if err := stop(os.Kill); err == nil { t.Fatal("expected interrupted process exit") }
+	if err := stop(os.Kill); err == nil {
+		t.Fatal("expected interrupted process exit")
+	}
 	down.Store(true)
 	start(false)
 	down.Store(false)
 	start(true)
-	if replay := draft(body); replay != id { t.Fatalf("idempotency mismatch: %s", replay) }
-	if !strings.Contains(string(request("GET", path, "", "", 200)), "RR16 local body") { t.Fatal("public state lost") }
+	if replay := draft(body); replay != id {
+		t.Fatalf("idempotency mismatch: %s", replay)
+	}
+	if !strings.Contains(string(request("GET", path, "", "", 200)), "RR16 local body") {
+		t.Fatal("public state lost")
+	}
 	request("GET", "/v1/publications/"+private, "", "", 404)
 	t.Log("RR16 PASS executable_interruption_restart_and_recovery")
-	if err := stop(syscall.SIGTERM); err != nil { t.Fatal(fmt.Errorf("graceful shutdown: %w", err)) }
+	if err := stop(syscall.SIGTERM); err != nil {
+		t.Fatal(fmt.Errorf("graceful shutdown: %w", err))
+	}
 	t.Log("RR16 PASS executable_graceful_shutdown")
 }

@@ -28,14 +28,14 @@ type provider struct {
 	client  *http.Client
 	chainID uint64
 	network string
-	ready atomic.Bool
+	ready   atomic.Bool
 }
 
 type providerHealth struct {
-	ServiceID string                     `json:"service_id"`
-	ChainID   uint64                     `json:"chain_id"`
-	Network   string                     `json:"network"`
-	Ready     bool                       `json:"ready"`
+	ServiceID string                    `json:"service_id"`
+	ChainID   uint64                    `json:"chain_id"`
+	Network   string                    `json:"network"`
+	Ready     bool                      `json:"ready"`
 	Storage   reefer.BlobSecurityProfile `json:"storage_security"`
 }
 
@@ -95,9 +95,8 @@ func (p *provider) call(ctx context.Context, method, operation string, in, out a
 	return nil
 }
 
-func (p *provider) health(ctx context.Context) (providerHealth, error) {
-	var h providerHealth
-	p.ready.Store(false)
+func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
+	defer func() { p.ready.Store(err == nil) }()
 	if err := p.call(ctx, http.MethodGet, "health", nil, &h); err != nil {
 		return h, err
 	}
@@ -110,7 +109,6 @@ func (p *provider) health(ctx context.Context) (providerHealth, error) {
 			return h, reefer.ErrStorageSecurity
 		}
 	}
-	p.ready.Store(true)
 	return h, nil
 }
 

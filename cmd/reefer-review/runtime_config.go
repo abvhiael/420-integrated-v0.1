@@ -35,9 +35,9 @@ type integratedConfig struct {
 
 type runtimeConfig struct {
 	mode, addr, newsDB, newsSources, checkpoint, newsAdmin string
-	poll                                                 bool
-	interval                                             time.Duration
-	integrated                                           integratedConfig
+	poll                                                   bool
+	interval                                               time.Duration
+	integrated                                             integratedConfig
 }
 
 func envDefault(key, fallback string) string {
@@ -59,13 +59,13 @@ func loadRuntimeConfig() (runtimeConfig, error) {
 		interval:    30 * time.Second,
 	}
 	mode := c.mode
-	if mode != "development" && mode != "news-only" && mode != "integrated" && mode != "testnet" {
-		return c, errors.New("unsupported deployment mode; staging/production remain blocked")
+	if mode != "development" && mode != "news-only" && mode != "integrated" {
+		return c, errors.New("unsupported deployment mode; testnet/staging/production remain blocked until canonical network binding")
 	}
 	if mode == "news-only" && c.newsAdmin != "" && len(c.newsAdmin) < 32 {
 		return c, errors.New("news-only admin secret must be at least 32 characters")
 	}
-	if mode == "integrated" || mode == "testnet" {
+	if mode == "integrated" {
 		if c.newsAdmin != "" {
 			return c, errors.New("integrated runtime requires canonical session authorization, not news admin key")
 		}
@@ -74,7 +74,11 @@ func loadRuntimeConfig() (runtimeConfig, error) {
 			return c, errors.New("integrated runtime configuration required")
 		}
 		defer f.Close()
-		d := json.NewDecoder(io.LimitReader(f, 1<<20))
+		raw, err := io.ReadAll(io.LimitReader(f, (1<<20)+1))
+		if err != nil || len(raw) > 1<<20 {
+			return c, errors.New("integrated runtime configuration unreadable or oversized")
+		}
+		d := json.NewDecoder(strings.NewReader(string(raw)))
 		d.DisallowUnknownFields()
 		if err := d.Decode(&c.integrated); err != nil {
 			return c, errors.New("invalid integrated runtime configuration")
@@ -99,9 +103,9 @@ func httpsURL(raw string, originOnly bool) bool {
 
 func (c runtimeConfig) validateIntegrated() error {
 	i := c.integrated
-	if (c.mode == "testnet" && i.Network != "testnet") || i.ChainID == 0 || strings.TrimSpace(i.Network) == "" || i.Network != strings.TrimSpace(i.Network) ||
+	if c.mode != "integrated" || i.Network != "local" || i.ChainID == 0 ||
 		!httpsURL(i.ArticleURL, false) || strings.TrimSpace(i.MailSender) == "" {
-		return errors.New("chain, network, HTTPS article URL and Mail sender required")
+		return errors.New("local integrated mode, chain, HTTPS article URL and Mail sender required")
 	}
 	seen := map[string]bool{}
 	for _, p := range []string{c.newsDB, c.newsSources, c.checkpoint, i.PublicationDB, i.OutboxDB} {
@@ -125,7 +129,7 @@ func (c runtimeConfig) validateIntegrated() error {
 			raw := p.Paths[operation]
 			u, err := url.Parse(raw)
 			if err != nil || !strings.HasPrefix(raw, "/") || strings.HasPrefix(raw, "//") ||
-				u.IsAbs() || u.Host != "" || u.RawQuery != "" || u.Fragment != "" || u.Path != raw {
+				u.IsAbs() || u.Host != "" || u.RawQuery != "" || u.Fragment != "" || u.Path != raw || strings.Contains(raw, "\\") {
 				return fmt.Errorf("%s: explicit absolute operation path required for %s", spec.name, operation)
 			}
 		}

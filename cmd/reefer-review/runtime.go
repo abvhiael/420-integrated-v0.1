@@ -127,7 +127,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 	if c.interval < time.Second {
 		return r, errors.New("invalid supervision interval")
 	}
-	if c.mode == "integrated" || c.mode == "testnet" {
+	if c.mode == "integrated" {
 		if err := c.validateIntegrated(); err != nil {
 			return r, err
 		}
@@ -169,7 +169,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			}
 			legacy.ServeHTTP(w, req)
 		})
-	case "integrated", "testnet":
+	case "integrated":
 		if client == nil {
 			client = providerHTTPClient()
 		}

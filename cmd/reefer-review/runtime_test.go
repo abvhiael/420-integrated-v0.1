@@ -77,7 +77,7 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 				w.WriteHeader(http.StatusUnauthorized)
 				return
 			}
-			_ = json.NewEncoder(w).Encode(reefer.SessionClaims{SessionID: "session", Subject: "writer.420", Wallet: "0x1111111111111111111111111111111111111111", Audience: reefer.ServiceID, ChainID: 420, Network: "local", ExpiresAt: time.Now().Add(time.Hour), IdentityActive: true, Capabilities: map[string]bool{reefer.CapabilityAuthor: true}})
+			_ = json.NewEncoder(w).Encode(reefer.SessionClaims{SessionID: "session", Subject: actor, Wallet: wallet, Audience: reefer.ServiceID, ChainID: 420, Network: "local", ExpiresAt: time.Now().Add(time.Hour), IdentityActive: true, Capabilities: map[string]bool{reefer.CapabilityAuthor: true}})
 		case "storage/put":
 			var in struct {
 				Digest string

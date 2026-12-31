@@ -29,6 +29,8 @@ type rrRightsConfig struct {
 	GenesisHash     string `json:"genesis_hash"`
 	Registry        string `json:"registry"`
 	RegistryCodeHash string `json:"registry_code_hash"`
+	CapabilityCodeHash string `json:"capability_code_hash"`
+	MaxHeadAgeSeconds uint64 `json:"max_head_age_seconds"`
 	ManifestHash    string `json:"manifest_hash"`
 	InterfaceHash   string `json:"interface_hash"`
 	DependencyRoot  string `json:"dependency_root"`
@@ -241,7 +243,7 @@ func (g rrRightsGateway) resolve(ctx context.Context, b rrRightsBlock) (rrRights
 		w := rrRightsID(hash)
 		encoded = append(encoded, w[:]...)
 	}
-	if _, err := g.codeHash(ctx, b, out.Capability); err != nil || rrRightsHash(encoded) != c.DependencyRoot {
+	if capHash, err := g.codeHash(ctx, b, out.Capability); err != nil || capHash != c.CapabilityCodeHash || rrRightsHash(encoded) != c.DependencyRoot {
 		return out, reefer.ErrRightsUnavailable
 	}
 	return out, nil
@@ -262,7 +264,8 @@ func (g rrRightsGateway) snapshots(ctx context.Context) (rrRightsBlock, rrRights
 	l, _ := rrRightsQuantity(head.Number)
 	ft, _ := rrRightsQuantity(final.Timestamp)
 	lt, _ := rrRightsQuantity(head.Timestamp)
-	if f == 0 || l < f || l-f < g.cfg.Confirmations || lt < ft || (l == f && final.Hash != head.Hash) {
+	now := uint64(time.Now().Unix())
+	if f == 0 || l < f || l-f < g.cfg.Confirmations || lt < ft || (l == f && final.Hash != head.Hash) || lt > now+120 || now > lt+g.cfg.MaxHeadAgeSeconds {
 		return final, head, reefer.ErrRightsUnavailable
 	}
 	return final, head, nil
@@ -272,6 +275,12 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
 	var zero rrRightsWord
 	subjectID, rightID, err := reefer.RevisionRightsIDs(req)
 	if err != nil { return zero, err }
+	exists, err := g.words(ctx, b, binding.Assets, "exists(bytes32)", 1, rrRightsID(subjectID))
+	if err != nil { return zero, err }
+	if exists[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
+	effective, err := g.words(ctx, b, binding.Router, "isRightEffective(bytes32)", 1, rrRightsID(rightID))
+	if err != nil { return zero, err }
+	if effective[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
 	subject, err := g.words(ctx, b, binding.Assets, "subject(bytes32)", 6, rrRightsID(subjectID))
 	if err != nil { return zero, err }
 	class := rrRightsID(rrRightsHash([]byte("420/RIGHTS/CLASS/COPYRIGHT/V1")))
@@ -295,9 +304,6 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
 	if policy[0] == zero || policy[1] == zero || policy[2] != rrRightsUint(1) || policy[3] != rrRightsUint(1) {
 		return zero, reefer.ErrRightsInvalidated
 	}
-	effective, err := g.words(ctx, b, binding.Router, "isRightEffective(bytes32)", 1, rrRightsID(rightID))
-	if err != nil { return zero, err }
-	if effective[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
 	return claim[4], nil
 }
 
@@ -351,7 +357,13 @@ func (g rrRightsGateway) revalidate(ctx context.Context, old reefer.RightsProven
 	b, err := g.block(ctx, fmt.Sprintf("0x%x", old.BlockNumber))
 	if err != nil { return err }
 	if b.Hash != old.BlockHash || b.Number != fmt.Sprintf("0x%x", old.BlockNumber) { return reefer.ErrRightsInvalidated }
-	return nil
+	historical, err := g.resolve(ctx, b)
+	if err != nil { return err }
+	if historical.Registry != old.RegistryRef || historical.Router != old.RouterRef || historical.Version != old.RegistryVersion || historical.RouterCodeHash != old.RouterCodeHash { return reefer.ErrRightsInvalidated }
+	claim, err := g.claim(ctx, b, historical, req)
+	if err != nil { return err }
+	if claim.hex() != old.EvidenceHash { return reefer.ErrRightsInvalidated }
+	return g.unchanged(ctx, b)
 }
 
 func rrRightsRespond(w http.ResponseWriter, err error) {
@@ -398,10 +410,12 @@ func newRRRightsGateway(c rrRightsConfig, client *http.Client) (rrRightsGateway,
 	g := rrRightsGateway{cfg: c}
 	if c.ChainID == 0 || (c.Network != "local" && c.Network != "testnet") ||
 		!rrStorageRPCURL(c.RPCURL) || !rrStorageHex(c.Registry, 20, true) || c.Confirmations < 1 ||
+		c.MaxHeadAgeSeconds < 30 || c.MaxHeadAgeSeconds > 300 ||
+		(c.Network == "testnet" && !strings.HasPrefix(c.RPCURL, "https://")) ||
 		(c.Network == "testnet" && c.Registry != "0x0000000000000000000000000000000000000434") {
 		return g, reefer.ErrRightsUnavailable
 	}
-	for _, hash := range []string{c.GenesisHash, c.RegistryCodeHash, c.ManifestHash, c.InterfaceHash, c.DependencyRoot} {
+	for _, hash := range []string{c.GenesisHash, c.RegistryCodeHash, c.CapabilityCodeHash, c.ManifestHash, c.InterfaceHash, c.DependencyRoot} {
 		if !rrStorageHex(hash, 32, true) { return g, reefer.ErrRightsUnavailable }
 	}
 	if client == nil { client = providerHTTPClient() }

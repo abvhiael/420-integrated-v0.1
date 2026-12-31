@@ -18,12 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52866257157
-          name: ff-release-a-corrective-evidence
-          path: qualification/ff-release-a/evidence/original-run
+      - name: Recover original artifact by exact ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18289221898/zip" > "$RUNNER_TEMP/ff-a-original.zip"
+          echo '4c3cc3b01ea2a5df7fbc10cc783b45c985912308c66f8fea0030ae538ceec09a  '"$RUNNER_TEMP/ff-a-original.zip" | sha256sum -c -
+          mkdir -p qualification/ff-release-a/evidence/original-run
+          unzip -q "$RUNNER_TEMP/ff-a-original.zip" -d qualification/ff-release-a/evidence/original-run
       - name: Verify original qualification evidence
         run: |
           cd qualification/ff-release-a/evidence/original-run

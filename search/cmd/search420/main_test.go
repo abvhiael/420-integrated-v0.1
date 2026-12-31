@@ -101,9 +101,24 @@ func TestReleaseHeadersBindBuildAndIndexer(t *testing.T) {
 	}
 }
 
-func TestRRR07ScopedSearchRoutesFailClosed(t *testing.T){
- cfg,e:=loadConfig(env(map[string]string{"SEARCH_INDEXER_URL":"http://indexer.invalid:8420"}));if e!=nil{t.Fatal(e)}
- srv,e:=newHTTPServer(cfg);if e!=nil{t.Fatal(e)}
- for _,p:=range []string{"/v1/discovery/reefer-review?q=article","/v1/internal/reefer-review/health"}{w:=httptest.NewRecorder();srv.Handler.ServeHTTP(w,httptest.NewRequest("GET",p,nil));if w.Code!=503{t.Fatalf("unconfigured route %s: %d",p,w.Code)}}
- cfg.ReeferOrigin="https://reefer.example";if _,e=newHTTPServer(cfg);e==nil{t.Fatal("partial ReeferReview binding accepted")}
+func TestRRR07ScopedSearchRoutesFailClosed(t *testing.T) {
+	cfg, e := loadConfig(env(map[string]string{"SEARCH_INDEXER_URL": "http://indexer.invalid:8420"}))
+	if e != nil {
+		t.Fatal(e)
+	}
+	srv, e := newHTTPServer(cfg)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, p := range []string{"/v1/discovery/reefer-review?q=article", "/v1/internal/reefer-review/health"} {
+		w := httptest.NewRecorder()
+		srv.Handler.ServeHTTP(w, httptest.NewRequest("GET", p, nil))
+		if w.Code != 503 {
+			t.Fatalf("unconfigured route %s: %d", p, w.Code)
+		}
+	}
+	cfg.ReeferOrigin = "https://reefer.example"
+	if _, e = newHTTPServer(cfg); e == nil {
+		t.Fatal("partial ReeferReview binding accepted")
+	}
 }

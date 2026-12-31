@@ -1,13 +1,13 @@
 package main
 
 import (
- "github.com/420integrated/420-integrated/internal/hzprojection"
- "github.com/420integrated/420-integrated/internal/smokeprojection"
- "github.com/420integrated/420-integrated/internal/shutterprojection"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/420integrated/420-integrated/internal/hzprojection"
+	"github.com/420integrated/420-integrated/internal/shutterprojection"
+	"github.com/420integrated/420-integrated/internal/smokeprojection"
 	"net/http"
 	"os"
 	"os/signal"
@@ -16,12 +16,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/420integrated/420-integrated/search/discovery"
- "github.com/420integrated/420-integrated/search/reeferprojection"
 	"github.com/420integrated/420-integrated/location/doobrpresence"
+	"github.com/420integrated/420-integrated/search/discovery"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
 	"github.com/420integrated/420-integrated/search/qualification"
+	"github.com/420integrated/420-integrated/search/reeferprojection"
 	searchruntime "github.com/420integrated/420-integrated/search/runtime"
 	searchweb "github.com/420integrated/420-integrated/search/web"
 )
@@ -30,16 +30,16 @@ import (
 var releaseSHA string
 
 type config struct {
-	ListenAddr              string
-	IndexerURL              string
-	RequiredChainID         uint64
-	StaleAfter              time.Duration
-	IndexerTimeout          time.Duration
-	ShutdownTimeout         time.Duration
-	PublicCommonsVisibility []string
- MediaOrigin string
- MediaNetwork string
- ReeferOrigin, ReeferSourceToken, ReeferProviderToken, ReeferArticleBase, ReeferNetwork string
+	ListenAddr                                                                             string
+	IndexerURL                                                                             string
+	RequiredChainID                                                                        uint64
+	StaleAfter                                                                             time.Duration
+	IndexerTimeout                                                                         time.Duration
+	ShutdownTimeout                                                                        time.Duration
+	PublicCommonsVisibility                                                                []string
+	MediaOrigin                                                                            string
+	MediaNetwork                                                                           string
+	ReeferOrigin, ReeferSourceToken, ReeferProviderToken, ReeferArticleBase, ReeferNetwork string
 }
 
 type startup struct {
@@ -105,8 +105,16 @@ func loadConfig(getenv func(string) string) (config, error) {
 		PublicCommonsVisibility: []string{"public"},
 	}
 	cfg.IndexerURL = strings.TrimSpace(getenv("SEARCH_INDEXER_URL"))
- cfg.ReeferOrigin=getenv("SEARCH_REEFER_SOURCE_ORIGIN");cfg.ReeferSourceToken=getenv("SEARCH_REEFER_SOURCE_TOKEN");cfg.ReeferProviderToken=getenv("SEARCH_REEFER_PROVIDER_TOKEN");cfg.ReeferArticleBase=getenv("SEARCH_REEFER_ARTICLE_BASE");cfg.ReeferNetwork=getenv("SEARCH_REEFER_NETWORK")
- cfg.MediaOrigin=strings.TrimSpace(getenv("SEARCH_MEDIA_ORIGIN"));cfg.MediaNetwork=strings.TrimSpace(getenv("SEARCH_MEDIA_NETWORK"));if (cfg.MediaOrigin=="")!=(cfg.MediaNetwork==""){return config{},errors.New("partial Media visibility configuration")}
+	cfg.ReeferOrigin = getenv("SEARCH_REEFER_SOURCE_ORIGIN")
+	cfg.ReeferSourceToken = getenv("SEARCH_REEFER_SOURCE_TOKEN")
+	cfg.ReeferProviderToken = getenv("SEARCH_REEFER_PROVIDER_TOKEN")
+	cfg.ReeferArticleBase = getenv("SEARCH_REEFER_ARTICLE_BASE")
+	cfg.ReeferNetwork = getenv("SEARCH_REEFER_NETWORK")
+	cfg.MediaOrigin = strings.TrimSpace(getenv("SEARCH_MEDIA_ORIGIN"))
+	cfg.MediaNetwork = strings.TrimSpace(getenv("SEARCH_MEDIA_NETWORK"))
+	if (cfg.MediaOrigin == "") != (cfg.MediaNetwork == "") {
+		return config{}, errors.New("partial Media visibility configuration")
+	}
 	if cfg.IndexerURL == "" {
 		return config{}, errors.New("SEARCH_INDEXER_URL is required")
 	}
@@ -177,22 +185,35 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	if cfg.MediaOrigin!=""{v,e:=searchruntime.NewMediaVisibility(cfg.MediaOrigin,cfg.MediaNetwork,cfg.RequiredChainID,nil);if e!=nil{return nil,e};if e=service.ConfigureMediaVisibility(v);e!=nil{return nil,e}}
- api, err := httpapi.New(service)
+	if cfg.MediaOrigin != "" {
+		v, e := searchruntime.NewMediaVisibility(cfg.MediaOrigin, cfg.MediaNetwork, cfg.RequiredChainID, nil)
+		if e != nil {
+			return nil, e
+		}
+		if e = service.ConfigureMediaVisibility(v); e != nil {
+			return nil, e
+		}
+	}
+	api, err := httpapi.New(service)
 	if err != nil {
 		return nil, err
 	}
 	indexerIdentity := qualification.IndexerIdentity(cfg.IndexerURL)
 	mux := http.NewServeMux()
- var rr *reeferprojection.Consumer
- if cfg.ReeferOrigin!=""||cfg.ReeferSourceToken!=""||cfg.ReeferProviderToken!=""||cfg.ReeferArticleBase!=""||cfg.ReeferNetwork!="" { rr,err=reeferprojection.New(cfg.ReeferOrigin,cfg.ReeferSourceToken,cfg.ReeferProviderToken,cfg.ReeferArticleBase,cfg.ReeferNetwork,cfg.RequiredChainID,client,nil);if err!=nil{return nil,err} }
- mux.Handle(reeferprojection.DiscoveryPath,rr.Handler())
- mux.Handle(reeferprojection.ProviderPath,rr.Handler())
- mux.Handle("GET /v1/discovery/420hz",hzprojection.ConsumerHandler(cfg.IndexerURL,"search",cfg.RequiredChainID))
- smokeSource,_:=smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"),smokeprojection.ScopeSearch,os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"),nil)
- mux.Handle("/v1/discovery/smoke-signals",smokeSource.Handler())
- shutterSource,_:=shutterprojection.New(os.Getenv("SHUTTERBUD_SOURCE_ORIGIN"),shutterprojection.ScopeSearch,os.Getenv("SHUTTERBUD_SOURCE_CREDENTIAL"),nil)
- mux.Handle("/v1/discovery/shutterbud",shutterSource.Handler())
+	var rr *reeferprojection.Consumer
+	if cfg.ReeferOrigin != "" || cfg.ReeferSourceToken != "" || cfg.ReeferProviderToken != "" || cfg.ReeferArticleBase != "" || cfg.ReeferNetwork != "" {
+		rr, err = reeferprojection.New(cfg.ReeferOrigin, cfg.ReeferSourceToken, cfg.ReeferProviderToken, cfg.ReeferArticleBase, cfg.ReeferNetwork, cfg.RequiredChainID, client, nil)
+		if err != nil {
+			return nil, err
+		}
+	}
+	mux.Handle(reeferprojection.DiscoveryPath, rr.Handler())
+	mux.Handle(reeferprojection.ProviderPath, rr.Handler())
+	mux.Handle("GET /v1/discovery/420hz", hzprojection.ConsumerHandler(cfg.IndexerURL, "search", cfg.RequiredChainID))
+	smokeSource, _ := smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"), smokeprojection.ScopeSearch, os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"), nil)
+	mux.Handle("/v1/discovery/smoke-signals", smokeSource.Handler())
+	shutterSource, _ := shutterprojection.New(os.Getenv("SHUTTERBUD_SOURCE_ORIGIN"), shutterprojection.ScopeSearch, os.Getenv("SHUTTERBUD_SOURCE_CREDENTIAL"), nil)
+	mux.Handle("/v1/discovery/shutterbud", shutterSource.Handler())
 	regional, _ := doobrpresence.FromEnv(os.Getenv) // missing or invalid configuration fails closed on the regional route
 	mux.Handle("/v1/discovery/doobr/", discovery.NewDOOBrIndex(regional))
 	mux.Handle("/v1/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

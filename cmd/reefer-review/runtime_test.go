@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
- "github.com/420integrated/420-integrated/search/reeferprojection"
+	"github.com/420integrated/420-integrated/search/reeferprojection"
 	"time"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
@@ -66,7 +66,9 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			if name == "rights" {
 				protocol = reefer.CanonicalRightsProtocol
 			}
-			if name == "search" { protocol = reeferprojection.Protocol }
+			if name == "search" {
+				protocol = reeferprojection.Protocol
+			}
 			if name == "storage" {
 				protocol = reefer.CanonicalStorageProtocol
 			}

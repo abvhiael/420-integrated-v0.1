@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      EXPECTED_SHA: 4aabc9daeb4f950abe38271bb88cc57973e7e3db
+      EXPECTED_SHA: 41159f101461d6f3972a833c633d5d0faf60373c
       CANDIDATE_BRANCH: reefer-review-rr-r14-integration-20261231
     steps:
       - uses: actions/checkout@v4

@@ -34,3 +34,5 @@ RR-R07 supersedes the Search binding: `search_source_token_env` is a separate se
 RR-R08 supersedes Notifications transport: add `notification_source_token_env`, require canonical ReeferReview Notifications protocol, and bind the authenticated publication and session authority. See [RR-R08-NOTIFICATIONS.md](RR-R08-NOTIFICATIONS.md).
 
 RR-R09 supersedes Mail transport: add `mail_source_token_env`, canonical Mail provider protocol, sender and scoped publication endpoints. See [RR-R09-MAIL.md](RR-R09-MAIL.md).
+
+RR-R10 unifies the supervised outbox and atomic publication intents. Optional Search/Notifications/Mail outages degrade readiness without blocking canonical startup. See [RR-R10-INTEGRATIONS.md](RR-R10-INTEGRATIONS.md).

@@ -31,9 +31,10 @@ func (v durableIntegrationState) communication(kind IntegrationOperationKind)int
 // cannot clear the intent of a newer visibility transition or revision.
 func(s Service) syncSearch(ctx context.Context,p Publication,remove bool)error{
  store,durable:=s.Store.(*DurableStore);_,strict:=s.Rights.(RevisionRightsProvider)
- if !durable||!strict{if remove{return s.Search.Delete(ctx,p.ID)};return s.Search.Upsert(ctx,p)}
+ if !durable{if remove{return s.Search.Delete(ctx,p.ID)};return s.Search.Upsert(ctx,p)}
  v,e:=store.integrationState(ctx,p.ID);if e!=nil{return e}
- if !v.exists||v.search==0||!reflect.DeepEqual(v.publication,p){return nil}
+ if !v.exists||!reflect.DeepEqual(v.publication,p){return nil}
+ if v.search==0{if strict{return nil};if remove{return s.Search.Delete(ctx,p.ID)};return s.Search.Upsert(ctx,p)}
  if v.public(){e=s.Search.Upsert(ctx,v.publication)}else{e=s.Search.Delete(ctx,p.ID)}
  if e!=nil{return e};return store.CompleteSearch(ctx,p.ID,v.search)
 }

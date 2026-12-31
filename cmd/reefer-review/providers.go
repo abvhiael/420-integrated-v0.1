@@ -114,7 +114,8 @@ func (p *provider) call(ctx context.Context, method, operation string, in, out a
 		return nil
 	}
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, (8<<20)+1))
-	if err != nil || len(raw) > 8<<20 || json.Unmarshal(raw, out) != nil {
+	if p.spec.name=="notifications"&&operation=="publish"&&err==nil&&len(raw)<=8<<20{d:=json.NewDecoder(bytes.NewReader(raw));d.DisallowUnknownFields();if d.Decode(out)!=nil||d.Decode(new(any))!=io.EOF{return reefer.ErrNotificationReceipt};return nil}
+ if err != nil || len(raw) > 8<<20 || json.Unmarshal(raw, out) != nil {
 		return fmt.Errorf("%s %s invalid response", p.spec.name, operation)
 	}
 	return nil

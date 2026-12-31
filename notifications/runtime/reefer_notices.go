@@ -69,6 +69,7 @@ func(s *ReeferNotices) source(ctx context.Context,op string,in,out any)int{
  req.Header.Set("Authorization","Bearer "+s.cfg.SourceToken);req.Header.Set("Content-Type","application/json")
  resp,e:=s.client.Do(req);if e!=nil{return 503};defer resp.Body.Close()
  if resp.TLS==nil{return 503};if resp.StatusCode!=200{if resp.StatusCode==401&&op=="session"{return 401};return 503}
+ if !strings.HasPrefix(resp.Header.Get("Content-Type"),"application/json"){return 503}
  raw,e=io.ReadAll(io.LimitReader(resp.Body,8193));if e!=nil||len(raw)>8192||!rrNoticeDecode(raw,out){return 503};return 200
 }
 func(s *ReeferNotices) approve(ctx context.Context,event reefernotice.Event)(bool,int){var a reefernotice.Approval;status:=s.source(ctx,"publication",event,&a);if status!=200||a.EventDigest!=event.Digest(){return false,503};return a.Eligible,200}
@@ -92,7 +93,7 @@ func(s *ReeferNotices) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if r.Method!="POST"||r.URL.Path!=reefernotice.ProviderPath+"publish"||!rrNoticeRequest(w,r,&event)||!event.Valid(s.cfg.ArticleBase,s.cfg.Network,s.chain){http.Error(w,"invalid publication event",400);return}
   eligible,status:=s.approve(r.Context(),event);if status!=200{http.Error(w,"source unavailable",503);return}
   s.mu.Lock();defer s.mu.Unlock()
-  if s.lock==nil||s.failed{http.Error(w,"unavailable",503);return}
+  if s.lock==nil||s.failed||r.Context().Err()!=nil{http.Error(w,"unavailable",503);return}
   if prior,ok:=s.state.Events[event.IdempotencyKey];ok{if prior.Event.Digest()!=event.Digest(){http.Error(w,"idempotency conflict",409);return};writeJSON(w,200,prior.Receipt);return}
   if len(s.state.Events)>=rrNoticeMaxEvents{http.Error(w,"capacity",503);return}
   audience:=map[string]uint64{}

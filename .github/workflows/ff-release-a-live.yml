@@ -1,0 +1,175 @@
+name: FF-A exact candidate production publication and live verification
+on:
+  push:
+    branches: ['qualification/ff-release-a-live-only']
+    paths: ['qualification/ff-release-a-live/request.json']
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/ff-release-a-live
+          fetch-depth: 1
+          path: request
+      - name: Verify merged release and exact source authorization
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          q=request/qualification/ff-release-a-live/request.json
+          python3 - "$q" <<'PY'
+          import json,os,re,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['checkpoint']=='A' and d['productionLocal'] is True and d['multiplayer'] is False
+          for key in ('source','merge','webTree','packageTree'): assert re.fullmatch('[0-9a-f]{40}',d[key])
+          for key in ('run','evidenceArtifact','candidateArtifact','pr'): assert type(d[key]) is int and d[key]>0
+          for key in ('evidenceDigest','candidateDigest'): assert re.fullmatch('[0-9a-f]{64}',d[key])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+           for k in ('source','merge','webTree','packageTree','run','evidenceArtifact','candidateArtifact','evidenceDigest','candidateDigest','pr'): f.write(f'{k}={d[k]}\n')
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$(jq -r .pr "$q")" > "$RUNNER_TEMP/ff-pr.json"
+          jq -e --arg sha "$(jq -r .merge "$q")" '.merged and .base.ref=="main" and .merge_commit_sha==$sha and .head.ref=="implementation/ff-release-a"' "$RUNNER_TEMP/ff-pr.json" >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$(jq -r .run "$q")" | jq -e '.conclusion=="success"' >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.request.outputs.merge }}
+          fetch-depth: 1
+          sparse-checkout: |
+            bong-goggles/web/scripts
+            qualification/ff07
+          path: merged
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download and verify the exact qualified package, not a rebuild
+        working-directory: merged
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$PWD/qualification/ff-release-a/live"; mkdir -p "$d" "$PWD/bong-goggles/web/dist" "$PWD/qualification/pt16-live"
+          git fetch --depth=1 origin main
+          test "$(git rev-parse HEAD:bong-goggles/web)" = "${{ steps.request.outputs.webTree }}"
+          test "$(git rev-parse HEAD:packages/forty-fives)" = "${{ steps.request.outputs.packageTree }}"
+          test "$(git rev-parse FETCH_HEAD:bong-goggles/web)" = "${{ steps.request.outputs.webTree }}"
+          test "$(git rev-parse FETCH_HEAD:packages/forty-fives)" = "${{ steps.request.outputs.packageTree }}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.request.outputs.evidenceArtifact }}/zip" > "$RUNNER_TEMP/ff-a-evidence.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.request.outputs.candidateArtifact }}/zip" > "$RUNNER_TEMP/ff-a-candidate.zip"
+          echo "${{ steps.request.outputs.evidenceDigest }}  $RUNNER_TEMP/ff-a-evidence.zip" | sha256sum -c -
+          echo "${{ steps.request.outputs.candidateDigest }}  $RUNNER_TEMP/ff-a-candidate.zip" | sha256sum -c -
+          mkdir -p "$PWD/qualification/ff-release-a/candidate"
+          unzip -q "$RUNNER_TEMP/ff-a-evidence.zip" -d "$PWD/qualification/ff-release-a/candidate"
+          unzip -q "$RUNNER_TEMP/ff-a-candidate.zip" -d "$PWD/bong-goggles/web/dist"
+          cd "$PWD/qualification/ff-release-a/candidate"; sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "${{ steps.request.outputs.source }}"
+          cd ../../../bong-goggles/web/dist
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$d/package.sha256"
+          cmp "$d/package.sha256" "$d/../candidate/package.sha256"
+          cp "$d/../candidate/published-files.json" "$d/"
+          cp "$GITHUB_WORKSPACE/request/qualification/ff-release-a-live/request.json" "$d/request.json"
+      - name: Read current Cloudflare production without changing configuration
+        id: pages
+        working-directory: merged/bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/pt16-pages.mjs prepare
+          cp ../../qualification/pt16-live/{pages-before.json,previous-runtime.json} ../../qualification/ff-release-a/live/
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,appendFile} from 'node:fs/promises';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          const previous=await read('../../qualification/ff-release-a/candidate/pages-before.json'), now=await read('../../qualification/ff-release-a/live/pages-before.json');
+          assert.deepEqual(await read('dist/runtime-config.json'),await read('../../qualification/ff-release-a/live/previous-runtime.json'),'runtime configuration changed');
+          assert.deepEqual(now.domains,previous.domains);
+          const {token,account}=cloudflareCredentials();
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          const data=await r.json();assert.ok(r.ok&&data.success);const canonical=data.result.canonical_deployment;
+          assert.equal(canonical.id,now.previousDeployment);
+          const already=canonical.deployment_trigger?.metadata?.commit_hash==='${{ steps.request.outputs.merge }}'&&canonical.latest_stage?.status==='success';
+          assert.ok(already||now.previousDeployment===previous.previousDeployment,'canonical deployment changed after candidate qualification');
+          await appendFile(process.env.GITHUB_OUTPUT,'already='+already+'\n');
+          JS
+      - name: Publish the verified package to existing Pages project
+        if: steps.pages.outputs.already != 'true'
+        working-directory: merged/bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          git fetch --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD:bong-goggles/web)" = "${{ steps.request.outputs.webTree }}"
+          test "$(git rev-parse FETCH_HEAD:packages/forty-fives)" = "${{ steps.request.outputs.packageTree }}"
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="${{ steps.request.outputs.merge }}" --commit-message="FF-A qualified wallet-free Forty-Fives single-player" | tee ../../qualification/ff-release-a/live/deploy.txt
+      - name: Verify canonical deployment and public asset identity
+        working-directory: merged/bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FF_A_ORIGIN: https://bonggoggles.420integrated.org
+          PT16_DEPLOY_SHA: ${{ steps.request.outputs.merge }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FF_A_EVIDENCE="$PWD/../../qualification/ff-release-a/live"
+          if [ "${{ steps.pages.outputs.already }}" = true ]; then
+            node --input-type=module - <<'JS'
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          import assert from 'node:assert/strict';
+          const {account,token}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();
+          assert.ok(r.ok&&j.success);const c=j.result.canonical_deployment;assert.equal(c.deployment_trigger.metadata.commit_hash,process.env.PT16_DEPLOY_SHA);assert.equal(c.latest_stage.status,'success');assert.ok(j.result.domains.includes('bonggoggles.420integrated.org'));
+          await writeFile('../../qualification/pt16-live/pages-after.json',JSON.stringify({project:j.result.name,production:true,deployment:c.id,url:c.url,commit:process.env.PT16_DEPLOY_SHA,domains:j.result.domains,alreadyDeployed:true},null,2));
+          JS
+          else
+            for n in 1 2 3 4 5 6; do if node scripts/pt16-pages.mjs verify; then break; fi; test "$n" -lt 6; sleep 5; done
+          fi
+          cp ../../qualification/pt16-live/pages-after.json "$FF_A_EVIDENCE/"
+          node scripts/qualify-ff-release-a.mjs | tee "$FF_A_EVIDENCE/live-assets.txt"
+          node --input-type=module - <<'JS'
+          import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';const r=await fetch(process.env.FF_A_ORIGIN+'/runtime-config.json',{cache:'no-store'});assert.equal(r.status,200);assert.deepEqual(await r.json(),JSON.parse(await readFile('dist/runtime-config.json','utf8')));
+          JS
+      - name: Public responsive wallet-free gameplay
+        working-directory: merged/bong-goggles/web
+        env:
+          FF_A_ORIGIN: https://bonggoggles.420integrated.org
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FF_A_EVIDENCE="$PWD/../../qualification/ff-release-a/live"
+          export FF_A_PLAYWRIGHT="$RUNNER_TEMP/ff-a-live-playwright"
+          npm install --prefix "$FF_A_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF_A_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/qualify-ff-release-a-browser.mjs | tee "$FF_A_EVIDENCE/live-browser.txt"
+      - name: Seal live evidence
+        working-directory: merged
+        run: |
+          set -euo pipefail
+          d=qualification/ff-release-a/live
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff-release-a-live-evidence
+          path: merged/qualification/ff-release-a/live/
+          if-no-files-found: warn
+          retention-days: 7

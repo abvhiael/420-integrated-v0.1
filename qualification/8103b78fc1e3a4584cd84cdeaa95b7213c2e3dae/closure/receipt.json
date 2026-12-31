@@ -1,0 +1,33 @@
+{
+  "milestone": "RR-R02",
+  "status": "CLOSED",
+  "scope": "repository-local executable runtime composition and regression qualification",
+  "qualified_sha": "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+  "pr": 1937,
+  "merged_sha": "91cb41733f3bfbc15a9b80ea2184110c64ebb3eb",
+  "merged_at": "2026-12-31T01:09:19Z",
+  "verified_merge_parents": [
+    "70d38feea3e21128069843a83824b60566acc9bf",
+    "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae"
+  ],
+  "verified_main_sha": "91cb41733f3bfbc15a9b80ea2184110c64ebb3eb",
+  "verified_changed_paths": 27,
+  "matching_qualified_blobs": 27,
+  "qualification": {
+    "workflows": 16,
+    "executed_qualification_workflows": 14,
+    "scope_only_workflows": 2,
+    "resource_jobs_excluded": 6,
+    "failures": 0,
+    "archive_commit": "b966a010825955286dc775bfc9827e2905872ebd",
+    "verified_files": 33,
+    "manifest_sha256": "e282cd102ea41f00a545469ede2466bdc2b78c67d8733a96fa3feaa1a9406317"
+  },
+  "limitations": [
+    "Local TLS provider fixtures do not establish actual canonical deployed provider qualification.",
+    "External Cloudflare production builds reported failures; production deployment is not qualified and remains separate.",
+    "RR-R02 implementation documentation is the pre-qualification snapshot; this closure receipt and PR record establish the subsequent disposition."
+  ],
+  "next": "RR-R03 Wallet, Identity and permissions",
+  "no_paid_infrastructure": true
+}

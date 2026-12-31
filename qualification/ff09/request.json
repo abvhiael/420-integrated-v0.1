@@ -1,7 +1,0 @@
-{
-  "source": "7d323a2d9e001ca3c831eacaefba7cec2d457f57",
-  "scope": "Single affected browser-to-browser integration test; retain all passing server/protocol evidence and four browser diagnostics",
-  "priorRun": 52907056755,
-  "priorArtifact": 18306332808,
-  "correction": "Fresh authoritative revision for explicitly confirmed abandonment; bounded retry only on definitive 409; verify server substitution and peer/spectator notices"
-}

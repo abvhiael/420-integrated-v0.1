@@ -14,6 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
+ "github.com/420integrated/420-integrated/search/reeferprojection"
+
 	mail420 "github.com/420integrated/420-integrated/mail"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 	storage420 "github.com/420integrated/420-integrated/sdk/storage420"
@@ -131,6 +133,7 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	if p.spec.name == "rights" && h.Protocol != reefer.CanonicalRightsProtocol {
 		return h, reefer.ErrRightsUnavailable
 	}
+	if p.spec.name == "search" && h.Protocol != reeferprojection.Protocol { return h, reefer.ErrIntegrationConfiguration }
 	if p.spec.name == "storage" {
 		s := h.Storage
 		if h.Protocol != reefer.CanonicalStorageProtocol || !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {

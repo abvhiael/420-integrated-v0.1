@@ -12,6 +12,8 @@ import (
 	"os"
 	"time"
 
+ "github.com/420integrated/420-integrated/search/reeferprojection"
+
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
 
@@ -141,7 +143,10 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			return err
 		}})
 		r.publicationPath = store.Path()
-		r.handler = h.wrap(api.Handler(), c.mode)
+		mux := http.NewServeMux()
+		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
+		mux.Handle("/", api.Handler())
+		r.handler = h.wrap(mux, c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")
 	}

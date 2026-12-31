@@ -12,6 +12,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+ "github.com/420integrated/420-integrated/search/reeferprojection"
 )
 
 type providerConfig struct {
@@ -32,6 +34,7 @@ type integratedConfig struct {
 	Identity        providerConfig `json:"identity"`
 	Rights          providerConfig `json:"rights"`
 	Storage         providerConfig `json:"storage"`
+	SearchSourceTokenEnv string `json:"search_source_token_env"`
 	Search          providerConfig `json:"search"`
 	Notifications   providerConfig `json:"notifications"`
 	Mail            providerConfig `json:"mail"`
@@ -157,6 +160,8 @@ func (c runtimeConfig) validateIntegrated() error {
 			}
 		}
 	}
+	sourceToken := os.Getenv(i.SearchSourceTokenEnv)
+	if !reeferprojection.ValidToken(sourceToken) || credentials[sourceToken] { return errors.New("distinct Search source credential required") }
 	return nil
 }
 

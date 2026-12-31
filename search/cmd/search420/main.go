@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/search/discovery"
+ "github.com/420integrated/420-integrated/search/reeferprojection"
 	"github.com/420integrated/420-integrated/location/doobrpresence"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
@@ -38,6 +39,7 @@ type config struct {
 	PublicCommonsVisibility []string
  MediaOrigin string
  MediaNetwork string
+ ReeferOrigin, ReeferSourceToken, ReeferProviderToken, ReeferArticleBase, ReeferNetwork string
 }
 
 type startup struct {
@@ -103,6 +105,7 @@ func loadConfig(getenv func(string) string) (config, error) {
 		PublicCommonsVisibility: []string{"public"},
 	}
 	cfg.IndexerURL = strings.TrimSpace(getenv("SEARCH_INDEXER_URL"))
+ cfg.ReeferOrigin=getenv("SEARCH_REEFER_SOURCE_ORIGIN");cfg.ReeferSourceToken=getenv("SEARCH_REEFER_SOURCE_TOKEN");cfg.ReeferProviderToken=getenv("SEARCH_REEFER_PROVIDER_TOKEN");cfg.ReeferArticleBase=getenv("SEARCH_REEFER_ARTICLE_BASE");cfg.ReeferNetwork=getenv("SEARCH_REEFER_NETWORK")
  cfg.MediaOrigin=strings.TrimSpace(getenv("SEARCH_MEDIA_ORIGIN"));cfg.MediaNetwork=strings.TrimSpace(getenv("SEARCH_MEDIA_NETWORK"));if (cfg.MediaOrigin=="")!=(cfg.MediaNetwork==""){return config{},errors.New("partial Media visibility configuration")}
 	if cfg.IndexerURL == "" {
 		return config{}, errors.New("SEARCH_INDEXER_URL is required")
@@ -181,6 +184,10 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	}
 	indexerIdentity := qualification.IndexerIdentity(cfg.IndexerURL)
 	mux := http.NewServeMux()
+ var rr *reeferprojection.Consumer
+ if cfg.ReeferOrigin!=""||cfg.ReeferSourceToken!=""||cfg.ReeferProviderToken!=""||cfg.ReeferArticleBase!=""||cfg.ReeferNetwork!="" { rr,err=reeferprojection.New(cfg.ReeferOrigin,cfg.ReeferSourceToken,cfg.ReeferProviderToken,cfg.ReeferArticleBase,cfg.ReeferNetwork,cfg.RequiredChainID,client,nil);if err!=nil{return nil,err} }
+ mux.Handle(reeferprojection.DiscoveryPath,rr.Handler())
+ mux.Handle(reeferprojection.ProviderPath,rr.Handler())
  mux.Handle("GET /v1/discovery/420hz",hzprojection.ConsumerHandler(cfg.IndexerURL,"search",cfg.RequiredChainID))
  smokeSource,_:=smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"),smokeprojection.ScopeSearch,os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"),nil)
  mux.Handle("/v1/discovery/smoke-signals",smokeSource.Handler())

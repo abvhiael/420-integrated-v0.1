@@ -87,6 +87,8 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 	if err != nil {
 		return searchresult.Result{}, err
 	}
+	finality := searchresult.FinalityUnknown
+	if ValidateRevisionRights(RightsRequestFromEvidence(*rp), *rp) == nil && rp.PublicationID == p.ID && rp.Revision == p.Revision { finality = searchresult.FinalityFinalized }
 	var blockNumber *uint64
 	if rp.BlockNumber > 0 {
 		v := rp.BlockNumber
@@ -102,8 +104,8 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 			ChainID:     rp.ChainID,
 			BlockNumber: blockNumber,
 			BlockHash:   strings.ToLower(strings.TrimSpace(rp.BlockHash)),
-			Finality:    searchresult.FinalityUnknown,
-			IndexedAt:   a.now(),
+			Finality:    finality,
+			IndexedAt:   searchProjectionTime(p, a.now()),
 		},
 		searchresult.Presentation{
 			Title:        strings.TrimSpace(p.Title),

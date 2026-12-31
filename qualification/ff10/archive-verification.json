@@ -1,0 +1,76 @@
+{
+  "milestone": "FF-10",
+  "status": "qualified; integration pending",
+  "ownerDecision": {
+    "date": "2026-12-31",
+    "continuousEightHourSoak": "deferred until live operation by owner",
+    "executed": false,
+    "preReleaseGate": false,
+    "authorization": "lets ignore the soak. its such a short game to begin with. we can look at endurance once we're live."
+  },
+  "runs": [
+    {
+      "id": 52987258185,
+      "retained": "engine, all local browsers, artwork and responsive evidence"
+    },
+    {
+      "id": 52991971231,
+      "retained": "Chromium, Firefox and WebKit multiplayer and offline recovery"
+    },
+    {
+      "id": 53029519538,
+      "retained": "PostgreSQL lifecycle and concurrency; success"
+    }
+  ],
+  "qualifiedSource": "0759a52125436bc19198fc1761cd43fd1f6e5591",
+  "browserQualifiedSource": "3b780bb0e9ec024ef8b37b58b086eaadc92a06e6",
+  "archivalCommit": "c30d3c668699ab64104078f7da9b700404f929fa",
+  "retiredTrigger": "fb723a0db9ebd6581cf9de6278f4ac4b5d5bf8ed",
+  "archiveVerification": {
+    "archives": [
+      {
+        "directory": "qualification/ff10/evidence/",
+        "checksums": 51,
+        "blobs": 52,
+        "manifestBlob": "30aee3ef5753e44b0f6c8f7dc030e4b9faf6680e",
+        "workflowChecksumAndReadback": "passed"
+      },
+      {
+        "directory": "qualification/ff10/corrective/",
+        "checksums": 20,
+        "blobs": 21,
+        "manifestBlob": "22378093674477cb79d1e1c910309a8436e7ec37",
+        "workflowChecksumAndReadback": "passed"
+      },
+      {
+        "directory": "qualification/ff10/postgres/",
+        "checksums": 9,
+        "blobs": 10,
+        "manifestBlob": "b93e3e0cae18a12d444952c3180984c8e67076e7",
+        "workflowChecksumAndReadback": "passed"
+      }
+    ],
+    "inventoryVerifiedAgainstRepository": true,
+    "originalWorkflowChecksumsAndReadback": "passed"
+  },
+  "reconciledMain": "1ebbe0d07e44bd8c40f594cdda5236b1f91e03f4",
+  "interveningFiles": 170,
+  "overlap": 0,
+  "metrics": {
+    "deterministicGames": 10000,
+    "randomizedLegalPlays": 1010242,
+    "computerGames": 1000,
+    "saveResume": 250,
+    "localBrowserGames": 100,
+    "artworkAssets": 453,
+    "multiplayerGames": 100,
+    "reconnections": 100,
+    "concurrentRooms": 25,
+    "actions": 2879,
+    "privateProjections": 5958,
+    "deadlocks": 0
+  },
+  "publicMultiplayerActivated": false,
+  "liveDeploymentQualified": false,
+  "additionalPaidInfrastructure": false
+}

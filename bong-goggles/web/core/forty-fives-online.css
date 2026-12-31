@@ -1,3 +1,32 @@
 :root{color-scheme:dark;font-family:system-ui,sans-serif;color:#f7eedb;background:#17251d}body{margin:0}#ff-online{max-width:1240px;margin:auto;padding:1rem;display:grid;gap:1rem}header,main,aside{background:#203428;border:1px solid #9f8c59;border-radius:12px;padding:1rem}header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}nav{display:flex;flex-wrap:wrap;gap:1rem}a{color:#f4d491}.ff-logo{width:100px;height:auto}button,select,input,textarea{font:inherit;color:inherit;background:#15261c;border:1px solid #ac995f;border-radius:5px;padding:.5rem;margin:.2rem;max-width:100%}button:disabled{opacity:.55}button:not(:disabled){cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd36f;outline-offset:3px}label{display:inline-flex;gap:.4rem;align-items:center;flex-wrap:wrap}article{background:#15271e;border:1px solid #817446;border-radius:9px;padding:.75rem;min-width:0;overflow-wrap:anywhere}main>article{margin:.5rem 0}.ff-table{background-size:cover;padding:1rem;border-radius:12px;display:grid;gap:.65rem}.ff-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.6rem}.ff-active{border:3px solid #f4d491}.ff-cards{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}.ff-card{width:clamp(34px,7vw,76px);height:auto;display:block}.ff-roster .ff-card{width:24px}.ff-cards button{display:grid;justify-items:center}.ff-score{display:flex;gap:1rem;flex-wrap:wrap}.ff-portrait{position:relative;width:64px;height:64px}.ff-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ff-status{min-height:1.5rem;margin:0}aside:empty{display:none}@media(max-width:540px){#ff-online{padding:.45rem}header,main,aside{padding:.6rem}.ff-table{padding:.4rem}.ff-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .ff-badge{width:72px;height:72px;object-fit:contain}.ff-earned{border-color:#efca78}.ff-unearned .ff-badge{filter:grayscale(1);opacity:.55}
+
+/* FF-10: online table responsive controls, contrast, and motion preferences. */
+*,*::before,*::after{box-sizing:border-box}
+#ff-online,header,main,aside,.ff-table,.ff-roster{min-width:0}
+button,select,input,textarea{min-height:44px}
+button{min-width:44px}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.ff-table{background-color:#15271e}
+.ff-table>p,.ff-score,.ff-trick-history{background:#15271e;color:#f7eedb;border:1px solid #817446;border-radius:7px;padding:.5rem;margin:0}
+.ff-score{position:sticky;top:0;z-index:2;gap:.5rem}
+.ff-cards[aria-label="Your hand"]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;max-width:580px}
+.ff-cards[aria-label="Your hand"] button{margin:0;min-width:0;padding:3px;font-size:.82rem;overflow-wrap:anywhere}
+.ff-cards[aria-label="Your hand"] .ff-card{width:100%;max-width:92px}
+.ff-trick-history summary{cursor:pointer;min-height:44px;padding:.65rem 0}
+.ff-trick-history summary:focus-visible{outline:3px solid #ffd36f;outline-offset:2px}
+.ff-trick-history li{margin:.5rem 0;overflow-wrap:anywhere}
+@media(max-width:540px){header h1{font-size:1.25rem;overflow-wrap:anywhere}.ff-roster article{padding:.4rem}.ff-roster h3{font-size:.95rem}.ff-cards[aria-label="Your hand"]{gap:2px}.ff-cards[aria-label="Your hand"] button{font-size:.7rem}}
+@media(min-width:1050px){.ff-trick-history{align-self:start}.ff-trick-history summary{cursor:default;list-style:none;pointer-events:none}.ff-trick-history summary::-webkit-details-marker{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.ff-rank-row{display:flex;gap:4px;flex-wrap:wrap;margin:.35rem 0 .8rem}
+.ff-rank-row span{background:#f7eedb;color:#17251d;border-radius:3px;padding:3px 5px;font-weight:700}
+.ff-table .ff-score{font-size:.95rem}
+@media(min-width:1050px){.ff-trick-history summary{pointer-events:auto}}
+@media(max-width:540px){.ff-score{font-size:.82rem;padding:.4rem}.ff-table .ff-score{font-size:.82rem}.ff-roster{gap:.35rem}.ff-cards[aria-label="Your hand"] button{min-height:44px}}
+
+.ff-game-main,.ff-game-reference{display:grid;gap:.65rem;min-width:0;align-content:start}
+.ff-game-main>p{background:#15271e;color:#f7eedb;border:1px solid #817446;border-radius:7px;padding:.5rem;margin:0}
+@media(min-width:1050px){.ff-table{grid-template-columns:minmax(0,1fr) minmax(235px,290px)}.ff-table>.ff-score{grid-column:1/-1}.ff-game-main{grid-column:1}.ff-game-reference{grid-column:2}}

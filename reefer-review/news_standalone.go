@@ -21,6 +21,14 @@ func isNewsAdmin(ctx context.Context) bool {
 // source-administration API. It never mounts publishing, moderation, Wallet,
 // Identity, Rights or other blockchain-facing routes.
 func (h HTTP) NewsOnlyHandler() http.Handler {
+	return h.NewsOnlyHandlerWithMetrics(&HTTPMetrics{})
+}
+
+// NewsOnlyHandlerWithMetrics uses the same runtime-owned telemetry contract.
+func (h HTTP) NewsOnlyHandlerWithMetrics(metrics *HTTPMetrics) http.Handler {
+	if metrics == nil {
+		metrics = &HTTPMetrics{}
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/readyz", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
@@ -53,5 +61,5 @@ func (h HTTP) NewsOnlyHandler() http.Handler {
 	}
 	mux.HandleFunc("/v1/admin/news/sources", adminGuard(h.newsAdminSources))
 	mux.HandleFunc("/v1/admin/news/health", adminGuard(h.newsAdminHealth))
-	return securityResponseHeaders((&HTTPMetrics{}).Middleware(newAPIRateLimiter(120, 1, 4096).wrap(mux)))
+	return securityResponseHeaders(metrics.Middleware(newAPIRateLimiter(120, 1, 4096).wrap(mux)))
 }

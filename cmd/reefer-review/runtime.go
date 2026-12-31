@@ -29,7 +29,7 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		serviceID = "reefer-review-news-only"
 	}
 	h := newHealth(serviceID)
-	r := runtime{health: h}
+	r := runtime{health: h, metrics: &reefer.HTTPMetrics{}}
 	if err := c.validateHosting(); err != nil {
 		return r, err
 	}
@@ -54,8 +54,14 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		ops := &reefer.FeedOperations{Path: c.checkpoint, Sources: registry, SourcesPath: c.newsSources, Ingestor: reefer.NewsIngestor{Store: newsStore, Fetcher: fetcher}}
 		h.set("rss", false, false)
 		r.workers = append(r.workers, worker{"rss", false, c.interval, func(ctx context.Context) error {
-			_, err := ops.PollDue(ctx)
-			return err
+			if _, err := ops.PollDue(ctx); err != nil {
+				return err
+			}
+			states, err := ops.Health(ctx)
+			if err != nil {
+				return err
+			}
+			return rssOperationalHealth(states)
 		}})
 	}
 	r.workers = append(r.workers, worker{"news-registry", true, c.interval, func(context.Context) error {
@@ -65,12 +71,12 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 	h.set("news-registry", true, true)
 	switch c.mode {
 	case "news-only":
-		r.handler = h.wrap((reefer.HTTP{News: news, NewsAdminKey: []byte(c.newsAdmin), NewsFeedCheckpointPath: c.checkpoint}).NewsOnlyHandler(), c.mode)
+		r.handler = h.wrap((reefer.HTTP{News: news, NewsAdminKey: []byte(c.newsAdmin), NewsFeedCheckpointPath: c.checkpoint}).NewsOnlyHandlerWithMetrics(r.metrics), c.mode)
 	case "development":
 		mem := reefer.NewMemory()
 		svc := reefer.Service{Identity: reefer.AllowIdentity{}, Auth: reefer.DevAuthorizer{}, Rights: reefer.DevRights{}, Blobs: reefer.MemoryBlob{M: mem}, Store: mem, Search: reefer.NoopSearch{}, Notifications: reefer.NoopNotifications{}, Mail: reefer.NoopMail{}}
 		// Preserve development's existing fail-closed readiness and auth.
-		legacy := (reefer.HTTP{Service: svc, News: news}).Handler()
+		legacy := (reefer.HTTP{Service: svc, News: news}).HandlerWithMetrics(r.metrics)
 		r.handler = http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 			if req.URL.Path == "/livez" {
 				h.wrap(legacy, c.mode).ServeHTTP(w, req)
@@ -156,12 +162,23 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
 		mux.Handle(reefernotice.SourcePath, reefer.NotificationAuthorityHandler(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.NotificationSourceTokenEnv)))
 		mux.Handle(reefermail.AuthorityPath, reefer.MailPublicationAuthority(svc, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network}, i.ArticleURL, os.Getenv(i.MailSourceTokenEnv)))
-		mux.Handle("/", c.hostedIngress(api.Handler(), origin))
+		mux.Handle("/", c.hostedIngress(api.HandlerWithMetrics(r.metrics), origin))
 		r.handler = h.wrap(mux, c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")
 	}
 	return r, nil
+}
+
+// rssOperationalHealth keeps a scheduled backoff or stale source visible
+// even when PollDue has no work to perform.
+func rssOperationalHealth(states []reefer.FeedSourceHealth) error {
+	for _, state := range states {
+		if state.Enabled && state.State != "fresh" {
+			return errors.New("enabled news source requires operational attention")
+		}
+	}
+	return nil
 }
 
 func run(ctx context.Context, c runtimeConfig) error {

@@ -21,6 +21,14 @@ type HTTP struct {
 }
 
 func (h HTTP) Handler() http.Handler {
+	return h.HandlerWithMetrics(&HTTPMetrics{})
+}
+
+// HandlerWithMetrics binds API telemetry to the owning runtime.
+func (h HTTP) HandlerWithMetrics(metrics *HTTPMetrics) http.Handler {
+	if metrics == nil {
+		metrics = &HTTPMetrics{}
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/readyz", h.ready)
 	if h.WalletSession != nil {
@@ -38,7 +46,7 @@ func (h HTTP) Handler() http.Handler {
 	mux.HandleFunc("/v1/admin/news/health", h.newsAdminHealth)
 	mux.HandleFunc("/v1/news/topics", h.newsTopics)
 	mux.HandleFunc("/v1/news/", h.newsItem)
-	return securityResponseHeaders((&HTTPMetrics{}).Middleware(newAPIRateLimiter(120, 1, 4096).wrap(h.sessionMiddleware(mux))))
+	return securityResponseHeaders(metrics.Middleware(newAPIRateLimiter(120, 1, 4096).wrap(h.sessionMiddleware(mux))))
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

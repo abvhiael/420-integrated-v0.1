@@ -1,113 +1,94 @@
-name: RR-R09 isolated internal Mail qualification
+name: RR-R09 permanent archive only
 on:
   push:
     branches: [qualification/rr-r09-mail-only]
     paths: ['.github/workflows/rr-r09-mail-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
-      CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: f49f5658d5bc35523704451e58487d8476484deb
+      FINAL_TREE: 503c547d499ce72c3a2119ecbf5fff24b04d26b8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 1
-          sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            scripts
-            docs/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind exact source and format affected Go files
+      - name: Download and verify original qualification evidence
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr09"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(cmd/reefer-review/mail_integration_test.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_config.go cmd/reefer-review/runtime_config_test.go cmd/reefer-review/runtime_test.go mail/client/reefer_publication.go mail/http.go mail/reefer_publication.go mail/reefermail/schema.go reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/mail_publication.go reefer-review/mail_recovery.go reefer-review/rr6_outbox.go reefer-review/service.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add "${files[@]}"
-            git commit -m 'RR-R09: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr09/source.txt"
-          go version >> "$RUNNER_TEMP/rr09/source.txt"
+          e="$RUNNER_TEMP/rr09-archive"
+          mkdir -p "$e"
+          for entry in 'initial 52987883611 164062819625 18339650976 c7e34bea89f9eb809f5c74ec7287aefebc29cceef50e6a23919eae130f888e9d' 'runtime 52988288466 164064165508 18339556770 b0fe3d15842b1dc46be214cb984f597424156b6b6fda4a5ba72c88965ea2c4bf' 'qualified 52988539301 164065002777 18339164287 513c6856ede3368eb9e0cb537134721d88cba22dd37f50c8b96fa8d708ccec77'; do
+            read -r name run job artifact digest <<< "$entry"
+            d="$e/$name"
+            mkdir -p "$d/files"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$d/job.json"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$d/job.log"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/original.zip"
+            printf '%s  %s\n' "$digest" "$d/original.zip" | sha256sum -c -
+            unzip -q "$d/original.zip" -d "$d/files"
+            (cd "$d/files"; sha256sum -c SHA256SUMS)
+          done
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/52988155588" > "$e/workflow-syntax-run.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/52988155588/jobs" > "$e/workflow-syntax-jobs.json"
           python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr09-archive'
+          for name,run,job,artifact,conclusion,sha,passes in [('initial',52987883611,164062819625,18339650976,'failure','fe35dc58b96e35fbf99b0a157ed93461cb6a3b0c',94),('runtime',52988288466,164064165508,18339556770,'failure','5118d54201800e1a2222664acf285683880302a2',17),('qualified',52988539301,164065002777,18339164287,'success',os.environ['FINAL_SHA'],12)]:
+              d=e/name
+              r,j,a=[json.loads((d/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+              assert r['id']==run and r['conclusion']==conclusion
+              assert j['id']==job and j['run_id']==run and j['conclusion']==conclusion
+              assert a['id']==artifact and a['workflow_run']['id']==run
+              f=d/'files'
+              assert (f/'source.txt').read_text().splitlines()[0]==sha
+              logs=[p.read_text() for p in f.glob('*tests.log')]
+              assert sum(t.count('--- PASS:') for t in logs)==passes
+              if name=='initial':
+                  assert 'PASS affected runtime and Mail builds' in (f/'build.log').read_text()
+                  assert '"time" imported and not used' in (f/'reefer-tests.log').read_text()
+              if name=='runtime':
+                  assert 'CAPABILITY_DENIED' in (f/'reefer-tests.log').read_text()
+                  assert 'PASS actual Notifications lifecycle' in (f/'reefer-tests.log').read_text()
+                  assert 'PASS actual Search lifecycle' in (f/'reefer-tests.log').read_text()
+              if name=='qualified':
+                  assert (f/'source.txt').read_text().splitlines()[1]==os.environ['FINAL_TREE']
+                  assert '--- PASS: TestRRR09ActualInternalMailLifecycle' in (f/'reefer-tests.log').read_text()
+                  assert 'PASS actual canonical Mail lifecycle' in (f/'reefer-tests.log').read_text()
+                  assert 'PASS external SMTP and paid external newsletters disabled' in (f/'policy.log').read_text()
+                  assert 'PASS affected vet' in (f/'vet.log').read_text()
+                  assert all('--- FAIL:' not in t for t in logs)
+          assert json.loads((e/'workflow-syntax-run.json').read_text())['conclusion']=='failure'
+          assert json.loads((e/'workflow-syntax-jobs.json').read_text())['total_count']==0
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R09',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],runs=[52987883611,52988155588,52988288466,52988539301],archive_run_id=int(os.environ['GITHUB_RUN_ID']),passed_entries=123,live_deployment=False,corrections='test-only unused import and explicitly authorized moderator fixture; one invalid workflow command created zero jobs',local_delivery='actual canonical Mail HTTP handler, Send, durable store and private body readback; controlled local Identity, Messenger, encrypted blob and Rights fixtures'),indent=2)+'\n')
           PY
-          git sparse-checkout list >> "$RUNNER_TEMP/rr09/source.txt"
-      - name: Verify fixture-only correction preserves passing source
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
+        shell: bash
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin 5118d54201800e1a2222664acf285683880302a2
-          test "$(git diff --name-only 5118d54201800e1a2222664acf285683880302a2 HEAD)" = "cmd/reefer-review/mail_integration_test.go"
-          echo 'PASS production source and previously passing test packages unchanged' | tee "$RUNNER_TEMP/rr09/retained.log"
-      - name: Actual local Mail delivery and affected ReeferReview race regressions
-        run: |
-          set -eo pipefail
-          go test -race -tags ss07_canonical_fixture -count=1 -v -run '^TestRRR09ActualInternalMailLifecycle$' ./cmd/reefer-review 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"
-          grep -q -- '--- PASS: TestRRR09ActualInternalMailLifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
-          grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"
-      - name: Canonical Mail delivery and mailbox regressions
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./mail -run '^(TestSendInboxReadAndIdempotency|TestAuthorizationAndPolicyFailures|TestIdempotencyConflict|TestSenderCannotMarkReadOrForeignRead|TestDurableServiceRequiresPrivateBlobSecurityProfile|TestHTTPMailboxLifecycleRoutes|TestDurableStoreRestartRecoveryAndIndexes|TestDurableStoreDistributedIdempotency|TestDurableStoreDistributedIdempotencyConflict|TestDurableStoreTransactionRollback|TestDurableStoreFilePermissions)$' 2>&1 | tee "$RUNNER_TEMP/rr09/mail-tests.log"
-      - name: Verify external channel restrictions and vet affected packages
-        run: |
-          set -eo pipefail
-          python3 - <<'PY' | tee "$RUNNER_TEMP/rr09/policy.log"
-          import json
-          assert json.load(open('config/420mail-service-v1.json'))['featureFlags']['mail.external_smtp'] is False
-          assert json.load(open('config/reefer-review.json'))['feature_flags']['publishing.paid_external_newsletters'] is False
-          print('PASS external SMTP and paid external newsletters disabled')
-          PY
-          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./mail ./mail/client ./mail/reefermail && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr09/vet.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr09"
-          cd "$RUNNER_TEMP/rr09"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r09-qualification
-          path: ${{ runner.temp }}/rr09
-          if-no-files-found: error
+          p="qualification/$FINAL_SHA/rr-r09"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr09-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R09: permanently archive exact-source qualification evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr09-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr09-readback"
+          (cd "$RUNNER_TEMP/rr09-readback/$p"; sha256sum -c SHA256SUMS; for name in initial runtime qualified; do (cd "$name/files"; sha256sum -c SHA256SUMS); done)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

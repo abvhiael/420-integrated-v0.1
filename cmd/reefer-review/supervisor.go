@@ -5,13 +5,18 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"log/slog"
 	"net"
 	"net/http"
 	"os"
 	"sync"
 	"syscall"
 	"time"
+
+	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
+
+var runtimeOperationalLogger = slog.New(slog.NewJSONHandler(os.Stderr, nil))
 
 type runtimeHealth struct {
 	mu       sync.RWMutex
@@ -19,20 +24,63 @@ type runtimeHealth struct {
 	optional map[string]bool
 	service  string
 	stopping bool
+	logger   *slog.Logger
 }
 
 func newHealth(service string) *runtimeHealth {
-	return &runtimeHealth{critical: map[string]bool{}, optional: map[string]bool{}, service: service}
+	return &runtimeHealth{critical: map[string]bool{}, optional: map[string]bool{}, service: service, logger: runtimeOperationalLogger}
 }
 
 func (h *runtimeHealth) set(name string, critical, ok bool) {
 	h.mu.Lock()
-	defer h.mu.Unlock()
+	states := h.optional
 	if critical {
-		h.critical[name] = ok
-	} else {
-		h.optional[name] = ok
+		states = h.critical
 	}
+	previous, known := states[name]
+	states[name] = ok
+	h.mu.Unlock()
+	if known && previous == ok {
+		return
+	}
+	logger := h.logger
+	if logger == nil {
+		logger = runtimeOperationalLogger
+	}
+	if !ok {
+		level := slog.LevelWarn
+		action := "inspect dependency health and retry/backoff state"
+		if critical {
+			level = slog.LevelError
+			action = "inspect critical dependency and keep release traffic gated"
+		}
+		logger.Log(context.Background(), level, "reefer_dependency_unavailable", "component", name, "critical", critical, "action", action)
+	} else if known {
+		logger.Info("reefer_dependency_recovered", "component", name, "critical", critical)
+	}
+}
+
+type healthMetrics struct {
+	CriticalUnavailable int  `json:"critical_unavailable"`
+	OptionalUnavailable int  `json:"optional_unavailable"`
+	Stopping            bool `json:"stopping"`
+}
+
+func (h *runtimeHealth) snapshot() healthMetrics {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	result := healthMetrics{Stopping: h.stopping}
+	for _, ok := range h.critical {
+		if !ok {
+			result.CriticalUnavailable++
+		}
+	}
+	for _, ok := range h.optional {
+		if !ok {
+			result.OptionalUnavailable++
+		}
+	}
+	return result
 }
 
 func (h *runtimeHealth) stop() {
@@ -89,10 +137,50 @@ type runtime struct {
 	health          *runtimeHealth
 	workers         []worker
 	publicationPath string
+	metrics         *reefer.HTTPMetrics
+}
+
+// reportOperationalHealth emits process-local metrics to the operator log, not
+// an unauthenticated public endpoint. Health transitions are separately alerted.
+func (r runtime) reportOperationalHealth(previous reefer.HTTPMetricsSnapshot) reefer.HTTPMetricsSnapshot {
+	current := r.metrics.Snapshot()
+	health := r.health.snapshot()
+	logger := r.health.logger
+	if logger == nil {
+		logger = runtimeOperationalLogger
+	}
+	logger.Info("reefer_operational_metrics", "http", current, "health", health)
+	completed := current.Requests - previous.Requests
+	serverErrors := current.ServerErrors - previous.ServerErrors
+	limited := current.Limited - previous.Limited
+	if completed >= 10 && serverErrors >= 5 && float64(serverErrors)/float64(completed) >= 0.05 {
+		logger.Warn("reefer_http_error_alert", "server_errors", serverErrors, "requests", completed, "action", "inspect readiness and dependency health")
+	}
+	if limited >= 10 {
+		logger.Warn("reefer_http_rate_limit_alert", "limited", limited, "action", "review ingress capacity and approved edge abuse controls")
+	}
+	return current
 }
 
 func (r runtime) supervise(ctx context.Context) *sync.WaitGroup {
 	wg := new(sync.WaitGroup)
+	if r.metrics != nil {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			ticker := time.NewTicker(time.Minute)
+			defer ticker.Stop()
+			previous := r.metrics.Snapshot()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-ticker.C:
+					previous = r.reportOperationalHealth(previous)
+				}
+			}
+		}()
+	}
 	for _, w := range r.workers {
 		wg.Add(1)
 		go func(w worker) {
@@ -109,9 +197,8 @@ func (r runtime) supervise(ctx context.Context) *sync.WaitGroup {
 					return
 				}
 				err := w.run(ctx)
-				r.health.set(w.name, w.critical, err == nil)
-				if err != nil && ctx.Err() == nil {
-					log.Printf("reefer worker=%s status=degraded", w.name)
+				if ctx.Err() == nil {
+					r.health.set(w.name, w.critical, err == nil)
 				}
 				// Wait after completion, rather than accumulating missed ticks.
 				timer.Reset(w.interval)

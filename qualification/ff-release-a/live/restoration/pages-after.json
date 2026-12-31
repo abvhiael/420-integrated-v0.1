@@ -1,0 +1,12 @@
+{
+  "project": "bonggoggles",
+  "production": true,
+  "deployment": "f6ed30cc-6d09-4c48-8326-38f73acfba79",
+  "commit": "70d38feea3e21128069843a83824b60566acc9bf",
+  "url": "https://f6ed30cc.bonggoggles.pages.dev",
+  "domains": [
+    "bonggoggles.pages.dev",
+    "bonggoggles.420integrated.org"
+  ],
+  "restored": true
+}

@@ -1,7 +1,7 @@
 {
   "checkpoint": "A",
   "game": "45s",
-  "status": "eligible-for-separate-production-qualification",
+  "status": "closed",
   "milestonesClosed": [
     "FF-01",
     "FF-02",
@@ -15,9 +15,13 @@
   "mergeCommit": "f6c8ab95da975ae5c9125b006f3b096b6ab32247",
   "walletRequired": false,
   "multiplayerDependency": false,
-  "publicActivation": false,
+  "publicActivation": true,
   "multiplayerActivation": false,
-  "productionReleaseQualified": false,
-  "liveVerified": false,
-  "remainingReleaseGate": "Separate affected responsive, publication and live single-player checks and authorized production enablement; no dependency on FF-08 multiplayer infrastructure."
+  "productionReleaseQualified": true,
+  "liveVerified": true,
+  "remainingReleaseGate": null,
+  "releaseMergeCommit": "70d38feea3e21128069843a83824b60566acc9bf",
+  "deployment": "f6ed30cc-6d09-4c48-8326-38f73acfba79",
+  "publicUrl": "https://bonggoggles.420integrated.org/games/45s/play/",
+  "integrationReceipt": "qualification/ff-release-a/integration-receipt.json"
 }

@@ -393,6 +393,8 @@ func (q QueuedMail) Published(ctx context.Context, p Publication) error {
 }
 
 type IntegrationReconciler struct {
+	// Store is required by the executable to discard obsolete queued projections.
+	Store         Store
 	Outbox        *IntegrationOutbox
 	Search        Search
 	Notifications Notifications
@@ -417,6 +419,29 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 	var errs []error
 	for _, op := range pending {
 		report.Attempted++
+		if r.Store != nil {
+			current, readErr := r.Store.Get(ctx, op.PublicationID)
+			if readErr != nil && !errors.Is(readErr, ErrNotFound) {
+				report.Failed++
+				errs = append(errs, readErr)
+				continue
+			}
+			public := readErr == nil && current.Status == StatusPublished && current.Visibility == VisibilityPublic
+			obsolete := (op.Kind == IntegrationSearchDelete && public) ||
+				(op.Kind != IntegrationSearchDelete && (!public || current.Revision != op.Revision))
+			if obsolete {
+				if err := r.Outbox.Complete(ctx, op.ID); err != nil {
+					report.Failed++
+					errs = append(errs, err)
+				} else {
+					report.Completed++
+				}
+				continue
+			}
+			if op.Kind != IntegrationSearchDelete {
+				op.Publication = &current
+			}
+		}
 		var deliverErr error
 		switch op.Kind {
 		case IntegrationSearchUpsert:

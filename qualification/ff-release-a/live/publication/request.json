@@ -1,0 +1,22 @@
+{
+  "checkpoint": "A",
+  "productionLocal": true,
+  "multiplayer": false,
+  "source": "ca012680f9aeb36bc0264bf50947174df0f80325",
+  "merge": "70d38feea3e21128069843a83824b60566acc9bf",
+  "webTree": "758e5605cec4d7d1752de9b25fba480626103579",
+  "packageTree": "4c61bd216a1dbed09f06ee555bf1fe24736b444f",
+  "run": 52869588839,
+  "evidenceArtifact": 18290017648,
+  "candidateArtifact": 18291135280,
+  "evidenceDigest": "751e4ebe9434862696862f6250f83dcfafe391b303c75c0263c935efd9a2699e",
+  "candidateDigest": "7c1d414d39eeb9b541e87351aacb41b57feba9de4b9df2b15b4972ce18e55851",
+  "pr": 1938,
+  "canonicalReconciliation": {
+    "original": "9ce2c2e5-54b3-47c2-ae9b-07270b4d7592",
+    "observed": "174019fe-de1c-4496-b3c0-246c0a1b7ffe",
+    "preflightRun": 52873644520,
+    "preflightArtifact": 18290544429,
+    "preflightSha256": "ed5a697bd6d28377d54a7ff7b41379eea4bc9532bc71fc35700a64369fc4186f"
+  }
+}

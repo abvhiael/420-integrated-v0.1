@@ -45,7 +45,7 @@ type storeData struct {
 	DiscordSync                map[string]DiscordSyncState
 	TelegramSync               map[string]TelegramSyncState
 	DiscordWalletVerifications map[string]DiscordWalletVerificationState
- ShutterBudNoticeRoutes map[string]string
+	ShutterBudNoticeRoutes     map[string]string
 }
 
 type diskStoreData struct {
@@ -72,7 +72,7 @@ type diskStoreData struct {
 	DiscordSync                map[string]DiscordSyncState               `json:"discord_sync,omitempty"`
 	TelegramSync               map[string]TelegramSyncState              `json:"telegram_sync,omitempty"`
 	DiscordWalletVerifications map[string]DiscordWalletVerificationState `json:"discord_wallet_verifications,omitempty"`
-	ShutterBudNoticeRoutes map[string]string `json:"shutterbud_notice_routes,omitempty"`
+	ShutterBudNoticeRoutes     map[string]string                         `json:"shutterbud_notice_routes,omitempty"`
 	Fingerprints               map[string]string                         `json:"fingerprints,omitempty"`
 	IdempotencyKeys            map[string]string                         `json:"idempotency_keys,omitempty"`
 }
@@ -261,7 +261,7 @@ func (s *DurableStore) loadUnlocked() (storeData, bool, error) {
 		DiscordSync:                disk.DiscordSync,
 		TelegramSync:               disk.TelegramSync,
 		DiscordWalletVerifications: disk.DiscordWalletVerifications,
- ShutterBudNoticeRoutes: disk.ShutterBudNoticeRoutes,
+		ShutterBudNoticeRoutes:     disk.ShutterBudNoticeRoutes,
 	}
 	normalizeStoreData(&data)
 	if disk.SchemaVersion < 6 {
@@ -324,7 +324,7 @@ func (s *DurableStore) writeUnlocked(data storeData) error {
 		DiscordSync:                data.DiscordSync,
 		TelegramSync:               data.TelegramSync,
 		DiscordWalletVerifications: data.DiscordWalletVerifications,
- ShutterBudNoticeRoutes: data.ShutterBudNoticeRoutes,
+		ShutterBudNoticeRoutes:     data.ShutterBudNoticeRoutes,
 		Fingerprints:               map[string]string{},
 		IdempotencyKeys:            map[string]string{},
 	}
@@ -411,12 +411,14 @@ func newStoreData() storeData {
 		DiscordSync:                map[string]DiscordSyncState{},
 		TelegramSync:               map[string]TelegramSyncState{},
 		DiscordWalletVerifications: map[string]DiscordWalletVerificationState{},
- ShutterBudNoticeRoutes: map[string]string{},
+		ShutterBudNoticeRoutes:     map[string]string{},
 	}
 }
 
 func normalizeStoreData(data *storeData) {
- if data.ShutterBudNoticeRoutes==nil{data.ShutterBudNoticeRoutes=map[string]string{}}
+	if data.ShutterBudNoticeRoutes == nil {
+		data.ShutterBudNoticeRoutes = map[string]string{}
+	}
 	if data.SchemaVersion == 0 {
 		data.SchemaVersion = DurableStoreSchemaVersion
 	}
@@ -513,7 +515,7 @@ func cloneStoreData(src storeData) storeData {
 		DiscordSync:                make(map[string]DiscordSyncState, len(src.DiscordSync)),
 		TelegramSync:               make(map[string]TelegramSyncState, len(src.TelegramSync)),
 		DiscordWalletVerifications: make(map[string]DiscordWalletVerificationState, len(src.DiscordWalletVerifications)),
- ShutterBudNoticeRoutes: make(map[string]string,len(src.ShutterBudNoticeRoutes)),
+		ShutterBudNoticeRoutes:     make(map[string]string, len(src.ShutterBudNoticeRoutes)),
 	}
 	for k, v := range src.Messages {
 		dst.Messages[k] = v
@@ -580,8 +582,10 @@ func cloneStoreData(src storeData) storeData {
 	for k, v := range src.TelegramSync {
 		dst.TelegramSync[k] = v
 	}
-	for k,v:=range src.ShutterBudNoticeRoutes{dst.ShutterBudNoticeRoutes[k]=v}
- for k, v := range src.DiscordWalletVerifications {
+	for k, v := range src.ShutterBudNoticeRoutes {
+		dst.ShutterBudNoticeRoutes[k] = v
+	}
+	for k, v := range src.DiscordWalletVerifications {
 		dst.DiscordWalletVerifications[k] = v
 	}
 	return dst

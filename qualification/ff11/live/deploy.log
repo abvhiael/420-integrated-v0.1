@@ -1,0 +1,17 @@
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mWarning: Your working directory is a git repo and has uncommitted changes[0m
+
+  To silence this warning, pass in --commit-dirty=true
+
+
+Uploading... (2923/2935)
+Uploading... (2927/2935)
+Uploading... (2931/2935)
+Uploading... (2935/2935)
+✨ Success! Uploaded 12 files (2923 already uploaded) (0.91 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://71ee4cde.bonggoggles.pages.dev

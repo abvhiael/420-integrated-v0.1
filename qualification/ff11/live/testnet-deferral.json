@@ -1,0 +1,18 @@
+{
+  "milestone": "FF-11",
+  "decisionDate": "2026-12-31",
+  "authority": "Owner instruction in current conversation",
+  "expectedNeonRenewal": "2027-01-01 (owner-provided expectation, not independently verified)",
+  "disposition": "Defer Neon-dependent deployment and live acceptance to testnet; do not provision additional paid infrastructure; retain existing passing restricted qualification. Close FF-11 upon successful wallet-free publication and permanent live evidence verification.",
+  "deferred": [
+    "Production Neon quota recovery and schema/migration/least-privilege grant verification",
+    "Production social backend deployment and readiness",
+    "Live authenticated multiplayer gameplay and cold-restart persistence/recovery",
+    "Eight-hour continuous operational soak (previously deferred)"
+  ],
+  "productionMultiplayerActivated": false,
+  "backendDeployed": false,
+  "liveDatabaseVerified": false,
+  "liveMultiplayerQualified": false,
+  "coldRestartQualified": false
+}

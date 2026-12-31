@@ -1,6 +1,6 @@
 {
   "milestone": "FF-11",
-  "status": "integrated_live_gates_open",
+  "status": "closed_wallet_free_production_testnet_gates_deferred",
   "qualifiedSource": "513101a6d7376a625240a89f3540aa31bdd3210b",
   "qualificationRun": 53039674834,
   "qualificationJobs": {
@@ -33,13 +33,13 @@
   "live": {
     "priorCheckpointA": "closed",
     "preflightCanonicalDeployment": "56d4707a-acfe-4f1a-b8ce-07c73715c70e",
-    "newPublication": false,
+    "newPublication": true,
     "publicMultiplayerActivated": false,
     "backendDeployment": false,
-    "databaseReadiness": "Deferred to testnet by owner; last check HTTP 402 quota exceeded",
-    "coldRestart": "Deferred to testnet; not executed",
+    "databaseReadiness": "deferred to testnet by owner; not verified",
+    "coldRestart": "deferred to testnet; not executed",
     "stagedPublicationWorkflow": "f7257f9251c192ac9fb57a858aa14df560129f02",
-    "publicationTriggerActivated": false,
+    "publicationTriggerActivated": true,
     "ciControl": {
       "run": 53040388527,
       "buildsApi": "HTTP 403",
@@ -53,12 +53,20 @@
       "Production social backend deployment and readiness",
       "Live authenticated multiplayer gameplay and cold-restart persistence/recovery",
       "Eight-hour continuous operational soak (previously deferred)"
-    ]
+    ],
+    "deployment": "71ee4cde-8a4d-4e05-9340-a2d26fb53863",
+    "deployedCommit": "e350c7ab85b09c4280480670315905aec0b8216f",
+    "verifiedFiles": 478,
+    "artworkAssets": 453,
+    "liveBrowser": "passed desktop/tablet/mobile; desktop full match and recovery",
+    "publicationRun": 53041923485,
+    "archiveCommit": "84f025465f3c0aa9d892d069e031eb13b76b014f",
+    "archiveTree": "1659909ba54ddbc5a825a995616246274aae823a",
+    "archiveChecksums": 24,
+    "archiveReadback": "passed",
+    "liveMultiplayerQualification": "deferred to testnet; not executed"
   },
-  "remaining": [
-    "Publish exact qualified wallet-free update and verify live assets/gameplay",
-    "Permanently archive live evidence and formal FF-11 closure"
-  ],
+  "remaining": [],
   "testnetDeferral": {
     "milestone": "FF-11",
     "decisionDate": "2026-12-31",

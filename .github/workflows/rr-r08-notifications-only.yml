@@ -1,107 +1,91 @@
-name: RR-R08 isolated Notifications qualification
+name: RR-R08 permanent archive only
 on:
   push:
     branches: [qualification/rr-r08-notifications-only]
     paths: ['.github/workflows/rr-r08-notifications-only.yml']
 permissions:
+  actions: read
   contents: write
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 43cd58512d3ad51c88809f14d10d244cbbfb491d
-      CANDIDATE_BRANCH: reefer-review-rr-r08-integration-20261231
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: 43cd58512d3ad51c88809f14d10d244cbbfb491d
+      FINAL_TREE: f8f6b517620e132d6d228a284b0f1e3a1440f5b2
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.EXPECTED_SHA }}
-          fetch-depth: 1
-          sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            notifications
-            sdk/storage420
-            execution/storage
-            mail
-            search
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            scripts
-            docs/reefer-review
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind exact source and normalize affected Go files
+      - name: Download and verify both original qualification artifacts
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/rr08"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          files=(cmd/reefer-review/notification_integration_test.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_config.go cmd/reefer-review/runtime_config_test.go cmd/reefer-review/runtime_test.go notifications/cmd/notifications420/main.go notifications/reefernotice/schema.go notifications/runtime/reefer_notices.go notifications/runtime/service.go reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/notification_authority.go reefer-review/notification_recovery.go reefer-review/rr6_integrations.go reefer-review/rr6_outbox.go reefer-review/service.go)
-          gofmt -w "${files[@]}"
-          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
-          if ! git diff --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add "${files[@]}"
-            git commit -m 'RR-R08: normalize affected Go formatting [skip ci]'
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
-          fi
-          test -z "$(gofmt -l "${files[@]}")"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr08/source.txt"
-          go version >> "$RUNNER_TEMP/rr08/source.txt"
+          e="$RUNNER_TEMP/rr08-archive"
+          mkdir -p "$e"
+          for entry in 'compile-correction 52917951276 163830931465 18309664637 ea6a16f9996194c0a584057afbc2d450e49132a173dce26d038b261b57383c64' 'qualified 52918099510 163831416414 18309619055 1177ac14a90153f66226416389f2dd334e93af078305a29ed879894ecb06a5ed'; do
+            read -r name run job artifact digest <<< "$entry"
+            d="$e/$name"
+            mkdir -p "$d/files"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$d/job.json"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$d/job.log"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/original.zip"
+            printf '%s  %s\n' "$digest" "$d/original.zip" | sha256sum -c -
+            unzip -q "$d/original.zip" -d "$d/files"
+            (cd "$d/files"; sha256sum -c SHA256SUMS)
+          done
           python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr08-archive'
+          for name,run,job,artifact,conclusion in [('compile-correction',52917951276,163830931465,18309664637,'failure'),('qualified',52918099510,163831416414,18309619055,'success')]:
+              d=e/name
+              r,j,a=[json.loads((d/(n+'.json')).read_text()) for n in ('run','job','artifact')]
+              assert r['id']==run and r['status']=='completed' and r['conclusion']==conclusion
+              assert j['id']==job and j['run_id']==run and j['conclusion']==conclusion
+              assert a['id']==artifact and a['workflow_run']['id']==run
+              steps={s['name']:s['conclusion'] for s in j['steps']}
+              assert steps['Bind exact source and normalize affected Go files']=='success'
+              assert steps['Evidence manifest']=='success'
+              if name=='compile-correction':
+                  assert steps['Compile canonical Notifications and ReeferReview executables']=='failure'
+                  assert steps['Affected ReeferReview race and actual consented delivery']=='skipped'
+                  assert 'crypto/hex is not in std' in (d/'job.log').read_text()
+              else:
+                  for step in ['Compile canonical Notifications and ReeferReview executables','Affected ReeferReview race and actual consented delivery','Scoped Notifications startup and subscription regressions','Vet affected packages']:
+                      assert steps[step]=='success',step
+                  f=d/'files'
+                  assert (f/'source.txt').read_text().splitlines()[:2]==[os.environ['FINAL_SHA'],os.environ['FINAL_TREE']]
+                  logs=[(f/n).read_text() for n in ['reefer-tests.log','notifications-runtime.log','consent.log']]
+                  assert sum(t.count('--- PASS:') for t in logs)==124
+                  assert all('--- FAIL:' not in t for t in logs)
+                  for marker in ['--- PASS: TestRRR08ActualConsentedDelivery','RR08 actual 420Notifications executable','PASS actual Notifications lifecycle']:
+                      assert marker in logs[0],marker
+                  assert 'PASS affected executable builds' in (f/'build.log').read_text()
+                  assert 'PASS affected vet' in (f/'vet.log').read_text()
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R08',qualified_source_sha=os.environ['FINAL_SHA'],qualified_tree=os.environ['FINAL_TREE'],runs=[52917951276,52918099510],archive_run_id=int(os.environ['GITHUB_RUN_ID']),passed_entries=124,live_deployment=False,local_delivery='actual canonical 420Notifications executable, authenticated TLS source, controlled existing Identity/Rights/Storage and Indexer readiness fixtures',initial_failure='incorrect standard library import; corrected, no initial application tests executed'),indent=2)+'\n')
           PY
-          git sparse-checkout list >> "$RUNNER_TEMP/rr08/source.txt"
-      - name: Compile canonical Notifications and ReeferReview executables
-        run: |
-          set -eo pipefail
-          { go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420 && go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS affected executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr08/build.log"
-      - name: Affected ReeferReview race and actual consented delivery
-        run: |
-          set -eo pipefail
-          export RR08_NOTIFICATIONS_BIN="$RUNNER_TEMP/notifications420" RR08_REQUIRE_ACTUAL=1
-          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr08/reefer-tests.log"
-          grep -q -- '--- PASS: TestRRR08ActualConsentedDelivery' "$RUNNER_TEMP/rr08/reefer-tests.log"
-          grep -q 'RR08 actual 420Notifications executable' "$RUNNER_TEMP/rr08/reefer-tests.log"
-          grep -q 'PASS actual Notifications lifecycle' "$RUNNER_TEMP/rr08/reefer-tests.log"
-      - name: Scoped Notifications startup and subscription regressions
-        run: |
-          set -eo pipefail
-          go test -race -count=1 -v ./notifications/runtime -run '^(TestConfigValidation|TestServiceFailsClosedUntilQualified|TestServiceRejectsWrongChainAndIndexerFailure|TestHealthIsNonCanonical|TestHTTPIndexerProbe)$' 2>&1 | tee "$RUNNER_TEMP/rr08/notifications-runtime.log"
-          go test -race -count=1 -v ./notifications/subscriptions ./notifications/reefernotice 2>&1 | tee "$RUNNER_TEMP/rr08/consent.log"
-      - name: Vet affected packages
-        run: |
-          set -eo pipefail
-          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./notifications/reefernotice ./notifications/runtime ./notifications/cmd/notifications420 && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr08/vet.log"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr08"
-          cd "$RUNNER_TEMP/rr08"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
         with:
-          name: rr-r08-qualification
-          path: ${{ runner.temp }}/rr08
-          if-no-files-found: error
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent Git archive and independent readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="qualification/$FINAL_SHA/rr-r08"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr08-archive/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R08: permanently archive exact-source qualification evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr08-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr08-readback"
+          (cd "$RUNNER_TEMP/rr08-readback/$p"; sha256sum -c SHA256SUMS; for name in compile-correction qualified; do (cd "$name/files"; sha256sum -c SHA256SUMS); done)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -504,13 +504,13 @@ async function selectForEdit(id) {
   try {
     const data=await getJSON(`/v1/publications/${encodeURIComponent(id)}`,{headers:authHeaders()});
     const p=data.publication;
-    $("#edit-id").value=p.id; $("#edit-title").value=p.title||""; $("#edit-summary").value=p.summary||"";
+    $("#edit-id").value=p.id; $("#edit-id").dataset.revision=String(p.revision); $("#edit-title").value=p.title||""; $("#edit-summary").value=p.summary||"";
     $("#edit-body").value=data.body||""; $("#edit-visibility").value=p.visibility||"PUBLIC";
     $("#edit-title").focus(); setStatus(`Editing “${p.title}” revision ${p.revision||1}.`);
   } catch(error) { setStatus(`Cannot edit: ${error.message}`,true); }
 }
 function clearEdit() {
-  $("#edit-id").value=""; $("#edit-title").value=""; $("#edit-summary").value=""; $("#edit-body").value=""; $("#edit-visibility").value="PUBLIC";
+  $("#edit-id").value=""; delete $("#edit-id").dataset.revision; $("#edit-title").value=""; $("#edit-summary").value=""; $("#edit-body").value=""; $("#edit-visibility").value="PUBLIC";
 }
 async function publishPublication(id) {
   try {
@@ -696,10 +696,10 @@ $("#edit-form").addEventListener("submit",async(e)=>{
   try {
     await getJSON(`/v1/publications/${encodeURIComponent(id)}`,{
       method:"PUT",headers:authHeaders({"Content-Type":"application/json"}),
-      body:JSON.stringify({title:$("#edit-title").value,summary:$("#edit-summary").value,body:$("#edit-body").value,visibility:$("#edit-visibility").value})
+      body:JSON.stringify({expected_revision:Number($("#edit-id").dataset.revision),title:$("#edit-title").value,summary:$("#edit-summary").value,body:$("#edit-body").value,visibility:$("#edit-visibility").value})
     });
     setStatus("Revision saved."); clearEdit(); state.editorialCursor=""; loadEditorial();
-  } catch(error){setStatus(`Revision failed: ${error.message}`,true);}
+  } catch(error){setStatus(error.message==="CONFLICT"?"Revision conflict. Your unsaved text is retained; reload the publication before retrying.":`Revision failed: ${error.message}`,true);}
 });
 
 async function refreshWalletSession() {

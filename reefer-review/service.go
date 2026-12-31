@@ -193,13 +193,16 @@ func (s Service) CreateDraft(ctx context.Context, actor string, req CreateDraftR
 	}
 	req.Title = strings.TrimSpace(req.Title)
 	req.IdempotencyKey = strings.TrimSpace(req.IdempotencyKey)
-	if req.IdempotencyKey == "" || req.Title == "" || strings.TrimSpace(req.Body) == "" || !validVisibility(req.Visibility) {
+	if req.IdempotencyKey == "" || strings.ContainsRune(req.IdempotencyKey, 0) || strings.ContainsRune(actor, 0) || req.Title == "" || strings.TrimSpace(req.Body) == "" || !validVisibility(req.Visibility) {
 		return Publication{}, ErrInvalidInput
 	}
 
 	digest := bodyDigest(req.Body)
 	fpSum := sha256.Sum256([]byte(req.Title + "\x00" + digest + "\x00" + string(req.Visibility)))
 	fingerprint := hex.EncodeToString(fpSum[:])
+	if store, ok := s.Store.(*DurableStore); ok {
+		return s.createDurableDraft(ctx, store, actor, req, digest, fingerprint)
+	}
 	proposed := stableID(actor, req.IdempotencyKey)
 	id, err := s.Store.BindIdempotency(ctx, actor, req.IdempotencyKey, fingerprint)
 	if err != nil {
@@ -264,6 +267,7 @@ func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []
 	if err != nil {
 		return Publication{}, nil, err
 	}
+	before := p
 	if p.Status != StatusDraft {
 		return Publication{}, nil, ErrConflict
 	}
@@ -284,17 +288,23 @@ func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []
 	p.Status = StatusPublished
 	p.PublishedAt = &now
 	p.UpdatedAt = now
-	if err := s.Store.Put(ctx, p); err != nil {
-		return Publication{}, nil, err
-	}
 	revision, err := s.Store.GetRevision(ctx, p.ID, p.CurrentRevisionID)
 	if err != nil {
 		return Publication{}, nil, err
 	}
 	revision.RightsClaim = claim
 	revision.RightsProvenance = provenance
-	if err := s.Store.UpdateRevision(ctx, revision); err != nil {
-		return Publication{}, nil, err
+	if store, durable := s.Store.(*DurableStore); durable {
+		if err := store.commitChange(ctx, before, p, &revision, nil); err != nil {
+			return Publication{}, nil, err
+		}
+	} else {
+		if err := s.Store.Put(ctx, p); err != nil {
+			return Publication{}, nil, err
+		}
+		if err := s.Store.UpdateRevision(ctx, revision); err != nil {
+			return Publication{}, nil, err
+		}
 	}
 	return p, s.publishProjections(ctx, p), nil
 }
@@ -328,6 +338,7 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 	if err != nil {
 		return Publication{}, nil, err
 	}
+	before := p
 	if p.Status != StatusDraft && p.Status != StatusPublished {
 		return Publication{}, nil, ErrConflict
 	}
@@ -337,6 +348,12 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 	}
 	if !ok {
 		return Publication{}, nil, ErrUnauthorized
+	}
+	if req.ExpectedRevision < 0 {
+		return Publication{}, nil, ErrInvalidInput
+	}
+	if req.ExpectedRevision > 0 && req.ExpectedRevision != p.Revision {
+		return Publication{}, nil, ErrConflict
 	}
 	req.Title = strings.TrimSpace(req.Title)
 	if req.Title == "" || strings.TrimSpace(req.Body) == "" || !validVisibility(req.Visibility) {
@@ -361,9 +378,15 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 		revision.RightsClaim = claim
 		revision.RightsProvenance = provenance
 	}
-	revision, err = s.Store.AppendRevision(ctx, revision)
-	if err != nil {
-		return Publication{}, nil, err
+	store, durable := s.Store.(*DurableStore)
+	if durable {
+		revision.Number = before.Revision + 1
+		revision.ID = fmt.Sprintf("rev_%s_%06d", p.ID, revision.Number)
+	} else {
+		revision, err = s.Store.AppendRevision(ctx, revision)
+		if err != nil {
+			return Publication{}, nil, err
+		}
 	}
 
 	wasPublic := p.Status == StatusPublished && p.Visibility == VisibilityPublic
@@ -377,7 +400,11 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 	p.CurrentRevisionID = revision.ID
 	p.Revision = revision.Number
 	p.UpdatedAt = now
-	if err := s.Store.Put(ctx, p); err != nil {
+	if durable {
+		if err := store.commitChange(ctx, before, p, &revision, nil); err != nil {
+			return Publication{}, nil, err
+		}
+	} else if err := s.Store.Put(ctx, p); err != nil {
 		return Publication{}, nil, err
 	}
 
@@ -410,6 +437,7 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 	if err != nil {
 		return Publication{}, ModerationEvent{}, err
 	}
+	before := p
 	ok, err := s.Auth.CanModerate(ctx, actor, p)
 	if err != nil {
 		return Publication{}, ModerationEvent{}, err
@@ -425,29 +453,37 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 			return Publication{}, ModerationEvent{}, ErrConflict
 		}
 		p.Status = StatusHidden
-		_ = s.Search.Delete(ctx, p.ID)
 	case "RESTORE":
 		if p.Status != StatusHidden {
 			return Publication{}, ModerationEvent{}, ErrConflict
 		}
 		p.Status = StatusPublished
-		if p.Visibility == VisibilityPublic {
-			_ = s.Search.Upsert(ctx, p)
-		}
 	default:
 		return Publication{}, ModerationEvent{}, ErrInvalidInput
 	}
 	now := s.now()
 	p.UpdatedAt = now
-	if err := s.Store.Put(ctx, p); err != nil {
-		return Publication{}, ModerationEvent{}, err
-	}
-	event, err := s.Store.AppendModerationEvent(ctx, ModerationEvent{
+	event := ModerationEvent{
 		PublicationID: p.ID, Actor: actor, Action: action, Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: p.Status, CreatedAt: now,
-	})
-	if err != nil {
-		return Publication{}, ModerationEvent{}, err
+	}
+	if store, durable := s.Store.(*DurableStore); durable {
+		if err := store.commitChange(ctx, before, p, nil, &event); err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+	} else {
+		if err := s.Store.Put(ctx, p); err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+		event, err = s.Store.AppendModerationEvent(ctx, event)
+		if err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+	}
+	if p.Status != StatusPublished {
+		_ = s.Search.Delete(ctx, p.ID)
+	} else if p.Visibility == VisibilityPublic {
+		_ = s.Search.Upsert(ctx, p)
 	}
 	return p, event, nil
 }
@@ -465,6 +501,7 @@ func (s Service) Tombstone(ctx context.Context, actor, id, reason string) (Publi
 	if err != nil {
 		return Publication{}, ModerationEvent{}, err
 	}
+	before := p
 	if p.Status == StatusTombstoned {
 		return Publication{}, ModerationEvent{}, ErrConflict
 	}
@@ -478,16 +515,27 @@ func (s Service) Tombstone(ctx context.Context, actor, id, reason string) (Publi
 	from := p.Status
 	p.Status = StatusTombstoned
 	p.UpdatedAt = s.now()
-	_ = s.Search.Delete(ctx, p.ID)
-	if err := s.Store.Put(ctx, p); err != nil {
-		return Publication{}, ModerationEvent{}, err
-	}
-	event, err := s.Store.AppendModerationEvent(ctx, ModerationEvent{
+	event := ModerationEvent{
 		PublicationID: p.ID, Actor: actor, Action: "TOMBSTONE", Reason: strings.TrimSpace(reason),
 		FromStatus: from, ToStatus: StatusTombstoned, CreatedAt: p.UpdatedAt,
-	})
-	if err != nil {
-		return Publication{}, ModerationEvent{}, err
+	}
+	if store, durable := s.Store.(*DurableStore); durable {
+		if err := store.commitChange(ctx, before, p, nil, &event); err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+	} else {
+		if err := s.Store.Put(ctx, p); err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+		event, err = s.Store.AppendModerationEvent(ctx, event)
+		if err != nil {
+			return Publication{}, ModerationEvent{}, err
+		}
+	}
+	if p.Status != StatusPublished {
+		_ = s.Search.Delete(ctx, p.ID)
+	} else if p.Visibility == VisibilityPublic {
+		_ = s.Search.Upsert(ctx, p)
 	}
 	return p, event, nil
 }

@@ -1,6 +1,7 @@
 package reeferreview
 
 import (
+	"context"
 	"crypto/aes"
 	"crypto/cipher"
 	"crypto/rand"
@@ -64,7 +65,7 @@ func CreateEncryptedBackup(sources map[string]string, key []byte) ([]byte, error
 		if closeErr != nil {
 			return nil, closeErr
 		}
-		if int64(len(data)) > backupMaxFileSize {
+		if int64(len(data)) > backupMaxFileSize || int64(len(data)) != info.Size() {
 			return nil, ErrInvalidInput
 		}
 		payload.Files[label] = backupRecord{SHA256: sha256.Sum256(data), Data: data}
@@ -92,7 +93,7 @@ func CreateEncryptedBackup(sources map[string]string, key []byte) ([]byte, error
 // RestoreEncryptedBackup restores into a newly created, empty operator-selected
 // directory. It never overwrites live data or follows preexisting path symlinks.
 func RestoreEncryptedBackup(blob, key []byte, dest string) error {
-	if len(key) != 32 || len(blob) < 4+12+16 || string(blob[:4]) != "RRB1" || dest == "" {
+	if len(key) != 32 || len(blob) > 180<<20 || len(blob) < 4+12+16 || string(blob[:4]) != "RRB1" || dest == "" {
 		return ErrInvalidInput
 	}
 	block, err := aes.NewCipher(key)
@@ -163,6 +164,54 @@ func RestoreEncryptedBackup(blob, key []byte, dest string) error {
 	if e = d.Sync(); e != nil {
 		return e
 	}
+	parent, e := os.Open(filepath.Dir(dest))
+	if e != nil {
+		return e
+	}
+	defer parent.Close()
+	if e = parent.Sync(); e != nil {
+		return e
+	}
 	rollback = false
 	return nil
+}
+
+// BackupPublications captures one validated committed state under a shared
+// store lock. A missing or corrupt source is never initialized by backup.
+func BackupPublications(ctx context.Context, path string, key []byte) ([]byte, error) {
+	abs, err := filepath.Abs(path)
+	if err != nil || path == "" {
+		return nil, ErrInvalidInput
+	}
+	s := &DurableStore{path: abs, lockPath: abs + ".lock"}
+	var blob []byte
+	err = s.view(ctx, func(durableStoreData) error {
+		var e error
+		blob, e = CreateEncryptedBackup(map[string]string{"publications": abs}, key)
+		return e
+	})
+	return blob, err
+}
+
+// RestorePublications validates the restored snapshot before returning its
+// path. The caller must activate it separately, with all writers stopped.
+func RestorePublications(blob, key []byte, dest string) (string, error) {
+	if err := RestoreEncryptedBackup(blob, key, dest); err != nil {
+		return "", err
+	}
+	path := filepath.Join(dest, "publications")
+	raw, err := os.ReadFile(path)
+	if err == nil {
+		_, _, err = decodePublicationState(raw)
+	}
+	if err != nil {
+		_ = os.RemoveAll(dest)
+		return "", err
+	}
+	// OpenDurableStore performs any supported legacy migration atomically.
+	if _, err := OpenDurableStore(path); err != nil {
+		_ = os.RemoveAll(dest)
+		return "", err
+	}
+	return path, nil
 }

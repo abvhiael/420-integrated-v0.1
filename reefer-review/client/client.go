@@ -134,6 +134,15 @@ func (c Client) UpdatePublication(ctx context.Context, id string, req any) (map[
 	return out, err
 }
 
+// UpdatePublicationAtRevision rejects accidental blind overwrites in clients
+// that have retrieved a specific committed revision.
+func (c Client) UpdatePublicationAtRevision(ctx context.Context, id string, req reefer.UpdatePublicationRequest) (map[string]any, error) {
+	if req.ExpectedRevision < 1 {
+		return nil, reefer.ErrInvalidInput
+	}
+	return c.UpdatePublication(ctx, id, req)
+}
+
 func (c Client) Publish(ctx context.Context, id string) (map[string]any, error) {
 	var out map[string]any
 	err := c.do(ctx, http.MethodPost, "/v1/publications/"+url.PathEscape(id)+"/publish", authRequired, nil, &out)

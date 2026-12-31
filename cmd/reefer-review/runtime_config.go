@@ -19,18 +19,19 @@ type providerConfig struct {
 }
 
 type integratedConfig struct {
-	ChainID       uint64         `json:"chain_id"`
-	Network       string         `json:"network"`
-	PublicationDB string         `json:"publication_db"`
-	OutboxDB      string         `json:"outbox_db"`
-	ArticleURL    string         `json:"article_url"`
-	MailSender    string         `json:"mail_sender"`
-	Identity      providerConfig `json:"identity"`
-	Rights        providerConfig `json:"rights"`
-	Storage       providerConfig `json:"storage"`
-	Search        providerConfig `json:"search"`
-	Notifications providerConfig `json:"notifications"`
-	Mail          providerConfig `json:"mail"`
+	ChainID         uint64         `json:"chain_id"`
+	Network         string         `json:"network"`
+	PublicationDB   string         `json:"publication_db"`
+	StorageTopology string         `json:"storage_topology,omitempty"`
+	OutboxDB        string         `json:"outbox_db"`
+	ArticleURL      string         `json:"article_url"`
+	MailSender      string         `json:"mail_sender"`
+	Identity        providerConfig `json:"identity"`
+	Rights          providerConfig `json:"rights"`
+	Storage         providerConfig `json:"storage"`
+	Search          providerConfig `json:"search"`
+	Notifications   providerConfig `json:"notifications"`
+	Mail            providerConfig `json:"mail"`
 }
 
 type runtimeConfig struct {
@@ -107,12 +108,27 @@ func (c runtimeConfig) validateIntegrated() error {
 		!httpsURL(i.ArticleURL, false) || strings.TrimSpace(i.MailSender) == "" {
 		return errors.New("local integrated mode, chain, HTTPS article URL and Mail sender required")
 	}
+	if i.StorageTopology != "" && i.StorageTopology != "single-instance-local" {
+		return errors.New("publication state requires single-instance-local storage topology")
+	}
 	seen := map[string]bool{}
 	for _, p := range []string{c.newsDB, c.newsSources, c.checkpoint, i.PublicationDB, i.OutboxDB} {
 		if !filepath.IsAbs(p) || filepath.Clean(p) != p || seen[p] {
 			return errors.New("integrated runtime requires distinct absolute state paths")
 		}
 		seen[p] = true
+		if info, err := os.Lstat(p); err == nil {
+			if !info.Mode().IsRegular() {
+				return errors.New("integrated runtime state paths must be regular files")
+			}
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+	}
+	for path := range seen {
+		if seen[path+".lock"] || seen[path+".runtime-lock"] {
+			return errors.New("integrated state path overlaps reserved lock path")
+		}
 	}
 	credentials := map[string]bool{}
 	for _, spec := range providerSpecs(i) {

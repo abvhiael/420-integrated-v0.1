@@ -139,7 +139,7 @@ func ffProject(m *ffMatch,viewer string,accepted int64)FFView{
  // The public turned card is already revealed by the deal; no rob discard.
  state:=map[string]any{"profile":s.Profile,"phase":s.Phase,"engineRevision":s.Revision,"active":s.Active,"dealer":s.Dealer,"handNo":s.HandNo,"trump":s.Trump,"turned":s.Turned,"hand":hand,"handCounts":counts,"current":s.Current,"tricks":s.Tricks,"scores":s.Scores,"winners":s.Winners,"teams":s.Teams,"ledger":s.Ledger,"legalActions":legal,"deadlineMs":p.Deadline,"presence":presence}
  // Robber identity and unresolved rob eligibility are not exposed to other seats.
- if own&&s.Phase=="rob"&&s.Active!=nil&&*s.Active==seat{state["mayRob"]=true}
+ if s.Phase=="rob"{if own&&s.Active!=nil&&*s.Active==seat{state["mayRob"]=true}else{state["active"]=nil;state["deadlineMs"]=int64(0);state["phase"]="dealing"}}
  return FFView{p.ID,p.Room,p.Revision,accepted,seat,p.Status,p.Config,roster,state}
 }
 func ffAuthorized(ctx context.Context,tx *sql.Tx,m *ffMatch,viewer string,write bool)error{
@@ -164,14 +164,14 @@ func ffReadMatch(ctx context.Context,tx *sql.Tx,id string)(*ffMatch,error){
  return m,nil
 }
 func ffSchedule(m *ffMatch,now int64,reset bool){
- p,s:=&m.Private,m.Engine;p.WorkAt=0
+ p,s:=&m.Private,m.Engine;priorWork:=p.WorkAt;p.WorkAt=0
  if p.Status!="active"||s.Active==nil{p.Deadline=0;return}
  i:=*s.Active
  if reset{p.Deadline=0;if p.Config.TurnSeconds>0&&!ffIsBot(m,i)&&(s.Phase=="rob"||s.Phase=="trick"){p.Deadline=now+int64(p.Config.TurnSeconds)*1000}}
  consider:=func(v int64){if v>0&&(p.WorkAt==0||v<p.WorkAt){p.WorkAt=v}}
  consider(p.Deadline)
  for seat,pr:=range p.Presence{if !ffIsBot(m,seat){if pr.DisconnectUntil>0{consider(pr.DisconnectUntil)}else{consider(pr.LastSeen+ffDisconnectGrace.Milliseconds())}}}
- if ffIsBot(m,i)||s.Phase=="setup"||s.Phase=="deal"||s.Phase=="hand-settlement"{consider(now+500)}
+ if ffIsBot(m,i)||s.Phase=="setup"||s.Phase=="deal"||s.Phase=="hand-settlement"{due:=now+500;if !reset&&priorWork>0&&priorWork<due{due=priorWork};consider(due)}
 }
 func ffApply(m *ffMatch,a ff.Action,now int64)error{
  if len(m.Private.Replay.Steps)>=ffMaxActions{return ErrUnavailable}
@@ -257,7 +257,8 @@ func ffBotAction(m *ffMatch)(ff.Action,error){
  legal:=ff.LegalActions(m.Engine);if len(legal)==0{return ff.Action{},ErrUnavailable}
  seat:=legal[0].Seat;difficulty:=m.Seats[seat].Difficulty;if difficulty==""{difficulty="medium"}
  // Policy sees only its own legal cards and public trick/trump. No stock/opponent reads.
- if legal[0].Type=="deal"||legal[0].Type=="next-hand"||legal[0].Type=="decline"{return legal[0],nil}
+ if legal[0].Type=="deal"||legal[0].Type=="next-hand"{return legal[0],nil}
+ if legal[0].Type=="decline"{if difficulty=="easy"||len(legal)==1{return legal[0],nil};for _,a:=range legal[1:]{if m.Engine.Trump!=nil&&ff.EffectiveSuit(a.Card,*m.Engine.Trump)!=*m.Engine.Trump{return a,nil}};return legal[0],nil}
  if difficulty=="easy"{return legal[0],nil}
  s:=m.Engine;chosen:=legal[0]
  if s.Trump==nil{return chosen,nil}

@@ -339,28 +339,14 @@ func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []
 func (s Service) publishProjections(ctx context.Context, p Publication) []string {
 	warnings := []string{}
 	if p.Visibility == VisibilityPublic {
-		if err := s.Search.Upsert(ctx, p); err != nil {
+		if err := s.syncSearch(ctx, p, false); err != nil {
 			warnings = append(warnings, "search:"+err.Error())
 		}
 	}
 	if p.Visibility == VisibilityPublic {
-		if err := s.Notifications.Published(ctx, p); err != nil {
-			warnings = append(warnings, "notifications:"+err.Error())
-		} else if store, ok := s.Store.(*DurableStore); ok {
-			if err := store.CompleteNotification(ctx, p.ID, p.Revision); err != nil {
-				warnings = append(warnings, "notifications:"+err.Error())
-			}
-		}
-	}
-	if p.Visibility == VisibilityPublic {
-		if err := s.Mail.Published(ctx, p); err != nil {
-			warnings = append(warnings, "mail:"+err.Error())
-		} else if store, ok := s.Store.(*DurableStore); ok {
-			if err := store.CompleteMail(ctx, p.ID, p.Revision); err != nil {
-				warnings = append(warnings, "mail:"+err.Error())
-			}
-		}
-	}
+  if err:=s.syncCommunication(ctx,p,IntegrationNotifications);err!=nil{warnings=append(warnings,"notifications:"+err.Error())}
+  if err:=s.syncCommunication(ctx,p,IntegrationMail);err!=nil{warnings=append(warnings,"mail:"+err.Error())}
+ }
 	return warnings
 }
 
@@ -450,12 +436,12 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 	warnings := []string{}
 	if p.Status == StatusPublished {
 		if wasPublic && p.Visibility != VisibilityPublic {
-			if err := s.Search.Delete(ctx, p.ID); err != nil {
+			if err := s.syncSearch(ctx, p, true); err != nil {
 				warnings = append(warnings, "search-delete:"+err.Error())
 			}
 		}
 		if p.Visibility == VisibilityPublic {
-			if err := s.Search.Upsert(ctx, p); err != nil {
+			if err := s.syncSearch(ctx, p, false); err != nil {
 				warnings = append(warnings, "search:"+err.Error())
 			}
 		}
@@ -523,9 +509,9 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 		}
 	}
 	if p.Status != StatusPublished {
-		_ = s.Search.Delete(ctx, p.ID)
+		_ = s.syncSearch(ctx, p, true)
 	} else if p.Visibility == VisibilityPublic {
-		_ = s.Search.Upsert(ctx, p)
+		_ = s.syncSearch(ctx, p, false)
 	}
 	return p, event, nil
 }
@@ -575,9 +561,9 @@ func (s Service) Tombstone(ctx context.Context, actor, id, reason string) (Publi
 		}
 	}
 	if p.Status != StatusPublished {
-		_ = s.Search.Delete(ctx, p.ID)
+		_ = s.syncSearch(ctx, p, true)
 	} else if p.Visibility == VisibilityPublic {
-		_ = s.Search.Upsert(ctx, p)
+		_ = s.syncSearch(ctx, p, false)
 	}
 	return p, event, nil
 }

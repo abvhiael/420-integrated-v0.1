@@ -86,8 +86,9 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		for _, spec := range providerSpecs(i) {
 			p := newProvider(spec, i, client)
 			providers[spec.name] = p
-			info, err := p.health(ctx)
-			if err != nil {
+			critical := spec.name == "identity" || spec.name == "rights" || spec.name == "storage"
+ info, err := p.health(ctx)
+			if err != nil && critical {
 				return r, fmt.Errorf("startup: %s provider unavailable or identity mismatch", spec.name)
 			}
 			if spec.name == "identity" && info.Origin != origin {
@@ -96,8 +97,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			if spec.name == "storage" {
 				storageProfile = info.Storage
 			}
-			critical := spec.name == "identity" || spec.name == "rights" || spec.name == "storage"
-			h.set(spec.name, critical, true)
+			h.set(spec.name, critical, err==nil)
 			r.workers = append(r.workers, worker{spec.name, critical, c.interval, func(ctx context.Context) error {
 				_, err := p.health(ctx)
 				return err
@@ -142,7 +142,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		bundle.Reconciler.VerifyRights = svc.VerifyPublicationRights
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
-			return errors.Join(err, svc.ReconcileNotifications(ctx), svc.ReconcileMail(ctx))
+			return err
 		}})
 		r.publicationPath = store.Path()
 		mux := http.NewServeMux()

@@ -1,0 +1,161 @@
+=== RUN   TestRRR10IntegratedDependencyOutage
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=20
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=6
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=37
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=10
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=55
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=13
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=19
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=16
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=24
+2026/12/31 15:42:01 reefer_http method=GET status=200 duration_ms=15
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=6
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=7
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=33
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=7
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=35
+2026/12/31 15:42:01 reefer_http method=GET status=200 duration_ms=15
+2026/12/31 15:42:01 reefer_http method=PUT status=200 duration_ms=39
+2026/12/31 15:42:01 reefer_http method=GET status=200 duration_ms=17
+2026/12/31 15:42:01 reefer_http method=POST status=200 duration_ms=37
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=7
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=8
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=8
+2026/12/31 15:42:01 reefer_http method=GET status=404 duration_ms=9
+2026/12/31 15:42:01 reefer_http method=GET status=200 duration_ms=17
+2026/12/31 15:42:02 reefer worker=search status=degraded
+2026/12/31 15:42:02 reefer worker=outbox status=degraded
+    integration_outage_test.go:277: PASS supervised integrated outage: optional startup, atomic recovery, current-state collapse, independent channel recovery, share withdrawal, no duplicate delivery or authority change
+--- PASS: TestRRR10IntegratedDependencyOutage (1.96s)
+=== RUN   TestRRR09ActualInternalMailLifecycle
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=42
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=5
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=8
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=14
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=12
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=98
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=15
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=118
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=19
+2026/12/31 15:42:03 reefer_http method=POST status=200 duration_ms=81
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=20
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=94
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=24
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=104
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=53
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=27
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=118
+2026/12/31 15:42:04 reefer_http method=POST status=200 duration_ms=29
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=221
+    mail_integration_test.go:499: PASS actual canonical Mail lifecycle: consent, private inbox/body, source/provenance, duplicate suppression, interrupted acknowledgements, atomic recovery, withdrawal, no external dispatch
+--- PASS: TestRRR09ActualInternalMailLifecycle (1.91s)
+=== RUN   TestRRR08ActualConsentedDelivery
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=31
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=6
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=13
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=12
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=80
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=28
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=30
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=16
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=97
+2026/12/31 15:42:05 reefer_http method=POST status=200 duration_ms=35
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=18
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=86
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=21
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=141
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=24
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=158
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=54
+    notification_integration_test.go:485: PASS actual Notifications lifecycle: explicit consent, muted/revoked isolation, restricted exclusion, bound receipts, duplicate suppression, lost acknowledgement, atomic intent recovery, restart, Rights and source outage, hide/restore/tombstone
+--- PASS: TestRRR08ActualConsentedDelivery (1.59s)
+=== RUN   TestRRR04PublicationRuntimeLease
+--- PASS: TestRRR04PublicationRuntimeLease (0.00s)
+=== RUN   TestRRR04IntegratedHTTPRevisionConflictAndRestart
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 15:42:06 reefer_http method=PUT status=200 duration_ms=3
+2026/12/31 15:42:06 reefer_http method=PUT status=409 duration_ms=1
+2026/12/31 15:42:06 reefer_http method=GET status=200 duration_ms=2
+2026/12/31 15:42:06 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRRR04IntegratedHTTPRevisionConflictAndRestart (0.03s)
+=== RUN   TestRRR06RevisionIdentifiersAndGatewayAdmission
+--- PASS: TestRRR06RevisionIdentifiersAndGatewayAdmission (0.00s)
+=== RUN   TestRRR02ModeConfiguration
+--- PASS: TestRRR02ModeConfiguration (0.00s)
+=== RUN   TestRRR02ExplicitProviderConfiguration
+--- PASS: TestRRR02ExplicitProviderConfiguration (0.00s)
+=== RUN   TestRRR02IntegratedStartupAndDurableDraft
+2026/12/31 15:42:06 reefer_http method=POST status=401 duration_ms=0
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 15:42:06 reefer_http method=GET status=200 duration_ms=1
+--- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.02s)
+=== RUN   TestRRR02ConfigurationFailsClosed
+--- PASS: TestRRR02ConfigurationFailsClosed (0.00s)
+=== RUN   TestRRR02StandaloneAndWorkerHealth
+2026/12/31 15:42:06 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+=== RUN   TestRRR02ProviderBackedPublishAndRead
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=22
+2026/12/31 15:42:06 reefer_http method=GET status=200 duration_ms=2
+--- PASS: TestRRR02ProviderBackedPublishAndRead (0.05s)
+=== RUN   TestRRR07ActualSearchLifecycle
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=6
+2026/12/31 15:42:06 reefer_http method=POST status=200 duration_ms=37
+2026/12/31 15:42:07 reefer_http method=PUT status=200 duration_ms=13
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=22
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=26
+2026/12/31 15:42:07 reefer_http method=PUT status=200 duration_ms=28
+2026/12/31 15:42:07 reefer_http method=PUT status=200 duration_ms=35
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=31
+    search_projection_integration_test.go:448: PASS actual Search lifecycle: discovery, stable revision, lost write recovery, moderation, privacy, Rights invalidation, Indexer lag/reorg/genesis/outage, cold rebuild, tombstone
+--- PASS: TestRRR07ActualSearchLifecycle (0.68s)
+=== RUN   TestRRR05CanonicalProviderEncryptedHTTPRecovery
+2026/12/31 15:42:07 reefer_http method=POST status=500 duration_ms=35
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=67
+2026/12/31 15:42:07 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:42:07 reefer_http method=POST status=500 duration_ms=12
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=38
+2026/12/31 15:42:07 reefer_http method=GET status=500 duration_ms=3
+2026/12/31 15:42:07 reefer_http method=GET status=200 duration_ms=35
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=7
+2026/12/31 15:42:07 reefer_http method=GET status=404 duration_ms=2
+--- PASS: TestRRR05CanonicalProviderEncryptedHTTPRecovery (0.32s)
+=== RUN   TestRRR05ConcurrentIntentPinsAndRecovery
+--- PASS: TestRRR05ConcurrentIntentPinsAndRecovery (0.00s)
+=== RUN   TestRRR02HealthTransitions
+--- PASS: TestRRR02HealthTransitions (0.00s)
+=== RUN   TestRRR02WorkerRetriesAndCancels
+2026/12/31 15:42:07 reefer worker=retry status=degraded
+--- PASS: TestRRR02WorkerRetriesAndCancels (0.01s)
+=== RUN   TestRRR02GracefulHTTPShutdown
+2026/12/31 15:42:07 ReeferReview mode=integrated listening on 127.0.0.1:34861
+--- PASS: TestRRR02GracefulHTTPShutdown (0.00s)
+=== RUN   TestRRR03CanonicalGatewayRuntimeAndGoClient
+2026/12/31 15:42:07 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 15:42:07 reefer_http method=POST status=200 duration_ms=46
+2026/12/31 15:42:07 reefer_http method=GET status=200 duration_ms=3
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=5
+2026/12/31 15:42:08 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=GET status=200 duration_ms=4
+2026/12/31 15:42:08 reefer_http method=GET status=401 duration_ms=3
+2026/12/31 15:42:08 reefer_http method=GET status=503 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=46
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=48
+2026/12/31 15:42:08 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 15:42:08 reefer_http method=GET status=401 duration_ms=0
+--- PASS: TestRRR03CanonicalGatewayRuntimeAndGoClient (0.25s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	7.862s

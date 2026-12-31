@@ -1,0 +1,13 @@
+=== RUN   TestRRR10ReeferConsumerProjectionAndWithdrawal
+2026/12/31 15:42:13 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:42:13 reefer_http method=GET status=404 duration_ms=0
+    reefer_share_compatibility_test.go:79: PASS actual SmokeSignals consumer: canonical pointer, edit convergence, outage and visibility withdrawal
+--- PASS: TestRRR10ReeferConsumerProjectionAndWithdrawal (0.05s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/smoke-signals	1.072s

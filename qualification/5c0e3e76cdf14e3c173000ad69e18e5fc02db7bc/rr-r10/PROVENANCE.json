@@ -1,0 +1,12 @@
+{
+  "milestone": "RR-R10",
+  "qualified_source_sha": "5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc",
+  "qualified_tree": "e85de1f207ee4e7164de9a72ca973a3ab302da61",
+  "run_id": 52992591764,
+  "job_id": 164078682159,
+  "artifact_id": 18341721641,
+  "archive_run_id": 52992901384,
+  "passed_entries": 115,
+  "live_deployment": false,
+  "scope": "actual integrated runtime and supervised outage, affected canonical service handler regressions, existing SmokeSignals resolver consuming real source HTTP projection"
+}

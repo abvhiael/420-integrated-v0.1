@@ -1,0 +1,6 @@
+f687d228c4c47e9e2b9e14bdb2e9fe3f18aedc11b07f37071779dc45968a8c05  ./build.log
+8db62793d25c5594d275eb5ab6da868ef9dcb88278b33d1c0568a6ddba5ee4b9  ./consumer-tests.log
+de615354f13fc2a4f38ad20fa8bf8263188f3aaceb7a2afb1fe689bd9f1ff4a4  ./runtime-tests.log
+44b895e77b3f04c301f570a55be89eca1307df755b3c666eee7fcc52ac97160d  ./source.txt
+3d249c98d6f6b2a9b1ccff51dd763e4aae66561907c8de1c44e2521eafc7b1ac  ./state-tests.log
+8402719e3f880445c71e6775aea80fee4703a540f75b3acb6cd042f9d0dee102  ./vet.log

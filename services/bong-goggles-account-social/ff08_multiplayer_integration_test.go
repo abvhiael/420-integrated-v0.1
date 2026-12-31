@@ -63,7 +63,9 @@ func TestFF08AuthenticatedLifecycle(t *testing.T){
  if w=request(h,"GET",ffBase+"/"+id,"");w.Code!=401{t.Fatal("unauthenticated read",w.Code)}
  if w=request(h,"GET",ffBase+"/"+id,"",cookies[4]);w.Code!=404{t.Fatal("private match read",w.Code)}
  if w=request(h,"GET",ffBase+"/rooms/"+r.ID+"/match","",cookies[0]);w.Code!=200||ffDecode(t,w.Body.Bytes()).ID!=id{t.Fatal("room reconnect",w.Code)}
- m:=ffReadTest(t,svc,id);for i:=0;i<2;i++{w=request(h,"GET",ffBase+"/"+id,"",cookies[i]);if w.Code!=200{t.Fatal("participant read",w.Code)};actual:=ffDecode(t,w.Body.Bytes());if !bytes.Equal(ffJSON(actual),ffJSON(ffProject(m,ids[i],0))){t.Fatal("projection",i)}}
+ // Compare both projections in the same decoded wire representation. Nested
+ // typed structs and decoded JSON maps have different key serialization orders.
+ m:=ffReadTest(t,svc,id);for i:=0;i<2;i++{w=request(h,"GET",ffBase+"/"+id,"",cookies[i]);if w.Code!=200{t.Fatal("participant read",w.Code)};actual:=ffDecode(t,w.Body.Bytes());var expected FFView;if e:=json.Unmarshal(ffJSON(ffProject(m,ids[i],0)),&expected);e!=nil{t.Fatal("expected wire projection",e)};if !bytes.Equal(ffJSON(actual),ffJSON(expected)){t.Fatal("projection",i,"wire projection differs from authority")}}
  for ffIsBot(m,*m.Engine.Active){ffAdvanceWork(t,svc,m);m=ffReadTest(t,svc,id)}
  actor:=*m.Engine.Active;action:=ffAction(t,m);path:=ffBase+"/"+id+"/action"
  deny:=func(who int,raw string,code int){t.Helper();a,b,c,d:=ffDurableCounts(t,store,id);w:=request(h,"POST",path,raw,cookies[who]);aa,bb,cc,dd:=ffDurableCounts(t,store,id);if w.Code!=code||a!=aa||b!=bb||c!=cc||d!=dd{t.Fatal("denial",w.Code,code,w.Body.String())}}

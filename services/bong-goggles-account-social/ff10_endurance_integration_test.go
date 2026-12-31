@@ -31,7 +31,9 @@ func TestFF10ConcurrentMultiplayerEndurance(t *testing.T) {
    rooms=append(rooms,room{v.ID,players,ids[(i+2)%len(ids)]})
   }
   var active int
-  if e:=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.ff_matches WHERE status='active'").Scan(&active);e!=nil||active!=25{t.Fatal("concurrent active matches",active,e)}
+  // Limit the invariant to all rooms owned by this fixture's five unique
+  // participants, not unrelated fixtures. Prior failed lanes remain visible.
+  if e:=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.ff_matches m JOIN bg_account_social.classic_rooms r ON r.id=m.room_id WHERE m.status='active' AND r.host IN ($1,$2,$3,$4,$5)",ids[0],ids[1],ids[2],ids[3],ids[4]).Scan(&active);e!=nil||active!=25{t.Fatal("concurrent active matches for fixture",active,e)}
   t.Run(fmt.Sprintf("batch-%d",batch),func(t *testing.T){
    for _,r:=range rooms{r:=r;t.Run(r.id,func(t *testing.T){
     t.Parallel()

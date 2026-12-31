@@ -1,0 +1,365 @@
+=== RUN   TestRR9EncryptedBackupRestoreAndTampering
+--- PASS: TestRR9EncryptedBackupRestoreAndTampering (0.04s)
+=== RUN   TestRR9BackupRejectsSymlinksAndUnsafeNames
+--- PASS: TestRR9BackupRejectsSymlinksAndUnsafeNames (0.00s)
+=== RUN   TestRR5DurableStoreFilePermissionsAndIdempotencyRestart
+--- PASS: TestRR5DurableStoreFilePermissionsAndIdempotencyRestart (0.01s)
+=== RUN   TestRR5DurableStoreRejectsCorruptionAndFutureSchema
+--- PASS: TestRR5DurableStoreRejectsCorruptionAndFutureSchema (0.00s)
+=== RUN   TestRRR04AtomicConcurrentLifecycleAndBackup
+--- PASS: TestRRR04AtomicConcurrentLifecycleAndBackup (0.07s)
+=== RUN   TestRRR04LegacyMigrationAndFailClosed
+--- PASS: TestRRR04LegacyMigrationAndFailClosed (0.02s)
+=== RUN   TestRRR04ProcessTerminationAndLockRecovery
+--- PASS: TestRRR04ProcessTerminationAndLockRecovery (2.10s)
+=== RUN   TestRR3HTTPEditorialJourney
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=PUT status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestRR3HTTPEditorialJourney (0.00s)
+=== RUN   TestRR3HTTPPrivateReadUsesSessionBoundary
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestRR3HTTPPrivateReadUsesSessionBoundary (0.00s)
+=== RUN   TestRR3HTTPModerationHistoryAndTombstone
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+--- PASS: TestRR3HTTPModerationHistoryAndTombstone (0.00s)
+=== RUN   TestRR3HTTPEditorialListRequiresSession
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+--- PASS: TestRR3HTTPEditorialListRequiresSession (0.00s)
+=== RUN   TestRR3InitialAndEditedRevisionHistory
+--- PASS: TestRR3InitialAndEditedRevisionHistory (0.00s)
+=== RUN   TestRR3PublishedEditRequiresNewRightsClaim
+--- PASS: TestRR3PublishedEditRequiresNewRightsClaim (0.00s)
+=== RUN   TestRR3UnauthorizedEditRejected
+--- PASS: TestRR3UnauthorizedEditRejected (0.00s)
+=== RUN   TestRR3RestrictedReadsFailClosedAndOwnerCanRead
+--- PASS: TestRR3RestrictedReadsFailClosedAndOwnerCanRead (0.00s)
+=== RUN   TestRR3TombstoneLifecycleAndAudit
+--- PASS: TestRR3TombstoneLifecycleAndAudit (0.00s)
+=== RUN   TestRR3ModerationHistoryPersistsReason
+--- PASS: TestRR3ModerationHistoryPersistsReason (0.00s)
+=== RUN   TestRR3EditorialListingScopedToAuthorOrModerator
+--- PASS: TestRR3EditorialListingScopedToAuthorOrModerator (0.00s)
+=== RUN   TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent
+2026/12/31 06:45:53 reefer_http method=GET status=429 duration_ms=0
+--- PASS: TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent (0.00s)
+=== RUN   TestRR9SecurityHeadersOnPublicAndDeniedResponses
+2026/12/31 06:45:53 reefer_http method=GET status=503 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=503 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRR9SecurityHeadersOnPublicAndDeniedResponses (0.00s)
+=== RUN   TestRR9NoImplicitCORSOptIn
+2026/12/31 06:45:53 reefer_http method=OPTIONS status=405 duration_ms=0
+--- PASS: TestRR9NoImplicitCORSOptIn (0.00s)
+=== RUN   TestRR9RateLimitIgnoresSpoofedForwardedHeader
+--- PASS: TestRR9RateLimitIgnoresSpoofedForwardedHeader (0.00s)
+=== RUN   TestHTTPJourney006Baseline
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestHTTPJourney006Baseline (0.00s)
+=== RUN   TestHTTPPublicReadFailsClosedForDraftAndPrivateContent
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestHTTPPublicReadFailsClosedForDraftAndPrivateContent (0.00s)
+=== RUN   TestHTTPRejectsMissingSession
+2026/12/31 06:45:53 reefer_http method=POST status=401 duration_ms=0
+--- PASS: TestHTTPRejectsMissingSession (0.00s)
+=== RUN   TestRR4SpoofedActorHeaderDoesNotAuthenticate
+2026/12/31 06:45:53 reefer_http method=POST status=401 duration_ms=0
+--- PASS: TestRR4SpoofedActorHeaderDoesNotAuthenticate (0.00s)
+=== RUN   TestRR4CapabilityBoundaryAtHTTP
+2026/12/31 06:45:53 reefer_http method=POST status=403 duration_ms=0
+--- PASS: TestRR4CapabilityBoundaryAtHTTP (0.00s)
+=== RUN   TestRR4RevokedAndExpiredSessionsFailClosed
+2026/12/31 06:45:53 reefer_http method=POST status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=401 duration_ms=0
+--- PASS: TestRR4RevokedAndExpiredSessionsFailClosed (0.00s)
+=== RUN   TestRR11SourceAdminPersistsAndRejectsUnauthorized
+2026/12/31 06:45:53 reefer_http method=PUT status=503 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=PUT status=503 duration_ms=0
+2026/12/31 06:45:53 news_source_admin actor="editor" id="source-a" method="PUT" enabled=true
+--- PASS: TestRR11SourceAdminPersistsAndRejectsUnauthorized (0.00s)
+=== RUN   TestRR11SourceAdminRejectsSSRFAndOverlongBody
+--- PASS: TestRR11SourceAdminRejectsSSRFAndOverlongBody (0.00s)
+=== RUN   TestRR11SourceRegistryReloads
+--- PASS: TestRR11SourceRegistryReloads (0.00s)
+=== RUN   TestRR11EmbeddedPollerSharesAPIStore
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestRR11EmbeddedPollerSharesAPIStore (0.00s)
+=== RUN   TestNewsHTTPFeedItemSourcesAndTopics
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestNewsHTTPFeedItemSourcesAndTopics (0.00s)
+=== RUN   TestNewsHTTPFailsClosedWithoutNewsService
+2026/12/31 06:45:53 reefer_http method=GET status=503 duration_ms=0
+--- PASS: TestNewsHTTPFailsClosedWithoutNewsService (0.00s)
+=== RUN   TestNewsHTTPRejectsBadLimit
+2026/12/31 06:45:53 reefer_http method=GET status=400 duration_ms=0
+--- PASS: TestNewsHTTPRejectsBadLimit (0.00s)
+=== RUN   TestRR11MalformedPublisherEntityRecovery
+--- PASS: TestRR11MalformedPublisherEntityRecovery (0.00s)
+=== RUN   TestRR11MalformedPublisherEntityDoesNotEnableDTD
+--- PASS: TestRR11MalformedPublisherEntityDoesNotEnableDTD (0.00s)
+=== RUN   TestRR8ConditionalCheckpointAndRecovery
+2026/12/31 06:45:53 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 06:45:53 reefer_rss source=source-a result=not_modified next_attempt=2026-10-07T13:01:00Z
+--- PASS: TestRR8ConditionalCheckpointAndRecovery (0.00s)
+=== RUN   TestRR8BackoffAndCircuitBreaker
+2026/12/31 06:45:53 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-10-07T12:01:00Z
+2026/12/31 06:45:53 reefer_rss source=source-a result=failed failures=2 error="feed http 503" next_attempt=2026-10-07T12:03:00Z
+2026/12/31 06:45:53 reefer_rss source=source-a result=failed failures=3 error="feed http 503" next_attempt=2026-10-07T12:07:00Z
+2026/12/31 06:45:53 reefer_rss source=source-a result=failed failures=4 error="feed http 503" next_attempt=2026-10-07T12:15:00Z
+2026/12/31 06:45:53 reefer_rss source=source-a result=failed failures=5 error="feed http 503" next_attempt=2026-10-07T12:31:00Z
+--- PASS: TestRR8BackoffAndCircuitBreaker (0.01s)
+=== RUN   TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=503 duration_ms=0
+--- PASS: TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes (0.00s)
+=== RUN   TestCanonicalNewsURLStableIDAndTrackingRemoval
+--- PASS: TestCanonicalNewsURLStableIDAndTrackingRemoval (0.00s)
+=== RUN   TestParseRSSAndAtom
+--- PASS: TestParseRSSAndAtom (0.00s)
+=== RUN   TestParseNewsFeedRejectsDocumentType
+--- PASS: TestParseNewsFeedRejectsDocumentType (0.00s)
+=== RUN   TestCannabisRelevanceAndTopicClassification
+--- PASS: TestCannabisRelevanceAndTopicClassification (0.00s)
+=== RUN   TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary
+--- PASS: TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary (0.00s)
+=== RUN   TestNewsCursorCannotBeReusedAcrossFilters
+--- PASS: TestNewsCursorCannotBeReusedAcrossFilters (0.00s)
+=== RUN   TestNewsIngestorPersistsRelevantAndRejectsUnrelated
+--- PASS: TestNewsIngestorPersistsRelevantAndRejectsUnrelated (0.00s)
+=== RUN   TestNewsSourceRegistryRejectsInsecureFeed
+--- PASS: TestNewsSourceRegistryRejectsInsecureFeed (0.00s)
+=== RUN   TestRR7RejectsUnsafeFeedEndpoints
+--- PASS: TestRR7RejectsUnsafeFeedEndpoints (0.00s)
+=== RUN   TestRR7RedirectIsNotFollowed
+--- PASS: TestRR7RedirectIsNotFollowed (0.00s)
+=== RUN   TestRR7OversizeFeedAndEntityPayloadFailClosed
+--- PASS: TestRR7OversizeFeedAndEntityPayloadFailClosed (0.00s)
+=== RUN   TestRR7ParserEntryLimitAndSanitizedExcerpt
+--- PASS: TestRR7ParserEntryLimitAndSanitizedExcerpt (0.02s)
+=== RUN   TestRR7SourceExcerptAndImageConsent
+--- PASS: TestRR7SourceExcerptAndImageConsent (0.00s)
+=== RUN   TestRR5DurablePublicationRestartAndIdempotency
+--- PASS: TestRR5DurablePublicationRestartAndIdempotency (0.02s)
+=== RUN   TestRR5PublicReadVerifiesStorageIntegrity
+--- PASS: TestRR5PublicReadVerifiesStorageIntegrity (0.01s)
+=== RUN   TestRR5UnauthorizedReadDoesNotFetchPrivateBlob
+--- PASS: TestRR5UnauthorizedReadDoesNotFetchPrivateBlob (0.01s)
+=== RUN   TestRR5RequiresQualifiedStorageSecurity
+--- PASS: TestRR5RequiresQualifiedStorageSecurity (0.00s)
+=== RUN   TestRR5RequiresRightsProvenanceProvider
+--- PASS: TestRR5RequiresRightsProvenanceProvider (0.00s)
+=== RUN   TestRR5RightsProvenanceMismatchFailsClosed
+--- PASS: TestRR5RightsProvenanceMismatchFailsClosed (0.00s)
+=== RUN   TestRR5StorageAdapterRejectsProviderRootSubstitution
+--- PASS: TestRR5StorageAdapterRejectsProviderRootSubstitution (0.00s)
+=== RUN   TestRR5RightsProvenanceBindsSessionWalletChainAndNetwork
+--- PASS: TestRR5RightsProvenanceBindsSessionWalletChainAndNetwork (0.00s)
+=== RUN   TestRR6SearchAdapterPublicOnlyAndRebuildable
+--- PASS: TestRR6SearchAdapterPublicOnlyAndRebuildable (0.00s)
+=== RUN   TestRR6NotificationsAdapterPreservesProvenanceAndConsentSuppression
+--- PASS: TestRR6NotificationsAdapterPreservesProvenanceAndConsentSuppression (0.00s)
+=== RUN   TestRR6MailAdapterUsesCanonicalMailSourceAndIdempotency
+--- PASS: TestRR6MailAdapterUsesCanonicalMailSourceAndIdempotency (0.00s)
+=== RUN   TestRR6DurableOutboxAndFailureReconciliation
+--- PASS: TestRR6DurableOutboxAndFailureReconciliation (0.01s)
+=== RUN   TestRR6SearchDeleteFailureSurvivesIgnoredModerationProjectionError
+--- PASS: TestRR6SearchDeleteFailureSurvivesIgnoredModerationProjectionError (0.00s)
+=== RUN   TestRR6IntegrationBundleRequiresCompleteDependencies
+--- PASS: TestRR6IntegrationBundleRequiresCompleteDependencies (0.00s)
+=== RUN   TestDraftPublishAndBodyOffChain
+--- PASS: TestDraftPublishAndBodyOffChain (0.00s)
+=== RUN   TestIdempotencyConflict
+--- PASS: TestIdempotencyConflict (0.00s)
+=== RUN   TestPublishAuthorization
+--- PASS: TestPublishAuthorization (0.00s)
+=== RUN   TestSearchFailureDoesNotRollbackPublication
+--- PASS: TestSearchFailureDoesNotRollbackPublication (0.00s)
+=== RUN   TestModerationScope
+--- PASS: TestModerationScope (0.00s)
+=== RUN   TestRR4SessionValidationBoundaries
+=== RUN   TestRR4SessionValidationBoundaries/expired
+=== RUN   TestRR4SessionValidationBoundaries/revoked
+=== RUN   TestRR4SessionValidationBoundaries/inactive-identity
+=== RUN   TestRR4SessionValidationBoundaries/wrong-audience
+=== RUN   TestRR4SessionValidationBoundaries/wrong-chain
+=== RUN   TestRR4SessionValidationBoundaries/wrong-network
+=== RUN   TestRR4SessionValidationBoundaries/missing-wallet
+=== RUN   TestRR4SessionValidationBoundaries/future-issued
+--- PASS: TestRR4SessionValidationBoundaries (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/expired (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/revoked (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/inactive-identity (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-audience (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-chain (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-network (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/missing-wallet (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/future-issued (0.00s)
+=== RUN   TestRR4SessionAuthorizerScopesCapabilities
+--- PASS: TestRR4SessionAuthorizerScopesCapabilities (0.00s)
+=== RUN   TestRR4VisibilityGrantIsSessionDerived
+--- PASS: TestRR4VisibilityGrantIsSessionDerived (0.00s)
+=== RUN   TestRR4SecureCompositionFailsClosedWithoutVerifier
+--- PASS: TestRR4SecureCompositionFailsClosedWithoutVerifier (0.00s)
+=== RUN   TestRRR03PublicationScopedAudienceGrant
+--- PASS: TestRRR03PublicationScopedAudienceGrant (0.00s)
+=== RUN   TestRRR05EncryptedCanonicalBodyRoundTrip
+--- PASS: TestRRR05EncryptedCanonicalBodyRoundTrip (0.00s)
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/verified
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/unavailable
+=== RUN   TestRRR05StorageWriteRequiresVerifiedReadback/corrupt
+--- PASS: TestRRR05StorageWriteRequiresVerifiedReadback (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/verified (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/unavailable (0.00s)
+    --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/corrupt (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review	3.372s
+=== RUN   TestRR4ClientBearerSessionParity
+--- PASS: TestRR4ClientBearerSessionParity (0.01s)
+=== RUN   TestRR4ClientProtectedMethodsFailWithoutSession
+--- PASS: TestRR4ClientProtectedMethodsFailWithoutSession (0.00s)
+=== RUN   TestRR4ClientPropagatesSessionProviderError
+--- PASS: TestRR4ClientPropagatesSessionProviderError (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review/client	1.030s
+=== RUN   TestRRR03WalletProofLifecycle
+--- PASS: TestRRR03WalletProofLifecycle (0.17s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review/walletgateway	1.193s
+=== RUN   TestRRR08ActualConsentedDelivery
+2026/12/31 06:45:51 420Notifications listening on 127.0.0.1:38149
+    notification_integration_test.go:183: RR08 actual 420Notifications executable
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=25
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=5
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=11
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=7
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=15
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=10
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=80
+2026/12/31 06:45:51 420Notifications listening on 127.0.0.1:33907
+    notification_integration_test.go:398: RR08 actual 420Notifications executable
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=14
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=16
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=13
+2026/12/31 06:45:51 reefer_http method=POST status=200 duration_ms=51
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=17
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=15
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=32
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=18
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=77
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=22
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=83
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=24
+    notification_integration_test.go:485: PASS actual Notifications lifecycle: explicit consent, muted/revoked isolation, restricted exclusion, bound receipts, duplicate suppression, lost acknowledgement, atomic intent recovery, restart, Rights and source outage, hide/restore/tombstone
+--- PASS: TestRRR08ActualConsentedDelivery (1.28s)
+=== RUN   TestRRR04PublicationRuntimeLease
+--- PASS: TestRRR04PublicationRuntimeLease (0.00s)
+=== RUN   TestRRR04IntegratedHTTPRevisionConflictAndRestart
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 06:45:52 reefer_http method=PUT status=200 duration_ms=3
+2026/12/31 06:45:52 reefer_http method=PUT status=409 duration_ms=1
+2026/12/31 06:45:52 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 06:45:52 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRRR04IntegratedHTTPRevisionConflictAndRestart (0.03s)
+=== RUN   TestRRR06RevisionIdentifiersAndGatewayAdmission
+--- PASS: TestRRR06RevisionIdentifiersAndGatewayAdmission (0.00s)
+=== RUN   TestRRR02ModeConfiguration
+--- PASS: TestRRR02ModeConfiguration (0.00s)
+=== RUN   TestRRR02ExplicitProviderConfiguration
+--- PASS: TestRRR02ExplicitProviderConfiguration (0.00s)
+=== RUN   TestRRR02IntegratedStartupAndDurableDraft
+2026/12/31 06:45:52 reefer_http method=POST status=401 duration_ms=0
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 06:45:52 reefer_http method=GET status=200 duration_ms=1
+--- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.02s)
+=== RUN   TestRRR02ConfigurationFailsClosed
+--- PASS: TestRRR02ConfigurationFailsClosed (0.00s)
+=== RUN   TestRRR02StandaloneAndWorkerHealth
+2026/12/31 06:45:52 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+=== RUN   TestRRR02ProviderBackedPublishAndRead
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=13
+2026/12/31 06:45:52 reefer_http method=GET status=200 duration_ms=2
+--- PASS: TestRRR02ProviderBackedPublishAndRead (0.04s)
+=== RUN   TestRRR07ActualSearchLifecycle
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=4
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=22
+2026/12/31 06:45:52 reefer_http method=PUT status=200 duration_ms=10
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=13
+2026/12/31 06:45:52 reefer_http method=POST status=200 duration_ms=16
+2026/12/31 06:45:52 reefer_http method=PUT status=200 duration_ms=16
+2026/12/31 06:45:53 reefer_http method=PUT status=200 duration_ms=20
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=18
+    search_projection_integration_test.go:448: PASS actual Search lifecycle: discovery, stable revision, lost write recovery, moderation, privacy, Rights invalidation, Indexer lag/reorg/genesis/outage, cold rebuild, tombstone
+--- PASS: TestRRR07ActualSearchLifecycle (0.53s)
+=== RUN   TestRRR05CanonicalProviderEncryptedHTTPRecovery
+2026/12/31 06:45:53 reefer_http method=POST status=500 duration_ms=31
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=59
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=500 duration_ms=11
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=35
+2026/12/31 06:45:53 reefer_http method=GET status=500 duration_ms=3
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=36
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=1
+--- PASS: TestRRR05CanonicalProviderEncryptedHTTPRecovery (0.29s)
+=== RUN   TestRRR05ConcurrentIntentPinsAndRecovery
+--- PASS: TestRRR05ConcurrentIntentPinsAndRecovery (0.00s)
+=== RUN   TestRRR02HealthTransitions
+--- PASS: TestRRR02HealthTransitions (0.00s)
+=== RUN   TestRRR02WorkerRetriesAndCancels
+2026/12/31 06:45:53 reefer worker=retry status=degraded
+--- PASS: TestRRR02WorkerRetriesAndCancels (0.01s)
+=== RUN   TestRRR02GracefulHTTPShutdown
+2026/12/31 06:45:53 ReeferReview mode=integrated listening on 127.0.0.1:42855
+--- PASS: TestRRR02GracefulHTTPShutdown (0.00s)
+=== RUN   TestRRR03CanonicalGatewayRuntimeAndGoClient
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=35
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=2
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=6
+2026/12/31 06:45:53 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=4
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=2
+2026/12/31 06:45:53 reefer_http method=GET status=503 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=37
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=36
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 06:45:53 reefer_http method=GET status=401 duration_ms=0
+--- PASS: TestRRR03CanonicalGatewayRuntimeAndGoClient (0.21s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	3.447s

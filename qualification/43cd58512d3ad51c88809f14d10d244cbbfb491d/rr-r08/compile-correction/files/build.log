@@ -1,0 +1,2 @@
+go: downloading github.com/lib/pq v1.12.0
+notifications/reefernotice/schema.go:4:2: package crypto/hex is not in std (/opt/hostedtoolcache/go/1.23.12/x64/src/crypto/hex)

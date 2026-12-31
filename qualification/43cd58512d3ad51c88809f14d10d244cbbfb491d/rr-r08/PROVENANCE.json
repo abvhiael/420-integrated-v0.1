@@ -1,0 +1,14 @@
+{
+  "milestone": "RR-R08",
+  "qualified_source_sha": "43cd58512d3ad51c88809f14d10d244cbbfb491d",
+  "qualified_tree": "f8f6b517620e132d6d228a284b0f1e3a1440f5b2",
+  "runs": [
+    52917951276,
+    52918099510
+  ],
+  "archive_run_id": 52918383742,
+  "passed_entries": 124,
+  "live_deployment": false,
+  "local_delivery": "actual canonical 420Notifications executable, authenticated TLS source, controlled existing Identity/Rights/Storage and Indexer readiness fixtures",
+  "initial_failure": "incorrect standard library import; corrected, no initial application tests executed"
+}

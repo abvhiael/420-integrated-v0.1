@@ -1,7 +1,6 @@
 {
-  "source": "b138c4fe80c24b7b994c0474c93c58f445b8d447",
-  "priorSource": "404b087fedac7ba73deaa6bf64223ad83494066b",
-  "priorRun": 52881431296,
-  "priorArtifact": 18293889800,
-  "scope": "two PostgreSQL tests only; corrected partnership trigger; all other qualified files byte-identical"
+  "source": "a57c20ce4768ef54e634cc9bf12cc2e829f15bba",
+  "priorRun": 52887087822,
+  "priorArtifact": 18297657169,
+  "scope": "two PostgreSQL tests only; restored literal function delimiters; preserve prior Go evidence"
 }

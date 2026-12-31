@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b138c4fe80c24b7b994c0474c93c58f445b8d447
+          ref: a57c20ce4768ef54e634cc9bf12cc2e829f15bba
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -33,7 +33,7 @@ jobs:
       - name: Prepare exact source evidence
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "b138c4fe80c24b7b994c0474c93c58f445b8d447"
+          test "$(git rev-parse HEAD)" = "a57c20ce4768ef54e634cc9bf12cc2e829f15bba"
           mkdir -p qualification/ff08/evidence
           git rev-parse HEAD > qualification/ff08/evidence/SOURCE
           go version > qualification/ff08/evidence/go-version.txt
@@ -84,6 +84,25 @@ jobs:
           echo '933475f41d2cad51d833a24927586e8693890635ca715f5a626fa4d0f7009eca  '"$RUNNER_TEMP/sql-diagnostic.zip" | sha256sum -c -
           mkdir -p "$d/sql-diagnostic"
           unzip -q "$RUNNER_TEMP/sql-diagnostic.zip" postgres.txt -d "$d/sql-diagnostic"
+      - name: Retain dollar-quote diagnostic and validate committed function delimiters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=qualification/ff08/evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18297657169/zip" > "$RUNNER_TEMP/dollar-diagnostic.zip"
+          echo '2699906b1a3e4a4b37dc4f0caa5d7335f99c04eb85aab932df0c538f3d716e3b  '"$RUNNER_TEMP/dollar-diagnostic.zip" | sha256sum -c -
+          mkdir -p "$d/dollar-diagnostic"
+          unzip -q "$RUNNER_TEMP/dollar-diagnostic.zip" postgres.txt -d "$d/dollar-diagnostic"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('services/bong-goggles-account-social/migrations/035_forty_fives_matches.sql')
+          s=p.read_text()
+          assert s.count('$$')==2
+          assert 'LANGUAGE plpgsql AS $$\n' in s
+          assert 'END;\n$$;\nDROP TRIGGER' in s
+          print('Paired literal SQL delimiters verified; actual PostgreSQL migration exercised by both following tests.')
+          PY
       - name: Authenticated PostgreSQL lifecycle and endurance
         run: |
           set -euo pipefail

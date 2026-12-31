@@ -1,8 +1,7 @@
 {
-  "source": "404b087fedac7ba73deaa6bf64223ad83494066b",
-  "originalRun": 52879882118,
-  "originalArtifact": 18293279909,
-  "previousRun": 52881233500,
-  "previousArtifact": 18295367128,
-  "scope": "Complete source checkout to eliminate transitive dependency omissions; only two FF08 PostgreSQL integration tests; reuse all passing Go evidence"
+  "source": "b138c4fe80c24b7b994c0474c93c58f445b8d447",
+  "priorSource": "404b087fedac7ba73deaa6bf64223ad83494066b",
+  "priorRun": 52881431296,
+  "priorArtifact": 18293889800,
+  "scope": "two PostgreSQL tests only; corrected partnership trigger; all other qualified files byte-identical"
 }

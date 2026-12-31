@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 404b087fedac7ba73deaa6bf64223ad83494066b
+          ref: b138c4fe80c24b7b994c0474c93c58f445b8d447
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -33,7 +33,7 @@ jobs:
       - name: Prepare exact source evidence
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "404b087fedac7ba73deaa6bf64223ad83494066b"
+          test "$(git rev-parse HEAD)" = "b138c4fe80c24b7b994c0474c93c58f445b8d447"
           mkdir -p qualification/ff08/evidence
           git rev-parse HEAD > qualification/ff08/evidence/SOURCE
           go version > qualification/ff08/evidence/go-version.txt
@@ -48,8 +48,11 @@ jobs:
           echo 'ca626627cf9dac56b8213384b30217a753c8dc68903ae4108c4941ba7b93075a  '"$RUNNER_TEMP/original.zip" | sha256sum -c -
           mkdir -p "$d/original-run"
           unzip -q "$RUNNER_TEMP/original.zip" -d "$d/original-run"
-          cmp "$d/SOURCE" "$d/original-run/SOURCE"
-          cmp "$d/source-tree.txt" "$d/original-run/source-tree.txt"
+          test "$(cat "$d/original-run/SOURCE")" = "404b087fedac7ba73deaa6bf64223ad83494066b"
+          sed '\|services/bong-goggles-account-social/migrations/035_forty_fives_matches.sql$|d' "$d/source-tree.txt" > "$RUNNER_TEMP/current-tree"
+          sed '\|services/bong-goggles-account-social/migrations/035_forty_fives_matches.sql$|d' "$d/original-run/source-tree.txt" > "$RUNNER_TEMP/original-tree"
+          cmp "$RUNNER_TEMP/current-tree" "$RUNNER_TEMP/original-tree"
+          printf '%s\n' 'Only the SQL partnership trigger changed; rules parity, topology/projection, command parsing and activation are unaffected. Migration execution is exercised by both PostgreSQL tests.' > "$d/evidence-reuse.txt"
           cp "$d/original-run/"{rules.txt,backend.txt} "$d/"
       - name: Retain the preceding checkout diagnostic
         env:
@@ -71,6 +74,16 @@ jobs:
           echo '3cebeefce72461c59621141f97b1c3c501b4305cfc43378b40883e7dda0d430a  '"$RUNNER_TEMP/checkout-diagnostic-2.zip" | sha256sum -c -
           mkdir -p "$d/checkout-diagnostic-2"
           unzip -q "$RUNNER_TEMP/checkout-diagnostic-2.zip" postgres.txt -d "$d/checkout-diagnostic-2"
+      - name: Retain SQL syntax failure diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=qualification/ff08/evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293889800/zip" > "$RUNNER_TEMP/sql-diagnostic.zip"
+          echo '933475f41d2cad51d833a24927586e8693890635ca715f5a626fa4d0f7009eca  '"$RUNNER_TEMP/sql-diagnostic.zip" | sha256sum -c -
+          mkdir -p "$d/sql-diagnostic"
+          unzip -q "$RUNNER_TEMP/sql-diagnostic.zip" postgres.txt -d "$d/sql-diagnostic"
       - name: Authenticated PostgreSQL lifecycle and endurance
         run: |
           set -euo pipefail

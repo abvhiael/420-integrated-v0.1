@@ -119,7 +119,9 @@
     "gfx05OpheliaCalibration": "qualification/abl-gfx05-13/final-anchor-calibration.json",
     "gfx05OpheliaConsolidatedReview": "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
     "gfx05OpheliaIndependentReadback": "qualification/abl-gfx05-13/independent-readback.json",
-    "gfx05OpheliaStatus": "Qualified static artwork; integration pending."
+    "gfx05OpheliaStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
+    "gfx05OpheliaMergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+    "gfx05OpheliaClosureReceipt": "qualification/abl-gfx05-13/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

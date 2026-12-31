@@ -1369,7 +1369,7 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "All 576 character-stage-pose combinations qualified at static-art scope; Ophelia integration pending. Overall GFX-05 expression studies, modular props, scene reuse and applicable acceptance gates require separate reconciliation; runtime binding not approved."
+        "All 576 character-stage-pose combinations qualified and integrated at static-art scope. Overall GFX-05 expression studies, modular props, scene reuse and applicable acceptance gates require separate reconciliation; runtime binding not approved."
       ],
       "deferredRequirementRefs": [],
       "submilestones": [
@@ -1788,7 +1788,7 @@
         {
           "id": "GFX-05.13",
           "title": "Ophelia Opossum — 42 additional standard poses",
-          "status": "qualified-pending-integration",
+          "status": "closed",
           "predecessor": "GFX-05.12",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1806,7 +1806,8 @@
             "qualification/abl-gfx05-13/final-native-qualification.json",
             "qualification/abl-gfx05-13/final-anchor-calibration.json",
             "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
-            "qualification/abl-gfx05-13/independent-readback.json"
+            "qualification/abl-gfx05-13/independent-readback.json",
+            "qualification/abl-gfx05-13/merge-and-closure.json"
           ],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-12/merge-and-closure.json",
@@ -1819,7 +1820,11 @@
             "21 early-stage extractions corrected; 21 other expressive sprites retained; six original canonical neutrals unchanged.",
             "Native resolution, wardrobe variations, seated working, embedded accessories and minor source-edge imperfections retained as static art.",
             "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
-          ]
+          ],
+          "closedAt": "2026-12-31",
+          "pullRequest": 1947,
+          "mergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+          "closureReceipt": "qualification/abl-gfx05-13/merge-and-closure.json"
         },
         {
           "id": "GFX-05.14",
@@ -5737,7 +5742,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–12 and GFX-05.14 closed; GFX-05.13 Ophelia qualified, integration pending. GFX-05 parent acceptance remains separate; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–14 closed; all twelve character static-art packages integrated. Overall GFX-05 parent acceptance remains separate; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

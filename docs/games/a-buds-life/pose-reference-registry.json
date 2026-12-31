@@ -92051,7 +92051,7 @@
     "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
   },
   "opheliaOpossumQualification": {
-    "status": "qualified; integration pending",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
     "calibrationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
@@ -92062,6 +92062,8 @@
       "Native resolution, wardrobe variations, seated working, embedded accessories and minor source-edge imperfections retained as static art.",
       "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
     ],
-    "runtimeEligibility": false
+    "runtimeEligibility": false,
+    "mergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+    "closureReceipt": "qualification/abl-gfx05-13/merge-and-closure.json"
   }
 }

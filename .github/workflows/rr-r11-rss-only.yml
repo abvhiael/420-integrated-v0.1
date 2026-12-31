@@ -1,0 +1,133 @@
+name: RR-R11 isolated RSS qualification
+on:
+  push:
+    branches: [qualification/rr-r11-rss-only]
+    paths: ['.github/workflows/rr-r11-rss-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+      CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            cmd/reefer-news-sync
+            mail
+            notifications
+            search
+            sdk/storage420
+            execution/storage
+            internal/ecosystemshare
+            services/420id
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            docs/reefer-review
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Bind and format exact affected source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rr11"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          files=(cmd/reefer-news-sync/main.go cmd/reefer-review/news_runtime_integration_test.go cmd/reefer-review/runtime.go reefer-review/news_admin.go reefer-review/news_feed.go reefer-review/news_file_lock.go reefer-review/news_model.go reefer-review/news_operations.go reefer-review/news_rr11_test.go reefer-review/news_service.go reefer-review/news_sources.go reefer-review/news_standalone.go reefer-review/news_store.go)
+          gofmt -w "${files[@]}"
+          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "${files[@]}"
+            git commit -m 'RR-R11: normalize affected Go formatting [skip ci]'
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+          fi
+          test -z "$(gofmt -l "${files[@]}")"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr11/source.txt"
+          go version >> "$RUNNER_TEMP/rr11/source.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          git sparse-checkout list >> "$RUNNER_TEMP/rr11/source.txt"
+      - name: Compile both RSS runtimes
+        run: |
+          set -eo pipefail
+          { go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && go build -o "$RUNNER_TEMP/reefer-news-sync" ./cmd/reefer-news-sync && echo 'PASS integrated and standalone executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr11/build.log"
+      - name: Affected RSS storage, source, feed and HTTP race tests
+        run: |
+          set -eo pipefail
+          go test -race -count=1 -v ./reefer-review -run 'Test(.*News|.*RSS|RR7|RR8|RR11|RRR11)' 2>&1 | tee "$RUNNER_TEMP/rr11/news-tests.log"
+          grep -q 'PASS shared disk snapshots' "$RUNNER_TEMP/rr11/news-tests.log"
+          grep -q 'PASS concurrent registry withdrawal' "$RUNNER_TEMP/rr11/news-tests.log"
+      - name: Actual supervised RSS runtime parity and chain outage
+        run: |
+          set -eo pipefail
+          go test -race -count=1 -v ./cmd/reefer-review -run '^(TestRRR11RSSRuntimeParityAndChainOutage|TestRRR02StandaloneAndWorkerHealth|TestRRR02IntegratedStartupAndDurableDraft)$' 2>&1 | tee "$RUNNER_TEMP/rr11/runtime-tests.log"
+          grep -q 'PASS actual integrated and standalone supervisors' "$RUNNER_TEMP/rr11/runtime-tests.log"
+      - name: Reviewed registry and affected static analysis
+        run: |
+          set -eo pipefail
+          python3 - <<'PY' | tee "$RUNNER_TEMP/rr11/registry.log"
+          import json
+          s=json.load(open('config/reefer-review-news-sources.json'))['sources']
+          assert {x['id'] for x in s if x['enabled']}=={'marijuana-moment','stratcann','mjbizdaily'}
+          assert {x['id'] for x in s if not x['enabled']}=={'green-market-report'}
+          assert {x['id'] for x in s if x['allow_excerpt']}=={'marijuana-moment'}
+          assert all(not x['allow_image'] and x['attribution'] and x['feed_url'].startswith('https://') and x['home_url'].startswith('https://') for x in s)
+          print('PASS reviewed source registry and unchanged content permissions')
+          PY
+          { go vet ./reefer-review ./cmd/reefer-review ./cmd/reefer-news-sync && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr11/vet.log"
+      - name: Bounded publisher feed availability observation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export REEFER_REVIEW_NEWS_DB="$RUNNER_TEMP/rr11-probe/news.json"
+          export REEFER_REVIEW_FEED_CHECKPOINT="$RUNNER_TEMP/rr11-probe/checkpoint.json"
+          export REEFER_REVIEW_NEWS_SOURCES="$PWD/config/reefer-review-news-sources.json"
+          export REEFER_REVIEW_EMBEDDED_POLLING=false
+          export REEFER_REVIEW_FEED_MODE=once
+          set +e
+          timeout 90 "$RUNNER_TEMP/reefer-news-sync" > "$RUNNER_TEMP/rr11/publisher-probe.log" 2>&1
+          result=$?
+          set -e
+          printf 'PUBLISHER_PROBE_EXIT=%s\n' "$result" >> "$RUNNER_TEMP/rr11/publisher-probe.log"
+          cat "$RUNNER_TEMP/rr11/publisher-probe.log"
+          REEFER_REVIEW_FEED_MODE=health "$RUNNER_TEMP/reefer-news-sync" > "$RUNNER_TEMP/rr11/publisher-health.json"
+          echo 'Remote publisher availability is observational; local qualification is independent of external availability.'
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr11"
+          cd "$RUNNER_TEMP/rr11"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r11-qualification
+          path: ${{ runner.temp }}/rr11
+          if-no-files-found: error

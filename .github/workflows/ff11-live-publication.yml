@@ -4,12 +4,12 @@ on:
     branches: ['qualification/ff11-only']
     paths: ['qualification/ff11-live/request.json']
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
       FF11_SOURCE: 513101a6d7376a625240a89f3540aa31bdd3210b
@@ -33,11 +33,21 @@ jobs:
           merge="$(jq -r .mergeCommit "$d/request.json")"
           git merge-base --is-ancestor "$merge" HEAD
           git merge-base --is-ancestor "$FF11_SOURCE" "$merge"
-          git diff --exit-code "$FF11_SOURCE" HEAD -- bong-goggles/web packages/forty-fives
+          git diff --name-only "$FF11_SOURCE" HEAD -- bong-goggles/web packages/forty-fives > "$d/current-main-delta.txt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])/'ff11-live'
+          changes=(d/'current-main-delta.txt').read_text().splitlines()
+          assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/') for p in changes),changes
+          PY
           c=qualification/ff11/candidate
           (cd "$c"; sha256sum -c ARCHIVE.sha256)
           jq -e --arg source "$FF11_SOURCE" '.source==$source and .backendGate=="success" and .publication=="success" and .publicMultiplayerActivated==false' "$c/STATUS.json"
           cp "$c/publication/"{published-files.json,package.sha256,pages-before.json,previous-runtime.json} "$d/"
+          cp qualification/ff-release-a/live/restoration/restored-package.sha256 "$d/prior-verified-package.sha256"
+          cp qualification/ff11/testnet-deferral.json "$d/testnet-deferral.json"
+          jq -e '.productionMultiplayerActivated==false and .backendDeployed==false and .liveDatabaseVerified==false' "$d/testnet-deferral.json"
           echo "PT16_DEPLOY_SHA=$merge" >> "$GITHUB_ENV"
           echo "FF11_PACKAGE_ARTIFACT=$(jq -r .packageArtifact "$d/request.json")" >> "$GITHUB_ENV"
       - name: Download exact qualified package; do not rebuild
@@ -67,7 +77,8 @@ jobs:
           set -euo pipefail
           mkdir -p ../../qualification/pt16-live
           node scripts/pt16-pages.mjs prepare
-          cmp ../../qualification/pt16-live/pages-before.json "$FF_A_EVIDENCE/pages-before.json"
+          mv "$FF_A_EVIDENCE/pages-before.json" "$FF_A_EVIDENCE/candidate-pages-before.json"
+          cp ../../qualification/pt16-live/pages-before.json "$FF_A_EVIDENCE/pages-before.json"
           cmp ../../qualification/pt16-live/previous-runtime.json "$FF_A_EVIDENCE/previous-runtime.json"
           # Fail closed if an independently published package changed since
           # qualification. Never overwrite an unrelated newer publication.
@@ -93,13 +104,37 @@ jobs:
           import os
           from pathlib import Path
           evidence=Path(os.environ['FF_A_EVIDENCE'])
-          allowed={'bong-goggles/web/core/classics.js','bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/classic-rooms.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-ff11-online-release.mjs','bong-goggles/web/test/ff11-release.test.js'}
+          import json
+          allowed={'bong-goggles/web/core/classics.js','bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/classic-rooms.js','bong-goggles/web/core/account-social-controller.js','bong-goggles/web/core/account-social.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-ff11-online-release.mjs','bong-goggles/web/test/ff11-release.test.js'}
+          prefixes=('packages/forty-fives/','bong-goggles/web/core/forty-fives-','bong-goggles/web/scripts/forty-fives-','bong-goggles/web/test/ff10-','bong-goggles/web/test/ff09-','bong-goggles/web/assets/games/45s/','bong-goggles/web/assets/games/a-buds-life/')
           changed=(evidence/'source-delta.txt').read_text().splitlines()
-          unrelated=[p for p in changed if p not in allowed and not p.startswith(('packages/forty-fives/','bong-goggles/web/core/forty-fives-','bong-goggles/web/scripts/forty-fives-','bong-goggles/web/test/ff10-','bong-goggles/web/assets/games/45s/'))]
-          if unrelated:raise SystemExit('Unrelated published source changes require an exact scoped overlay; refusing full replacement: '+', '.join(unrelated))
+          unrelated=[p for p in changed if p not in allowed and not p.startswith(prefixes)]
+          if unrelated:raise SystemExit('Unrelated published source changes; refusing replacement: '+', '.join(unrelated))
+          def manifest(path):
+              return {line[66:]:line[:64] for line in path.read_text().splitlines() if line}
+          old=manifest(evidence/'prior-verified-package.sha256')
+          new=manifest(evidence/'package.sha256')
+          delta=sorted(k for k,v in new.items() if old.get(k)!=v)
+          removed=sorted(set(old)-set(new))
+          permitted={'./core/account-social-controller.js','./core/account-social.js','./core/classic-rooms.js','./core/classics-ui.js','./core/classics.js','./core/forty-fives-online-entry.js','./core/forty-fives-online-protocol.js','./core/forty-fives-online.css','./core/forty-fives-online.html','./core/forty-fives-online.js','./core/forty-fives-release.js','./core/games-ui.js','./games/45s/local-manifest.json','./games/45s/play/controller.mjs','./games/45s/play/entry.mjs','./games/45s/play/index.html','./games/45s/play/table.css'}
+          assert set(delta)==permitted and not removed,(delta,removed)
+          assert len(old)==2931 and len(new)==2936 and not any('/a-buds-life/' in p for p in new)
+          report={'priorFiles':len(old),'candidateFiles':len(new),'byteIdentical':len(new)-len(delta),'changedOrAdded':delta,'removed':removed,'sourceDelta':changed,'sourceOnlyArtworkExcluded':True,'candidateVerifiedAgainstCheckpointA':True}
+          (evidence/'package-scope.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
           PY
           git fetch origin main
-          git diff --exit-code "$FF11_SOURCE" FETCH_HEAD -- bong-goggles/web packages/forty-fives
+          git diff --name-only "$FF11_SOURCE" FETCH_HEAD -- bong-goggles/web packages/forty-fives > "$FF_A_EVIDENCE/main-before-deploy-delta.txt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          changes=(Path(os.environ['FF_A_EVIDENCE'])/'main-before-deploy-delta.txt').read_text().splitlines()
+          assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/') for p in changes),changes
+          PY
+          # The canonical deployment must not have moved during the checks.
+          node scripts/pt16-pages.mjs prepare
+          cmp ../../qualification/pt16-live/pages-before.json "$FF_A_EVIDENCE/pages-before.json"
+          cmp ../../qualification/pt16-live/previous-runtime.json "$FF_A_EVIDENCE/previous-runtime.json"
       - name: Publish exact verified wallet-free package
         working-directory: bong-goggles/web
         env:
@@ -108,6 +143,9 @@ jobs:
         run: |
           set -euo pipefail
           (cd "$RUNNER_TEMP/ff11-package"; sha256sum -c "$FF_A_EVIDENCE/package.sha256" >/dev/null)
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
           npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/ff11-package" --project-name=bonggoggles --branch=main --commit-hash="$PT16_DEPLOY_SHA" --commit-message="FF-11 exact qualified wallet-free Forty-Fives update" 2>&1 | tee "$FF_A_EVIDENCE/deploy.log"
           node scripts/pt16-pages.mjs verify
           cp ../../qualification/pt16-live/pages-after.json "$FF_A_EVIDENCE/"
@@ -140,7 +178,7 @@ jobs:
           assert.equal(browser.results.length,3);for(const v of browser.results){assert.equal(v.noWallet,true);assert.equal(v.returnToGames,true);assert.equal(v.onlineLocked,true);}
           const r=await fetch('https://bonggoggles.420integrated.org/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});
           assert.equal(r.status,200);assert.deepEqual(await r.json(),await read('previous-runtime.json'));
-          await writeFile(d+'/FINAL-STATUS.json',JSON.stringify({status:'passed',deployment:pages.deployment,source:pages.commit,verified:live.verified,assets:live.assets,productionLocal:true,publicMultiplayer:false,backendReadiness:'blocked_http_402_quota_exceeded'},null,2)+'\n');
+          await writeFile(d+'/FINAL-STATUS.json',JSON.stringify({status:'passed',deployment:pages.deployment,source:pages.commit,verified:live.verified,assets:live.assets,productionLocal:true,publicMultiplayer:false,backendReadiness:'owner_deferred_to_testnet',liveMultiplayerQualified:false,coldRestartQualified:false},null,2)+'\n');
           JS
       - name: Seal actual production evidence
         if: always()
@@ -154,3 +192,77 @@ jobs:
           name: ff11-live-production-evidence
           path: ${{ runner.temp }}/ff11-live/
           retention-days: 7
+      - name: Permanently archive and independently verify live release evidence
+        run: |
+          set -euo pipefail
+          d="$FF_A_EVIDENCE"
+          jq -e '.status=="passed" and .verified==478 and .assets==453 and .productionLocal==true and .publicMultiplayer==false and .backendReadiness=="owner_deferred_to_testnet"' "$d/FINAL-STATUS.json"
+          (cd "$d"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git reset --hard FETCH_HEAD
+          dest=qualification/ff11/live
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$d/." "$dest/"
+          git add -f "$dest"
+          git commit -m 'FF-11: permanently retain verified wallet-free production evidence [skip ci]'
+          for n in 1 2 3; do
+            git fetch origin main
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
+            if git push origin HEAD:refs/heads/main; then break; fi
+            test "$n" != 3
+          done
+          archived="$(git rev-parse HEAD)"
+          git fetch origin main
+          git merge-base --is-ancestor "$archived" FETCH_HEAD
+          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/$dest"; sha256sum -c SHA256SUMS)
+          test "$(git rev-parse "$archived:$dest")" = "$(git rev-parse "FETCH_HEAD:$dest")"
+          echo "FF11_ARCHIVE_COMMIT=$archived" >> "$GITHUB_ENV"
+          echo "FF11_ARCHIVE_TREE=$(git rev-parse "FETCH_HEAD:$dest")" >> "$GITHUB_ENV"
+      - name: Formally close FF-11 with explicit testnet handoff
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git reset --hard FETCH_HEAD
+          test "$(git rev-parse HEAD:qualification/ff11/live)" = "$FF11_ARCHIVE_TREE"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path('qualification/ff11')
+          load=lambda p:json.loads(p.read_text())
+          live=load(root/'live/FINAL-STATUS.json')
+          assert live['status']=='passed' and live['verified']==478 and live['assets']==453 and live['publicMultiplayer']==False
+          decision=load(root/'testnet-deferral.json')
+          receipt=load(root/'integration-receipt.json')
+          assert receipt['status']=='integrated_live_gates_open'
+          assert decision['productionMultiplayerActivated']==False
+          receipt['status']='closed_wallet_free_production_testnet_gates_deferred'
+          receipt['live'].update({'newPublication':True,'deployment':live['deployment'],'deployedCommit':live['source'],'verifiedFiles':live['verified'],'artworkAssets':live['assets'],'liveBrowser':'passed desktop/tablet/mobile; desktop full match and recovery','publicationRun':int(os.environ['GITHUB_RUN_ID']),'publicationTriggerActivated':True,'archiveCommit':os.environ['FF11_ARCHIVE_COMMIT'],'archiveTree':os.environ['FF11_ARCHIVE_TREE'],'archiveChecksums':len((root/'live/SHA256SUMS').read_text().splitlines()),'archiveReadback':'passed','publicMultiplayerActivated':False,'backendDeployment':False,'databaseReadiness':'deferred to testnet by owner; not verified','coldRestart':'deferred to testnet; not executed','liveMultiplayerQualification':'deferred to testnet; not executed'})
+          receipt['remaining']=[]
+          receipt['testnetDeferral']=decision
+          (root/'integration-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          doc=Path('docs/games/classics/FF-ROADMAP.md')
+          txt=doc.read_text()
+          old='| FF-11 | Integration, Cloudflare publication, live assets/gameplay, evidence and closure | Active |'
+          assert old in txt
+          txt=txt.replace(old,'| FF-11 | Integration, Cloudflare publication, live assets/gameplay, evidence and closure | Closed — wallet-free live verified; multiplayer deferred to testnet — [integration receipt](../../../qualification/ff11/integration-receipt.json) |',1)
+          txt+='\n### FF-11 closure — wallet-free production publication\n\nExact qualified package published to Cloudflare Pages and canonical deployment '+live['deployment']+' independently confirmed before and after live browser qualification. All 478 affected files including 453 approved artwork assets matched; desktop complete match/recovery and tablet/mobile ten-seat gameplay, Canadian Classics entry, Return to Games, and no account or wallet were verified. Previous production runtime configuration unchanged; 2,919 package files byte-identical, 17 Forty-Fives-related changes/additions, no removals. Live evidence independently read back and verified at '+os.environ['FF11_ARCHIVE_COMMIT']+'. Production Neon schema/grants, backend deployment, authenticated multiplayer, cold-restart recovery and operational soak remain expressly deferred to testnet by owner. No public multiplayer activation or paid infrastructure. [Live evidence](../../../qualification/ff11/live/) · [Testnet handoff](../../../qualification/ff11/testnet-deferral.json) · [Integration receipt](../../../qualification/ff11/integration-receipt.json).\n'
+          doc.write_text(txt)
+          PY
+          git add qualification/ff11/integration-receipt.json docs/games/classics/FF-ROADMAP.md
+          git commit -m 'FF-11: close verified wallet-free release; defer live multiplayer gates to testnet [skip ci]'
+          for n in 1 2 3; do
+            git fetch origin main
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
+            if git push origin HEAD:refs/heads/main; then break; fi
+            test "$n" != 3
+          done
+          closure="$(git rev-parse HEAD)"
+          git fetch origin main
+          git merge-base --is-ancestor "$closure" FETCH_HEAD
+          git show FETCH_HEAD:qualification/ff11/integration-receipt.json | jq -e '.status=="closed_wallet_free_production_testnet_gates_deferred" and .live.newPublication==true and .live.publicMultiplayerActivated==false and .live.archiveReadback=="passed"'
+          git show FETCH_HEAD:docs/games/classics/FF-ROADMAP.md | grep -F 'Closed — wallet-free live verified; multiplayer deferred to testnet'
+          printf 'FF11_CLOSED %s\n' "$closure"

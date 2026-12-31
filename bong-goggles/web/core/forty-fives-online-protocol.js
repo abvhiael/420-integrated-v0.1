@@ -53,3 +53,5 @@ export function ffAcceptHistory(x){
 export function ffAcceptRematch(r,n){
  return !!r&&integer(r.eligible,1,n)&&integer(r.yes,0,r.eligible)&&typeof r.voted==='boolean'&&typeof r.vote==='boolean'&&(!r.roomId||FF_ID.test(r.roomId)&&r.yes===r.eligible);
 }
+
+export function ffAcceptAppearance(a){return objects(a,['avatar','frame'])&&integer(a.avatar,0,19)&&integer(a.frame,0,9)}

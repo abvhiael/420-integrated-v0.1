@@ -140,3 +140,30 @@ body.in-game #game{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6
  .stage:has(#rob:not([hidden])) #rob p{font-size:.73rem}
 }
 @media(max-width:1049px),(max-height:649px){.score-frame{position:sticky;top:0;z-index:4}}
+
+/* FF-UX01 final: one right rail, never a centered or three-column tabletop. */
+body.in-game #app,body.in-game #game{width:100%;max-width:none;margin:0;min-width:0}
+body.in-game .game-layout{width:100%;min-width:0;align-items:stretch}
+body.in-game .stage{width:100%;max-width:none;margin:0}
+body.in-game .table-grid{width:100%;max-width:none}
+body.in-game #right-rail{min-width:0;max-width:none;width:100%;grid-column:1;grid-row:2}
+@media(min-width:1050px) and (min-height:650px){
+ body.in-game #app{padding:5px 7px}
+ body.in-game .game-layout{grid-template-columns:minmax(0,1fr) clamp(260px,18vw,350px);grid-template-rows:minmax(0,1fr);gap:7px}
+ body.in-game .stage{grid-column:1;grid-row:1;height:100%;min-height:0}
+ body.in-game #right-rail{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;overflow:auto;overscroll-behavior:contain;gap:5px;padding-right:2px}
+ body.in-game #right-rail>.info-frame{flex:none}
+ body.in-game .wallpaper{background-size:cover}
+ body.in-game .felt{mask-size:cover}
+ body.in-game #chat-log{height:clamp(105px,20dvh,240px)}
+ body.in-game .info-frame{padding:6px 8px}
+ body.in-game .chat-note{margin:5px 0}
+ body.in-game #game-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 5px;font-size:.8rem}
+ body.in-game #rank-content .ranking{margin:3px 0 5px}
+ body.in-game .card{flex-basis:clamp(76px,14dvh,150px)}
+}
+@media(max-width:1049px),(max-height:649px){
+ body.in-game .game-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ body.in-game .stage{grid-column:1;grid-row:1}
+ body.in-game #right-rail{grid-column:1;grid-row:2;display:grid;gap:6px}
+}

@@ -1,0 +1,25 @@
+name: FF-A cancel unrelated duplicate web verification
+on:
+  push:
+    branches: ['qualification/ff-a-ci-cancel-only']
+    paths: ['qualification/ff-a-ci-cancel/request.json']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-exact-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only duplicate web workflow
+        run: |
+          set -euo pipefail
+          r=52869181312
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r" > /tmp/run.json
+          jq -e '.name=="Bong Goggles Web Verification" and .head_sha=="2c339891791f989fe83387a1dfb75ab75b71850d" and .head_branch=="qualification/ff-release-a-only"' /tmp/run.json >/dev/null
+          if [ "$(jq -r .status /tmp/run.json)" != completed ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$r/cancel"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r" --jq '{id,name,status,conclusion}'

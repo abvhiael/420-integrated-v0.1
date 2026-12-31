@@ -49,7 +49,7 @@ type runtimeConfig struct {
 	poll                                                   bool
 	interval                                               time.Duration
 	integrated                                             integratedConfig
- hostingProfile,stateRoot,edgeToken string
+	hostingProfile, stateRoot, edgeToken                   string
 }
 
 func envDefault(key, fallback string) string {
@@ -71,11 +71,17 @@ func loadRuntimeConfig() (runtimeConfig, error) {
 		interval:    30 * time.Second,
 	}
 	mode := c.mode
- c.hostingProfile=envDefault("REEFER_REVIEW_HOSTING_PROFILE","")
- c.stateRoot=strings.TrimSpace(os.Getenv("REEFER_REVIEW_STATE_ROOT"))
- c.edgeToken=os.Getenv("REEFER_REVIEW_EDGE_TOKEN")
- if strings.EqualFold(os.Getenv("RENDER"),"true")&&mode=="integrated"&&c.hostingProfile!="render-integrated"{return c,errors.New("Render integrated runtime requires render-integrated hosting profile")}
- if c.hostingProfile!="" || strings.EqualFold(os.Getenv("RENDER"),"true") { if err:=c.configureHostedListen();err!=nil{return c,err} }
+	c.hostingProfile = envDefault("REEFER_REVIEW_HOSTING_PROFILE", "")
+	c.stateRoot = strings.TrimSpace(os.Getenv("REEFER_REVIEW_STATE_ROOT"))
+	c.edgeToken = os.Getenv("REEFER_REVIEW_EDGE_TOKEN")
+	if strings.EqualFold(os.Getenv("RENDER"), "true") && mode == "integrated" && c.hostingProfile != "render-integrated" {
+		return c, errors.New("Render integrated runtime requires render-integrated hosting profile")
+	}
+	if c.hostingProfile != "" || strings.EqualFold(os.Getenv("RENDER"), "true") {
+		if err := c.configureHostedListen(); err != nil {
+			return c, err
+		}
+	}
 	if mode != "development" && mode != "news-only" && mode != "integrated" {
 		return c, errors.New("unsupported deployment mode; testnet/staging/production remain blocked until canonical network binding")
 	}
@@ -108,7 +114,9 @@ func loadRuntimeConfig() (runtimeConfig, error) {
 			return c, err
 		}
 	}
-	if err:=c.validateHosting();err!=nil{return c,err}
+	if err := c.validateHosting(); err != nil {
+		return c, err
+	}
 	return c, nil
 }
 

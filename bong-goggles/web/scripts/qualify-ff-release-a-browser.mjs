@@ -17,7 +17,7 @@ if(!origin){
   if(!p.startsWith(out+sep)&&p!==out){res.writeHead(403);res.end();return;}
   if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end();return;}
   try{if((await stat(p)).isDirectory())p=resolve(p,'index.html');}catch{}
-  let data;try{data=await readFile(p);}catch(e){if(extname(p))throw e;p=resolve(out,'index.html');data=await readFile(p);}
+  let data;try{data=await readFile(p);}catch(e){if(extname(u.pathname))throw e;p=resolve(out,'index.html');data=await readFile(p);}
   if(!res.destroyed){res.writeHead(200,{...security,'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(data);}
  }catch{if(!res.destroyed){if(!res.headersSent)res.writeHead(404);res.end();}}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;
@@ -29,12 +29,13 @@ async function checkSize(page){assert.ok(await page.evaluate(()=>document.docume
 try{
  for(const [name,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]){
   const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage(),errors=[],failures=[],external=[],violations=[];
-  await page.goto(origin+'/games',{waitUntil:'domcontentloaded'});
+  page.on('pageerror',e=>console.error('catalogue browser:',String(e)));page.on('response',r=>{if(r.status()>=400)console.error('browser HTTP:',r.status(),r.url())});
+  assert.equal((await page.goto(origin+'/games',{waitUntil:'domcontentloaded'})).status(),200);
   const link=page.locator('#canadian-classics a[href="/games/45s/play/"]');
-  await link.waitFor({timeout:30000});assert.match(await link.textContent(),/Forty-Fives/);
+  try{await link.waitFor({timeout:15000});}catch(e){console.error('catalogue diagnostic:',await page.locator('body').innerText());await page.screenshot({path:resolve(evidence,name+'-catalogue-failure.png')});throw e;}assert.match(await link.textContent(),/Forty-Fives/);
   const tile=link.locator('xpath=ancestor::article');assert.match(await tile.textContent(),/Local play · no wallet/);assert.equal(await tile.locator('a[href*="online"],a[href*="/rooms"]').count(),0);
   assert.equal(await tile.locator('img[src="/assets/games/45s/logo.png"]').count(),1);
-  await page.goto(origin+'/games/45s',{waitUntil:'domcontentloaded'});await page.locator('a[href="/games/45s/play/"]').waitFor();assert.match(await page.locator('body').textContent(),/Online multiplayer is not yet available/);
+  assert.equal((await page.goto(origin+'/games/45s',{waitUntil:'domcontentloaded'})).status(),200);await page.locator('a[href="/games/45s/play/"]').waitFor();assert.match(await page.locator('body').textContent(),/Online multiplayer is not yet available/);
   await page.goto(origin+'/games/45s/online/',{waitUntil:'domcontentloaded'});assert.match(await page.locator('main').textContent(),/Online multiplayer is not yet available/);assert.equal(await page.locator('form').count(),0);
   await page.addInitScript(()=>{globalThis.__ffCSP=[];document.addEventListener('securitypolicyviolation',e=>globalThis.__ffCSP.push(e.violatedDirective+':'+e.blockedURI));const original=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return original(a);};});
   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)failures.push(r.url())});page.on('request',r=>{if(!r.url().startsWith(origin+'/'))external.push(r.url());});

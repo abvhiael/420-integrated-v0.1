@@ -1,0 +1,845 @@
+﻿2026-12-31T05:07:41.6658645Z Current runner version: '2.338.2'
+2026-12-31T05:07:41.6680182Z ##[group]Runner Image Provisioner
+2026-12-31T05:07:41.6680840Z Hosted Compute Agent
+2026-12-31T05:07:41.6681297Z Version: 20261207.648
+2026-12-31T05:07:41.6681688Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T05:07:41.6682198Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T05:07:41.6682637Z Worker ID: {0e03d845-c9bb-4302-b978-997f180760b8}
+2026-12-31T05:07:41.6683076Z Region: northcentralus
+2026-12-31T05:07:41.6683473Z Cloud: Azure
+2026-12-31T05:07:41.6683815Z ##[endgroup]
+2026-12-31T05:07:41.6685234Z ##[group]Operating System
+2026-12-31T05:07:41.6685691Z Ubuntu
+2026-12-31T05:07:41.6686019Z 26.04.1
+2026-12-31T05:07:41.6686383Z LTS
+2026-12-31T05:07:41.6686706Z ##[endgroup]
+2026-12-31T05:07:41.6687075Z ##[group]Runner Image
+2026-12-31T05:07:41.6687504Z Image: ubuntu-26.04
+2026-12-31T05:07:41.6688004Z Version: 20261214.36.1
+2026-12-31T05:07:41.6688900Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T05:07:41.6689807Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T05:07:41.6690422Z ##[endgroup]
+2026-12-31T05:07:41.6691134Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T05:07:41.6692740Z Contents: write
+2026-12-31T05:07:41.6693139Z Metadata: read
+2026-12-31T05:07:41.6693527Z ##[endgroup]
+2026-12-31T05:07:41.6695194Z Secret source: Actions
+2026-12-31T05:07:41.6695789Z Cache mode: write
+2026-12-31T05:07:41.6696428Z Prepare workflow directory
+2026-12-31T05:07:41.7019031Z Prepare all required actions
+2026-12-31T05:07:41.7077448Z Getting action download info
+2026-12-31T05:07:42.0554724Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T05:07:42.1743994Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-31T05:07:42.5866736Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-31T05:07:42.9327591Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T05:07:43.1288152Z Complete job name: qualify
+2026-12-31T05:07:43.2027028Z ##[group]Run actions/checkout@v4
+2026-12-31T05:07:43.2028030Z with:
+2026-12-31T05:07:43.2028629Z   ref: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:43.2029395Z   fetch-depth: 1
+2026-12-31T05:07:43.2031020Z   sparse-checkout: reefer-review
+cmd/reefer-review
+cmd/reefer-news-sync
+sdk/storage420
+execution/storage
+mail
+search
+config
+scripts
+docs/reefer-review
+docs/audit
+contracts/src
+
+2026-12-31T05:07:43.2032803Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T05:07:43.2038078Z   token: ***
+2026-12-31T05:07:43.2038660Z   ssh-strict: true
+2026-12-31T05:07:43.2039252Z   ssh-user: git
+2026-12-31T05:07:43.2039845Z   persist-credentials: true
+2026-12-31T05:07:43.2040494Z   clean: true
+2026-12-31T05:07:43.2041105Z   sparse-checkout-cone-mode: true
+2026-12-31T05:07:43.2041829Z   fetch-tags: false
+2026-12-31T05:07:43.2042421Z   show-progress: true
+2026-12-31T05:07:43.2043018Z   lfs: false
+2026-12-31T05:07:43.2043565Z   submodules: false
+2026-12-31T05:07:43.2044223Z   set-safe-directory: true
+2026-12-31T05:07:43.2044904Z   allow-unsafe-pr-checkout: false
+2026-12-31T05:07:43.2045680Z env:
+2026-12-31T05:07:43.2046312Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:43.2047297Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:07:43.2048251Z ##[endgroup]
+2026-12-31T05:07:43.2883468Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T05:07:43.2886726Z ##[group]Getting Git version info
+2026-12-31T05:07:43.2888523Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T05:07:43.2890756Z [command]/usr/bin/git version
+2026-12-31T05:07:43.2891704Z git version 2.56.1
+2026-12-31T05:07:43.2894626Z ##[endgroup]
+2026-12-31T05:07:43.2903319Z Temporarily overriding HOME='/home/runner/work/_temp/4357de77-7f2a-44dc-8ec0-c57af5126cb9' before making global git config changes
+2026-12-31T05:07:43.2906483Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:07:43.2909178Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T05:07:43.3173953Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T05:07:43.3178354Z ##[group]Initializing the repository
+2026-12-31T05:07:43.3182863Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T05:07:43.3369071Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T05:07:43.3370587Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T05:07:43.3372196Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T05:07:43.3373647Z hint: call:
+2026-12-31T05:07:43.3374504Z hint:
+2026-12-31T05:07:43.3375500Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T05:07:43.3376653Z hint:
+2026-12-31T05:07:43.3377855Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T05:07:43.3379581Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T05:07:43.3380997Z hint:
+2026-12-31T05:07:43.3381777Z hint: 	git branch -m <name>
+2026-12-31T05:07:43.3382690Z hint:
+2026-12-31T05:07:43.3383782Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T05:07:43.3385812Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T05:07:43.3393684Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T05:07:43.3460387Z ##[endgroup]
+2026-12-31T05:07:43.3461870Z ##[group]Disabling automatic garbage collection
+2026-12-31T05:07:43.3463274Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T05:07:43.3506292Z ##[endgroup]
+2026-12-31T05:07:43.3507236Z ##[group]Setting up auth
+2026-12-31T05:07:43.3511792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:07:43.3548457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:07:43.3906522Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:07:43.3938891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:07:43.4187247Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:07:43.4222139Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:07:43.4469526Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T05:07:43.4510158Z ##[endgroup]
+2026-12-31T05:07:43.4511763Z ##[group]Fetching the repository
+2026-12-31T05:07:43.4519106Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:43.8587402Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T05:07:43.8588805Z  * branch            883e064af9328a6d52451b24e69a4487a63b870b -> FETCH_HEAD
+2026-12-31T05:07:43.8591643Z ##[endgroup]
+2026-12-31T05:07:43.8592562Z ##[group]Determining the checkout info
+2026-12-31T05:07:43.8593893Z ##[endgroup]
+2026-12-31T05:07:43.8594793Z ##[group]Setting up sparse checkout
+2026-12-31T05:07:43.8600082Z [command]/usr/bin/git sparse-checkout set reefer-review cmd/reefer-review cmd/reefer-news-sync sdk/storage420 execution/storage mail search config scripts docs/reefer-review docs/audit contracts/src
+2026-12-31T05:07:43.8650516Z ##[endgroup]
+2026-12-31T05:07:43.8651926Z ##[group]Checking out the ref
+2026-12-31T05:07:43.8653958Z [command]/usr/bin/git checkout --progress --force 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:56.2031517Z Updating files:   0% (1/4870)
+2026-12-31T05:07:56.2055507Z Updating files:   1% (49/4870)
+2026-12-31T05:07:56.2076894Z Updating files:   2% (98/4870)
+2026-12-31T05:07:56.2096150Z Updating files:   3% (147/4870)
+2026-12-31T05:07:56.2119675Z Updating files:   4% (195/4870)
+2026-12-31T05:07:56.2145017Z Updating files:   5% (244/4870)
+2026-12-31T05:07:56.2169733Z Updating files:   6% (293/4870)
+2026-12-31T05:07:56.2189773Z Updating files:   7% (341/4870)
+2026-12-31T05:07:56.2211579Z Updating files:   8% (390/4870)
+2026-12-31T05:07:56.2233217Z Updating files:   9% (439/4870)
+2026-12-31T05:07:56.2257320Z Updating files:  10% (487/4870)
+2026-12-31T05:07:56.2281002Z Updating files:  11% (536/4870)
+2026-12-31T05:07:56.2305039Z Updating files:  12% (585/4870)
+2026-12-31T05:07:56.2323472Z Updating files:  13% (634/4870)
+2026-12-31T05:07:56.2435414Z Updating files:  14% (682/4870)
+2026-12-31T05:07:56.2436697Z Updating files:  15% (731/4870)
+2026-12-31T05:07:56.2437355Z Updating files:  16% (780/4870)
+2026-12-31T05:07:56.2437909Z Updating files:  17% (828/4870)
+2026-12-31T05:07:56.2438320Z Updating files:  18% (877/4870)
+2026-12-31T05:07:56.2448845Z Updating files:  19% (926/4870)
+2026-12-31T05:07:56.2466180Z Updating files:  20% (974/4870)
+2026-12-31T05:07:56.2485482Z Updating files:  21% (1023/4870)
+2026-12-31T05:07:56.2506182Z Updating files:  22% (1072/4870)
+2026-12-31T05:07:56.2532546Z Updating files:  23% (1121/4870)
+2026-12-31T05:07:56.2559884Z Updating files:  24% (1169/4870)
+2026-12-31T05:07:56.2584387Z Updating files:  25% (1218/4870)
+2026-12-31T05:07:56.2612530Z Updating files:  26% (1267/4870)
+2026-12-31T05:07:56.2645253Z Updating files:  27% (1315/4870)
+2026-12-31T05:07:56.2676453Z Updating files:  28% (1364/4870)
+2026-12-31T05:07:56.2711160Z Updating files:  29% (1413/4870)
+2026-12-31T05:07:56.2737178Z Updating files:  30% (1461/4870)
+2026-12-31T05:07:56.2765108Z Updating files:  31% (1510/4870)
+2026-12-31T05:07:56.2795800Z Updating files:  32% (1559/4870)
+2026-12-31T05:07:56.2853343Z Updating files:  33% (1608/4870)
+2026-12-31T05:07:56.6355799Z Updating files:  34% (1656/4870)
+2026-12-31T05:07:56.6606398Z Updating files:  35% (1705/4870)
+2026-12-31T05:07:56.6694260Z Updating files:  36% (1754/4870)
+2026-12-31T05:07:56.6712932Z Updating files:  37% (1802/4870)
+2026-12-31T05:07:56.6761006Z Updating files:  38% (1851/4870)
+2026-12-31T05:07:56.6824806Z Updating files:  39% (1900/4870)
+2026-12-31T05:07:56.9129969Z Updating files:  40% (1948/4870)
+2026-12-31T05:07:57.0300352Z Updating files:  40% (1961/4870)
+2026-12-31T05:07:57.0401355Z Updating files:  41% (1997/4870)
+2026-12-31T05:07:57.0434010Z Updating files:  42% (2046/4870)
+2026-12-31T05:07:57.0467365Z Updating files:  43% (2095/4870)
+2026-12-31T05:07:57.0498183Z Updating files:  44% (2143/4870)
+2026-12-31T05:07:57.0524423Z Updating files:  45% (2192/4870)
+2026-12-31T05:07:57.0547421Z Updating files:  46% (2241/4870)
+2026-12-31T05:07:57.0574088Z Updating files:  47% (2289/4870)
+2026-12-31T05:07:57.0602495Z Updating files:  48% (2338/4870)
+2026-12-31T05:07:57.0620509Z Updating files:  49% (2387/4870)
+2026-12-31T05:07:57.0634674Z Updating files:  50% (2435/4870)
+2026-12-31T05:07:57.0674836Z Updating files:  51% (2484/4870)
+2026-12-31T05:07:57.0687895Z Updating files:  52% (2533/4870)
+2026-12-31T05:07:57.0702844Z Updating files:  53% (2582/4870)
+2026-12-31T05:07:57.0773792Z Updating files:  54% (2630/4870)
+2026-12-31T05:07:57.0808553Z Updating files:  55% (2679/4870)
+2026-12-31T05:07:57.0822464Z Updating files:  56% (2728/4870)
+2026-12-31T05:07:57.0839596Z Updating files:  57% (2776/4870)
+2026-12-31T05:07:57.1327201Z Updating files:  58% (2825/4870)
+2026-12-31T05:07:57.1358654Z Updating files:  59% (2874/4870)
+2026-12-31T05:07:57.1380348Z Updating files:  60% (2922/4870)
+2026-12-31T05:07:57.1417389Z Updating files:  61% (2971/4870)
+2026-12-31T05:07:57.1431890Z Updating files:  62% (3020/4870)
+2026-12-31T05:07:57.1458609Z Updating files:  63% (3069/4870)
+2026-12-31T05:07:57.1468924Z Updating files:  64% (3117/4870)
+2026-12-31T05:07:57.1483276Z Updating files:  65% (3166/4870)
+2026-12-31T05:07:57.1497967Z Updating files:  66% (3215/4870)
+2026-12-31T05:07:57.1515058Z Updating files:  67% (3263/4870)
+2026-12-31T05:07:57.1536028Z Updating files:  68% (3312/4870)
+2026-12-31T05:07:57.1554986Z Updating files:  69% (3361/4870)
+2026-12-31T05:07:57.1574572Z Updating files:  70% (3409/4870)
+2026-12-31T05:07:57.1599195Z Updating files:  71% (3458/4870)
+2026-12-31T05:07:57.1630152Z Updating files:  72% (3507/4870)
+2026-12-31T05:07:57.1649553Z Updating files:  73% (3556/4870)
+2026-12-31T05:07:57.1669694Z Updating files:  74% (3604/4870)
+2026-12-31T05:07:57.1711549Z Updating files:  75% (3653/4870)
+2026-12-31T05:07:57.1744731Z Updating files:  76% (3702/4870)
+2026-12-31T05:07:57.1764844Z Updating files:  77% (3750/4870)
+2026-12-31T05:07:57.1800206Z Updating files:  78% (3799/4870)
+2026-12-31T05:07:57.1819991Z Updating files:  79% (3848/4870)
+2026-12-31T05:07:57.1848005Z Updating files:  80% (3896/4870)
+2026-12-31T05:07:57.1874887Z Updating files:  81% (3945/4870)
+2026-12-31T05:07:57.1892563Z Updating files:  82% (3994/4870)
+2026-12-31T05:07:57.1911730Z Updating files:  83% (4043/4870)
+2026-12-31T05:07:57.1934821Z Updating files:  84% (4091/4870)
+2026-12-31T05:07:57.1955206Z Updating files:  85% (4140/4870)
+2026-12-31T05:07:57.1974795Z Updating files:  86% (4189/4870)
+2026-12-31T05:07:57.1997905Z Updating files:  87% (4237/4870)
+2026-12-31T05:07:57.2021491Z Updating files:  88% (4286/4870)
+2026-12-31T05:07:57.2041580Z Updating files:  89% (4335/4870)
+2026-12-31T05:07:57.2066493Z Updating files:  90% (4383/4870)
+2026-12-31T05:07:57.2090609Z Updating files:  91% (4432/4870)
+2026-12-31T05:07:57.2113027Z Updating files:  92% (4481/4870)
+2026-12-31T05:07:57.2131041Z Updating files:  93% (4530/4870)
+2026-12-31T05:07:57.2153921Z Updating files:  94% (4578/4870)
+2026-12-31T05:07:57.2175994Z Updating files:  95% (4627/4870)
+2026-12-31T05:07:57.2197549Z Updating files:  96% (4676/4870)
+2026-12-31T05:07:57.2219392Z Updating files:  97% (4724/4870)
+2026-12-31T05:07:57.2238829Z Updating files:  98% (4773/4870)
+2026-12-31T05:07:57.2259336Z Updating files:  99% (4822/4870)
+2026-12-31T05:07:57.2259686Z Updating files: 100% (4870/4870)
+2026-12-31T05:07:57.2259923Z Updating files: 100% (4870/4870), done.
+2026-12-31T05:07:57.2430498Z Note: switching to '883e064af9328a6d52451b24e69a4487a63b870b'.
+2026-12-31T05:07:57.2430791Z 
+2026-12-31T05:07:57.2430981Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T05:07:57.2431777Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T05:07:57.2432198Z state without impacting any branches by switching back to a branch.
+2026-12-31T05:07:57.2432451Z 
+2026-12-31T05:07:57.2432616Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T05:07:57.2433066Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T05:07:57.2433287Z 
+2026-12-31T05:07:57.2433396Z   git switch -c <new-branch-name>
+2026-12-31T05:07:57.2433544Z 
+2026-12-31T05:07:57.2433639Z Or undo this operation with:
+2026-12-31T05:07:57.2433775Z 
+2026-12-31T05:07:57.2433859Z   git switch -
+2026-12-31T05:07:57.2433960Z 
+2026-12-31T05:07:57.2434147Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T05:07:57.2434408Z 
+2026-12-31T05:07:57.2434634Z HEAD is now at 883e064 RR-R06: reconcile current main before exact-source qualification [skip ci]
+2026-12-31T05:07:57.2477632Z ##[endgroup]
+2026-12-31T05:07:57.2523680Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T05:07:57.2550345Z 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:57.2761565Z ##[group]Run actions/setup-go@v5
+2026-12-31T05:07:57.2761740Z with:
+2026-12-31T05:07:57.2761864Z   go-version: 1.23.x
+2026-12-31T05:07:57.2762132Z   cache: false
+2026-12-31T05:07:57.2762261Z   check-latest: false
+2026-12-31T05:07:57.2763631Z   token: ***
+2026-12-31T05:07:57.2763747Z env:
+2026-12-31T05:07:57.2763893Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:07:57.2764135Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:07:57.2764336Z ##[endgroup]
+2026-12-31T05:07:57.3777890Z Setup go version spec 1.23.x
+2026-12-31T05:07:57.4269945Z Attempting to download 1.23.x...
+2026-12-31T05:07:57.4351821Z (node:2603) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:07:57.4352447Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:07:58.3853913Z matching 1.23.x...
+2026-12-31T05:07:58.3876025Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-31T05:07:58.8092397Z Extracting Go...
+2026-12-31T05:07:58.8212756Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/8e5ef528-1601-4df2-9860-abe03e283bbc -f /home/runner/work/_temp/75160963-d6a3-425b-9742-eca1dd28dde5
+2026-12-31T05:07:59.7614601Z Successfully extracted go to /home/runner/work/_temp/8e5ef528-1601-4df2-9860-abe03e283bbc
+2026-12-31T05:07:59.7615089Z Adding to the cache ...
+2026-12-31T05:08:03.1661875Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-31T05:08:03.1662212Z Added go to the path
+2026-12-31T05:08:03.1666361Z Successfully set up Go version 1.23.x
+2026-12-31T05:08:03.1892023Z go version go1.23.12 linux/amd64
+2026-12-31T05:08:03.1892198Z 
+2026-12-31T05:08:03.1892472Z ##[group]go env
+2026-12-31T05:08:04.1708251Z GO111MODULE=''
+2026-12-31T05:08:04.1708582Z GOARCH='amd64'
+2026-12-31T05:08:04.1708796Z GOBIN=''
+2026-12-31T05:08:04.1709060Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-31T05:08:04.1709408Z GOENV='/home/runner/.config/go/env'
+2026-12-31T05:08:04.1709698Z GOEXE=''
+2026-12-31T05:08:04.1709891Z GOEXPERIMENT=''
+2026-12-31T05:08:04.1710087Z GOFLAGS=''
+2026-12-31T05:08:04.1710282Z GOHOSTARCH='amd64'
+2026-12-31T05:08:04.1710483Z GOHOSTOS='linux'
+2026-12-31T05:08:04.1710668Z GOINSECURE=''
+2026-12-31T05:08:04.1710912Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-31T05:08:04.1711171Z GONOPROXY=''
+2026-12-31T05:08:04.1711357Z GONOSUMDB=''
+2026-12-31T05:08:04.1711534Z GOOS='linux'
+2026-12-31T05:08:04.1711715Z GOPATH='/home/runner/go'
+2026-12-31T05:08:04.1711918Z GOPRIVATE=''
+2026-12-31T05:08:04.1712170Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-31T05:08:04.1712514Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-31T05:08:04.1712802Z GOSUMDB='sum.golang.org'
+2026-12-31T05:08:04.1713021Z GOTMPDIR=''
+2026-12-31T05:08:04.1713212Z GOTOOLCHAIN='auto'
+2026-12-31T05:08:04.1713520Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-31T05:08:04.1713864Z GOVCS=''
+2026-12-31T05:08:04.1714052Z GOVERSION='go1.23.12'
+2026-12-31T05:08:04.1714259Z GODEBUG=''
+2026-12-31T05:08:04.1714450Z GOTELEMETRY='local'
+2026-12-31T05:08:04.1714696Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-31T05:08:04.1714985Z GCCGO='gccgo'
+2026-12-31T05:08:04.1715168Z GOAMD64='v1'
+2026-12-31T05:08:04.1715349Z AR='ar'
+2026-12-31T05:08:04.1715515Z CC='gcc'
+2026-12-31T05:08:04.1715683Z CXX='g++'
+2026-12-31T05:08:04.1715855Z CGO_ENABLED='1'
+2026-12-31T05:08:04.1716155Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-31T05:08:04.1716488Z GOWORK=''
+2026-12-31T05:08:04.1716681Z CGO_CFLAGS='-O2 -g'
+2026-12-31T05:08:04.1716885Z CGO_CPPFLAGS=''
+2026-12-31T05:08:04.1717076Z CGO_CXXFLAGS='-O2 -g'
+2026-12-31T05:08:04.1717285Z CGO_FFLAGS='-O2 -g'
+2026-12-31T05:08:04.1717483Z CGO_LDFLAGS='-O2 -g'
+2026-12-31T05:08:04.1719317Z PKG_CONFIG='pkg-config'
+2026-12-31T05:08:04.1720403Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3402274755=/tmp/go-build -gno-record-gcc-switches'
+2026-12-31T05:08:04.1721098Z 
+2026-12-31T05:08:04.1721574Z ##[endgroup]
+2026-12-31T05:08:04.1953961Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-31T05:08:04.1954164Z with:
+2026-12-31T05:08:04.1954301Z   version: stable
+2026-12-31T05:08:04.1954428Z   network: ethereum
+2026-12-31T05:08:04.1954547Z   cache: true
+2026-12-31T05:08:04.1954715Z   cache-key: qualify-c925d81952eefc32cc64e60816bdf9dc5320e981
+2026-12-31T05:08:04.1954935Z   cache-restore-keys: qualify-
+2026-12-31T05:08:04.1955078Z env:
+2026-12-31T05:08:04.1955226Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:08:04.1955471Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:08:04.1955677Z ##[endgroup]
+2026-12-31T05:08:04.2934301Z Installing Foundry (version: stable)
+2026-12-31T05:08:04.2948850Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-31T05:08:04.3250952Z Running foundryup installer...
+2026-12-31T05:08:04.7738186Z Running: foundryup 
+2026-12-31T05:08:07.9903697Z Added /home/runner/.foundry/bin to PATH
+2026-12-31T05:08:07.9904686Z Primary key: linux-foundry-chain-fork-qualify-c925d81952eefc32cc64e60816bdf9dc5320e981
+2026-12-31T05:08:07.9910065Z Restore keys: linux-foundry-chain-fork-qualify-
+2026-12-31T05:08:08.0916949Z Cache not found
+2026-12-31T05:08:08.0917221Z Running: forge --version
+2026-12-31T05:08:08.0986151Z forge Version: 1.11.0
+2026-12-31T05:08:08.0986499Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-31T05:08:08.0986777Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-31T05:08:08.0986987Z Build Profile: build
+2026-12-31T05:08:08.0993692Z Running: cast --version
+2026-12-31T05:08:08.1092112Z cast Version: 1.11.0
+2026-12-31T05:08:08.1092425Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-31T05:08:08.1092678Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-31T05:08:08.1092894Z Build Profile: build
+2026-12-31T05:08:08.1102872Z Running: anvil --version
+2026-12-31T05:08:08.1146280Z anvil Version: 1.11.0
+2026-12-31T05:08:08.1146622Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-31T05:08:08.1146919Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-31T05:08:08.1147125Z Build Profile: build
+2026-12-31T05:08:08.1151065Z Running: chisel --version
+2026-12-31T05:08:08.1193683Z chisel Version: 1.11.0
+2026-12-31T05:08:08.1194086Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-31T05:08:08.1194440Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-31T05:08:08.1194649Z Build Profile: build
+2026-12-31T05:08:08.1330318Z ##[group]Run set -euo pipefail
+2026-12-31T05:08:08.1330614Z [36;1mset -euo pipefail[0m
+2026-12-31T05:08:08.1330772Z [36;1me="$RUNNER_TEMP/rr-r06"[0m
+2026-12-31T05:08:08.1330936Z [36;1mmkdir -p "$e"[0m
+2026-12-31T05:08:08.1331118Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-31T05:08:08.1331342Z [36;1mgit rev-parse HEAD > "$e/original-source.txt"[0m
+2026-12-31T05:08:08.1331543Z [36;1mgo version > "$e/go-version.txt"[0m
+2026-12-31T05:08:08.1331736Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T05:08:08.1331892Z [36;1mimport pathlib,re,subprocess[0m
+2026-12-31T05:08:08.1332136Z [36;1mpattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')[0m
+2026-12-31T05:08:08.1332378Z [36;1mseen=set()[0m
+2026-12-31T05:08:08.1332508Z [36;1mwhile True:[0m
+2026-12-31T05:08:08.1332641Z [36;1m    dirs=set()[0m
+2026-12-31T05:08:08.1332803Z [36;1m    for f in pathlib.Path('.').rglob('*.go'):[0m
+2026-12-31T05:08:08.1333051Z [36;1m        if '.git' in f.parts or f in seen: continue[0m
+2026-12-31T05:08:08.1333243Z [36;1m        seen.add(f)[0m
+2026-12-31T05:08:08.1333434Z [36;1m        for p in pattern.findall(f.read_text(errors='replace')):[0m
+2026-12-31T05:08:08.1333650Z [36;1m            d=pathlib.Path(p)[0m
+2026-12-31T05:08:08.1333837Z [36;1m            if not d.is_dir() or not any(d.glob('*.go')):[0m
+2026-12-31T05:08:08.1334028Z [36;1m                dirs.add(p)[0m
+2026-12-31T05:08:08.1334355Z [36;1m    if not dirs: break[0m
+2026-12-31T05:08:08.1334666Z [36;1m    valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0][0m
+2026-12-31T05:08:08.1334974Z [36;1m    if not valid: break[0m
+2026-12-31T05:08:08.1335192Z [36;1m    subprocess.run(['git','sparse-checkout','add',*valid],check=True)[0m
+2026-12-31T05:08:08.1335473Z [36;1m    if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break[0m
+2026-12-31T05:08:08.1335687Z [36;1mPY[0m
+2026-12-31T05:08:08.1335870Z [36;1mgofmt -w reefer-review cmd/reefer-review cmd/reefer-news-sync[0m
+2026-12-31T05:08:08.1336091Z [36;1mgit diff > "$e/format.diff"[0m
+2026-12-31T05:08:08.1336253Z [36;1mif ! git diff --quiet; then[0m
+2026-12-31T05:08:08.1336437Z [36;1m  git diff --ignore-all-space --exit-code[0m
+2026-12-31T05:08:08.1336644Z [36;1m  git config user.name 'github-actions[bot]'[0m
+2026-12-31T05:08:08.1336905Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+2026-12-31T05:08:08.1337204Z [36;1m  git add reefer-review cmd/reefer-review cmd/reefer-news-sync[0m
+2026-12-31T05:08:08.1337476Z [36;1m  git commit -m 'RR-R06: normalize affected Go formatting [skip ci]'[0m
+2026-12-31T05:08:08.1338000Z [36;1m  test "$(git rev-parse HEAD^)" = "$EXPECTED_SHA"[0m
+2026-12-31T05:08:08.1338396Z [36;1m  git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH" --force-with-lease="refs/heads/$CANDIDATE_BRANCH:$EXPECTED_SHA"[0m
+2026-12-31T05:08:08.1338706Z [36;1mfi[0m
+2026-12-31T05:08:08.1338844Z [36;1mgit rev-parse HEAD > "$e/source.txt"[0m
+2026-12-31T05:08:08.1339042Z [36;1mgit rev-parse HEAD^{tree} >> "$e/source.txt"[0m
+2026-12-31T05:08:08.1339247Z [36;1mgit sparse-checkout list >> "$e/source.txt"[0m
+2026-12-31T05:08:08.1339430Z [36;1mgit diff --exit-code[0m
+2026-12-31T05:08:08.1339750Z [36;1mtest -z "$(gofmt -l reefer-review cmd/reefer-review cmd/reefer-news-sync)"[0m
+2026-12-31T05:08:08.1376312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T05:08:08.1376533Z env:
+2026-12-31T05:08:08.1376699Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:08:08.1376943Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:08:08.1377151Z ##[endgroup]
+2026-12-31T05:08:10.5519653Z diff --git a/cmd/reefer-review/rights_gateway.go b/cmd/reefer-review/rights_gateway.go
+2026-12-31T05:08:10.5520146Z index 535d030..a9a270f 100644
+2026-12-31T05:08:10.5520407Z --- a/cmd/reefer-review/rights_gateway.go
+2026-12-31T05:08:10.5521326Z +++ b/cmd/reefer-review/rights_gateway.go
+2026-12-31T05:08:10.5521620Z @@ -215,32 +215,50 @@ func (g rrRightsGateway) resolve(ctx context.Context, b rrRightsBlock) (rrRights
+2026-12-31T05:08:10.5521881Z  	}
+2026-12-31T05:08:10.5522222Z  	out = rrRightsBinding{Registry: c.Registry, Router: current[0].address(), Version: uint32(version), RouterCodeHash: current[1].hex(),
+2026-12-31T05:08:10.5522704Z  		ManifestHash: c.ManifestHash, DependencyRoot: c.DependencyRoot, InterfaceHash: c.InterfaceHash}
+2026-12-31T05:08:10.5523109Z -	if out.Claims, err = g.address(ctx, b, out.Router, "claims()"); err != nil { return out, err }
+2026-12-31T05:08:10.5523462Z -	if out.Licenses, err = g.address(ctx, b, out.Router, "licenses()"); err != nil { return out, err }
+2026-12-31T05:08:10.5523801Z -	if out.Assets, err = g.address(ctx, b, out.Claims, "assets()"); err != nil { return out, err }
+2026-12-31T05:08:10.5524131Z -	if out.Policy, err = g.address(ctx, b, out.Claims, "policy()"); err != nil { return out, err }
+2026-12-31T05:08:10.5524499Z -	if out.Authorization, err = g.address(ctx, b, out.Claims, "authorization()"); err != nil { return out, err }
+2026-12-31T05:08:10.5524942Z -	if out.Capability, err = g.address(ctx, b, out.Authorization, "capabilityRegistry()"); err != nil { return out, err }
+2026-12-31T05:08:10.5525308Z +	if out.Claims, err = g.address(ctx, b, out.Router, "claims()"); err != nil {
+2026-12-31T05:08:10.5525524Z +		return out, err
+2026-12-31T05:08:10.5525690Z +	}
+2026-12-31T05:08:10.5544774Z +	if out.Licenses, err = g.address(ctx, b, out.Router, "licenses()"); err != nil {
+2026-12-31T05:08:10.5545229Z +		return out, err
+2026-12-31T05:08:10.5545391Z +	}
+2026-12-31T05:08:10.5545583Z +	if out.Assets, err = g.address(ctx, b, out.Claims, "assets()"); err != nil {
+2026-12-31T05:08:10.5545808Z +		return out, err
+2026-12-31T05:08:10.5545931Z +	}
+2026-12-31T05:08:10.5546110Z +	if out.Policy, err = g.address(ctx, b, out.Claims, "policy()"); err != nil {
+2026-12-31T05:08:10.5546329Z +		return out, err
+2026-12-31T05:08:10.5546453Z +	}
+2026-12-31T05:08:10.5546684Z +	if out.Authorization, err = g.address(ctx, b, out.Claims, "authorization()"); err != nil {
+2026-12-31T05:08:10.5546933Z +		return out, err
+2026-12-31T05:08:10.5547056Z +	}
+2026-12-31T05:08:10.5547288Z +	if out.Capability, err = g.address(ctx, b, out.Authorization, "capabilityRegistry()"); err != nil {
+2026-12-31T05:08:10.5547543Z +		return out, err
+2026-12-31T05:08:10.5547663Z +	}
+2026-12-31T05:08:10.5548072Z  	for _, link := range []struct{ from, sig, to string }{
+2026-12-31T05:08:10.5548435Z  		{out.Assets, "authorization()", out.Authorization}, {out.Licenses, "authorization()", out.Authorization},
+2026-12-31T05:08:10.5548744Z  		{out.Licenses, "claims()", out.Claims},
+2026-12-31T05:08:10.5548904Z  	} {
+2026-12-31T05:08:10.5549077Z  		target, err := g.address(ctx, b, link.from, link.sig)
+2026-12-31T05:08:10.5549340Z -		if err != nil || target != link.to { return out, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5549577Z +		if err != nil || target != link.to {
+2026-12-31T05:08:10.5549765Z +			return out, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5549928Z +		}
+2026-12-31T05:08:10.5550037Z  	}
+2026-12-31T05:08:10.5550246Z  	// Exact ordered dependency commitment from RightsDeploymentBinding420.
+2026-12-31T05:08:10.5550649Z  	addrs := []string{out.Capability, out.Authorization, out.Policy, out.Assets, out.Claims, out.Licenses, out.Router}
+2026-12-31T05:08:10.5550974Z  	seen := map[string]bool{c.Registry: true}
+2026-12-31T05:08:10.5551155Z  	var encoded []byte
+2026-12-31T05:08:10.5551309Z  	for _, addr := range addrs {
+2026-12-31T05:08:10.5551504Z -		if seen[addr] { return out, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5551697Z +		if seen[addr] {
+2026-12-31T05:08:10.5551842Z +			return out, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5551999Z +		}
+2026-12-31T05:08:10.5552123Z  		seen[addr] = true
+2026-12-31T05:08:10.5552279Z  		w := rrRightsAddressWord(addr)
+2026-12-31T05:08:10.5552463Z  		encoded = append(encoded, w[:]...)
+2026-12-31T05:08:10.5552619Z  	}
+2026-12-31T05:08:10.5552956Z  	for _, addr := range addrs[1:] {
+2026-12-31T05:08:10.5553140Z  		hash, err := g.codeHash(ctx, b, addr)
+2026-12-31T05:08:10.5553423Z -		if err != nil || (addr == out.Router && hash != out.RouterCodeHash) { return out, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5553739Z +		if err != nil || (addr == out.Router && hash != out.RouterCodeHash) {
+2026-12-31T05:08:10.5553961Z +			return out, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5554123Z +		}
+2026-12-31T05:08:10.5554252Z  		w := rrRightsID(hash)
+2026-12-31T05:08:10.5554414Z  		encoded = append(encoded, w[:]...)
+2026-12-31T05:08:10.5554561Z  	}
+2026-12-31T05:08:10.5554797Z @@ -252,15 +270,25 @@ func (g rrRightsGateway) resolve(ctx context.Context, b rrRightsBlock) (rrRights
+2026-12-31T05:08:10.5555048Z  
+2026-12-31T05:08:10.5555290Z  func (g rrRightsGateway) snapshots(ctx context.Context) (rrRightsBlock, rrRightsBlock, error) {
+2026-12-31T05:08:10.5555553Z  	var chain string
+2026-12-31T05:08:10.5555871Z -	if err := g.rpc.Call(ctx, "eth_chainId", []any{}, &chain); err != nil { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5556242Z +	if err := g.rpc.Call(ctx, "eth_chainId", []any{}, &chain); err != nil {
+2026-12-31T05:08:10.5556513Z +		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5556719Z +	}
+2026-12-31T05:08:10.5556849Z  	n, err := rrRightsQuantity(chain)
+2026-12-31T05:08:10.5557352Z -	if err != nil || n != g.cfg.ChainID { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5557629Z +	if err != nil || n != g.cfg.ChainID {
+2026-12-31T05:08:10.5557995Z +		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5558196Z +	}
+2026-12-31T05:08:10.5558328Z  	genesis, err := g.block(ctx, "0x0")
+2026-12-31T05:08:10.5558679Z -	if err != nil || genesis.Number != "0x0" || genesis.Hash != g.cfg.GenesisHash { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5559090Z +	if err != nil || genesis.Number != "0x0" || genesis.Hash != g.cfg.GenesisHash {
+2026-12-31T05:08:10.5559364Z +		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5559572Z +	}
+2026-12-31T05:08:10.5559709Z  	final, err := g.block(ctx, "finalized")
+2026-12-31T05:08:10.5559898Z -	if err != nil { return final, rrRightsBlock{}, err }
+2026-12-31T05:08:10.5560078Z +	if err != nil {
+2026-12-31T05:08:10.5560220Z +		return final, rrRightsBlock{}, err
+2026-12-31T05:08:10.5560367Z +	}
+2026-12-31T05:08:10.5560501Z  	head, err := g.block(ctx, "latest")
+2026-12-31T05:08:10.5560669Z -	if err != nil { return final, head, err }
+2026-12-31T05:08:10.5560830Z +	if err != nil {
+2026-12-31T05:08:10.5560961Z +		return final, head, err
+2026-12-31T05:08:10.5561098Z +	}
+2026-12-31T05:08:10.5561233Z  	f, _ := rrRightsQuantity(final.Number)
+2026-12-31T05:08:10.5561411Z  	l, _ := rrRightsQuantity(head.Number)
+2026-12-31T05:08:10.5561597Z  	ft, _ := rrRightsQuantity(final.Timestamp)
+2026-12-31T05:08:10.5561876Z @@ -275,15 +303,27 @@ func (g rrRightsGateway) snapshots(ctx context.Context) (rrRightsBlock, rrRights
+2026-12-31T05:08:10.5562362Z  func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrRightsBinding, req reefer.RightsAssertionRequest) (rrRightsWord, error) {
+2026-12-31T05:08:10.5562737Z  	var zero rrRightsWord
+2026-12-31T05:08:10.5562930Z  	subjectID, rightID, err := reefer.RevisionRightsIDs(req)
+2026-12-31T05:08:10.5563142Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5563299Z +	if err != nil {
+2026-12-31T05:08:10.5563425Z +		return zero, err
+2026-12-31T05:08:10.5563543Z +	}
+2026-12-31T05:08:10.5563773Z  	exists, err := g.words(ctx, b, binding.Assets, "exists(bytes32)", 1, rrRightsID(subjectID))
+2026-12-31T05:08:10.5564021Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5564253Z -	if exists[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5564471Z +	if err != nil {
+2026-12-31T05:08:10.5564701Z +		return zero, err
+2026-12-31T05:08:10.5564820Z +	}
+2026-12-31T05:08:10.5564938Z +	if exists[0] != rrRightsUint(1) {
+2026-12-31T05:08:10.5565116Z +		return zero, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5565276Z +	}
+2026-12-31T05:08:10.5565527Z  	effective, err := g.words(ctx, b, binding.Router, "isRightEffective(bytes32)", 1, rrRightsID(rightID))
+2026-12-31T05:08:10.5565795Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5566027Z -	if effective[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5566247Z +	if err != nil {
+2026-12-31T05:08:10.5566369Z +		return zero, err
+2026-12-31T05:08:10.5566487Z +	}
+2026-12-31T05:08:10.5566612Z +	if effective[0] != rrRightsUint(1) {
+2026-12-31T05:08:10.5566786Z +		return zero, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5566945Z +	}
+2026-12-31T05:08:10.5567179Z  	subject, err := g.words(ctx, b, binding.Assets, "subject(bytes32)", 6, rrRightsID(subjectID))
+2026-12-31T05:08:10.5567432Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5567581Z +	if err != nil {
+2026-12-31T05:08:10.5567823Z +		return zero, err
+2026-12-31T05:08:10.5568000Z +	}
+2026-12-31T05:08:10.5568195Z  	class := rrRightsID(rrRightsHash([]byte("420/RIGHTS/CLASS/COPYRIGHT/V1")))
+2026-12-31T05:08:10.5568522Z  	typeID := rrRightsID(rrRightsHash([]byte("420/REEFER-REVIEW/ARTICLE-REVISION/V1")))
+2026-12-31T05:08:10.5568890Z  	if subject[0] != typeID || subject[1].address() != req.Wallet || subject[2] != rrRightsID(subjectID) ||
+2026-12-31T05:08:10.5569406Z @@ -291,7 +331,9 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+2026-12-31T05:08:10.5569705Z  		return zero, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5569861Z  	}
+2026-12-31T05:08:10.5570081Z  	claim, err := g.words(ctx, b, binding.Claims, "claim(bytes32)", 10, rrRightsID(rightID))
+2026-12-31T05:08:10.5570322Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5570477Z +	if err != nil {
+2026-12-31T05:08:10.5570601Z +		return zero, err
+2026-12-31T05:08:10.5570723Z +	}
+2026-12-31T05:08:10.5570851Z  	from, ok := claim[5].number()
+2026-12-31T05:08:10.5571028Z  	until, valid := claim[6].number()
+2026-12-31T05:08:10.5571209Z  	stamp, _ := rrRightsQuantity(b.Timestamp)
+2026-12-31T05:08:10.5571490Z @@ -301,7 +343,9 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+2026-12-31T05:08:10.5571773Z  		return zero, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5571928Z  	}
+2026-12-31T05:08:10.5572138Z  	policy, err := g.words(ctx, b, binding.Policy, "getRightClass(bytes32)", 4, class)
+2026-12-31T05:08:10.5572367Z -	if err != nil { return zero, err }
+2026-12-31T05:08:10.5572516Z +	if err != nil {
+2026-12-31T05:08:10.5572634Z +		return zero, err
+2026-12-31T05:08:10.5572748Z +	}
+2026-12-31T05:08:10.5572988Z  	if policy[0] == zero || policy[1] == zero || policy[2] != rrRightsUint(1) || policy[3] != rrRightsUint(1) {
+2026-12-31T05:08:10.5573271Z  		return zero, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5573428Z  	}
+2026-12-31T05:08:10.5573648Z @@ -310,12 +354,20 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+2026-12-31T05:08:10.5573887Z  
+2026-12-31T05:08:10.5574152Z  func (g rrRightsGateway) binding(ctx context.Context) (rrRightsBlock, rrRightsBlock, rrRightsBinding, error) {
+2026-12-31T05:08:10.5574451Z  	f, l, err := g.snapshots(ctx)
+2026-12-31T05:08:10.5574625Z -	if err != nil { return f, l, rrRightsBinding{}, err }
+2026-12-31T05:08:10.5574809Z +	if err != nil {
+2026-12-31T05:08:10.5574948Z +		return f, l, rrRightsBinding{}, err
+2026-12-31T05:08:10.5575093Z +	}
+2026-12-31T05:08:10.5575224Z  	fb, err := g.resolve(ctx, f)
+2026-12-31T05:08:10.5575376Z -	if err != nil { return f, l, fb, err }
+2026-12-31T05:08:10.5575535Z +	if err != nil {
+2026-12-31T05:08:10.5575662Z +		return f, l, fb, err
+2026-12-31T05:08:10.5575785Z +	}
+2026-12-31T05:08:10.5575909Z  	lb, err := g.resolve(ctx, l)
+2026-12-31T05:08:10.5576112Z -	if err != nil || lb != fb { return f, l, fb, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5576547Z -	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil { return f, l, fb, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5576812Z +	if err != nil || lb != fb {
+2026-12-31T05:08:10.5576981Z +		return f, l, fb, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5577151Z +	}
+2026-12-31T05:08:10.5577302Z +	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil {
+2026-12-31T05:08:10.5577513Z +		return f, l, fb, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5577676Z +	}
+2026-12-31T05:08:10.5577976Z  	return f, l, fb, nil
+2026-12-31T05:08:10.5578164Z  }
+2026-12-31T05:08:10.5578320Z  
+2026-12-31T05:08:10.5578540Z @@ -326,13 +378,23 @@ func (g rrRightsGateway) assert(ctx context.Context, req reefer.RightsAssertionR
+2026-12-31T05:08:10.5578819Z  		return e, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5578973Z  	}
+2026-12-31T05:08:10.5579105Z  	f, l, binding, err := g.binding(ctx)
+2026-12-31T05:08:10.5579265Z -	if err != nil { return e, err }
+2026-12-31T05:08:10.5579413Z +	if err != nil {
+2026-12-31T05:08:10.5579545Z +		return e, err
+2026-12-31T05:08:10.5579662Z +	}
+2026-12-31T05:08:10.5579801Z  	claim, err := g.claim(ctx, f, binding, req)
+2026-12-31T05:08:10.5579970Z -	if err != nil { return e, err }
+2026-12-31T05:08:10.5580114Z +	if err != nil {
+2026-12-31T05:08:10.5580235Z +		return e, err
+2026-12-31T05:08:10.5580346Z +	}
+2026-12-31T05:08:10.5580487Z  	current, err := g.claim(ctx, l, binding, req)
+2026-12-31T05:08:10.5580776Z -	if err != nil { return e, err }
+2026-12-31T05:08:10.5580972Z -	if current != claim { return e, reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5581270Z -	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil { return e, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5581512Z +	if err != nil {
+2026-12-31T05:08:10.5581635Z +		return e, err
+2026-12-31T05:08:10.5581748Z +	}
+2026-12-31T05:08:10.5581863Z +	if current != claim {
+2026-12-31T05:08:10.5582011Z +		return e, reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5582160Z +	}
+2026-12-31T05:08:10.5582318Z +	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil {
+2026-12-31T05:08:10.5582527Z +		return e, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5582678Z +	}
+2026-12-31T05:08:10.5582809Z  	height, _ := rrRightsQuantity(f.Number)
+2026-12-31T05:08:10.5583152Z  	e = reefer.RightsProvenance{ServiceID: reefer.RightsServiceID, SubjectID: subject, RightID: right, ClaimID: right,
+2026-12-31T05:08:10.5583551Z  		Actor: req.Actor, PublicationID: req.PublicationID, Revision: req.Revision,
+2026-12-31T05:08:10.5583893Z @@ -346,9 +408,13 @@ func (g rrRightsGateway) assert(ctx context.Context, req reefer.RightsAssertionR
+2026-12-31T05:08:10.5584134Z  
+2026-12-31T05:08:10.5584368Z  func (g rrRightsGateway) revalidate(ctx context.Context, old reefer.RightsProvenance) error {
+2026-12-31T05:08:10.5584662Z  	req := reefer.RightsRequestFromEvidence(old)
+2026-12-31T05:08:10.5584948Z -	if reefer.ValidateRevisionRights(req, old) != nil { return reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5585241Z +	if reefer.ValidateRevisionRights(req, old) != nil {
+2026-12-31T05:08:10.5585437Z +		return reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5585584Z +	}
+2026-12-31T05:08:10.5585712Z  	current, err := g.assert(ctx, req)
+2026-12-31T05:08:10.5585871Z -	if err != nil { return err }
+2026-12-31T05:08:10.5586016Z +	if err != nil {
+2026-12-31T05:08:10.5586135Z +		return err
+2026-12-31T05:08:10.5586247Z +	}
+2026-12-31T05:08:10.5586558Z  	if old.BlockNumber > current.BlockNumber || old.RegistryRef != current.RegistryRef || old.GenesisHash != current.GenesisHash ||
+2026-12-31T05:08:10.5587005Z  		old.RouterRef != current.RouterRef || old.RegistryVersion != current.RegistryVersion ||
+2026-12-31T05:08:10.5587389Z  		old.ManifestHash != current.ManifestHash || old.DependencyRoot != current.DependencyRoot ||
+2026-12-31T05:08:10.5587910Z @@ -356,14 +422,26 @@ func (g rrRightsGateway) revalidate(ctx context.Context, old reefer.RightsProven
+2026-12-31T05:08:10.5588190Z  		return reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5588338Z  	}
+2026-12-31T05:08:10.5588623Z  	b, err := g.block(ctx, fmt.Sprintf("0x%x", old.BlockNumber))
+2026-12-31T05:08:10.5588814Z -	if err != nil { return err }
+2026-12-31T05:08:10.5589108Z -	if b.Hash != old.BlockHash || b.Number != fmt.Sprintf("0x%x", old.BlockNumber) { return reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5589395Z +	if err != nil {
+2026-12-31T05:08:10.5589516Z +		return err
+2026-12-31T05:08:10.5589629Z +	}
+2026-12-31T05:08:10.5589811Z +	if b.Hash != old.BlockHash || b.Number != fmt.Sprintf("0x%x", old.BlockNumber) {
+2026-12-31T05:08:10.5590047Z +		return reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5590192Z +	}
+2026-12-31T05:08:10.5590319Z  	historical, err := g.resolve(ctx, b)
+2026-12-31T05:08:10.5590475Z -	if err != nil { return err }
+2026-12-31T05:08:10.5590960Z -	if historical.Registry != old.RegistryRef || historical.Router != old.RouterRef || historical.Version != old.RegistryVersion || historical.RouterCodeHash != old.RouterCodeHash { return reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5591433Z +	if err != nil {
+2026-12-31T05:08:10.5591555Z +		return err
+2026-12-31T05:08:10.5591666Z +	}
+2026-12-31T05:08:10.5592037Z +	if historical.Registry != old.RegistryRef || historical.Router != old.RouterRef || historical.Version != old.RegistryVersion || historical.RouterCodeHash != old.RouterCodeHash {
+2026-12-31T05:08:10.5592444Z +		return reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5592591Z +	}
+2026-12-31T05:08:10.5592735Z  	claim, err := g.claim(ctx, b, historical, req)
+2026-12-31T05:08:10.5593002Z -	if err != nil { return err }
+2026-12-31T05:08:10.5593214Z -	if claim.hex() != old.EvidenceHash { return reefer.ErrRightsInvalidated }
+2026-12-31T05:08:10.5593427Z +	if err != nil {
+2026-12-31T05:08:10.5593550Z +		return err
+2026-12-31T05:08:10.5593665Z +	}
+2026-12-31T05:08:10.5593782Z +	if claim.hex() != old.EvidenceHash {
+2026-12-31T05:08:10.5593951Z +		return reefer.ErrRightsInvalidated
+2026-12-31T05:08:10.5594096Z +	}
+2026-12-31T05:08:10.5594220Z  	return g.unchanged(ctx, b)
+2026-12-31T05:08:10.5594360Z  }
+2026-12-31T05:08:10.5594465Z  
+2026-12-31T05:08:10.5594681Z @@ -383,24 +461,43 @@ func (g rrRightsGateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+2026-12-31T05:08:10.5594961Z  		w.WriteHeader(http.StatusUnauthorized)
+2026-12-31T05:08:10.5595130Z  		return
+2026-12-31T05:08:10.5595235Z  	}
+2026-12-31T05:08:10.5595405Z -	if r.URL.RawQuery != "" { w.WriteHeader(http.StatusBadRequest); return }
+2026-12-31T05:08:10.5595625Z +	if r.URL.RawQuery != "" {
+2026-12-31T05:08:10.5595785Z +		w.WriteHeader(http.StatusBadRequest)
+2026-12-31T05:08:10.5595943Z +		return
+2026-12-31T05:08:10.5596050Z +	}
+2026-12-31T05:08:10.5596224Z  	ctx, cancel := context.WithTimeout(r.Context(), 25*time.Second)
+2026-12-31T05:08:10.5596425Z  	defer cancel()
+2026-12-31T05:08:10.5596559Z  	switch r.URL.Path {
+2026-12-31T05:08:10.5596693Z  	case "/health":
+2026-12-31T05:08:10.5596915Z -		if r.Method != http.MethodGet { w.WriteHeader(http.StatusMethodNotAllowed); return }
+2026-12-31T05:08:10.5597223Z -		if _, _, _, err := g.binding(ctx); err != nil { rrRightsRespond(w, err); return }
+2026-12-31T05:08:10.5597450Z +		if r.Method != http.MethodGet {
+2026-12-31T05:08:10.5597629Z +			w.WriteHeader(http.StatusMethodNotAllowed)
+2026-12-31T05:08:10.5597961Z +			return
+2026-12-31T05:08:10.5598070Z +		}
+2026-12-31T05:08:10.5598204Z +		if _, _, _, err := g.binding(ctx); err != nil {
+2026-12-31T05:08:10.5598379Z +			rrRightsRespond(w, err)
+2026-12-31T05:08:10.5598521Z +			return
+2026-12-31T05:08:10.5598630Z +		}
+2026-12-31T05:08:10.5599103Z  		_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: reefer.RightsServiceID, ChainID: g.cfg.ChainID, Network: g.cfg.Network, Ready: true, Protocol: reefer.CanonicalRightsProtocol})
+2026-12-31T05:08:10.5599520Z  	case "/assert":
+2026-12-31T05:08:10.5599672Z  		var req reefer.RightsAssertionRequest
+2026-12-31T05:08:10.5599856Z -		if !rrStorageRequest(w, r, &req) { return }
+2026-12-31T05:08:10.5600032Z +		if !rrStorageRequest(w, r, &req) {
+2026-12-31T05:08:10.5600182Z +			return
+2026-12-31T05:08:10.5600384Z +		}
+2026-12-31T05:08:10.5600512Z  		e, err := g.assert(ctx, req)
+2026-12-31T05:08:10.5600687Z -		if err != nil { rrRightsRespond(w, err); return }
+2026-12-31T05:08:10.5600862Z +		if err != nil {
+2026-12-31T05:08:10.5601002Z +			rrRightsRespond(w, err)
+2026-12-31T05:08:10.5601138Z +			return
+2026-12-31T05:08:10.5601243Z +		}
+2026-12-31T05:08:10.5601374Z  		_ = json.NewEncoder(w).Encode(e)
+2026-12-31T05:08:10.5601533Z  	case "/revalidate":
+2026-12-31T05:08:10.5601692Z  		var e reefer.RightsProvenance
+2026-12-31T05:08:10.5601865Z -		if !rrStorageRequest(w, r, &e) { return }
+2026-12-31T05:08:10.5602100Z -		if err := g.revalidate(ctx, e); err != nil { rrRightsRespond(w, err); return }
+2026-12-31T05:08:10.5602331Z +		if !rrStorageRequest(w, r, &e) {
+2026-12-31T05:08:10.5602482Z +			return
+2026-12-31T05:08:10.5602590Z +		}
+2026-12-31T05:08:10.5602725Z +		if err := g.revalidate(ctx, e); err != nil {
+2026-12-31T05:08:10.5602906Z +			rrRightsRespond(w, err)
+2026-12-31T05:08:10.5603045Z +			return
+2026-12-31T05:08:10.5603183Z +		}
+2026-12-31T05:08:10.5603321Z  		w.WriteHeader(http.StatusNoContent)
+2026-12-31T05:08:10.5603475Z  	default:
+2026-12-31T05:08:10.5603617Z  		w.WriteHeader(http.StatusNotFound)
+2026-12-31T05:08:10.5603884Z @@ -417,9 +514,13 @@ func newRRRightsGateway(c rrRightsConfig, client *http.Client) (rrRightsGateway,
+2026-12-31T05:08:10.5604167Z  		return g, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5604313Z  	}
+2026-12-31T05:08:10.5604742Z  	for _, hash := range []string{c.GenesisHash, c.RegistryCodeHash, c.CapabilityCodeHash, c.ManifestHash, c.InterfaceHash, c.DependencyRoot} {
+2026-12-31T05:08:10.5605145Z -		if !rrStorageHex(hash, 32, true) { return g, reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5605377Z +		if !rrStorageHex(hash, 32, true) {
+2026-12-31T05:08:10.5605545Z +			return g, reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5605693Z +		}
+2026-12-31T05:08:10.5605791Z +	}
+2026-12-31T05:08:10.5605901Z +	if client == nil {
+2026-12-31T05:08:10.5606047Z +		client = providerHTTPClient()
+2026-12-31T05:08:10.5606190Z  	}
+2026-12-31T05:08:10.5606328Z -	if client == nil { client = providerHTTPClient() }
+2026-12-31T05:08:10.5606515Z  	copyClient := *client
+2026-12-31T05:08:10.5606725Z  	copyClient.CheckRedirect = providerHTTPClient().CheckRedirect
+2026-12-31T05:08:10.5606979Z  	g.rpc, _ = ethadapter.NewHTTPRPC(c.RPCURL, &copyClient)
+2026-12-31T05:08:10.5607272Z @@ -429,29 +530,42 @@ func newRRRightsGateway(c rrRightsConfig, client *http.Client) (rrRightsGateway,
+2026-12-31T05:08:10.5607520Z  
+2026-12-31T05:08:10.5607676Z  func loadRRRightsGateway() (rrRightsGateway, error) {
+2026-12-31T05:08:10.5608038Z  	var c rrRightsConfig
+2026-12-31T05:08:10.5608331Z -	if err := rrStorageReadJSON(os.Getenv("REEFER_RIGHTS_GATEWAY_CONFIG"), &c); err != nil { return rrRightsGateway{}, err }
+2026-12-31T05:08:10.5608710Z +	if err := rrStorageReadJSON(os.Getenv("REEFER_RIGHTS_GATEWAY_CONFIG"), &c); err != nil {
+2026-12-31T05:08:10.5608956Z +		return rrRightsGateway{}, err
+2026-12-31T05:08:10.5609097Z +	}
+2026-12-31T05:08:10.5609234Z  	return newRRRightsGateway(c, nil)
+2026-12-31T05:08:10.5609378Z  }
+2026-12-31T05:08:10.5609483Z  
+2026-12-31T05:08:10.5609651Z  func runRRRightsBinding(ctx context.Context) error {
+2026-12-31T05:08:10.5609845Z  	g, err := loadRRRightsGateway()
+2026-12-31T05:08:10.5610003Z -	if err != nil { return err }
+2026-12-31T05:08:10.5610145Z +	if err != nil {
+2026-12-31T05:08:10.5610268Z +		return err
+2026-12-31T05:08:10.5610383Z +	}
+2026-12-31T05:08:10.5610510Z  	f, l, b, err := g.binding(ctx)
+2026-12-31T05:08:10.5610660Z -	if err != nil { return err }
+2026-12-31T05:08:10.5610806Z +	if err != nil {
+2026-12-31T05:08:10.5610927Z +		return err
+2026-12-31T05:08:10.5611037Z +	}
+2026-12-31T05:08:10.5611307Z  	return json.NewEncoder(os.Stdout).Encode(map[string]any{"chain_id": g.cfg.ChainID, "network": g.cfg.Network,
+2026-12-31T05:08:10.5611747Z  		"genesis_hash": g.cfg.GenesisHash, "finalized": f, "current": l, "binding": b, "checked_at": time.Now().UTC()})
+2026-12-31T05:08:10.5612010Z  }
+2026-12-31T05:08:10.5612208Z  
+2026-12-31T05:08:10.5612358Z  func runRRRightsGateway(ctx context.Context) error {
+2026-12-31T05:08:10.5612554Z  	g, err := loadRRRightsGateway()
+2026-12-31T05:08:10.5612706Z -	if err != nil { return err }
+2026-12-31T05:08:10.5613053Z -	if g.cfg.Network != "local" || g.cfg.Listen == "" || len(g.token) < 32 || strings.ContainsAny(g.token, " \t\r\n,") { return reefer.ErrRightsUnavailable }
+2026-12-31T05:08:10.5613418Z -	if _, _, _, err := g.binding(ctx); err != nil { return err }
+2026-12-31T05:08:10.5613606Z +	if err != nil {
+2026-12-31T05:08:10.5613725Z +		return err
+2026-12-31T05:08:10.5613833Z +	}
+2026-12-31T05:08:10.5614061Z +	if g.cfg.Network != "local" || g.cfg.Listen == "" || len(g.token) < 32 || strings.ContainsAny(g.token, " \t\r\n,") {
+2026-12-31T05:08:10.5614340Z +		return reefer.ErrRightsUnavailable
+2026-12-31T05:08:10.5614489Z +	}
+2026-12-31T05:08:10.5614617Z +	if _, _, _, err := g.binding(ctx); err != nil {
+2026-12-31T05:08:10.5614785Z +		return err
+2026-12-31T05:08:10.5614896Z +	}
+2026-12-31T05:08:10.5615363Z  	s := &http.Server{Addr: g.cfg.Listen, Handler: g, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10}
+2026-12-31T05:08:10.5615805Z  	done := make(chan error, 1)
+2026-12-31T05:08:10.5616058Z  	go func() { done <- s.ListenAndServeTLS(g.cfg.TLSCert, g.cfg.TLSKey) }()
+2026-12-31T05:08:10.5616275Z  	select {
+2026-12-31T05:08:10.5616492Z -	case err := <-done: return err
+2026-12-31T05:08:10.5616642Z +	case err := <-done:
+2026-12-31T05:08:10.5616767Z +		return err
+2026-12-31T05:08:10.5616897Z  	case <-ctx.Done():
+2026-12-31T05:08:10.5617125Z  		stop, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+2026-12-31T05:08:10.5617346Z  		defer cancel()
+2026-12-31T05:08:10.5629606Z ##[error]Process completed with exit code 1.
+2026-12-31T05:08:10.5673134Z ##[group]Run set -euo pipefail
+2026-12-31T05:08:10.5673350Z [36;1mset -euo pipefail[0m
+2026-12-31T05:08:10.5673504Z [36;1me="$RUNNER_TEMP/rr-r06"[0m
+2026-12-31T05:08:10.5673787Z [36;1mfor n in 3 4 5 6; do python3 "scripts/verify-reefer-review-rr$n.py"; done 2>&1 | tee "$e/verifiers.log"[0m
+2026-12-31T05:08:10.5674162Z [36;1mpython3 scripts/verify-reefer-review-audit.py 2>&1 | tee -a "$e/verifiers.log"[0m
+2026-12-31T05:08:10.5707527Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:08:10.5707798Z env:
+2026-12-31T05:08:10.5707981Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:08:10.5708239Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:08:10.5708444Z ##[endgroup]
+2026-12-31T05:08:10.5933159Z Reefer Review RR-3 verifier: PASS
+2026-12-31T05:08:10.6135725Z Reefer Review RR-4 verifier: PASS
+2026-12-31T05:08:10.6340003Z Reefer Review RR-5 verifier: PASS
+2026-12-31T05:08:10.6537918Z Reefer Review RR-6 verifier: PASS
+2026-12-31T05:08:10.6754380Z Reefer Review repository audit verifier: PASS
+2026-12-31T05:08:10.6827081Z ##[group]Run set -euo pipefail
+2026-12-31T05:08:10.6827306Z [36;1mset -euo pipefail[0m
+2026-12-31T05:08:10.6827460Z [36;1mcd "$RUNNER_TEMP/rr-r06"[0m
+2026-12-31T05:08:10.6827923Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs -r sha256sum > SHA256SUMS[0m
+2026-12-31T05:08:10.6828300Z [36;1mcat SHA256SUMS[0m
+2026-12-31T05:08:10.6861913Z shell: /usr/bin/bash -e {0}
+2026-12-31T05:08:10.6862076Z env:
+2026-12-31T05:08:10.6862233Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:08:10.6862502Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:08:10.6862716Z ##[endgroup]
+2026-12-31T05:08:10.6997568Z 25c8f7cc30febc4e2f2cb0269227718805ef784fbd464593ea74e3e714489265  format.diff
+2026-12-31T05:08:10.6998331Z 9f161eff18f3e12a2e622b6f0fd90d1f36e4b9b89d8516cfc67ce4442c478c6a  go-version.txt
+2026-12-31T05:08:10.6998866Z 1e590c08c6405d596971f6f4366c1a0ad426ae52f38ade41473f793b2f8e9a9f  original-source.txt
+2026-12-31T05:08:10.6999529Z a378f418a9baaf9f18b8d9f958a2a275a00813135542d46435922525c1f3d6c6  verifiers.log
+2026-12-31T05:08:10.7041403Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T05:08:10.7041581Z with:
+2026-12-31T05:08:10.7041709Z   name: rr-r06-exact-source
+2026-12-31T05:08:10.7041863Z   path: /home/runner/work/_temp/rr-r06
+2026-12-31T05:08:10.7042028Z   if-no-files-found: error
+2026-12-31T05:08:10.7042170Z   compression-level: 6
+2026-12-31T05:08:10.7042308Z   overwrite: false
+2026-12-31T05:08:10.7042438Z   include-hidden-files: false
+2026-12-31T05:08:10.7042595Z env:
+2026-12-31T05:08:10.7042739Z   EXPECTED_SHA: 883e064af9328a6d52451b24e69a4487a63b870b
+2026-12-31T05:08:10.7042973Z   CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+2026-12-31T05:08:10.7043173Z ##[endgroup]
+2026-12-31T05:08:10.8330242Z (node:2947) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T05:08:10.8330687Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T05:08:10.8395303Z With the provided path, there will be 5 files uploaded
+2026-12-31T05:08:10.8399166Z Artifact name is valid!
+2026-12-31T05:08:10.8399553Z Root directory input is valid!
+2026-12-31T05:08:11.1131990Z Beginning upload of artifact content to blob storage
+2026-12-31T05:08:11.1319144Z (node:2947) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T05:08:11.2584867Z Uploaded bytes 5714
+2026-12-31T05:08:11.2933804Z Finished uploading artifact content to blob storage!
+2026-12-31T05:08:11.2934812Z SHA256 digest of uploaded artifact zip is e7de7d863f9ea24cc60c8544c97bff3c4c5b8f268288ec0afc29ed073ba5734f
+2026-12-31T05:08:11.2935513Z Finalizing artifact upload
+2026-12-31T05:08:11.6289567Z Artifact rr-r06-exact-source.zip successfully finalized. Artifact ID 18304743516
+2026-12-31T05:08:11.6290316Z Artifact rr-r06-exact-source has been successfully uploaded! Final size is 5714 bytes. Artifact ID is 18304743516
+2026-12-31T05:08:11.6295014Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52906189538/artifacts/18304743516
+2026-12-31T05:08:11.6471744Z Post job cleanup.
+2026-12-31T05:08:11.7198757Z [command]/usr/bin/git version
+2026-12-31T05:08:11.7240675Z git version 2.56.1
+2026-12-31T05:08:11.7274178Z Temporarily overriding HOME='/home/runner/work/_temp/17a61cd1-22df-451a-abae-df3f8935f7d7' before making global git config changes
+2026-12-31T05:08:11.7274774Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T05:08:11.7279583Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T05:08:11.7330118Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T05:08:11.7370962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T05:08:11.7726937Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T05:08:11.7748730Z http.https://github.com/.extraheader
+2026-12-31T05:08:11.7774824Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T05:08:11.7810410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T05:08:11.8120855Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T05:08:11.8156791Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T05:08:11.8577082Z Cleaning up orphan processes
+2026-12-31T05:08:11.8852384Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

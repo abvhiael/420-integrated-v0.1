@@ -1,0 +1,13 @@
+{
+  "milestone": "RR-R06",
+  "qualified_source_sha": "1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb",
+  "runs": [
+    52906189538,
+    52906316869,
+    52906643723
+  ],
+  "archive_run_id": 52911257075,
+  "scope": "five static verifiers, format, 109 race test/subtest passes, vet, executable build and actual local canonical Registry/Rights EVM",
+  "initial_failures": "formatter comparison and executable output directory collision corrected; passing evidence retained",
+  "live_deployment": false
+}

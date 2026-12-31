@@ -1,0 +1,503 @@
+diff --git a/cmd/reefer-review/rights_gateway.go b/cmd/reefer-review/rights_gateway.go
+index 535d030..a9a270f 100644
+--- a/cmd/reefer-review/rights_gateway.go
++++ b/cmd/reefer-review/rights_gateway.go
+@@ -24,22 +24,22 @@ import (
+ // Live binding verification is read-only; the integrated app still refuses
+ // deployment to a live network until RR-R18.
+ type rrRightsConfig struct {
+-	ChainID         uint64 `json:"chain_id"`
+-	Network         string `json:"network"`
+-	RPCURL          string `json:"rpc_url"`
+-	GenesisHash     string `json:"genesis_hash"`
+-	Registry        string `json:"registry"`
+-	RegistryCodeHash string `json:"registry_code_hash"`
++	ChainID            uint64 `json:"chain_id"`
++	Network            string `json:"network"`
++	RPCURL             string `json:"rpc_url"`
++	GenesisHash        string `json:"genesis_hash"`
++	Registry           string `json:"registry"`
++	RegistryCodeHash   string `json:"registry_code_hash"`
+ 	CapabilityCodeHash string `json:"capability_code_hash"`
+-	MaxHeadAgeSeconds uint64 `json:"max_head_age_seconds"`
+-	ManifestHash    string `json:"manifest_hash"`
+-	InterfaceHash   string `json:"interface_hash"`
+-	DependencyRoot  string `json:"dependency_root"`
+-	Confirmations   uint64 `json:"confirmations"`
+-	Listen          string `json:"listen"`
+-	TLSCert         string `json:"tls_cert"`
+-	TLSKey          string `json:"tls_key"`
+-	TokenEnv        string `json:"token_env"`
++	MaxHeadAgeSeconds  uint64 `json:"max_head_age_seconds"`
++	ManifestHash       string `json:"manifest_hash"`
++	InterfaceHash      string `json:"interface_hash"`
++	DependencyRoot     string `json:"dependency_root"`
++	Confirmations      uint64 `json:"confirmations"`
++	Listen             string `json:"listen"`
++	TLSCert            string `json:"tls_cert"`
++	TLSKey             string `json:"tls_key"`
++	TokenEnv           string `json:"token_env"`
+ }
+ 
+ type rrRightsBlock struct {
+@@ -52,13 +52,13 @@ type rrRightsWord [32]byte
+ 
+ type rrRightsBinding struct {
+ 	Registry, Router, Claims, Assets, Policy, Licenses, Authorization, Capability string
+-	Version uint32
+-	RouterCodeHash, ManifestHash, DependencyRoot, InterfaceHash string
++	Version                                                                       uint32
++	RouterCodeHash, ManifestHash, DependencyRoot, InterfaceHash                   string
+ }
+ 
+ type rrRightsGateway struct {
+-	cfg rrRightsConfig
+-	rpc ethadapter.RPC
++	cfg   rrRightsConfig
++	rpc   ethadapter.RPC
+ 	token string
+ }
+ 
+@@ -215,32 +215,50 @@ func (g rrRightsGateway) resolve(ctx context.Context, b rrRightsBlock) (rrRights
+ 	}
+ 	out = rrRightsBinding{Registry: c.Registry, Router: current[0].address(), Version: uint32(version), RouterCodeHash: current[1].hex(),
+ 		ManifestHash: c.ManifestHash, DependencyRoot: c.DependencyRoot, InterfaceHash: c.InterfaceHash}
+-	if out.Claims, err = g.address(ctx, b, out.Router, "claims()"); err != nil { return out, err }
+-	if out.Licenses, err = g.address(ctx, b, out.Router, "licenses()"); err != nil { return out, err }
+-	if out.Assets, err = g.address(ctx, b, out.Claims, "assets()"); err != nil { return out, err }
+-	if out.Policy, err = g.address(ctx, b, out.Claims, "policy()"); err != nil { return out, err }
+-	if out.Authorization, err = g.address(ctx, b, out.Claims, "authorization()"); err != nil { return out, err }
+-	if out.Capability, err = g.address(ctx, b, out.Authorization, "capabilityRegistry()"); err != nil { return out, err }
++	if out.Claims, err = g.address(ctx, b, out.Router, "claims()"); err != nil {
++		return out, err
++	}
++	if out.Licenses, err = g.address(ctx, b, out.Router, "licenses()"); err != nil {
++		return out, err
++	}
++	if out.Assets, err = g.address(ctx, b, out.Claims, "assets()"); err != nil {
++		return out, err
++	}
++	if out.Policy, err = g.address(ctx, b, out.Claims, "policy()"); err != nil {
++		return out, err
++	}
++	if out.Authorization, err = g.address(ctx, b, out.Claims, "authorization()"); err != nil {
++		return out, err
++	}
++	if out.Capability, err = g.address(ctx, b, out.Authorization, "capabilityRegistry()"); err != nil {
++		return out, err
++	}
+ 	for _, link := range []struct{ from, sig, to string }{
+ 		{out.Assets, "authorization()", out.Authorization}, {out.Licenses, "authorization()", out.Authorization},
+ 		{out.Licenses, "claims()", out.Claims},
+ 	} {
+ 		target, err := g.address(ctx, b, link.from, link.sig)
+-		if err != nil || target != link.to { return out, reefer.ErrRightsUnavailable }
++		if err != nil || target != link.to {
++			return out, reefer.ErrRightsUnavailable
++		}
+ 	}
+ 	// Exact ordered dependency commitment from RightsDeploymentBinding420.
+ 	addrs := []string{out.Capability, out.Authorization, out.Policy, out.Assets, out.Claims, out.Licenses, out.Router}
+ 	seen := map[string]bool{c.Registry: true}
+ 	var encoded []byte
+ 	for _, addr := range addrs {
+-		if seen[addr] { return out, reefer.ErrRightsUnavailable }
++		if seen[addr] {
++			return out, reefer.ErrRightsUnavailable
++		}
+ 		seen[addr] = true
+ 		w := rrRightsAddressWord(addr)
+ 		encoded = append(encoded, w[:]...)
+ 	}
+ 	for _, addr := range addrs[1:] {
+ 		hash, err := g.codeHash(ctx, b, addr)
+-		if err != nil || (addr == out.Router && hash != out.RouterCodeHash) { return out, reefer.ErrRightsUnavailable }
++		if err != nil || (addr == out.Router && hash != out.RouterCodeHash) {
++			return out, reefer.ErrRightsUnavailable
++		}
+ 		w := rrRightsID(hash)
+ 		encoded = append(encoded, w[:]...)
+ 	}
+@@ -252,15 +270,25 @@ func (g rrRightsGateway) resolve(ctx context.Context, b rrRightsBlock) (rrRights
+ 
+ func (g rrRightsGateway) snapshots(ctx context.Context) (rrRightsBlock, rrRightsBlock, error) {
+ 	var chain string
+-	if err := g.rpc.Call(ctx, "eth_chainId", []any{}, &chain); err != nil { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
++	if err := g.rpc.Call(ctx, "eth_chainId", []any{}, &chain); err != nil {
++		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
++	}
+ 	n, err := rrRightsQuantity(chain)
+-	if err != nil || n != g.cfg.ChainID { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
++	if err != nil || n != g.cfg.ChainID {
++		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
++	}
+ 	genesis, err := g.block(ctx, "0x0")
+-	if err != nil || genesis.Number != "0x0" || genesis.Hash != g.cfg.GenesisHash { return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable }
++	if err != nil || genesis.Number != "0x0" || genesis.Hash != g.cfg.GenesisHash {
++		return rrRightsBlock{}, rrRightsBlock{}, reefer.ErrRightsUnavailable
++	}
+ 	final, err := g.block(ctx, "finalized")
+-	if err != nil { return final, rrRightsBlock{}, err }
++	if err != nil {
++		return final, rrRightsBlock{}, err
++	}
+ 	head, err := g.block(ctx, "latest")
+-	if err != nil { return final, head, err }
++	if err != nil {
++		return final, head, err
++	}
+ 	f, _ := rrRightsQuantity(final.Number)
+ 	l, _ := rrRightsQuantity(head.Number)
+ 	ft, _ := rrRightsQuantity(final.Timestamp)
+@@ -275,15 +303,27 @@ func (g rrRightsGateway) snapshots(ctx context.Context) (rrRightsBlock, rrRights
+ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrRightsBinding, req reefer.RightsAssertionRequest) (rrRightsWord, error) {
+ 	var zero rrRightsWord
+ 	subjectID, rightID, err := reefer.RevisionRightsIDs(req)
+-	if err != nil { return zero, err }
++	if err != nil {
++		return zero, err
++	}
+ 	exists, err := g.words(ctx, b, binding.Assets, "exists(bytes32)", 1, rrRightsID(subjectID))
+-	if err != nil { return zero, err }
+-	if exists[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
++	if err != nil {
++		return zero, err
++	}
++	if exists[0] != rrRightsUint(1) {
++		return zero, reefer.ErrRightsInvalidated
++	}
+ 	effective, err := g.words(ctx, b, binding.Router, "isRightEffective(bytes32)", 1, rrRightsID(rightID))
+-	if err != nil { return zero, err }
+-	if effective[0] != rrRightsUint(1) { return zero, reefer.ErrRightsInvalidated }
++	if err != nil {
++		return zero, err
++	}
++	if effective[0] != rrRightsUint(1) {
++		return zero, reefer.ErrRightsInvalidated
++	}
+ 	subject, err := g.words(ctx, b, binding.Assets, "subject(bytes32)", 6, rrRightsID(subjectID))
+-	if err != nil { return zero, err }
++	if err != nil {
++		return zero, err
++	}
+ 	class := rrRightsID(rrRightsHash([]byte("420/RIGHTS/CLASS/COPYRIGHT/V1")))
+ 	typeID := rrRightsID(rrRightsHash([]byte("420/REEFER-REVIEW/ARTICLE-REVISION/V1")))
+ 	if subject[0] != typeID || subject[1].address() != req.Wallet || subject[2] != rrRightsID(subjectID) ||
+@@ -291,7 +331,9 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+ 		return zero, reefer.ErrRightsInvalidated
+ 	}
+ 	claim, err := g.words(ctx, b, binding.Claims, "claim(bytes32)", 10, rrRightsID(rightID))
+-	if err != nil { return zero, err }
++	if err != nil {
++		return zero, err
++	}
+ 	from, ok := claim[5].number()
+ 	until, valid := claim[6].number()
+ 	stamp, _ := rrRightsQuantity(b.Timestamp)
+@@ -301,7 +343,9 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+ 		return zero, reefer.ErrRightsInvalidated
+ 	}
+ 	policy, err := g.words(ctx, b, binding.Policy, "getRightClass(bytes32)", 4, class)
+-	if err != nil { return zero, err }
++	if err != nil {
++		return zero, err
++	}
+ 	if policy[0] == zero || policy[1] == zero || policy[2] != rrRightsUint(1) || policy[3] != rrRightsUint(1) {
+ 		return zero, reefer.ErrRightsInvalidated
+ 	}
+@@ -310,12 +354,20 @@ func (g rrRightsGateway) claim(ctx context.Context, b rrRightsBlock, binding rrR
+ 
+ func (g rrRightsGateway) binding(ctx context.Context) (rrRightsBlock, rrRightsBlock, rrRightsBinding, error) {
+ 	f, l, err := g.snapshots(ctx)
+-	if err != nil { return f, l, rrRightsBinding{}, err }
++	if err != nil {
++		return f, l, rrRightsBinding{}, err
++	}
+ 	fb, err := g.resolve(ctx, f)
+-	if err != nil { return f, l, fb, err }
++	if err != nil {
++		return f, l, fb, err
++	}
+ 	lb, err := g.resolve(ctx, l)
+-	if err != nil || lb != fb { return f, l, fb, reefer.ErrRightsUnavailable }
+-	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil { return f, l, fb, reefer.ErrRightsUnavailable }
++	if err != nil || lb != fb {
++		return f, l, fb, reefer.ErrRightsUnavailable
++	}
++	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil {
++		return f, l, fb, reefer.ErrRightsUnavailable
++	}
+ 	return f, l, fb, nil
+ }
+ 
+@@ -326,17 +378,27 @@ func (g rrRightsGateway) assert(ctx context.Context, req reefer.RightsAssertionR
+ 		return e, reefer.ErrRightsInvalidated
+ 	}
+ 	f, l, binding, err := g.binding(ctx)
+-	if err != nil { return e, err }
++	if err != nil {
++		return e, err
++	}
+ 	claim, err := g.claim(ctx, f, binding, req)
+-	if err != nil { return e, err }
++	if err != nil {
++		return e, err
++	}
+ 	current, err := g.claim(ctx, l, binding, req)
+-	if err != nil { return e, err }
+-	if current != claim { return e, reefer.ErrRightsInvalidated }
+-	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil { return e, reefer.ErrRightsUnavailable }
++	if err != nil {
++		return e, err
++	}
++	if current != claim {
++		return e, reefer.ErrRightsInvalidated
++	}
++	if g.unchanged(ctx, f) != nil || g.unchanged(ctx, l) != nil {
++		return e, reefer.ErrRightsUnavailable
++	}
+ 	height, _ := rrRightsQuantity(f.Number)
+ 	e = reefer.RightsProvenance{ServiceID: reefer.RightsServiceID, SubjectID: subject, RightID: right, ClaimID: right,
+ 		Actor: req.Actor, PublicationID: req.PublicationID, Revision: req.Revision,
+-		HolderWallet: req.Wallet, EvidenceHash: claim.hex(), ProvenanceHash: "0x"+req.BodyDigest, BodyDigest: req.BodyDigest,
++		HolderWallet: req.Wallet, EvidenceHash: claim.hex(), ProvenanceHash: "0x" + req.BodyDigest, BodyDigest: req.BodyDigest,
+ 		ChainID: req.ChainID, Network: req.Network, RegistryRef: binding.Registry, RouterRef: binding.Router,
+ 		GenesisHash: g.cfg.GenesisHash, RegistryVersion: binding.Version, ManifestHash: binding.ManifestHash,
+ 		DependencyRoot: binding.DependencyRoot, InterfaceHash: binding.InterfaceHash, RouterCodeHash: binding.RouterCodeHash,
+@@ -346,9 +408,13 @@ func (g rrRightsGateway) assert(ctx context.Context, req reefer.RightsAssertionR
+ 
+ func (g rrRightsGateway) revalidate(ctx context.Context, old reefer.RightsProvenance) error {
+ 	req := reefer.RightsRequestFromEvidence(old)
+-	if reefer.ValidateRevisionRights(req, old) != nil { return reefer.ErrRightsInvalidated }
++	if reefer.ValidateRevisionRights(req, old) != nil {
++		return reefer.ErrRightsInvalidated
++	}
+ 	current, err := g.assert(ctx, req)
+-	if err != nil { return err }
++	if err != nil {
++		return err
++	}
+ 	if old.BlockNumber > current.BlockNumber || old.RegistryRef != current.RegistryRef || old.GenesisHash != current.GenesisHash ||
+ 		old.RouterRef != current.RouterRef || old.RegistryVersion != current.RegistryVersion ||
+ 		old.ManifestHash != current.ManifestHash || old.DependencyRoot != current.DependencyRoot ||
+@@ -356,14 +422,26 @@ func (g rrRightsGateway) revalidate(ctx context.Context, old reefer.RightsProven
+ 		return reefer.ErrRightsInvalidated
+ 	}
+ 	b, err := g.block(ctx, fmt.Sprintf("0x%x", old.BlockNumber))
+-	if err != nil { return err }
+-	if b.Hash != old.BlockHash || b.Number != fmt.Sprintf("0x%x", old.BlockNumber) { return reefer.ErrRightsInvalidated }
++	if err != nil {
++		return err
++	}
++	if b.Hash != old.BlockHash || b.Number != fmt.Sprintf("0x%x", old.BlockNumber) {
++		return reefer.ErrRightsInvalidated
++	}
+ 	historical, err := g.resolve(ctx, b)
+-	if err != nil { return err }
+-	if historical.Registry != old.RegistryRef || historical.Router != old.RouterRef || historical.Version != old.RegistryVersion || historical.RouterCodeHash != old.RouterCodeHash { return reefer.ErrRightsInvalidated }
++	if err != nil {
++		return err
++	}
++	if historical.Registry != old.RegistryRef || historical.Router != old.RouterRef || historical.Version != old.RegistryVersion || historical.RouterCodeHash != old.RouterCodeHash {
++		return reefer.ErrRightsInvalidated
++	}
+ 	claim, err := g.claim(ctx, b, historical, req)
+-	if err != nil { return err }
+-	if claim.hex() != old.EvidenceHash { return reefer.ErrRightsInvalidated }
++	if err != nil {
++		return err
++	}
++	if claim.hex() != old.EvidenceHash {
++		return reefer.ErrRightsInvalidated
++	}
+ 	return g.unchanged(ctx, b)
+ }
+ 
+@@ -383,24 +461,43 @@ func (g rrRightsGateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 		w.WriteHeader(http.StatusUnauthorized)
+ 		return
+ 	}
+-	if r.URL.RawQuery != "" { w.WriteHeader(http.StatusBadRequest); return }
++	if r.URL.RawQuery != "" {
++		w.WriteHeader(http.StatusBadRequest)
++		return
++	}
+ 	ctx, cancel := context.WithTimeout(r.Context(), 25*time.Second)
+ 	defer cancel()
+ 	switch r.URL.Path {
+ 	case "/health":
+-		if r.Method != http.MethodGet { w.WriteHeader(http.StatusMethodNotAllowed); return }
+-		if _, _, _, err := g.binding(ctx); err != nil { rrRightsRespond(w, err); return }
++		if r.Method != http.MethodGet {
++			w.WriteHeader(http.StatusMethodNotAllowed)
++			return
++		}
++		if _, _, _, err := g.binding(ctx); err != nil {
++			rrRightsRespond(w, err)
++			return
++		}
+ 		_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: reefer.RightsServiceID, ChainID: g.cfg.ChainID, Network: g.cfg.Network, Ready: true, Protocol: reefer.CanonicalRightsProtocol})
+ 	case "/assert":
+ 		var req reefer.RightsAssertionRequest
+-		if !rrStorageRequest(w, r, &req) { return }
++		if !rrStorageRequest(w, r, &req) {
++			return
++		}
+ 		e, err := g.assert(ctx, req)
+-		if err != nil { rrRightsRespond(w, err); return }
++		if err != nil {
++			rrRightsRespond(w, err)
++			return
++		}
+ 		_ = json.NewEncoder(w).Encode(e)
+ 	case "/revalidate":
+ 		var e reefer.RightsProvenance
+-		if !rrStorageRequest(w, r, &e) { return }
+-		if err := g.revalidate(ctx, e); err != nil { rrRightsRespond(w, err); return }
++		if !rrStorageRequest(w, r, &e) {
++			return
++		}
++		if err := g.revalidate(ctx, e); err != nil {
++			rrRightsRespond(w, err)
++			return
++		}
+ 		w.WriteHeader(http.StatusNoContent)
+ 	default:
+ 		w.WriteHeader(http.StatusNotFound)
+@@ -417,9 +514,13 @@ func newRRRightsGateway(c rrRightsConfig, client *http.Client) (rrRightsGateway,
+ 		return g, reefer.ErrRightsUnavailable
+ 	}
+ 	for _, hash := range []string{c.GenesisHash, c.RegistryCodeHash, c.CapabilityCodeHash, c.ManifestHash, c.InterfaceHash, c.DependencyRoot} {
+-		if !rrStorageHex(hash, 32, true) { return g, reefer.ErrRightsUnavailable }
++		if !rrStorageHex(hash, 32, true) {
++			return g, reefer.ErrRightsUnavailable
++		}
++	}
++	if client == nil {
++		client = providerHTTPClient()
+ 	}
+-	if client == nil { client = providerHTTPClient() }
+ 	copyClient := *client
+ 	copyClient.CheckRedirect = providerHTTPClient().CheckRedirect
+ 	g.rpc, _ = ethadapter.NewHTTPRPC(c.RPCURL, &copyClient)
+@@ -429,29 +530,42 @@ func newRRRightsGateway(c rrRightsConfig, client *http.Client) (rrRightsGateway,
+ 
+ func loadRRRightsGateway() (rrRightsGateway, error) {
+ 	var c rrRightsConfig
+-	if err := rrStorageReadJSON(os.Getenv("REEFER_RIGHTS_GATEWAY_CONFIG"), &c); err != nil { return rrRightsGateway{}, err }
++	if err := rrStorageReadJSON(os.Getenv("REEFER_RIGHTS_GATEWAY_CONFIG"), &c); err != nil {
++		return rrRightsGateway{}, err
++	}
+ 	return newRRRightsGateway(c, nil)
+ }
+ 
+ func runRRRightsBinding(ctx context.Context) error {
+ 	g, err := loadRRRightsGateway()
+-	if err != nil { return err }
++	if err != nil {
++		return err
++	}
+ 	f, l, b, err := g.binding(ctx)
+-	if err != nil { return err }
++	if err != nil {
++		return err
++	}
+ 	return json.NewEncoder(os.Stdout).Encode(map[string]any{"chain_id": g.cfg.ChainID, "network": g.cfg.Network,
+ 		"genesis_hash": g.cfg.GenesisHash, "finalized": f, "current": l, "binding": b, "checked_at": time.Now().UTC()})
+ }
+ 
+ func runRRRightsGateway(ctx context.Context) error {
+ 	g, err := loadRRRightsGateway()
+-	if err != nil { return err }
+-	if g.cfg.Network != "local" || g.cfg.Listen == "" || len(g.token) < 32 || strings.ContainsAny(g.token, " \t\r\n,") { return reefer.ErrRightsUnavailable }
+-	if _, _, _, err := g.binding(ctx); err != nil { return err }
+-	s := &http.Server{Addr: g.cfg.Listen, Handler: g, ReadHeaderTimeout: 5*time.Second, ReadTimeout: 10*time.Second, WriteTimeout: 30*time.Second, IdleTimeout: 30*time.Second, MaxHeaderBytes: 16<<10}
++	if err != nil {
++		return err
++	}
++	if g.cfg.Network != "local" || g.cfg.Listen == "" || len(g.token) < 32 || strings.ContainsAny(g.token, " \t\r\n,") {
++		return reefer.ErrRightsUnavailable
++	}
++	if _, _, _, err := g.binding(ctx); err != nil {
++		return err
++	}
++	s := &http.Server{Addr: g.cfg.Listen, Handler: g, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10}
+ 	done := make(chan error, 1)
+ 	go func() { done <- s.ListenAndServeTLS(g.cfg.TLSCert, g.cfg.TLSKey) }()
+ 	select {
+-	case err := <-done: return err
++	case err := <-done:
++		return err
+ 	case <-ctx.Done():
+ 		stop, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+ 		defer cancel()
+@@ -472,8 +586,8 @@ func runRRRightsSubject() error {
+ 	}
+ 	return json.NewEncoder(os.Stdout).Encode(map[string]string{
+ 		"subject_id": subject, "right_id": right,
+-		"subject_type": rrRightsHash([]byte("420/REEFER-REVIEW/ARTICLE-REVISION/V1")),
+-		"metadata_hash": subject, "provenance_hash": "0x"+req.BodyDigest,
++		"subject_type":  rrRightsHash([]byte("420/REEFER-REVIEW/ARTICLE-REVISION/V1")),
++		"metadata_hash": subject, "provenance_hash": "0x" + req.BodyDigest,
+ 		"right_class": rrRightsHash([]byte("420/RIGHTS/CLASS/COPYRIGHT/V1")),
+ 	})
+ }
+diff --git a/reefer-review/rights_provenance.go b/reefer-review/rights_provenance.go
+index 7a02178..da4f7a6 100644
+--- a/reefer-review/rights_provenance.go
++++ b/reefer-review/rights_provenance.go
+@@ -22,30 +22,30 @@ type RightsAssertionRequest struct {
+ }
+ 
+ type RightsProvenance struct {
+-	Actor           string `json:"actor,omitempty"`
+-	PublicationID   string `json:"publication_id,omitempty"`
+-	Revision        int    `json:"revision,omitempty"`
+-	GenesisHash     string `json:"genesis_hash,omitempty"`
+-	RegistryVersion uint32 `json:"registry_version,omitempty"`
+-	ManifestHash    string `json:"manifest_hash,omitempty"`
+-	DependencyRoot  string `json:"dependency_root,omitempty"`
+-	InterfaceHash   string `json:"interface_hash,omitempty"`
+-	RouterCodeHash  string `json:"router_code_hash,omitempty"`
+-	ServiceID      string    `json:"service_id"`
+-	SubjectID      string    `json:"subject_id"`
+-	RightID        string    `json:"right_id"`
+-	ClaimID        string    `json:"claim_id"`
+-	HolderWallet   string    `json:"holder_wallet"`
+-	EvidenceHash   string    `json:"evidence_hash"`
+-	ProvenanceHash string    `json:"provenance_hash"`
+-	BodyDigest     string    `json:"body_digest"`
+-	ChainID        uint64    `json:"chain_id"`
+-	Network        string    `json:"network"`
+-	RegistryRef    string    `json:"registry_ref"`
+-	RouterRef      string    `json:"router_ref"`
+-	BlockNumber    uint64    `json:"block_number"`
+-	BlockHash      string    `json:"block_hash"`
+-	VerifiedAt     time.Time `json:"verified_at"`
++	Actor           string    `json:"actor,omitempty"`
++	PublicationID   string    `json:"publication_id,omitempty"`
++	Revision        int       `json:"revision,omitempty"`
++	GenesisHash     string    `json:"genesis_hash,omitempty"`
++	RegistryVersion uint32    `json:"registry_version,omitempty"`
++	ManifestHash    string    `json:"manifest_hash,omitempty"`
++	DependencyRoot  string    `json:"dependency_root,omitempty"`
++	InterfaceHash   string    `json:"interface_hash,omitempty"`
++	RouterCodeHash  string    `json:"router_code_hash,omitempty"`
++	ServiceID       string    `json:"service_id"`
++	SubjectID       string    `json:"subject_id"`
++	RightID         string    `json:"right_id"`
++	ClaimID         string    `json:"claim_id"`
++	HolderWallet    string    `json:"holder_wallet"`
++	EvidenceHash    string    `json:"evidence_hash"`
++	ProvenanceHash  string    `json:"provenance_hash"`
++	BodyDigest      string    `json:"body_digest"`
++	ChainID         uint64    `json:"chain_id"`
++	Network         string    `json:"network"`
++	RegistryRef     string    `json:"registry_ref"`
++	RouterRef       string    `json:"router_ref"`
++	BlockNumber     uint64    `json:"block_number"`
++	BlockHash       string    `json:"block_hash"`
++	VerifiedAt      time.Time `json:"verified_at"`
+ }
+ 
+ type RightsProvenanceProvider interface {

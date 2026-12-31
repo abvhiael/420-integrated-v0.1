@@ -1,0 +1,18 @@
+=== RUN   TestRRR06LocalCanonicalRightsEVM
+    rights_gateway_evm_test.go:113: LOCAL_REGISTRY_BINDING genesis=0x7402ebbae669193e50dbeb95c165b1e8beb38bcdc5821b6d27ccea8a6dc22ef2 registry=0xb7a5bd0345ef1cc5e66bf61bdec17d2461fbd968 router=0x427f7c59ed72bcf26dffc634fef3034e00922dd8 code=0x45346317c0c00b2aa447db290176570ede5d05b8227c360f75ccb6fd93b85a55 dependency=0x496d2681142f92cabed74851c85bf76844494be00e353504d4e9c83e38d6abce final=0x2c74b6f448a8acb45cc7328232df94103a202cbd7f2e4c5550dbb70a2976604b
+2026/12/31 05:12:36 reefer_http method=POST status=200 duration_ms=4
+2026/12/31 05:12:36 reefer_http method=POST status=403 duration_ms=45
+2026/12/31 05:12:36 reefer_http method=POST status=403 duration_ms=47
+2026/12/31 05:12:36 reefer_http method=POST status=200 duration_ms=64
+2026/12/31 05:12:36 reefer_http method=GET status=200 duration_ms=73
+2026/12/31 05:12:36 reefer_http method=GET status=503 duration_ms=2
+2026/12/31 05:12:36 reefer_http method=GET status=200 duration_ms=78
+2026/12/31 05:12:36 reefer_http method=PUT status=403 duration_ms=46
+2026/12/31 05:12:37 reefer_http method=PUT status=200 duration_ms=62
+2026/12/31 05:12:37 reefer_http method=GET status=403 duration_ms=51
+2026/12/31 05:12:37 reefer_http method=GET status=200 duration_ms=46
+2026/12/31 05:12:37 reefer_http method=GET status=403 duration_ms=46
+    rights_gateway_evm_test.go:291: PASS actual Registry/Rights contracts: revision and digest binding, holder, finality, outage/recovery, transfer, reorg, deprecation/version recovery, policy invalidation
+--- PASS: TestRRR06LocalCanonicalRightsEVM (1.67s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.693s

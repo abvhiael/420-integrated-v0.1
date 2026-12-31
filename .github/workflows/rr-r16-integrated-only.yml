@@ -1,77 +1,49 @@
-name: RR-R16 isolated executable and evidence qualification
+name: RR-R16 readiness checkout correction only
 on:
   push:
     branches: [qualification/rr-r16-integrated-only]
     paths: ['.github/workflows/rr-r16-integrated-only.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  qualify:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
+    env:
+      ORIGINAL_SHA: 8c8cc1887e4451160f316cbe6ef46b4562eb0370
+      EXPECTED_SHA: bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b7d81ccae195fa1db252dddf3e851995440e8974
-          fetch-depth: 1
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 2
           sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            mail
-            notifications
-            search
-            sdk/storage420
-            execution/storage
-            internal/ecosystemshare
-            services/420id
-            doobtube/authgateway
-            internal/hzprojection
-            config
-            deployments/reefer-review
             scripts
+            config
             developer-hub/manifests
             testnet/services
             testnet/public/metadata
             docs/audit
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - name: Bind exact candidate and normalize affected Go formatting
+            .github/workflows
+      - name: Verify only changed workflow and previously blocked readiness check
+        shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "b7d81ccae195fa1db252dddf3e851995440e8974"
-          f=cmd/reefer-review/rr16_executable_test.go
-          gofmt -w "$f"
-          git show "HEAD:$f" | gofmt | cmp - "$f"
-          if ! git diff --quiet; then
-            git add "$f"
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R16: normalize new executable test formatting [skip ci]'
-            git push origin HEAD:refs/heads/reefer-review-rr-r16-integration-20261231
-          fi
-          test -z "$(git status --porcelain)"
-      - name: Expand only local Go dependencies
-        run: python3 scripts/reefer-review-rr16-dependencies.py
-      - name: Run executable and recovery evidence generation
-        env:
-          RR16_EVIDENCE: ${{ runner.temp }}/rr16
-        run: bash scripts/qualify-reefer-review-rr16.sh
-      - name: Validate local and live evidence harness
-        run: |
-          set -eo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          python3 -m unittest discover -s scripts -p 'test_reefer_rr16*.py' -v 2>&1 | tee "$RUNNER_TEMP/rr16/validator-tests.log"
-          python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee "$RUNNER_TEMP/rr16/live-readiness.txt"
-          grep -q 'liveQualificationComplete=false' "$RUNNER_TEMP/rr16/live-readiness.txt"
-      - name: Evidence manifest
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/rr16"
-          cd "$RUNNER_TEMP/rr16"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          e="$RUNNER_TEMP/rr16-correction"
+          mkdir -p "$e"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git diff --name-only "$ORIGINAL_SHA" HEAD)" = ".github/workflows/reefer-review-rr16.yml"
+          git rev-parse HEAD HEAD^{tree} > "$e/source.txt"
+          git diff --name-only "$ORIGINAL_SHA" HEAD > "$e/retained-source-delta.txt"
+          test -f .github/workflows/reefer-review-live-testnet.yml
+          grep -q '^            .github/workflows$' .github/workflows/reefer-review-rr16.yml
+          python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee "$e/live-readiness.txt"
+          grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' "$e/live-readiness.txt"
+          grep -q 'liveQualificationComplete=false' "$e/live-readiness.txt"
+          (cd "$e"; sha256sum source.txt retained-source-delta.txt live-readiness.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: rr-r16-local-evidence
-          path: ${{ runner.temp }}/rr16
+          name: rr-r16-readiness-correction
+          path: ${{ runner.temp }}/rr16-correction
           if-no-files-found: error

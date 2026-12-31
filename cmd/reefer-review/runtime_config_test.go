@@ -58,10 +58,10 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	c.NotificationSourceTokenEnv = "RR_CONFIG_NOTICE_SOURCE"
 	t.Setenv(c.NotificationSourceTokenEnv, strings.Repeat("n", 48))
 	c.Mail = bind("mail", "publish")
- c.Mail.Paths["health"]="/v1/internal/reefer-review/mail/health"
- c.Mail.Paths["publish"]="/v1/internal/reefer-review/mail/publish"
- c.MailSourceTokenEnv="RR_CONFIG_MAIL_SOURCE"
- t.Setenv(c.MailSourceTokenEnv,strings.Repeat("m",48))
+	c.Mail.Paths["health"] = "/v1/internal/reefer-review/mail/health"
+	c.Mail.Paths["publish"] = "/v1/internal/reefer-review/mail/publish"
+	c.MailSourceTokenEnv = "RR_CONFIG_MAIL_SOURCE"
+	t.Setenv(c.MailSourceTokenEnv, strings.Repeat("m", 48))
 	path := filepath.Join(dir, "config.json")
 	t.Setenv("REEFER_REVIEW_DEPLOYMENT_MODE", "integrated")
 	t.Setenv("REEFER_REVIEW_RUNTIME_CONFIG", path)

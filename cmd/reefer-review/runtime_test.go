@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
- "github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 	"time"
 
@@ -50,9 +50,11 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	}
 	profile := reefer.BlobSecurityProfile{Qualified420Storage: true, EncryptedAtRest: true, ExternalKeyCustody: true, OwnerScopedAccess: true, SHA256Integrity: true}
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		path:=r.URL.Path
- if strings.HasPrefix(path,reefermail.ProviderPath){path="/mail/"+strings.TrimPrefix(path,reefermail.ProviderPath)}
- parts := strings.Split(strings.Trim(path, "/"), "/")
+		path := r.URL.Path
+		if strings.HasPrefix(path, reefermail.ProviderPath) {
+			path = "/mail/" + strings.TrimPrefix(path, reefermail.ProviderPath)
+		}
+		parts := strings.Split(strings.Trim(path, "/"), "/")
 		if len(parts) != 2 || r.Header.Get("Authorization") != "Bearer "+strings.Repeat("x", 32)+parts[0] {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
@@ -73,14 +75,16 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			if name == "search" {
 				protocol = reeferprojection.Protocol
 			}
-			if name=="mail"{protocol=reefermail.Protocol}
- if name == "notifications" {
+			if name == "mail" {
+				protocol = reefermail.Protocol
+			}
+			if name == "notifications" {
 				protocol = reefernotice.Protocol
 			}
 			if name == "storage" {
 				protocol = reefer.CanonicalStorageProtocol
 			}
-			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example", Sender:"publisher.420"})
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: protocol, Origin: "https://reefer.example", Sender: "publisher.420"})
 			return
 		}
 		switch name + "/" + op {
@@ -159,10 +163,13 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 			}
 			_ = json.NewEncoder(w).Encode(reefernotice.NewReceipt(in, true, time.Now()))
 		case "mail/publish":
- var in reefermail.Event
- if json.NewDecoder(r.Body).Decode(&in)!=nil||in.Sender!="publisher.420"{w.WriteHeader(400);return}
- _=json.NewEncoder(w).Encode(reefermail.NewReceipt(in,true,time.Now()))
- case "mail/recipients":
+			var in reefermail.Event
+			if json.NewDecoder(r.Body).Decode(&in) != nil || in.Sender != "publisher.420" {
+				w.WriteHeader(400)
+				return
+			}
+			_ = json.NewEncoder(w).Encode(reefermail.NewReceipt(in, true, time.Now()))
+		case "mail/recipients":
 			_ = json.NewEncoder(w).Encode([]string{"reader.420"})
 		case "mail/send":
 			var in mail420.SendRequest
@@ -199,10 +206,10 @@ func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, ac
 	c.integrated.NotificationSourceTokenEnv = "RR08_SOURCE_TOKEN"
 	t.Setenv(c.integrated.NotificationSourceTokenEnv, strings.Repeat("n", 48))
 	c.integrated.Mail = bind("mail", "publish")
- c.integrated.Mail.Paths["health"]=reefermail.ProviderPath+"health"
- c.integrated.Mail.Paths["publish"]=reefermail.ProviderPath+"publish"
- c.integrated.MailSourceTokenEnv="RR09_MAIL_SOURCE_TOKEN"
- t.Setenv(c.integrated.MailSourceTokenEnv,strings.Repeat("m",48))
+	c.integrated.Mail.Paths["health"] = reefermail.ProviderPath + "health"
+	c.integrated.Mail.Paths["publish"] = reefermail.ProviderPath + "publish"
+	c.integrated.MailSourceTokenEnv = "RR09_MAIL_SOURCE_TOKEN"
+	t.Setenv(c.integrated.MailSourceTokenEnv, strings.Repeat("m", 48))
 	return c, client, &identityDown
 }
 

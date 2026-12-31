@@ -35,8 +35,8 @@ type durableStoreData struct {
 	Revisions            map[string][]PublicationRevision    `json:"revisions"`
 	Moderation           map[string][]ModerationEvent        `json:"moderation"`
 	InterruptedRevisions map[string][]PublicationRevision    `json:"interrupted_revisions,omitempty"`
-	MailPending map[string]int `json:"mail_pending,omitempty"`
- NotificationPending  map[string]int                      `json:"notification_pending,omitempty"`
+	MailPending          map[string]int                      `json:"mail_pending,omitempty"`
+	NotificationPending  map[string]int                      `json:"notification_pending,omitempty"`
 }
 
 type DurableStore struct {
@@ -358,8 +358,13 @@ func (s *DurableStore) update(ctx context.Context, fn func(*durableStoreData) er
 }
 
 func validateDurableStoreData(d *durableStoreData) error {
-	for id,rev:=range d.MailPending{p,ok:=d.Publications[id];if !ok||p.Revision!=rev||p.Status!=StatusPublished||p.Visibility!=VisibilityPublic||p.PublishedAt==nil||p.RightsProvenance==nil||ValidateRevisionRights(RightsRequestFromEvidence(*p.RightsProvenance),*p.RightsProvenance)!=nil{return fmt.Errorf("invalid pending mail %q",id)}}
- for id, rev := range d.NotificationPending {
+	for id, rev := range d.MailPending {
+		p, ok := d.Publications[id]
+		if !ok || p.Revision != rev || p.Status != StatusPublished || p.Visibility != VisibilityPublic || p.PublishedAt == nil || p.RightsProvenance == nil || ValidateRevisionRights(RightsRequestFromEvidence(*p.RightsProvenance), *p.RightsProvenance) != nil {
+			return fmt.Errorf("invalid pending mail %q", id)
+		}
+	}
+	for id, rev := range d.NotificationPending {
 		p, ok := d.Publications[id]
 		if !ok || p.Revision != rev || p.Status != StatusPublished || p.Visibility != VisibilityPublic || p.PublishedAt == nil || p.RightsProvenance == nil || ValidateRevisionRights(RightsRequestFromEvidence(*p.RightsProvenance), *p.RightsProvenance) != nil {
 			return fmt.Errorf("invalid pending notification %q", id)

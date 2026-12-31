@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/420integrated/420-integrated/mail/reefermail"
 	appgateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
- "github.com/420integrated/420-integrated/mail/reefermail"
 )
 
 type AuthenticateFunc func(*http.Request) (string, error)
@@ -29,7 +29,7 @@ type HTTPHandler struct {
 	DiscordWallet    *DiscordWalletVerificationService
 	SignalShare      *SignalShareService
 	ShutterBudNotice http.Handler
- ReeferMail *ReeferMailHandler
+	ReeferMail       *ReeferMailHandler
 }
 
 // Enable420ID binds 420Mail's wallet-independent personal mailbox access
@@ -47,7 +47,14 @@ func allow420IDMailbox(r *http.Request) bool {
 		r.Method == http.MethodPost && r.URL.Path == "/v1/messages"
 }
 func (h HTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- if strings.HasPrefix(r.URL.Path,reefermail.ProviderPath)||r.URL.Path==reefermail.PreferencePath{if h.ReeferMail==nil{http.Error(w,"unavailable",503);return};h.ReeferMail.ServeHTTP(w,r);return}
+	if strings.HasPrefix(r.URL.Path, reefermail.ProviderPath) || r.URL.Path == reefermail.PreferencePath {
+		if h.ReeferMail == nil {
+			http.Error(w, "unavailable", 503)
+			return
+		}
+		h.ReeferMail.ServeHTTP(w, r)
+		return
+	}
 	if r.URL.Path == "/v1/shutterbud/notification" {
 		if h.ShutterBudNotice == nil {
 			w.WriteHeader(503)

@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/notifications/reefernotice"
- "github.com/420integrated/420-integrated/mail/reefermail"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 )
 
@@ -32,8 +32,8 @@ type integratedConfig struct {
 	StorageKeyEnv              string         `json:"storage_key_env"`
 	OutboxDB                   string         `json:"outbox_db"`
 	ArticleURL                 string         `json:"article_url"`
-	MailSourceTokenEnv string `json:"mail_source_token_env"`
- MailSender                 string         `json:"mail_sender"`
+	MailSourceTokenEnv         string         `json:"mail_source_token_env"`
+	MailSender                 string         `json:"mail_sender"`
 	Identity                   providerConfig `json:"identity"`
 	Rights                     providerConfig `json:"rights"`
 	Storage                    providerConfig `json:"storage"`
@@ -172,11 +172,17 @@ func (c runtimeConfig) validateIntegrated() error {
 	if !reefernotice.ValidSecret(n) || n == sourceToken || credentials[n] {
 		return errors.New("distinct Notifications source credential required")
 	}
- m:=os.Getenv(i.MailSourceTokenEnv)
- if !reefernotice.ValidSecret(m)||m==n||m==sourceToken||credentials[m]{return errors.New("distinct Mail source credential required")}
- if !reefernotice.HTTPS(strings.TrimRight(i.Mail.URL,"/"),true){return errors.New("canonical Mail HTTPS origin required")}
- if i.Mail.Paths["health"]!=reefermail.ProviderPath+"health"||i.Mail.Paths["publish"]!=reefermail.ProviderPath+"publish"{return errors.New("canonical Mail paths required")}
- return nil
+	m := os.Getenv(i.MailSourceTokenEnv)
+	if !reefernotice.ValidSecret(m) || m == n || m == sourceToken || credentials[m] {
+		return errors.New("distinct Mail source credential required")
+	}
+	if !reefernotice.HTTPS(strings.TrimRight(i.Mail.URL, "/"), true) {
+		return errors.New("canonical Mail HTTPS origin required")
+	}
+	if i.Mail.Paths["health"] != reefermail.ProviderPath+"health" || i.Mail.Paths["publish"] != reefermail.ProviderPath+"publish" {
+		return errors.New("canonical Mail paths required")
+	}
+	return nil
 }
 
 type providerSpec struct {

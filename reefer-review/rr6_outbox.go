@@ -442,9 +442,9 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 			if op.Kind != IntegrationSearchDelete {
 				if r.VerifyRights != nil {
 					if err := r.VerifyRights(ctx, current); err != nil {
-						if (op.Kind==IntegrationNotifications||op.Kind==IntegrationMail)&&errors.Is(err,ErrRightsInvalidated){
+						if (op.Kind == IntegrationNotifications || op.Kind == IntegrationMail) && errors.Is(err, ErrRightsInvalidated) {
 							if store, ok := r.Store.(*DurableStore); ok {
-								if e := completeCommunicationIntent(ctx,store,op); e != nil {
+								if e := completeCommunicationIntent(ctx, store, op); e != nil {
 									report.Failed++
 									errs = append(errs, e)
 									continue
@@ -486,8 +486,8 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 			errs = append(errs, fmt.Errorf("%s: %w", op.ID, deliverErr))
 			continue
 		}
-		if op.Kind==IntegrationNotifications||op.Kind==IntegrationMail{
- if store, ok := r.Store.(*DurableStore); ok {
+		if op.Kind == IntegrationNotifications || op.Kind == IntegrationMail {
+			if store, ok := r.Store.(*DurableStore); ok {
 				if e := store.CompleteNotification(ctx, op.PublicationID, op.Revision); e != nil {
 					report.Failed++
 					errs = append(errs, e)
@@ -505,4 +505,9 @@ func (r IntegrationReconciler) ReconcileOnce(ctx context.Context) (IntegrationRe
 	return report, errors.Join(errs...)
 }
 
-func completeCommunicationIntent(ctx context.Context,store *DurableStore,op IntegrationOperation)error{if op.Kind==IntegrationMail{return store.CompleteMail(ctx,op.PublicationID,op.Revision)};return store.CompleteNotification(ctx,op.PublicationID,op.Revision)}
+func completeCommunicationIntent(ctx context.Context, store *DurableStore, op IntegrationOperation) error {
+	if op.Kind == IntegrationMail {
+		return store.CompleteMail(ctx, op.PublicationID, op.Revision)
+	}
+	return store.CompleteNotification(ctx, op.PublicationID, op.Revision)
+}

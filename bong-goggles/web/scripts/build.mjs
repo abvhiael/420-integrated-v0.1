@@ -191,7 +191,10 @@ if(process.env.BG_FF09_RESTRICTED==='1'){
  if(runtimeConfig.environment==='production'||!runtimeConfig.features.classicRooms||!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||process.env.CF_PAGES==='1'||process.env.CF_PAGES_BRANCH)throw Error('Forty-Fives restricted candidate requires non-production authenticated dependencies');
  await publishFortyFivesLocal(root,out,{production:false,env:{...process.env,BG_FORTY_FIVES_ACTIVATION:'restricted-local'}});
  await publishFF09Restricted(root,out);
-}else await publishFortyFivesLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
+}else{
+ if(process.env.BG_FORTY_FIVES_ACTIVATION==='production-online'&&(runtimeConfig.environment!=='production'||!runtimeConfig.features.classicRooms||!runtimeConfig.features.classicCommunications||runtimeConfig.socialApiUrl!==process.env.BG_SOCIAL_API_URL))throw Error('FF-11 authenticated production runtime unavailable');
+ await publishFortyFivesLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
+}
 await publishRummyLocal(root,out,{production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await publishTarabishLocal(root,out,{activation:process.env.BG_TARABISH_ACTIVATION??(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'?'production-local':'disabled'),production:runtimeConfig.environment==='production'||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main')});
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});

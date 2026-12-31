@@ -131,8 +131,8 @@ func main(){
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
  ffMode:=os.Getenv("SOCIAL420_FORTY_FIVES_MODE")
- if e=authorizeFortyFivesMode(ffMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
- if ffMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableFortyFives(ctx);e!=nil{done();log.Fatal("FF-08 schema/grants or room authority unavailable")};done()}
+ if e=authorizeFortyFivesRelease(ffMode,os.Getenv("SOCIAL420_FORTY_FIVES_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
+ if ffMode=="restricted-acceptance"||ffMode=="production"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableFortyFives(ctx);e!=nil{done();log.Fatal("FF-08 schema/grants or room authority unavailable")};done()}
  rummyMode:=os.Getenv("SOCIAL420_RUMMY_MODE")
  if e=authorizeRummyMode(rummyMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
  if rummyMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableRummy(ctx);e!=nil{done();log.Fatal("RUM-07 schema/grants or room authority unavailable")};done()}

@@ -1,0 +1,60 @@
+{
+  "origin": "http://127.0.0.1:44951",
+  "live": false,
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "holds": 10,
+      "history": 1,
+      "finished": true,
+      "returnToGames": true,
+      "noWallet": true,
+      "onlineLocked": true,
+      "errors": [],
+      "failures": [],
+      "external": [
+        "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420"
+      ],
+      "telemetryBlocked": [],
+      "cspBlockedAnalytics": []
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "holds": 1,
+      "history": 0,
+      "finished": false,
+      "returnToGames": true,
+      "noWallet": true,
+      "onlineLocked": true,
+      "errors": [],
+      "failures": [],
+      "external": [
+        "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420"
+      ],
+      "telemetryBlocked": [],
+      "cspBlockedAnalytics": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "holds": 1,
+      "history": 0,
+      "finished": false,
+      "returnToGames": true,
+      "noWallet": true,
+      "onlineLocked": true,
+      "errors": [],
+      "failures": [],
+      "external": [
+        "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420"
+      ],
+      "telemetryBlocked": [],
+      "cspBlockedAnalytics": []
+    }
+  ]
+}

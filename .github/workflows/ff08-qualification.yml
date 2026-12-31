@@ -1,0 +1,84 @@
+name: FF-08 focused authoritative Go and PostgreSQL qualification
+on:
+  push:
+    branches: ['qualification/ff08-backend-only']
+    paths: ['qualification/ff08/request.json']
+permissions:
+  contents: write
+jobs:
+  authority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ff08
+          POSTGRES_PASSWORD: ff08_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U ff08 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://ff08:ff08_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 404b087fedac7ba73deaa6bf64223ad83494066b
+          fetch-depth: 1
+          sparse-checkout: |
+            packages
+            services
+            cmd
+            internal
+            qualification/ff08
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Prepare exact source evidence
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "404b087fedac7ba73deaa6bf64223ad83494066b"
+          mkdir -p qualification/ff08/evidence
+          git rev-parse HEAD > qualification/ff08/evidence/SOURCE
+          go version > qualification/ff08/evidence/go-version.txt
+          git ls-tree -r HEAD packages/forty-fives services/bong-goggles-account-social cmd/bong-goggles-social go.mod go.sum > qualification/ff08/evidence/source-tree.txt
+      - name: Affected rules parity and authoritative shuffle
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -timeout=5m -v ./packages/forty-fives/rulesgo -run '^TestFF0[78]' | tee qualification/ff08/evidence/rules.txt
+      - name: Focused transport, topology and activation
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -timeout=5m -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social -run '^TestFF08' | tee qualification/ff08/evidence/backend.txt
+          go build -o "$RUNNER_TEMP/bong-goggles-social" ./cmd/bong-goggles-social
+      - name: Authenticated PostgreSQL lifecycle and endurance
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestFF08(AuthenticatedLifecycle|PostgresEndurance)$' | tee qualification/ff08/evidence/postgres.txt
+      - name: Seal exact qualification
+        run: |
+          set -euo pipefail
+          d=qualification/ff08/evidence
+          grep -F -- '--- PASS: TestFF08CryptographicAuthority' "$d/rules.txt"
+          grep -F -- '--- PASS: TestFF08TopologyAndProjection' "$d/backend.txt"
+          grep -F -- '--- PASS: TestFF08StrictWire' "$d/backend.txt"
+          grep -F -- '--- PASS: TestFF08Activation' "$d/backend.txt"
+          grep -F -- '--- PASS: TestFF08AuthenticatedLifecycle' "$d/postgres.txt"
+          grep -F -- 'FF08_ENDURANCE matches=7' "$d/postgres.txt"
+          grep -F -- '--- PASS: TestFF08PostgresEndurance' "$d/postgres.txt"
+          (cd "$d"; sha256sum SOURCE *.txt > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff08-authority-evidence
+          path: qualification/ff08/evidence/
+          retention-days: 7
+      - name: Permanently archive passing evidence on implementation branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f qualification/ff08/evidence
+          git commit -m 'FF-08: retain qualified authority and PostgreSQL evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-08-multiplayer

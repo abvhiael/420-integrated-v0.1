@@ -20,7 +20,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
-	"time"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	"github.com/420integrated/420-integrated/mail/reefermail"

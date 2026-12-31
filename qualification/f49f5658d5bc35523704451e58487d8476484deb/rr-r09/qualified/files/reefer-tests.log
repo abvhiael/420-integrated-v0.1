@@ -1,0 +1,27 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestRRR09ActualInternalMailLifecycle
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=36
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=5
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=9
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=14
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=11
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=73
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=15
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=86
+2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=17
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=44
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=21
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=51
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=23
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=56
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=27
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=26
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=62
+2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=29
+2026/12/31 15:14:33 reefer_http method=POST status=200 duration_ms=161
+    mail_integration_test.go:499: PASS actual canonical Mail lifecycle: consent, private inbox/body, source/provenance, duplicate suppression, interrupted acknowledgements, atomic recovery, withdrawal, no external dispatch
+--- PASS: TestRRR09ActualInternalMailLifecycle (1.65s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.670s

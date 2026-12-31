@@ -1,0 +1,24 @@
+=== RUN   TestHTTPMailboxLifecycleRoutes
+--- PASS: TestHTTPMailboxLifecycleRoutes (0.00s)
+=== RUN   TestSendInboxReadAndIdempotency
+--- PASS: TestSendInboxReadAndIdempotency (0.00s)
+=== RUN   TestAuthorizationAndPolicyFailures
+--- PASS: TestAuthorizationAndPolicyFailures (0.00s)
+=== RUN   TestIdempotencyConflict
+--- PASS: TestIdempotencyConflict (0.00s)
+=== RUN   TestSenderCannotMarkReadOrForeignRead
+--- PASS: TestSenderCannotMarkReadOrForeignRead (0.00s)
+=== RUN   TestDurableServiceRequiresPrivateBlobSecurityProfile
+--- PASS: TestDurableServiceRequiresPrivateBlobSecurityProfile (0.00s)
+=== RUN   TestDurableStoreRestartRecoveryAndIndexes
+--- PASS: TestDurableStoreRestartRecoveryAndIndexes (0.00s)
+=== RUN   TestDurableStoreDistributedIdempotency
+--- PASS: TestDurableStoreDistributedIdempotency (0.01s)
+=== RUN   TestDurableStoreDistributedIdempotencyConflict
+--- PASS: TestDurableStoreDistributedIdempotencyConflict (0.00s)
+=== RUN   TestDurableStoreTransactionRollback
+--- PASS: TestDurableStoreTransactionRollback (0.00s)
+=== RUN   TestDurableStoreFilePermissions
+--- PASS: TestDurableStoreFilePermissions (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/mail	1.047s

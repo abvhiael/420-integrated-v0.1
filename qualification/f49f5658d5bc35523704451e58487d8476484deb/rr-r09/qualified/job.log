@@ -1,0 +1,406 @@
+﻿2026-12-31T15:14:05.6906197Z Current runner version: '2.338.2'
+2026-12-31T15:14:05.6925717Z ##[group]Runner Image Provisioner
+2026-12-31T15:14:05.6926389Z Hosted Compute Agent
+2026-12-31T15:14:05.6926806Z Version: 20261207.648
+2026-12-31T15:14:05.6927254Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T15:14:05.6927810Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T15:14:05.6928397Z Worker ID: {e09c33f3-9e56-4f9f-beb0-11eb551956a9}
+2026-12-31T15:14:05.6928902Z Region: us-east-1
+2026-12-31T15:14:05.6929316Z Cloud: AWS
+2026-12-31T15:14:05.6929680Z ##[endgroup]
+2026-12-31T15:14:05.6930810Z ##[group]Operating System
+2026-12-31T15:14:05.6931253Z Ubuntu
+2026-12-31T15:14:05.6931615Z 26.04.1
+2026-12-31T15:14:05.6931976Z LTS
+2026-12-31T15:14:05.6932481Z ##[endgroup]
+2026-12-31T15:14:05.6932900Z ##[group]Runner Image
+2026-12-31T15:14:05.6933646Z Image: ubuntu-26.04
+2026-12-31T15:14:05.6934065Z Version: 20261214.36.1
+2026-12-31T15:14:05.6935006Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T15:14:05.6936108Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T15:14:05.6936828Z ##[endgroup]
+2026-12-31T15:14:05.6937682Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T15:14:05.6939632Z Contents: write
+2026-12-31T15:14:05.6940140Z Metadata: read
+2026-12-31T15:14:05.6940559Z ##[endgroup]
+2026-12-31T15:14:05.6942050Z Secret source: Actions
+2026-12-31T15:14:05.6942797Z Cache mode: write
+2026-12-31T15:14:05.6943661Z Prepare workflow directory
+2026-12-31T15:14:05.7205487Z Prepare all required actions
+2026-12-31T15:14:05.7255888Z Getting action download info
+2026-12-31T15:14:06.0014987Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T15:14:06.7524423Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-31T15:14:06.8776955Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T15:14:07.0630008Z Complete job name: qualify
+2026-12-31T15:14:07.1265269Z ##[group]Run actions/checkout@v4
+2026-12-31T15:14:07.1265996Z with:
+2026-12-31T15:14:07.1266505Z   ref: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:07.1267048Z   fetch-depth: 1
+2026-12-31T15:14:07.1268328Z   sparse-checkout: reefer-review
+cmd/reefer-review
+mail
+notifications
+search
+sdk/storage420
+execution/storage
+services/420id
+doobtube/authgateway
+internal/hzprojection
+config
+scripts
+docs/reefer-review
+
+2026-12-31T15:14:07.1269786Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T15:14:07.1273449Z   token: ***
+2026-12-31T15:14:07.1273928Z   ssh-strict: true
+2026-12-31T15:14:07.1274339Z   ssh-user: git
+2026-12-31T15:14:07.1274762Z   persist-credentials: true
+2026-12-31T15:14:07.1275301Z   clean: true
+2026-12-31T15:14:07.1275725Z   sparse-checkout-cone-mode: true
+2026-12-31T15:14:07.1276228Z   fetch-tags: false
+2026-12-31T15:14:07.1276649Z   show-progress: true
+2026-12-31T15:14:07.1277055Z   lfs: false
+2026-12-31T15:14:07.1277506Z   submodules: false
+2026-12-31T15:14:07.1278022Z   set-safe-directory: true
+2026-12-31T15:14:07.1278526Z   allow-unsafe-pr-checkout: false
+2026-12-31T15:14:07.1279228Z env:
+2026-12-31T15:14:07.1279706Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:07.1280438Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:07.1281092Z ##[endgroup]
+2026-12-31T15:14:07.2069184Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T15:14:07.2071142Z ##[group]Getting Git version info
+2026-12-31T15:14:07.2072004Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T15:14:07.2073731Z [command]/usr/bin/git version
+2026-12-31T15:14:07.2074257Z git version 2.56.1
+2026-12-31T15:14:07.2084597Z ##[endgroup]
+2026-12-31T15:14:07.2090283Z Temporarily overriding HOME='/home/runner/work/_temp/790ddd7a-a992-4ca7-a0d1-4bb7efc3361a' before making global git config changes
+2026-12-31T15:14:07.2091981Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T15:14:07.2095218Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:14:07.2536427Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T15:14:07.2538451Z ##[group]Initializing the repository
+2026-12-31T15:14:07.2541088Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:14:07.2669024Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T15:14:07.2670065Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T15:14:07.2670892Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T15:14:07.2671579Z hint: call:
+2026-12-31T15:14:07.2671986Z hint:
+2026-12-31T15:14:07.2672477Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T15:14:07.2673287Z hint:
+2026-12-31T15:14:07.2673889Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T15:14:07.2674733Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T15:14:07.2675404Z hint:
+2026-12-31T15:14:07.2675807Z hint: 	git branch -m <name>
+2026-12-31T15:14:07.2676262Z hint:
+2026-12-31T15:14:07.2676827Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T15:14:07.2699562Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T15:14:07.2707341Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:14:07.2760563Z ##[endgroup]
+2026-12-31T15:14:07.2761377Z ##[group]Disabling automatic garbage collection
+2026-12-31T15:14:07.2762422Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T15:14:07.2784879Z ##[endgroup]
+2026-12-31T15:14:07.2785958Z ##[group]Setting up auth
+2026-12-31T15:14:07.2788647Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T15:14:07.2810914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T15:14:07.4707904Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T15:14:07.4732960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T15:14:07.4911826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T15:14:07.4936168Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T15:14:07.5109789Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T15:14:07.5135915Z ##[endgroup]
+2026-12-31T15:14:07.5137054Z ##[group]Fetching the repository
+2026-12-31T15:14:07.5142575Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:07.8810209Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:14:07.8811991Z  * branch            f49f5658d5bc35523704451e58487d8476484deb -> FETCH_HEAD
+2026-12-31T15:14:07.8815994Z ##[endgroup]
+2026-12-31T15:14:07.8817615Z ##[group]Determining the checkout info
+2026-12-31T15:14:07.8819415Z ##[endgroup]
+2026-12-31T15:14:07.8820875Z ##[group]Setting up sparse checkout
+2026-12-31T15:14:07.8824470Z [command]/usr/bin/git sparse-checkout set reefer-review cmd/reefer-review mail notifications search sdk/storage420 execution/storage services/420id doobtube/authgateway internal/hzprojection config scripts docs/reefer-review
+2026-12-31T15:14:07.8869469Z ##[endgroup]
+2026-12-31T15:14:07.8870742Z ##[group]Checking out the ref
+2026-12-31T15:14:07.8872411Z [command]/usr/bin/git checkout --progress --force f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:08.9174770Z Note: switching to 'f49f5658d5bc35523704451e58487d8476484deb'.
+2026-12-31T15:14:08.9175182Z 
+2026-12-31T15:14:08.9175432Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T15:14:08.9175885Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T15:14:08.9176328Z state without impacting any branches by switching back to a branch.
+2026-12-31T15:14:08.9176638Z 
+2026-12-31T15:14:08.9176871Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T15:14:08.9177486Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T15:14:08.9177845Z 
+2026-12-31T15:14:08.9178010Z   git switch -c <new-branch-name>
+2026-12-31T15:14:08.9178266Z 
+2026-12-31T15:14:08.9178441Z Or undo this operation with:
+2026-12-31T15:14:08.9178747Z 
+2026-12-31T15:14:08.9178925Z   git switch -
+2026-12-31T15:14:08.9179086Z 
+2026-12-31T15:14:08.9179430Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T15:14:08.9182005Z 
+2026-12-31T15:14:08.9182480Z HEAD is now at f49f565 RR-R09: bind moderation test to explicitly authorized local session [skip ci]
+2026-12-31T15:14:08.9189389Z ##[endgroup]
+2026-12-31T15:14:08.9240637Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T15:14:08.9260741Z f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:08.9439244Z ##[group]Run actions/setup-go@v5
+2026-12-31T15:14:08.9439543Z with:
+2026-12-31T15:14:08.9439751Z   go-version: 1.23.x
+2026-12-31T15:14:08.9439961Z   cache: false
+2026-12-31T15:14:08.9440204Z   check-latest: false
+2026-12-31T15:14:08.9442002Z   token: ***
+2026-12-31T15:14:08.9442246Z env:
+2026-12-31T15:14:08.9442486Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:08.9442845Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:08.9443394Z ##[endgroup]
+2026-12-31T15:14:09.0394267Z Setup go version spec 1.23.x
+2026-12-31T15:14:09.0737165Z Attempting to download 1.23.x...
+2026-12-31T15:14:09.0823903Z (node:2306) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:14:09.0824660Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:14:09.5941493Z matching 1.23.x...
+2026-12-31T15:14:09.5964228Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-31T15:14:10.0528326Z Extracting Go...
+2026-12-31T15:14:10.0602790Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/e9c4bc86-8d6e-498c-ac35-ea2eaf6c2d8f -f /home/runner/work/_temp/ebc93b45-6cb3-4053-ad26-c64c1080faee
+2026-12-31T15:14:10.9048091Z Successfully extracted go to /home/runner/work/_temp/e9c4bc86-8d6e-498c-ac35-ea2eaf6c2d8f
+2026-12-31T15:14:10.9048848Z Adding to the cache ...
+2026-12-31T15:14:13.3937038Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-31T15:14:13.3937935Z Added go to the path
+2026-12-31T15:14:13.3964476Z Successfully set up Go version 1.23.x
+2026-12-31T15:14:13.4989678Z go version go1.23.12 linux/amd64
+2026-12-31T15:14:13.4989992Z 
+2026-12-31T15:14:13.4990334Z ##[group]go env
+2026-12-31T15:14:14.0789558Z GO111MODULE=''
+2026-12-31T15:14:14.0789914Z GOARCH='amd64'
+2026-12-31T15:14:14.0790307Z GOBIN=''
+2026-12-31T15:14:14.0790666Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-31T15:14:14.0791071Z GOENV='/home/runner/.config/go/env'
+2026-12-31T15:14:14.0791416Z GOEXE=''
+2026-12-31T15:14:14.0791663Z GOEXPERIMENT=''
+2026-12-31T15:14:14.0791917Z GOFLAGS=''
+2026-12-31T15:14:14.0792168Z GOHOSTARCH='amd64'
+2026-12-31T15:14:14.0792445Z GOHOSTOS='linux'
+2026-12-31T15:14:14.0792741Z GOINSECURE=''
+2026-12-31T15:14:14.0793055Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-31T15:14:14.0793744Z GONOPROXY=''
+2026-12-31T15:14:14.0794009Z GONOSUMDB=''
+2026-12-31T15:14:14.0794389Z GOOS='linux'
+2026-12-31T15:14:14.0794732Z GOPATH='/home/runner/go'
+2026-12-31T15:14:14.0795011Z GOPRIVATE=''
+2026-12-31T15:14:14.0795309Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-31T15:14:14.0795754Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-31T15:14:14.0796143Z GOSUMDB='sum.golang.org'
+2026-12-31T15:14:14.0796426Z GOTMPDIR=''
+2026-12-31T15:14:14.0796699Z GOTOOLCHAIN='auto'
+2026-12-31T15:14:14.0797085Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-31T15:14:14.0797506Z GOVCS=''
+2026-12-31T15:14:14.0797767Z GOVERSION='go1.23.12'
+2026-12-31T15:14:14.0798771Z GODEBUG=''
+2026-12-31T15:14:14.0799048Z GOTELEMETRY='local'
+2026-12-31T15:14:14.0799388Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-31T15:14:14.0799762Z GCCGO='gccgo'
+2026-12-31T15:14:14.0800029Z GOAMD64='v1'
+2026-12-31T15:14:14.0800262Z AR='ar'
+2026-12-31T15:14:14.0800521Z CC='gcc'
+2026-12-31T15:14:14.0800823Z CXX='g++'
+2026-12-31T15:14:14.0801072Z CGO_ENABLED='1'
+2026-12-31T15:14:14.0801520Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-31T15:14:14.0801931Z GOWORK=''
+2026-12-31T15:14:14.0802218Z CGO_CFLAGS='-O2 -g'
+2026-12-31T15:14:14.0802481Z CGO_CPPFLAGS=''
+2026-12-31T15:14:14.0802760Z CGO_CXXFLAGS='-O2 -g'
+2026-12-31T15:14:14.0803107Z CGO_FFLAGS='-O2 -g'
+2026-12-31T15:14:14.0803642Z CGO_LDFLAGS='-O2 -g'
+2026-12-31T15:14:14.0803957Z PKG_CONFIG='pkg-config'
+2026-12-31T15:14:14.0804897Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build8102918=/tmp/go-build -gno-record-gcc-switches'
+2026-12-31T15:14:14.0805485Z 
+2026-12-31T15:14:14.0805958Z ##[endgroup]
+2026-12-31T15:14:14.0918845Z ##[group]Run set -euo pipefail
+2026-12-31T15:14:14.0919285Z [36;1mset -euo pipefail[0m
+2026-12-31T15:14:14.0919571Z [36;1mmkdir -p "$RUNNER_TEMP/rr09"[0m
+2026-12-31T15:14:14.0919923Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-31T15:14:14.0921284Z [36;1mfiles=(cmd/reefer-review/mail_integration_test.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_config.go cmd/reefer-review/runtime_config_test.go cmd/reefer-review/runtime_test.go mail/client/reefer_publication.go mail/http.go mail/reefer_publication.go mail/reefermail/schema.go reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/mail_publication.go reefer-review/mail_recovery.go reefer-review/rr6_outbox.go reefer-review/service.go)[0m
+2026-12-31T15:14:14.0922678Z [36;1mgofmt -w "${files[@]}"[0m
+2026-12-31T15:14:14.0923019Z [36;1mfor f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done[0m
+2026-12-31T15:14:14.0923711Z [36;1mif ! git diff --quiet; then[0m
+2026-12-31T15:14:14.0924002Z [36;1m  git config user.name 'github-actions[bot]'[0m
+2026-12-31T15:14:14.0924401Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+2026-12-31T15:14:14.0924771Z [36;1m  git add "${files[@]}"[0m
+2026-12-31T15:14:14.0925098Z [36;1m  git commit -m 'RR-R09: normalize affected Go formatting [skip ci]'[0m
+2026-12-31T15:14:14.0925496Z [36;1m  git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"[0m
+2026-12-31T15:14:14.0925785Z [36;1mfi[0m
+2026-12-31T15:14:14.0926047Z [36;1mtest -z "$(gofmt -l "${files[@]}")"[0m
+2026-12-31T15:14:14.0926382Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr09/source.txt"[0m
+2026-12-31T15:14:14.0926743Z [36;1mgo version >> "$RUNNER_TEMP/rr09/source.txt"[0m
+2026-12-31T15:14:14.0927048Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T15:14:14.0927304Z [36;1mimport pathlib,re,subprocess[0m
+2026-12-31T15:14:14.0927669Z [36;1mpattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')[0m
+2026-12-31T15:14:14.0928033Z [36;1mseen=set()[0m
+2026-12-31T15:14:14.0928331Z [36;1mwhile True:[0m
+2026-12-31T15:14:14.0928627Z [36;1m    dirs=set()[0m
+2026-12-31T15:14:14.0928887Z [36;1m    for f in pathlib.Path('.').rglob('*.go'):[0m
+2026-12-31T15:14:14.0929317Z [36;1m        if '.git' in f.parts or f in seen: continue[0m
+2026-12-31T15:14:14.0929611Z [36;1m        seen.add(f)[0m
+2026-12-31T15:14:14.0929929Z [36;1m        for p in pattern.findall(f.read_text(errors='replace')):[0m
+2026-12-31T15:14:14.0930268Z [36;1m            d=pathlib.Path(p)[0m
+2026-12-31T15:14:14.0930596Z [36;1m            if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)[0m
+2026-12-31T15:14:14.0930911Z [36;1m    if not dirs: break[0m
+2026-12-31T15:14:14.0931356Z [36;1m    valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0][0m
+2026-12-31T15:14:14.0931782Z [36;1m    if not valid: break[0m
+2026-12-31T15:14:14.0932199Z [36;1m    subprocess.run(['git','sparse-checkout','add',*valid],check=True)[0m
+2026-12-31T15:14:14.0932615Z [36;1m    if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break[0m
+2026-12-31T15:14:14.0932928Z [36;1mPY[0m
+2026-12-31T15:14:14.0933597Z [36;1mgit sparse-checkout list >> "$RUNNER_TEMP/rr09/source.txt"[0m
+2026-12-31T15:14:14.2463511Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T15:14:14.2463934Z env:
+2026-12-31T15:14:14.2464279Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:14.2464645Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:14.2464958Z ##[endgroup]
+2026-12-31T15:14:15.4568702Z ##[group]Run set -euo pipefail
+2026-12-31T15:14:15.4569007Z [36;1mset -euo pipefail[0m
+2026-12-31T15:14:15.4569365Z [36;1mgit fetch --depth=1 origin 5118d54201800e1a2222664acf285683880302a2[0m
+2026-12-31T15:14:15.4569918Z [36;1mtest "$(git diff --name-only 5118d54201800e1a2222664acf285683880302a2 HEAD)" = "cmd/reefer-review/mail_integration_test.go"[0m
+2026-12-31T15:14:15.4570557Z [36;1mecho 'PASS production source and previously passing test packages unchanged' | tee "$RUNNER_TEMP/rr09/retained.log"[0m
+2026-12-31T15:14:15.4598948Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:14:15.4599248Z env:
+2026-12-31T15:14:15.4599510Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:15.4599905Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:15.4600222Z ##[endgroup]
+2026-12-31T15:14:15.7492582Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:14:15.7493604Z  * branch            5118d54201800e1a2222664acf285683880302a2 -> FETCH_HEAD
+2026-12-31T15:14:15.7550743Z PASS production source and previously passing test packages unchanged
+2026-12-31T15:14:15.7579362Z ##[group]Run set -eo pipefail
+2026-12-31T15:14:15.7579693Z [36;1mset -eo pipefail[0m
+2026-12-31T15:14:15.7580319Z [36;1mgo test -race -tags ss07_canonical_fixture -count=1 -v -run '^TestRRR09ActualInternalMailLifecycle$' ./cmd/reefer-review 2>&1 | tee "$RUNNER_TEMP/rr09/reefer-tests.log"[0m
+2026-12-31T15:14:15.7581121Z [36;1mgrep -q -- '--- PASS: TestRRR09ActualInternalMailLifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"[0m
+2026-12-31T15:14:15.7581662Z [36;1mgrep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr09/reefer-tests.log"[0m
+2026-12-31T15:14:15.7609924Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:14:15.7610221Z env:
+2026-12-31T15:14:15.7610481Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:15.7610841Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:15.7611151Z ##[endgroup]
+2026-12-31T15:14:15.8075278Z go: downloading github.com/lib/pq v1.12.0
+2026-12-31T15:14:31.4969500Z === RUN   TestRRR09ActualInternalMailLifecycle
+2026-12-31T15:14:31.5483585Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=3
+2026-12-31T15:14:31.5850836Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=36
+2026-12-31T15:14:31.5928818Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=5
+2026-12-31T15:14:31.6026366Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=9
+2026-12-31T15:14:31.6120158Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=9
+2026-12-31T15:14:31.6266920Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=14
+2026-12-31T15:14:31.6386062Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=11
+2026-12-31T15:14:31.7119449Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=73
+2026-12-31T15:14:31.8010968Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=15
+2026-12-31T15:14:31.8874114Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=86
+2026-12-31T15:14:31.9944648Z 2026/12/31 15:14:31 reefer_http method=POST status=200 duration_ms=17
+2026-12-31T15:14:32.0390874Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=44
+2026-12-31T15:14:32.1946210Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=21
+2026-12-31T15:14:32.2460672Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=51
+2026-12-31T15:14:32.3487548Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=23
+2026-12-31T15:14:32.4049021Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=56
+2026-12-31T15:14:32.4534277Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=27
+2026-12-31T15:14:32.5378350Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=26
+2026-12-31T15:14:32.6009886Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=62
+2026-12-31T15:14:32.8473859Z 2026/12/31 15:14:32 reefer_http method=POST status=200 duration_ms=29
+2026-12-31T15:14:33.0093827Z 2026/12/31 15:14:33 reefer_http method=POST status=200 duration_ms=161
+2026-12-31T15:14:33.1460289Z     mail_integration_test.go:499: PASS actual canonical Mail lifecycle: consent, private inbox/body, source/provenance, duplicate suppression, interrupted acknowledgements, atomic recovery, withdrawal, no external dispatch
+2026-12-31T15:14:33.1464016Z --- PASS: TestRRR09ActualInternalMailLifecycle (1.65s)
+2026-12-31T15:14:33.1464439Z PASS
+2026-12-31T15:14:34.1494690Z ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.670s
+2026-12-31T15:14:34.1858190Z ##[group]Run set -eo pipefail
+2026-12-31T15:14:34.1858544Z [36;1mset -eo pipefail[0m
+2026-12-31T15:14:34.1860023Z [36;1mgo test -race -count=1 -v ./mail -run '^(TestSendInboxReadAndIdempotency|TestAuthorizationAndPolicyFailures|TestIdempotencyConflict|TestSenderCannotMarkReadOrForeignRead|TestDurableServiceRequiresPrivateBlobSecurityProfile|TestHTTPMailboxLifecycleRoutes|TestDurableStoreRestartRecoveryAndIndexes|TestDurableStoreDistributedIdempotency|TestDurableStoreDistributedIdempotencyConflict|TestDurableStoreTransactionRollback|TestDurableStoreFilePermissions)$' 2>&1 | tee "$RUNNER_TEMP/rr09/mail-tests.log"[0m
+2026-12-31T15:14:34.1888659Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:14:34.1889013Z env:
+2026-12-31T15:14:34.1889293Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:34.1889679Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:34.1889996Z ##[endgroup]
+2026-12-31T15:14:36.8877230Z === RUN   TestHTTPMailboxLifecycleRoutes
+2026-12-31T15:14:36.8889448Z --- PASS: TestHTTPMailboxLifecycleRoutes (0.00s)
+2026-12-31T15:14:36.8911045Z === RUN   TestSendInboxReadAndIdempotency
+2026-12-31T15:14:36.8912870Z --- PASS: TestSendInboxReadAndIdempotency (0.00s)
+2026-12-31T15:14:36.8913423Z === RUN   TestAuthorizationAndPolicyFailures
+2026-12-31T15:14:36.8913865Z --- PASS: TestAuthorizationAndPolicyFailures (0.00s)
+2026-12-31T15:14:36.8914299Z === RUN   TestIdempotencyConflict
+2026-12-31T15:14:36.8914757Z --- PASS: TestIdempotencyConflict (0.00s)
+2026-12-31T15:14:36.8916247Z === RUN   TestSenderCannotMarkReadOrForeignRead
+2026-12-31T15:14:36.8917107Z --- PASS: TestSenderCannotMarkReadOrForeignRead (0.00s)
+2026-12-31T15:14:36.8918734Z === RUN   TestDurableServiceRequiresPrivateBlobSecurityProfile
+2026-12-31T15:14:36.8952208Z --- PASS: TestDurableServiceRequiresPrivateBlobSecurityProfile (0.00s)
+2026-12-31T15:14:36.8955950Z === RUN   TestDurableStoreRestartRecoveryAndIndexes
+2026-12-31T15:14:36.8992033Z --- PASS: TestDurableStoreRestartRecoveryAndIndexes (0.00s)
+2026-12-31T15:14:36.8992698Z === RUN   TestDurableStoreDistributedIdempotency
+2026-12-31T15:14:36.9107463Z --- PASS: TestDurableStoreDistributedIdempotency (0.01s)
+2026-12-31T15:14:36.9108057Z === RUN   TestDurableStoreDistributedIdempotencyConflict
+2026-12-31T15:14:36.9124572Z --- PASS: TestDurableStoreDistributedIdempotencyConflict (0.00s)
+2026-12-31T15:14:36.9125137Z === RUN   TestDurableStoreTransactionRollback
+2026-12-31T15:14:36.9130814Z --- PASS: TestDurableStoreTransactionRollback (0.00s)
+2026-12-31T15:14:36.9131287Z === RUN   TestDurableStoreFilePermissions
+2026-12-31T15:14:36.9137379Z --- PASS: TestDurableStoreFilePermissions (0.00s)
+2026-12-31T15:14:36.9143467Z PASS
+2026-12-31T15:14:37.9177053Z ok  	github.com/420integrated/420-integrated/mail	1.047s
+2026-12-31T15:14:37.9261934Z ##[group]Run set -eo pipefail
+2026-12-31T15:14:37.9262236Z [36;1mset -eo pipefail[0m
+2026-12-31T15:14:37.9262550Z [36;1mpython3 - <<'PY' | tee "$RUNNER_TEMP/rr09/policy.log"[0m
+2026-12-31T15:14:37.9262886Z [36;1mimport json[0m
+2026-12-31T15:14:37.9263500Z [36;1massert json.load(open('config/420mail-service-v1.json'))['featureFlags']['mail.external_smtp'] is False[0m
+2026-12-31T15:14:37.9264106Z [36;1massert json.load(open('config/reefer-review.json'))['feature_flags']['publishing.paid_external_newsletters'] is False[0m
+2026-12-31T15:14:37.9264610Z [36;1mprint('PASS external SMTP and paid external newsletters disabled')[0m
+2026-12-31T15:14:37.9264970Z [36;1mPY[0m
+2026-12-31T15:14:37.9265519Z [36;1m{ go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./mail ./mail/client ./mail/reefermail && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr09/vet.log"[0m
+2026-12-31T15:14:37.9293788Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:14:37.9294243Z env:
+2026-12-31T15:14:37.9294541Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:37.9294930Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:37.9295270Z ##[endgroup]
+2026-12-31T15:14:37.9491601Z PASS external SMTP and paid external newsletters disabled
+2026-12-31T15:14:49.2911906Z PASS affected vet
+2026-12-31T15:14:49.2947202Z ##[group]Run mkdir -p "$RUNNER_TEMP/rr09"
+2026-12-31T15:14:49.2947539Z [36;1mmkdir -p "$RUNNER_TEMP/rr09"[0m
+2026-12-31T15:14:49.2947815Z [36;1mcd "$RUNNER_TEMP/rr09"[0m
+2026-12-31T15:14:49.2948268Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-31T15:14:49.2977820Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:14:49.2978100Z env:
+2026-12-31T15:14:49.2978408Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:49.2978767Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:49.2979071Z ##[endgroup]
+2026-12-31T15:14:49.3158682Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T15:14:49.3158942Z with:
+2026-12-31T15:14:49.3159163Z   name: rr-r09-qualification
+2026-12-31T15:14:49.3159425Z   path: /home/runner/work/_temp/rr09
+2026-12-31T15:14:49.3159684Z   if-no-files-found: error
+2026-12-31T15:14:49.3159932Z   compression-level: 6
+2026-12-31T15:14:49.3160133Z   overwrite: false
+2026-12-31T15:14:49.3160365Z   include-hidden-files: false
+2026-12-31T15:14:49.3160589Z env:
+2026-12-31T15:14:49.3160865Z   EXPECTED_SHA: f49f5658d5bc35523704451e58487d8476484deb
+2026-12-31T15:14:49.3161200Z   CANDIDATE_BRANCH: reefer-review-rr-r09-integration-20261231
+2026-12-31T15:14:49.3161487Z ##[endgroup]
+2026-12-31T15:14:49.4339414Z (node:8396) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:14:49.4340307Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:14:49.4416758Z With the provided path, there will be 7 files uploaded
+2026-12-31T15:14:49.4419649Z Artifact name is valid!
+2026-12-31T15:14:49.4420166Z Root directory input is valid!
+2026-12-31T15:14:49.6238609Z Beginning upload of artifact content to blob storage
+2026-12-31T15:14:49.6421655Z (node:8396) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T15:14:49.6733261Z Uploaded bytes 2578
+2026-12-31T15:14:49.6893512Z Finished uploading artifact content to blob storage!
+2026-12-31T15:14:49.6894092Z SHA256 digest of uploaded artifact zip is 513c6856ede3368eb9e0cb537134721d88cba22dd37f50c8b96fa8d708ccec77
+2026-12-31T15:14:49.6895080Z Finalizing artifact upload
+2026-12-31T15:14:50.0040138Z Artifact rr-r09-qualification.zip successfully finalized. Artifact ID 18339164287
+2026-12-31T15:14:50.0040762Z Artifact rr-r09-qualification has been successfully uploaded! Final size is 2578 bytes. Artifact ID is 18339164287
+2026-12-31T15:14:50.0046438Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52988539301/artifacts/18339164287
+2026-12-31T15:14:50.0172390Z Post job cleanup.
+2026-12-31T15:14:50.1060176Z (node:8411) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:14:50.1060777Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:14:50.1204843Z Post job cleanup.
+2026-12-31T15:14:50.1931287Z [command]/usr/bin/git version
+2026-12-31T15:14:50.1972789Z git version 2.56.1
+2026-12-31T15:14:50.2005806Z Temporarily overriding HOME='/home/runner/work/_temp/632813c8-643c-4457-8ae4-5953cb34dd76' before making global git config changes
+2026-12-31T15:14:50.2006931Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T15:14:50.2012399Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:14:50.2049155Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T15:14:50.2094092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T15:14:50.2391158Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T15:14:50.2414368Z http.https://github.com/.extraheader
+2026-12-31T15:14:50.2420191Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T15:14:50.2451577Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T15:14:50.2693709Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T15:14:50.2727398Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T15:14:50.3047149Z Cleaning up orphan processes
+2026-12-31T15:14:50.3312802Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

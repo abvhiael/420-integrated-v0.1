@@ -1,0 +1,16 @@
+{
+  "milestone": "RR-R09",
+  "qualified_source_sha": "f49f5658d5bc35523704451e58487d8476484deb",
+  "qualified_tree": "503c547d499ce72c3a2119ecbf5fff24b04d26b8",
+  "runs": [
+    52987883611,
+    52988155588,
+    52988288466,
+    52988539301
+  ],
+  "archive_run_id": 52988852579,
+  "passed_entries": 123,
+  "live_deployment": false,
+  "corrections": "test-only unused import and explicitly authorized moderator fixture; one invalid workflow command created zero jobs",
+  "local_delivery": "actual canonical Mail HTTP handler, Send, durable store and private body readback; controlled local Identity, Messenger, encrypted blob and Rights fixtures"
+}

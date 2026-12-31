@@ -1,6 +1,6 @@
 # RR-R15 — Security, operational resilience and disaster recovery
 
-Status: implementation candidate; acceptance remains open until exact-source qualification and integration.
+**Status: CLOSED — repository/local qualification.** [Closure receipt](RR-R15-CLOSURE.md). Live and independent security acceptance remains open; no live deployment, distributed-control qualification or comprehensive independent vulnerability assessment is claimed.
 
 ## Threat model and boundaries
 
@@ -33,8 +33,10 @@ Use the existing encrypted backup command and RR-R04 documented quiescence, stat
 | RSS source policy | RR-7/RR-R11 retained; existing source validation, backoff and recovery qualification | Review enabled source policy and production egress configuration |
 | Abuse/resource controls | Existing bounded peer budget and process-local limits; telemetry and runtime tests | Verify account-level distributed ingress rules and alert routing, owner-approved capacity |
 | Secrets | Rotation requirements above; existing fail-closed config | Actual secret inventory, custody, rotation and revocation rehearsal |
-| Logs/metrics/alerts | New bounded structured metrics and transitions; qualification pending | Confirm collector access, delivery, retention and operator response |
+| Logs/metrics/alerts | PASS — five new operational tests and affected race-enabled regressions | Confirm collector access, delivery, retention and operator response |
 | Backup and recovery | Existing encrypted backup and durable-state recovery tests; affected operational tests | Mounted-state restore and remote-provider recovery, measured RPO/RTO |
-| Overall security acceptance | Remains open until exact-head local tests and integration verified | Independent security assessment prior to official testnet acceptance |
+| Overall security acceptance | PASS — exact qualified source merged and evidence independently verified | Independent security assessment prior to official testnet acceptance |
 
 This register does not replace the canonical roadmap or claim production readiness, a comprehensive vulnerability scan, or live distributed-control qualification.
+
+Repository acceptance evidence: [qualification run 53054616755](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53054616755), 42 passing test/subtest entries, including five new RR-R15 tests, no detected race failure; [independent archive verification 53054779909](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53054779909). The live/independent requirements in the right column are retained as explicit release gates, not passed checks.

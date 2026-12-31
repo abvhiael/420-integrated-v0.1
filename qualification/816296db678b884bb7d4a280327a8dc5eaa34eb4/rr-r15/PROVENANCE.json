@@ -1,0 +1,13 @@
+{
+  "milestone": "RR-R15",
+  "qualified_source_sha": "816296db678b884bb7d4a280327a8dc5eaa34eb4",
+  "qualified_tree": "81a9f5b6253b341d95034a5fde14428d543c9414",
+  "run_id": 53054616755,
+  "job_id": 164284879220,
+  "artifact_id": 18365089998,
+  "archive_run_id": 53054779909,
+  "pass_entries": 42,
+  "new_test_entries": 5,
+  "live_security_review": false,
+  "scope": "local race-enabled operational, recovery and affected boundary regression tests"
+}

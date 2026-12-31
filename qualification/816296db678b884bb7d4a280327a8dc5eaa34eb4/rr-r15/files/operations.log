@@ -1,0 +1,189 @@
+go: downloading github.com/lib/pq v1.12.0
+?   	github.com/420integrated/420-integrated/cmd/reefer-backup	[no test files]
+=== RUN   TestRR9EncryptedBackupRestoreAndTampering
+--- PASS: TestRR9EncryptedBackupRestoreAndTampering (0.01s)
+=== RUN   TestRR9BackupRejectsSymlinksAndUnsafeNames
+--- PASS: TestRR9BackupRejectsSymlinksAndUnsafeNames (0.00s)
+=== RUN   TestRRR04AtomicConcurrentLifecycleAndBackup
+--- PASS: TestRRR04AtomicConcurrentLifecycleAndBackup (0.08s)
+=== RUN   TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent
+{"time":"2026-12-31T23:21:13.610824479Z","level":"INFO","msg":"reefer_http","method":"GET","status":429,"duration_ms":0}
+--- PASS: TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent (0.00s)
+=== RUN   TestRR9SecurityHeadersOnPublicAndDeniedResponses
+{"time":"2026-12-31T23:21:13.61126567Z","level":"INFO","msg":"reefer_http","method":"GET","status":503,"duration_ms":0}
+{"time":"2026-12-31T23:21:13.611330357Z","level":"INFO","msg":"reefer_http","method":"POST","status":503,"duration_ms":0}
+{"time":"2026-12-31T23:21:13.611385048Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":0}
+--- PASS: TestRR9SecurityHeadersOnPublicAndDeniedResponses (0.00s)
+=== RUN   TestRR9NoImplicitCORSOptIn
+{"time":"2026-12-31T23:21:13.611695167Z","level":"INFO","msg":"reefer_http","method":"OPTIONS","status":405,"duration_ms":0}
+--- PASS: TestRR9NoImplicitCORSOptIn (0.00s)
+=== RUN   TestRR9RateLimitIgnoresSpoofedForwardedHeader
+--- PASS: TestRR9RateLimitIgnoresSpoofedForwardedHeader (0.00s)
+=== RUN   TestRR8ConditionalCheckpointAndRecovery
+{"time":"2026-12-31T23:21:13.613857233Z","level":"INFO","msg":"reefer_rss","source":"source-a","result":"success","fetched":1,"visible":1,"rejected":0,"inserted":1,"updated":0,"duplicates":0}
+{"time":"2026-12-31T23:21:13.614929107Z","level":"INFO","msg":"reefer_rss","source":"source-a","result":"not_modified","next_attempt":"2026-10-07T13:01:00Z"}
+--- PASS: TestRR8ConditionalCheckpointAndRecovery (0.00s)
+=== RUN   TestRR8BackoffAndCircuitBreaker
+{"time":"2026-12-31T23:21:13.615856985Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":1,"next_attempt":"2026-10-07T12:01:00Z","action":"review source health and retry schedule"}
+{"time":"2026-12-31T23:21:13.616605224Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":2,"next_attempt":"2026-10-07T12:03:00Z","action":"review source health and retry schedule"}
+{"time":"2026-12-31T23:21:13.617309951Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":3,"next_attempt":"2026-10-07T12:07:00Z","action":"review source health and retry schedule"}
+{"time":"2026-12-31T23:21:13.61802397Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":4,"next_attempt":"2026-10-07T12:15:00Z","action":"review source health and retry schedule"}
+{"time":"2026-12-31T23:21:13.618752954Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":5,"next_attempt":"2026-10-07T12:31:00Z","action":"review source health and retry schedule"}
+--- PASS: TestRR8BackoffAndCircuitBreaker (0.00s)
+=== RUN   TestRRR11ConcurrentStoreAndPollerRecovery
+{"time":"2026-12-31T23:21:13.647805685Z","level":"INFO","msg":"reefer_rss","source":"source-a","result":"success","fetched":1,"visible":1,"rejected":0,"inserted":1,"updated":0,"duplicates":0}
+{"time":"2026-12-31T23:21:13.672323593Z","level":"WARN","msg":"reefer_rss","source":"source-a","result":"failed","failures":1,"next_attempt":"2026-12-31T12:32:00Z","action":"review source health and retry schedule"}
+{"time":"2026-12-31T23:21:13.673568635Z","level":"INFO","msg":"reefer_rss","source":"source-a","result":"not_modified","next_attempt":"2026-12-31T14:01:00Z"}
+    news_rr11_test.go:179: PASS shared disk snapshots, duplicate polling prevention, restart, backoff/freshness and canonical source policy
+--- PASS: TestRRR11ConcurrentStoreAndPollerRecovery (0.06s)
+=== RUN   TestRRR11SourceChangeDuringPoll
+    news_rr11_test.go:229: PASS concurrent registry withdrawal and pending fetch reconciliation
+--- PASS: TestRRR11SourceChangeDuringPoll (0.00s)
+=== RUN   TestNewsSourceRegistryRejectsInsecureFeed
+--- PASS: TestNewsSourceRegistryRejectsInsecureFeed (0.00s)
+=== RUN   TestRR7RejectsUnsafeFeedEndpoints
+--- PASS: TestRR7RejectsUnsafeFeedEndpoints (0.00s)
+=== RUN   TestRR7RedirectIsNotFollowed
+--- PASS: TestRR7RedirectIsNotFollowed (0.00s)
+=== RUN   TestRR7OversizeFeedAndEntityPayloadFailClosed
+--- PASS: TestRR7OversizeFeedAndEntityPayloadFailClosed (0.00s)
+=== RUN   TestRR7ParserEntryLimitAndSanitizedExcerpt
+--- PASS: TestRR7ParserEntryLimitAndSanitizedExcerpt (0.03s)
+=== RUN   TestRR7SourceExcerptAndImageConsent
+--- PASS: TestRR7SourceExcerptAndImageConsent (0.00s)
+=== RUN   TestRRR15MetricsConcurrentAndRedacted
+--- PASS: TestRRR15MetricsConcurrentAndRedacted (0.00s)
+=== RUN   TestRRR15RuntimeOwnedAPIMetrics
+--- PASS: TestRRR15RuntimeOwnedAPIMetrics (0.00s)
+=== RUN   TestRR4SessionValidationBoundaries
+=== RUN   TestRR4SessionValidationBoundaries/expired
+=== RUN   TestRR4SessionValidationBoundaries/revoked
+=== RUN   TestRR4SessionValidationBoundaries/inactive-identity
+=== RUN   TestRR4SessionValidationBoundaries/wrong-audience
+=== RUN   TestRR4SessionValidationBoundaries/wrong-chain
+=== RUN   TestRR4SessionValidationBoundaries/wrong-network
+=== RUN   TestRR4SessionValidationBoundaries/missing-wallet
+=== RUN   TestRR4SessionValidationBoundaries/future-issued
+--- PASS: TestRR4SessionValidationBoundaries (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/expired (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/revoked (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/inactive-identity (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-audience (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-chain (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/wrong-network (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/missing-wallet (0.00s)
+    --- PASS: TestRR4SessionValidationBoundaries/future-issued (0.00s)
+=== RUN   TestRR4SessionAuthorizerScopesCapabilities
+--- PASS: TestRR4SessionAuthorizerScopesCapabilities (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review	1.202s
+=== RUN   TestRRR13HostedIngress
+--- PASS: TestRRR13HostedIngress (0.00s)
+=== RUN   TestRRR10IntegratedDependencyOutage
+{"time":"2026-12-31T23:21:13.557164Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"search","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:13.557452536Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"notifications","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:13.557748796Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"mail","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:13.559458187Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:13.563523959Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":3}
+{"time":"2026-12-31T23:21:13.585417163Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":21}
+{"time":"2026-12-31T23:21:13.592471548Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":6}
+{"time":"2026-12-31T23:21:13.632700725Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":39}
+{"time":"2026-12-31T23:21:13.642017639Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":9}
+{"time":"2026-12-31T23:21:13.701655898Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":59}
+{"time":"2026-12-31T23:21:13.715094398Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":13}
+{"time":"2026-12-31T23:21:13.733614341Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":18}
+{"time":"2026-12-31T23:21:13.748688762Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":14}
+{"time":"2026-12-31T23:21:13.77104062Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":22}
+{"time":"2026-12-31T23:21:13.785979997Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":14}
+{"time":"2026-12-31T23:21:13.79244112Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":6}
+{"time":"2026-12-31T23:21:13.798838135Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":6}
+{"time":"2026-12-31T23:21:13.83053053Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":31}
+{"time":"2026-12-31T23:21:13.837444964Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":6}
+{"time":"2026-12-31T23:21:13.8719304Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":34}
+{"time":"2026-12-31T23:21:13.887556112Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":15}
+{"time":"2026-12-31T23:21:13.92435047Z","level":"INFO","msg":"reefer_http","method":"PUT","status":200,"duration_ms":36}
+{"time":"2026-12-31T23:21:13.940836862Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":16}
+{"time":"2026-12-31T23:21:13.976435459Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":35}
+{"time":"2026-12-31T23:21:13.984050037Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":7}
+{"time":"2026-12-31T23:21:13.99172764Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":7}
+{"time":"2026-12-31T23:21:13.999300068Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":7}
+{"time":"2026-12-31T23:21:14.008259747Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":8}
+{"time":"2026-12-31T23:21:14.024668047Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":16}
+{"time":"2026-12-31T23:21:14.061443613Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"search","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:14.061752059Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"notifications","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:14.062029591Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"mail","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:14.070762505Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:14.219894024Z","level":"INFO","msg":"reefer_dependency_recovered","component":"mail","critical":false}
+{"time":"2026-12-31T23:21:14.220245489Z","level":"INFO","msg":"reefer_dependency_recovered","component":"notifications","critical":false}
+{"time":"2026-12-31T23:21:15.221090797Z","level":"INFO","msg":"reefer_dependency_recovered","component":"search","critical":false}
+{"time":"2026-12-31T23:21:15.413739956Z","level":"INFO","msg":"reefer_dependency_recovered","component":"outbox","critical":false}
+    integration_outage_test.go:277: PASS supervised integrated outage: optional startup, atomic recovery, current-state collapse, independent channel recovery, share withdrawal, no duplicate delivery or authority change
+--- PASS: TestRRR10IntegratedDependencyOutage (1.90s)
+=== RUN   TestRRR11RSSRuntimeParityAndChainOutage
+{"time":"2026-12-31T23:21:15.434023959Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"rss","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:15.446663416Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:15.446950054Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"rss","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:15.448385028Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":1}
+{"time":"2026-12-31T23:21:15.448595511Z","level":"INFO","msg":"reefer_dependency_recovered","component":"outbox","critical":false}
+{"time":"2026-12-31T23:21:15.44972924Z","level":"INFO","msg":"reefer_rss","source":"rss-test","result":"success","fetched":1,"visible":1,"rejected":0,"inserted":1,"updated":0,"duplicates":0}
+{"time":"2026-12-31T23:21:15.450556105Z","level":"INFO","msg":"reefer_dependency_recovered","component":"rss","critical":false}
+{"time":"2026-12-31T23:21:15.474760639Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:15.475095126Z","level":"INFO","msg":"reefer_dependency_recovered","component":"rss","critical":false}
+{"time":"2026-12-31T23:21:15.475556978Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:15.4758247Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:15.476426878Z","level":"INFO","msg":"reefer_http","method":"GET","status":403,"duration_ms":0}
+{"time":"2026-12-31T23:21:15.477214131Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:15.47750028Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.453457619Z","level":"ERROR","msg":"reefer_dependency_unavailable","component":"identity","critical":true,"action":"inspect critical dependency and keep release traffic gated"}
+{"time":"2026-12-31T23:21:16.46259939Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.462989922Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.463058528Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.463350106Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"rss","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.463771663Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":0}
+    news_runtime_integration_test.go:131: PASS actual integrated and standalone supervisors, shared durable RSS and independent chain outage availability
+2026/12/31 23:21:16 http: TLS handshake error from 127.0.0.1:36120: write tcp 127.0.0.1:35623->127.0.0.1:36120: use of closed network connection
+2026/12/31 23:21:16 http: TLS handshake error from 127.0.0.1:36122: write tcp 127.0.0.1:35623->127.0.0.1:36122: use of closed network connection
+--- PASS: TestRRR11RSSRuntimeParityAndChainOutage (1.03s)
+=== RUN   TestRRR04PublicationRuntimeLease
+--- PASS: TestRRR04PublicationRuntimeLease (0.00s)
+=== RUN   TestRRR04IntegratedHTTPRevisionConflictAndRestart
+{"time":"2026-12-31T23:21:16.480448647Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.483103519Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":2}
+{"time":"2026-12-31T23:21:16.487346393Z","level":"INFO","msg":"reefer_http","method":"PUT","status":200,"duration_ms":4}
+{"time":"2026-12-31T23:21:16.488736522Z","level":"INFO","msg":"reefer_http","method":"PUT","status":409,"duration_ms":1}
+{"time":"2026-12-31T23:21:16.491725146Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.494623242Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":2}
+{"time":"2026-12-31T23:21:16.495584937Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":0}
+--- PASS: TestRRR04IntegratedHTTPRevisionConflictAndRestart (0.03s)
+=== RUN   TestRRR15OperationalAlertsAndRecovery
+--- PASS: TestRRR15OperationalAlertsAndRecovery (0.00s)
+=== RUN   TestRRR15TelemetrySupervisorCancellation
+--- PASS: TestRRR15TelemetrySupervisorCancellation (0.00s)
+=== RUN   TestRRR15RSSOperationalHealth
+--- PASS: TestRRR15RSSOperationalHealth (0.00s)
+=== RUN   TestRRR02IntegratedStartupAndDurableDraft
+{"time":"2026-12-31T23:21:16.510801845Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.511068505Z","level":"INFO","msg":"reefer_http","method":"POST","status":401,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.513390897Z","level":"INFO","msg":"reefer_http","method":"POST","status":200,"duration_ms":2}
+{"time":"2026-12-31T23:21:16.516279419Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"outbox","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.517602635Z","level":"INFO","msg":"reefer_http","method":"GET","status":200,"duration_ms":1}
+--- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.02s)
+=== RUN   TestRRR02StandaloneAndWorkerHealth
+{"time":"2026-12-31T23:21:16.519299045Z","level":"INFO","msg":"reefer_http","method":"GET","status":404,"duration_ms":0}
+{"time":"2026-12-31T23:21:16.51932591Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"delivery","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.519378769Z","level":"ERROR","msg":"reefer_dependency_unavailable","component":"authority","critical":true,"action":"inspect critical dependency and keep release traffic gated"}
+--- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+=== RUN   TestRRR02HealthTransitions
+{"time":"2026-12-31T23:21:16.529848878Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"delivery","critical":false,"action":"inspect dependency health and retry/backoff state"}
+{"time":"2026-12-31T23:21:16.529907073Z","level":"INFO","msg":"reefer_dependency_recovered","component":"delivery","critical":false}
+{"time":"2026-12-31T23:21:16.529947727Z","level":"ERROR","msg":"reefer_dependency_unavailable","component":"authority","critical":true,"action":"inspect critical dependency and keep release traffic gated"}
+{"time":"2026-12-31T23:21:16.530027083Z","level":"INFO","msg":"reefer_dependency_recovered","component":"authority","critical":true}
+--- PASS: TestRRR02HealthTransitions (0.00s)
+=== RUN   TestRRR02WorkerRetriesAndCancels
+{"time":"2026-12-31T23:21:16.530168304Z","level":"WARN","msg":"reefer_dependency_unavailable","component":"retry","critical":false,"action":"inspect dependency health and retry/backoff state"}
+--- PASS: TestRRR02WorkerRetriesAndCancels (0.01s)
+=== RUN   TestRRR02GracefulHTTPShutdown
+2026/12/31 23:21:16 ReeferReview mode=integrated listening on 127.0.0.1:42993
+--- PASS: TestRRR02GracefulHTTPShutdown (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	4.034s

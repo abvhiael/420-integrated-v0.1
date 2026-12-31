@@ -1,6 +1,0 @@
-{
-  "scope": "transfer sealed exact artifact only onto current main; no test or deployment",
-  "artifact": 18292572412,
-  "sha256": "5c95691741ca88be8c800f9208b765cdf9cb58e9b3bd0ffc5783de4970b41572",
-  "previousArchiveRun": 52876284044
-}

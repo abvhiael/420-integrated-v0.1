@@ -135,6 +135,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		api.WalletSession = walletSessionProxy(providers["identity"], origin)
 		h.set("outbox", false, false)
 		bundle.Reconciler.Store = svc.Store
+		bundle.Reconciler.VerifyRights = svc.VerifyPublicationRights
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
 			return err

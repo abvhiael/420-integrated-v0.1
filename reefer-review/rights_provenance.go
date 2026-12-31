@@ -16,9 +16,21 @@ type RightsAssertionRequest struct {
 	Wallet        string
 	PublicationID string
 	BodyDigest    string
+	Revision      int
+	ChainID       uint64
+	Network       string
 }
 
 type RightsProvenance struct {
+	Actor           string `json:"actor,omitempty"`
+	PublicationID   string `json:"publication_id,omitempty"`
+	Revision        int    `json:"revision,omitempty"`
+	GenesisHash     string `json:"genesis_hash,omitempty"`
+	RegistryVersion uint32 `json:"registry_version,omitempty"`
+	ManifestHash    string `json:"manifest_hash,omitempty"`
+	DependencyRoot  string `json:"dependency_root,omitempty"`
+	InterfaceHash   string `json:"interface_hash,omitempty"`
+	RouterCodeHash  string `json:"router_code_hash,omitempty"`
 	ServiceID      string    `json:"service_id"`
 	SubjectID      string    `json:"subject_id"`
 	RightID        string    `json:"right_id"`

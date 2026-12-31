@@ -1,4 +1,6 @@
 {
   "source": "f08669e70fc047fa79c66a009c7204130b8e9fd0",
-  "scope": "FF09 protocol/profile, authority-derived achievements, PostgreSQL history/rematch, restricted 453 artwork staging and real two-browser gameplay only; retain FF08 evidence"
+  "scope": "FF09 targeted social and browser only",
+  "corrective": "Set runner-specific path after initialization; prior workflow was rejected before any jobs ran",
+  "priorRun": 52900689301
 }

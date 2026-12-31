@@ -21,7 +21,6 @@ jobs:
         options: --health-cmd "pg_isready -U ff09 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://ff09:ff09_ci@localhost:5432/account420_test?sslmode=disable
-      FF09_WEB_ROOT: ${{ runner.temp }}/ff09-web
       FF09_BROWSER_SCRIPT: ${{ github.workspace }}/bong-goggles/web/test/ff09-browser.mjs
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "f08669e70fc047fa79c66a009c7204130b8e9fd0"
+          echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff09-web" >> "$GITHUB_ENV"
           mkdir -p qualification/ff09/evidence
           git rev-parse HEAD > qualification/ff09/evidence/SOURCE
           git ls-tree -r HEAD packages/forty-fives services/bong-goggles-account-social cmd/bong-goggles-social bong-goggles/web/core bong-goggles/web/scripts bong-goggles/web/test/ff09-stage.mjs bong-goggles/web/test/ff09-browser.mjs bong-goggles/web/test/forty-fives-online.test.js deployments/bong-goggles-forty-fives go.mod go.sum > qualification/ff09/evidence/source-tree.txt

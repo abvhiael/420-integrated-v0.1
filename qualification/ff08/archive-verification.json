@@ -1,0 +1,28 @@
+{
+  "milestone": "FF-08",
+  "source": "a57c20ce4768ef54e634cc9bf12cc2e829f15bba",
+  "archivalCommit": "ba08f09544478902d34f8a0aa7ffeb74d0f8b1ba",
+  "originalRun": 52879882118,
+  "postgresRun": 52895755427,
+  "artifact": 18301316788,
+  "artifactSHA256": "b9c0dd1042d3312ab942e6f96844c38ffa5bd95ae66b0f34e6ee97d677a700e6",
+  "verification": {
+    "zipCRC": "pass",
+    "internalChecksums": "17/17",
+    "gitBlobHashes": "18/18",
+    "sourceCorrespondence": "pass"
+  },
+  "retiredTrigger": "fda2ba3b93565464cd2f7bd37625faa1a95db1c0",
+  "reconciledMain": "1b2ad964ca5db4845470360c15fecaca075541ad",
+  "interveningFiles": 115,
+  "overlap": 0,
+  "qualification": {
+    "originalGoGroups": 6,
+    "postgresGroups": 2,
+    "matches": 7,
+    "actions": 572,
+    "spectatorProjections": 572,
+    "robDecisions": 11
+  },
+  "activation": "restricted acceptance only; public multiplayer remains disabled"
+}

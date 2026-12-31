@@ -1,0 +1,1 @@
+Only the SQL partnership trigger changed; rules parity, topology/projection, command parsing and activation are unaffected. Migration execution is exercised by both PostgreSQL tests.

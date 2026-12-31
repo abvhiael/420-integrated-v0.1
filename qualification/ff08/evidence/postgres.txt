@@ -1,0 +1,8 @@
+=== RUN   TestFF08AuthenticatedLifecycle
+    ff08_multiplayer_integration_test.go:93: FF08 authenticated admission, privacy, idempotency, reconnect, independent process and abandonment PASS
+--- PASS: TestFF08AuthenticatedLifecycle (1.65s)
+=== RUN   TestFF08PostgresEndurance
+    ff08_multiplayer_integration_test.go:130: FF08_ENDURANCE matches=7 actions=572 spectator_projections=572 rob_decisions=11 timer_substitution=true
+--- PASS: TestFF08PostgresEndurance (94.10s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	96.811s

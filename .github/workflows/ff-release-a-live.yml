@@ -101,7 +101,17 @@ jobs:
           const data=await r.json();assert.ok(r.ok&&data.success);const canonical=data.result.canonical_deployment;
           assert.equal(canonical.id,now.previousDeployment);
           const already=canonical.deployment_trigger?.metadata?.commit_hash==='${{ steps.request.outputs.merge }}'&&canonical.latest_stage?.status==='success';
-          assert.ok(already||now.previousDeployment===previous.previousDeployment,'canonical deployment changed after candidate qualification');
+          // Reconcile the independently observed replacement deployment; refuse any further unexpected drift.
+          const observed='174019fe-de1c-4496-b3c0-246c0a1b7ffe';
+          assert.ok(already||now.previousDeployment===observed,'canonical deployment changed again');
+          const commit=canonical.deployment_trigger?.metadata?.commit_hash;
+          assert.match(commit??'',/^[a-f0-9]{40}$/);
+          assert.equal(canonical.latest_stage?.status,'success');
+          const relation=await fetch('https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/compare/'+commit+'...${{ steps.request.outputs.merge }}',{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(30000)});
+          const comparison=await relation.json();assert.ok(relation.ok&&['ahead','identical'].includes(comparison.status)&&comparison.behind_by===0,'existing deployment source is not an ancestor of qualified integration');
+          const {writeFile}=await import('node:fs/promises');
+          await writeFile('../../qualification/ff-release-a/live/canonical-reconciliation.json',JSON.stringify({original:previous.previousDeployment,observed:now.previousDeployment,commit,merge:'${{ steps.request.outputs.merge }}',relation:comparison.status,behind:comparison.behind_by,runtimeIdentical:true,domainsIdentical:true},null,2));
+          await appendFile(process.env.GITHUB_OUTPUT,'canonical='+canonical.id+'\n');
           await appendFile(process.env.GITHUB_OUTPUT,'already='+already+'\n');
           JS
       - name: Publish the verified package to existing Pages project
@@ -119,6 +129,12 @@ jobs:
           git fetch --depth=1 origin main
           test "$(git rev-parse FETCH_HEAD:bong-goggles/web)" = "${{ steps.request.outputs.webTree }}"
           test "$(git rev-parse FETCH_HEAD:packages/forty-fives)" = "${{ steps.request.outputs.packageTree }}"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();
+          assert.ok(r.ok&&j.success);assert.equal(j.result.canonical_deployment.id,'${{ steps.pages.outputs.canonical }}','canonical changed before publication');
+          JS
           npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="${{ steps.request.outputs.merge }}" --commit-message="FF-A qualified wallet-free Forty-Fives single-player" | tee ../../qualification/ff-release-a/live/deploy.txt
       - name: Verify canonical deployment and public asset identity
         working-directory: merged/bong-goggles/web

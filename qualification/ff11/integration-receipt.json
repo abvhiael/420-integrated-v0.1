@@ -36,8 +36,8 @@
     "newPublication": false,
     "publicMultiplayerActivated": false,
     "backendDeployment": false,
-    "databaseReadiness": "HTTP 402 quota exceeded",
-    "coldRestart": "not executed on live infrastructure",
+    "databaseReadiness": "Deferred to testnet by owner; last check HTTP 402 quota exceeded",
+    "coldRestart": "Deferred to testnet; not executed",
     "stagedPublicationWorkflow": "f7257f9251c192ac9fb57a858aa14df560129f02",
     "publicationTriggerActivated": false,
     "ciControl": {
@@ -47,13 +47,34 @@
       "verifiedConfigChanges": 0
     },
     "soak": "owner deferred until live operation",
-    "additionalPaidInfrastructure": false
+    "additionalPaidInfrastructure": false,
+    "testnetGates": [
+      "Production Neon quota recovery and schema/migration/least-privilege grant verification",
+      "Production social backend deployment and readiness",
+      "Live authenticated multiplayer gameplay and cold-restart persistence/recovery",
+      "Eight-hour continuous operational soak (previously deferred)"
+    ]
   },
   "remaining": [
-    "Prevent unrelated external build execution or obtain explicit owner authorization for unavoidable build triggering",
-    "Reconcile exact live publication scope with intervening unrelated web assets",
-    "Publish and independently verify updated wallet-free candidate",
-    "Live database schema and grants readiness, backend deployment, multiplayer and cold-restart qualification",
-    "Archive live evidence and deployment receipt; reconcile acceptance and formally close"
-  ]
+    "Publish exact qualified wallet-free update and verify live assets/gameplay",
+    "Permanently archive live evidence and formal FF-11 closure"
+  ],
+  "testnetDeferral": {
+    "milestone": "FF-11",
+    "decisionDate": "2026-12-31",
+    "authority": "Owner instruction in current conversation",
+    "expectedNeonRenewal": "2027-01-01 (owner-provided expectation, not independently verified)",
+    "disposition": "Defer Neon-dependent deployment and live acceptance to testnet; do not provision additional paid infrastructure; retain existing passing restricted qualification. Close FF-11 upon successful wallet-free publication and permanent live evidence verification.",
+    "deferred": [
+      "Production Neon quota recovery and schema/migration/least-privilege grant verification",
+      "Production social backend deployment and readiness",
+      "Live authenticated multiplayer gameplay and cold-restart persistence/recovery",
+      "Eight-hour continuous operational soak (previously deferred)"
+    ],
+    "productionMultiplayerActivated": false,
+    "backendDeployed": false,
+    "liveDatabaseVerified": false,
+    "liveMultiplayerQualified": false,
+    "coldRestartQualified": false
+  }
 }

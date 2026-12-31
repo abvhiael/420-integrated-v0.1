@@ -129,6 +129,7 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
 			return err
 		}})
+		r.publicationPath = store.Path()
 		r.handler = h.wrap(api.Handler(), c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")

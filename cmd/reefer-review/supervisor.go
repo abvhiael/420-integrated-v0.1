@@ -7,7 +7,9 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"os"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -83,9 +85,10 @@ type worker struct {
 }
 
 type runtime struct {
-	handler http.Handler
-	health  *runtimeHealth
-	workers []worker
+	handler         http.Handler
+	health          *runtimeHealth
+	workers         []worker
+	publicationPath string
 }
 
 func (r runtime) supervise(ctx context.Context) *sync.WaitGroup {
@@ -121,6 +124,13 @@ func (r runtime) supervise(ctx context.Context) *sync.WaitGroup {
 // serveRuntime owns the listener and cancels the workers on every exit path.
 func serveRuntime(ctx context.Context, listener net.Listener, mode string, r runtime) error {
 	defer listener.Close()
+	if r.publicationPath != "" {
+		lease, err := acquirePublicationRuntimeLease(r.publicationPath)
+		if err != nil {
+			return err
+		}
+		defer lease.Close()
+	}
 	workerCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	wg := r.supervise(workerCtx)
@@ -152,4 +162,21 @@ func serveRuntime(ctx context.Context, listener net.Listener, mode string, r run
 		err = nil
 	}
 	return errors.Join(err, shutdownErr)
+}
+
+func acquirePublicationRuntimeLease(path string) (*os.File, error) {
+	f, err := os.OpenFile(path+".runtime-lock", os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
+	if err != nil {
+		return nil, err
+	}
+	info, err := f.Stat()
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
+		_ = f.Close()
+		return nil, errors.New("invalid publication runtime lease")
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		_ = f.Close()
+		return nil, errors.New("publication state already has a serving runtime")
+	}
+	return f, nil
 }

@@ -73,6 +73,12 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	if _, err := loadRuntimeConfig(); err != nil {
 		t.Fatal(err)
 	}
+	c.StorageTopology = "multi-instance"
+	write()
+	if _, err := loadRuntimeConfig(); err == nil {
+		t.Fatal("unsupported multi-instance topology accepted")
+	}
+	c.StorageTopology = "single-instance-local"
 	c.Storage.URL = "http://storage.example"
 	write()
 	if _, err := loadRuntimeConfig(); err == nil {

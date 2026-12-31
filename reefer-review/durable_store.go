@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"sort"
 	"strings"
-	"sync"
 	"syscall"
+	"time"
 )
 
 const DurableStoreSchemaVersion = 2
@@ -36,7 +36,6 @@ type durableStoreData struct {
 }
 
 type DurableStore struct {
-	mu       sync.Mutex
 	path     string
 	lockPath string
 }
@@ -95,7 +94,24 @@ func (s *DurableStore) initialize(ctx context.Context) error {
 			return err
 		}
 		if missing || migrated {
-			return s.writeUnlocked(d)
+			if err := s.writeUnlocked(d); err != nil {
+				return err
+			}
+		}
+		// Never promote a temp file left by an interrupted writer. Under
+		// the same exclusive lock no cooperating writer can own these files.
+		dir := filepath.Dir(s.path)
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			return err
+		}
+		prefix := "." + filepath.Base(s.path) + ".reefer-review-store-"
+		for _, entry := range entries {
+			if strings.HasPrefix(entry.Name(), prefix) && entry.Type().IsRegular() {
+				if err := os.Remove(filepath.Join(dir, entry.Name())); err != nil {
+					return err
+				}
+			}
 		}
 		return nil
 	})
@@ -105,9 +121,6 @@ func (s *DurableStore) withLock(ctx context.Context, exclusive bool, fn func() e
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
 	f, err := os.OpenFile(s.lockPath, os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0o600)
 	if err != nil {
 		return err
@@ -118,8 +131,26 @@ func (s *DurableStore) withLock(ctx context.Context, exclusive bool, fn func() e
 	if exclusive {
 		mode = syscall.LOCK_EX
 	}
-	if err := syscall.Flock(int(f.Fd()), mode); err != nil {
+	info, err := f.Stat()
+	if err != nil {
 		return err
+	}
+	if !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
+		return ErrDurableStoreCorrupt
+	}
+	for {
+		err = syscall.Flock(int(f.Fd()), mode|syscall.LOCK_NB)
+		if err == nil {
+			break
+		}
+		if !errors.Is(err, syscall.EWOULDBLOCK) && !errors.Is(err, syscall.EINTR) {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(10 * time.Millisecond):
+		}
 	}
 	defer syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
 
@@ -434,7 +465,7 @@ func (s *DurableStore) List(ctx context.Context, offset, limit int) ([]Publicati
 			return all[i].CreatedAt.After(all[j].CreatedAt)
 		})
 		total = len(all)
-		if offset < 0 || offset > total {
+		if offset < 0 || offset > total || limit < 1 || limit > 100 {
 			return ErrInvalidInput
 		}
 		end := offset + limit

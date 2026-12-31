@@ -59,7 +59,7 @@ button,input,select,textarea,a{outline-offset:3px}
 .primary-nav a[aria-current="page"]{background:#174b32;color:#fff;border-color:#347a53}
 main{max-width:var(--max);margin:0 auto;padding:0 1.25rem 4rem}
 .hero{
-  display:grid;grid-template-columns:minmax(180px,320px) 1fr;
+  display:grid;grid-template-columns:minmax(180px,320px) minmax(0,1fr);
   align-items:center;gap:clamp(1.5rem,5vw,4rem);
   padding:2.5rem 0 2rem;
 }
@@ -160,8 +160,8 @@ footer{
 @media (max-width:800px){
   .site-header{align-items:flex-start;flex-direction:column}
   .primary-nav{justify-content:flex-start}
-  .hero{grid-template-columns:1fr;text-align:center}
-  .main-logo{max-width:300px;margin:0 auto}
+  .hero{grid-template-columns:minmax(0,1fr);text-align:center}
+  .main-logo{max-width:min(100%,300px);margin:0 auto}
   h1{margin-left:auto;margin-right:auto}
   .filter-bar{grid-template-columns:1fr 1fr}
   .filter-bar button{grid-column:1/-1}
@@ -210,3 +210,43 @@ footer{
 .news-section-nav button {border:1px solid currentColor;border-radius:999px;padding:.55rem .8rem;cursor:pointer}
 .news-section-nav button[aria-pressed="true"] {outline:2px solid currentColor;outline-offset:2px}
 .news-section-nav button:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+
+/* RR-R14 responsive and accessible controls */
+[hidden]{display:none!important}
+.brand{min-width:0;max-width:100%}
+.brand span,.session-bar>*,.workspace-panel,.story-card,.editorial-layout>*{min-width:0}
+.story-card,.workspace-panel,.session-bar,.article-reader,.status,.news-admin-source{overflow-wrap:anywhere}
+.session-bar{grid-template-columns:minmax(0,1fr) minmax(0,15rem) minmax(0,9rem) auto auto}
+.editorial-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.health-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;color:var(--muted)}
+.health-row p{flex:1;min-width:12rem;margin:.5rem 0}
+button,a.read-original,.topic-chip{min-height:44px}
+input[type=checkbox]{width:auto;min-width:1.25rem;min-height:1.25rem;margin:.5rem;vertical-align:middle}
+.news-admin-source{border:1px solid var(--line);border-radius:12px;padding:1rem}
+#news-admin-form label{display:block}
+.case-submission button{margin:.3rem .3rem .3rem 0}
+.story-card .actions{flex-wrap:wrap}
+@media(max-width:1000px){.session-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.session-bar>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.filter-bar{position:static}.editorial-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.session-bar{grid-template-columns:minmax(0,1fr)}.brand small{font-size:.8rem}.primary-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep admin form controls and their intrinsic text widths inside the mobile viewport. */
+#view-news-admin,#news-admin-form,#news-admin-list,#news-admin-form label,#news-admin-list article{
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;
+}
+#news-admin-form input,#news-admin-form select,#news-admin-form textarea{
+  min-inline-size:0;max-inline-size:100%;width:100%;
+}
+#news-admin-form input[type=checkbox]{width:auto}
+#news-admin-form button,#news-admin-list button{max-inline-size:100%;white-space:normal}
+#news-admin-form label{min-width:0}
+@media(max-width:620px){
+  #view-news-admin .workspace-panel{padding:.75rem}
+  #news-admin-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+  #news-admin-form input,#news-admin-form select{margin-bottom:.4rem}
+  #news-admin-form input[type=checkbox]{width:auto}
+}
+
+/* RR-R14: shared hero grid must shrink through desktop/mobile transitions. */
+.hero,.hero>*{min-inline-size:0;max-inline-size:100%}
+.hero>div{overflow-wrap:anywhere}

@@ -8,6 +8,7 @@ const state = {
   sessionCapabilities: [],
   sessionExpiry: 0,
   sessionEpoch: 0,
+  routeEpoch: 0,
   sessionTimer: null,
   source: "",
   topic: "",
@@ -56,6 +57,11 @@ function clearSession() {
   clearEdit();
   $("#draft-form").reset();
   $("#draft-status").textContent = "";
+
+  $("#news-admin-list").replaceChildren();
+  $("#news-admin-status").textContent="Connect a verified moderator session.";
+  resetNewsAdmin();
+  updateSessionControls();
 }
 
 const walletSessionBase = "/v1/wallet/session/";
@@ -190,7 +196,8 @@ async function connectWalletSession() {
     $("#session-state").textContent = `Connected as ${state.sessionSubject}. Session is memory-only.`;
     $("#session-disconnect").disabled = false;
     setStatus("Verified ReeferReview session connected.");
-    if (state.route === "editorial" || state.route === "moderation" || state.route === "article") refreshRoute();
+    updateSessionControls();
+    if (["editorial","moderation","article","news-admin"].includes(state.route)) refreshRoute();
   } catch (error) {
     if (ticket !== state.sessionEpoch) return;
     clearSession();
@@ -204,7 +211,7 @@ async function disconnectWalletSession(message = "Signed out.") {
   clearSession();
   const ticket = state.sessionEpoch;
   // Immediately clear restricted UI; confirm remote revocation separately.
-  if(state.route==="editorial"||state.route==="moderation"||state.route==="article") refreshRoute();
+  if(["editorial","moderation","article","news-admin"].includes(state.route)) refreshRoute();
   try {
     if (token) {
       if (!gateway || typeof gateway.endSession !== "function") throw new Error("No session gateway");
@@ -222,17 +229,20 @@ async function getJSON(path, options = {}) {
   const response = await fetch(path, {
     ...options,
     redirect: "error",
-    cache: authenticated ? "no-store" : "default",
+    credentials: "omit",
+    signal: options.signal || AbortSignal.timeout(20000),
+    cache: "no-store",
     headers: { Accept: "application/json", ...(options.headers || {}) },
   });
-  let body = {};
-  try { body = await response.json(); } catch { body = {}; }
+  let body;
+  try { body = await response.json(); } catch { if(response.ok)throw new Error("Invalid service response");body={}; }
   if (authenticated && epoch !== state.sessionEpoch) throw new Error("Session changed");
   if (!response.ok) {
     if (authenticated && state.sessionToken && [401,503].includes(response.status)) {
       void disconnectWalletSession("Wallet session no longer verified.");
     }
-    const error = new Error(body.error || "REQUEST_FAILED");
+    const message = ({401:"Wallet session required or expired",403:"Permission denied",404:"Not found or unavailable",409:"CONFLICT",429:"Too many requests; retry shortly",502:"Backend temporarily unavailable",503:"Service temporarily unavailable"})[response.status];
+    const error = new Error(message || body?.error || "Request failed");
     error.status = response.status;
     throw error;
   }
@@ -392,18 +402,22 @@ async function loadLatest() {
   if (newsResult.status === "rejected") {
     setStatus("Cannabis news unavailable; showing ReeferReview Originals.", true);
   } else if (originalsResult.status === "rejected") {
-    setStatus(combined.length ? `Loaded ${combined.length} news item(s). ReeferReview Originals are unavailable.` : "ReeferReview Originals are unavailable.");
+    setStatus(combined.length ? `Loaded ${combined.length} news item(s). ReeferReview Originals are unavailable.` : "ReeferReview Originals are unavailable.",true);
   } else {
     setStatus(combined.length ? `Loaded ${combined.length} latest item(s).` : "No coverage is available yet.");
   }
 }
 
 async function loadArticle(id) {
-  const container=$("#article-content"); container.replaceChildren();
+  const ticket=state.routeEpoch,session=state.sessionEpoch;
+  const container=$("#article-content"); container.replaceChildren(textElement("h2","","Loading article…"));container.firstChild.id="article-title";
   try {
     const data=await getJSON(`/v1/publications/${encodeURIComponent(id)}`,{headers:authHeaders()});
     const p=data.publication || {};
-    container.append(textElement("p","eyebrow","ReeferReview Original"),textElement("h2","",p.title || "Article"));
+    if(ticket!==state.routeEpoch||session!==state.sessionEpoch)return;
+    container.replaceChildren();
+    const heading=textElement("h2","",p.title || "Article");heading.id="article-title";
+    container.append(textElement("p","eyebrow","ReeferReview Original"),heading);
     const meta=document.createElement("div"); meta.className="article-meta";
     meta.append(textElement("span","",p.author || ""),textElement("span","revision-label",`Revision ${p.revision || 1}`));
     const date=formatDate(p.published_at || p.updated_at);
@@ -415,7 +429,8 @@ async function loadArticle(id) {
     if(state.sessionSubject && p.status==="PUBLISHED") container.append(caseSubmission(p,"REPORT"));
     setStatus(`Loaded “${p.title || "article"}”.`);
   } catch(error) {
-    container.append(emptyCard("This article is unavailable to the current reader."));
+    if(ticket!==state.routeEpoch||session!==state.sessionEpoch)return;
+    const heading=textElement("h2","","Article unavailable");heading.id="article-title";container.replaceChildren(heading,emptyCard("This article is unavailable to the current reader."));
     setStatus(`Article unavailable: ${error.message}`,true);
   }
 }
@@ -440,18 +455,38 @@ function renderTopics() {
   state.topics.forEach((topic)=>container.append(topicButton(topic)));
 }
 
+let searchTicket=0;
+async function searchPages(path,query,news){
+ const items=[],seen=new Set();let cursor="";
+ // Bounded paging instead of silently limiting search to the first page.
+ for(let page=0;page<20;page++){
+  const params=news?newsQuery(cursor,query):new URLSearchParams({limit:"100"});
+  if(cursor)params.set("cursor",cursor);
+  const result=await getJSON(path+"?"+params);
+  if(!Array.isArray(result.items))throw new Error("Invalid search response");
+  items.push(...result.items);cursor=result.next_cursor||"";
+  if(!cursor)return {items,limited:false};
+  if(seen.has(cursor))throw new Error("Search pagination unavailable");
+  seen.add(cursor);
+ }
+ return {items,limited:true};
+}
 async function runSearch(query) {
-  const q=query.trim(), container=$("#search-results"); container.replaceChildren();
-  if (q.length<2) {container.append(emptyCard("Enter at least two characters to search."));return;}
-  const [newsResult,originalsResult]=await Promise.allSettled([getJSON(`/v1/news?${newsQuery("",q).toString()}`),getJSON("/v1/publications?limit=100")]);
-  const news=newsResult.status==="fulfilled"&&Array.isArray(newsResult.value.items)?newsResult.value.items:[];
-  const lower=q.toLowerCase();
-  const originals=originalsResult.status==="fulfilled"&&Array.isArray(originalsResult.value.items)
-    ? originalsResult.value.items.filter((item)=>`${item.title||""}\n${item.summary||""}\n${item.author||""}`.toLowerCase().includes(lower)):[];
-  const combined=[...news.map((item)=>({kind:"news",item})),...originals.map((item)=>({kind:"original",item}))].sort((a,b)=>latestTimestamp(b)-latestTimestamp(a));
-  if(!combined.length) container.append(emptyCard(`No results for “${q}”.`));
-  else combined.forEach((entry)=>container.append(entry.kind==="news"?externalNewsCard(entry.item):originalCard(entry.item)));
-  setStatus(`${combined.length} result${combined.length===1?"":"s"} for “${q}”.`);
+ const q=query.trim(),container=$("#search-results"),ticket=++searchTicket,route=state.routeEpoch;
+ container.replaceChildren();
+ if(q.length<2){container.append(emptyCard("Enter at least two characters to search."));return;}
+ setStatus("Searching coverage…");
+ const [newsResult,originalsResult]=await Promise.allSettled([searchPages("/v1/news",q,true),searchPages("/v1/publications",q,false)]);
+ if(ticket!==searchTicket||route!==state.routeEpoch)return;
+ const lower=q.toLowerCase();
+ const news=newsResult.status==="fulfilled"?newsResult.value.items:[];
+ const originals=originalsResult.status==="fulfilled"?originalsResult.value.items.filter(i=>[i.title,i.summary,i.author].join(" ").toLowerCase().includes(lower)):[];
+ const failed=[newsResult.status==="rejected"?"Cannabis news":"",originalsResult.status==="rejected"?"Originals":""].filter(Boolean);
+ const limited=[newsResult,originalsResult].some(x=>x.status==="fulfilled"&&x.value.limited);
+ const combined=[...news.map(item=>({kind:"news",item})),...originals.map(item=>({kind:"original",item}))].sort((a,b)=>latestTimestamp(b)-latestTimestamp(a));
+ if(!combined.length)container.append(emptyCard(failed.length?"Search incomplete; some coverage is unavailable.":`No results for “${q}”.`));
+ else combined.forEach(x=>container.append(x.kind==="news"?externalNewsCard(x.item):originalCard(x.item)));
+ setStatus(`${combined.length} result(s) for “${q}”.${failed.length?" Unavailable: "+failed.join(", ")+".":""}${limited?" Results limited; refine your query.":""}`,failed.length>0);
 }
 
 function canReview(){return state.sessionCapabilities.includes("reefer.moderator")||state.sessionCapabilities.includes("reefer.publisher");}
@@ -628,27 +663,26 @@ async function showOwnCases(id,container=$("#editorial-case-history")){
 function parseRoute() {
   const raw=location.hash.replace(/^#/,"")||"latest";
   const [route,...rest]=raw.split("/");
-  if(route==="article"&&rest[0]) return {route:"article",id:decodeURIComponent(rest[0])};
+  if(route==="article"&&rest[0]) {try{return {route:"article",id:decodeURIComponent(rest[0])};}catch{return {route:"article",id:"invalid-article"};}}
   const allowed=["latest","news","originals","topics","search","editorial","moderation","news-admin"];
   return {route:allowed.includes(route)?route:"latest",id:""};
 }
-function newsAdminHeaders(extra={}) {
-  const secret=$("#news-admin-key").value;
-  if (secret && secret.length>=32) return {Authorization:`Bearer ${secret}`,...extra};
-  return authHeaders(extra);
-}
+function newsAdminHeaders(extra={}) { return authHeaders(extra); }
 let editingNewsSource = "";
 
 async function loadNewsAdmin() {
   const status = $("#news-admin-status"), list = $("#news-admin-list");
   list.replaceChildren();
-  if (!state.sessionToken && !$("#news-admin-key").value) { status.textContent="Provide a standalone news admin key or connect a verified moderator session."; return; }
+  if (!canAdmin()) { status.textContent="Connect a verified moderator session to manage sources."; return; }
+  const epoch=state.sessionEpoch;
   try {
     const response = await getJSON("/v1/admin/news/sources",{headers:newsAdminHeaders()});
-    const healthResponse = await getJSON("/v1/admin/news/health",{headers:newsAdminHeaders()}).catch(()=>({health:[]}));
+    let healthUnavailable=false;
+    const healthResponse = await getJSON("/v1/admin/news/health",{headers:newsAdminHeaders()}).catch(()=>{healthUnavailable=true;return {health:[]};});
+    if(epoch!==state.sessionEpoch||!canAdmin())return;
     const healthByID=new Map((Array.isArray(healthResponse.health)?healthResponse.health:[]).map((h)=>[h.source_id,h]));
     const sources = Array.isArray(response.sources) ? response.sources : [];
-    status.textContent = `${sources.length} configured publisher sources. Disabled sources are not fetched.`;
+    status.textContent = `${sources.length} configured publisher sources. Disabled sources are not fetched.${healthUnavailable?" Feed health is temporarily unavailable.":""}`;
     for (const source of sources) {
       const item = document.createElement("article");
       item.className="news-admin-source";
@@ -671,7 +705,7 @@ async function loadNewsAdmin() {
       });
       item.append(button);list.append(item);
     }
-  } catch (error) { status.textContent=`Source management unavailable: ${error.message}`; }
+  } catch (error) { if(epoch===state.sessionEpoch)status.textContent=`Source management unavailable: ${error.message}`; }
 }
 
 function resetNewsAdmin() {
@@ -684,7 +718,7 @@ $("#news-admin-new").addEventListener("click",resetNewsAdmin);
 $("#news-admin-form").addEventListener("submit",async(e)=>{
   e.preventDefault();
   const status=$("#news-admin-status");
-  if (!state.sessionToken && !$("#news-admin-key").value) {status.textContent="Admin credential required.";return;}
+  if (!canAdmin()) {status.textContent="Verified moderator session required.";return;}
   const id=$("#news-admin-id").value.trim();
   const source={
     id,name:$("#news-admin-name").value.trim(),feed_url:$("#news-admin-feed").value.trim(),
@@ -702,7 +736,8 @@ $("#news-admin-form").addEventListener("submit",async(e)=>{
 });
 
 function showRoute(route,id="") {
-  state.route=route; state.routeID=id;
+  state.routeEpoch++;state.route=route; state.routeID=id;
+  $("#filter-bar").hidden=!["latest","news","search"].includes(route);
   $$(".view").forEach((view)=>{view.hidden=view.dataset.view!==route;});
   $$("[data-route]").forEach((link)=>{if(link.dataset.route===route)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");});
   if(route==="latest") loadLatest();
@@ -715,7 +750,18 @@ function showRoute(route,id="") {
   if(route==="moderation") {state.editorialCursor="";loadEditorial({moderation:true});}
   if(route==="news-admin") loadNewsAdmin();
 }
-function refreshRoute(){const parsed=parseRoute();showRoute(parsed.route,parsed.id);}
+function refreshRoute(){if(location.hash==="#main-content")return;const parsed=parseRoute();showRoute(parsed.route,parsed.id);}
+function canAdmin(){return state.sessionCapabilities.includes("reefer.moderator");}
+function updateSessionControls(){
+ const writer=state.sessionCapabilities.some(x=>["reefer.author","reefer.publisher"].includes(x));
+ for(const form of ["#draft-form","#edit-form"])for(const input of $(form).querySelectorAll("input,textarea,select,button"))input.disabled=!writer;
+ for(const input of $("#news-admin-form").querySelectorAll("input,textarea,select,button"))input.disabled=!canAdmin();
+}
+$(".skip-link").addEventListener("click",e=>{e.preventDefault();$("#main-content").focus();$("#main-content").scrollIntoView({block:"start"});});
+async function loadServiceHealth(){
+ const el=$("#service-health");
+ try{const data=await getJSON("/healthz");el.textContent=data.status==="degraded"?"Service degraded — some background integrations may be delayed.":data.status==="ready"?"Service available.":data.status==="alive"?"Service running.":"Service status unavailable.";}catch{el.textContent="Service temporarily unavailable. Retry or refresh when connectivity returns.";}
+}
 
 $("#session-connect").addEventListener("click", connectWalletSession);
 $("#session-disconnect").addEventListener("click", ()=>void disconnectWalletSession());
@@ -787,4 +833,7 @@ async function refreshWalletSession() {
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void refreshWalletSession();});
 window.addEventListener("hashchange",refreshRoute);
-document.addEventListener("DOMContentLoaded",()=>{refreshRoute();void loadSourcesAndTopics();});
+document.addEventListener("DOMContentLoaded",()=>{updateSessionControls();refreshRoute();void loadSourcesAndTopics();void loadServiceHealth();});
+$("#health-refresh").addEventListener("click",loadServiceHealth);
+window.addEventListener("online",()=>{void loadServiceHealth();refreshRoute();});
+window.addEventListener("offline",()=>{$("#service-health").textContent="You are offline. Reconnect to refresh coverage.";});

@@ -196,15 +196,10 @@ func TestRRR04ProcessTerminationAndLockRecovery(t *testing.T) {
 		}
 		_ = s.update(context.Background(), func(d *durableStoreData) error {
 			d.Idempotency[durableIdemKey("writer.420", "interrupted")] = durableIdempotencyRecord{ID: stableID("writer.420", "interrupted"), Fingerprint: "fp"}
-			f, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".reefer-review-store-*")
-			if err != nil {
-				os.Exit(72)
-			}
-			if _, err := f.WriteString("{partial"); err != nil || f.Sync() != nil {
-				os.Exit(73)
-			}
-			os.Exit(0)
-			return nil
+			return s.writeSnapshot(*d, func(_, _ string) error {
+				os.Exit(0)
+				return nil
+			})
 		})
 		os.Exit(74)
 	}

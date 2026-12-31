@@ -699,7 +699,7 @@ $("#edit-form").addEventListener("submit",async(e)=>{
       body:JSON.stringify({expected_revision:Number($("#edit-id").dataset.revision),title:$("#edit-title").value,summary:$("#edit-summary").value,body:$("#edit-body").value,visibility:$("#edit-visibility").value})
     });
     setStatus("Revision saved."); clearEdit(); state.editorialCursor=""; loadEditorial();
-  } catch(error){setStatus(`Revision failed: ${error.message}`,true);}
+  } catch(error){setStatus(error.message==="CONFLICT"?"Revision conflict. Your unsaved text is retained; reload the publication before retrying.":`Revision failed: ${error.message}`,true);}
 });
 
 async function refreshWalletSession() {

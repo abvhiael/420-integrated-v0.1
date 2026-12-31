@@ -1,10 +1,12 @@
 package reeferreview
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -190,6 +192,20 @@ func decodePublicationState(raw []byte) (durableStoreData, bool, error) {
 	if d.SchemaVersion < 0 || strings.TrimSpace(string(raw)) == "null" {
 		return d, false, ErrDurableStoreCorrupt
 	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return d, false, ErrDurableStoreCorrupt
+	}
+	for _, name := range []string{"publications", "idempotency", "revisions", "moderation"} {
+		if _, ok := fields[name]; !ok {
+			return d, false, ErrDurableStoreCorrupt
+		}
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&d); err != nil || decoder.Decode(new(any)) != io.EOF {
+		return d, false, ErrDurableStoreCorrupt
+	}
 	normalizeDurableStoreData(&d)
 	migrated := d.SchemaVersion < DurableStoreSchemaVersion
 	if migrated {
@@ -226,6 +242,10 @@ func migratePublicationState(d *durableStoreData) error {
 			row := &rows[committed-1]
 			// The publication is the old commit point for publish; recover
 			// the matching current revision's Rights fields, not its content.
+			if (row.RightsClaim != "" || row.RightsProvenance != nil) &&
+				(row.RightsClaim != p.RightsClaim || !reflect.DeepEqual(row.RightsProvenance, p.RightsProvenance)) {
+				return errors.New("conflicting legacy Rights provenance")
+			}
 			row.RightsClaim, row.RightsProvenance = p.RightsClaim, p.RightsProvenance
 		}
 		if len(rows) > committed {
@@ -245,6 +265,12 @@ func migratePublicationState(d *durableStoreData) error {
 }
 
 func (s *DurableStore) writeUnlocked(d durableStoreData) error {
+	return s.writeSnapshot(d, os.Rename)
+}
+
+// The replacement boundary is explicit so the process-termination test can
+// stop a subprocess after the actual writer has fsynced the temporary file.
+func (s *DurableStore) writeSnapshot(d durableStoreData, replace func(string, string) error) error {
 	d.SchemaVersion = DurableStoreSchemaVersion
 	normalizeDurableStoreData(&d)
 	if err := validateDurableStoreData(&d); err != nil {
@@ -285,7 +311,7 @@ func (s *DurableStore) writeUnlocked(d durableStoreData) error {
 		_ = os.Remove(name)
 		return err
 	}
-	if err := os.Rename(name, s.path); err != nil {
+	if err := replace(name, s.path); err != nil {
 		_ = os.Remove(name)
 		return err
 	}
@@ -343,7 +369,7 @@ func validateDurableStoreData(d *durableStoreData) error {
 		}
 		found := false
 		for i, r := range rows {
-			if r.PublicationID != id || r.Number != i+1 || r.ID == "" {
+			if r.PublicationID != id || r.Number != i+1 || r.ID != fmt.Sprintf("rev_%s_%06d", id, i+1) {
 				return fmt.Errorf("invalid revision sequence for %q", id)
 			}
 			if r.ID == p.CurrentRevisionID {

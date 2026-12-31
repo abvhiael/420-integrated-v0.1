@@ -1,10 +1,11 @@
-name: FF-08 focused authoritative Go and PostgreSQL qualification
+name: FF-08 PostgreSQL-only corrective qualification
 on:
   push:
     branches: ['qualification/ff08-backend-only']
     paths: ['qualification/ff08/request.json']
 permissions:
   contents: write
+  actions: read
 jobs:
   authority:
     runs-on: ubuntu-24.04
@@ -31,6 +32,7 @@ jobs:
             services
             cmd
             internal
+            execution/storage
             qualification/ff08
       - uses: actions/setup-go@v5
         with:
@@ -43,15 +45,19 @@ jobs:
           git rev-parse HEAD > qualification/ff08/evidence/SOURCE
           go version > qualification/ff08/evidence/go-version.txt
           git ls-tree -r HEAD packages/forty-fives services/bong-goggles-account-social cmd/bong-goggles-social go.mod go.sum > qualification/ff08/evidence/source-tree.txt
-      - name: Affected rules parity and authoritative shuffle
+      - name: Preserve original passing qualification and verify exact source
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          go test -race -count=1 -timeout=5m -v ./packages/forty-fives/rulesgo -run '^TestFF0[78]' | tee qualification/ff08/evidence/rules.txt
-      - name: Focused transport, topology and activation
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -timeout=5m -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social -run '^TestFF08' | tee qualification/ff08/evidence/backend.txt
-          go build -o "$RUNNER_TEMP/bong-goggles-social" ./cmd/bong-goggles-social
+          d=qualification/ff08/evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293279909/zip" > "$RUNNER_TEMP/original.zip"
+          echo 'ca626627cf9dac56b8213384b30217a753c8dc68903ae4108c4941ba7b93075a  '"$RUNNER_TEMP/original.zip" | sha256sum -c -
+          mkdir -p "$d/original-run"
+          unzip -q "$RUNNER_TEMP/original.zip" -d "$d/original-run"
+          cmp "$d/SOURCE" "$d/original-run/SOURCE"
+          cmp "$d/source-tree.txt" "$d/original-run/source-tree.txt"
+          cp "$d/original-run/"{rules.txt,backend.txt} "$d/"
       - name: Authenticated PostgreSQL lifecycle and endurance
         run: |
           set -euo pipefail
@@ -67,11 +73,11 @@ jobs:
           grep -F -- '--- PASS: TestFF08AuthenticatedLifecycle' "$d/postgres.txt"
           grep -F -- 'FF08_ENDURANCE matches=7' "$d/postgres.txt"
           grep -F -- '--- PASS: TestFF08PostgresEndurance' "$d/postgres.txt"
-          (cd "$d"; sha256sum SOURCE *.txt > SHA256SUMS; sha256sum -c SHA256SUMS)
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ff08-authority-evidence
+          name: ff08-postgres-corrective-evidence
           path: qualification/ff08/evidence/
           retention-days: 7
       - name: Permanently archive passing evidence on implementation branch

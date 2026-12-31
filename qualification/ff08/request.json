@@ -1,4 +1,6 @@
 {
   "source": "404b087fedac7ba73deaa6bf64223ad83494066b",
-  "scope": "affected Go authority and existing replay parity; authenticated PostgreSQL lifecycle, endurance and restart only"
+  "originalRun": 52879882118,
+  "originalArtifact": 18293279909,
+  "scope": "PostgreSQL only; include execution/storage dependency; exact source and prior passing evidence retained"
 }

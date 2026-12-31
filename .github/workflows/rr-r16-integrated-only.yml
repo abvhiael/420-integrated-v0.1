@@ -1,0 +1,77 @@
+name: RR-R16 isolated executable and evidence qualification
+on:
+  push:
+    branches: [qualification/rr-r16-integrated-only]
+    paths: ['.github/workflows/rr-r16-integrated-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b7d81ccae195fa1db252dddf3e851995440e8974
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            mail
+            notifications
+            search
+            sdk/storage420
+            execution/storage
+            internal/ecosystemshare
+            services/420id
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            deployments/reefer-review
+            scripts
+            developer-hub/manifests
+            testnet/services
+            testnet/public/metadata
+            docs/audit
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Bind exact candidate and normalize affected Go formatting
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b7d81ccae195fa1db252dddf3e851995440e8974"
+          f=cmd/reefer-review/rr16_executable_test.go
+          gofmt -w "$f"
+          git show "HEAD:$f" | gofmt | cmp - "$f"
+          if ! git diff --quiet; then
+            git add "$f"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R16: normalize new executable test formatting [skip ci]'
+            git push origin HEAD:refs/heads/reefer-review-rr-r16-integration-20261231
+          fi
+          test -z "$(git status --porcelain)"
+      - name: Expand only local Go dependencies
+        run: python3 scripts/reefer-review-rr16-dependencies.py
+      - name: Run executable and recovery evidence generation
+        env:
+          RR16_EVIDENCE: ${{ runner.temp }}/rr16
+        run: bash scripts/qualify-reefer-review-rr16.sh
+      - name: Validate local and live evidence harness
+        run: |
+          set -eo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -m unittest discover -s scripts -p 'test_reefer_rr16*.py' -v 2>&1 | tee "$RUNNER_TEMP/rr16/validator-tests.log"
+          python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee "$RUNNER_TEMP/rr16/live-readiness.txt"
+          grep -q 'liveQualificationComplete=false' "$RUNNER_TEMP/rr16/live-readiness.txt"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr16"
+          cd "$RUNNER_TEMP/rr16"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r16-local-evidence
+          path: ${{ runner.temp }}/rr16
+          if-no-files-found: error

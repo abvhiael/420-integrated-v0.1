@@ -1,0 +1,880 @@
+﻿2026-12-31T06:09:11.3719405Z Current runner version: '2.338.2'
+2026-12-31T06:09:11.3740114Z ##[group]Runner Image Provisioner
+2026-12-31T06:09:11.3741081Z Hosted Compute Agent
+2026-12-31T06:09:11.3741844Z Version: 20261207.648
+2026-12-31T06:09:11.3742629Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T06:09:11.3743478Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T06:09:11.3744294Z Worker ID: {841e1983-cd1e-4d2f-96d8-790880816768}
+2026-12-31T06:09:11.3745117Z Region: eastus2
+2026-12-31T06:09:11.3745710Z Cloud: Azure
+2026-12-31T06:09:11.3746437Z ##[endgroup]
+2026-12-31T06:09:11.3748278Z ##[group]Operating System
+2026-12-31T06:09:11.3749489Z Ubuntu
+2026-12-31T06:09:11.3750217Z 26.04.1
+2026-12-31T06:09:11.3750888Z LTS
+2026-12-31T06:09:11.3751572Z ##[endgroup]
+2026-12-31T06:09:11.3752222Z ##[group]Runner Image
+2026-12-31T06:09:11.3752966Z Image: ubuntu-26.04
+2026-12-31T06:09:11.3753682Z Version: 20261214.36.1
+2026-12-31T06:09:11.3755292Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T06:09:11.3757325Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T06:09:11.3758584Z ##[endgroup]
+2026-12-31T06:09:11.3759908Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T06:09:11.3762243Z Contents: write
+2026-12-31T06:09:11.3763017Z Metadata: read
+2026-12-31T06:09:11.3763684Z ##[endgroup]
+2026-12-31T06:09:11.3766398Z Secret source: Actions
+2026-12-31T06:09:11.3767772Z Cache mode: write
+2026-12-31T06:09:11.3768730Z Prepare workflow directory
+2026-12-31T06:09:11.4203461Z Prepare all required actions
+2026-12-31T06:09:11.4282822Z Getting action download info
+2026-12-31T06:09:11.7117744Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T06:09:12.0121820Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-31T06:09:12.1986629Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-31T06:09:12.2939963Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T06:09:12.4689091Z Complete job name: qualify
+2026-12-31T06:09:12.5423084Z ##[group]Run actions/checkout@v4
+2026-12-31T06:09:12.5423805Z with:
+2026-12-31T06:09:12.5424190Z   ref: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:12.5424673Z   fetch-depth: 1
+2026-12-31T06:09:12.5425618Z   sparse-checkout: reefer-review
+cmd/reefer-review
+search
+420-indexer
+sdk/storage420
+execution/storage
+mail
+notifications
+config
+scripts
+docs/reefer-review
+docs/audit
+
+2026-12-31T06:09:12.5426640Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T06:09:12.5430190Z   token: ***
+2026-12-31T06:09:12.5430560Z   ssh-strict: true
+2026-12-31T06:09:12.5430915Z   ssh-user: git
+2026-12-31T06:09:12.5431281Z   persist-credentials: true
+2026-12-31T06:09:12.5431671Z   clean: true
+2026-12-31T06:09:12.5432030Z   sparse-checkout-cone-mode: true
+2026-12-31T06:09:12.5432438Z   fetch-tags: false
+2026-12-31T06:09:12.5432828Z   show-progress: true
+2026-12-31T06:09:12.5433177Z   lfs: false
+2026-12-31T06:09:12.5433511Z   submodules: false
+2026-12-31T06:09:12.5433900Z   set-safe-directory: true
+2026-12-31T06:09:12.5434301Z   allow-unsafe-pr-checkout: false
+2026-12-31T06:09:12.5434955Z env:
+2026-12-31T06:09:12.5435353Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:12.5435940Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:12.5436465Z ##[endgroup]
+2026-12-31T06:09:12.6245431Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T06:09:12.6247808Z ##[group]Getting Git version info
+2026-12-31T06:09:12.6248857Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T06:09:12.6250268Z [command]/usr/bin/git version
+2026-12-31T06:09:12.6264289Z git version 2.56.1
+2026-12-31T06:09:12.6282261Z ##[endgroup]
+2026-12-31T06:09:12.6294415Z Temporarily overriding HOME='/home/runner/work/_temp/4c29fb22-625d-4fd8-a928-3c69c5652b92' before making global git config changes
+2026-12-31T06:09:12.6296464Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:09:12.6298680Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T06:09:12.6353227Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T06:09:12.6357475Z ##[group]Initializing the repository
+2026-12-31T06:09:12.6361033Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T06:09:12.6450231Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T06:09:12.6451398Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T06:09:12.6452179Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T06:09:12.6452921Z hint: call:
+2026-12-31T06:09:12.6453455Z hint:
+2026-12-31T06:09:12.6454121Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T06:09:12.6454750Z hint:
+2026-12-31T06:09:12.6455490Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T06:09:12.6456441Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T06:09:12.6457329Z hint:
+2026-12-31T06:09:12.6458164Z hint: 	git branch -m <name>
+2026-12-31T06:09:12.6458917Z hint:
+2026-12-31T06:09:12.6459873Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T06:09:12.6461608Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T06:09:12.6475911Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T06:09:12.6516845Z ##[endgroup]
+2026-12-31T06:09:12.6517961Z ##[group]Disabling automatic garbage collection
+2026-12-31T06:09:12.6523345Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T06:09:12.6553227Z ##[endgroup]
+2026-12-31T06:09:12.6554466Z ##[group]Setting up auth
+2026-12-31T06:09:12.6564573Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:09:12.6600985Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:09:12.6991008Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:09:12.7020879Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:09:12.7247717Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:09:12.7275444Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:09:12.7503141Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T06:09:12.7536790Z ##[endgroup]
+2026-12-31T06:09:12.7537676Z ##[group]Fetching the repository
+2026-12-31T06:09:12.7543853Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:13.0919230Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T06:09:13.0920377Z  * branch            c27ff3e6a416e5d5b50487136b480c3ca33e2771 -> FETCH_HEAD
+2026-12-31T06:09:13.0923482Z ##[endgroup]
+2026-12-31T06:09:13.0924455Z ##[group]Determining the checkout info
+2026-12-31T06:09:13.0926174Z ##[endgroup]
+2026-12-31T06:09:13.0927201Z ##[group]Setting up sparse checkout
+2026-12-31T06:09:13.0933175Z [command]/usr/bin/git sparse-checkout set reefer-review cmd/reefer-review search 420-indexer sdk/storage420 execution/storage mail notifications config scripts docs/reefer-review docs/audit
+2026-12-31T06:09:13.1025931Z ##[endgroup]
+2026-12-31T06:09:13.1026980Z ##[group]Checking out the ref
+2026-12-31T06:09:13.1030477Z [command]/usr/bin/git checkout --progress --force c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:24.5011508Z Updating files:   0% (1/4164)
+2026-12-31T06:09:24.5036884Z Updating files:   1% (42/4164)
+2026-12-31T06:09:24.5060814Z Updating files:   2% (84/4164)
+2026-12-31T06:09:24.5085611Z Updating files:   3% (125/4164)
+2026-12-31T06:09:24.5105655Z Updating files:   4% (167/4164)
+2026-12-31T06:09:24.5123093Z Updating files:   5% (209/4164)
+2026-12-31T06:09:24.5147194Z Updating files:   6% (250/4164)
+2026-12-31T06:09:24.5174794Z Updating files:   7% (292/4164)
+2026-12-31T06:09:24.5202038Z Updating files:   8% (334/4164)
+2026-12-31T06:09:24.5235494Z Updating files:   9% (375/4164)
+2026-12-31T06:09:24.5270526Z Updating files:  10% (417/4164)
+2026-12-31T06:09:24.5295071Z Updating files:  11% (459/4164)
+2026-12-31T06:09:24.5332033Z Updating files:  12% (500/4164)
+2026-12-31T06:09:24.5366019Z Updating files:  13% (542/4164)
+2026-12-31T06:09:24.5401322Z Updating files:  14% (583/4164)
+2026-12-31T06:09:24.5447937Z Updating files:  15% (625/4164)
+2026-12-31T06:09:24.5478550Z Updating files:  16% (667/4164)
+2026-12-31T06:09:24.5501573Z Updating files:  17% (708/4164)
+2026-12-31T06:09:24.5526155Z Updating files:  18% (750/4164)
+2026-12-31T06:09:24.5552742Z Updating files:  19% (792/4164)
+2026-12-31T06:09:24.5613909Z Updating files:  20% (833/4164)
+2026-12-31T06:09:24.5737368Z Updating files:  21% (875/4164)
+2026-12-31T06:09:24.9429211Z Updating files:  22% (917/4164)
+2026-12-31T06:09:24.9658235Z Updating files:  23% (958/4164)
+2026-12-31T06:09:24.9670143Z Updating files:  24% (1000/4164)
+2026-12-31T06:09:24.9690494Z Updating files:  25% (1041/4164)
+2026-12-31T06:09:24.9740569Z Updating files:  26% (1083/4164)
+2026-12-31T06:09:24.9793326Z Updating files:  27% (1125/4164)
+2026-12-31T06:09:25.2237933Z Updating files:  28% (1166/4164)
+2026-12-31T06:09:25.3450285Z Updating files:  28% (1189/4164)
+2026-12-31T06:09:25.3581623Z Updating files:  29% (1208/4164)
+2026-12-31T06:09:25.3614212Z Updating files:  30% (1250/4164)
+2026-12-31T06:09:25.3653343Z Updating files:  31% (1291/4164)
+2026-12-31T06:09:25.3683583Z Updating files:  32% (1333/4164)
+2026-12-31T06:09:25.3712567Z Updating files:  33% (1375/4164)
+2026-12-31T06:09:25.3738508Z Updating files:  34% (1416/4164)
+2026-12-31T06:09:25.3755301Z Updating files:  35% (1458/4164)
+2026-12-31T06:09:25.3781046Z Updating files:  36% (1500/4164)
+2026-12-31T06:09:25.3804251Z Updating files:  37% (1541/4164)
+2026-12-31T06:09:25.3831731Z Updating files:  38% (1583/4164)
+2026-12-31T06:09:25.3845708Z Updating files:  39% (1624/4164)
+2026-12-31T06:09:25.3857370Z Updating files:  40% (1666/4164)
+2026-12-31T06:09:25.3870674Z Updating files:  41% (1708/4164)
+2026-12-31T06:09:25.3915185Z Updating files:  42% (1749/4164)
+2026-12-31T06:09:25.3927461Z Updating files:  43% (1791/4164)
+2026-12-31T06:09:25.3947456Z Updating files:  44% (1833/4164)
+2026-12-31T06:09:25.4017892Z Updating files:  45% (1874/4164)
+2026-12-31T06:09:25.4054068Z Updating files:  46% (1916/4164)
+2026-12-31T06:09:25.4066967Z Updating files:  47% (1958/4164)
+2026-12-31T06:09:25.4081327Z Updating files:  48% (1999/4164)
+2026-12-31T06:09:25.4158637Z Updating files:  49% (2041/4164)
+2026-12-31T06:09:25.4649345Z Updating files:  50% (2082/4164)
+2026-12-31T06:09:25.4675108Z Updating files:  51% (2124/4164)
+2026-12-31T06:09:25.4687568Z Updating files:  52% (2166/4164)
+2026-12-31T06:09:25.4726961Z Updating files:  53% (2207/4164)
+2026-12-31T06:09:25.4740471Z Updating files:  54% (2249/4164)
+2026-12-31T06:09:25.4764988Z Updating files:  55% (2291/4164)
+2026-12-31T06:09:25.4776493Z Updating files:  56% (2332/4164)
+2026-12-31T06:09:25.4790522Z Updating files:  57% (2374/4164)
+2026-12-31T06:09:25.4802327Z Updating files:  58% (2416/4164)
+2026-12-31T06:09:25.4816335Z Updating files:  59% (2457/4164)
+2026-12-31T06:09:25.4833312Z Updating files:  60% (2499/4164)
+2026-12-31T06:09:25.4853651Z Updating files:  61% (2541/4164)
+2026-12-31T06:09:25.4870148Z Updating files:  62% (2582/4164)
+2026-12-31T06:09:25.4887372Z Updating files:  63% (2624/4164)
+2026-12-31T06:09:25.4906343Z Updating files:  64% (2665/4164)
+2026-12-31T06:09:25.4928249Z Updating files:  65% (2707/4164)
+2026-12-31T06:09:25.4958426Z Updating files:  66% (2749/4164)
+2026-12-31T06:09:25.4977890Z Updating files:  67% (2790/4164)
+2026-12-31T06:09:25.4995889Z Updating files:  68% (2832/4164)
+2026-12-31T06:09:25.5014379Z Updating files:  69% (2874/4164)
+2026-12-31T06:09:25.5034257Z Updating files:  70% (2915/4164)
+2026-12-31T06:09:25.5054605Z Updating files:  71% (2957/4164)
+2026-12-31T06:09:25.5075224Z Updating files:  72% (2999/4164)
+2026-12-31T06:09:25.5093845Z Updating files:  73% (3040/4164)
+2026-12-31T06:09:25.5108008Z Updating files:  74% (3082/4164)
+2026-12-31T06:09:25.5124381Z Updating files:  75% (3123/4164)
+2026-12-31T06:09:25.5143537Z Updating files:  76% (3165/4164)
+2026-12-31T06:09:25.5169740Z Updating files:  77% (3207/4164)
+2026-12-31T06:09:25.5191313Z Updating files:  78% (3248/4164)
+2026-12-31T06:09:25.5206536Z Updating files:  79% (3290/4164)
+2026-12-31T06:09:25.5222659Z Updating files:  80% (3332/4164)
+2026-12-31T06:09:25.5241804Z Updating files:  81% (3373/4164)
+2026-12-31T06:09:25.5261398Z Updating files:  82% (3415/4164)
+2026-12-31T06:09:25.5277312Z Updating files:  83% (3457/4164)
+2026-12-31T06:09:25.5296469Z Updating files:  84% (3498/4164)
+2026-12-31T06:09:25.5317682Z Updating files:  85% (3540/4164)
+2026-12-31T06:09:25.5338248Z Updating files:  86% (3582/4164)
+2026-12-31T06:09:25.5356133Z Updating files:  87% (3623/4164)
+2026-12-31T06:09:25.5375432Z Updating files:  88% (3665/4164)
+2026-12-31T06:09:25.5398819Z Updating files:  89% (3706/4164)
+2026-12-31T06:09:25.5419221Z Updating files:  90% (3748/4164)
+2026-12-31T06:09:25.5437286Z Updating files:  91% (3790/4164)
+2026-12-31T06:09:25.5454156Z Updating files:  92% (3831/4164)
+2026-12-31T06:09:25.5475150Z Updating files:  93% (3873/4164)
+2026-12-31T06:09:25.5494687Z Updating files:  94% (3915/4164)
+2026-12-31T06:09:25.5516401Z Updating files:  95% (3956/4164)
+2026-12-31T06:09:25.5535098Z Updating files:  96% (3998/4164)
+2026-12-31T06:09:25.5551852Z Updating files:  97% (4040/4164)
+2026-12-31T06:09:25.5571443Z Updating files:  98% (4081/4164)
+2026-12-31T06:09:25.5591296Z Updating files:  99% (4123/4164)
+2026-12-31T06:09:25.5591715Z Updating files: 100% (4164/4164)
+2026-12-31T06:09:25.5592012Z Updating files: 100% (4164/4164), done.
+2026-12-31T06:09:25.5794367Z Note: switching to 'c27ff3e6a416e5d5b50487136b480c3ca33e2771'.
+2026-12-31T06:09:25.5794645Z 
+2026-12-31T06:09:25.5794812Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T06:09:25.5795193Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T06:09:25.5795564Z state without impacting any branches by switching back to a branch.
+2026-12-31T06:09:25.5795876Z 
+2026-12-31T06:09:25.5796111Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T06:09:25.5796697Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T06:09:25.5796996Z 
+2026-12-31T06:09:25.5797337Z   git switch -c <new-branch-name>
+2026-12-31T06:09:25.5797562Z 
+2026-12-31T06:09:25.5797693Z Or undo this operation with:
+2026-12-31T06:09:25.5797912Z 
+2026-12-31T06:09:25.5798020Z   git switch -
+2026-12-31T06:09:25.5798177Z 
+2026-12-31T06:09:25.5798430Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T06:09:25.5798769Z 
+2026-12-31T06:09:25.5799103Z HEAD is now at c27ff3e RR-R07: qualify real Search lifecycle and canonical Indexer HTTP boundary [skip ci]
+2026-12-31T06:09:25.5839449Z ##[endgroup]
+2026-12-31T06:09:25.5881717Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T06:09:25.5906823Z c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:25.6112535Z ##[group]Run actions/setup-go@v5
+2026-12-31T06:09:25.6112757Z with:
+2026-12-31T06:09:25.6112930Z   go-version: 1.23.x
+2026-12-31T06:09:25.6113266Z   cache: false
+2026-12-31T06:09:25.6113446Z   check-latest: false
+2026-12-31T06:09:25.6115327Z   token: ***
+2026-12-31T06:09:25.6115498Z env:
+2026-12-31T06:09:25.6115698Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:25.6116012Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:25.6116276Z ##[endgroup]
+2026-12-31T06:09:25.7182827Z Setup go version spec 1.23.x
+2026-12-31T06:09:25.7220998Z Attempting to download 1.23.x...
+2026-12-31T06:09:25.7306987Z (node:2217) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:09:25.7307997Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:09:26.2031223Z matching 1.23.x...
+2026-12-31T06:09:26.2059405Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-31T06:09:26.6161610Z Extracting Go...
+2026-12-31T06:09:26.6258224Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/22d678da-cc81-465e-9674-76e1c49ec5cc -f /home/runner/work/_temp/b7d96b2e-6546-4405-9a06-e67d9cd6ed12
+2026-12-31T06:09:27.6393806Z Successfully extracted go to /home/runner/work/_temp/22d678da-cc81-465e-9674-76e1c49ec5cc
+2026-12-31T06:09:27.6395354Z Adding to the cache ...
+2026-12-31T06:09:32.8174758Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-31T06:09:32.8176854Z Added go to the path
+2026-12-31T06:09:32.8179183Z Successfully set up Go version 1.23.x
+2026-12-31T06:09:32.8368063Z go version go1.23.12 linux/amd64
+2026-12-31T06:09:32.8368228Z 
+2026-12-31T06:09:32.8368532Z ##[group]go env
+2026-12-31T06:09:33.1821196Z GO111MODULE=''
+2026-12-31T06:09:33.1821483Z GOARCH='amd64'
+2026-12-31T06:09:33.1821739Z GOBIN=''
+2026-12-31T06:09:33.1822054Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-31T06:09:33.1822410Z GOENV='/home/runner/.config/go/env'
+2026-12-31T06:09:33.1822692Z GOEXE=''
+2026-12-31T06:09:33.1822924Z GOEXPERIMENT=''
+2026-12-31T06:09:33.1823150Z GOFLAGS=''
+2026-12-31T06:09:33.1823369Z GOHOSTARCH='amd64'
+2026-12-31T06:09:33.1823603Z GOHOSTOS='linux'
+2026-12-31T06:09:33.1823830Z GOINSECURE=''
+2026-12-31T06:09:33.1824082Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-31T06:09:33.1824378Z GONOPROXY=''
+2026-12-31T06:09:33.1824596Z GONOSUMDB=''
+2026-12-31T06:09:33.1824808Z GOOS='linux'
+2026-12-31T06:09:33.1825036Z GOPATH='/home/runner/go'
+2026-12-31T06:09:33.1825305Z GOPRIVATE=''
+2026-12-31T06:09:33.1825861Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-31T06:09:33.1826261Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-31T06:09:33.1826591Z GOSUMDB='sum.golang.org'
+2026-12-31T06:09:33.1826840Z GOTMPDIR=''
+2026-12-31T06:09:33.1827240Z GOTOOLCHAIN='auto'
+2026-12-31T06:09:33.1827626Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-31T06:09:33.1828036Z GOVCS=''
+2026-12-31T06:09:33.1828255Z GOVERSION='go1.23.12'
+2026-12-31T06:09:33.1828540Z GODEBUG=''
+2026-12-31T06:09:33.1828768Z GOTELEMETRY='local'
+2026-12-31T06:09:33.1829078Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-31T06:09:33.1829454Z GCCGO='gccgo'
+2026-12-31T06:09:33.1829673Z GOAMD64='v1'
+2026-12-31T06:09:33.1829893Z AR='ar'
+2026-12-31T06:09:33.1830101Z CC='gcc'
+2026-12-31T06:09:33.1830316Z CXX='g++'
+2026-12-31T06:09:33.1830540Z CGO_ENABLED='1'
+2026-12-31T06:09:33.1830925Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-31T06:09:33.1831355Z GOWORK=''
+2026-12-31T06:09:33.1831589Z CGO_CFLAGS='-O2 -g'
+2026-12-31T06:09:33.1831837Z CGO_CPPFLAGS=''
+2026-12-31T06:09:33.1832099Z CGO_CXXFLAGS='-O2 -g'
+2026-12-31T06:09:33.1832358Z CGO_FFLAGS='-O2 -g'
+2026-12-31T06:09:33.1832601Z CGO_LDFLAGS='-O2 -g'
+2026-12-31T06:09:33.1832866Z PKG_CONFIG='pkg-config'
+2026-12-31T06:09:33.1833967Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3589162600=/tmp/go-build -gno-record-gcc-switches'
+2026-12-31T06:09:33.1834668Z 
+2026-12-31T06:09:33.1835496Z ##[endgroup]
+2026-12-31T06:09:33.2072714Z ##[group]Run actions/setup-node@v4
+2026-12-31T06:09:33.2073227Z with:
+2026-12-31T06:09:33.2073515Z   node-version: 22
+2026-12-31T06:09:33.2073773Z   always-auth: false
+2026-12-31T06:09:33.2074060Z   check-latest: false
+2026-12-31T06:09:33.2076628Z   token: ***
+2026-12-31T06:09:33.2076828Z env:
+2026-12-31T06:09:33.2077249Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:33.2077733Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:33.2078145Z ##[endgroup]
+2026-12-31T06:09:33.3377848Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-31T06:09:33.3381258Z (node:2275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:09:33.3381971Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:09:33.3383083Z ##[group]Environment details
+2026-12-31T06:09:33.7747547Z node: v22.24.0
+2026-12-31T06:09:33.7748062Z npm: 10.9.9
+2026-12-31T06:09:33.7748309Z yarn: 1.22.22
+2026-12-31T06:09:33.7749756Z ##[endgroup]
+2026-12-31T06:09:33.7870113Z ##[group]Run set -euo pipefail
+2026-12-31T06:09:33.7870419Z [36;1mset -euo pipefail[0m
+2026-12-31T06:09:33.7870648Z [36;1mmkdir -p "$RUNNER_TEMP/rr07"[0m
+2026-12-31T06:09:33.7870927Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-31T06:09:33.7872309Z [36;1mfiles=(search/reeferprojection/projection.go reefer-review/search_projection.go reefer-review/rr6_integrations.go cmd/reefer-review/runtime_config.go cmd/reefer-review/providers.go cmd/reefer-review/runtime.go cmd/reefer-review/runtime_test.go search/cmd/search420/main.go cmd/reefer-review/runtime_config_test.go search/indexerclient/client.go search/indexerclient/client_test.go cmd/reefer-review/search_projection_integration_test.go search/cmd/search420/main_test.go)[0m
+2026-12-31T06:09:33.7873649Z [36;1mgofmt -w "${files[@]}"[0m
+2026-12-31T06:09:33.7873857Z [36;1mfor file in "${files[@]}"; do[0m
+2026-12-31T06:09:33.7874145Z [36;1m  git show "$EXPECTED_SHA:$file" | gofmt | cmp - "$file"[0m
+2026-12-31T06:09:33.7874440Z [36;1mdone[0m
+2026-12-31T06:09:33.7874615Z [36;1mif ! git diff --quiet; then[0m
+2026-12-31T06:09:33.7874851Z [36;1m  git config user.name 'github-actions[bot]'[0m
+2026-12-31T06:09:33.7875191Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+2026-12-31T06:09:33.7875512Z [36;1m  git add "${files[@]}"[0m
+2026-12-31T06:09:33.7875786Z [36;1m  git commit -m 'RR-R07: normalize affected Go formatting [skip ci]'[0m
+2026-12-31T06:09:33.7876118Z [36;1m  git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"[0m
+2026-12-31T06:09:33.7876364Z [36;1mfi[0m
+2026-12-31T06:09:33.7876537Z [36;1mtest -z "$(gofmt -l "${files[@]}")"[0m
+2026-12-31T06:09:33.7876833Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr07/source.txt"[0m
+2026-12-31T06:09:33.7877424Z [36;1mgo version >> "$RUNNER_TEMP/rr07/source.txt"[0m
+2026-12-31T06:09:33.7877849Z [36;1mnode --version >> "$RUNNER_TEMP/rr07/source.txt"[0m
+2026-12-31T06:09:33.7878124Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T06:09:33.7878335Z [36;1mimport pathlib,re,subprocess[0m
+2026-12-31T06:09:33.7878663Z [36;1mpattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')[0m
+2026-12-31T06:09:33.7878974Z [36;1mseen=set()[0m
+2026-12-31T06:09:33.7879140Z [36;1mwhile True:[0m
+2026-12-31T06:09:33.7879313Z [36;1m    dirs=set()[0m
+2026-12-31T06:09:33.7879530Z [36;1m    for f in pathlib.Path('.').rglob('*.go'):[0m
+2026-12-31T06:09:33.7879805Z [36;1m        if '.git' in f.parts or f in seen: continue[0m
+2026-12-31T06:09:33.7880051Z [36;1m        seen.add(f)[0m
+2026-12-31T06:09:33.7880306Z [36;1m        for p in pattern.findall(f.read_text(errors='replace')):[0m
+2026-12-31T06:09:33.7880582Z [36;1m            d=pathlib.Path(p)[0m
+2026-12-31T06:09:33.7880862Z [36;1m            if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)[0m
+2026-12-31T06:09:33.7881129Z [36;1m    if not dirs: break[0m
+2026-12-31T06:09:33.7881699Z [36;1m    valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0][0m
+2026-12-31T06:09:33.7882090Z [36;1m    if not valid: break[0m
+2026-12-31T06:09:33.7882367Z [36;1m    subprocess.run(['git','sparse-checkout','add',*valid],check=True)[0m
+2026-12-31T06:09:33.7882730Z [36;1m    if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break[0m
+2026-12-31T06:09:33.7883006Z [36;1mPY[0m
+2026-12-31T06:09:33.7883241Z [36;1mgit sparse-checkout list >> "$RUNNER_TEMP/rr07/source.txt"[0m
+2026-12-31T06:09:33.8762526Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:09:33.8762835Z env:
+2026-12-31T06:09:33.8763064Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:33.8763385Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:33.8763661Z ##[endgroup]
+2026-12-31T06:09:35.6501972Z [detached HEAD b292a7c] RR-R07: normalize affected Go formatting [skip ci]
+2026-12-31T06:09:35.6502768Z  13 files changed, 985 insertions(+), 406 deletions(-)
+2026-12-31T06:09:37.1850026Z To https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T06:09:37.1850546Z    c27ff3e..b292a7c  HEAD -> reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:38.8003629Z ##[group]Run set -eo pipefail
+2026-12-31T06:09:38.8003906Z [36;1mset -eo pipefail[0m
+2026-12-31T06:09:38.8004274Z [36;1mnpm --prefix 420-indexer ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/rr07/indexer-install.log"[0m
+2026-12-31T06:09:38.8004756Z [36;1mnpm --prefix 420-indexer run build 2>&1 | tee "$RUNNER_TEMP/rr07/indexer-build.log"[0m
+2026-12-31T06:09:38.8039112Z shell: /usr/bin/bash -e {0}
+2026-12-31T06:09:38.8039323Z env:
+2026-12-31T06:09:38.8039534Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:38.8039860Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:38.8040138Z ##[endgroup]
+2026-12-31T06:09:40.4789852Z 
+2026-12-31T06:09:40.4790504Z added 27 packages in 2s
+2026-12-31T06:09:40.5923417Z 
+2026-12-31T06:09:40.5924084Z > @420/indexer@0.1.0 build
+2026-12-31T06:09:40.5924791Z > tsc -p tsconfig.json && mkdir -p dist/sql dist/descriptors && cp sql/*.sql dist/sql/ && cp descriptors/*.json dist/descriptors/
+2026-12-31T06:09:40.5925268Z 
+2026-12-31T06:09:43.8618353Z ##[group]Run set -eo pipefail
+2026-12-31T06:09:43.8618770Z [36;1mset -eo pipefail[0m
+2026-12-31T06:09:43.8619830Z [36;1m{ go build -o "$RUNNER_TEMP/search420" ./search/cmd/search420 && go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS affected executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr07/go-build.log"[0m
+2026-12-31T06:09:43.8663668Z shell: /usr/bin/bash -e {0}
+2026-12-31T06:09:43.8663978Z env:
+2026-12-31T06:09:43.8664293Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:43.8664807Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:43.8665253Z ##[endgroup]
+2026-12-31T06:09:43.9004265Z go: downloading github.com/lib/pq v1.12.0
+2026-12-31T06:09:55.9623329Z PASS affected executable builds
+2026-12-31T06:09:55.9665963Z ##[group]Run set -eo pipefail
+2026-12-31T06:09:55.9666365Z [36;1mset -eo pipefail[0m
+2026-12-31T06:09:55.9666979Z [36;1mexport RR07_SEARCH_BIN="$RUNNER_TEMP/search420" RR07_INDEXER_DIST="$PWD/420-indexer/dist" RR07_REQUIRE_ACTUAL=1[0m
+2026-12-31T06:09:55.9668964Z [36;1mgo test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./reefer-review/... ./cmd/reefer-review/... ./search/indexerclient/... ./search/reeferprojection ./search/cmd/search420/... 2>&1 | tee "$RUNNER_TEMP/rr07/tests.log"[0m
+2026-12-31T06:09:55.9670365Z [36;1mgrep -q -- '--- PASS: TestRRR07ActualSearchLifecycle' "$RUNNER_TEMP/rr07/tests.log"[0m
+2026-12-31T06:09:55.9671064Z [36;1mgrep -q 'RR07 actual 420Search executable' "$RUNNER_TEMP/rr07/tests.log"[0m
+2026-12-31T06:09:55.9671722Z [36;1mgrep -q 'RR07 actual canonical Indexer HTTP' "$RUNNER_TEMP/rr07/tests.log"[0m
+2026-12-31T06:09:55.9673291Z [36;1m{ go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./search/indexerclient/... ./search/reeferprojection ./search/cmd/search420/... && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr07/vet.log"[0m
+2026-12-31T06:09:55.9711274Z shell: /usr/bin/bash -e {0}
+2026-12-31T06:09:55.9711490Z env:
+2026-12-31T06:09:55.9711706Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:09:55.9712035Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:09:55.9712315Z ##[endgroup]
+2026-12-31T06:10:18.5887875Z === RUN   TestRR9EncryptedBackupRestoreAndTampering
+2026-12-31T06:10:18.5888563Z --- PASS: TestRR9EncryptedBackupRestoreAndTampering (0.08s)
+2026-12-31T06:10:18.5890950Z === RUN   TestRR9BackupRejectsSymlinksAndUnsafeNames
+2026-12-31T06:10:18.5891583Z --- PASS: TestRR9BackupRejectsSymlinksAndUnsafeNames (0.00s)
+2026-12-31T06:10:18.5892266Z === RUN   TestRR5DurableStoreFilePermissionsAndIdempotencyRestart
+2026-12-31T06:10:18.5893075Z --- PASS: TestRR5DurableStoreFilePermissionsAndIdempotencyRestart (0.00s)
+2026-12-31T06:10:18.5893815Z === RUN   TestRR5DurableStoreRejectsCorruptionAndFutureSchema
+2026-12-31T06:10:18.5894518Z --- PASS: TestRR5DurableStoreRejectsCorruptionAndFutureSchema (0.00s)
+2026-12-31T06:10:18.5895186Z === RUN   TestRRR04AtomicConcurrentLifecycleAndBackup
+2026-12-31T06:10:18.5895780Z --- PASS: TestRRR04AtomicConcurrentLifecycleAndBackup (0.06s)
+2026-12-31T06:10:18.5896339Z === RUN   TestRRR04LegacyMigrationAndFailClosed
+2026-12-31T06:10:18.5896867Z --- PASS: TestRRR04LegacyMigrationAndFailClosed (0.01s)
+2026-12-31T06:10:18.5897553Z === RUN   TestRRR04ProcessTerminationAndLockRecovery
+2026-12-31T06:10:18.5898146Z --- PASS: TestRRR04ProcessTerminationAndLockRecovery (2.14s)
+2026-12-31T06:10:18.5898695Z === RUN   TestRR3HTTPEditorialJourney
+2026-12-31T06:10:18.5899248Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5899873Z 2026/12/31 06:10:17 reefer_http method=PUT status=200 duration_ms=0
+2026-12-31T06:10:18.5900477Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5901030Z 2026/12/31 06:10:17 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:18.5901592Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5902130Z --- PASS: TestRR3HTTPEditorialJourney (0.00s)
+2026-12-31T06:10:18.5902623Z === RUN   TestRR3HTTPPrivateReadUsesSessionBoundary
+2026-12-31T06:10:18.5903230Z 2026/12/31 06:10:17 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:18.5903841Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5904456Z --- PASS: TestRR3HTTPPrivateReadUsesSessionBoundary (0.00s)
+2026-12-31T06:10:18.5905042Z === RUN   TestRR3HTTPModerationHistoryAndTombstone
+2026-12-31T06:10:18.5905615Z 2026/12/31 06:10:17 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:18.5906229Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5907312Z 2026/12/31 06:10:17 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:18.5907940Z --- PASS: TestRR3HTTPModerationHistoryAndTombstone (0.00s)
+2026-12-31T06:10:18.5908487Z === RUN   TestRR3HTTPEditorialListRequiresSession
+2026-12-31T06:10:18.5909058Z 2026/12/31 06:10:17 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:18.5909649Z --- PASS: TestRR3HTTPEditorialListRequiresSession (0.00s)
+2026-12-31T06:10:18.5910161Z === RUN   TestRR3InitialAndEditedRevisionHistory
+2026-12-31T06:10:18.5910725Z --- PASS: TestRR3InitialAndEditedRevisionHistory (0.00s)
+2026-12-31T06:10:18.5911529Z === RUN   TestRR3PublishedEditRequiresNewRightsClaim
+2026-12-31T06:10:18.5912333Z --- PASS: TestRR3PublishedEditRequiresNewRightsClaim (0.00s)
+2026-12-31T06:10:18.5912856Z === RUN   TestRR3UnauthorizedEditRejected
+2026-12-31T06:10:18.5913335Z --- PASS: TestRR3UnauthorizedEditRejected (0.00s)
+2026-12-31T06:10:18.5913882Z === RUN   TestRR3RestrictedReadsFailClosedAndOwnerCanRead
+2026-12-31T06:10:18.5915585Z --- PASS: TestRR3RestrictedReadsFailClosedAndOwnerCanRead (0.00s)
+2026-12-31T06:10:18.5916167Z === RUN   TestRR3TombstoneLifecycleAndAudit
+2026-12-31T06:10:18.5916689Z --- PASS: TestRR3TombstoneLifecycleAndAudit (0.00s)
+2026-12-31T06:10:18.5917363Z === RUN   TestRR3ModerationHistoryPersistsReason
+2026-12-31T06:10:18.5917939Z --- PASS: TestRR3ModerationHistoryPersistsReason (0.00s)
+2026-12-31T06:10:18.5918541Z === RUN   TestRR3EditorialListingScopedToAuthorOrModerator
+2026-12-31T06:10:18.5919317Z --- PASS: TestRR3EditorialListingScopedToAuthorOrModerator (0.00s)
+2026-12-31T06:10:18.5920016Z === RUN   TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent
+2026-12-31T06:10:18.5920656Z 2026/12/31 06:10:17 reefer_http method=GET status=429 duration_ms=0
+2026-12-31T06:10:18.5921319Z --- PASS: TestRR9HTTPMetricsBoundedStatusAndNoCredentialContent (0.00s)
+2026-12-31T06:10:18.5922008Z === RUN   TestRR9SecurityHeadersOnPublicAndDeniedResponses
+2026-12-31T06:10:18.5922643Z 2026/12/31 06:10:17 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T06:10:18.5923220Z 2026/12/31 06:10:17 reefer_http method=POST status=503 duration_ms=0
+2026-12-31T06:10:18.5923811Z 2026/12/31 06:10:17 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:18.5924446Z --- PASS: TestRR9SecurityHeadersOnPublicAndDeniedResponses (0.00s)
+2026-12-31T06:10:18.5925028Z === RUN   TestRR9NoImplicitCORSOptIn
+2026-12-31T06:10:18.5925554Z 2026/12/31 06:10:17 reefer_http method=OPTIONS status=405 duration_ms=0
+2026-12-31T06:10:18.5926076Z --- PASS: TestRR9NoImplicitCORSOptIn (0.00s)
+2026-12-31T06:10:18.5926621Z === RUN   TestRR9RateLimitIgnoresSpoofedForwardedHeader
+2026-12-31T06:10:18.5927399Z --- PASS: TestRR9RateLimitIgnoresSpoofedForwardedHeader (0.00s)
+2026-12-31T06:10:18.5927912Z === RUN   TestHTTPJourney006Baseline
+2026-12-31T06:10:18.5928426Z 2026/12/31 06:10:17 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:18.5929065Z 2026/12/31 06:10:17 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:18.5929742Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5930283Z --- PASS: TestHTTPJourney006Baseline (0.00s)
+2026-12-31T06:10:18.5930923Z === RUN   TestHTTPPublicReadFailsClosedForDraftAndPrivateContent
+2026-12-31T06:10:18.5931570Z 2026/12/31 06:10:17 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:18.5932141Z 2026/12/31 06:10:17 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:18.5932759Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5933449Z --- PASS: TestHTTPPublicReadFailsClosedForDraftAndPrivateContent (0.00s)
+2026-12-31T06:10:18.5934061Z === RUN   TestHTTPRejectsMissingSession
+2026-12-31T06:10:18.5934613Z 2026/12/31 06:10:17 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T06:10:18.5935170Z --- PASS: TestHTTPRejectsMissingSession (0.00s)
+2026-12-31T06:10:18.5935754Z === RUN   TestRR4SpoofedActorHeaderDoesNotAuthenticate
+2026-12-31T06:10:18.5936386Z 2026/12/31 06:10:17 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T06:10:18.5937390Z --- PASS: TestRR4SpoofedActorHeaderDoesNotAuthenticate (0.00s)
+2026-12-31T06:10:18.5937942Z === RUN   TestRR4CapabilityBoundaryAtHTTP
+2026-12-31T06:10:18.5938473Z 2026/12/31 06:10:17 reefer_http method=POST status=403 duration_ms=0
+2026-12-31T06:10:18.5939032Z --- PASS: TestRR4CapabilityBoundaryAtHTTP (0.00s)
+2026-12-31T06:10:18.5939601Z === RUN   TestRR4RevokedAndExpiredSessionsFailClosed
+2026-12-31T06:10:18.5940223Z 2026/12/31 06:10:17 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T06:10:18.5940830Z 2026/12/31 06:10:17 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T06:10:18.5941440Z --- PASS: TestRR4RevokedAndExpiredSessionsFailClosed (0.00s)
+2026-12-31T06:10:18.5942043Z === RUN   TestRR11SourceAdminPersistsAndRejectsUnauthorized
+2026-12-31T06:10:18.5942696Z 2026/12/31 06:10:17 reefer_http method=PUT status=503 duration_ms=0
+2026-12-31T06:10:18.5943301Z 2026/12/31 06:10:17 reefer_http method=PUT status=503 duration_ms=0
+2026-12-31T06:10:18.5944201Z 2026/12/31 06:10:17 news_source_admin actor="editor" id="source-a" method="PUT" enabled=true
+2026-12-31T06:10:18.5944968Z --- PASS: TestRR11SourceAdminPersistsAndRejectsUnauthorized (0.11s)
+2026-12-31T06:10:18.5945564Z === RUN   TestRR11SourceAdminRejectsSSRFAndOverlongBody
+2026-12-31T06:10:18.5946232Z --- PASS: TestRR11SourceAdminRejectsSSRFAndOverlongBody (0.00s)
+2026-12-31T06:10:18.5946756Z === RUN   TestRR11SourceRegistryReloads
+2026-12-31T06:10:18.5947317Z --- PASS: TestRR11SourceRegistryReloads (0.00s)
+2026-12-31T06:10:18.5947815Z === RUN   TestRR11EmbeddedPollerSharesAPIStore
+2026-12-31T06:10:18.5948373Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5949331Z 2026/12/31 06:10:17 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T06:10:18.5950173Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5950739Z --- PASS: TestRR11EmbeddedPollerSharesAPIStore (0.00s)
+2026-12-31T06:10:18.5951266Z === RUN   TestNewsHTTPFeedItemSourcesAndTopics
+2026-12-31T06:10:18.5951778Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5952408Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5953049Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5953615Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5954197Z --- PASS: TestNewsHTTPFeedItemSourcesAndTopics (0.00s)
+2026-12-31T06:10:18.5954734Z === RUN   TestNewsHTTPFailsClosedWithoutNewsService
+2026-12-31T06:10:18.5955277Z 2026/12/31 06:10:17 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T06:10:18.5955858Z --- PASS: TestNewsHTTPFailsClosedWithoutNewsService (0.00s)
+2026-12-31T06:10:18.5956397Z === RUN   TestNewsHTTPRejectsBadLimit
+2026-12-31T06:10:18.5956985Z 2026/12/31 06:10:17 reefer_http method=GET status=400 duration_ms=0
+2026-12-31T06:10:18.5957603Z --- PASS: TestNewsHTTPRejectsBadLimit (0.00s)
+2026-12-31T06:10:18.5958110Z === RUN   TestRR11MalformedPublisherEntityRecovery
+2026-12-31T06:10:18.5958660Z --- PASS: TestRR11MalformedPublisherEntityRecovery (0.00s)
+2026-12-31T06:10:18.5959301Z === RUN   TestRR11MalformedPublisherEntityDoesNotEnableDTD
+2026-12-31T06:10:18.5959975Z --- PASS: TestRR11MalformedPublisherEntityDoesNotEnableDTD (0.00s)
+2026-12-31T06:10:18.5960559Z === RUN   TestRR8ConditionalCheckpointAndRecovery
+2026-12-31T06:10:18.5961467Z 2026/12/31 06:10:17 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T06:10:18.5962467Z 2026/12/31 06:10:17 reefer_rss source=source-a result=not_modified next_attempt=2026-10-07T13:01:00Z
+2026-12-31T06:10:18.5963211Z --- PASS: TestRR8ConditionalCheckpointAndRecovery (0.00s)
+2026-12-31T06:10:18.5963715Z === RUN   TestRR8BackoffAndCircuitBreaker
+2026-12-31T06:10:18.5964747Z 2026/12/31 06:10:17 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-10-07T12:01:00Z
+2026-12-31T06:10:18.5965914Z 2026/12/31 06:10:17 reefer_rss source=source-a result=failed failures=2 error="feed http 503" next_attempt=2026-10-07T12:03:00Z
+2026-12-31T06:10:18.5967136Z 2026/12/31 06:10:17 reefer_rss source=source-a result=failed failures=3 error="feed http 503" next_attempt=2026-10-07T12:07:00Z
+2026-12-31T06:10:18.5968262Z 2026/12/31 06:10:17 reefer_rss source=source-a result=failed failures=4 error="feed http 503" next_attempt=2026-10-07T12:15:00Z
+2026-12-31T06:10:18.5969353Z 2026/12/31 06:10:17 reefer_rss source=source-a result=failed failures=5 error="feed http 503" next_attempt=2026-10-07T12:31:00Z
+2026-12-31T06:10:18.5970123Z --- PASS: TestRR8BackoffAndCircuitBreaker (0.01s)
+2026-12-31T06:10:18.5970816Z === RUN   TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes
+2026-12-31T06:10:18.5971531Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5972344Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5972944Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5973549Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5974270Z 2026/12/31 06:10:17 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T06:10:18.5974891Z 2026/12/31 06:10:17 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T06:10:18.5975478Z 2026/12/31 06:10:17 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T06:10:18.5976033Z 2026/12/31 06:10:17 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:18.5976606Z 2026/12/31 06:10:17 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:18.5977315Z 2026/12/31 06:10:17 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:18.5977892Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5978455Z 2026/12/31 06:10:17 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:18.5979022Z 2026/12/31 06:10:17 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:18.5979576Z 2026/12/31 06:10:17 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T06:10:18.5980330Z --- PASS: TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes (0.00s)
+2026-12-31T06:10:18.5981098Z === RUN   TestCanonicalNewsURLStableIDAndTrackingRemoval
+2026-12-31T06:10:18.5981741Z --- PASS: TestCanonicalNewsURLStableIDAndTrackingRemoval (0.00s)
+2026-12-31T06:10:18.5982235Z === RUN   TestParseRSSAndAtom
+2026-12-31T06:10:18.5982630Z --- PASS: TestParseRSSAndAtom (0.00s)
+2026-12-31T06:10:18.5983118Z === RUN   TestParseNewsFeedRejectsDocumentType
+2026-12-31T06:10:18.5983651Z --- PASS: TestParseNewsFeedRejectsDocumentType (0.00s)
+2026-12-31T06:10:18.5984222Z === RUN   TestCannabisRelevanceAndTopicClassification
+2026-12-31T06:10:18.5984822Z --- PASS: TestCannabisRelevanceAndTopicClassification (0.00s)
+2026-12-31T06:10:18.5985500Z === RUN   TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary
+2026-12-31T06:10:18.5986312Z --- PASS: TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary (0.00s)
+2026-12-31T06:10:18.5986986Z === RUN   TestNewsCursorCannotBeReusedAcrossFilters
+2026-12-31T06:10:18.5987834Z --- PASS: TestNewsCursorCannotBeReusedAcrossFilters (0.00s)
+2026-12-31T06:10:18.5988447Z === RUN   TestNewsIngestorPersistsRelevantAndRejectsUnrelated
+2026-12-31T06:10:18.5989116Z --- PASS: TestNewsIngestorPersistsRelevantAndRejectsUnrelated (0.00s)
+2026-12-31T06:10:18.5989728Z === RUN   TestNewsSourceRegistryRejectsInsecureFeed
+2026-12-31T06:10:18.5990282Z --- PASS: TestNewsSourceRegistryRejectsInsecureFeed (0.00s)
+2026-12-31T06:10:18.5990802Z === RUN   TestRR7RejectsUnsafeFeedEndpoints
+2026-12-31T06:10:18.5991270Z --- PASS: TestRR7RejectsUnsafeFeedEndpoints (0.00s)
+2026-12-31T06:10:18.5991719Z === RUN   TestRR7RedirectIsNotFollowed
+2026-12-31T06:10:18.5992167Z --- PASS: TestRR7RedirectIsNotFollowed (0.00s)
+2026-12-31T06:10:18.5992702Z === RUN   TestRR7OversizeFeedAndEntityPayloadFailClosed
+2026-12-31T06:10:18.5998367Z --- PASS: TestRR7OversizeFeedAndEntityPayloadFailClosed (0.00s)
+2026-12-31T06:10:18.5999075Z === RUN   TestRR7ParserEntryLimitAndSanitizedExcerpt
+2026-12-31T06:10:18.5999655Z --- PASS: TestRR7ParserEntryLimitAndSanitizedExcerpt (0.02s)
+2026-12-31T06:10:18.6000200Z === RUN   TestRR7SourceExcerptAndImageConsent
+2026-12-31T06:10:18.6000700Z --- PASS: TestRR7SourceExcerptAndImageConsent (0.00s)
+2026-12-31T06:10:18.6001242Z === RUN   TestRR5DurablePublicationRestartAndIdempotency
+2026-12-31T06:10:18.6001866Z --- PASS: TestRR5DurablePublicationRestartAndIdempotency (0.14s)
+2026-12-31T06:10:18.6002446Z === RUN   TestRR5PublicReadVerifiesStorageIntegrity
+2026-12-31T06:10:18.6003000Z --- PASS: TestRR5PublicReadVerifiesStorageIntegrity (0.01s)
+2026-12-31T06:10:18.6003655Z === RUN   TestRR5UnauthorizedReadDoesNotFetchPrivateBlob
+2026-12-31T06:10:18.6004400Z --- PASS: TestRR5UnauthorizedReadDoesNotFetchPrivateBlob (0.01s)
+2026-12-31T06:10:18.6005252Z === RUN   TestRR5RequiresQualifiedStorageSecurity
+2026-12-31T06:10:18.6005948Z --- PASS: TestRR5RequiresQualifiedStorageSecurity (0.00s)
+2026-12-31T06:10:18.6006598Z === RUN   TestRR5RequiresRightsProvenanceProvider
+2026-12-31T06:10:18.6007408Z --- PASS: TestRR5RequiresRightsProvenanceProvider (0.00s)
+2026-12-31T06:10:18.6032848Z === RUN   TestRR5RightsProvenanceMismatchFailsClosed
+2026-12-31T06:10:18.6033500Z --- PASS: TestRR5RightsProvenanceMismatchFailsClosed (0.00s)
+2026-12-31T06:10:18.6034125Z === RUN   TestRR5StorageAdapterRejectsProviderRootSubstitution
+2026-12-31T06:10:18.6034831Z --- PASS: TestRR5StorageAdapterRejectsProviderRootSubstitution (0.00s)
+2026-12-31T06:10:18.6035537Z === RUN   TestRR5RightsProvenanceBindsSessionWalletChainAndNetwork
+2026-12-31T06:10:18.6036266Z --- PASS: TestRR5RightsProvenanceBindsSessionWalletChainAndNetwork (0.00s)
+2026-12-31T06:10:18.6036972Z === RUN   TestRR6SearchAdapterPublicOnlyAndRebuildable
+2026-12-31T06:10:18.6037735Z --- PASS: TestRR6SearchAdapterPublicOnlyAndRebuildable (0.00s)
+2026-12-31T06:10:18.6038533Z === RUN   TestRR6NotificationsAdapterPreservesProvenanceAndConsentSuppression
+2026-12-31T06:10:18.6039486Z --- PASS: TestRR6NotificationsAdapterPreservesProvenanceAndConsentSuppression (0.00s)
+2026-12-31T06:10:18.6040340Z === RUN   TestRR6MailAdapterUsesCanonicalMailSourceAndIdempotency
+2026-12-31T06:10:18.6041109Z --- PASS: TestRR6MailAdapterUsesCanonicalMailSourceAndIdempotency (0.00s)
+2026-12-31T06:10:18.6041798Z === RUN   TestRR6DurableOutboxAndFailureReconciliation
+2026-12-31T06:10:18.6042426Z --- PASS: TestRR6DurableOutboxAndFailureReconciliation (0.01s)
+2026-12-31T06:10:18.6043198Z === RUN   TestRR6SearchDeleteFailureSurvivesIgnoredModerationProjectionError
+2026-12-31T06:10:18.6044116Z --- PASS: TestRR6SearchDeleteFailureSurvivesIgnoredModerationProjectionError (0.00s)
+2026-12-31T06:10:18.6044915Z === RUN   TestRR6IntegrationBundleRequiresCompleteDependencies
+2026-12-31T06:10:18.6045653Z --- PASS: TestRR6IntegrationBundleRequiresCompleteDependencies (0.00s)
+2026-12-31T06:10:18.6046266Z === RUN   TestDraftPublishAndBodyOffChain
+2026-12-31T06:10:18.6046766Z --- PASS: TestDraftPublishAndBodyOffChain (0.00s)
+2026-12-31T06:10:18.6047351Z === RUN   TestIdempotencyConflict
+2026-12-31T06:10:18.6047769Z --- PASS: TestIdempotencyConflict (0.00s)
+2026-12-31T06:10:18.6048210Z === RUN   TestPublishAuthorization
+2026-12-31T06:10:18.6048635Z --- PASS: TestPublishAuthorization (0.00s)
+2026-12-31T06:10:18.6049204Z === RUN   TestSearchFailureDoesNotRollbackPublication
+2026-12-31T06:10:18.6049815Z --- PASS: TestSearchFailureDoesNotRollbackPublication (0.00s)
+2026-12-31T06:10:18.6050294Z === RUN   TestModerationScope
+2026-12-31T06:10:18.6050675Z --- PASS: TestModerationScope (0.00s)
+2026-12-31T06:10:18.6051128Z === RUN   TestRR4SessionValidationBoundaries
+2026-12-31T06:10:18.6051628Z === RUN   TestRR4SessionValidationBoundaries/expired
+2026-12-31T06:10:18.6052150Z === RUN   TestRR4SessionValidationBoundaries/revoked
+2026-12-31T06:10:18.6052725Z === RUN   TestRR4SessionValidationBoundaries/inactive-identity
+2026-12-31T06:10:18.6053624Z === RUN   TestRR4SessionValidationBoundaries/wrong-audience
+2026-12-31T06:10:18.6054231Z === RUN   TestRR4SessionValidationBoundaries/wrong-chain
+2026-12-31T06:10:18.6054824Z === RUN   TestRR4SessionValidationBoundaries/wrong-network
+2026-12-31T06:10:18.6055411Z === RUN   TestRR4SessionValidationBoundaries/missing-wallet
+2026-12-31T06:10:18.6055990Z === RUN   TestRR4SessionValidationBoundaries/future-issued
+2026-12-31T06:10:18.6056524Z --- PASS: TestRR4SessionValidationBoundaries (0.00s)
+2026-12-31T06:10:18.6057563Z     --- PASS: TestRR4SessionValidationBoundaries/expired (0.00s)
+2026-12-31T06:10:18.6058236Z     --- PASS: TestRR4SessionValidationBoundaries/revoked (0.00s)
+2026-12-31T06:10:18.6058954Z     --- PASS: TestRR4SessionValidationBoundaries/inactive-identity (0.00s)
+2026-12-31T06:10:18.6059750Z     --- PASS: TestRR4SessionValidationBoundaries/wrong-audience (0.00s)
+2026-12-31T06:10:18.6060453Z     --- PASS: TestRR4SessionValidationBoundaries/wrong-chain (0.00s)
+2026-12-31T06:10:18.6077504Z     --- PASS: TestRR4SessionValidationBoundaries/wrong-network (0.00s)
+2026-12-31T06:10:18.6078262Z     --- PASS: TestRR4SessionValidationBoundaries/missing-wallet (0.00s)
+2026-12-31T06:10:18.6079401Z     --- PASS: TestRR4SessionValidationBoundaries/future-issued (0.00s)
+2026-12-31T06:10:18.6080014Z === RUN   TestRR4SessionAuthorizerScopesCapabilities
+2026-12-31T06:10:18.6080634Z --- PASS: TestRR4SessionAuthorizerScopesCapabilities (0.00s)
+2026-12-31T06:10:18.6081210Z === RUN   TestRR4VisibilityGrantIsSessionDerived
+2026-12-31T06:10:18.6081792Z --- PASS: TestRR4VisibilityGrantIsSessionDerived (0.00s)
+2026-12-31T06:10:18.6082416Z === RUN   TestRR4SecureCompositionFailsClosedWithoutVerifier
+2026-12-31T06:10:18.6083129Z --- PASS: TestRR4SecureCompositionFailsClosedWithoutVerifier (0.00s)
+2026-12-31T06:10:18.6083762Z === RUN   TestRRR03PublicationScopedAudienceGrant
+2026-12-31T06:10:18.6084326Z --- PASS: TestRRR03PublicationScopedAudienceGrant (0.00s)
+2026-12-31T06:10:18.6084887Z === RUN   TestRRR05EncryptedCanonicalBodyRoundTrip
+2026-12-31T06:10:18.6085463Z --- PASS: TestRRR05EncryptedCanonicalBodyRoundTrip (0.00s)
+2026-12-31T06:10:18.6086013Z === RUN   TestRRR05StorageWriteRequiresVerifiedReadback
+2026-12-31T06:10:18.6086614Z === RUN   TestRRR05StorageWriteRequiresVerifiedReadback/verified
+2026-12-31T06:10:18.6107591Z === RUN   TestRRR05StorageWriteRequiresVerifiedReadback/unavailable
+2026-12-31T06:10:18.6108301Z === RUN   TestRRR05StorageWriteRequiresVerifiedReadback/corrupt
+2026-12-31T06:10:18.6108968Z --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback (0.00s)
+2026-12-31T06:10:18.6109723Z     --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/verified (0.00s)
+2026-12-31T06:10:18.6110569Z     --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/unavailable (0.00s)
+2026-12-31T06:10:18.6111408Z     --- PASS: TestRRR05StorageWriteRequiresVerifiedReadback/corrupt (0.00s)
+2026-12-31T06:10:18.6111887Z PASS
+2026-12-31T06:10:18.6112399Z ok  	github.com/420integrated/420-integrated/reefer-review	3.641s
+2026-12-31T06:10:18.6112974Z === RUN   TestRR4ClientBearerSessionParity
+2026-12-31T06:10:18.6113501Z --- PASS: TestRR4ClientBearerSessionParity (0.00s)
+2026-12-31T06:10:18.6114092Z === RUN   TestRR4ClientProtectedMethodsFailWithoutSession
+2026-12-31T06:10:18.6114761Z --- PASS: TestRR4ClientProtectedMethodsFailWithoutSession (0.00s)
+2026-12-31T06:10:18.6115383Z === RUN   TestRR4ClientPropagatesSessionProviderError
+2026-12-31T06:10:18.6116001Z --- PASS: TestRR4ClientPropagatesSessionProviderError (0.00s)
+2026-12-31T06:10:18.6116425Z PASS
+2026-12-31T06:10:18.6116917Z ok  	github.com/420integrated/420-integrated/reefer-review/client	1.022s
+2026-12-31T06:10:18.6117611Z === RUN   TestRRR03WalletProofLifecycle
+2026-12-31T06:10:18.6118085Z --- PASS: TestRRR03WalletProofLifecycle (0.15s)
+2026-12-31T06:10:18.6118448Z PASS
+2026-12-31T06:10:18.6118969Z ok  	github.com/420integrated/420-integrated/reefer-review/walletgateway	1.174s
+2026-12-31T06:10:18.7860052Z ?   	github.com/420integrated/420-integrated/search/reeferprojection	[no test files]
+2026-12-31T06:10:21.5225271Z === RUN   TestRRR04PublicationRuntimeLease
+2026-12-31T06:10:21.5226382Z --- PASS: TestRRR04PublicationRuntimeLease (0.00s)
+2026-12-31T06:10:21.5227479Z === RUN   TestRRR04IntegratedHTTPRevisionConflictAndRestart
+2026-12-31T06:10:21.5228794Z 2026/12/31 06:10:18 reefer_http method=POST status=200 duration_ms=6
+2026-12-31T06:10:21.5229374Z 2026/12/31 06:10:18 reefer_http method=PUT status=200 duration_ms=6
+2026-12-31T06:10:21.5230363Z 2026/12/31 06:10:18 reefer_http method=PUT status=409 duration_ms=2
+2026-12-31T06:10:21.5231190Z 2026/12/31 06:10:18 reefer_http method=GET status=200 duration_ms=2
+2026-12-31T06:10:21.5232024Z 2026/12/31 06:10:18 reefer_http method=GET status=404 duration_ms=1
+2026-12-31T06:10:21.5232874Z --- PASS: TestRRR04IntegratedHTTPRevisionConflictAndRestart (0.05s)
+2026-12-31T06:10:21.5233544Z === RUN   TestRRR06RevisionIdentifiersAndGatewayAdmission
+2026-12-31T06:10:21.5234212Z --- PASS: TestRRR06RevisionIdentifiersAndGatewayAdmission (0.00s)
+2026-12-31T06:10:21.5235126Z === RUN   TestRRR02ModeConfiguration
+2026-12-31T06:10:21.5235581Z --- PASS: TestRRR02ModeConfiguration (0.00s)
+2026-12-31T06:10:21.5236218Z === RUN   TestRRR02ExplicitProviderConfiguration
+2026-12-31T06:10:21.5236793Z --- PASS: TestRRR02ExplicitProviderConfiguration (0.00s)
+2026-12-31T06:10:21.5237673Z === RUN   TestRRR02IntegratedStartupAndDurableDraft
+2026-12-31T06:10:21.5238605Z 2026/12/31 06:10:18 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T06:10:21.5239162Z 2026/12/31 06:10:18 reefer_http method=POST status=200 duration_ms=3
+2026-12-31T06:10:21.5239972Z 2026/12/31 06:10:18 reefer_http method=GET status=200 duration_ms=1
+2026-12-31T06:10:21.5240648Z --- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.04s)
+2026-12-31T06:10:21.5241142Z === RUN   TestRRR02ConfigurationFailsClosed
+2026-12-31T06:10:21.5241993Z --- PASS: TestRRR02ConfigurationFailsClosed (0.00s)
+2026-12-31T06:10:21.5242521Z === RUN   TestRRR02StandaloneAndWorkerHealth
+2026-12-31T06:10:21.5243119Z 2026/12/31 06:10:18 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:21.5243746Z --- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+2026-12-31T06:10:21.5244305Z === RUN   TestRRR02ProviderBackedPublishAndRead
+2026-12-31T06:10:21.5244894Z 2026/12/31 06:10:18 reefer_http method=POST status=200 duration_ms=3
+2026-12-31T06:10:21.5245607Z 2026/12/31 06:10:18 reefer_http method=POST status=200 duration_ms=16
+2026-12-31T06:10:21.5246294Z 2026/12/31 06:10:18 reefer_http method=GET status=200 duration_ms=3
+2026-12-31T06:10:21.5246881Z --- PASS: TestRRR02ProviderBackedPublishAndRead (0.05s)
+2026-12-31T06:10:21.5248450Z === RUN   TestRRR07ActualSearchLifecycle
+2026-12-31T06:10:21.5251031Z     search_projection_integration_test.go:252: RR07 actual canonical Indexer HTTP adapter with local SQL row fixture
+2026-12-31T06:10:21.5252988Z {"service":"420Search","phase":"SEARCH-8","runtime":"420-search-runtime-v1","listenAddr":"127.0.0.1:34431","indexerConfigured":true,"requiredChainId":420,"canonicalAuthority":false,"directRpc":false,"consumerQualification":"QUALIFIED_INDEXER_API_CONSUMER"}
+2026-12-31T06:10:21.5254542Z     search_projection_integration_test.go:255: RR07 actual 420Search executable
+2026-12-31T06:10:21.5255226Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=17
+2026-12-31T06:10:21.5255838Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=4
+2026-12-31T06:10:21.5256370Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=21
+2026-12-31T06:10:21.5256924Z 2026/12/31 06:10:19 reefer_http method=PUT status=200 duration_ms=11
+2026-12-31T06:10:21.5258331Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=15
+2026-12-31T06:10:21.5259040Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=37
+2026-12-31T06:10:21.5259715Z 2026/12/31 06:10:19 reefer_http method=PUT status=200 duration_ms=19
+2026-12-31T06:10:21.5260232Z 2026/12/31 06:10:19 reefer_http method=PUT status=200 duration_ms=23
+2026-12-31T06:10:21.5262095Z {"service":"420Search","phase":"SEARCH-8","runtime":"420-search-runtime-v1","listenAddr":"127.0.0.1:38009","indexerConfigured":true,"requiredChainId":420,"canonicalAuthority":false,"directRpc":false,"consumerQualification":"QUALIFIED_INDEXER_API_CONSUMER"}
+2026-12-31T06:10:21.5264012Z     search_projection_integration_test.go:431: RR07 actual 420Search executable
+2026-12-31T06:10:21.5265281Z 2026/12/31 06:10:19 reefer_http method=POST status=200 duration_ms=21
+2026-12-31T06:10:21.5266968Z     search_projection_integration_test.go:448: PASS actual Search lifecycle: discovery, stable revision, lost write recovery, moderation, privacy, Rights invalidation, Indexer lag/reorg/genesis/outage, cold rebuild, tombstone
+2026-12-31T06:10:21.5268861Z --- PASS: TestRRR07ActualSearchLifecycle (0.94s)
+2026-12-31T06:10:21.5269426Z === RUN   TestRRR05CanonicalProviderEncryptedHTTPRecovery
+2026-12-31T06:10:21.5270065Z 2026/12/31 06:10:20 reefer_http method=POST status=500 duration_ms=35
+2026-12-31T06:10:21.5271210Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=70
+2026-12-31T06:10:21.5271834Z 2026/12/31 06:10:20 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:21.5272442Z 2026/12/31 06:10:20 reefer_http method=POST status=500 duration_ms=12
+2026-12-31T06:10:21.5273067Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=46
+2026-12-31T06:10:21.5273681Z 2026/12/31 06:10:20 reefer_http method=GET status=500 duration_ms=4
+2026-12-31T06:10:21.5274536Z 2026/12/31 06:10:20 reefer_http method=GET status=200 duration_ms=37
+2026-12-31T06:10:21.5275157Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=8
+2026-12-31T06:10:21.5276008Z 2026/12/31 06:10:20 reefer_http method=GET status=404 duration_ms=2
+2026-12-31T06:10:21.5276829Z --- PASS: TestRRR05CanonicalProviderEncryptedHTTPRecovery (0.34s)
+2026-12-31T06:10:21.5277892Z === RUN   TestRRR05ConcurrentIntentPinsAndRecovery
+2026-12-31T06:10:21.5278559Z --- PASS: TestRRR05ConcurrentIntentPinsAndRecovery (0.00s)
+2026-12-31T06:10:21.5279064Z === RUN   TestRRR02HealthTransitions
+2026-12-31T06:10:21.5279542Z --- PASS: TestRRR02HealthTransitions (0.00s)
+2026-12-31T06:10:21.5280114Z === RUN   TestRRR02WorkerRetriesAndCancels
+2026-12-31T06:10:21.5280601Z 2026/12/31 06:10:20 reefer worker=retry status=degraded
+2026-12-31T06:10:21.5281715Z --- PASS: TestRRR02WorkerRetriesAndCancels (0.01s)
+2026-12-31T06:10:21.5282319Z === RUN   TestRRR02GracefulHTTPShutdown
+2026-12-31T06:10:21.5283021Z 2026/12/31 06:10:20 ReeferReview mode=integrated listening on 127.0.0.1:43969
+2026-12-31T06:10:21.5283645Z --- PASS: TestRRR02GracefulHTTPShutdown (0.00s)
+2026-12-31T06:10:21.5284171Z === RUN   TestRRR03CanonicalGatewayRuntimeAndGoClient
+2026-12-31T06:10:21.5285081Z 2026/12/31 06:10:20 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:21.5285698Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:21.5286333Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=47
+2026-12-31T06:10:21.5287586Z 2026/12/31 06:10:20 reefer_http method=GET status=200 duration_ms=3
+2026-12-31T06:10:21.5288091Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=5
+2026-12-31T06:10:21.5289046Z 2026/12/31 06:10:20 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T06:10:21.5289755Z 2026/12/31 06:10:20 reefer_http method=GET status=200 duration_ms=4
+2026-12-31T06:10:21.5290379Z 2026/12/31 06:10:20 reefer_http method=GET status=401 duration_ms=3
+2026-12-31T06:10:21.5291168Z 2026/12/31 06:10:20 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T06:10:21.5291829Z 2026/12/31 06:10:20 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T06:10:21.5293494Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:21.5294487Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=46
+2026-12-31T06:10:21.5295447Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:21.5296396Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=46
+2026-12-31T06:10:21.5297503Z 2026/12/31 06:10:20 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:21.5298518Z 2026/12/31 06:10:20 reefer_http method=POST status=200 duration_ms=0
+2026-12-31T06:10:21.5299368Z 2026/12/31 06:10:20 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T06:10:21.5300289Z --- PASS: TestRRR03CanonicalGatewayRuntimeAndGoClient (0.25s)
+2026-12-31T06:10:21.5300991Z PASS
+2026-12-31T06:10:21.5302226Z ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.736s
+2026-12-31T06:10:21.5328659Z === RUN   TestQualifiedBoundaryPassesHealthyIndexer
+2026-12-31T06:10:21.5329643Z --- PASS: TestQualifiedBoundaryPassesHealthyIndexer (0.00s)
+2026-12-31T06:10:21.5330367Z === RUN   TestWrongChainFailsClosed
+2026-12-31T06:10:21.5330757Z --- PASS: TestWrongChainFailsClosed (0.00s)
+2026-12-31T06:10:21.5331369Z === RUN   TestAuthoritativeIndexerFailsClosed
+2026-12-31T06:10:21.5332290Z --- PASS: TestAuthoritativeIndexerFailsClosed (0.00s)
+2026-12-31T06:10:21.5333003Z === RUN   TestStaleIndexerFailsClosed
+2026-12-31T06:10:21.5333898Z --- PASS: TestStaleIndexerFailsClosed (0.00s)
+2026-12-31T06:10:21.5334390Z === RUN   TestSearchUsesPublicIndexerBoundary
+2026-12-31T06:10:21.5335158Z --- PASS: TestSearchUsesPublicIndexerBoundary (0.00s)
+2026-12-31T06:10:21.5335975Z === RUN   TestProtocolObjectUsesPublicIndexerBoundary
+2026-12-31T06:10:21.5336990Z --- PASS: TestProtocolObjectUsesPublicIndexerBoundary (0.00s)
+2026-12-31T06:10:21.5338231Z === RUN   TestFutureIndexerTimestampFailsClosed
+2026-12-31T06:10:21.5339315Z --- PASS: TestFutureIndexerTimestampFailsClosed (0.00s)
+2026-12-31T06:10:21.5339892Z === RUN   TestInvalidFinalityOrderingFailsClosed
+2026-12-31T06:10:21.5340623Z --- PASS: TestInvalidFinalityOrderingFailsClosed (0.00s)
+2026-12-31T06:10:21.5341290Z === RUN   TestRRR07CanonicalIndexerHealthEnvelope
+2026-12-31T06:10:21.5341854Z --- PASS: TestRRR07CanonicalIndexerHealthEnvelope (0.01s)
+2026-12-31T06:10:21.5343335Z PASS
+2026-12-31T06:10:21.5343870Z ok  	github.com/420integrated/420-integrated/search/indexerclient	1.040s
+2026-12-31T06:10:21.5344956Z === RUN   TestSearchSnapshotReplayAndReorg
+2026-12-31T06:10:21.5345455Z --- PASS: TestSearchSnapshotReplayAndReorg (0.06s)
+2026-12-31T06:10:21.5346147Z === RUN   TestSearchRejectsMidQueryCheckpointChanges
+2026-12-31T06:10:21.5346892Z === RUN   TestSearchRejectsMidQueryCheckpointChanges//v1/search
+2026-12-31T06:10:21.5347789Z === RUN   TestSearchRejectsMidQueryCheckpointChanges//v1/services
+2026-12-31T06:10:21.5348822Z --- PASS: TestSearchRejectsMidQueryCheckpointChanges (0.02s)
+2026-12-31T06:10:21.5350114Z     --- PASS: TestSearchRejectsMidQueryCheckpointChanges//v1/search (0.01s)
+2026-12-31T06:10:21.5351133Z     --- PASS: TestSearchRejectsMidQueryCheckpointChanges//v1/services (0.01s)
+2026-12-31T06:10:21.5352341Z === RUN   TestSearchSnapshotChecksTipAndReportsResultFinality
+2026-12-31T06:10:21.5353179Z --- PASS: TestSearchSnapshotChecksTipAndReportsResultFinality (0.02s)
+2026-12-31T06:10:21.5354005Z === RUN   TestBrowserSearchCheckpoint
+2026-12-31T06:10:21.5354739Z     checkpoint_test.go:247: Chromium qualification is run separately
+2026-12-31T06:10:21.5355338Z --- SKIP: TestBrowserSearchCheckpoint (0.00s)
+2026-12-31T06:10:21.5356276Z === RUN   TestRM08SearchRegionalRouteDefaultDenied
+2026-12-31T06:10:21.5356837Z --- PASS: TestRM08SearchRegionalRouteDefaultDenied (0.00s)
+2026-12-31T06:10:21.5358281Z === RUN   TestLoadConfigRequiresIndexerURL
+2026-12-31T06:10:21.5358747Z --- PASS: TestLoadConfigRequiresIndexerURL (0.00s)
+2026-12-31T06:10:21.5359269Z === RUN   TestLoadConfigDefaultsAndOverrides
+2026-12-31T06:10:21.5359893Z --- PASS: TestLoadConfigDefaultsAndOverrides (0.00s)
+2026-12-31T06:10:21.5360468Z === RUN   TestLoadConfigRejectsInvalidValues
+2026-12-31T06:10:21.5360996Z --- PASS: TestLoadConfigRejectsInvalidValues (0.00s)
+2026-12-31T06:10:21.5361615Z === RUN   TestHTTPServerRoutesAPIAndEmbeddedWeb
+2026-12-31T06:10:21.5362251Z --- PASS: TestHTTPServerRoutesAPIAndEmbeddedWeb (0.01s)
+2026-12-31T06:10:21.5362812Z === RUN   TestReleaseHeadersBindBuildAndIndexer
+2026-12-31T06:10:21.5364029Z --- PASS: TestReleaseHeadersBindBuildAndIndexer (0.00s)
+2026-12-31T06:10:21.5364549Z === RUN   TestRRR07ScopedSearchRoutesFailClosed
+2026-12-31T06:10:21.5365361Z --- PASS: TestRRR07ScopedSearchRoutesFailClosed (0.00s)
+2026-12-31T06:10:21.5365902Z === RUN   TestPublicAdmissionAcrossSearchSuggestResolve
+2026-12-31T06:10:21.5366547Z --- PASS: TestPublicAdmissionAcrossSearchSuggestResolve (0.04s)
+2026-12-31T06:10:21.5367342Z === RUN   TestBrowserPublicAdmission
+2026-12-31T06:10:21.5368467Z     privacy_test.go:162: Chromium qualification is run separately
+2026-12-31T06:10:21.5369692Z --- SKIP: TestBrowserPublicAdmission (0.00s)
+2026-12-31T06:10:21.5370263Z === RUN   TestLoadConfigRejectsNonPublicCommonsVisibility
+2026-12-31T06:10:21.5371487Z --- PASS: TestLoadConfigRejectsNonPublicCommonsVisibility (0.00s)
+2026-12-31T06:10:21.5372075Z === RUN   TestTownDiscoveryDeferredAcrossAPI
+2026-12-31T06:10:21.5373604Z --- PASS: TestTownDiscoveryDeferredAcrossAPI (0.00s)
+2026-12-31T06:10:21.5374216Z PASS
+2026-12-31T06:10:21.5374899Z ok  	github.com/420integrated/420-integrated/search/cmd/search420	1.182s
+2026-12-31T06:10:25.3574562Z PASS affected vet
+2026-12-31T06:10:25.3616702Z ##[group]Run mkdir -p "$RUNNER_TEMP/rr07"
+2026-12-31T06:10:25.3616998Z [36;1mmkdir -p "$RUNNER_TEMP/rr07"[0m
+2026-12-31T06:10:25.3617455Z [36;1mcd "$RUNNER_TEMP/rr07"[0m
+2026-12-31T06:10:25.3617830Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-31T06:10:25.3650371Z shell: /usr/bin/bash -e {0}
+2026-12-31T06:10:25.3650574Z env:
+2026-12-31T06:10:25.3650794Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:10:25.3651116Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:10:25.3651394Z ##[endgroup]
+2026-12-31T06:10:25.3835780Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T06:10:25.3836017Z with:
+2026-12-31T06:10:25.3836208Z   name: rr-r07-qualification
+2026-12-31T06:10:25.3836419Z   path: /home/runner/work/_temp/rr07
+2026-12-31T06:10:25.3836646Z   if-no-files-found: error
+2026-12-31T06:10:25.3836847Z   compression-level: 6
+2026-12-31T06:10:25.3837295Z   overwrite: false
+2026-12-31T06:10:25.3837479Z   include-hidden-files: false
+2026-12-31T06:10:25.3837671Z env:
+2026-12-31T06:10:25.3837883Z   EXPECTED_SHA: c27ff3e6a416e5d5b50487136b480c3ca33e2771
+2026-12-31T06:10:25.3838193Z   CANDIDATE_BRANCH: reefer-review-rr-r07-integration-20261230
+2026-12-31T06:10:25.3838461Z ##[endgroup]
+2026-12-31T06:10:25.5184936Z (node:9016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:10:25.5185914Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:10:25.5245278Z With the provided path, there will be 7 files uploaded
+2026-12-31T06:10:25.5249308Z Artifact name is valid!
+2026-12-31T06:10:25.5268056Z Root directory input is valid!
+2026-12-31T06:10:25.7437330Z Beginning upload of artifact content to blob storage
+2026-12-31T06:10:25.7650451Z (node:9016) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:10:25.7923316Z Uploaded bytes 6133
+2026-12-31T06:10:25.8027668Z Finished uploading artifact content to blob storage!
+2026-12-31T06:10:25.8028594Z SHA256 digest of uploaded artifact zip is 9b5d6ff17898605b7a631b12605965bb488b5ad5ad4d3c67f98435ed103418f5
+2026-12-31T06:10:25.8029704Z Finalizing artifact upload
+2026-12-31T06:10:26.1254400Z Artifact rr-r07-qualification.zip successfully finalized. Artifact ID 18308247806
+2026-12-31T06:10:26.1255491Z Artifact rr-r07-qualification has been successfully uploaded! Final size is 6133 bytes. Artifact ID is 18308247806
+2026-12-31T06:10:26.1262476Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52913596115/artifacts/18308247806
+2026-12-31T06:10:26.1448271Z Post job cleanup.
+2026-12-31T06:10:26.2453489Z (node:9028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:10:26.2454191Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:10:26.2577860Z Post job cleanup.
+2026-12-31T06:10:26.3627263Z (node:9036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:10:26.3628287Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:10:26.3802194Z Post job cleanup.
+2026-12-31T06:10:26.4618264Z [command]/usr/bin/git version
+2026-12-31T06:10:26.4672836Z git version 2.56.1
+2026-12-31T06:10:26.4708323Z Temporarily overriding HOME='/home/runner/work/_temp/77b220c6-e2bc-4c64-ba80-a5b960c03669' before making global git config changes
+2026-12-31T06:10:26.4709122Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:10:26.4714838Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T06:10:26.4753606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:10:26.4788181Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:10:26.5108243Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:10:26.5135719Z http.https://github.com/.extraheader
+2026-12-31T06:10:26.5147931Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T06:10:26.5178701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:10:26.5475924Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:10:26.5507334Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:10:26.5904583Z Cleaning up orphan processes
+2026-12-31T06:10:26.6225806Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

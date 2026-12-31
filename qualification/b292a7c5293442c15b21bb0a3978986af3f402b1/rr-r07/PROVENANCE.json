@@ -1,0 +1,13 @@
+{
+  "milestone": "RR-R07",
+  "qualified_source_sha": "b292a7c5293442c15b21bb0a3978986af3f402b1",
+  "qualified_tree": "37bd53755f7fe6b03f0ea2b371778b25ad482b5d",
+  "run_id": 52913596115,
+  "job_id": 163816635630,
+  "artifact_id": 18308247806,
+  "archive_run_id": 52916107955,
+  "passed_entries": 134,
+  "skipped_browser_tests": 2,
+  "live_deployment": false,
+  "indexer_fixture": "actual canonical HTTP adapter with controlled local SQL rows"
+}

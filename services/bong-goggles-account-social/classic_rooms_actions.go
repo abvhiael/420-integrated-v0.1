@@ -12,12 +12,12 @@ import (
 // identity, or submit game turns through this interface.
 func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)(ClassicRoomView,error){
  var empty ClassicRoomView
- if !uuid.MatchString(viewer)||!uuid.MatchString(id)||x.ExpectedRevision<1||x.Seat<0||x.Seat>3{return empty,ErrInvalid}
+ if !uuid.MatchString(viewer)||!uuid.MatchString(id)||x.ExpectedRevision<1||x.Seat<0||x.Seat>9{return empty,ErrInvalid}
  tx,e:=c.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()
  r,e:=scanClassicRoom(tx.QueryRowContext(ctx,"SELECT "+classicRoomColumns+" FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",id))
  if errors.Is(e,sql.ErrNoRows){return empty,ErrNotFound};if e!=nil{return empty,e}
  // Tarabish private rooms require a seated participant or an unexpired invitation before revealing revision/status.
- if (r.GameID==TarabishGameID||r.GameID=="rummy")&&r.Visibility=="private"&&r.Host!=viewer{
+ if (r.GameID==TarabishGameID||r.GameID=="rummy"||r.GameID=="45s")&&r.Visibility=="private"&&r.Host!=viewer{
   var allowed bool
   if e=tx.QueryRowContext(ctx,`SELECT (EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2 AND controller='human') OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_invites WHERE room_id=$1 AND target=$2 AND status='pending' AND expires_at>clock_timestamp())) AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s JOIN bg_account_social.blocks b ON (b.blocker=$2 AND b.blocked=s.subject) OR (b.blocked=$2 AND b.blocker=s.subject) WHERE s.room_id=$1 AND s.subject IS NOT NULL)`,id,viewer).Scan(&allowed);e!=nil{return empty,e};if !allowed{return empty,ErrNotFound}
  }
@@ -37,7 +37,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  host:=r.Host==viewer
  // Uninvited people cannot learn whether a private room exists, even by
  // probing a random UUID at a mutation endpoint.
- if !host&&r.Visibility=="private"&&r.GameID!="mahjong"&&r.GameID!="spades"&&r.GameID!=FiveHundredGameID&&r.GameID!=TarabishGameID&&r.GameID!="rummy"&&r.GameID!="canasta"{
+ if !host&&r.Visibility=="private"&&r.GameID!="mahjong"&&r.GameID!="spades"&&r.GameID!=FiveHundredGameID&&r.GameID!=TarabishGameID&&r.GameID!="rummy"&&r.GameID!="canasta"&&r.GameID!="45s"{
   var member bool
   e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats
  WHERE room_id=$1 AND subject=$2)`,id,viewer).Scan(&member)

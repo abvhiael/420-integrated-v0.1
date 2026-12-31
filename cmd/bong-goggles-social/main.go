@@ -130,6 +130,9 @@ func main(){
  }else if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!=""&&os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="disabled"{
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
+ ffMode:=os.Getenv("SOCIAL420_FORTY_FIVES_MODE")
+ if e=authorizeFortyFivesMode(ffMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
+ if ffMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableFortyFives(ctx);e!=nil{done();log.Fatal("FF-08 schema/grants or room authority unavailable")};done()}
  rummyMode:=os.Getenv("SOCIAL420_RUMMY_MODE")
  if e=authorizeRummyMode(rummyMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
  if rummyMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableRummy(ctx);e!=nil{done();log.Fatal("RUM-07 schema/grants or room authority unavailable")};done()}
@@ -363,6 +366,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
+ if handler.FortyFives!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.FortyFives.Sweep(ctx);e!=nil{log.Print("FF-08 work sweep unavailable")};done()}}}()}
  if handler.Rummy!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Rummy.Sweep(ctx);e!=nil{log.Print("RUM-07 work sweep unavailable")};done()}}}()}
  if handler.Canasta!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Canasta.Sweep(ctx);e!=nil{log.Print("CA-05 work sweep unavailable")};done()}}}()}
  if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{spadesWorkerHealthy.Store(0);log.Print("SP-10 work sweep unavailable")}else{spadesWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}

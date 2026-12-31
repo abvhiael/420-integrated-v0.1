@@ -1,0 +1,156 @@
+name: FF-11 exact qualified wallet-free production publication
+on:
+  push:
+    branches: ['qualification/ff11-only']
+    paths: ['qualification/ff11-live/request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FF11_SOURCE: 513101a6d7376a625240a89f3540aa31bdd3210b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify explicit publication request, merged source and passing evidence
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ff11-live"; mkdir -p "$d"
+          echo "FF_A_EVIDENCE=$d" >> "$GITHUB_ENV"
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:qualification/ff11-live/request.json" > "$d/request.json"
+          jq -e --arg source "$FF11_SOURCE" '.qualifiedSource==$source and .qualificationRun==53039674834 and .publicationMode=="production-local" and .publicMultiplayer==false and (.mergeCommit|test("^[0-9a-f]{40}$")) and (.packageArtifact|type=="number") and (.packageSHA256|test("^[0-9a-f]{64}$"))' "$d/request.json"
+          merge="$(jq -r .mergeCommit "$d/request.json")"
+          git merge-base --is-ancestor "$merge" HEAD
+          git merge-base --is-ancestor "$FF11_SOURCE" "$merge"
+          git diff --exit-code "$FF11_SOURCE" HEAD -- bong-goggles/web packages/forty-fives
+          c=qualification/ff11/candidate
+          (cd "$c"; sha256sum -c ARCHIVE.sha256)
+          jq -e --arg source "$FF11_SOURCE" '.source==$source and .backendGate=="success" and .publication=="success" and .publicMultiplayerActivated==false' "$c/STATUS.json"
+          cp "$c/publication/"{published-files.json,package.sha256,pages-before.json,previous-runtime.json} "$d/"
+          echo "PT16_DEPLOY_SHA=$merge" >> "$GITHUB_ENV"
+          echo "FF11_PACKAGE_ARTIFACT=$(jq -r .packageArtifact "$d/request.json")" >> "$GITHUB_ENV"
+      - name: Download exact qualified package; do not rebuild
+        run: |
+          set -euo pipefail
+          d="$FF_A_EVIDENCE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$FF11_PACKAGE_ARTIFACT" | jq -e --argjson id "$FF11_PACKAGE_ARTIFACT" '.id==$id and .name=="ff11-production-local-package" and .expired==false and .workflow_run.id==53039674834' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$FF11_PACKAGE_ARTIFACT/zip" > "$RUNNER_TEMP/ff11-package.zip"
+          printf '%s  %s\n' "$(jq -r .packageSHA256 "$d/request.json")" "$RUNNER_TEMP/ff11-package.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/ff11-package"
+          unzip -q "$RUNNER_TEMP/ff11-package.zip" -d "$RUNNER_TEMP/ff11-package"
+          (cd "$RUNNER_TEMP/ff11-package"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/downloaded-package.sha256"
+          cmp "$d/package.sha256" "$d/downloaded-package.sha256"
+          cmp "$d/previous-runtime.json" "$RUNNER_TEMP/ff11-package/runtime-config.json" || node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          assert.deepEqual(await read(process.env.FF_A_EVIDENCE+'/previous-runtime.json'),await read(process.env.RUNNER_TEMP+'/ff11-package/runtime-config.json'));
+          JS
+          jq -e '.online==false' "$RUNNER_TEMP/ff11-package/games/45s/local-manifest.json"
+      - name: Confirm unchanged canonical Pages configuration and affected publication scope
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/pt16-live
+          node scripts/pt16-pages.mjs prepare
+          cmp ../../qualification/pt16-live/pages-before.json "$FF_A_EVIDENCE/pages-before.json"
+          cmp ../../qualification/pt16-live/previous-runtime.json "$FF_A_EVIDENCE/previous-runtime.json"
+          # Fail closed if an independently published package changed since
+          # qualification. Never overwrite an unrelated newer publication.
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const {token,account}=cloudflareCredentials();
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          assert.equal(r.status,200);
+          const j=await r.json();assert.equal(j.success,true);
+          const prior=JSON.parse(await readFile(process.env.FF_A_EVIDENCE+'/pages-before.json','utf8'));
+          const current=j.result.canonical_deployment;
+          assert.equal(current.id,prior.previousDeployment);
+          const sha=current.deployment_trigger?.metadata?.commit_hash;
+          assert.match(sha,/^[0-9a-f]{40}$/);
+          await writeFile(process.env.FF_A_EVIDENCE+'/prior-source.txt',sha+'\n');
+          JS
+          prior="$(cat "$FF_A_EVIDENCE/prior-source.txt")"
+          git cat-file -e "$prior^{commit}"
+          git diff --name-only "$prior" "$FF11_SOURCE" -- bong-goggles/web packages/forty-fives > "$FF_A_EVIDENCE/source-delta.txt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          evidence=Path(os.environ['FF_A_EVIDENCE'])
+          allowed={'bong-goggles/web/core/classics.js','bong-goggles/web/core/classics-ui.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/classic-rooms.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-ff11-online-release.mjs','bong-goggles/web/test/ff11-release.test.js'}
+          changed=(evidence/'source-delta.txt').read_text().splitlines()
+          unrelated=[p for p in changed if p not in allowed and not p.startswith(('packages/forty-fives/','bong-goggles/web/core/forty-fives-','bong-goggles/web/scripts/forty-fives-','bong-goggles/web/test/ff10-','bong-goggles/web/assets/games/45s/'))]
+          if unrelated:raise SystemExit('Unrelated published source changes require an exact scoped overlay; refusing full replacement: '+', '.join(unrelated))
+          PY
+          git fetch origin main
+          git diff --exit-code "$FF11_SOURCE" FETCH_HEAD -- bong-goggles/web packages/forty-fives
+      - name: Publish exact verified wallet-free package
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/ff11-package"; sha256sum -c "$FF_A_EVIDENCE/package.sha256" >/dev/null)
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/ff11-package" --project-name=bonggoggles --branch=main --commit-hash="$PT16_DEPLOY_SHA" --commit-message="FF-11 exact qualified wallet-free Forty-Fives update" 2>&1 | tee "$FF_A_EVIDENCE/deploy.log"
+          node scripts/pt16-pages.mjs verify
+          cp ../../qualification/pt16-live/pages-after.json "$FF_A_EVIDENCE/"
+      - name: Verify live affected bytes and actual wallet-free gameplay
+        working-directory: bong-goggles/web
+        env:
+          FF_A_ORIGIN: https://bonggoggles.420integrated.org
+        run: |
+          set -euo pipefail
+          node scripts/qualify-ff-release-a.mjs | tee "$FF_A_EVIDENCE/live-assets.log"
+          export FF_A_PLAYWRIGHT="$RUNNER_TEMP/ff11-live-playwright"
+          npm install --prefix "$FF_A_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF_A_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          cp ../../qualification/ff-release-a/live/corrected-browser-harness.mjs scripts/ff11-live-browser.mjs
+          node scripts/ff11-live-browser.mjs | tee "$FF_A_EVIDENCE/live-browser.log"
+      - name: Confirm canonical deployment after live gameplay
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/pt16-pages.mjs verify
+          cmp ../../qualification/pt16-live/pages-after.json "$FF_A_EVIDENCE/pages-after.json"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';
+          const d=process.env.FF_A_EVIDENCE,read=async p=>JSON.parse(await readFile(d+'/'+p,'utf8'));
+          const live=await read('live-assets.json'),browser=await read('live-browser.json'),manifest=await read('published-files.json'),pages=await read('pages-after.json');
+          assert.equal(live.verified,manifest.files.length);assert.equal(live.failed,0);assert.equal(live.assets,453);
+          assert.equal(browser.results.length,3);for(const v of browser.results){assert.equal(v.noWallet,true);assert.equal(v.returnToGames,true);assert.equal(v.onlineLocked,true);}
+          const r=await fetch('https://bonggoggles.420integrated.org/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});
+          assert.equal(r.status,200);assert.deepEqual(await r.json(),await read('previous-runtime.json'));
+          await writeFile(d+'/FINAL-STATUS.json',JSON.stringify({status:'passed',deployment:pages.deployment,source:pages.commit,verified:live.verified,assets:live.assets,productionLocal:true,publicMultiplayer:false,backendReadiness:'blocked_http_402_quota_exceeded'},null,2)+'\n');
+          JS
+      - name: Seal actual production evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="${FF_A_EVIDENCE:-$RUNNER_TEMP/ff11-live}"; mkdir -p "$d"
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff11-live-production-evidence
+          path: ${{ runner.temp }}/ff11-live/
+          retention-days: 7

@@ -130,7 +130,7 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	}
 	if p.spec.name == "storage" {
 		s := h.Storage
-		if !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
+		if h.Protocol != reefer.CanonicalStorageProtocol || !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
 			return h, reefer.ErrStorageSecurity
 		}
 	}
@@ -167,11 +167,17 @@ func (s privateStorage) SecurityProfile() reefer.BlobSecurityProfile {
 
 func (s privateStorage) PutPrivate(ctx context.Context, owner, digest string, body []byte) (storage420.ObjectRef, error) {
 	var out storage420.ObjectRef
-	err := s.provider.call(ctx, http.MethodPost, "put", struct {
-		Owner  string `json:"owner"`
-		Digest string `json:"digest"`
-		Body   []byte `json:"body"`
-	}{owner, digest, body}, &out)
+	wallet, delegated, err := reefer.StorageWriteAuthority(ctx, owner)
+	if err != nil {
+		return out, err
+	}
+	err = s.provider.call(ctx, http.MethodPost, "put", struct {
+		Owner       string `json:"owner"`
+		OwnerWallet string `json:"owner_wallet"`
+		Digest      string `json:"digest"`
+		Delegated   bool   `json:"delegated"`
+		Body        []byte `json:"body"`
+	}{owner, wallet, digest, delegated, body}, &out)
 	return out, err
 }
 

@@ -278,6 +278,13 @@ func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []
 	if !ok {
 		return Publication{}, nil, ErrUnauthorized
 	}
+	// A durable draft reference is not proof that its Storage object remains
+	// retrievable. Do not publish a missing or corrupted article.
+	if _, scoped := s.Blobs.(OwnerScopedBlobStore); scoped {
+		if _, err := s.getBody(ctx, p); err != nil {
+			return Publication{}, nil, err
+		}
+	}
 	claim, provenance, err := s.assertRights(ctx, actor, p, p.BodyDigest)
 	if err != nil {
 		return Publication{}, nil, err

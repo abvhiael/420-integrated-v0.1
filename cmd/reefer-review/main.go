@@ -11,6 +11,14 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	if len(os.Args) == 2 && os.Args[1] == "storage-gateway" {
+		exitOnError(runRRStorageGateway(ctx))
+		return
+	}
+	if len(os.Args) == 3 && os.Args[1] == "storage-placement" {
+		exitOnError(runRRStoragePlacement(os.Args[2]))
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "wallet-gateway" {
 		exitOnError(runWalletGateway(ctx))
 		return

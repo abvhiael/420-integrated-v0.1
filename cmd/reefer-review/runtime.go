@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"log"
@@ -105,9 +106,18 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		if err != nil {
 			return r, err
 		}
+		key, err := hex.DecodeString(os.Getenv(i.StorageKeyEnv))
+		if err != nil {
+			return r, reefer.ErrStorageSecurity
+		}
+		blobs, err := reefer.NewEncryptedStorage420BlobAdapter(privateStorage{providers["storage"], storageProfile}, key, i.ChainID, i.Network)
+		clear(key)
+		if err != nil {
+			return r, err
+		}
 		base := reefer.Service{
 			Identity: reefer.SessionIdentity{}, Auth: reefer.SessionAuthorizer{},
-			Rights: providers["rights"], Blobs: reefer.Storage420BlobAdapter{Provider: privateStorage{providers["storage"], storageProfile}},
+			Rights: providers["rights"], Blobs: blobs,
 			Search: bundle.Search, Notifications: bundle.Notifications, Mail: bundle.Mail,
 		}
 		svc, err := reefer.NewDurablePublishingService(base, i.PublicationDB)

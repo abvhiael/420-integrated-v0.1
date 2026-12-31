@@ -87,8 +87,8 @@ func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsI
   urlIndex[item.CanonicalURL]=item.ID
   if item.FeedGUID!=""{guidIndex[item.SourceID+"\x00"+item.FeedGUID]=item.ID}
 			item.DiscoveredAt = old.DiscoveredAt
-			if old.Status == NewsHidden {
-				item.Status = NewsHidden
+			if old.Status == NewsHidden || old.Status == NewsExpired {
+				item.Status = old.Status
 			}
 			if item.LastSeenAt.Before(old.LastSeenAt) {
 				item.LastSeenAt = old.LastSeenAt
@@ -205,7 +205,8 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 	items,err:=s.snapshot();if err!=nil{return NewsPage{},err}
 	rows := make([]ExternalNewsItem, 0, len(items))
 	for _, item := range items {
-		if newsMatches(item, opts) {
+  item,visible:=publicNewsItem(item,opts.sources)
+		if visible&&newsMatches(item, opts) {
 			rows = append(rows, item)
 		}
 	}
@@ -254,13 +255,12 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 	}
 }
 
-func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {
+func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {return s.topicsForSources(ctx,nil)}
+func (s *FileNewsStore) topicsForSources(ctx context.Context,sources map[string]NewsSource) ([]string,error) {
 	items,err:=s.snapshot();if err!=nil{return nil,err}
 	set := map[string]string{}
 	for _, item := range items {
-		if item.Status != NewsVisible {
-			continue
-		}
+		if _,visible:=publicNewsItem(item,sources);!visible{continue}
 		for _, topic := range item.Topics {
 			k := strings.ToLower(topic)
 			if _, ok := set[k]; !ok {

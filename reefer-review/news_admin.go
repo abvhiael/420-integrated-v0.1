@@ -180,7 +180,7 @@ func (h HTTP) newsAdminHealth(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "SOURCE_REGISTRY_UNAVAILABLE"})
 		return
 	}
-	ops := &FeedOperations{Path: h.NewsFeedCheckpointPath, Sources: sources, Ingestor: NewsIngestor{Store: h.News.Store}}
+	ops := &FeedOperations{Path: h.NewsFeedCheckpointPath, Sources: sources, SourcesPath:h.News.SourcesPath, Ingestor: NewsIngestor{Store: h.News.Store}}
 	health, err := ops.Health(r.Context())
 	if err != nil {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "FEED_HEALTH_UNAVAILABLE"})

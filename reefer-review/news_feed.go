@@ -500,7 +500,7 @@ func (n NewsIngestor) SyncSource(ctx context.Context, source NewsSource) (NewsIn
 
 func normalizeNewsEntry(source NewsSource, entry RawNewsEntry, now time.Time) (ExternalNewsItem, error) {
 	canonical, err := canonicalNewsURL(entry.URL)
-	if err != nil || strings.TrimSpace(entry.Title) == "" {
+	if err != nil || strings.TrimSpace(entry.Title) == "" || !publisherArticleURL(source.HomeURL,canonical) {
 		return ExternalNewsItem{}, ErrInvalidInput
 	}
 	summary := ""

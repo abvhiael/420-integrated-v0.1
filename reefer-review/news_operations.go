@@ -146,6 +146,7 @@ func (o *FeedOperations) Health(ctx context.Context) ([]FeedSourceHealth, error)
 // breaker. Checkpoints are persisted after each source attempt, including 304s.
 func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error) {
 	if o==nil||o.Path==""{return nil,ErrInvalidInput}
+ if o.SourcesPath!=""{p,_:=filepath.Abs(o.Path);q,_:=filepath.Abs(o.SourcesPath);if p==q{return nil,ErrInvalidInput}}
  unlock,err:=lockNewsFile(ctx,o.Path);if err!=nil{return nil,err};defer unlock()
  registry,err:=o.registry();if err!=nil{return nil,err}
 	state, err := o.load()
@@ -159,7 +160,8 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 		if err := ctx.Err(); err != nil {
 			return stats, err
 		}
-		h:=currentFeedHealth(state.Sources[src.ID],src,now)
+		now=o.clock()
+  h:=currentFeedHealth(state.Sources[src.ID],src,now)
 		if now.Before(h.NextAttempt) || now.Before(h.CircuitOpenUntil) {
    if h.Stale||h.ConsecutiveFailures>0{failures=append(failures,fmt.Errorf("source %s: %s",src.ID,h.State))}
 			continue
@@ -184,11 +186,13 @@ func (o *FeedOperations) PollDue(ctx context.Context) ([]NewsIngestStats, error)
 			var result NewsIngestStats
 			result, fetchErr = o.Ingestor.Store.UpsertMany(ctx, items)
 			result.SourceID = src.ID
+   result.Fetched=len(entries);result.Rejected+=len(entries)-len(items)
 			if fetchErr == nil {
 				stats = append(stats, result)
 			}
 		}
   release()
+  now=o.clock()
   if fetchErr != nil {
    h.LastNotModified=false
 			h.ConsecutiveFailures++

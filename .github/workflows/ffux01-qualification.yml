@@ -9,11 +9,11 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
-      FF_SOURCE: 37519101656ee78b786446845cbb8eff78bc39eb
-      PT16_DEPLOY_SHA: 37519101656ee78b786446845cbb8eff78bc39eb
+      FF_SOURCE: 0fdde246d2d5dbe3bd51bfbca4d384a18bb40f2d
+      PT16_DEPLOY_SHA: 0fdde246d2d5dbe3bd51bfbca4d384a18bb40f2d
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,9 +98,47 @@ jobs:
           node --input-type=module - <<'JS'
           import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
           const d=process.env.FF_UX_EVIDENCE,read=async p=>JSON.parse(await readFile(d+'/'+p,'utf8'));
-          assert.equal((await read('pages-before.json')).previousDeployment,(await read('pages-after.json')).deployment,'production must still be the verified FF-11 package');
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          import {writeFile} from 'node:fs/promises';
+          const {token,account}=cloudflareCredentials();
+          const response=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          assert.equal(response.status,200);
+          const j=await response.json(),c=j.result.canonical_deployment,prior=await read('pages-before.json');
+          assert.ok(j.success&&c&&c.id===prior.previousDeployment);
+          assert.equal(c.latest_stage.status,'success');
+          const sha=c.deployment_trigger?.metadata?.commit_hash;
+          assert.match(sha,/^[0-9a-f]{40}$/);
+          assert.match(c.url,/^https:\/\/[a-z0-9-]+\.bonggoggles\.pages\.dev$/);
+          await writeFile(d+'/canonical-before.json',JSON.stringify({id:c.id,url:c.url,source:sha,previouslyVerified:(await read('pages-after.json')).deployment,productionBranch:j.result.production_branch},null,2)+'\n');
           JS
+          # A later Pages deployment is safe only if its actual source differs
+          # from FF-11 exclusively in unpublished artwork, and affected public
+          # bytes match the retained FF-11 package. Never overwrite other games.
           git fetch origin main
+          canonical="$(jq -r .source "$FF_UX_EVIDENCE/canonical-before.json")"
+          git cat-file -e "$canonical^{commit}"
+          git diff --name-only e350c7ab85b09c4280480670315905aec0b8216f "$canonical" -- bong-goggles/web packages/forty-fives > "$FF_UX_EVIDENCE/canonical-source-delta.txt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          changed=(Path(os.environ['FF_UX_EVIDENCE'])/'canonical-source-delta.txt').read_text().splitlines()
+          assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/') for p in changed),('canonical publication source changed outside unpublished artwork',changed)
+          PY
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+          const d=process.env.FF_UX_EVIDENCE,read=async p=>JSON.parse(await readFile(d+'/'+p,'utf8'));
+          const current=await read('canonical-before.json'),old=JSON.parse(await readFile('../../qualification/ff11/live/published-files.json','utf8'));
+          const paths=old.files.filter(x=>!x.path.startsWith('assets/')||x.path.endsWith('/logo.png')||x.path.endsWith('/wallpaper.png'));
+          const checked=[];
+          for(let i=0;i<paths.length;i+=8)await Promise.all(paths.slice(i,i+8).map(async item=>{
+            const response=await fetch(current.url+'/'+item.path,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+            assert.equal(response.status,200,item.path);
+            const b=Buffer.from(await response.arrayBuffer());
+            assert.equal(createHash('sha256').update(b).digest('hex'),item.sha256,'canonical baseline mismatch: '+item.path);
+            checked.push(item.path);
+          }));
+          await writeFile(d+'/canonical-baseline-verification.json',JSON.stringify({deployment:current.id,source:current.source,verified:checked.sort(),sourceDelta:'unpublished artwork only'},null,2)+'\n');
+          JS
           git diff --name-only HEAD FETCH_HEAD -- bong-goggles/web packages/forty-fives > "$FF_UX_EVIDENCE/main-delta.txt"
           python3 - <<'PY'
           import os

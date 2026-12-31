@@ -1,4 +1,6 @@
 {
-  "source": "37519101656ee78b786446845cbb8eff78bc39eb",
-  "scope": "User-requested fullscreen local gameplay UI, rules, info panels, local chat. Exact four-file overlay only; retain original production package. No multiplayer activation or database work."
+  "source": "0fdde246d2d5dbe3bd51bfbca4d384a18bb40f2d",
+  "priorRun": 53043255135,
+  "priorFailure": "Canonical Pages deployment changed; previous candidate browser qualification passed, but no publication was attempted.",
+  "scope": "Single flush-right rail, viewport-filling left table, rules, information and local chat. Exact scoped four-file overlay of qualified production package; allow a newer canonical deployment only after source-delta and affected public-byte verification. No multiplayer or Neon work."
 }

@@ -1,156 +1,89 @@
-name: RR-R06 isolated application and canonical local EVM
+name: RR-R06 permanent evidence archive only
 on:
   push:
     branches: ['qualification/rr-r06-rights-only']
     paths: ['.github/workflows/rr-r06-rights-only.yml']
 permissions:
   contents: write
+  actions: read
 jobs:
-  qualify:
+  archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     env:
-      EXPECTED_SHA: 1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb
-      CANDIDATE_BRANCH: reefer-review-rr-r06-integration-20261230
+      FINAL_SHA: 1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb
+      GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Retrieve and independently verify three original artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r06-final"
+          mkdir -p "$e"
+          for entry in 'initial 52906189538 163792449414 18304743516 e7de7d863f9ea24cc60c8544c97bff3c4c5b8f268288ec0afc29ed073ba5734f' 'application 52906316869 163792871694 18304918821 a8c643273b17b0aca45e0fbaed5a3bbd4cdc58644dff792b2d65d87da375eb8d' 'evm 52906643723 163793929759 18306052856 deb11715ff5f18aa92d27dde72c631087fc8c256ced759f0508fc945374c9b53'; do
+            read -r name run job artifact digest <<< "$entry"
+            d="$e/$name"
+            mkdir -p "$d/files"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$d/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$d/job.log"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/original.zip"
+            printf '%s  %s\n' "$digest" "$d/original.zip" | sha256sum -c -
+            unzip -q "$d/original.zip" -d "$d/files"
+            (cd "$d/files"; sha256sum -c SHA256SUMS)
+          done
+          python3 - <<'PY'
+          import json,os,pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr-r06-final'
+          final=os.environ['FINAL_SHA']
+          for name,run_id,job_id,artifact_id,conclusion in [('initial',52906189538,163792449414,18304743516,'failure'),('application',52906316869,163792871694,18304918821,'failure'),('evm',52906643723,163793929759,18306052856,'success')]:
+              d=e/name
+              r,j,a=[json.loads((d/(s+'.json')).read_text()) for s in ('run','job','artifact')]
+              assert r['id']==run_id and r['status']=='completed' and r['conclusion']==conclusion
+              assert j['id']==job_id and j['run_id']==run_id and a['id']==artifact_id and a['workflow_run']['id']==run_id
+              steps={s['name']:s['conclusion'] for s in j['steps']}
+              if name=='initial':
+                  assert steps['Affected static verifiers']=='success'
+                  assert (d/'files/verifiers.log').read_text().count('PASS')==5
+              else:
+                  assert (d/'files/source.txt').read_text().splitlines()[0]==final
+                  assert steps['Exact source, formatting and Go import closure']=='success'
+              if name=='application':
+                  assert (d/'files/app-race.log').read_text().count('--- PASS:')==109
+                  assert (d/'files/vet.log').read_text()==''
+                  assert 'build output "reefer-review" already exists and is a directory' in (d/'job.log').read_text()
+              if name=='evm':
+                  assert steps['Outstanding executable compilation']=='success'
+                  assert steps['Actual canonical local EVM']=='success'
+                  assert 'PASS actual Registry/Rights contracts' in (d/'files/evm.log').read_text()
+                  assert 'PASS' in (d/'files/build.log').read_text()
+          p={'milestone':'RR-R06','qualified_source_sha':final,'runs':[52906189538,52906316869,52906643723],'archive_run_id':int(os.environ['GITHUB_RUN_ID']),'scope':'five static verifiers, format, 109 race test/subtest passes, vet, executable build and actual local canonical Registry/Rights EVM','initial_failures':'formatter comparison and executable output directory collision corrected; passing evidence retained','live_deployment':False}
+          (e/'PROVENANCE.json').write_text(json.dumps(p,indent=2)+'\n')
+          PY
+          (cd "$e"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.EXPECTED_SHA }}
+          ref: qualification-evidence
           fetch-depth: 1
           sparse-checkout: |
-            reefer-review
-            cmd/reefer-review
-            cmd/reefer-news-sync
-            sdk/storage420
-            execution/storage
-            mail
-            search
-            config
-            scripts
-            docs/reefer-review
-            docs/audit
-            contracts/src
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.x'
-          cache: false
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - name: Exact source, formatting and Go import closure
+            qualification/${{ env.FINAL_SHA }}
+      - name: Permanent archive and independent Git readback
         shell: bash
         run: |
           set -euo pipefail
-          e="$RUNNER_TEMP/rr-r06"
-          mkdir -p "$e"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          git rev-parse HEAD > "$e/original-source.txt"
-          go version > "$e/go-version.txt"
-          python3 - <<'PY'
-          import pathlib,re,subprocess
-          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
-          seen=set()
-          while True:
-              dirs=set()
-              for f in pathlib.Path('.').rglob('*.go'):
-                  if '.git' in f.parts or f in seen: continue
-                  seen.add(f)
-                  for p in pattern.findall(f.read_text(errors='replace')):
-                      d=pathlib.Path(p)
-                      if not d.is_dir() or not any(d.glob('*.go')):
-                          dirs.add(p)
-              if not dirs: break
-              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
-              if not valid: break
-              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
-              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
-          PY
-          gofmt -w reefer-review cmd/reefer-review cmd/reefer-news-sync
-          git diff > "$e/format.diff"
-          if ! git diff --quiet; then
-            # Compare each modified file with the canonical formatter output of its exact parent.
-            while IFS= read -r file; do git show "$EXPECTED_SHA:$file" | gofmt | cmp - "$file"; done < <(git diff --name-only)
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add reefer-review cmd/reefer-review cmd/reefer-news-sync
-            git commit -m 'RR-R06: normalize affected Go formatting [skip ci]'
-            test "$(git rev-parse HEAD^)" = "$EXPECTED_SHA"
-            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH" --force-with-lease="refs/heads/$CANDIDATE_BRANCH:$EXPECTED_SHA"
-          fi
-          git rev-parse HEAD > "$e/source.txt"
-          git rev-parse HEAD^{tree} >> "$e/source.txt"
-          git sparse-checkout list >> "$e/source.txt"
-          git diff --exit-code
-          test -z "$(gofmt -l reefer-review cmd/reefer-review cmd/reefer-news-sync)"
-      - name: Outstanding executable compilation
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/rr-r06"
-          go build -o "$RUNNER_TEMP/rr06-reefer-review" ./cmd/reefer-review 2>&1 | tee "$e/build.log"
-          echo PASS >> "$e/build.log"
-      - name: Actual canonical local EVM
-        if: success()
-        shell: bash
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/rr-r06"
-          root="$RUNNER_TEMP/rr06-solidity"
-          mkdir -p "$root/src"
-          python3 - "$root" <<'PY'
-          import pathlib,re,shutil,sys
-          src=pathlib.Path('contracts/src').resolve()
-          dst=pathlib.Path(sys.argv[1])/'src'
-          fixture=pathlib.Path('cmd/reefer-review/testdata/RR06RightsFixture.sol')
-          shutil.copyfile(fixture,dst/'RR06RightsFixture.sol')
-          pending=[(src/'RR06RightsFixture.sol',fixture.read_text())]
-          done=set()
-          while pending:
-              path,raw=pending.pop()
-              if path in done: continue
-              done.add(path)
-              for spec in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',raw):
-                  dep=(path.parent/spec).resolve()
-                  rel=dep.relative_to(src)
-                  target=dst/rel
-                  target.parent.mkdir(parents=True,exist_ok=True)
-                  shutil.copyfile(dep,target)
-                  pending.append((dep,dep.read_text()))
-          PY
-          cat > "$root/foundry.toml" <<'TOML'
-          [profile.default]
-          src = "src"
-          out = "out"
-          solc_version = "0.8.24"
-          evm_version = "cancun"
-          optimizer = true
-          optimizer_runs = 200
-          via_ir = true
-          TOML
-          forge --version | tee "$e/forge-version.txt"
-          anvil --version | tee "$e/anvil-version.txt"
-          anvil --host 127.0.0.1 --port 18546 --chain-id 420 --slots-in-an-epoch 1 --disable-code-size-limit --gas-limit 100000000 --silent > "$e/anvil.log" 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for n in {1..30}; do cast chain-id --rpc-url http://127.0.0.1:18546 >/dev/null 2>&1 && break; sleep 1; done
-          test "$(cast chain-id --rpc-url http://127.0.0.1:18546)" = 420
-          (
-            cd "$root"
-            forge create src/RR06RightsFixture.sol:RR06RightsFixture --broadcast --unlocked --from 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 --rpc-url http://127.0.0.1:18546 --json > "$e/deployment.json"
-          )
-          export RR06_LOCAL_FIXTURE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["deployedTo"])' "$e/deployment.json")"
-          test -n "$RR06_LOCAL_FIXTURE"
-          go test -race -count=1 -v -run '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review 2>&1 | tee "$e/evm.log"
-          grep -q -- '--- PASS: TestRRR06LocalCanonicalRightsEVM' "$e/evm.log"
-      - name: Retain exact-source evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/rr-r06"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs -r sha256sum > SHA256SUMS
-          cat SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rr-r06-exact-source
-          path: ${{ runner.temp }}/rr-r06
-          if-no-files-found: error
+          e="$RUNNER_TEMP/rr-r06-final"
+          p="qualification/$FINAL_SHA/rr-r06"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$e/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R06: permanently archive qualification evidence [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr-r06-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr-r06-readback"
+          (cd "$RUNNER_TEMP/rr-r06-readback/$p"; sha256sum -c SHA256SUMS; for name in initial application evm; do (cd "$name/files"; sha256sum -c SHA256SUMS); done)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

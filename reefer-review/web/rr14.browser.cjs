@@ -43,7 +43,7 @@ const profile=(n)=>"0x"+String(n).repeat(64), wallet=(n)=>"0x"+String(n).repeat(
   console.log("PASS accessibility "+label+" ("+result.passes.length+" rules)");
  };
  const layout=async(label)=>{
-  const overflow=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+  const overflow=await page.evaluate(()=>{const width=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;return {width,scroll,offenders:Array.from(document.querySelectorAll("body *")).filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>width+1}).slice(0,12).map(e=>({tag:e.tagName,id:e.id,classes:e.className,right:Math.round(e.getBoundingClientRect().right)}))};});
   assert.ok(overflow.scroll<=overflow.width+1,label+" horizontal overflow "+JSON.stringify(overflow));
  };
  const navigate=async(route)=>{await page.locator('[data-route="'+route+'"]').click();await expect(page.locator('[data-view="'+route+'"]')).toBeVisible();};

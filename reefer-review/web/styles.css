@@ -229,3 +229,20 @@ input[type=checkbox]{width:auto;min-width:1.25rem;min-height:1.25rem;margin:.5re
 @media(max-width:1000px){.session-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.session-bar>div:first-child{grid-column:1/-1}}
 @media(max-width:800px){.filter-bar{position:static}.editorial-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.session-bar{grid-template-columns:minmax(0,1fr)}.brand small{font-size:.8rem}.primary-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep admin form controls and their intrinsic text widths inside the mobile viewport. */
+#view-news-admin,#news-admin-form,#news-admin-list,#news-admin-form label,#news-admin-list article{
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;
+}
+#news-admin-form input,#news-admin-form select,#news-admin-form textarea{
+  min-inline-size:0;max-inline-size:100%;width:100%;
+}
+#news-admin-form input[type=checkbox]{width:auto}
+#news-admin-form button,#news-admin-list button{max-inline-size:100%;white-space:normal}
+#news-admin-form label{min-width:0}
+@media(max-width:620px){
+  #view-news-admin .workspace-panel{padding:.75rem}
+  #news-admin-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+  #news-admin-form input,#news-admin-form select{margin-bottom:.4rem}
+  #news-admin-form input[type=checkbox]{width:auto}
+}

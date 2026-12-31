@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      EXPECTED_SHA: 90448d25075b787f8acce900837d3c08099c510d
+      EXPECTED_SHA: 43cd58512d3ad51c88809f14d10d244cbbfb491d
       CANDIDATE_BRANCH: reefer-review-rr-r08-integration-20261231
     steps:
       - uses: actions/checkout@v4

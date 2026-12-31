@@ -12,12 +12,12 @@ func(h *Handler)EnableFortyFives(ctx context.Context)error{
 }
 func(s *Store)ReadyFortyFives(ctx context.Context)error{
  var ok bool
- for _,name:=range []string{"config","ready","matches","seats","events","requests","results"}{
+ for _,name:=range []string{"config","ready","matches","seats","events","requests","results","player_results"}{
   if e:=s.DB.QueryRowContext(ctx,"SELECT COALESCE(has_table_privilege(current_user,to_regclass($1),'SELECT'),false) AND COALESCE(has_table_privilege(current_user,to_regclass($1),'INSERT'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass($1),'DELETE'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass($1),'TRUNCATE'),false)","bg_account_social.ff_"+name).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}
  }
  for table,cols:=range map[string][]string{"config":{"rules","turn_seconds"},"ready":{"revision","ready"},"matches":{"revision","status","state","digest","work_at","updated_at"}}{for _,col:=range cols{if e:=s.DB.QueryRowContext(ctx,"SELECT COALESCE(has_column_privilege(current_user,to_regclass($1),$2,'UPDATE'),false)","bg_account_social.ff_"+table,col).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}}
  for table,cols:=range map[string][]string{"config":{"room_id"},"ready":{"room_id","subject"},"matches":{"id","room_id"}}{for _,col:=range cols{if e:=s.DB.QueryRowContext(ctx,"SELECT NOT COALESCE(has_column_privilege(current_user,to_regclass($1),$2,'UPDATE'),false)","bg_account_social.ff_"+table,col).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}}
- for _,table:=range []string{"seats","events","requests","results"}{if e:=s.DB.QueryRowContext(ctx,"SELECT NOT COALESCE(has_any_column_privilege(current_user,to_regclass($1),'UPDATE'),false)","bg_account_social.ff_"+table).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
+ for _,table:=range []string{"seats","events","requests","results","player_results"}{if e:=s.DB.QueryRowContext(ctx,"SELECT NOT COALESCE(has_any_column_privilege(current_user,to_regclass($1),'UPDATE'),false)","bg_account_social.ff_"+table).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
  if e:=s.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_rooms') AND conname='classic_rooms_seat_count_check' AND convalidated AND position('45s' in pg_get_constraintdef(oid))>0)").Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}
  return nil
 }
@@ -45,6 +45,7 @@ func(h *Handler)fortyFivesHTTP(ctx context.Context,w http.ResponseWriter,r *http
  s:=h.FortyFives;if s==nil{deny(w,404);return};const base="/v1/forty-fives-matches"
  if len(r.URL.Query())!=0{deny(w,400);return}
  respond:=func(v any,e error,code int){if e!=nil{classicRoomError(w,e);return};writeJSON(w,code,v)}
+ if r.URL.Path==base+"/history"&&r.Method=="GET"{v,e:=s.History(ctx,viewer);respond(v,e,200);return}
  if r.URL.Path==base{
   if r.Method!="POST"{deny(w,405);return}
   var x struct{RoomID string `json:"roomId"`;ExpectedRevision int64 `json:"expectedRevision"`}

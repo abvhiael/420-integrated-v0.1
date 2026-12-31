@@ -8,7 +8,7 @@ permissions:
 env:
   FF11_SOURCE: 513101a6d7376a625240a89f3540aa31bdd3210b
 jobs:
-  backend-gate:
+  backend_gate:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -44,8 +44,6 @@ jobs:
   publication:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      FF_A_EVIDENCE: ${{ runner.temp }}/ff11-publication
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +58,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$FF11_SOURCE"
+          export FF_A_EVIDENCE="$RUNNER_TEMP/ff11-publication"
+          printf 'FF_A_EVIDENCE=%s\n' "$FF_A_EVIDENCE" >> "$GITHUB_ENV"
           mkdir -p "$FF_A_EVIDENCE"
           node --test test/ff11-release.test.js | tee "$FF_A_EVIDENCE/gate.log"
           for f in core/{classics,classics-ui,games-ui,forty-fives-release}.js scripts/{build,forty-fives-local-publish,qualify-ff11-online-release,qualify-web}.mjs; do node --check "$f"; done
@@ -113,7 +113,7 @@ jobs:
       - name: Seal publication evidence
         if: always()
         run: |
-          d="$FF_A_EVIDENCE"; mkdir -p "$d"
+          d="${FF_A_EVIDENCE:-$RUNNER_TEMP/ff11-publication}"; mkdir -p "$d"
           git rev-parse HEAD > "$d/SOURCE"
           git ls-tree HEAD bong-goggles/web packages/forty-fives > "$d/source-tree.txt"
           (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
@@ -124,7 +124,7 @@ jobs:
           path: ${{ runner.temp }}/ff11-publication/
           retention-days: 7
   archive:
-    needs: [backend-gate, publication]
+    needs: [backend_gate, publication]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -150,7 +150,7 @@ jobs:
           for x in evidence corrective postgres; do (cd "qualification/ff10/$x"; sha256sum -c ARCHIVE.sha256); done
           d=qualification/ff11/candidate
           for x in backend publication; do test "$(cat "$d/$x/SOURCE")" = "$FF11_SOURCE"; (cd "$d/$x"; sha256sum -c SHA256SUMS); done
-          printf '{"source":"%s","run":"%s","backendGate":"%s","publication":"%s","databaseReadiness":"blocked_http_402_quota_exceeded","publicMultiplayerActivated":false,"productionDeployed":false}\n' "$FF11_SOURCE" "$GITHUB_RUN_ID" "${{ needs.backend-gate.result }}" "${{ needs.publication.result }}" > "$d/STATUS.json"
+          printf '{"source":"%s","run":"%s","backendGate":"%s","publication":"%s","databaseReadiness":"blocked_http_402_quota_exceeded","publicMultiplayerActivated":false,"productionDeployed":false}\n' "$FF11_SOURCE" "$GITHUB_RUN_ID" "${{ needs.backend_gate.result }}" "${{ needs.publication.result }}" > "$d/STATUS.json"
           (cd "$d"; find . -type f ! -name ARCHIVE.sha256 -print0 | sort -z | xargs -0 sha256sum > ARCHIVE.sha256; sha256sum -c ARCHIVE.sha256)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

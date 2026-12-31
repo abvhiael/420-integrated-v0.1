@@ -1,0 +1,189 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+
+	mail420 "github.com/420integrated/420-integrated/mail"
+	reefer "github.com/420integrated/420-integrated/reefer-review"
+	searchresult "github.com/420integrated/420-integrated/search/result"
+	storage420 "github.com/420integrated/420-integrated/sdk/storage420"
+)
+
+// These private, explicitly configured provider bindings implement the existing
+// ReeferReview consumer interfaces. Upstream gateway adoption and authority
+// qualification belong to RR-R03 and RR-R05 through RR-R09.
+type provider struct {
+	spec    providerSpec
+	token   string
+	client  *http.Client
+	chainID uint64
+	network string
+}
+
+type providerHealth struct {
+	ServiceID string                     `json:"service_id"`
+	ChainID   uint64                     `json:"chain_id"`
+	Network   string                     `json:"network"`
+	Ready     bool                       `json:"ready"`
+	Storage   reefer.BlobSecurityProfile `json:"storage_security"`
+}
+
+func newProvider(spec providerSpec, c integratedConfig, client *http.Client) *provider {
+	return &provider{spec: spec, token: os.Getenv(spec.config.TokenEnv), client: client, chainID: c.ChainID, network: c.Network}
+}
+
+func providerHTTPClient() *http.Client {
+	return &http.Client{
+		Timeout: 5 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+}
+
+func (p *provider) call(ctx context.Context, method, operation string, in, out any) error {
+	path := p.spec.config.Paths[operation]
+	if path == "" {
+		return errors.New("provider operation not configured")
+	}
+	var body io.Reader
+	if in != nil {
+		raw, err := json.Marshal(in)
+		if err != nil {
+			return err
+		}
+		body = bytes.NewReader(raw)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, strings.TrimRight(p.spec.config.URL, "/")+path, body)
+	if err != nil {
+		return errors.New("invalid provider request")
+	}
+	req.Header.Set("Authorization", "Bearer "+p.token)
+	req.Header.Set("Accept", "application/json")
+	if in != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	resp, err := p.client.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s unavailable", p.spec.name, operation)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s rejected: HTTP %d", p.spec.name, operation, resp.StatusCode)
+	}
+	if out == nil {
+		return nil
+	}
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, (8<<20)+1))
+	if err != nil || len(raw) > 8<<20 || json.Unmarshal(raw, out) != nil {
+		return fmt.Errorf("%s %s invalid response", p.spec.name, operation)
+	}
+	return nil
+}
+
+func (p *provider) health(ctx context.Context) (providerHealth, error) {
+	var h providerHealth
+	if err := p.call(ctx, http.MethodGet, "health", nil, &h); err != nil {
+		return h, err
+	}
+	if !h.Ready || h.ServiceID != p.spec.service || h.ChainID != p.chainID || h.Network != p.network {
+		return h, fmt.Errorf("%s identity or readiness mismatch", p.spec.name)
+	}
+	return h, nil
+}
+
+func (p *provider) Verify(ctx context.Context, token string) (reefer.SessionClaims, error) {
+	var claims reefer.SessionClaims
+	err := p.call(ctx, http.MethodPost, "verify", struct {
+		Token    string `json:"token"`
+		Audience string `json:"audience"`
+	}{token, reefer.ServiceID}, &claims)
+	return claims, err
+}
+
+func (p *provider) Assert(context.Context, string, string) (string, error) {
+	return "", reefer.ErrRightsProvenance
+}
+
+func (p *provider) AssertProvenance(ctx context.Context, req reefer.RightsAssertionRequest) (reefer.RightsProvenance, error) {
+	var out reefer.RightsProvenance
+	err := p.call(ctx, http.MethodPost, "assert", req, &out)
+	return out, err
+}
+
+type privateStorage struct {
+	provider *provider
+	profile  reefer.BlobSecurityProfile
+}
+
+func (s privateStorage) SecurityProfile() reefer.BlobSecurityProfile { return s.profile }
+
+func (s privateStorage) PutPrivate(ctx context.Context, owner, digest string, body []byte) (storage420.ObjectRef, error) {
+	var out storage420.ObjectRef
+	err := s.provider.call(ctx, http.MethodPost, "put", struct {
+		Owner  string `json:"owner"`
+		Digest string `json:"digest"`
+		Body   []byte `json:"body"`
+	}{owner, digest, body}, &out)
+	return out, err
+}
+
+func (s privateStorage) GetPrivate(ctx context.Context, owner string, ref storage420.ObjectRef) ([]byte, error) {
+	var out struct {
+		Body []byte `json:"body"`
+	}
+	err := s.provider.call(ctx, http.MethodPost, "get", struct {
+		Owner  string               `json:"owner"`
+		Object storage420.ObjectRef `json:"object"`
+	}{owner, ref}, &out)
+	return out.Body, err
+}
+
+func (p *provider) UpsertSearchResult(ctx context.Context, result searchresult.Result) error {
+	return p.call(ctx, http.MethodPost, "upsert", result, nil)
+}
+
+func (p *provider) DeleteSearchResult(ctx context.Context, id string) error {
+	return p.call(ctx, http.MethodPost, "delete", struct {
+		ID string `json:"id"`
+	}{id}, nil)
+}
+
+func (p *provider) ListSearchResults(ctx context.Context) ([]searchresult.Result, error) {
+	var out []searchresult.Result
+	err := p.call(ctx, http.MethodGet, "list", nil, &out)
+	return out, err
+}
+
+func (p *provider) PublishReeferReview(ctx context.Context, req reefer.NotificationPublishRequest) (reefer.NotificationPublishReceipt, error) {
+	var out reefer.NotificationPublishReceipt
+	err := p.call(ctx, http.MethodPost, "publish", req, &out)
+	return out, err
+}
+
+func (p *provider) Recipients(ctx context.Context, pub reefer.Publication) ([]string, error) {
+	var out []string
+	err := p.call(ctx, http.MethodPost, "recipients", struct {
+		PublicationID string `json:"publication_id"`
+		Revision      int    `json:"revision"`
+	}{pub.ID, pub.Revision}, &out)
+	return out, err
+}
+
+func (p *provider) Send(ctx context.Context, req mail420.SendRequest) (mail420.Message, error) {
+	var out mail420.Message
+	err := p.call(ctx, http.MethodPost, "send", req, &out)
+	if err == nil && (out.ID == "" || out.Sender != req.Sender || out.Recipient != req.Recipient || out.Source != mail420.ServiceID) {
+		err = errors.New("invalid Mail receipt")
+	}
+	return out, err
+}

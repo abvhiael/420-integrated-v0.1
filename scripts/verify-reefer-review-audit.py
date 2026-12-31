@@ -33,7 +33,10 @@ source=(ROOT/"reefer-review/service.go").read_text()
 for needle in ["Rights.Assert","VisibilityPublic","StatusPublished","BindIdempotency"]:
     req(needle in source,f"service missing {needle}")
 cmd=(ROOT/"cmd/reefer-review/main.go").read_text()
-req('mode != "development"' in cmd,"production executable must fail closed")
+runtime_config=(ROOT/"cmd/reefer-review/runtime_config.go").read_text()
+runtime=(ROOT/"cmd/reefer-review/runtime.go").read_text()
+req('mode != "development"' in runtime_config and 'unsupported deployment mode' in runtime_config,"production executable must fail closed")
+req('NewDurablePublishingService' in runtime and 'NewEcosystemIntegrationBundle' in runtime and 'NewIdentityBoundHTTP' in runtime,"integrated runtime must compose canonical consumer boundaries")
 req(not (ROOT/"contracts/src/reefer-review").exists(),"unexpected dedicated Reefer Review contract authority")
 if errors:
     for e in errors: print("ERROR:",e)

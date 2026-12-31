@@ -1,7 +1,8 @@
 {
-  "scope": "live browser only; block observed Cloudflare-injected analytics script, preserve strict other network assertions; no redeployment or asset rerun",
+  "scope": "live catalogue delivery reconciliation and browser only; preserve previous diagnostics, retain exact package, no rebuild or redeploy",
   "merge": "70d38feea3e21128069843a83824b60566acc9bf",
   "publicationRun": 52873910772,
-  "publicationArtifact": 18292086722,
+  "previousBrowserRun": 52874391319,
+  "previousBrowserArtifact": 18291712939,
   "deployment": "01c9d3b7-aaf6-4251-99cb-ca3224e969f0"
 }

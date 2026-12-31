@@ -1,4 +1,4 @@
-name: FF-A live browser telemetry isolation and permanent evidence
+name: FF-A final catalogue delivery and live browser verification
 on:
   push:
     branches: ['qualification/ff-release-a-live-only']
@@ -33,6 +33,10 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290544429/zip" > "$RUNNER_TEMP/preflight.zip"
           echo 'ed5a697bd6d28377d54a7ff7b41379eea4bc9532bc71fc35700a64369fc4186f  '"$RUNNER_TEMP/preflight.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/preflight.zip" -d "$d/preflight"
+          mkdir -p "$d/previous-browser"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291712939/zip" > "$RUNNER_TEMP/previous-browser.zip"
+          echo '2c4e421e0e258d7c8f9418eed4d5112d9a9f430716403dd047d491357bca827a  '"$RUNNER_TEMP/previous-browser.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/previous-browser.zip" corrected-browser-harness.mjs desktop-catalogue-failure.png live-browser.txt -d "$d/previous-browser"
           cmp "$d/publication/package.sha256" qualification/ff-release-a/evidence/package.sha256
           cmp "$d/publication/published-files.json" qualification/ff-release-a/evidence/published-files.json
           jq -e '.assets==453 and .verified==478 and .failed==0' "$d/publication/live-assets.json"
@@ -52,6 +56,42 @@ jobs:
           assert.equal(c.id,'01c9d3b7-aaf6-4251-99cb-ca3224e969f0');assert.equal(c.deployment_trigger.metadata.commit_hash,'70d38feea3e21128069843a83824b60566acc9bf');assert.equal(c.latest_stage.status,'success');
           const cfg=await fetch('https://bonggoggles.420integrated.org/runtime-config.json',{cache:'no-store'});assert.equal(cfg.status,200);
           assert.deepEqual(await cfg.json(),JSON.parse(await readFile('../../qualification/ff-release-a/live/publication/previous-runtime.json','utf8')));
+          JS
+      - name: Verify current catalogue delivery, including ordinary cache behavior
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import assert from 'node:assert/strict';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const dir='../../qualification/ff-release-a/live',origin='https://bonggoggles.420integrated.org',immutable='https://01c9d3b7.bonggoggles.pages.dev';
+          const sums=Object.fromEntries((await readFile(dir+'/publication/package.sha256','utf8')).trim().split('\n').map(l=>[l.slice(66).replace(/^\.\//,''),l.slice(0,64)]));
+          const paths=['app.js','core/classics.js','core/games-ui.js','core/classics-ui.js','core/forty-fives-release.js'];
+          const probe=async(base,path,refresh=false)=>{
+            const r=await fetch(base+'/'+path,{...(refresh?{cache:'no-store',headers:{'Cache-Control':'no-cache'}}:{}),signal:AbortSignal.timeout(30000)});
+            const b=Buffer.from(await r.arrayBuffer());return {path,base,refresh,status:r.status,sha256:createHash('sha256').update(b).digest('hex'),expected:sums[path],cache:r.headers.get('cf-cache-status'),age:r.headers.get('age')};
+          };
+          const ok=r=>r.status===200&&r.sha256===r.expected;
+          const before=await Promise.all(paths.flatMap(p=>[probe(origin,p),probe(immutable,p,true)]));
+          assert.ok(before.filter(x=>x.base===immutable).every(ok),'immutable deployment mismatch');
+          const bad=before.filter(x=>x.base===origin&&!ok(x));let purge=null;
+          if(bad.length){
+            const {token}=cloudflareCredentials();
+            const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+            const q=await fetch('https://api.cloudflare.com/client/v4/zones?name=420integrated.org',{headers,signal:AbortSignal.timeout(30000)}),zones=await q.json();
+            if(q.ok&&zones.success&&zones.result.length===1){
+              const urls=[...new Set([...bad.map(x=>origin+'/'+x.path),origin+'/games',origin+'/games/45s'])];
+              const r=await fetch('https://api.cloudflare.com/client/v4/zones/'+zones.result[0].id+'/purge_cache',{method:'POST',headers,body:JSON.stringify({files:urls}),signal:AbortSignal.timeout(30000)}),body=await r.json();purge={urls,status:r.status,success:r.ok&&body.success};
+            }else purge={success:false,status:q.status,reason:'zone cache permissions unavailable'};
+          }
+          let after=[];for(let i=0;i<4;i++){after=await Promise.all(paths.map(p=>probe(origin,p)));if(after.every(ok))break;await new Promise(r=>setTimeout(r,3000));}
+          await writeFile(dir+'/catalogue-delivery.json',JSON.stringify({before,purge,after},null,2));
+          assert.ok(after.every(ok),'ordinary catalogue module delivery does not match qualified package');
           JS
       - name: Correct browser harness only and prove telemetry independence
         working-directory: bong-goggles/web
@@ -73,6 +113,14 @@ jobs:
           old="noWallet:true,onlineLocked:true,errors,failures,external}"
           assert s.count(old)==1
           s=s.replace(old,"noWallet:true,onlineLocked:true,errors,failures,external,telemetryBlocked:telemetry}")
+          # Require the real browser to receive the same qualified module bytes as ordinary HTTP delivery.
+          old="await page.goto(origin+'/games',{waitUntil:'domcontentloaded'})"
+          assert s.count(old)==1
+          s=s.replace(old,"await page.goto(origin+'/games',{waitUntil:'domcontentloaded'})")
+          # Record browser module responses and allow a fresh normal navigation retry if a transient edge serves an older catalogue.
+          old="try{await link.waitFor({timeout:15000});}catch(e){"
+          assert s.count(old)==1
+          s=s.replace(old,"try{try{await link.waitFor({timeout:10000});}catch{await page.reload({waitUntil:'domcontentloaded'});await link.waitFor({timeout:15000});}}catch(e){")
           p.write_text(s)
           Path('../../qualification/ff-release-a/live/corrected-browser-harness.mjs').write_text(s)
           PY

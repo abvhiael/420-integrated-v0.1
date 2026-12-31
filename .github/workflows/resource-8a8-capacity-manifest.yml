@@ -16,6 +16,7 @@ on:
       - '.github/workflows/**'
       - '!.github/workflows/doobtube-baseline.yml'
       - '!.github/workflows/doobtube-integration.yml'
+      - '!.github/workflows/reefer-review-rr9.yml'
       - '!scripts/verify-doobtube-*.py'
       - '!scripts/doobtube/**'
       - '!.github/workflows/bnb-runtime.yml'
@@ -251,6 +252,24 @@ jobs:
                               old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
                               hsm_r02=hsm_r02 and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
                   isolated=isolated or hsm_r02
+                  # RR-R02 runner isolation begin
+                  # Only the documented app, exact migration-test and link corrections,
+                  # and one browser-runner pin may accompany these scheduler-only edits.
+                  rr9=".github/workflows/reefer-review-rr9.yml"
+                  rr_docs={"docs/DOOBTUBE-OPERATOR-GUIDE.md","docs/games/a-buds-life/graphics-roadmap.md","docs/games/classics/FF-ROADMAP.md"}
+                  rr_allowed=lambda p:p.startswith(("cmd/reefer-review/","reefer-review/","docs/reefer-review/")) or p in rr_docs or p in resource or p in {rr9,"mail/telegram_sync_test.go"}
+                  rr=bool(hsm_changed) and rr9 in hsm_changed and all(map(rr_allowed,hsm_changed))
+                  if rr:
+                      old,new=git("show",ancestor+":"+rr9),git("show",head+":"+rr9)
+                      rr=old.count("    runs-on: ubuntu-latest\n")==1 and old.replace("    runs-on: ubuntu-latest\n","    runs-on: ubuntu-24.04\n",1)==new
+                      for p in resource:
+                          if p in hsm_changed:
+                              old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
+                              normalized=re.sub(r"(?ms)^ {18}# RR-R02 runner isolation begin\n.*?^ {18}# RR-R02 runner isolation end\n","",new,count=1)
+                              normalized=normalized.replace("      - '!.github/workflows/reefer-review-rr9.yml'\n","",1)
+                              rr=rr and normalized==old
+                  isolated=isolated or rr
+                  # RR-R02 runner isolation end
               except (ValueError,subprocess.CalledProcessError):
                   isolated=False
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:

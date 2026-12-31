@@ -79420,56 +79420,1032 @@
       "stageId": "germination",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "70c3dc031d50f39d6b6ca3dcdd04f5759916e45c",
+      "sha256": "11b96d2c92594cb0846ff5f8f37719676b793b1468039fbaf5c4644536c0cad4",
+      "width": 364,
+      "height": 473,
+      "byteLength": 254309,
+      "alphaBounds": [
+        16,
+        16,
+        348,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            193,
+            447
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              201,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              248,
+              91
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              185,
+              170
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              198,
+              289
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              105,
+              64
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              314,
+              60
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              135,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              251,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              193,
+              447
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.002544524370748726,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            201,
+            82
+          ],
+          [
+            248,
+            91
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            185,
+            170
+          ],
+          [
+            198,
+            289
+          ]
+        ],
+        "faceRatio": 1.4011847762849041,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "20d21daa6dd1ad07897e5c6ab538fcd8567a483b",
+      "sha256": "888af30bce2dd461f2fdf4f6a3f3a6dde44ad4f3e3b2ffa1f9e37addf764fdad",
+      "width": 339,
+      "height": 468,
+      "byteLength": 215461,
+      "alphaBounds": [
+        16,
+        16,
+        323,
+        452
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            209,
+            442
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              230,
+              129
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              279,
+              173
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              190,
+              173
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              187,
+              294
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              175,
+              273
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              239,
+              273
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              166,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              252,
+              442
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              209,
+              442
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001848969064208517,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            230,
+            129
+          ],
+          [
+            279,
+            173
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            190,
+            173
+          ],
+          [
+            187,
+            294
+          ]
+        ],
+        "faceRatio": 1.0181656479196513,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "2b8830cf4f060ac39d59eb8282b9d4dc31d1f76c",
+      "sha256": "2c7e0c10fb5df4560ad0ec9bf51d944956f4413dddf8cfb1c2fb3466fb3849b6",
+      "width": 460,
+      "height": 463,
+      "byteLength": 348592,
+      "alphaBounds": [
+        16,
+        16,
+        444,
+        447
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            272,
+            403
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              272,
+              141
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              323,
+              184
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              221,
+              201
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              298,
+              326
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              255,
+              253
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              383,
+              257
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              323,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              405,
+              420
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              272,
+              403
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              272,
+              403
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001825342435839191,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            272,
+            141
+          ],
+          [
+            323,
+            184
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            221,
+            201
+          ],
+          [
+            298,
+            326
+          ]
+        ],
+        "faceRatio": 1.0051552510193067,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "3f4fcbea9060d2dd81aa8878ce490f8aa62a00ac",
+      "sha256": "07aa9b42f5f26c25fb85f9119d5cf6511dec4060fab52c722ede2acca27a5d73",
+      "width": 503,
+      "height": 480,
+      "byteLength": 445241,
+      "alphaBounds": [
+        16,
+        16,
+        487,
+        464
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            354,
+            351
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              260,
+              101
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              317,
+              105
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              251,
+              199
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              354,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              293,
+              289
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              364,
+              168
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              378,
+              383
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              458,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              354,
+              351
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              354,
+              351
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.002130996631142427,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            260,
+            101
+          ],
+          [
+            317,
+            105
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            251,
+            199
+          ],
+          [
+            354,
+            298
+          ]
+        ],
+        "faceRatio": 1.1734688306375227,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "34068f087368247566fa7a10c2849eb7e71935cb",
+      "sha256": "884978256e2a82138129c18f52f354a307910604141ad68e644b6c4b626c8f1d",
+      "width": 356,
+      "height": 479,
+      "byteLength": 254706,
+      "alphaBounds": [
+        16,
+        16,
+        340,
+        463
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            205,
+            453
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              197,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              255,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              178,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              194,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              81,
+              270
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              310,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              161,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              249,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              205,
+              453
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0020745778793841386,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            197,
+            83
+          ],
+          [
+            255,
+            92
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            178,
+            190
+          ],
+          [
+            194,
+            306
+          ]
+        ],
+        "faceRatio": 1.1424009041639205,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "3d4e6c216ddf2bae41d129bba0ddb3c08630f44c",
+      "sha256": "e0b0b02a8bbb0c2d8fd963a390dc3cff6685740920df1c29e28aedf0e13b4bee",
+      "width": 305,
+      "height": 481,
+      "byteLength": 226098,
+      "alphaBounds": [
+        16,
+        16,
+        289,
+        465
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            188,
+            455
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              179,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              236,
+              88
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              157,
+              191
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              168,
+              307
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              220,
+              173
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              147,
+              236
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              144,
+              455
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              231,
+              455
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              188,
+              455
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.002128065634159618,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            179,
+            83
+          ],
+          [
+            236,
+            88
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            157,
+            191
+          ],
+          [
+            168,
+            307
+          ]
+        ],
+        "faceRatio": 1.171854828272735,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "germination",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/germination"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/germination",
+      "gitBlob": "12c7c2711b1983bdf67d4a8c94bb07d0b6f8d26d",
+      "sha256": "1b0fc63e689ff1bba84654b97cf110ff00d104f9c7707449d171fd7a4790114e",
+      "width": 456,
+      "height": 477,
+      "byteLength": 380420,
+      "alphaBounds": [
+        16,
+        16,
+        440,
+        461
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            261,
+            429
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              215,
+              114
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              291,
+              118
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              198,
+              229
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              257,
+              371
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              321,
+              336
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              354,
+              327
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              261,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              380,
+              438
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              261,
+              429
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              261,
+              429
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0015999635153134389,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            240,
+            198
+          ],
+          [
+            304,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            114
+          ],
+          [
+            291,
+            118
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            198,
+            229
+          ],
+          [
+            257,
+            371
+          ]
+        ],
+        "faceRatio": 0.8810465900976249,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
@@ -79487,56 +80463,1032 @@
       "stageId": "taking-root",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "98123fa21b9fcc94a3d4654594b987950c86bf6a",
+      "sha256": "8bae2b8b7cc1e167fdb377a4d33da8dc00d3c32c6772641455cb2db8a2f01b5f",
+      "width": 388,
+      "height": 473,
+      "byteLength": 288172,
+      "alphaBounds": [
+        16,
+        16,
+        372,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            206,
+            447
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              215,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              264,
+              91
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              197,
+              170
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              211,
+              289
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              112,
+              64
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              336,
+              60
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              144,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              268,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              206,
+              447
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0027244695680982266,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            82
+          ],
+          [
+            264,
+            91
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            197,
+            170
+          ],
+          [
+            211,
+            289
+          ]
+        ],
+        "faceRatio": 1.5111724666671547,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "0e39a84fb6ce907da62f7d57a9f8758c4b59fd61",
+      "sha256": "097542162b7c38a3696a32c326d3eebae67d00cab2b6ac37a8dd3ca679f85bcb",
+      "width": 376,
+      "height": 471,
+      "byteLength": 247774,
+      "alphaBounds": [
+        16,
+        16,
+        360,
+        455
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            232,
+            445
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              256,
+              130
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              311,
+              174
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              212,
+              174
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              208,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              194,
+              274
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              266,
+              274
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              184,
+              445
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              280,
+              445
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              232,
+              445
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001927073309404257,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            256,
+            130
+          ],
+          [
+            311,
+            174
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            212,
+            174
+          ],
+          [
+            208,
+            296
+          ]
+        ],
+        "faceRatio": 1.068883338070699,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "f722a0ee4a930c052706076249eb2a9067504def",
+      "sha256": "70c680b969111f45c0d5741178863a63f39bb9344079d43ae22418d8a1b5b672",
+      "width": 500,
+      "height": 461,
+      "byteLength": 375866,
+      "alphaBounds": [
+        16,
+        16,
+        484,
+        445
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            296,
+            401
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              296,
+              140
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              352,
+              183
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              240,
+              200
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              324,
+              324
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              278,
+              251
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              418,
+              256
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              352,
+              435
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              441,
+              418
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              296,
+              401
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              296,
+              401
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001922428819881304,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            296,
+            140
+          ],
+          [
+            352,
+            183
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            240,
+            200
+          ],
+          [
+            324,
+            324
+          ]
+        ],
+        "faceRatio": 1.0663071945266513,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "e43fa9aa03fe9f516d16d38858e48689bb34b556",
+      "sha256": "c9ab0a2d50de5a513d51477b90465220aec07583f8963a1e2f73a909c18dc6b8",
+      "width": 491,
+      "height": 480,
+      "byteLength": 419574,
+      "alphaBounds": [
+        16,
+        16,
+        475,
+        464
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            346,
+            351
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              254,
+              101
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              309,
+              105
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              245,
+              199
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              346,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              286,
+              289
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              168
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              369,
+              383
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              447,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              346,
+              351
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              346,
+              351
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0024613571733571537,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            254,
+            101
+          ],
+          [
+            309,
+            105
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            245,
+            199
+          ],
+          [
+            346,
+            298
+          ]
+        ],
+        "faceRatio": 1.3652327904720878,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "e9c113f8692701bbece4080e391e139214a966f3",
+      "sha256": "3dbb4288ca200b17676b55781f2a6683e6ab6dbd769f4dcaf149b423df443ac6",
+      "width": 384,
+      "height": 472,
+      "byteLength": 278054,
+      "alphaBounds": [
+        16,
+        16,
+        368,
+        456
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            222,
+            446
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              213,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              276,
+              91
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              192,
+              187
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              209,
+              301
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              86,
+              266
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              335,
+              271
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              174,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              269,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              222,
+              446
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.00213282556740985,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            213,
+            82
+          ],
+          [
+            276,
+            91
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            192,
+            187
+          ],
+          [
+            209,
+            301
+          ]
+        ],
+        "faceRatio": 1.1830072581516589,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "88ded4de9f7e7deb000cb93db4a3453244e9a386",
+      "sha256": "325ac22addc75d4a12e53e0a8a1271dd51d404d72fbf11dca0695b7ec19e7d7d",
+      "width": 325,
+      "height": 475,
+      "byteLength": 246865,
+      "alphaBounds": [
+        16,
+        16,
+        309,
+        459
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            200,
+            449
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              191,
+              82
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              253,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              168,
+              188
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              180,
+              303
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              235,
+              171
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              156,
+              233
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              153,
+              449
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              247,
+              449
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              449
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0021821443950924653,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            191,
+            82
+          ],
+          [
+            253,
+            87
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            168,
+            188
+          ],
+          [
+            180,
+            303
+          ]
+        ],
+        "faceRatio": 1.2103627681397162,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "taking-root",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/taking-root"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/taking-root",
+      "gitBlob": "fea0c32ca7b6cef642a999f67a8f01272e25ef5b",
+      "sha256": "e6cc54489a765128eac87e35ea09a36a61bb72df9060183ef6ca30d5e8496faa",
+      "width": 457,
+      "height": 470,
+      "byteLength": 374028,
+      "alphaBounds": [
+        16,
+        16,
+        441,
+        454
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            262,
+            422
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              215,
+              112
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              292,
+              117
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              198,
+              226
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              258,
+              366
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              321,
+              331
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              322
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              262,
+              444
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              381,
+              431
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              262,
+              422
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              262,
+              422
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017590510145502134,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            232,
+            195
+          ],
+          [
+            304,
+            217
+          ]
+        ],
+        "poseFace": [
+          [
+            215,
+            112
+          ],
+          [
+            292,
+            117
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            198,
+            226
+          ],
+          [
+            258,
+            366
+          ]
+        ],
+        "faceRatio": 0.9756869710630471,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
@@ -79554,56 +81506,1032 @@
       "stageId": "vegetative-growth",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "66cb3de2ddf4d1eda5b6fe8b97fe18d523e54431",
+      "sha256": "7574bcb0d33e627514778c88a97407fdc94dcb48266ab1ee4e3dfb6ffa0bba33",
+      "width": 376,
+      "height": 488,
+      "byteLength": 337514,
+      "alphaBounds": [
+        16,
+        16,
+        360,
+        472
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            200,
+            462
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              208,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              256,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              191,
+              175
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              205,
+              298
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              109,
+              66
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              325,
+              62
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              139,
+              462
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              260,
+              462
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              462
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.002650048416579668,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            208,
+            84
+          ],
+          [
+            256,
+            93
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            191,
+            175
+          ],
+          [
+            205,
+            298
+          ]
+        ],
+        "faceRatio": 1.4698935342726138,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "c25a9b59c33ab52e2776bf346d50ca757380b15d",
+      "sha256": "7747e6b9a46c784881b7c2d0dcafa998e0d7d38289b2385ba6d5a3266b622c58",
+      "width": 386,
+      "height": 480,
+      "byteLength": 287460,
+      "alphaBounds": [
+        16,
+        16,
+        370,
+        464
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            238,
+            454
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              263,
+              132
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              320,
+              177
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              217,
+              177
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              214,
+              302
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              200,
+              280
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              274,
+              280
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              189,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              288,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              238,
+              454
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017820830420560848,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            263,
+            132
+          ],
+          [
+            320,
+            177
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            217,
+            177
+          ],
+          [
+            214,
+            302
+          ]
+        ],
+        "faceRatio": 0.988462069095318,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "cc20c0fb0e7c6d316b0b5363bc282d6612550001",
+      "sha256": "59b410e98cea60540435ebf62c0276f51cbe65e253ad03268769171c7996634a",
+      "width": 530,
+      "height": 473,
+      "byteLength": 416935,
+      "alphaBounds": [
+        16,
+        16,
+        514,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            314,
+            412
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              314,
+              144
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              374,
+              188
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              255,
+              205
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              344,
+              333
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              294,
+              258
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              443,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              374,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              468,
+              430
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              314,
+              412
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              314,
+              412
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017394019778338864,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            314,
+            144
+          ],
+          [
+            374,
+            188
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            255,
+            205
+          ],
+          [
+            344,
+            333
+          ]
+        ],
+        "faceRatio": 0.9647883052713891,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "8f47fcd73ef9797c8243feefb868b96d477dd676",
+      "sha256": "e746ebc0a72a8b8b4df31391244930a13eddaaea5e3007aa33fcca93cfbdfa6d",
+      "width": 516,
+      "height": 482,
+      "byteLength": 473797,
+      "alphaBounds": [
+        16,
+        16,
+        500,
+        466
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            364,
+            353
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              267,
+              101
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              325,
+              106
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              258,
+              200
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              364,
+              299
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              301,
+              290
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              373,
+              169
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              388,
+              384
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              470,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              364,
+              353
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              364,
+              353
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0022231164684979893,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            267,
+            101
+          ],
+          [
+            325,
+            106
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            258,
+            200
+          ],
+          [
+            364,
+            299
+          ]
+        ],
+        "faceRatio": 1.2330886117159074,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "ac00d8be96b21ea3b5c3acfdda6be7617e01bbec",
+      "sha256": "f51824532ef14b413383f15299d97639c08164e02ff26b30988f4c77cd61e63c",
+      "width": 405,
+      "height": 480,
+      "byteLength": 318739,
+      "alphaBounds": [
+        16,
+        16,
+        389,
+        464
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            234,
+            454
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              224,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              291,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              202,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              221,
+              307
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              90,
+              271
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              355,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              183,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              284,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              234,
+              454
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0019144318029349775,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            224,
+            83
+          ],
+          [
+            291,
+            92
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            202,
+            190
+          ],
+          [
+            221,
+            307
+          ]
+        ],
+        "faceRatio": 1.0618715157559044,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "862062d75b1c9a7631650e49f6fd90069f59b581",
+      "sha256": "eccde9d7e03d988db7e597342a1063e138beaf3ec72ddb3e19685d9577f2ddea",
+      "width": 343,
+      "height": 477,
+      "byteLength": 288200,
+      "alphaBounds": [
+        16,
+        16,
+        327,
+        461
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            212,
+            451
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              202,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              267,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              177,
+              189
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              190,
+              305
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              248,
+              171
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              165,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              162,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              261,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              212,
+              451
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001987301974603077,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            202,
+            83
+          ],
+          [
+            267,
+            87
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            177,
+            189
+          ],
+          [
+            190,
+            305
+          ]
+        ],
+        "faceRatio": 1.102290171319383,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "vegetative-growth",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/vegetative-growth"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/vegetative-growth",
+      "gitBlob": "3ab60a97e99a48cb7e4013e41d6b43dfeb6c64c3",
+      "sha256": "26b1dddf02c051b0b2172f38b43fcc7643c48e61e59542b005e058d5101e769b",
+      "width": 494,
+      "height": 476,
+      "byteLength": 414784,
+      "alphaBounds": [
+        16,
+        16,
+        478,
+        460
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            283,
+            428
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              233,
+              113
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              316,
+              118
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              214,
+              229
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              279,
+              370
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              348,
+              335
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              385,
+              326
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              283,
+              450
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              412,
+              437
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              283,
+              428
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              283,
+              428
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0015564433300489177,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            233,
+            195
+          ],
+          [
+            301,
+            218
+          ]
+        ],
+        "poseFace": [
+          [
+            233,
+            113
+          ],
+          [
+            316,
+            118
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            214,
+            229
+          ],
+          [
+            279,
+            370
+          ]
+        ],
+        "faceRatio": 0.8633072411006881,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
@@ -79621,56 +82549,1032 @@
       "stageId": "flowering",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "52a2348e7693ceeae5d4c9b696dfa82c1ef28127",
+      "sha256": "b4620c4c44d66fb609b03dce8f33566c07ce86ffd3cb57db50cb424ffef316fb",
+      "width": 378,
+      "height": 486,
+      "byteLength": 340641,
+      "alphaBounds": [
+        16,
+        16,
+        362,
+        470
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            200,
+            460
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              209,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              258,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              192,
+              175
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              206,
+              297
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              109,
+              66
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              326,
+              61
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              140,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              261,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              200,
+              460
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0025078998621705295,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            209,
+            84
+          ],
+          [
+            258,
+            93
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            192,
+            175
+          ],
+          [
+            206,
+            297
+          ]
+        ],
+        "faceRatio": 1.3977361689768482,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "20f922fec2614adfc33f76fbabbeef6573a3fc6c",
+      "sha256": "fc026ca815e653aa0331befb9037e47234373acf83c35009e8b0229f8dc0ee6f",
+      "width": 381,
+      "height": 477,
+      "byteLength": 284845,
+      "alphaBounds": [
+        16,
+        16,
+        365,
+        461
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            236,
+            451
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              260,
+              131
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              315,
+              176
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              214,
+              176
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              211,
+              300
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              197,
+              278
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              270,
+              278
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              187,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              284,
+              451
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              451
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001758188321937183,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            260,
+            131
+          ],
+          [
+            315,
+            176
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            214,
+            176
+          ],
+          [
+            211,
+            300
+          ]
+        ],
+        "faceRatio": 0.9798969434598622,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "a2050b5436c8c11d8ce8ff9ab0c74965c1d53256",
+      "sha256": "2c8183c11ce788b27a3242d4ae2382a5a8682b33908140783fd86792a0e2a50a",
+      "width": 529,
+      "height": 473,
+      "byteLength": 413113,
+      "alphaBounds": [
+        16,
+        16,
+        513,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            314,
+            412
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              314,
+              144
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              373,
+              188
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              254,
+              205
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              343,
+              333
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              294,
+              258
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              443,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              373,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              467,
+              430
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              314,
+              412
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              314,
+              412
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0016975855208664968,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            314,
+            144
+          ],
+          [
+            373,
+            188
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            254,
+            205
+          ],
+          [
+            343,
+            333
+          ]
+        ],
+        "faceRatio": 0.9461209828341874,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "95ce1a44bd0740c0cff56eacae2c5bd94f425985",
+      "sha256": "de2be7e0db57a01596510f9b417c3773c0e4c019507dc3b6b1609383b68bcd64",
+      "width": 495,
+      "height": 483,
+      "byteLength": 457543,
+      "alphaBounds": [
+        16,
+        16,
+        479,
+        467
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            349,
+            354
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              256,
+              102
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              312,
+              106
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              247,
+              200
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              349,
+              300
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              289,
+              290
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              358,
+              169
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              372,
+              385
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              450,
+              457
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              349,
+              354
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              349,
+              354
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0022254506890944884,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            256,
+            102
+          ],
+          [
+            312,
+            106
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            247,
+            200
+          ],
+          [
+            349,
+            300
+          ]
+        ],
+        "faceRatio": 1.240317832199915,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "35426e492d4c8b15b4daf9a802a04f121b579ecd",
+      "sha256": "33a8e6c8fe47eb3e0b1ae86213e5562abaeb3bc90226d7df5559f5c597ce5221",
+      "width": 412,
+      "height": 479,
+      "byteLength": 323985,
+      "alphaBounds": [
+        16,
+        16,
+        396,
+        463
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            238,
+            453
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              228,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              296,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              206,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              224,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              92,
+              270
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              361,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              187,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              289,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              238,
+              453
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0018215087687501355,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            228,
+            83
+          ],
+          [
+            296,
+            92
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            206,
+            190
+          ],
+          [
+            224,
+            306
+          ]
+        ],
+        "faceRatio": 1.015187538623275,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "997d143f08810482e57e277fd7cd25de95a852b4",
+      "sha256": "1290268e396d39df0c576f7bb04d247fca8846bfe5638a2ad486ccc4194ffe93",
+      "width": 350,
+      "height": 478,
+      "byteLength": 290113,
+      "alphaBounds": [
+        16,
+        16,
+        334,
+        462
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            216,
+            452
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              206,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              273,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              181,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              194,
+              305
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              254,
+              172
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              168,
+              234
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              165,
+              452
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              266,
+              452
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              452
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0018615027515591885,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            206,
+            83
+          ],
+          [
+            273,
+            87
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            181,
+            190
+          ],
+          [
+            194,
+            305
+          ]
+        ],
+        "faceRatio": 1.0374775180426568,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "flowering",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/flowering"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/flowering",
+      "gitBlob": "6ee0434b7195a5e396a746c543c0c4f14f3cacef",
+      "sha256": "6d5037d5a3456c71602bf7fda6bccbb493b204811280bb7321beff134456c7b6",
+      "width": 485,
+      "height": 475,
+      "byteLength": 409597,
+      "alphaBounds": [
+        16,
+        16,
+        469,
+        459
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            278,
+            427
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              228,
+              113
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              310,
+              118
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              210,
+              228
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              274,
+              370
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              341,
+              334
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              378,
+              325
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              278,
+              449
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              405,
+              436
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              278,
+              427
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              278,
+              427
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0015208674534285017,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            235,
+            193
+          ],
+          [
+            303,
+            208
+          ]
+        ],
+        "poseFace": [
+          [
+            228,
+            113
+          ],
+          [
+            310,
+            118
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            210,
+            228
+          ],
+          [
+            274,
+            370
+          ]
+        ],
+        "faceRatio": 0.8476301147195419,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
@@ -79688,56 +83592,1032 @@
       "stageId": "ripening",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "3b705520e81dcfc51e9d7be950e5403867b24196",
+      "sha256": "60481b161350546d3f0b81c3390eec0a10be13ef41bdaa23c6b9e3b80cc5e679",
+      "width": 408,
+      "height": 484,
+      "byteLength": 384311,
+      "alphaBounds": [
+        16,
+        16,
+        392,
+        468
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            216,
+            458
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              226,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              278,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              207,
+              174
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              222,
+              296
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              117,
+              66
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              354,
+              61
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              151,
+              458
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              282,
+              458
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              216,
+              458
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0023501493438261105,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            226,
+            84
+          ],
+          [
+            278,
+            93
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            207,
+            174
+          ],
+          [
+            222,
+            296
+          ]
+        ],
+        "faceRatio": 1.309816548065825,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "a92b247b00773fe60ed749811f7fc2b43a446bec",
+      "sha256": "3b339aea95d9a768e5c95d763744047da8b608792fc9cfcd137f47e1371b1ca7",
+      "width": 391,
+      "height": 482,
+      "byteLength": 315133,
+      "alphaBounds": [
+        16,
+        16,
+        375,
+        466
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            242,
+            456
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              267,
+              133
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              324,
+              178
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              220,
+              178
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              216,
+              303
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              202,
+              281
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              277,
+              281
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              191,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              292,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              456
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017078038885520147,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            267,
+            133
+          ],
+          [
+            324,
+            178
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            220,
+            178
+          ],
+          [
+            216,
+            303
+          ]
+        ],
+        "faceRatio": 0.9518160196725369,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "6007fd900b3fc46f3ac8507044fa32e4d3de3847",
+      "sha256": "64887c0671e6031904e228fb540c9aeae7f72290ca10ed61871beceacade7188",
+      "width": 550,
+      "height": 473,
+      "byteLength": 441231,
+      "alphaBounds": [
+        16,
+        16,
+        534,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            326,
+            412
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              326,
+              144
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              388,
+              188
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              264,
+              205
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              357,
+              333
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              306,
+              258
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              461,
+              262
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              388,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              486,
+              430
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              326,
+              412
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              326,
+              412
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0016313387097213073,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            326,
+            144
+          ],
+          [
+            388,
+            188
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            264,
+            205
+          ],
+          [
+            357,
+            333
+          ]
+        ],
+        "faceRatio": 0.9091994273072971,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "24bb2b3158e84f0def529b25a39236496fa66e5e",
+      "sha256": "e8ca0d81f99bb5012b2df75a3dc39973ee5bf32d9b2da2de38b47d29df48f3e2",
+      "width": 522,
+      "height": 485,
+      "byteLength": 477731,
+      "alphaBounds": [
+        16,
+        16,
+        506,
+        469
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            368,
+            355
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              270,
+              102
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              329,
+              106
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              260,
+              201
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              368,
+              301
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              305,
+              292
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              378,
+              170
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              393,
+              387
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              476,
+              459
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              368,
+              355
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              368,
+              355
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0020972984923484893,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            270,
+            102
+          ],
+          [
+            329,
+            106
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            260,
+            201
+          ],
+          [
+            368,
+            301
+          ]
+        ],
+        "faceRatio": 1.168894342280069,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "f9f2fed455554d10d74d64c21a06f927d6201580",
+      "sha256": "44e36c9fb7e694357bab3ca673485861afaadfed5e7b17d3752a31ab1b48f2dc",
+      "width": 419,
+      "height": 479,
+      "byteLength": 350289,
+      "alphaBounds": [
+        16,
+        16,
+        403,
+        463
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            242,
+            453
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              232,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              302,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              209,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              228,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              93,
+              270
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              367,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              190,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              294,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              242,
+              453
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001757315703525272,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            232,
+            83
+          ],
+          [
+            302,
+            92
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            209,
+            190
+          ],
+          [
+            228,
+            306
+          ]
+        ],
+        "faceRatio": 0.9794106041388866,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "a9925fa3a39cacd55e5b904380b4c31dfb9d5d51",
+      "sha256": "3655f0de86add6005f4082d0511975a22e137fd910c02950f860ba71887ff07e",
+      "width": 369,
+      "height": 482,
+      "byteLength": 325796,
+      "alphaBounds": [
+        16,
+        16,
+        353,
+        466
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            228,
+            456
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              218,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              288,
+              88
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              191,
+              191
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              204,
+              308
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              268,
+              173
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              177,
+              236
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              174,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              281,
+              456
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              228,
+              456
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017672782939162927,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            218,
+            83
+          ],
+          [
+            288,
+            88
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            191,
+            191
+          ],
+          [
+            204,
+            308
+          ]
+        ],
+        "faceRatio": 0.9849630877672316,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "ripening",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/ripening"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/ripening",
+      "gitBlob": "3350b4692d81d980e4ac7484edc1917ac1a7bbc9",
+      "sha256": "73372fe0933f573d36ac7b021922ff12a7f3071f3953a4501797174be3b72170",
+      "width": 498,
+      "height": 472,
+      "byteLength": 442486,
+      "alphaBounds": [
+        16,
+        16,
+        482,
+        456
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            286,
+            424
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              235,
+              113
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              318,
+              117
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              216,
+              227
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              281,
+              367
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              351,
+              332
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              388,
+              323
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              286,
+              446
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              416,
+              433
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              286,
+              424
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              286,
+              424
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.001492540825919042,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            231,
+            190
+          ],
+          [
+            298,
+            207
+          ]
+        ],
+        "poseFace": [
+          [
+            235,
+            113
+          ],
+          [
+            318,
+            117
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            216,
+            227
+          ],
+          [
+            281,
+            367
+          ]
+        ],
+        "faceRatio": 0.8318427412233611,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
@@ -79755,56 +84635,1032 @@
       "stageId": "harvest",
       "poseId": "celebrating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-celebrating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "6412e6a7487b1bce4346466e064fd22fcb7197ce",
+      "sha256": "60e62b313108c9f95aa516c56d1e7d0ff897d9e5ae906e334afa0de001faf885",
+      "width": 402,
+      "height": 486,
+      "byteLength": 415860,
+      "alphaBounds": [
+        16,
+        16,
+        386,
+        470
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            214,
+            460
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              223,
+              84
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              274,
+              93
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              204,
+              175
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              219,
+              297
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              116,
+              66
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              348,
+              61
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              149,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              278,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              214,
+              460
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0026049242220440765,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            223,
+            84
+          ],
+          [
+            274,
+            93
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            204,
+            175
+          ],
+          [
+            219,
+            297
+          ]
+        ],
+        "faceRatio": 1.4518110780721865,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "disappointed",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-disappointed.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "919e4adce2b6897b3670479f240427490d7d7636",
+      "sha256": "8395df0c4f4b01e327a039371454dde0eef00ab7347a72a6cc7009358baf6b4c",
+      "width": 418,
+      "height": 486,
+      "byteLength": 355070,
+      "alphaBounds": [
+        16,
+        16,
+        402,
+        470
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            258,
+            460
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              286,
+              134
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              347,
+              179
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              235,
+              179
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              232,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              216,
+              283
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              297,
+              283
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              205,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              312,
+              460
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              258,
+              460
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017796789760531828,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            286,
+            134
+          ],
+          [
+            347,
+            179
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            235,
+            179
+          ],
+          [
+            232,
+            306
+          ]
+        ],
+        "faceRatio": 0.9918744011749827,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "working",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-working.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "d37c1525c07c0d49984bbf420180a0e5677538d6",
+      "sha256": "6d40ddac8c2bd9d8b5567f23539f65af07de2145e448141b9919497c2fed0af9",
+      "width": 555,
+      "height": 487,
+      "byteLength": 479871,
+      "alphaBounds": [
+        16,
+        16,
+        539,
+        471
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            329,
+            425
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              329,
+              148
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              392,
+              193
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              267,
+              211
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              361,
+              343
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              308,
+              266
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              465,
+              270
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              392,
+              461
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              491,
+              443
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              329,
+              425
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              329,
+              425
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0017424732174332173,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            329,
+            148
+          ],
+          [
+            392,
+            193
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            267,
+            211
+          ],
+          [
+            361,
+            343
+          ]
+        ],
+        "faceRatio": 0.9711383920137797,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "relaxing",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-relaxing.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "b4036ed39ffda549b52d821343cf44ba7a35b660",
+      "sha256": "27f046c02a8f52e6009813bf8a05ec092e32b04dba78e61586da865d56682c73",
+      "width": 525,
+      "height": 491,
+      "byteLength": 529332,
+      "alphaBounds": [
+        16,
+        16,
+        509,
+        475
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            370,
+            360
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              272,
+              103
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              331,
+              108
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              262,
+              204
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              370,
+              305
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              306,
+              295
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              380,
+              172
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              395,
+              392
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              478,
+              465
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              370,
+              360
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              370,
+              360
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.002278339947408816,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            272,
+            103
+          ],
+          [
+            331,
+            108
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            262,
+            204
+          ],
+          [
+            370,
+            305
+          ]
+        ],
+        "faceRatio": 1.2697947783935781,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "surprised",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-surprised.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "4f61f92256488c259074a0eebe4093dbe2dea614",
+      "sha256": "019c6bcc321dcf9f5fb61d3038b1da7914ffedadb7c2cd20dd0078a8b177bcfb",
+      "width": 434,
+      "height": 480,
+      "byteLength": 384555,
+      "alphaBounds": [
+        16,
+        16,
+        418,
+        464
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            250,
+            454
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              241,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              313,
+              92
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              216,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              237,
+              307
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              96,
+              271
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              381,
+              275
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              196,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              305,
+              454
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              250,
+              454
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0018591964997192207,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            241,
+            83
+          ],
+          [
+            313,
+            92
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            216,
+            190
+          ],
+          [
+            237,
+            307
+          ]
+        ],
+        "faceRatio": 1.0361921670363758,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "contemplating",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-contemplating.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "75e1b97ee56061cbd3fce8ebe38fbb19490e5493",
+      "sha256": "c2eec5cf44bf32584de3017439a99e74be98b19a2c6f19f506d70d36e65c0273",
+      "width": 381,
+      "height": 479,
+      "byteLength": 362124,
+      "alphaBounds": [
+        16,
+        16,
+        365,
+        463
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "ground-proxy",
+          "pixel": [
+            236,
+            453
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              225,
+              83
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              298,
+              87
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              197,
+              190
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              211,
+              306
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              277,
+              172
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              183,
+              235
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              180,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              291,
+              453
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              236,
+              453
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0018452305066586545,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            225,
+            83
+          ],
+          [
+            298,
+            87
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            197,
+            190
+          ],
+          [
+            211,
+            306
+          ]
+        ],
+        "faceRatio": 1.0284084536868572,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "ophelia-opossum",
       "stageId": "harvest",
       "poseId": "affectionate",
       "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-affectionate.png",
-      "status": "planned-not-produced",
-      "sourceReference": "ophelia-opossum/harvest"
+      "status": "native-artwork-qualified",
+      "sourceReference": "ophelia-opossum/harvest",
+      "gitBlob": "9efc4626dc87a1ef795d02c72006f1c791f156c4",
+      "sha256": "986378350c8865f3f0544d59d7aded563603bc2d61484e0333206f0cc4a5ba44",
+      "width": 523,
+      "height": 473,
+      "byteLength": 479172,
+      "alphaBounds": [
+        16,
+        16,
+        507,
+        457
+      ],
+      "scaleStatus": "accepted-art-only-projection-exception",
+      "anchors": {
+        "primaryContact": {
+          "type": "seat-proxy",
+          "pixel": [
+            300,
+            425
+          ]
+        },
+        "namedPoints": [
+          {
+            "id": "near-eye",
+            "pixel": [
+              246,
+              113
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "nose",
+            "pixel": [
+              334,
+              117
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "shoulder",
+            "pixel": [
+              227,
+              227
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hip",
+            "pixel": [
+              295,
+              368
+            ],
+            "type": "body-proxy"
+          },
+          {
+            "id": "hand-1",
+            "pixel": [
+              369,
+              333
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "hand-2",
+            "pixel": [
+              408,
+              324
+            ],
+            "type": "hand-proxy"
+          },
+          {
+            "id": "foot-1",
+            "pixel": [
+              300,
+              447
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "foot-2",
+            "pixel": [
+              437,
+              434
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "seat",
+            "pixel": [
+              300,
+              425
+            ],
+            "type": "contact-proxy"
+          },
+          {
+            "id": "depth-sort",
+            "type": "depth-sort",
+            "pixel": [
+              300,
+              425
+            ]
+          }
+        ],
+        "units": "native pixel-edge, top-left",
+        "status": "accepted-art-layout-proxy",
+        "runtimeEligibility": false,
+        "qualificationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json"
+      },
+      "evidenceRef": "qualification/abl-gfx05-13/final-native-qualification.json",
+      "scalePerBuddyHeight": 0.0015314175514622881,
+      "scaleDisposition": "Static illustration only; approximate contact proxies and projected scaling, embedded props/furniture, plant-embrace and seated working retained as illustrated variants.",
+      "landmarks": {
+        "neutralFace": [
+          [
+            228,
+            188
+          ],
+          [
+            301,
+            206
+          ]
+        ],
+        "poseFace": [
+          [
+            246,
+            113
+          ],
+          [
+            334,
+            117
+          ]
+        ],
+        "poseShoulderHip": [
+          [
+            227,
+            227
+          ],
+          [
+            295,
+            368
+          ]
+        ],
+        "faceRatio": 0.8535100359358987,
+        "precision": "Approximate pose-specific normalized visible-art rectangle proxies visually checked against the consolidated source review; no independent anatomical cross-check claimed; treat all as projection exceptions."
+      }
     },
     {
       "characterId": "benny-beaver",
@@ -86193,5 +92049,19 @@
     "runtimeEligibility": false,
     "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
     "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
+  },
+  "opheliaOpossumQualification": {
+    "status": "qualified; integration pending",
+    "sourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
+    "calibrationRef": "qualification/abl-gfx05-13/final-anchor-calibration.json",
+    "reviewRepositoryPath": "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
+    "projectionExceptions": 42,
+    "independentReadback": "qualification/abl-gfx05-13/independent-readback.json",
+    "visualVariations": [
+      "21 early-stage extractions corrected; 21 other expressive sprites retained; six original canonical neutrals unchanged.",
+      "Native resolution, wardrobe variations, seated working, embedded accessories and minor source-edge imperfections retained as static art.",
+      "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+    ],
+    "runtimeEligibility": false
   }
 }

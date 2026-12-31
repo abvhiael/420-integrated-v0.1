@@ -1,0 +1,399 @@
+{
+  "milestone": "GFX-05.13",
+  "status": "pass",
+  "qualifiedSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
+  "finalAffectedRun": 52898434675,
+  "verificationMethod": "Independent GitHub directory metadata readback matched 55 Git blob IDs and byte lengths; SHA-256 retained from qualification, not independently recomputed.",
+  "verifiedAssets": 55,
+  "calibrationBlobMatches": 42,
+  "exactMasterCells": 48,
+  "reviewCells": 48,
+  "entries": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-celebrating.png",
+      "gitBlob": "70c3dc031d50f39d6b6ca3dcdd04f5759916e45c",
+      "sha256": "11b96d2c92594cb0846ff5f8f37719676b793b1468039fbaf5c4644536c0cad4",
+      "bytes": 254309,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-disappointed.png",
+      "gitBlob": "20d21daa6dd1ad07897e5c6ab538fcd8567a483b",
+      "sha256": "888af30bce2dd461f2fdf4f6a3f3a6dde44ad4f3e3b2ffa1f9e37addf764fdad",
+      "bytes": 215461,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-working.png",
+      "gitBlob": "2b8830cf4f060ac39d59eb8282b9d4dc31d1f76c",
+      "sha256": "2c7e0c10fb5df4560ad0ec9bf51d944956f4413dddf8cfb1c2fb3466fb3849b6",
+      "bytes": 348592,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-relaxing.png",
+      "gitBlob": "3f4fcbea9060d2dd81aa8878ce490f8aa62a00ac",
+      "sha256": "07aa9b42f5f26c25fb85f9119d5cf6511dec4060fab52c722ede2acca27a5d73",
+      "bytes": 445241,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-surprised.png",
+      "gitBlob": "34068f087368247566fa7a10c2849eb7e71935cb",
+      "sha256": "884978256e2a82138129c18f52f354a307910604141ad68e644b6c4b626c8f1d",
+      "bytes": 254706,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-contemplating.png",
+      "gitBlob": "3d4e6c216ddf2bae41d129bba0ddb3c08630f44c",
+      "sha256": "e0b0b02a8bbb0c2d8fd963a390dc3cff6685740920df1c29e28aedf0e13b4bee",
+      "bytes": 226098,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-affectionate.png",
+      "gitBlob": "12c7c2711b1983bdf67d4a8c94bb07d0b6f8d26d",
+      "sha256": "1b0fc63e689ff1bba84654b97cf110ff00d104f9c7707449d171fd7a4790114e",
+      "bytes": 380420,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-neutral.png",
+      "gitBlob": "07666a6b6fa17c4956fbd3259a412c8881b0360f",
+      "sha256": "134539b15f6e7c81e5ab8f4fa1c5e281a2663efc218b5a6809064982fa704ae8",
+      "bytes": 273558,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-celebrating.png",
+      "gitBlob": "98123fa21b9fcc94a3d4654594b987950c86bf6a",
+      "sha256": "8bae2b8b7cc1e167fdb377a4d33da8dc00d3c32c6772641455cb2db8a2f01b5f",
+      "bytes": 288172,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-disappointed.png",
+      "gitBlob": "0e39a84fb6ce907da62f7d57a9f8758c4b59fd61",
+      "sha256": "097542162b7c38a3696a32c326d3eebae67d00cab2b6ac37a8dd3ca679f85bcb",
+      "bytes": 247774,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-working.png",
+      "gitBlob": "f722a0ee4a930c052706076249eb2a9067504def",
+      "sha256": "70c680b969111f45c0d5741178863a63f39bb9344079d43ae22418d8a1b5b672",
+      "bytes": 375866,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-relaxing.png",
+      "gitBlob": "e43fa9aa03fe9f516d16d38858e48689bb34b556",
+      "sha256": "c9ab0a2d50de5a513d51477b90465220aec07583f8963a1e2f73a909c18dc6b8",
+      "bytes": 419574,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-surprised.png",
+      "gitBlob": "e9c113f8692701bbece4080e391e139214a966f3",
+      "sha256": "3dbb4288ca200b17676b55781f2a6683e6ab6dbd769f4dcaf149b423df443ac6",
+      "bytes": 278054,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-contemplating.png",
+      "gitBlob": "88ded4de9f7e7deb000cb93db4a3453244e9a386",
+      "sha256": "325ac22addc75d4a12e53e0a8a1271dd51d404d72fbf11dca0695b7ec19e7d7d",
+      "bytes": 246865,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-affectionate.png",
+      "gitBlob": "fea0c32ca7b6cef642a999f67a8f01272e25ef5b",
+      "sha256": "e6cc54489a765128eac87e35ea09a36a61bb72df9060183ef6ca30d5e8496faa",
+      "bytes": 374028,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-neutral.png",
+      "gitBlob": "def2e8ca18289fd972380dc4bbc74cea1986c4f9",
+      "sha256": "e48cc0a3ddee095ed754e7b7b7a6c510b37a6fafa1b822bfebb104700f7fdbb2",
+      "bytes": 286361,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-celebrating.png",
+      "gitBlob": "66cb3de2ddf4d1eda5b6fe8b97fe18d523e54431",
+      "sha256": "7574bcb0d33e627514778c88a97407fdc94dcb48266ab1ee4e3dfb6ffa0bba33",
+      "bytes": 337514,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-disappointed.png",
+      "gitBlob": "c25a9b59c33ab52e2776bf346d50ca757380b15d",
+      "sha256": "7747e6b9a46c784881b7c2d0dcafa998e0d7d38289b2385ba6d5a3266b622c58",
+      "bytes": 287460,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-working.png",
+      "gitBlob": "cc20c0fb0e7c6d316b0b5363bc282d6612550001",
+      "sha256": "59b410e98cea60540435ebf62c0276f51cbe65e253ad03268769171c7996634a",
+      "bytes": 416935,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-relaxing.png",
+      "gitBlob": "8f47fcd73ef9797c8243feefb868b96d477dd676",
+      "sha256": "e746ebc0a72a8b8b4df31391244930a13eddaaea5e3007aa33fcca93cfbdfa6d",
+      "bytes": 473797,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-surprised.png",
+      "gitBlob": "ac00d8be96b21ea3b5c3acfdda6be7617e01bbec",
+      "sha256": "f51824532ef14b413383f15299d97639c08164e02ff26b30988f4c77cd61e63c",
+      "bytes": 318739,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-contemplating.png",
+      "gitBlob": "862062d75b1c9a7631650e49f6fd90069f59b581",
+      "sha256": "eccde9d7e03d988db7e597342a1063e138beaf3ec72ddb3e19685d9577f2ddea",
+      "bytes": 288200,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-affectionate.png",
+      "gitBlob": "3ab60a97e99a48cb7e4013e41d6b43dfeb6c64c3",
+      "sha256": "26b1dddf02c051b0b2172f38b43fcc7643c48e61e59542b005e058d5101e769b",
+      "bytes": 414784,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-neutral.png",
+      "gitBlob": "85ab60ac6fb2b723741301bdbc6304c21264944b",
+      "sha256": "d22fd783ed222623f10bbcbdcc5c6f7b16140317622a107489fe70461257fad4",
+      "bytes": 289755,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-celebrating.png",
+      "gitBlob": "52a2348e7693ceeae5d4c9b696dfa82c1ef28127",
+      "sha256": "b4620c4c44d66fb609b03dce8f33566c07ce86ffd3cb57db50cb424ffef316fb",
+      "bytes": 340641,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-disappointed.png",
+      "gitBlob": "20f922fec2614adfc33f76fbabbeef6573a3fc6c",
+      "sha256": "fc026ca815e653aa0331befb9037e47234373acf83c35009e8b0229f8dc0ee6f",
+      "bytes": 284845,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-working.png",
+      "gitBlob": "a2050b5436c8c11d8ce8ff9ab0c74965c1d53256",
+      "sha256": "2c8183c11ce788b27a3242d4ae2382a5a8682b33908140783fd86792a0e2a50a",
+      "bytes": 413113,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-relaxing.png",
+      "gitBlob": "95ce1a44bd0740c0cff56eacae2c5bd94f425985",
+      "sha256": "de2be7e0db57a01596510f9b417c3773c0e4c019507dc3b6b1609383b68bcd64",
+      "bytes": 457543,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-surprised.png",
+      "gitBlob": "35426e492d4c8b15b4daf9a802a04f121b579ecd",
+      "sha256": "33a8e6c8fe47eb3e0b1ae86213e5562abaeb3bc90226d7df5559f5c597ce5221",
+      "bytes": 323985,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-contemplating.png",
+      "gitBlob": "997d143f08810482e57e277fd7cd25de95a852b4",
+      "sha256": "1290268e396d39df0c576f7bb04d247fca8846bfe5638a2ad486ccc4194ffe93",
+      "bytes": 290113,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-affectionate.png",
+      "gitBlob": "6ee0434b7195a5e396a746c543c0c4f14f3cacef",
+      "sha256": "6d5037d5a3456c71602bf7fda6bccbb493b204811280bb7321beff134456c7b6",
+      "bytes": 409597,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-neutral.png",
+      "gitBlob": "a2a60bb16570facd7ab74a625e8b25f6f5d8f420",
+      "sha256": "2da4062b93c0e006d75bb4a5fd94c4dc2c26ce35a9e41984e90517b1b7e2f807",
+      "bytes": 213958,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-celebrating.png",
+      "gitBlob": "3b705520e81dcfc51e9d7be950e5403867b24196",
+      "sha256": "60481b161350546d3f0b81c3390eec0a10be13ef41bdaa23c6b9e3b80cc5e679",
+      "bytes": 384311,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-disappointed.png",
+      "gitBlob": "a92b247b00773fe60ed749811f7fc2b43a446bec",
+      "sha256": "3b339aea95d9a768e5c95d763744047da8b608792fc9cfcd137f47e1371b1ca7",
+      "bytes": 315133,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-working.png",
+      "gitBlob": "6007fd900b3fc46f3ac8507044fa32e4d3de3847",
+      "sha256": "64887c0671e6031904e228fb540c9aeae7f72290ca10ed61871beceacade7188",
+      "bytes": 441231,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-relaxing.png",
+      "gitBlob": "24bb2b3158e84f0def529b25a39236496fa66e5e",
+      "sha256": "e8ca0d81f99bb5012b2df75a3dc39973ee5bf32d9b2da2de38b47d29df48f3e2",
+      "bytes": 477731,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-surprised.png",
+      "gitBlob": "f9f2fed455554d10d74d64c21a06f927d6201580",
+      "sha256": "44e36c9fb7e694357bab3ca673485861afaadfed5e7b17d3752a31ab1b48f2dc",
+      "bytes": 350289,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-contemplating.png",
+      "gitBlob": "a9925fa3a39cacd55e5b904380b4c31dfb9d5d51",
+      "sha256": "3655f0de86add6005f4082d0511975a22e137fd910c02950f860ba71887ff07e",
+      "bytes": 325796,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-affectionate.png",
+      "gitBlob": "3350b4692d81d980e4ac7484edc1917ac1a7bbc9",
+      "sha256": "73372fe0933f573d36ac7b021922ff12a7f3071f3953a4501797174be3b72170",
+      "bytes": 442486,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-neutral.png",
+      "gitBlob": "a53da624cc509ab04f2a8e4f61119d0f9e1d9772",
+      "sha256": "7918520ad5f3861b16535db8f7990f3f8f7a3b26d2846f7b8884293f7d4b2da0",
+      "bytes": 229566,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-celebrating.png",
+      "gitBlob": "6412e6a7487b1bce4346466e064fd22fcb7197ce",
+      "sha256": "60e62b313108c9f95aa516c56d1e7d0ff897d9e5ae906e334afa0de001faf885",
+      "bytes": 415860,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-disappointed.png",
+      "gitBlob": "919e4adce2b6897b3670479f240427490d7d7636",
+      "sha256": "8395df0c4f4b01e327a039371454dde0eef00ab7347a72a6cc7009358baf6b4c",
+      "bytes": 355070,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-working.png",
+      "gitBlob": "d37c1525c07c0d49984bbf420180a0e5677538d6",
+      "sha256": "6d40ddac8c2bd9d8b5567f23539f65af07de2145e448141b9919497c2fed0af9",
+      "bytes": 479871,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-relaxing.png",
+      "gitBlob": "b4036ed39ffda549b52d821343cf44ba7a35b660",
+      "sha256": "27f046c02a8f52e6009813bf8a05ec092e32b04dba78e61586da865d56682c73",
+      "bytes": 529332,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-surprised.png",
+      "gitBlob": "4f61f92256488c259074a0eebe4093dbe2dea614",
+      "sha256": "019c6bcc321dcf9f5fb61d3038b1da7914ffedadb7c2cd20dd0078a8b177bcfb",
+      "bytes": 384555,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-contemplating.png",
+      "gitBlob": "75e1b97ee56061cbd3fce8ebe38fbb19490e5493",
+      "sha256": "c2eec5cf44bf32584de3017439a99e74be98b19a2c6f19f506d70d36e65c0273",
+      "bytes": 362124,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-affectionate.png",
+      "gitBlob": "9efc4626dc87a1ef795d02c72006f1c791f156c4",
+      "sha256": "986378350c8865f3f0544d59d7aded563603bc2d61484e0333206f0cc4a5ba44",
+      "bytes": 479172,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-neutral.png",
+      "gitBlob": "feed90a8e038ce200ba93e7e922a6a709d1725e8",
+      "sha256": "4236c8d0480639aefb75a9dfac5eab0f0e8cd2192101bcc4a20291f91ccf853c",
+      "bytes": 266792,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-germination-poses.png",
+      "gitBlob": "b4530c72f0947a5850df207efa7316d083793fd1",
+      "sha256": "294d61530aa55ddcb3b09c78b9c8856ee075641632761f1aa483aed5045e1292",
+      "bytes": 2415470,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-taking-root-poses.png",
+      "gitBlob": "2edf386bfa4c05e763171bc20c31aa79ffa1f130",
+      "sha256": "e44e2a0912f62b265e2fd7f7df2258cebd25fa10c1f0c93a7a1a7eab087e1769",
+      "bytes": 2531758,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-vegetative-growth-poses.png",
+      "gitBlob": "f2396f23d2480d6ced24f54a62d58941d03fb5dc",
+      "sha256": "7bad369d23da2b2d1e68fad41db37c50331a476289a6db0b3399de1df987bf99",
+      "bytes": 2843176,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-flowering-poses.png",
+      "gitBlob": "b0cb1e3ce2e9f2b9457dbc7640fc5b4a6eb3da18",
+      "sha256": "a798e7b3138b66e424bd57b77229406b02b21ac94c124a3d48b6cb5051621de1",
+      "bytes": 2748716,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-ripening-poses.png",
+      "gitBlob": "16a71c35248727b58e28b632ef251b1eea90b96d",
+      "sha256": "3e1138ad71b4f26c026547d8b46acd919928b62f3ec38e241f36644e9df10359",
+      "bytes": 2982933,
+      "verified": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/ophelia-opossum/reference/abl-contact-gfx-05-ophelia-opossum-harvest-poses.png",
+      "gitBlob": "2e83f757fc1e33e018104450e6bf346bfa6a9297",
+      "sha256": "57158334ba81b22c6aca31628fc98f0f3df855693f43202386ea3ab421996aa6",
+      "bytes": 3285537,
+      "verified": true
+    },
+    {
+      "path": "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png",
+      "gitBlob": "2f3f82c524522525abc40acc2cd000f11e0f65c6",
+      "sha256": "f78af97492d6e14a0be11c0936592fbeb9d0fb14ba5366e1b7908b905afffa6c",
+      "bytes": 9634273,
+      "verified": true
+    }
+  ],
+  "runtimeEligibility": false
+}

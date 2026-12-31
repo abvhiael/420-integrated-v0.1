@@ -72,3 +72,14 @@ func TestRRR15TelemetrySupervisorCancellation(t *testing.T) {
 		t.Fatal("telemetry worker failed to terminate")
 	}
 }
+
+func TestRRR15RSSOperationalHealth(t *testing.T) {
+	for _, state := range []string{"pending", "stale", "backoff", "circuit-open"} {
+		if err := rssOperationalHealth([]reefer.FeedSourceHealth{{Enabled: true, State: state}}); err == nil {
+			t.Errorf("enabled %s source was incorrectly healthy", state)
+		}
+	}
+	if err := rssOperationalHealth([]reefer.FeedSourceHealth{{Enabled: true, State: "fresh"}, {Enabled: false, State: "disabled"}}); err != nil {
+		t.Fatal(err)
+	}
+}

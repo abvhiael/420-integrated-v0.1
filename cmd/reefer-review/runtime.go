@@ -61,12 +61,7 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 			if err != nil {
 				return err
 			}
-			for _, state := range states {
-				if state.Enabled && state.State != "fresh" {
-					return errors.New("enabled news source requires operational attention")
-				}
-			}
-			return nil
+			return rssOperationalHealth(states)
 		}})
 	}
 	r.workers = append(r.workers, worker{"news-registry", true, c.interval, func(context.Context) error {
@@ -173,6 +168,17 @@ func composeRuntimeWithFeed(ctx context.Context, c runtimeConfig, client *http.C
 		return r, errors.New("unknown runtime mode")
 	}
 	return r, nil
+}
+
+// rssOperationalHealth keeps a scheduled backoff or stale source visible
+// even when PollDue has no work to perform.
+func rssOperationalHealth(states []reefer.FeedSourceHealth) error {
+	for _, state := range states {
+		if state.Enabled && state.State != "fresh" {
+			return errors.New("enabled news source requires operational attention")
+		}
+	}
+	return nil
 }
 
 func run(ctx context.Context, c runtimeConfig) error {

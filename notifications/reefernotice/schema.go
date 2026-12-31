@@ -1,8 +1,8 @@
 package reefernotice
 
 import (
-	"crypto/hex"
 	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"

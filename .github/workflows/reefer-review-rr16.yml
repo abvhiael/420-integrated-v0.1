@@ -1,0 +1,51 @@
+name: ReeferReview RR-R16 integrated local qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            mail
+            notifications
+            search
+            sdk/storage420
+            execution/storage
+            internal/ecosystemshare
+            services/420id
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            deployments/reefer-review
+            scripts
+            developer-hub/manifests
+            testnet/services
+            testnet/public/metadata
+            docs/audit
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Expand only local Go dependencies
+        run: python3 scripts/reefer-review-rr16-dependencies.py
+      - name: Run executable and recovery evidence generation
+        env:
+          RR16_EVIDENCE: ${{ runner.temp }}/rr16
+        run: bash scripts/qualify-reefer-review-rr16.sh
+      - name: Validate local and live evidence harness
+        run: python3 -m unittest discover -s scripts -p 'test_reefer_rr16*.py' -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r16-local-evidence
+          path: ${{ runner.temp }}/rr16
+          if-no-files-found: error

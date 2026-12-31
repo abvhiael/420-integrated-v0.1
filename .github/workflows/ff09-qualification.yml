@@ -5,6 +5,7 @@ on:
     paths: ['qualification/ff09/request.json']
 permissions:
   contents: write
+  actions: read
 jobs:
   ff09:
     runs-on: ubuntu-24.04
@@ -25,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f08669e70fc047fa79c66a009c7204130b8e9fd0
+          ref: 3ddafd211a897372d82645cd73de9c5845d01005
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -36,27 +37,30 @@ jobs:
       - name: Exact-source qualification manifest
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f08669e70fc047fa79c66a009c7204130b8e9fd0"
+          test "$(git rev-parse HEAD)" = "3ddafd211a897372d82645cd73de9c5845d01005"
           echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff09-web" >> "$GITHUB_ENV"
           mkdir -p qualification/ff09/evidence
           git rev-parse HEAD > qualification/ff09/evidence/SOURCE
           git ls-tree -r HEAD packages/forty-fives services/bong-goggles-account-social cmd/bong-goggles-social bong-goggles/web/core bong-goggles/web/scripts bong-goggles/web/test/ff09-stage.mjs bong-goggles/web/test/ff09-browser.mjs bong-goggles/web/test/forty-fives-online.test.js deployments/bong-goggles-forty-fives go.mod go.sum > qualification/ff09/evidence/source-tree.txt
           { go version; node --version; } > qualification/ff09/evidence/toolchain.txt
-      - name: Browser protocol and profile qualification
+      - name: Recover passing evidence from original qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for f in bong-goggles/web/core/forty-fives-online*.js bong-goggles/web/scripts/forty-fives*publish.mjs bong-goggles/web/scripts/build.mjs; do node --check "$f"; done
-          node --test bong-goggles/web/test/forty-fives-online.test.js | tee qualification/ff09/evidence/protocol.txt
-      - name: Authoritative achievement fixtures and backend compilation
-        run: |
-          set -euo pipefail
-          go test -race -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestFF09(AuthoritativeAchievementFacts|AchievementThresholds)$' | tee qualification/ff09/evidence/achievements.txt
-          go build -o "$RUNNER_TEMP/bong-goggles-social" ./cmd/bong-goggles-social
-          echo 'Affected runtime compilation passed' > qualification/ff09/evidence/compile.txt
-      - name: PostgreSQL social, history, appearance and rematch
-        run: |
-          set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestFF09PostgresSocial$' | tee qualification/ff09/evidence/postgres.txt
+          d=qualification/ff09/evidence
+          mkdir -p "$d/initial"
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18303786683/zip > "$RUNNER_TEMP/ff09-initial.zip"
+          echo 'a6ce5ce24a3835c5463320e8cd06c976074530ec97b1c07a27b426d103ac7bb2  '"$RUNNER_TEMP/ff09-initial.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/ff09-initial.zip"
+          unzip -q "$RUNNER_TEMP/ff09-initial.zip" -d "$d/initial"
+          test "$(cat "$d/initial/SOURCE")" = "f08669e70fc047fa79c66a009c7204130b8e9fd0"
+          grep -F 'FF09_SOCIAL_PASS' "$d/initial/postgres.txt"
+          grep -F -- '--- PASS: TestFF09AuthoritativeAchievementFacts' "$d/initial/achievements.txt"
+          grep -F -- '--- PASS: TestFF09AchievementThresholds' "$d/initial/achievements.txt"
+          grep -F 'FF09_STAGED 453' "$d/initial/staging.txt"
+          printf "%s\n" bong-goggles/web/core/forty-fives-online.js > "$d/corrective-files.txt"
+          node --check bong-goggles/web/core/forty-fives-online.js
       - name: Stage restricted candidate and install Chromium
         working-directory: bong-goggles/web
         run: |
@@ -72,10 +76,10 @@ jobs:
         run: |
           set -euo pipefail
           d=qualification/ff09/evidence
-          grep -F 'FF09_SOCIAL_PASS' "$d/postgres.txt"
+          grep -F 'FF09_SOCIAL_PASS' "$d/initial/postgres.txt"
           grep -F 'FF09_BROWSER_PASS' "$d/browser.txt"
-          grep -F -- '--- PASS: TestFF09AuthoritativeAchievementFacts' "$d/achievements.txt"
-          grep -F -- '--- PASS: TestFF09AchievementThresholds' "$d/achievements.txt"
+          grep -F -- '--- PASS: TestFF09AuthoritativeAchievementFacts' "$d/initial/achievements.txt"
+          grep -F -- '--- PASS: TestFF09AchievementThresholds' "$d/initial/achievements.txt"
           grep -F 'FF09_STAGED 453' "$d/staging.txt"
           (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4

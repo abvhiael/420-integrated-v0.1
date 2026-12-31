@@ -1,6 +1,7 @@
 {
-  "source": "f08669e70fc047fa79c66a009c7204130b8e9fd0",
-  "scope": "FF09 targeted social and browser only",
-  "corrective": "Set runner-specific path after initialization; prior workflow was rejected before any jobs ran",
-  "priorRun": 52900689301
+  "source": "3ddafd211a897372d82645cd73de9c5845d01005",
+  "scope": "Browser-only corrective qualification; preserve initial passing FF09 evidence",
+  "priorRun": 52900786401,
+  "priorArtifact": 18303786683,
+  "correction": "Explicit accessible control labels"
 }

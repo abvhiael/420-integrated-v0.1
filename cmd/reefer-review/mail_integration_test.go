@@ -20,6 +20,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	"github.com/420integrated/420-integrated/mail/reefermail"
@@ -97,7 +98,22 @@ func (n *rr09NoExternal) NotifyMail(context.Context, mail420.Notification) error
 
 func TestRRR09ActualInternalMailLifecycle(t *testing.T) {
 	ctx := context.Background()
-	cfg, client, _ := rrRuntimeFixture(t)
+	const writer = "writer.420"
+	const wallet = "0x1111111111111111111111111111111111111111"
+	identity := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Path == "/health" {
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: "420/service/identity/v1", ChainID: 420, Network: "local", Ready: true, Protocol: reefer.WalletSessionProtocol, Origin: "https://reefer.example"})
+			return
+		}
+		var q reefer.WalletSessionToken
+		if r.URL.Path != "/verify" || json.NewDecoder(r.Body).Decode(&q) != nil || q.Audience != reefer.ServiceID || q.Token != "writer" {
+			w.WriteHeader(401)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(reefer.SessionClaims{SessionID: "rr09-writer", Subject: writer, Wallet: wallet, Audience: reefer.ServiceID, ChainID: 420, Network: "local", ExpiresAt: time.Now().Add(time.Hour), IdentityActive: true, Capabilities: map[string]bool{reefer.CapabilityAuthor: true, reefer.CapabilityModerator: true}})
+	})
+	cfg, client, _ := rrRuntimeFixtureWithIdentity(t, identity, writer, wallet)
 	var rightsMode atomic.Int32
 	original, _ := url.Parse(cfg.integrated.Rights.URL)
 	rightsProxy := httputil.NewSingleHostReverseProxy(original)

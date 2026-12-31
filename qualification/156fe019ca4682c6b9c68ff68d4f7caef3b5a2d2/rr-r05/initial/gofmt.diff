@@ -1,0 +1,12 @@
+diff cmd/reefer-review/storage_gateway_integration_test.go.orig cmd/reefer-review/storage_gateway_integration_test.go
+--- cmd/reefer-review/storage_gateway_integration_test.go.orig
++++ cmd/reefer-review/storage_gateway_integration_test.go
+@@ -81,7 +81,7 @@
+ 	one := rr05Word(1)
+ 	p := canonical.MediaPlacement{
+ 		Consumer: wallet, NodeID: rr05Hex(nid),
+-		Object: canonical.DeveloperObjectRef{ObjectID: rr05Hex(oid), ManifestID: rr05Hex(mid), ShardRoot: root, SizeBytes: size, CommitmentID: rr05Hex(cid)},
++		Object:        canonical.DeveloperObjectRef{ObjectID: rr05Hex(oid), ManifestID: rr05Hex(mid), ShardRoot: root, SizeBytes: size, CommitmentID: rr05Hex(cid)},
+ 		Preconditions: canonical.DeveloperUploadPreconditions{AgreementID: rr05Hex(aid), CapacityReservationID: rr05Hex(rid), CommitmentID: rr05Hex(cid)},
+ 	}
+ 	agreement := make([][32]byte, 18)

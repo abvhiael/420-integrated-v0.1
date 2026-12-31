@@ -1,0 +1,14 @@
+{
+  "milestone": "RR-R05",
+  "qualified_source_sha": "156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2",
+  "functional_test_source_sha": "b3ab6818833a19fd82f92672762a0731b09f69f5",
+  "original_run_id": 52901739523,
+  "original_job_id": 163777911466,
+  "original_artifact_id": 18302948823,
+  "original_artifact_sha256": "73ff5342926a6908a31b8cedf31b2d086e131f18ef7270ad47557117fbf11bdc",
+  "correction_run_id": 52902335348,
+  "correction": "gofmt-only test alignment; normalized source identity verified",
+  "functional_evidence": "PASS inherited without rerun; application/provider race suite, SDK, vet, build and static verifiers",
+  "format_evidence": "PASS on final exact head",
+  "live_deployment": false
+}

@@ -1,0 +1,1 @@
+PASS: exact final SHA; only test formatting changed; gofmt of original equals final bytes; affected gofmt clean

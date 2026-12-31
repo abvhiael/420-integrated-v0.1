@@ -1,0 +1,13 @@
+diff --git a/cmd/reefer-review/storage_gateway_integration_test.go b/cmd/reefer-review/storage_gateway_integration_test.go
+index 4f5de19..7f7a7db 100644
+--- a/cmd/reefer-review/storage_gateway_integration_test.go
++++ b/cmd/reefer-review/storage_gateway_integration_test.go
+@@ -81,7 +81,7 @@ func TestRRR05CanonicalProviderEncryptedHTTPRecovery(t *testing.T) {
+ 	one := rr05Word(1)
+ 	p := canonical.MediaPlacement{
+ 		Consumer: wallet, NodeID: rr05Hex(nid),
+-		Object: canonical.DeveloperObjectRef{ObjectID: rr05Hex(oid), ManifestID: rr05Hex(mid), ShardRoot: root, SizeBytes: size, CommitmentID: rr05Hex(cid)},
++		Object:        canonical.DeveloperObjectRef{ObjectID: rr05Hex(oid), ManifestID: rr05Hex(mid), ShardRoot: root, SizeBytes: size, CommitmentID: rr05Hex(cid)},
+ 		Preconditions: canonical.DeveloperUploadPreconditions{AgreementID: rr05Hex(aid), CapacityReservationID: rr05Hex(rid), CommitmentID: rr05Hex(cid)},
+ 	}
+ 	agreement := make([][32]byte, 18)

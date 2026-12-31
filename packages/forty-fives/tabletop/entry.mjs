@@ -13,6 +13,9 @@ function node(tag,cls='',value=''){const e=document.createElement(tag);if(cls)e.
 function img(src,alt=''){const i=node('img');i.src=src;i.alt=alt;i.draggable=false;return i;}
 function option(name,values){for(const [value,label] of values){const o=node('option','',label);o.value=value;field(name).append(o);}}
 function pretty(s){return s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());}
+const wide=window.matchMedia('(min-width: 1050px)');
+function syncReferencePanels(){for(const id of ['rank-panel','trick-panel'])el(id).open=wide.matches;}
+syncReferencePanels();wide.addEventListener('change',syncReferencePanels);
 const cardLabel=c=>c.slice(0,-1)+symbols[c.at(-1)];
 const cardImage=c=>img(ffCard(suitNames[c.at(-1)],c.slice(0,-1)),cardLabel(c));
 const seatName=i=>i===0?'You':'Computer '+i;
@@ -90,7 +93,11 @@ function render(v){
  const opponents=el('opponents');opponents.style.setProperty('--cols',Math.min(v.seatCount-1,5));opponents.replaceChildren(...Array.from({length:v.seatCount-1},(_,i)=>seat(v,i+1)));
  el('human-seat').replaceChildren(seat(v,0));
  const trump=el('trump');trump.replaceChildren();
- if(v.trump){trump.append(cardImage(v.turned),node('strong','', 'Revealed • Trump '+symbols[v.trump]+' '+pretty(suitNames[v.trump])+' • Hand '+v.handNo+' • '+v.tricks+'/5 tricks'));const details=node('details','rank-inline');details.append(node('summary','','Rank order'),ranking(v.trump,v.options.aceHigh));trump.append(details);}
+ if(v.trump){trump.append(cardImage(v.turned),node('strong','', 'Revealed • Trump '+symbols[v.trump]+' '+pretty(suitNames[v.trump])+' • Hand '+v.handNo+' • '+v.tricks+'/5 tricks'));el('rank-content').replaceChildren(ranking(v.trump,v.options.aceHigh));}
+ if(!v.trump)el('rank-content').replaceChildren(node('p','','Rank order appears when trump is revealed.'));
+ const tc=el('trick-content');tc.replaceChildren();
+ if(!v.completedTricks.length)tc.append(node('p','','No completed tricks this hand.'));
+ else{const list=node('ol','trick-records');for(const t of v.completedTricks){const li=node('li');li.append(node('strong','',seatName(t.winner)+' wins'),node('p','',t.plays.map(p=>seatName(p.seat)+' '+cardLabel(p.card)).join(' · ')));list.append(li);}tc.append(list);}
  el('trick').replaceChildren(...v.trick.map(p=>{const d=node('div','played');d.dataset.playSeat=p.seat;d.append(cardImage(p.card),node('span','',seatName(p.seat)));return d;}));
  el('announcement').textContent=v.announcement;
  const hand=el('hand'),focus=document.activeElement?.dataset?.card;

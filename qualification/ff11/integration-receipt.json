@@ -1,0 +1,59 @@
+{
+  "milestone": "FF-11",
+  "status": "integrated_live_gates_open",
+  "qualifiedSource": "513101a6d7376a625240a89f3540aa31bdd3210b",
+  "qualificationRun": 53039674834,
+  "qualificationJobs": {
+    "publication": "success",
+    "backend_gate": "success",
+    "archive": "success"
+  },
+  "candidate": {
+    "files": 478,
+    "artworkAssets": 453,
+    "packageArtifact": 18360833101,
+    "packageSha256": "6bf030749343c8362ba7e694441d55b3a452f4dab992fdf3e7549292893fb01e",
+    "publicationEvidenceArtifact": 18361141346,
+    "backendEvidenceArtifact": 18359873524,
+    "archiveChecksums": 22,
+    "retainedEvidenceFiles": 23,
+    "archiveCommit": "02c58bfb7ec0138ac918837e61f664fd5ccafdf8",
+    "readback": "passed",
+    "onlinePackageRollback": "passed"
+  },
+  "integration": {
+    "pr": 1957,
+    "merge": "e350c7ab85b09c4280480670315905aec0b8216f",
+    "expectedTree": "6244e8f1540fdd0aa859729186629f58b7b64269",
+    "actualTree": "6244e8f1540fdd0aa859729186629f58b7b64269",
+    "changedFiles": 37,
+    "matchedBlobs": 37,
+    "unrelatedInterveningFilesPreserved": 41
+  },
+  "live": {
+    "priorCheckpointA": "closed",
+    "preflightCanonicalDeployment": "56d4707a-acfe-4f1a-b8ce-07c73715c70e",
+    "newPublication": false,
+    "publicMultiplayerActivated": false,
+    "backendDeployment": false,
+    "databaseReadiness": "HTTP 402 quota exceeded",
+    "coldRestart": "not executed on live infrastructure",
+    "stagedPublicationWorkflow": "f7257f9251c192ac9fb57a858aa14df560129f02",
+    "publicationTriggerActivated": false,
+    "ciControl": {
+      "run": 53040388527,
+      "buildsApi": "HTTP 403",
+      "verifiedCancellations": 0,
+      "verifiedConfigChanges": 0
+    },
+    "soak": "owner deferred until live operation",
+    "additionalPaidInfrastructure": false
+  },
+  "remaining": [
+    "Prevent unrelated external build execution or obtain explicit owner authorization for unavoidable build triggering",
+    "Reconcile exact live publication scope with intervening unrelated web assets",
+    "Publish and independently verify updated wallet-free candidate",
+    "Live database schema and grants readiness, backend deployment, multiplayer and cold-restart qualification",
+    "Archive live evidence and deployment receipt; reconcile acceptance and formally close"
+  ]
+}

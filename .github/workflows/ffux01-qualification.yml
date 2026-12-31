@@ -1,0 +1,173 @@
+name: FF-UX01 exact fullscreen tabletop publication
+on:
+  push:
+    branches: ['qualification/ffux01-only']
+    paths: ['qualification/ffux01/request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FF_SOURCE: 37519101656ee78b786446845cbb8eff78bc39eb
+      PT16_DEPLOY_SHA: 37519101656ee78b786446845cbb8eff78bc39eb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FF_SOURCE }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify immutable baseline and overlay only three tabletop files
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ffux01"; p="$RUNNER_TEMP/ffux01-package"; mkdir -p "$d" "$p"
+          echo "FF_UX_EVIDENCE=$d" >> "$GITHUB_ENV"
+          echo "FF_UX_PACKAGE=$p" >> "$GITHUB_ENV"
+          echo "FF_UX_PLAYWRIGHT=$RUNNER_TEMP/ffux01-playwright" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$FF_SOURCE"
+          cp qualification/ff11/live/{package.sha256,pages-after.json,previous-runtime.json,published-files.json} "$d/"
+          (cd qualification/ff11/live; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18360833101/zip" > "$RUNNER_TEMP/ffux01-baseline.zip"
+          echo "6bf030749343c8362ba7e694441d55b3a452f4dab992fdf3e7549292893fb01e  $RUNNER_TEMP/ffux01-baseline.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ffux01-baseline.zip" -d "$p"
+          (cd "$p"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/baseline.sha256"
+          cmp "$d/package.sha256" "$d/baseline.sha256"
+          for f in index.html table.css entry.mjs; do cp "packages/forty-fives/tabletop/$f" "$p/games/45s/play/$f"; done
+          node --check "$p/games/45s/play/entry.mjs"
+          python3 - "$p" "$d" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p,d=map(Path,sys.argv[1:])
+          local=p/'games/45s/local-manifest.json'
+          m=json.loads(local.read_text())
+          assert m['online']==False
+          names={'play/index.html','play/table.css','play/entry.mjs'}
+          count=0
+          for item in m['files']:
+              if item['name'] in names:
+                  b=(p/'games/45s'/item['name']).read_bytes()
+                  item.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  count+=1
+          assert count==3
+          local.write_text(json.dumps(m,indent=2)+'\n')
+          manifest=json.loads((d/'published-files.json').read_text())
+          changed={'games/45s/'+n for n in names}|{'games/45s/local-manifest.json'}
+          count=0
+          for item in manifest['files']:
+              if item['path'] in changed:
+                  b=(p/item['path']).read_bytes()
+                  item.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  count+=1
+          assert count==4 and len(manifest['files'])==478
+          (d/'published-files.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
+          (cd "$p"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/overlay.sha256"
+          python3 - "$d" <<'PY'
+          import sys,json
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          def read(p):return {s[66:]:s[:64] for s in p.read_text().splitlines() if s}
+          a,b=read(d/'baseline.sha256'),read(d/'overlay.sha256')
+          delta=sorted(k for k in b if a.get(k)!=b[k])
+          assert set(a)==set(b) and len(b)==2936
+          assert set(delta)=={'./games/45s/play/index.html','./games/45s/play/table.css','./games/45s/play/entry.mjs','./games/45s/local-manifest.json'},delta
+          (d/'scope.json').write_text(json.dumps({'files':len(b),'unchanged':len(b)-len(delta),'changed':delta,'removed':[]},indent=2)+'\n')
+          PY
+      - name: Qualify fullscreen, rules, chat, information panels and gameplay
+        run: |
+          set -euo pipefail
+          npm install --prefix "$FF_UX_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF_UX_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          node packages/forty-fives/tabletop/ffux01-browser.mjs | tee "$FF_UX_EVIDENCE/candidate.log"
+      - name: Verify canonical deployment before exact scoped publication
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/pt16-live
+          node scripts/pt16-pages.mjs prepare
+          cp ../../qualification/pt16-live/pages-before.json "$FF_UX_EVIDENCE/pages-before.json"
+          cmp ../../qualification/pt16-live/previous-runtime.json "$FF_UX_EVIDENCE/previous-runtime.json"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+          const d=process.env.FF_UX_EVIDENCE,read=async p=>JSON.parse(await readFile(d+'/'+p,'utf8'));
+          assert.equal((await read('pages-before.json')).previousDeployment,(await read('pages-after.json')).deployment,'production must still be the verified FF-11 package');
+          JS
+          git fetch origin main
+          git diff --name-only HEAD FETCH_HEAD -- bong-goggles/web packages/forty-fives > "$FF_UX_EVIDENCE/main-delta.txt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          changed=(Path(os.environ['FF_UX_EVIDENCE'])/'main-delta.txt').read_text().splitlines()
+          allowed={'packages/forty-fives/tabletop/index.html','packages/forty-fives/tabletop/table.css','packages/forty-fives/tabletop/entry.mjs','packages/forty-fives/tabletop/ffux01-browser.mjs'}
+          assert all(p in allowed or p.startswith('bong-goggles/web/assets/games/a-buds-life/') for p in changed),changed
+          PY
+          node scripts/pt16-pages.mjs prepare
+          cmp ../../qualification/pt16-live/pages-before.json "$FF_UX_EVIDENCE/pages-before.json"
+      - name: Publish qualified four-file overlay, retaining all other production bytes
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd "$FF_UX_PACKAGE"; sha256sum -c "$FF_UX_EVIDENCE/overlay.sha256" >/dev/null)
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy "$FF_UX_PACKAGE" --project-name=bonggoggles --branch=main --commit-hash="$FF_SOURCE" --commit-message="FF-UX01 full-viewport wallet-free tabletop" 2>&1 | tee "$FF_UX_EVIDENCE/deploy.log"
+          node scripts/pt16-pages.mjs verify
+          cp ../../qualification/pt16-live/pages-after.json "$FF_UX_EVIDENCE/new-deployment.json"
+      - name: Verify live artwork, changed file bytes, layout and gameplay
+        env:
+          FF_UX_ORIGIN: https://bonggoggles.420integrated.org
+        run: |
+          set -euo pipefail
+          export FF_A_EVIDENCE="$FF_UX_EVIDENCE" FF_A_ORIGIN="$FF_UX_ORIGIN"
+          node bong-goggles/web/scripts/qualify-ff-release-a.mjs | tee "$FF_UX_EVIDENCE/live-assets.log"
+          node packages/forty-fives/tabletop/ffux01-browser.mjs | tee "$FF_UX_EVIDENCE/live.log"
+      - name: Recheck canonical deployment and seal evidence
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/pt16-pages.mjs verify
+          cmp ../../qualification/pt16-live/pages-after.json "$FF_UX_EVIDENCE/new-deployment.json"
+          jq -e '.status=="passed" and (.results|length)==5' "$FF_UX_EVIDENCE/live-ux.json"
+          jq -n --arg source "$FF_SOURCE" --arg run "$GITHUB_RUN_ID" --arg deployment "$(jq -r .deployment "$FF_UX_EVIDENCE/new-deployment.json")" '{status:"passed",source:$source,run:$run,deployment:$deployment,publicMultiplayer:false,localChat:true,affectedFiles:4}' > "$FF_UX_EVIDENCE/STATUS.json"
+      - name: Seal diagnostics and evidence
+        if: always()
+        run: |
+          d="${FF_UX_EVIDENCE:-$RUNNER_TEMP/ffux01}"; mkdir -p "$d"
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ffux01-evidence
+          path: ${{ runner.temp }}/ffux01/
+          retention-days: 7
+      - name: Archive passing production evidence without repeating qualification
+        run: |
+          set -euo pipefail
+          d="$FF_UX_EVIDENCE"; dest=qualification/ffux01/live
+          jq -e '.status=="passed"' "$d/STATUS.json"
+          (cd "$d"; sha256sum -c SHA256SUMS)
+          mkdir -p "$dest"; cp -a "$d/." "$dest/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m 'FF-UX01: archive live fullscreen tabletop evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-ux01-fullscreen
+          git fetch origin refs/heads/implementation/ff-ux01-fullscreen
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/$dest"; sha256sum -c SHA256SUMS)

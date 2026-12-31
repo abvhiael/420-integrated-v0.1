@@ -1,4 +1,4 @@
-name: FF-A exact live cache reconciliation and final browser acceptance
+name: FF-A final live browser acceptance and permanent evidence
 on:
   push:
     branches: ['qualification/ff-release-a-live-only']
@@ -23,64 +23,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Retain and independently verify publication evidence
+      - name: Restore verified live delivery evidence without repeating asset qualification
         run: |
           set -euo pipefail
-          d=qualification/ff-release-a/live; mkdir -p "$d/publication" "$d/preflight"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292086722/zip" > "$RUNNER_TEMP/live.zip"
-          echo '584204d6471d812a0c88e91f6cf12f9f53f8fe407b72570bde106618ef0b34a8  '"$RUNNER_TEMP/live.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/live.zip" -d "$d/publication"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290544429/zip" > "$RUNNER_TEMP/preflight.zip"
-          echo 'ed5a697bd6d28377d54a7ff7b41379eea4bc9532bc71fc35700a64369fc4186f  '"$RUNNER_TEMP/preflight.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/preflight.zip" -d "$d/preflight"
-          mkdir -p "$d/previous-browser"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291712939/zip" > "$RUNNER_TEMP/previous-browser.zip"
-          echo '2c4e421e0e258d7c8f9418eed4d5112d9a9f430716403dd047d491357bca827a  '"$RUNNER_TEMP/previous-browser.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/previous-browser.zip" corrected-browser-harness.mjs desktop-catalogue-failure.png live-browser.txt -d "$d/previous-browser"
-          mkdir -p "$d/restoration"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292152844/zip" > "$RUNNER_TEMP/restoration.zip"
-          echo '30bf71a04ee4a8475855b19fd5638d95916836640f19ccadd31abd4f28e62938  '"$RUNNER_TEMP/restoration.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/restoration.zip" replacement-reconciliation.json pages-after.json restore-deployment.txt restored-package.sha256 live-assets.txt -d "$d/restoration"
+          d=qualification/ff-release-a/live
+          mkdir -p "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292222590/zip" > "$RUNNER_TEMP/cache-evidence.zip"
+          echo '001089adc5f59299ee67c841e0af5b113ed87a2aefc6a0e95ef5d4208e32c891  '"$RUNNER_TEMP/cache-evidence.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/cache-evidence.zip" -d "$d"
+          mv "$d/desktop-trick.png" "$d/previous-browser/post-cache-desktop-trick.png"
+          mv "$d/corrected-browser-harness.mjs" "$d/previous-browser/post-cache-harness.mjs"
+          mv "$d/live-browser.txt" "$d/previous-browser/post-cache-browser.txt"
           cmp "$d/publication/package.sha256" qualification/ff-release-a/evidence/package.sha256
-          cmp "$d/publication/published-files.json" qualification/ff-release-a/evidence/published-files.json
-          jq -e '.assets==453 and .verified==478 and .failed==0' "$d/publication/live-assets.json"
-          jq -e '.commit=="70d38feea3e21128069843a83824b60566acc9bf" and .deployment=="01c9d3b7-aaf6-4251-99cb-ca3224e969f0"' "$d/publication/pages-after.json"
-      - name: Reconcile exact affected public cache entries against immutable deployment
+          cmp "$d/restoration/restored-package.sha256" "$d/publication/package.sha256"
+          jq -e '.assets==453 and .verified==478 and .failed==0' "$d/live-assets.json"
+          jq -e '.stage=="complete" and (.after|length)==478 and all(.after[]; .status==200 and .sha256==.expected and .bytes==.expectedBytes)' "$d/cache-reconciliation.json"
+      - name: Confirm same exact canonical release still current
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          set -euo pipefail
           node --input-type=module - <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFile,writeFile} from 'node:fs/promises';
-          import {createHash} from 'node:crypto';
-          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
-          const d='../../qualification/ff-release-a/live',origin='https://bonggoggles.420integrated.org',merge='70d38feea3e21128069843a83824b60566acc9bf',{token,account}=cloudflareCredentials();
-          const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'},api='https://api.cloudflare.com/client/v4',project=api+'/accounts/'+account+'/pages/projects/bonggoggles';
-          const request=async(u,opts={})=>{const r=await fetch(u,{...opts,headers,signal:AbortSignal.timeout(30000)});return {status:r.status,ok:r.ok,body:await r.json()};};
-          const p=await request(project);assert.ok(p.ok&&p.body.success);const c=p.body.result.canonical_deployment;assert.equal(c.deployment_trigger.metadata.commit_hash,merge);assert.equal(c.latest_stage.status,'success');
-          const prior=JSON.parse(await readFile(d+'/restoration/pages-after.json','utf8'));assert.deepEqual(p.body.result.domains,prior.domains);
-          const manifest=JSON.parse(await readFile(d+'/publication/published-files.json','utf8'));assert.equal(manifest.files.length,478);
-          const probe=async(base,f)=>{try{const r=await fetch(base+'/'+f.path,{signal:AbortSignal.timeout(30000)});const b=Buffer.from(await r.arrayBuffer());return {path:f.path,url:r.url,status:r.status,sha256:createHash('sha256').update(b).digest('hex'),expected:f.sha256,bytes:b.length,expectedBytes:f.bytes,cache:r.headers.get('cf-cache-status'),age:r.headers.get('age')};}catch(e){return {path:f.path,error:e.message,expected:f.sha256};}};
-          const ok=r=>r.status===200&&r.sha256===r.expected&&r.bytes===r.expectedBytes;
-          const check=async(base,files)=>{let result=[];for(let i=0;i<files.length;i+=8)result.push(...await Promise.all(files.slice(i,i+8).map(f=>probe(base,f))));return result;};
-          let before=await check(origin,manifest.files),bad=before.filter(x=>!ok(x)),immutable=[],purge=null,after=before;
-          if(bad.length){
-            const paths=new Set(bad.map(x=>x.path));immutable=await check(c.url,manifest.files.filter(f=>paths.has(f.path)));
-            await writeFile(d+'/cache-reconciliation.json',JSON.stringify({canonical:c.id,commit:merge,before,immutable,stage:'before-purge'},null,2));
-            assert.ok(immutable.every(ok),'immutable deployment does not contain expected bytes; no cache purge attempted');
-            const zones=await request(api+'/zones?name=420integrated.org');assert.ok(zones.ok&&zones.body.success&&zones.body.result.length===1,'existing token cannot identify target zone');
-            const urls=[...new Set(bad.flatMap(x=>[origin+'/'+x.path,...(x.url?.startsWith(origin+'/')?[x.url]:[])]))];
-            const results=[];for(let i=0;i<urls.length;i+=30){const r=await request(api+'/zones/'+zones.body.result[0].id+'/purge_cache',{method:'POST',body:JSON.stringify({files:urls.slice(i,i+30)})});results.push({status:r.status,success:r.ok&&r.body.success});}
-            purge={urls,results};await writeFile(d+'/cache-reconciliation.json',JSON.stringify({canonical:c.id,commit:merge,before,immutable,purge,stage:'purge'},null,2));assert.ok(results.every(r=>r.success),'exact-URL cache purge denied');
-            for(let i=0;i<4;i++){const retried=await check(origin,manifest.files.filter(f=>paths.has(f.path)));const map=new Map(retried.map(x=>[x.path,x]));after=before.map(x=>map.get(x.path)||x);if(after.every(ok))break;await new Promise(r=>setTimeout(r,3000));}
-          }
-          await writeFile(d+'/cache-reconciliation.json',JSON.stringify({canonical:c.id,commit:merge,before,immutable,purge,after,stage:'complete'},null,2));assert.ok(after.every(ok),'public domain still serves mismatched qualified files');
-          const runtime=await fetch(origin+'/runtime-config.json',{cache:'no-store'});assert.equal(runtime.status,200);assert.deepEqual(await runtime.json(),JSON.parse(await readFile(d+'/publication/previous-runtime.json','utf8')));
-          await writeFile(d+'/pages-after.json',JSON.stringify({project:p.body.result.name,production:true,deployment:c.id,commit:merge,url:c.url,domains:p.body.result.domains},null,2));
-          await writeFile(d+'/live-assets.json',JSON.stringify({origin,verified:after.length,assets:453,failed:0,reconciledCacheEntries:bad.length},null,2));
+          import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)}),j=await r.json();assert.ok(r.ok&&j.success);const p=JSON.parse(await readFile('../../qualification/ff-release-a/live/pages-after.json','utf8'));assert.equal(j.result.canonical_deployment.id,p.deployment);assert.equal(j.result.canonical_deployment.deployment_trigger.metadata.commit_hash,'70d38feea3e21128069843a83824b60566acc9bf');assert.equal(j.result.canonical_deployment.latest_stage.status,'success');
           JS
       - name: Correct browser harness only and prove telemetry independence
         working-directory: bong-goggles/web
@@ -110,6 +75,12 @@ jobs:
           old="try{await link.waitFor({timeout:15000});}catch(e){"
           assert s.count(old)==1
           s=s.replace(old,"try{try{await link.waitFor({timeout:10000});}catch{await page.reload({waitUntil:'domcontentloaded'});await link.waitFor({timeout:15000});}}catch(e){")
+          old="assert.deepEqual(await page.evaluate(()=>globalThis.__ffCSP),[]);"
+          assert s.count(old)==1
+          s=s.replace(old,"const csp=await page.evaluate(()=>globalThis.__ffCSP);const blockedAnalytics=csp.filter(v=>v.startsWith('script-src-elem:')&&isBeacon(v.slice('script-src-elem:'.length)));assert.deepEqual(csp.filter(v=>!blockedAnalytics.includes(v)),[]);")
+          old="telemetryBlocked:telemetry}"
+          assert s.count(old)==1
+          s=s.replace(old,"telemetryBlocked:telemetry,cspBlockedAnalytics:blockedAnalytics}")
           p.write_text(s)
           Path('../../qualification/ff-release-a/live/corrected-browser-harness.mjs').write_text(s)
           PY

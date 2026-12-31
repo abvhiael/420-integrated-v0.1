@@ -1,6 +1,7 @@
 {
-  "scope": "targeted public cache reconciliation only if immutable deployment matches; no redeploy; final public browser acceptance",
+  "scope": "final browser only; expected CSP denial of exact Cloudflare analytics beacon, no CSP changes; preserve 478 passed live identity checks",
   "merge": "70d38feea3e21128069843a83824b60566acc9bf",
-  "restorationRun": 52875244499,
-  "restorationArtifact": 18292152844
+  "canonical": "f6ed30cc-6d09-4c48-8326-38f73acfba79",
+  "previousRun": 52875574626,
+  "previousArtifact": 18292222590
 }

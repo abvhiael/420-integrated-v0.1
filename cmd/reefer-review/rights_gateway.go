@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"strconv"
@@ -456,4 +457,23 @@ func runRRRightsGateway(ctx context.Context) error {
 		defer cancel()
 		return s.Shutdown(stop)
 	}
+}
+
+func runRRRightsSubject() error {
+	var req reefer.RightsAssertionRequest
+	d := json.NewDecoder(io.LimitReader(os.Stdin, 16385))
+	d.DisallowUnknownFields()
+	if d.Decode(&req) != nil || d.Decode(new(any)) != io.EOF {
+		return reefer.ErrRightsProvenance
+	}
+	subject, right, err := reefer.RevisionRightsIDs(req)
+	if err != nil {
+		return err
+	}
+	return json.NewEncoder(os.Stdout).Encode(map[string]string{
+		"subject_id": subject, "right_id": right,
+		"subject_type": rrRightsHash([]byte("420/REEFER-REVIEW/ARTICLE-REVISION/V1")),
+		"metadata_hash": subject, "provenance_hash": "0x"+req.BodyDigest,
+		"right_class": rrRightsHash([]byte("420/RIGHTS/CLASS/COPYRIGHT/V1")),
+	})
 }

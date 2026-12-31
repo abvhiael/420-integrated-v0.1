@@ -63,8 +63,7 @@ func TestRRR06LocalCanonicalRightsEVM(t *testing.T) {
 	}
 	mine := func() {
 		t.Helper()
-		var result any
-		if err := rpc.Call(ctx, "anvil_mine", []any{"0x5", "0x0"}, &result); err != nil {
+		if err := rpc.Call(ctx, "anvil_mine", []any{"0x5", "0x0"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	}

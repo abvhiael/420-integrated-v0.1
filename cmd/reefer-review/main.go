@@ -15,6 +15,10 @@ func main() {
 		exitOnError(runRRRightsGateway(ctx))
 		return
 	}
+	if len(os.Args) == 2 && os.Args[1] == "rights-subject" {
+		exitOnError(runRRRightsSubject())
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "rights-binding" {
 		exitOnError(runRRRightsBinding(ctx))
 		return

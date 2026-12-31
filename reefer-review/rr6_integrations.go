@@ -14,7 +14,7 @@ import (
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	notifyarch "github.com/420integrated/420-integrated/notifications/architecture"
- "github.com/420integrated/420-integrated/notifications/reefernotice"
+	"github.com/420integrated/420-integrated/notifications/reefernotice"
 	searcharch "github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 	searchresult "github.com/420integrated/420-integrated/search/result"
@@ -225,11 +225,16 @@ type Notifications420Adapter struct {
 	ArticleBaseURL string
 }
 
-func notificationEvent(p Publication, base string) (NotificationPublishRequest,error) {
+func notificationEvent(p Publication, base string) (NotificationPublishRequest, error) {
 	searchAdapter := Search420Adapter{Writer: discardSearchWriter{}, ArticleBaseURL: base}
- if _,err:=searchAdapter.buildResult(p);err!=nil{return NotificationPublishRequest{},err}
- canonicalURL,err:=searchAdapter.articleURL(p.ID);if err!=nil{return NotificationPublishRequest{},err}
- req:=NotificationPublishRequest{
+	if _, err := searchAdapter.buildResult(p); err != nil {
+		return NotificationPublishRequest{}, err
+	}
+	canonicalURL, err := searchAdapter.articleURL(p.ID)
+	if err != nil {
+		return NotificationPublishRequest{}, err
+	}
+	req := NotificationPublishRequest{
 		TargetService:  notifyarch.ServiceID,
 		EventID:        fmt.Sprintf("reefer-review:%s:revision:%d", p.ID, p.Revision),
 		SourceService:  ServiceID,
@@ -242,15 +247,22 @@ func notificationEvent(p Publication, base string) (NotificationPublishRequest,e
 		BlockNumber:    p.RightsProvenance.BlockNumber,
 		BlockHash:      p.RightsProvenance.BlockHash,
 		IdempotencyKey: integrationKey("notifications", p.ID, p.Revision, ""),
- Network:p.RightsProvenance.Network,GenesisHash:p.RightsProvenance.GenesisHash,
- }
- if p.PublishedAt!=nil{req.PublishedAt=p.PublishedAt.UTC()}
- return req,nil
+		Network:        p.RightsProvenance.Network, GenesisHash: p.RightsProvenance.GenesisHash,
+	}
+	if p.PublishedAt != nil {
+		req.PublishedAt = p.PublishedAt.UTC()
+	}
+	return req, nil
 }
-func (a Notifications420Adapter) Published(ctx context.Context,p Publication)error{
- if a.Authority==nil{return ErrIntegrationConfiguration}
- req,err:=notificationEvent(p,a.ArticleBaseURL);if err!=nil{return err}
- receipt, err := a.Authority.PublishReeferReview(ctx, req)
+func (a Notifications420Adapter) Published(ctx context.Context, p Publication) error {
+	if a.Authority == nil {
+		return ErrIntegrationConfiguration
+	}
+	req, err := notificationEvent(p, a.ArticleBaseURL)
+	if err != nil {
+		return err
+	}
+	receipt, err := a.Authority.PublishReeferReview(ctx, req)
 	if err != nil {
 		return err
 	}

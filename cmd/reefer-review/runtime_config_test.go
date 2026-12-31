@@ -55,8 +55,8 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	c.SearchSourceTokenEnv = "RR_CONFIG_SEARCH_SOURCE"
 	t.Setenv(c.SearchSourceTokenEnv, strings.Repeat("s", 48))
 	c.Notifications = bind("notifications", "publish")
- c.NotificationSourceTokenEnv="RR_CONFIG_NOTICE_SOURCE"
- t.Setenv(c.NotificationSourceTokenEnv,strings.Repeat("n",48))
+	c.NotificationSourceTokenEnv = "RR_CONFIG_NOTICE_SOURCE"
+	t.Setenv(c.NotificationSourceTokenEnv, strings.Repeat("n", 48))
 	c.Mail = bind("mail", "recipients", "send")
 	path := filepath.Join(dir, "config.json")
 	t.Setenv("REEFER_REVIEW_DEPLOYMENT_MODE", "integrated")

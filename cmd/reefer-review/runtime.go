@@ -7,6 +7,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"time"
 
@@ -72,12 +73,20 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		i := c.integrated
 		providers := map[string]*provider{}
 		var storageProfile reefer.BlobSecurityProfile
+		articleURL, err := url.Parse(i.ArticleURL)
+		if err != nil {
+			return r, err
+		}
+		origin := articleURL.Scheme + "://" + articleURL.Host
 		for _, spec := range providerSpecs(i) {
 			p := newProvider(spec, i, client)
 			providers[spec.name] = p
 			info, err := p.health(ctx)
 			if err != nil {
 				return r, fmt.Errorf("startup: %s provider unavailable or identity mismatch", spec.name)
+			}
+			if spec.name == "identity" && info.Origin != origin {
+				return r, errors.New("Wallet gateway origin does not match publication origin")
 			}
 			if spec.name == "storage" {
 				storageProfile = info.Storage
@@ -105,17 +114,22 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		if err != nil {
 			return r, err
 		}
+		store := svc.Store.(*reefer.DurableStore)
+		h.set("publication-state", true, true)
+		r.workers = append(r.workers, worker{"publication-state", true, c.interval, store.Check})
 		api, err := reefer.NewIdentityBoundHTTP(svc, news, reefer.SessionSecurity{Verifier: providers["identity"], ExpectedChainID: i.ChainID, ExpectedNetwork: i.Network})
 		if err != nil {
 			return r, err
 		}
 		api.NewsFeedCheckpointPath = c.checkpoint
+		api.WalletSession = walletSessionProxy(providers["identity"], origin)
 		h.set("outbox", false, false)
 		bundle.Reconciler.Store = svc.Store
 		r.workers = append(r.workers, worker{"outbox", false, c.interval, func(ctx context.Context) error {
 			_, err := bundle.Reconciler.ReconcileOnce(ctx)
 			return err
 		}})
+		r.publicationPath = store.Path()
 		r.handler = h.wrap(api.Handler(), c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")

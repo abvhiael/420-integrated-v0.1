@@ -10,6 +10,8 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+
+	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
 
 type SessionTokenProvider interface {
@@ -62,8 +64,10 @@ func (c Client) token(ctx context.Context, mode authMode) (string, error) {
 
 func (c Client) do(ctx context.Context, method, path string, mode authMode, in any, out any) error {
 	base := strings.TrimRight(c.BaseURL, "/")
-	if _, err := url.ParseRequestURI(base); err != nil {
-		return err
+	u, err := url.Parse(base)
+	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" ||
+		(u.Scheme != "https" && !(u.Scheme == "http" && (u.Hostname() == "127.0.0.1" || u.Hostname() == "::1"))) {
+		return errors.New("reefer review client: HTTPS or local loopback required")
 	}
 	var body io.Reader
 	if in != nil {
@@ -92,7 +96,9 @@ func (c Client) do(ctx context.Context, method, path string, mode authMode, in a
 	if hc == nil {
 		hc = http.DefaultClient
 	}
-	resp, err := hc.Do(req)
+	copyClient := *hc
+	copyClient.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	resp, err := copyClient.Do(req)
 	if err != nil {
 		return err
 	}
@@ -126,6 +132,15 @@ func (c Client) UpdatePublication(ctx context.Context, id string, req any) (map[
 	var out map[string]any
 	err := c.do(ctx, http.MethodPut, "/v1/publications/"+url.PathEscape(id), authRequired, req, &out)
 	return out, err
+}
+
+// UpdatePublicationAtRevision rejects accidental blind overwrites in clients
+// that have retrieved a specific committed revision.
+func (c Client) UpdatePublicationAtRevision(ctx context.Context, id string, req reefer.UpdatePublicationRequest) (map[string]any, error) {
+	if req.ExpectedRevision < 1 {
+		return nil, reefer.ErrInvalidInput
+	}
+	return c.UpdatePublication(ctx, id, req)
 }
 
 func (c Client) Publish(ctx context.Context, id string) (map[string]any, error) {
@@ -223,4 +238,41 @@ func (c Client) NewsTopics(ctx context.Context) (map[string]any, error) {
 	var out map[string]any
 	err := c.do(ctx, http.MethodGet, "/v1/news/topics", authNone, nil, &out)
 	return out, err
+}
+
+func (c Client) WalletConfig(ctx context.Context) (reefer.WalletSessionConfig, error) {
+	var out reefer.WalletSessionConfig
+	err := c.do(ctx, http.MethodGet, "/v1/wallet/session/config", authNone, nil, &out)
+	return out, err
+}
+
+func (c Client) BeginWalletSession(ctx context.Context, req reefer.WalletSessionBegin) (reefer.WalletSessionChallenge, error) {
+	var out reefer.WalletSessionChallenge
+	err := c.do(ctx, http.MethodPost, "/v1/wallet/session/begin", authNone, req, &out)
+	return out, err
+}
+
+func (c Client) CompleteWalletSession(ctx context.Context, req reefer.WalletSessionComplete) (reefer.WalletSessionGrant, error) {
+	var out reefer.WalletSessionGrant
+	err := c.do(ctx, http.MethodPost, "/v1/wallet/session/complete", authNone, req, &out)
+	return out, err
+}
+
+func (c Client) WalletSessionStatus(ctx context.Context) (reefer.SessionClaims, error) {
+	var out reefer.SessionClaims
+	err := c.do(ctx, http.MethodGet, "/v1/wallet/session/status", authRequired, nil, &out)
+	return out, err
+}
+
+func (c Client) EndWalletSession(ctx context.Context) error {
+	var out struct {
+		Revoked bool `json:"revoked"`
+	}
+	if err := c.do(ctx, http.MethodPost, "/v1/wallet/session/logout", authRequired, nil, &out); err != nil {
+		return err
+	}
+	if !out.Revoked {
+		return errors.New("reefer review client: revocation not confirmed")
+	}
+	return nil
 }

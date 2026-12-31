@@ -6,6 +6,9 @@ const state = {
   sessionToken: "",
   sessionSubject: "",
   sessionCapabilities: [],
+  sessionExpiry: 0,
+  sessionEpoch: 0,
+  sessionTimer: null,
   source: "",
   topic: "",
   newsCursor: "",
@@ -31,54 +34,200 @@ function authHeaders(extra = {}) {
 }
 
 function clearSession() {
+  state.sessionEpoch += 1;
+  clearTimeout(state.sessionTimer);
+  state.sessionTimer = null;
+  state.sessionExpiry = 0;
   state.sessionToken = "";
   state.sessionSubject = "";
   state.sessionCapabilities = [];
   $("#session-state").textContent = "Not connected. Session credentials stay in memory and are never written to browser storage.";
   $("#session-connect").disabled = false;
   $("#session-scope").disabled = false;
+  $("#session-profile").disabled = false;
   $("#session-disconnect").disabled = true;
+  $("#editorial-list").replaceChildren();
+  $("#moderation-list").replaceChildren();
+  $("#article-content").replaceChildren();
+  clearEdit();
+  $("#draft-form").reset();
+  $("#draft-status").textContent = "";
+}
+
+const walletSessionBase = "/v1/wallet/session/";
+const reeferAudience = "420/service/reefer-review/v1";
+const walletAddress = /^0x[0-9a-f]{40}$/;
+const identityProfile = /^0x[0-9a-f]{64}$/;
+const opaqueSession = /^[A-Za-z0-9_-]{43}$/;
+
+async function gatewayJSON(path, method = "GET", body, token = "") {
+  const headers = {Accept:"application/json"};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(walletSessionBase + path, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+    credentials:"omit", cache:"no-store", redirect:"error",
+  });
+  if (!response.ok || !String(response.headers.get("content-type")).startsWith("application/json")) {
+    throw new Error("Wallet session gateway unavailable or request denied");
+  }
+  return response.json();
+}
+
+function canonicalWalletGateway(provider) {
+  return {
+    async requestSession({audience, capabilities}) {
+      const capability = capabilities?.[0];
+      if (audience !== reeferAudience || capabilities.length !== 1 ||
+          !["reefer.author","reefer.publisher","reefer.moderator"].includes(capability)) {
+        throw new Error("Invalid requested scope");
+      }
+      const cfg = await gatewayJSON("config");
+      if (cfg.protocol !== "reefer-wallet-session-v1" || cfg.origin !== location.origin ||
+          cfg.network !== "local" || !Number.isSafeInteger(cfg.chain_id) || cfg.chain_id <= 0) {
+        throw new Error("Unverified Wallet gateway configuration");
+      }
+      const profile = $("#session-profile").value.trim().toLowerCase();
+      if (!identityProfile.test(profile) || /^0x0{64}$/.test(profile)) throw new Error("Enter your Identity420 profile ID");
+      const accounts = await provider.request({method:"eth_requestAccounts"});
+      const wallet = String(accounts?.[0] || "").toLowerCase();
+      if (!walletAddress.test(wallet) || /^0x0{40}$/.test(wallet)) throw new Error("No Wallet account selected");
+      const current = async () => {
+        const values = await provider.request({method:"eth_accounts"});
+        const chain = await provider.request({method:"eth_chainId"});
+        if (String(values?.[0] || "").toLowerCase() !== wallet || Number(chain) !== cfg.chain_id) {
+          throw new Error("Wallet account or network changed");
+        }
+      };
+      await current();
+      const code = await provider.request({method:"eth_getCode",params:[wallet,"latest"]});
+      if (typeof code !== "string" || !/^0x(?:[0-9a-fA-F]{2})*$/.test(code)) throw new Error("Wallet type unavailable");
+      const kind = code === "0x" ? "eoa" : "contract";
+      const challenge = await gatewayJSON("begin","POST",{wallet,profile,kind,capability,chain_id:cfg.chain_id});
+      const expiry = Date.parse(challenge.expires_at);
+      if (!opaqueSession.test(challenge.id) || !Number.isFinite(expiry) ||
+          expiry <= Date.now() || expiry > Date.now()+125000) throw new Error("Invalid Wallet challenge");
+      const expected = [
+        "ReeferReview application session", "Origin: "+cfg.origin, "Audience: "+reeferAudience,
+        "Chain ID: "+cfg.chain_id, "Network: "+cfg.network, "Wallet: "+wallet,
+        "Identity profile: "+profile, "Kind: "+kind, "Capability: "+capability,
+        "Nonce: "+challenge.id, "Expires (Unix): "+Math.floor(expiry/1000),
+        "Purpose: editorial application access only. No transaction, spending, contract execution or financial authority.",
+      ].join("\n");
+      if (challenge.message !== expected) throw new Error("Untrusted signing challenge");
+      const bytes = new TextEncoder().encode(expected);
+      const message = "0x"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+      await current();
+      const signature = await provider.request({method:"personal_sign",params:[message,wallet]});
+      await current();
+      const grant = await gatewayJSON("complete","POST",{challenge_id:challenge.id,signature});
+      try {
+        await current();
+        if (!opaqueSession.test(grant.token) || grant.subject !== profile || grant.wallet !== wallet ||
+            !Array.isArray(grant.capabilities) || grant.capabilities.length !== 1 ||
+            grant.capabilities[0] !== capability || !(Date.parse(grant.expires_at) > Date.now()) ||
+            Date.parse(grant.expires_at) > Date.now()+905000) throw new Error("Invalid session grant");
+        const status = await gatewayJSON("status","GET",undefined,grant.token);
+        if (status.Subject !== profile || status.Wallet !== wallet || status.Audience !== reeferAudience ||
+            status.ChainID !== cfg.chain_id || status.Network !== cfg.network ||
+            status.IdentityActive !== true || status.Revoked !== false ||
+            status.Capabilities?.[capability] !== true || Date.parse(status.ExpiresAt) !== Date.parse(grant.expires_at)) {
+          throw new Error("Session status not verified");
+        }
+        await current();
+        return grant;
+      } catch (error) {
+        if (opaqueSession.test(grant?.token || "")) {
+          try { await gatewayJSON("logout","POST",undefined,grant.token); } catch {}
+        }
+        throw error;
+      }
+    },
+    async endSession(token) {
+      const result = await gatewayJSON("logout","POST",undefined,token);
+      if (result.revoked !== true) throw new Error("Session revocation not confirmed");
+    },
+  };
+}
+
+function activeGateway() {
+  return window.ethereum && typeof window.ethereum.request === "function"
+    ? canonicalWalletGateway(window.ethereum) : null;
 }
 
 async function connectWalletSession() {
-  const gateway = window.ReeferReviewWalletSession;
+  // The previous deployment seam is now backed by the canonical injected
+  // Wallet provider; browser capability requests never determine authority.
+  const gateway = activeGateway();
+  window.ReeferReviewWalletSession = gateway;
   if (!gateway || typeof gateway.requestSession !== "function") {
     setStatus("A qualified 420 Wallet authentication gateway is not available in this deployment.", true);
     return;
   }
+  const ticket = ++state.sessionEpoch;
+  $("#session-connect").disabled = true;
+  $("#session-scope").disabled = true;
+  $("#session-profile").disabled = true;
   try {
     const requestedCapability = $("#session-scope").value;
     const session = await gateway.requestSession({
       audience: "420/service/reefer-review/v1",
       capabilities: [requestedCapability],
     });
-    const token = typeof session?.token === "string" ? session.token.trim() : "";
-    if (!token || /[\s,]/.test(token)) throw new Error("invalid session token");
-    state.sessionToken = token;
-    state.sessionSubject = typeof session?.subject === "string" ? session.subject.trim() : "";
-    state.sessionCapabilities = Array.isArray(session?.capabilities) ? session.capabilities.filter((v)=>typeof v==="string") : [];
-    $("#session-state").textContent = state.sessionSubject
-      ? `Connected as ${state.sessionSubject}. Session is memory-only.`
-      : "Verified Wallet session connected. Session is memory-only.";
-    $("#session-connect").disabled = true;
-    $("#session-scope").disabled = true;
+    if (ticket !== state.sessionEpoch) {
+      try { await gateway.endSession(session.token); } catch {}
+      return;
+    }
+    state.sessionToken = session.token;
+    state.sessionSubject = session.subject;
+    state.sessionCapabilities = session.capabilities;
+    state.sessionExpiry = Date.parse(session.expires_at);
+    state.sessionTimer = setTimeout(()=>void disconnectWalletSession("Wallet session expired."),Math.max(0,state.sessionExpiry-Date.now()));
+    $("#session-state").textContent = `Connected as ${state.sessionSubject}. Session is memory-only.`;
     $("#session-disconnect").disabled = false;
     setStatus("Verified ReeferReview session connected.");
     if (state.route === "editorial" || state.route === "moderation" || state.route === "article") refreshRoute();
   } catch (error) {
+    if (ticket !== state.sessionEpoch) return;
     clearSession();
     setStatus(`Wallet session failed: ${error.message || "authentication unavailable"}`, true);
   }
 }
 
+async function disconnectWalletSession(message = "Signed out.") {
+  const token = state.sessionToken;
+  const gateway = window.ReeferReviewWalletSession;
+  clearSession();
+  const ticket = state.sessionEpoch;
+  // Immediately clear restricted UI; confirm remote revocation separately.
+  if(state.route==="editorial"||state.route==="moderation"||state.route==="article") refreshRoute();
+  try {
+    if (token) {
+      if (!gateway || typeof gateway.endSession !== "function") throw new Error("No session gateway");
+      await gateway.endSession(token);
+    }
+    if (ticket === state.sessionEpoch) setStatus(message);
+  } catch {
+    if (ticket === state.sessionEpoch) setStatus("Local session cleared; remote sign-out could not be confirmed.",true);
+  }
+}
+
 async function getJSON(path, options = {}) {
+  const epoch = state.sessionEpoch;
+  const authenticated = Boolean(options.headers?.Authorization);
   const response = await fetch(path, {
     ...options,
+    redirect: "error",
+    cache: authenticated ? "no-store" : "default",
     headers: { Accept: "application/json", ...(options.headers || {}) },
   });
   let body = {};
   try { body = await response.json(); } catch { body = {}; }
+  if (authenticated && epoch !== state.sessionEpoch) throw new Error("Session changed");
   if (!response.ok) {
+    if (authenticated && state.sessionToken && [401,503].includes(response.status)) {
+      void disconnectWalletSession("Wallet session no longer verified.");
+    }
     const error = new Error(body.error || "REQUEST_FAILED");
     error.status = response.status;
     throw error;
@@ -355,13 +504,13 @@ async function selectForEdit(id) {
   try {
     const data=await getJSON(`/v1/publications/${encodeURIComponent(id)}`,{headers:authHeaders()});
     const p=data.publication;
-    $("#edit-id").value=p.id; $("#edit-title").value=p.title||""; $("#edit-summary").value=p.summary||"";
+    $("#edit-id").value=p.id; $("#edit-id").dataset.revision=String(p.revision); $("#edit-title").value=p.title||""; $("#edit-summary").value=p.summary||"";
     $("#edit-body").value=data.body||""; $("#edit-visibility").value=p.visibility||"PUBLIC";
     $("#edit-title").focus(); setStatus(`Editing “${p.title}” revision ${p.revision||1}.`);
   } catch(error) { setStatus(`Cannot edit: ${error.message}`,true); }
 }
 function clearEdit() {
-  $("#edit-id").value=""; $("#edit-title").value=""; $("#edit-summary").value=""; $("#edit-body").value=""; $("#edit-visibility").value="PUBLIC";
+  $("#edit-id").value=""; delete $("#edit-id").dataset.revision; $("#edit-title").value=""; $("#edit-summary").value=""; $("#edit-body").value=""; $("#edit-visibility").value="PUBLIC";
 }
 async function publishPublication(id) {
   try {
@@ -502,15 +651,12 @@ function showRoute(route,id="") {
 function refreshRoute(){const parsed=parseRoute();showRoute(parsed.route,parsed.id);}
 
 $("#session-connect").addEventListener("click", connectWalletSession);
-$("#session-disconnect").addEventListener("click", ()=>{
-  const gateway = window.ReeferReviewWalletSession;
-  if (gateway && typeof gateway.endSession === "function") {
-    try { gateway.endSession(); } catch {}
+$("#session-disconnect").addEventListener("click", ()=>void disconnectWalletSession());
+if (window.ethereum && typeof window.ethereum.on === "function") {
+  for (const event of ["accountsChanged","chainChanged","disconnect"]) {
+    window.ethereum.on(event,()=>void disconnectWalletSession("Wallet changed. Reconnect to continue."));
   }
-  clearSession();
-  setStatus("Signed out.");
-  if(state.route==="editorial"||state.route==="moderation"||state.route==="article") refreshRoute();
-});
+}
 $$("[data-news-section]").forEach((button)=>button.addEventListener("click",()=>{state.topic=button.dataset.newsSection;state.newsCursor="";const filter=$("#topic-filter");filter.value=state.topic; if(filter.value!==state.topic) filter.value=""; $$("[data-news-section]").forEach((b)=>b.setAttribute("aria-pressed",String(b===button)));location.hash="news";refreshRoute();}));
 $("#source-filter").addEventListener("change",(e)=>{state.source=e.target.value;state.newsCursor="";refreshRoute();});
 $("#topic-filter").addEventListener("change",(e)=>{state.topic=e.target.value;state.newsCursor="";refreshRoute();});
@@ -550,11 +696,27 @@ $("#edit-form").addEventListener("submit",async(e)=>{
   try {
     await getJSON(`/v1/publications/${encodeURIComponent(id)}`,{
       method:"PUT",headers:authHeaders({"Content-Type":"application/json"}),
-      body:JSON.stringify({title:$("#edit-title").value,summary:$("#edit-summary").value,body:$("#edit-body").value,visibility:$("#edit-visibility").value})
+      body:JSON.stringify({expected_revision:Number($("#edit-id").dataset.revision),title:$("#edit-title").value,summary:$("#edit-summary").value,body:$("#edit-body").value,visibility:$("#edit-visibility").value})
     });
     setStatus("Revision saved."); clearEdit(); state.editorialCursor=""; loadEditorial();
-  } catch(error){setStatus(`Revision failed: ${error.message}`,true);}
+  } catch(error){setStatus(error.message==="CONFLICT"?"Revision conflict. Your unsaved text is retained; reload the publication before retrying.":`Revision failed: ${error.message}`,true);}
 });
 
+async function refreshWalletSession() {
+  const token = state.sessionToken;
+  const ticket = state.sessionEpoch;
+  if (!token) return;
+  try {
+    const claims = await gatewayJSON("status","GET",undefined,token);
+    if (ticket !== state.sessionEpoch) return;
+    if (!claims.IdentityActive || claims.Revoked || claims.Subject !== state.sessionSubject ||
+        claims.Audience !== reeferAudience || !(Date.parse(claims.ExpiresAt) > Date.now())) {
+      throw new Error("Session invalid");
+    }
+  } catch {
+    if (ticket === state.sessionEpoch) await disconnectWalletSession("Wallet session no longer verified.");
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void refreshWalletSession();});
 window.addEventListener("hashchange",refreshRoute);
 document.addEventListener("DOMContentLoaded",()=>{refreshRoute();void loadSourcesAndTopics();});

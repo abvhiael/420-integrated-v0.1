@@ -46,7 +46,7 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 		}
 		return providerConfig{URL: "https://" + name + ".example", TokenEnv: key, Paths: paths}
 	}
-	c.Identity = bind("identity", "verify")
+	c.Identity = bind("identity", "verify", "begin", "complete", "logout")
 	c.Rights = bind("rights", "assert")
 	c.Storage = bind("storage", "put", "get")
 	c.Search = bind("search", "upsert", "delete", "list")
@@ -73,6 +73,12 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	if _, err := loadRuntimeConfig(); err != nil {
 		t.Fatal(err)
 	}
+	c.StorageTopology = "multi-instance"
+	write()
+	if _, err := loadRuntimeConfig(); err == nil {
+		t.Fatal("unsupported multi-instance topology accepted")
+	}
+	c.StorageTopology = "single-instance-local"
 	c.Storage.URL = "http://storage.example"
 	write()
 	if _, err := loadRuntimeConfig(); err == nil {

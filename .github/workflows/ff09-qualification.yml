@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ca0d5fdf0854fffcbad724cd4472e6b7fca77859
+          ref: 7d323a2d9e001ca3c831eacaefba7cec2d457f57
           fetch-depth: 1
       - uses: actions/setup-go@v5
         with:
@@ -37,7 +37,7 @@ jobs:
       - name: Exact-source qualification manifest
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "ca0d5fdf0854fffcbad724cd4472e6b7fca77859"
+          test "$(git rev-parse HEAD)" = "7d323a2d9e001ca3c831eacaefba7cec2d457f57"
           echo "FF09_WEB_ROOT=$RUNNER_TEMP/ff09-web" >> "$GITHUB_ENV"
           mkdir -p qualification/ff09/evidence
           git rev-parse HEAD > qualification/ff09/evidence/SOURCE
@@ -73,6 +73,13 @@ jobs:
           unzip -t "$RUNNER_TEMP/ff09-appearance.zip"
           unzip -q "$RUNNER_TEMP/ff09-appearance.zip" SOURCE browser.txt corrective-files.txt -d "$d/appearance-diagnostic"
           test "$(cat "$d/appearance-diagnostic/SOURCE")" = "9e656177ea0b8c5b6aae0bbc8a44b89e29028851"
+          mkdir -p "$d/readiness-diagnostic"
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18306332808/zip > "$RUNNER_TEMP/ff09-readiness.zip"
+          echo '00ff568a3a6a709ca05bfe12ada2b276cf063e0c03a02ef2d4000683d5f5d1fd  '"$RUNNER_TEMP/ff09-readiness.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/ff09-readiness.zip"
+          unzip -q "$RUNNER_TEMP/ff09-readiness.zip" SOURCE browser.txt corrective-files.txt -d "$d/readiness-diagnostic"
+          test "$(cat "$d/readiness-diagnostic/SOURCE")" = "ca0d5fdf0854fffcbad724cd4472e6b7fca77859"
+          grep -F 'FF09_BROWSER_READY_PASS' "$d/readiness-diagnostic/browser.txt"
           node --check bong-goggles/web/core/forty-fives-online.js
           node --check bong-goggles/web/test/ff09-browser.mjs
       - name: Stage restricted candidate and install Chromium
@@ -91,6 +98,7 @@ jobs:
           set -euo pipefail
           d=qualification/ff09/evidence
           grep -F 'FF09_SOCIAL_PASS' "$d/initial/postgres.txt"
+          grep -F 'FF09_BROWSER_ABANDONMENT_PASS' "$d/browser.txt"
           grep -F 'FF09_BROWSER_PASS' "$d/browser.txt"
           grep -F -- '--- PASS: TestFF09AuthoritativeAchievementFacts' "$d/initial/achievements.txt"
           grep -F -- '--- PASS: TestFF09AchievementThresholds' "$d/initial/achievements.txt"

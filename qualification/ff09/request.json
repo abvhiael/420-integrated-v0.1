@@ -1,7 +1,7 @@
 {
-  "source": "ca0d5fdf0854fffcbad724cd4472e6b7fca77859",
-  "scope": "Browser-only; retain original passing evidence and three browser diagnostics",
-  "priorRun": 52906265426,
-  "priorArtifact": 18305991999,
-  "correction": "Coherent room and lobby revision; explicit current revision consent; persistent action error and browser diagnostics"
+  "source": "7d323a2d9e001ca3c831eacaefba7cec2d457f57",
+  "scope": "Single affected browser-to-browser integration test; retain all passing server/protocol evidence and four browser diagnostics",
+  "priorRun": 52907056755,
+  "priorArtifact": 18306332808,
+  "correction": "Fresh authoritative revision for explicitly confirmed abandonment; bounded retry only on definitive 409; verify server substitution and peer/spectator notices"
 }

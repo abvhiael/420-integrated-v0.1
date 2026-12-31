@@ -11,7 +11,6 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
-	"sync"
 	"time"
 )
 
@@ -23,9 +22,7 @@ type NewsRepository interface {
 }
 
 type FileNewsStore struct {
-	mu    sync.RWMutex
-	path  string
-	items map[string]ExternalNewsItem
+	path string
 }
 
 type newsDiskState struct {
@@ -38,59 +35,64 @@ func OpenFileNewsStore(path string) (*FileNewsStore, error) {
 	if path == "" {
 		return nil, ErrInvalidInput
 	}
-	store := &FileNewsStore{path: path, items: map[string]ExternalNewsItem{}}
-	b, err := os.ReadFile(path)
-	if errors.Is(err, os.ErrNotExist) {
-		return store, nil
+	abs, e := filepath.Abs(path)
+	if e != nil {
+		return nil, e
 	}
-	if err != nil {
-		return nil, err
+	s := &FileNewsStore{path: abs}
+	if _, e = s.snapshot(); e != nil {
+		return nil, e
+	}
+	return s, nil
+}
+func (s *FileNewsStore) snapshot() (map[string]ExternalNewsItem, error) {
+	b, e := os.ReadFile(s.path)
+	if errors.Is(e, os.ErrNotExist) {
+		return map[string]ExternalNewsItem{}, nil
+	}
+	if e != nil {
+		return nil, e
 	}
 	var state newsDiskState
-	if err := json.Unmarshal(b, &state); err != nil {
-		return nil, err
+	if e = json.Unmarshal(b, &state); e != nil {
+		return nil, e
 	}
-	if state.Schema != "420-reefer-review-news-store-v1" {
+	if state.Schema != "420-reefer-review-news-store-v1" || state.Items == nil {
 		return nil, ErrInvalidInput
 	}
-	if state.Items != nil {
-		store.items = state.Items
-	}
-	return store, nil
-}
-
-func (s *FileNewsStore) persistLocked() error {
-	dir := filepath.Dir(s.path)
-	if dir != "." {
-		if err := os.MkdirAll(dir, 0o700); err != nil {
-			return err
+	for id, item := range state.Items {
+		if id == "" || item.ID != id {
+			return nil, ErrInvalidInput
 		}
 	}
-	state := newsDiskState{Schema: "420-reefer-review-news-store-v1", Items: s.items}
-	b, err := json.MarshalIndent(state, "", "  ")
-	if err != nil {
-		return err
-	}
-	b = append(b, '\n')
-	tmp := s.path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, s.path)
+	return state.Items, nil
 }
-
+func (s *FileNewsStore) persistLocked(items map[string]ExternalNewsItem) error {
+	return persistNewsJSON(s.path, newsDiskState{Schema: "420-reefer-review-news-store-v1", Items: items})
+}
 func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsItem) (NewsIngestStats, error) {
 	select {
 	case <-ctx.Done():
 		return NewsIngestStats{}, ctx.Err()
 	default:
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	unlock, err := lockNewsFile(ctx, s.path)
+	if err != nil {
+		return NewsIngestStats{}, err
+	}
+	defer unlock()
+	items, err := s.snapshot()
+	if err != nil {
+		return NewsIngestStats{}, err
+	}
 
 	stats := NewsIngestStats{}
+	urlIndex := map[string]string{}
 	guidIndex := map[string]string{}
-	for id, item := range s.items {
+	for id, item := range items {
+		if item.CanonicalURL != "" {
+			urlIndex[item.CanonicalURL] = id
+		}
 		if item.SourceID != "" && item.FeedGUID != "" {
 			guidIndex[item.SourceID+"\x00"+item.FeedGUID] = id
 		}
@@ -111,25 +113,41 @@ func (s *FileNewsStore) UpsertMany(ctx context.Context, incoming []ExternalNewsI
 				stats.Duplicate++
 			}
 		}
-		if old, ok := s.items[item.ID]; ok {
+		if canonicalID, ok := urlIndex[item.CanonicalURL]; ok && item.CanonicalURL != "" && canonicalID != item.ID {
+			stats.Duplicate++
+			continue
+		}
+		if old, ok := items[item.ID]; ok {
+			if old.SourceID != item.SourceID || item.LastSeenAt.Before(old.LastSeenAt) {
+				stats.Duplicate++
+				continue
+			}
+			if old.CanonicalURL != item.CanonicalURL {
+				delete(urlIndex, old.CanonicalURL)
+			}
+			urlIndex[item.CanonicalURL] = item.ID
+			if item.FeedGUID != "" {
+				guidIndex[item.SourceID+"\x00"+item.FeedGUID] = item.ID
+			}
 			item.DiscoveredAt = old.DiscoveredAt
-			if old.Status == NewsHidden {
-				item.Status = NewsHidden
+			if old.Status == NewsHidden || old.Status == NewsExpired {
+				item.Status = old.Status
 			}
 			if item.LastSeenAt.Before(old.LastSeenAt) {
 				item.LastSeenAt = old.LastSeenAt
 			}
-			s.items[item.ID] = item
+			items[item.ID] = item
 			stats.Updated++
 			continue
 		}
-		s.items[item.ID] = item
+		items[item.ID] = item
 		stats.Inserted++
+		urlIndex[item.CanonicalURL] = item.ID
 		if item.FeedGUID != "" {
 			guidIndex[item.SourceID+"\x00"+item.FeedGUID] = item.ID
 		}
 	}
-	if err := s.persistLocked(); err != nil {
+	if err := s.persistLocked(items); err != nil {
 		return NewsIngestStats{}, err
 	}
 	return stats, nil
@@ -141,9 +159,11 @@ func (s *FileNewsStore) Get(ctx context.Context, id string) (ExternalNewsItem, e
 		return ExternalNewsItem{}, ctx.Err()
 	default:
 	}
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	item, ok := s.items[id]
+	items, err := s.snapshot()
+	if err != nil {
+		return ExternalNewsItem{}, err
+	}
+	item, ok := items[id]
 	if !ok || item.Status != NewsVisible {
 		return ExternalNewsItem{}, ErrNotFound
 	}
@@ -228,14 +248,17 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 		return NewsPage{}, ErrInvalidInput
 	}
 
-	s.mu.RLock()
-	rows := make([]ExternalNewsItem, 0, len(s.items))
-	for _, item := range s.items {
-		if newsMatches(item, opts) {
+	items, err := s.snapshot()
+	if err != nil {
+		return NewsPage{}, err
+	}
+	rows := make([]ExternalNewsItem, 0, len(items))
+	for _, item := range items {
+		item, visible := publicNewsItem(item, opts.sources)
+		if visible && newsMatches(item, opts) {
 			rows = append(rows, item)
 		}
 	}
-	s.mu.RUnlock()
 
 	sort.Slice(rows, func(i, j int) bool {
 		ti, tj := effectiveNewsTime(rows[i]), effectiveNewsTime(rows[j])
@@ -282,10 +305,16 @@ func (s *FileNewsStore) List(ctx context.Context, opts NewsListOptions) (NewsPag
 }
 
 func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {
-	s.mu.RLock()
+	return s.topicsForSources(ctx, nil)
+}
+func (s *FileNewsStore) topicsForSources(ctx context.Context, sources map[string]NewsSource) ([]string, error) {
+	items, err := s.snapshot()
+	if err != nil {
+		return nil, err
+	}
 	set := map[string]string{}
-	for _, item := range s.items {
-		if item.Status != NewsVisible {
+	for _, item := range items {
+		if _, visible := publicNewsItem(item, sources); !visible {
 			continue
 		}
 		for _, topic := range item.Topics {
@@ -295,7 +324,6 @@ func (s *FileNewsStore) Topics(ctx context.Context) ([]string, error) {
 			}
 		}
 	}
-	s.mu.RUnlock()
 	out := make([]string, 0, len(set))
 	for _, topic := range set {
 		out = append(out, topic)

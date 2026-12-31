@@ -118,6 +118,7 @@ func (c *Consumer) Discover(ctx context.Context,q string)([]result.Result,error)
   n:=*r.Provenance.BlockNumber;if n>safe{continue}
   b,ok:=blocks[n];if !ok{b,e=c.reader.Block(ctx,strconv.FormatUint(n,10));if e!=nil{return nil,ErrUnavailable};blocks[n]=b}
   if b.ChainID!=st.ChainID||b.Number!=strconv.FormatUint(n,10)||!strings.EqualFold(b.Hash,r.Provenance.BlockHash){continue}
+  if n==head&&!strings.EqualFold(b.Hash,st.IndexedHeadHash){return nil,ErrUnavailable}
   r.Provenance.IndexedHeight=&head;r.Provenance.SafeHeight=&safe
   if st.Finality.Mode=="finalized"{r.Provenance.FinalizedHeight=&safe}else{r.Provenance.Finality=result.FinalitySafe}
   out=append(out,r)

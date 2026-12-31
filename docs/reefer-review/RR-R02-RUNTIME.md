@@ -24,3 +24,9 @@ Affected tests: go test -race ./cmd/reefer-review/... ./reefer-review/...; go ve
 The extracted supervisor and lifecycle tests also passed locally under Go 1.23.2 race detection, including actual loopback HTTP service shutdown, dependency health transitions and worker retry/cancellation. Source Git blobs: f29ce5c0db82101b328e155b563f07dd7749de55 and f231b78c058c7e869dd3918a8846cbfd11cc56ea. Together with the configuration tests, five targeted tests passed. These do not constitute the complete provider-backed composition qualification.
 
 Qualification candidate also exercises public publication, Rights provenance, Storage readback after restart, and Search, Notifications and Mail transports against a local TLS fixture. No fixture receipt constitutes canonical live service evidence. The original audit verifier is retained unchanged; the executable independently enforces supported deployment modes. Qualification and main integration remain pending.
+
+RR-R05 supersedes the Storage binding above: integrated mode requires `storage_key_env` and the canonical encrypted owner gateway protocol. See [RR-R05-STORAGE.md](RR-R05-STORAGE.md) for exact admission, backup and retention configuration. Existing news-only mode is unchanged.
+
+RR-R06 supersedes the Rights binding: integrated mode requires the canonical revision-bound Rights gateway protocol and explicit revalidate path. See [RR-R06-RIGHTS.md](RR-R06-RIGHTS.md) for Registry, finalized evidence and live binding configuration.
+
+RR-R07 supersedes the Search binding: `search_source_token_env` is a separate secret used only for the authenticated source snapshot. Search must advertise the canonical ReeferReview projection protocol. See [RR-R07-SEARCH.md](RR-R07-SEARCH.md) for the exact consumer and Indexer bindings.

@@ -253,3 +253,21 @@ func NewIdentityBoundHTTP(service Service, news *NewsService, security SessionSe
 	}
 	return HTTP{Service: service, News: news, Security: &security}, nil
 }
+
+// StorageWriteAuthority carries the already verified session's owner wallet
+// or the explicit publisher delegation, never an unverified browser field.
+// The caller must have passed the publication-specific service authorization.
+func StorageWriteAuthority(ctx context.Context, owner string) (string, bool, error) {
+	claims, ok := authenticatedSession(ctx)
+	if !ok || claims.Revoked || !claims.IdentityActive || claims.Audience != ServiceID ||
+		!time.Now().UTC().Before(claims.ExpiresAt) || !validWalletAddress(claims.Wallet) || strings.TrimSpace(owner) == "" {
+		return "", false, ErrSessionRequired
+	}
+	if claims.Subject == owner {
+		return strings.ToLower(claims.Wallet), false, nil
+	}
+	if hasCapability(claims, CapabilityPublisher) {
+		return "", true, nil
+	}
+	return "", false, ErrUnauthorized
+}

@@ -1,0 +1,66 @@
+{
+  "milestone": "GFX-05.13",
+  "status": "closed",
+  "closedAt": "2026-12-31",
+  "character": "Ophelia Opossum",
+  "pullRequest": 1947,
+  "mergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+  "qualifiedSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
+  "qualifiedIntegrationHead": "b24c4b8ede70cba41ee8c86024d83bf37cd075a0",
+  "nativeArtwork": {
+    "expressiveQualified": 42,
+    "correctedExtractions": 21,
+    "retainedOtherExpressive": 21,
+    "retainedCanonicalNeutrals": 6,
+    "reviewOnlyDuplicatesRemoved": 3,
+    "exactSourceMasters": 6,
+    "pixelExactMasterCells": 48,
+    "reviewCells": 48
+  },
+  "registration": {
+    "expressiveRegistered": 42,
+    "acceptedProjectionExceptions": 42,
+    "scope": "Approximate static-art layout registration only; no independent anatomical cross-check or runtime interaction approval."
+  },
+  "postMergeReadback": {
+    "commit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+    "artworkAndReviewFilesMatched": 55,
+    "expected": 55,
+    "calibrationBlobMatches": 42,
+    "canonicalRecordsMatched": 4,
+    "evidenceFilesMatched": 6,
+    "method": "Independent GitHub directory metadata readback against qualified manifest and integration blob IDs; SHA-256 retained from qualification report, not independently recomputed."
+  },
+  "qualificationWorkflows": {
+    "finalAffectedRun": {
+      "id": 52898434675,
+      "conclusion": "success"
+    },
+    "temporaryTriggerRemoved": true,
+    "rerunRequired": false
+  },
+  "evidenceRefs": [
+    "qualification/abl-gfx05-13/upload-reconciliation.json",
+    "qualification/abl-gfx05-13/final-native-qualification.json",
+    "qualification/abl-gfx05-13/final-anchor-calibration.json",
+    "qualification/abl-gfx05-13/independent-readback.json",
+    "qualification/abl-gfx05-13/final-static-art.py",
+    "qualification/abl-gfx05-13/abl-contact-gfx-05-ophelia-opossum-all-poses.png"
+  ],
+  "progress": {
+    "expressiveIntegrated": 504,
+    "expressiveTarget": 504,
+    "totalRegisteredPoseCombinations": 576,
+    "totalTarget": 576,
+    "characterMilestonesClosed": 12,
+    "characterTarget": 12
+  },
+  "limitations": [
+    "21 early-stage extractions corrected; 21 other expressive sprites retained; six original canonical neutrals unchanged.",
+    "Native resolution, wardrobe variations, seated working, embedded accessories and minor source-edge imperfections retained as static art.",
+    "42 approximate projection exceptions; no independent anatomical cross-check or runtime approval."
+  ],
+  "scopeNotes": [
+    "Unrelated Benny-named files found under Ophelia poses on main were preserved; not included in canonical Ophelia qualification or inventory. Parent GFX-05 acceptance remains separate."
+  ]
+}

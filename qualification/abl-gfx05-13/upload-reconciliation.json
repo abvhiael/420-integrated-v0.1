@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "repairs": [
+    {
+      "stage": "germination",
+      "reconstructedVisiblePixelsSHA256": "62a1652e1476c40724e9860fd78fc65c94f4afe6e21e90759009250b3fb9a8a6",
+      "corrected": 7,
+      "method": "Reconstruct exact visible source from original uploaded grid crops; contour seams, retain primary components, 16px transparent padding; match locally visually reviewed RGBA digests."
+    },
+    {
+      "stage": "taking-root",
+      "reconstructedVisiblePixelsSHA256": "5c27bf0a5d58d963d0a6f737217a0d8f2d76fd6eb8702fd7f36743f930dbbfa1",
+      "corrected": 7,
+      "method": "Reconstruct exact visible source from original uploaded grid crops; contour seams, retain primary components, 16px transparent padding; match locally visually reviewed RGBA digests."
+    },
+    {
+      "stage": "vegetative-growth",
+      "reconstructedVisiblePixelsSHA256": "3e7dc1eff5721349bba7a937dc8420b4edfc9d849e7ae233cb4b17d19a571953",
+      "corrected": 7,
+      "method": "Reconstruct exact visible source from original uploaded grid crops; contour seams, retain primary components, 16px transparent padding; match locally visually reviewed RGBA digests."
+    }
+  ],
+  "retainedExpressive": 21,
+  "retainedCanonicalNeutrals": 6,
+  "reviewOnlyDuplicatesRemoved": 3,
+  "originalSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7"
+}

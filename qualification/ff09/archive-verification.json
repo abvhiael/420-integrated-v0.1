@@ -1,0 +1,28 @@
+{
+  "milestone": "FF-09",
+  "qualifiedSource": "7d323a2d9e001ca3c831eacaefba7cec2d457f57",
+  "archivalCommit": "7c2e8509d53713b8e6d51579a98a58435901d45b",
+  "originalRun": 52900786401,
+  "finalRun": 52911748516,
+  "artifact": 18308605242,
+  "artifactSHA256": "091e113b822adaef38883621eeb9cf9460dcfd48fe8d26587ee7523c25ea35f9",
+  "verification": {
+    "zipCRC": "pass",
+    "internalChecksums": "24/24",
+    "gitBlobHashes": "25/25",
+    "sourceCorrespondence": "pass"
+  },
+  "retiredTrigger": "3579aa376a31faccdc762a8812932cd4a745ea52",
+  "reconciledMain": "332c79ec033954b9293ce3a8e649fac1bd86e038",
+  "interveningFiles": 179,
+  "overlap": 0,
+  "qualification": {
+    "browserActions": 31,
+    "robDecisions": 1,
+    "browserSeconds": 77.11,
+    "artworkAssets": 453,
+    "achievementPredicates": 10,
+    "priorServerQualificationRetained": true
+  },
+  "activation": "restricted acceptance only; public multiplayer remains disabled"
+}

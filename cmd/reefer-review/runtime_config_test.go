@@ -46,10 +46,14 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 		}
 		return providerConfig{URL: "https://" + name + ".example", TokenEnv: key, Paths: paths}
 	}
+	c.StorageKeyEnv = "RR_CONFIG_STORAGE_KEY"
+	t.Setenv(c.StorageKeyEnv, strings.Repeat("07", 32))
 	c.Identity = bind("identity", "verify", "begin", "complete", "logout")
-	c.Rights = bind("rights", "assert")
+	c.Rights = bind("rights", "assert", "revalidate")
 	c.Storage = bind("storage", "put", "get")
 	c.Search = bind("search", "upsert", "delete", "list")
+	c.SearchSourceTokenEnv = "RR_CONFIG_SEARCH_SOURCE"
+	t.Setenv(c.SearchSourceTokenEnv, strings.Repeat("s", 48))
 	c.Notifications = bind("notifications", "publish")
 	c.Mail = bind("mail", "recipients", "send")
 	path := filepath.Join(dir, "config.json")
@@ -73,6 +77,12 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	if _, err := loadRuntimeConfig(); err != nil {
 		t.Fatal(err)
 	}
+	t.Setenv(c.SearchSourceTokenEnv, os.Getenv(c.Search.TokenEnv))
+	write()
+	if _, err := loadRuntimeConfig(); err == nil {
+		t.Fatal("shared Search source credential accepted")
+	}
+	t.Setenv(c.SearchSourceTokenEnv, strings.Repeat("s", 48))
 	c.StorageTopology = "multi-instance"
 	write()
 	if _, err := loadRuntimeConfig(); err == nil {

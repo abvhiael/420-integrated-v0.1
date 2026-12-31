@@ -127,9 +127,23 @@ func NewWithHTTPClient(baseURL string, requiredChainID uint64, staleAfter time.D
 }
 
 func (c *Client) Health(ctx context.Context) (Health, error) {
-	var out Health
-	if err := c.getRaw(ctx, "/health", &out); err != nil {
-		return out, err
+	var wire struct {
+		Health
+		Data  *Health          `json:"data"`
+		Error *json.RawMessage `json:"error"`
+	}
+	if err := c.getRaw(ctx, "/health", &wire); err != nil {
+		return Health{}, err
+	}
+	out := wire.Health
+	if wire.Error != nil {
+		return Health{}, errors.New("420Indexer health error")
+	}
+	if wire.Data != nil {
+		if wire.APIVersion != "v1" || wire.Status != "" {
+			return Health{}, errors.New("420Indexer health envelope invalid")
+		}
+		out = *wire.Data
 	}
 	if out.Status != "ok" || out.APIVersion != "v1" {
 		return out, errors.New("420Indexer health contract invalid")

@@ -14,6 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/420integrated/420-integrated/search/reeferprojection"
+
 	mail420 "github.com/420integrated/420-integrated/mail"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 	storage420 "github.com/420integrated/420-integrated/sdk/storage420"
@@ -128,9 +130,15 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	if p.spec.name == "identity" && (h.Protocol != reefer.WalletSessionProtocol || h.Origin != p.origin) {
 		return h, errors.New("canonical Wallet gateway protocol required")
 	}
+	if p.spec.name == "rights" && h.Protocol != reefer.CanonicalRightsProtocol {
+		return h, reefer.ErrRightsUnavailable
+	}
+	if p.spec.name == "search" && h.Protocol != reeferprojection.Protocol {
+		return h, reefer.ErrIntegrationConfiguration
+	}
 	if p.spec.name == "storage" {
 		s := h.Storage
-		if !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
+		if h.Protocol != reefer.CanonicalStorageProtocol || !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
 			return h, reefer.ErrStorageSecurity
 		}
 	}
@@ -150,7 +158,7 @@ func (p *provider) Assert(context.Context, string, string) (string, error) {
 func (p *provider) AssertProvenance(ctx context.Context, req reefer.RightsAssertionRequest) (reefer.RightsProvenance, error) {
 	var out reefer.RightsProvenance
 	err := p.call(ctx, http.MethodPost, "assert", req, &out)
-	return out, err
+	return out, rightsProviderError(err)
 }
 
 type privateStorage struct {
@@ -167,11 +175,17 @@ func (s privateStorage) SecurityProfile() reefer.BlobSecurityProfile {
 
 func (s privateStorage) PutPrivate(ctx context.Context, owner, digest string, body []byte) (storage420.ObjectRef, error) {
 	var out storage420.ObjectRef
-	err := s.provider.call(ctx, http.MethodPost, "put", struct {
-		Owner  string `json:"owner"`
-		Digest string `json:"digest"`
-		Body   []byte `json:"body"`
-	}{owner, digest, body}, &out)
+	wallet, delegated, err := reefer.StorageWriteAuthority(ctx, owner)
+	if err != nil {
+		return out, err
+	}
+	err = s.provider.call(ctx, http.MethodPost, "put", struct {
+		Owner       string `json:"owner"`
+		OwnerWallet string `json:"owner_wallet"`
+		Digest      string `json:"digest"`
+		Delegated   bool   `json:"delegated"`
+		Body        []byte `json:"body"`
+	}{owner, wallet, digest, delegated, body}, &out)
 	return out, err
 }
 
@@ -224,4 +238,22 @@ func (p *provider) Send(ctx context.Context, req mail420.SendRequest) (mail420.M
 		err = errors.New("invalid Mail receipt")
 	}
 	return out, err
+}
+
+func rightsProviderError(err error) error {
+	if err == nil {
+		return nil
+	}
+	var response providerResponseError
+	if errors.As(err, &response) && response.status == http.StatusForbidden {
+		return reefer.ErrRightsInvalidated
+	}
+	return reefer.ErrRightsUnavailable
+}
+
+func (p *provider) VerifyRevision(ctx context.Context, e reefer.RightsProvenance) error {
+	if p.spec.name != "rights" || e.ChainID != p.chainID || e.Network != p.network {
+		return reefer.ErrRightsInvalidated
+	}
+	return rightsProviderError(p.call(ctx, http.MethodPost, "revalidate", e, nil))
 }

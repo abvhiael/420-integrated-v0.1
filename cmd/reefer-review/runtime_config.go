@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -10,6 +12,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/420integrated/420-integrated/search/reeferprojection"
 )
 
 type providerConfig struct {
@@ -19,19 +23,21 @@ type providerConfig struct {
 }
 
 type integratedConfig struct {
-	ChainID         uint64         `json:"chain_id"`
-	Network         string         `json:"network"`
-	PublicationDB   string         `json:"publication_db"`
-	StorageTopology string         `json:"storage_topology,omitempty"`
-	OutboxDB        string         `json:"outbox_db"`
-	ArticleURL      string         `json:"article_url"`
-	MailSender      string         `json:"mail_sender"`
-	Identity        providerConfig `json:"identity"`
-	Rights          providerConfig `json:"rights"`
-	Storage         providerConfig `json:"storage"`
-	Search          providerConfig `json:"search"`
-	Notifications   providerConfig `json:"notifications"`
-	Mail            providerConfig `json:"mail"`
+	ChainID              uint64         `json:"chain_id"`
+	Network              string         `json:"network"`
+	PublicationDB        string         `json:"publication_db"`
+	StorageTopology      string         `json:"storage_topology,omitempty"`
+	StorageKeyEnv        string         `json:"storage_key_env"`
+	OutboxDB             string         `json:"outbox_db"`
+	ArticleURL           string         `json:"article_url"`
+	MailSender           string         `json:"mail_sender"`
+	Identity             providerConfig `json:"identity"`
+	Rights               providerConfig `json:"rights"`
+	Storage              providerConfig `json:"storage"`
+	SearchSourceTokenEnv string         `json:"search_source_token_env"`
+	Search               providerConfig `json:"search"`
+	Notifications        providerConfig `json:"notifications"`
+	Mail                 providerConfig `json:"mail"`
 }
 
 type runtimeConfig struct {
@@ -105,7 +111,7 @@ func httpsURL(raw string, originOnly bool) bool {
 func (c runtimeConfig) validateIntegrated() error {
 	i := c.integrated
 	if c.mode != "integrated" || i.Network != "local" || i.ChainID == 0 ||
-		!httpsURL(i.ArticleURL, false) || strings.TrimSpace(i.MailSender) == "" {
+		!reeferprojection.ValidArticleBase(i.ArticleURL) || strings.TrimSpace(i.MailSender) == "" {
 		return errors.New("local integrated mode, chain, HTTPS article URL and Mail sender required")
 	}
 	if i.StorageTopology != "" && i.StorageTopology != "single-instance-local" {
@@ -130,7 +136,11 @@ func (c runtimeConfig) validateIntegrated() error {
 			return errors.New("integrated state path overlaps reserved lock path")
 		}
 	}
-	credentials := map[string]bool{}
+	key, err := hex.DecodeString(os.Getenv(i.StorageKeyEnv))
+	if i.StorageKeyEnv == "" || err != nil || len(key) != 32 || bytes.Equal(key, make([]byte, 32)) {
+		return errors.New("externally supplied 256-bit Storage encryption key required")
+	}
+	credentials := map[string]bool{os.Getenv(i.StorageKeyEnv): true}
 	for _, spec := range providerSpecs(i) {
 		p := spec.config
 		if !httpsURL(p.URL, true) || p.TokenEnv == "" {
@@ -150,6 +160,10 @@ func (c runtimeConfig) validateIntegrated() error {
 			}
 		}
 	}
+	sourceToken := os.Getenv(i.SearchSourceTokenEnv)
+	if !reeferprojection.ValidToken(sourceToken) || credentials[sourceToken] {
+		return errors.New("distinct Search source credential required")
+	}
 	return nil
 }
 
@@ -162,7 +176,7 @@ type providerSpec struct {
 func providerSpecs(c integratedConfig) []providerSpec {
 	return []providerSpec{
 		{"identity", "420/service/identity/v1", c.Identity, []string{"health", "verify", "begin", "complete", "logout"}},
-		{"rights", "420/service/rights/v1", c.Rights, []string{"health", "assert"}},
+		{"rights", "420/service/rights/v1", c.Rights, []string{"health", "assert", "revalidate"}},
 		{"storage", "420/service/resource-protocol/v1", c.Storage, []string{"health", "put", "get"}},
 		{"search", "420/service/search/v1", c.Search, []string{"health", "upsert", "delete", "list"}},
 		{"notifications", "420/service/notifications/v1", c.Notifications, []string{"health", "publish"}},

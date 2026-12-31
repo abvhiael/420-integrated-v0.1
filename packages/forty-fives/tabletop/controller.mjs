@@ -7,7 +7,7 @@ export function createTable({config,difficulty,botSeed=0,notify,checkpoint=()=>{
  function cancel(){epoch++;if(timer!==null)clock.clear(timer);timer=null;}
  function view(){
   const legal=stage==='human'?E.legalActions(state):[];
-  return {stage,paused,seatCount:state.config.seats,teams:[...state.teams],scores:[...state.scores],dealer:state.dealer,active:state.active,handNo:state.handNo,trump:state.trump,turned:state.turned,own:[...state.hands[0]],counts:state.hands.map(h=>h.length),trick:visible.map(p=>({...p})),tricks:state.tricks.length,legal,options:state.config.options,announcement,history:[...history],summary,winners:[...state.winners]};
+  return {stage,paused,seatCount:state.config.seats,teams:[...state.teams],scores:[...state.scores],dealer:state.dealer,active:state.active,handNo:state.handNo,trump:state.trump,turned:state.turned,own:[...state.hands[0]],counts:state.hands.map(h=>h.length),trick:visible.map(p=>({...p})),tricks:state.tricks.length,completedTricks:state.tricks.map(t=>({winner:t.winner,plays:t.plays.map(p=>({...p}))})),legal,options:state.config.options,announcement,history:[...history],summary,winners:[...state.winners]};
  }
  const emit=()=>{if(!disposed){checkpoint({state,stage,difficulty,botSeed});notify(view());}};
  function later(ms,fn){cancel();if(paused||disposed)return;const id=epoch;timer=clock.set(()=>{if(disposed||paused||id!==epoch)return;timer=null;fn();},ms);}

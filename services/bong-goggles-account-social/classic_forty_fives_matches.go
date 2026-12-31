@@ -75,11 +75,25 @@ func ffJSON(v any)[]byte{b,e:=json.Marshal(v);if e!=nil{panic("invalid internal 
 func ffDigest(v any)[]byte{h:=sha256.Sum256(ffJSON(v));return h[:]}
 func ffNow(ctx context.Context,tx *sql.Tx)(int64,error){var t time.Time;e:=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&t);return t.UnixMilli(),e}
 func ffSeatIndex(seats []FFSeat,viewer string)int{for i,p:=range seats{if viewer!=""&&p.Subject==viewer{return i}};return -1}
-func ffPeerCheck(ctx context.Context,tx *sql.Tx,seats []FFSeat,viewer string,all bool)error{
- ids:=[]string{};for _,p:=range seats{if p.Subject!=""{ids=append(ids,p.Subject)}}
+// Acquire every involved member row in one consistent global order before
+// checking relationships or inserting member-referencing result rows. Sorting
+// pairs is insufficient: a spectator can otherwise lock a higher member
+// before a lower one in a second pair, creating cross-match deadlocks.
+func ffLockMembers(ctx context.Context,tx *sql.Tx,seats []FFSeat,viewer string)([]string,error){
+ ids:=[]string{}
+ for _,p:=range seats{if p.Subject!=""&&!slices.Contains(ids,p.Subject){ids=append(ids,p.Subject)}}
  if viewer!=""&&!slices.Contains(ids,viewer){ids=append(ids,viewer)}
  sort.Strings(ids)
- for i,a:=range ids{for _,b:=range ids[i+1:]{if !all&&a!=viewer&&b!=viewer{continue};if e:=lockPeerPair(ctx,tx,a,b);e!=nil{return e};blocked,e:=blockedBetween(ctx,tx,a,b);if e!=nil{return e};if blocked{return ErrForbidden}}}
+ for _,id:=range ids{
+  var locked string
+  e:=tx.QueryRowContext(ctx,"SELECT subject FROM bg_account_social.members WHERE subject=$1 FOR UPDATE",id).Scan(&locked)
+  if errors.Is(e,sql.ErrNoRows){return nil,ErrNotFound};if e!=nil{return nil,e}
+ }
+ return ids,nil
+}
+func ffPeerCheck(ctx context.Context,tx *sql.Tx,seats []FFSeat,viewer string,all bool)error{
+ ids,e:=ffLockMembers(ctx,tx,seats,viewer);if e!=nil{return e}
+ for i,a:=range ids{for _,b:=range ids[i+1:]{if !all&&a!=viewer&&b!=viewer{continue};blocked,e:=blockedBetween(ctx,tx,a,b);if e!=nil{return e};if blocked{return ErrForbidden}}}
  return nil
 }
 func ffRoom(ctx context.Context,tx *sql.Tx,viewer,id string)(ClassicRoom,error){
@@ -277,6 +291,10 @@ func(s *FortyFivesMatches)work(ctx context.Context,id string)error{return s.work
 func(s *FortyFivesMatches)workWithClock(ctx context.Context,id string,clock func(context.Context,*sql.Tx)(int64,error))error{
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();m,e:=ffReadMatch(ctx,tx,id);if e!=nil{return e}
  p:=&m.Private;if p.Status!="active"{return nil};now,e:=clock(ctx,tx);if e!=nil{return e};if p.WorkAt==0||p.WorkAt>now{return nil}
+ // Workers can settle a match and insert results referencing multiple members.
+ // Use the same member lock order as participant and spectator operations.
+ if _,e=ffLockMembers(ctx,tx,m.Seats,"");e!=nil{return e}
+ now,e=clock(ctx,tx);if e!=nil{return e}
  expired:=[]int{};for i,pr:=range p.Presence{if !ffIsBot(m,i)&&(pr.DisconnectUntil>0&&pr.DisconnectUntil<=now||pr.DisconnectUntil==0&&pr.LastSeen+ffDisconnectGrace.Milliseconds()<=now){expired=append(expired,i)}}
  if m.Engine.Active!=nil&&p.Deadline>0&&p.Deadline<=now&&!ffIsBot(m,*m.Engine.Active)&&!slices.Contains(expired,*m.Engine.Active){expired=append(expired,*m.Engine.Active)}
  if len(expired)>0{for _,i:=range expired{p.Presence[i].Substituted=true;p.Presence[i].DisconnectUntil=0};if ffAllHumansGone(m){p.Status="abandoned"};if m.Engine.Active!=nil&&ffIsBot(m,*m.Engine.Active){p.Deadline=0};ffSchedule(m,now,false);if e=ffPersist(ctx,tx,m,"substitution",map[string]any{"seats":expired,"at":now});e!=nil{return e};return tx.Commit()}

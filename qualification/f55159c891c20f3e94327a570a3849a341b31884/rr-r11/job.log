@@ -1,0 +1,505 @@
+﻿2026-12-31T15:55:48.3813683Z Current runner version: '2.338.2'
+2026-12-31T15:55:48.3835841Z ##[group]Runner Image Provisioner
+2026-12-31T15:55:48.3836663Z Hosted Compute Agent
+2026-12-31T15:55:48.3837143Z Version: 20261207.648
+2026-12-31T15:55:48.3838041Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T15:55:48.3838676Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T15:55:48.3839232Z Worker ID: {c6b31ac0-ef19-4b01-ab29-30d272e24586}
+2026-12-31T15:55:48.3839849Z Region: eastus2
+2026-12-31T15:55:48.3840306Z Cloud: Azure
+2026-12-31T15:55:48.3841068Z ##[endgroup]
+2026-12-31T15:55:48.3842380Z ##[group]Operating System
+2026-12-31T15:55:48.3842888Z Ubuntu
+2026-12-31T15:55:48.3843380Z 26.04.1
+2026-12-31T15:55:48.3843807Z LTS
+2026-12-31T15:55:48.3844346Z ##[endgroup]
+2026-12-31T15:55:48.3844887Z ##[group]Runner Image
+2026-12-31T15:55:48.3845431Z Image: ubuntu-26.04
+2026-12-31T15:55:48.3845925Z Version: 20261214.36.1
+2026-12-31T15:55:48.3846956Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T15:55:48.3848586Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T15:55:48.3849366Z ##[endgroup]
+2026-12-31T15:55:48.3850335Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T15:55:48.3852106Z Contents: write
+2026-12-31T15:55:48.3852703Z Metadata: read
+2026-12-31T15:55:48.3853182Z ##[endgroup]
+2026-12-31T15:55:48.3854972Z Secret source: Actions
+2026-12-31T15:55:48.3855788Z Cache mode: write
+2026-12-31T15:55:48.3856559Z Prepare workflow directory
+2026-12-31T15:55:48.4179459Z Prepare all required actions
+2026-12-31T15:55:48.4236639Z Getting action download info
+2026-12-31T15:55:48.7097977Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T15:55:48.8402879Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-31T15:55:49.0390657Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T15:55:49.2875443Z Complete job name: qualify
+2026-12-31T15:55:49.3598975Z ##[group]Run actions/checkout@v4
+2026-12-31T15:55:49.3599629Z with:
+2026-12-31T15:55:49.3600019Z   ref: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:49.3600502Z   fetch-depth: 1
+2026-12-31T15:55:49.3601785Z   sparse-checkout: reefer-review
+cmd/reefer-review
+cmd/reefer-news-sync
+mail
+notifications
+search
+sdk/storage420
+execution/storage
+internal/ecosystemshare
+services/420id
+doobtube/authgateway
+internal/hzprojection
+config
+docs/reefer-review
+
+2026-12-31T15:55:49.3603190Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T15:55:49.3606248Z   token: ***
+2026-12-31T15:55:49.3606608Z   ssh-strict: true
+2026-12-31T15:55:49.3606970Z   ssh-user: git
+2026-12-31T15:55:49.3607543Z   persist-credentials: true
+2026-12-31T15:55:49.3607971Z   clean: true
+2026-12-31T15:55:49.3608329Z   sparse-checkout-cone-mode: true
+2026-12-31T15:55:49.3608745Z   fetch-tags: false
+2026-12-31T15:55:49.3609108Z   show-progress: true
+2026-12-31T15:55:49.3609509Z   lfs: false
+2026-12-31T15:55:49.3609866Z   submodules: false
+2026-12-31T15:55:49.3610234Z   set-safe-directory: true
+2026-12-31T15:55:49.3610634Z   allow-unsafe-pr-checkout: false
+2026-12-31T15:55:49.3611356Z env:
+2026-12-31T15:55:49.3611762Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:49.3612367Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:55:49.3613056Z ##[endgroup]
+2026-12-31T15:55:49.4504517Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T15:55:49.4506689Z ##[group]Getting Git version info
+2026-12-31T15:55:49.4507869Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T15:55:49.4509258Z [command]/usr/bin/git version
+2026-12-31T15:55:49.4528707Z git version 2.56.1
+2026-12-31T15:55:49.4542257Z ##[endgroup]
+2026-12-31T15:55:49.4562330Z Temporarily overriding HOME='/home/runner/work/_temp/6424ab7c-ff21-4010-baa0-eaedc6f414bd' before making global git config changes
+2026-12-31T15:55:49.4568708Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T15:55:49.4570554Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:55:49.4629177Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T15:55:49.4632742Z ##[group]Initializing the repository
+2026-12-31T15:55:49.4636426Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:55:49.4849194Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T15:55:49.4850533Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T15:55:49.4851879Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T15:55:49.4852962Z hint: call:
+2026-12-31T15:55:49.4853547Z hint:
+2026-12-31T15:55:49.4854286Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T15:55:49.4855256Z hint:
+2026-12-31T15:55:49.4856143Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T15:55:49.4857637Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T15:55:49.4858735Z hint:
+2026-12-31T15:55:49.4859398Z hint: 	git branch -m <name>
+2026-12-31T15:55:49.4860120Z hint:
+2026-12-31T15:55:49.4861034Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T15:55:49.4886391Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T15:55:49.4889557Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:55:49.4950073Z ##[endgroup]
+2026-12-31T15:55:49.4950705Z ##[group]Disabling automatic garbage collection
+2026-12-31T15:55:49.4954708Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T15:55:49.4989885Z ##[endgroup]
+2026-12-31T15:55:49.4990885Z ##[group]Setting up auth
+2026-12-31T15:55:49.5003426Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T15:55:49.5034778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T15:55:49.5409994Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T15:55:49.5439733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T15:55:49.5687259Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T15:55:49.5711084Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T15:55:49.5949787Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T15:55:49.6006466Z ##[endgroup]
+2026-12-31T15:55:49.6013684Z ##[group]Fetching the repository
+2026-12-31T15:55:49.6014951Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:49.9344439Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:55:49.9345946Z  * branch            553e84df7ad09c4cb1e9442c4dcc64ffee83a307 -> FETCH_HEAD
+2026-12-31T15:55:49.9349240Z ##[endgroup]
+2026-12-31T15:55:49.9350448Z ##[group]Determining the checkout info
+2026-12-31T15:55:49.9352216Z ##[endgroup]
+2026-12-31T15:55:49.9353292Z ##[group]Setting up sparse checkout
+2026-12-31T15:55:49.9356709Z [command]/usr/bin/git sparse-checkout set reefer-review cmd/reefer-review cmd/reefer-news-sync mail notifications search sdk/storage420 execution/storage internal/ecosystemshare services/420id doobtube/authgateway internal/hzprojection config docs/reefer-review
+2026-12-31T15:55:49.9403730Z ##[endgroup]
+2026-12-31T15:55:49.9404903Z ##[group]Checking out the ref
+2026-12-31T15:55:49.9406898Z [command]/usr/bin/git checkout --progress --force 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:50.6709784Z Note: switching to '553e84df7ad09c4cb1e9442c4dcc64ffee83a307'.
+2026-12-31T15:55:50.6710393Z 
+2026-12-31T15:55:50.6710730Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T15:55:50.6711453Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T15:55:50.6712186Z state without impacting any branches by switching back to a branch.
+2026-12-31T15:55:50.6712612Z 
+2026-12-31T15:55:50.6712901Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T15:55:50.6713594Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T15:55:50.6713964Z 
+2026-12-31T15:55:50.6714148Z   git switch -c <new-branch-name>
+2026-12-31T15:55:50.6714522Z 
+2026-12-31T15:55:50.6714703Z Or undo this operation with:
+2026-12-31T15:55:50.6714949Z 
+2026-12-31T15:55:50.6716922Z   git switch -
+2026-12-31T15:55:50.6717221Z 
+2026-12-31T15:55:50.6717832Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T15:55:50.6718301Z 
+2026-12-31T15:55:50.6718832Z HEAD is now at 553e84d RR-R11: enforce publisher policy and qualify shared RSS supervision and outage recovery [skip ci]
+2026-12-31T15:55:50.6829039Z ##[endgroup]
+2026-12-31T15:55:50.6872461Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T15:55:50.6895406Z 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:50.7311886Z ##[group]Run actions/setup-go@v5
+2026-12-31T15:55:50.7312210Z with:
+2026-12-31T15:55:50.7312447Z   go-version: 1.23.x
+2026-12-31T15:55:50.7312688Z   cache: false
+2026-12-31T15:55:50.7312931Z   check-latest: false
+2026-12-31T15:55:50.7315113Z   token: ***
+2026-12-31T15:55:50.7315366Z env:
+2026-12-31T15:55:50.7315640Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:50.7316061Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:55:50.7316408Z ##[endgroup]
+2026-12-31T15:55:50.8462368Z Setup go version spec 1.23.x
+2026-12-31T15:55:50.8517823Z Attempting to download 1.23.x...
+2026-12-31T15:55:50.8613657Z (node:2119) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:55:50.8614475Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:55:51.3248119Z matching 1.23.x...
+2026-12-31T15:55:51.3274769Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-31T15:55:51.9672103Z Extracting Go...
+2026-12-31T15:55:51.9776174Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/736e1755-fa56-4314-8b7a-a838a83e3e80 -f /home/runner/work/_temp/8e953342-d455-4f29-9cd3-af865fb3fcda
+2026-12-31T15:55:52.9947542Z Successfully extracted go to /home/runner/work/_temp/736e1755-fa56-4314-8b7a-a838a83e3e80
+2026-12-31T15:55:52.9948250Z Adding to the cache ...
+2026-12-31T15:55:57.2444732Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-31T15:55:57.2445957Z Added go to the path
+2026-12-31T15:55:57.2449130Z Successfully set up Go version 1.23.x
+2026-12-31T15:55:57.2655555Z go version go1.23.12 linux/amd64
+2026-12-31T15:55:57.2655781Z 
+2026-12-31T15:55:57.2656141Z ##[group]go env
+2026-12-31T15:55:57.5219613Z GO111MODULE=''
+2026-12-31T15:55:57.5219984Z GOARCH='amd64'
+2026-12-31T15:55:57.5220287Z GOBIN=''
+2026-12-31T15:55:57.5220644Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-31T15:55:57.5220922Z GOENV='/home/runner/.config/go/env'
+2026-12-31T15:55:57.5221157Z GOEXE=''
+2026-12-31T15:55:57.5221330Z GOEXPERIMENT=''
+2026-12-31T15:55:57.5221520Z GOFLAGS=''
+2026-12-31T15:55:57.5221688Z GOHOSTARCH='amd64'
+2026-12-31T15:55:57.5221881Z GOHOSTOS='linux'
+2026-12-31T15:55:57.5222063Z GOINSECURE=''
+2026-12-31T15:55:57.5222661Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-31T15:55:57.5222886Z GONOPROXY=''
+2026-12-31T15:55:57.5223054Z GONOSUMDB=''
+2026-12-31T15:55:57.5223214Z GOOS='linux'
+2026-12-31T15:55:57.5223391Z GOPATH='/home/runner/go'
+2026-12-31T15:55:57.5223578Z GOPRIVATE=''
+2026-12-31T15:55:57.5223835Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-31T15:55:57.5224115Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-31T15:55:57.5224429Z GOSUMDB='sum.golang.org'
+2026-12-31T15:55:57.5224641Z GOTMPDIR=''
+2026-12-31T15:55:57.5224814Z GOTOOLCHAIN='auto'
+2026-12-31T15:55:57.5225118Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-31T15:55:57.5225416Z GOVCS=''
+2026-12-31T15:55:57.5225604Z GOVERSION='go1.23.12'
+2026-12-31T15:55:57.5225790Z GODEBUG=''
+2026-12-31T15:55:57.5225961Z GOTELEMETRY='local'
+2026-12-31T15:55:57.5226198Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-31T15:55:57.5226438Z GCCGO='gccgo'
+2026-12-31T15:55:57.5226604Z GOAMD64='v1'
+2026-12-31T15:55:57.5226832Z AR='ar'
+2026-12-31T15:55:57.5226985Z CC='gcc'
+2026-12-31T15:55:57.5227136Z CXX='g++'
+2026-12-31T15:55:57.5227295Z CGO_ENABLED='1'
+2026-12-31T15:55:57.5227846Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-31T15:55:57.5228138Z GOWORK=''
+2026-12-31T15:55:57.5228308Z CGO_CFLAGS='-O2 -g'
+2026-12-31T15:55:57.5228482Z CGO_CPPFLAGS=''
+2026-12-31T15:55:57.5228659Z CGO_CXXFLAGS='-O2 -g'
+2026-12-31T15:55:57.5228836Z CGO_FFLAGS='-O2 -g'
+2026-12-31T15:55:57.5229006Z CGO_LDFLAGS='-O2 -g'
+2026-12-31T15:55:57.5229191Z PKG_CONFIG='pkg-config'
+2026-12-31T15:55:57.5229910Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2553834638=/tmp/go-build -gno-record-gcc-switches'
+2026-12-31T15:55:57.5230366Z 
+2026-12-31T15:55:57.5230708Z ##[endgroup]
+2026-12-31T15:55:57.5418303Z ##[group]Run set -euo pipefail
+2026-12-31T15:55:57.5418708Z [36;1mset -euo pipefail[0m
+2026-12-31T15:55:57.5418943Z [36;1mmkdir -p "$RUNNER_TEMP/rr11"[0m
+2026-12-31T15:55:57.5419252Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-31T15:55:57.5420486Z [36;1mfiles=(cmd/reefer-news-sync/main.go cmd/reefer-review/news_runtime_integration_test.go cmd/reefer-review/runtime.go reefer-review/news_admin.go reefer-review/news_feed.go reefer-review/news_file_lock.go reefer-review/news_model.go reefer-review/news_operations.go reefer-review/news_rr11_test.go reefer-review/news_service.go reefer-review/news_sources.go reefer-review/news_standalone.go reefer-review/news_store.go)[0m
+2026-12-31T15:55:57.5421668Z [36;1mgofmt -w "${files[@]}"[0m
+2026-12-31T15:55:57.5421983Z [36;1mfor f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done[0m
+2026-12-31T15:55:57.5422308Z [36;1mif ! git diff --quiet; then[0m
+2026-12-31T15:55:57.5422599Z [36;1m  git config user.name 'github-actions[bot]'[0m
+2026-12-31T15:55:57.5422949Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+2026-12-31T15:55:57.5423274Z [36;1m  git add "${files[@]}"[0m
+2026-12-31T15:55:57.5423554Z [36;1m  git commit -m 'RR-R11: normalize affected Go formatting [skip ci]'[0m
+2026-12-31T15:55:57.5423884Z [36;1m  git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"[0m
+2026-12-31T15:55:57.5424132Z [36;1mfi[0m
+2026-12-31T15:55:57.5424314Z [36;1mtest -z "$(gofmt -l "${files[@]}")"[0m
+2026-12-31T15:55:57.5424616Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr11/source.txt"[0m
+2026-12-31T15:55:57.5424947Z [36;1mgo version >> "$RUNNER_TEMP/rr11/source.txt"[0m
+2026-12-31T15:55:57.5425194Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T15:55:57.5425403Z [36;1mimport pathlib,re,subprocess[0m
+2026-12-31T15:55:57.5425714Z [36;1mpattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')[0m
+2026-12-31T15:55:57.5426022Z [36;1mseen=set()[0m
+2026-12-31T15:55:57.5426220Z [36;1mwhile True:[0m
+2026-12-31T15:55:57.5426432Z [36;1m    dirs=set()[0m
+2026-12-31T15:55:57.5426646Z [36;1m    for f in pathlib.Path('.').rglob('*.go'):[0m
+2026-12-31T15:55:57.5427095Z [36;1m        if '.git' in f.parts or f in seen: continue[0m
+2026-12-31T15:55:57.5427536Z [36;1m        seen.add(f)[0m
+2026-12-31T15:55:57.5427787Z [36;1m        for p in pattern.findall(f.read_text(errors='replace')):[0m
+2026-12-31T15:55:57.5428078Z [36;1m            d=pathlib.Path(p)[0m
+2026-12-31T15:55:57.5428350Z [36;1m            if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)[0m
+2026-12-31T15:55:57.5428627Z [36;1m    if not dirs: break[0m
+2026-12-31T15:55:57.5429034Z [36;1m    valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0][0m
+2026-12-31T15:55:57.5429431Z [36;1m    if not valid: break[0m
+2026-12-31T15:55:57.5429718Z [36;1m    subprocess.run(['git','sparse-checkout','add',*valid],check=True)[0m
+2026-12-31T15:55:57.5430095Z [36;1m    if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break[0m
+2026-12-31T15:55:57.5430376Z [36;1mPY[0m
+2026-12-31T15:55:57.5430616Z [36;1mgit sparse-checkout list >> "$RUNNER_TEMP/rr11/source.txt"[0m
+2026-12-31T15:55:57.5470223Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T15:55:57.5470530Z env:
+2026-12-31T15:55:57.5470763Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:55:57.5471091Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:55:57.5471365Z ##[endgroup]
+2026-12-31T15:55:57.7962027Z [detached HEAD f55159c] RR-R11: normalize affected Go formatting [skip ci]
+2026-12-31T15:55:57.7962695Z  13 files changed, 700 insertions(+), 266 deletions(-)
+2026-12-31T15:55:59.2821024Z To https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T15:55:59.2821503Z    553e84d..f55159c  HEAD -> reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:00.7074350Z ##[group]Run set -eo pipefail
+2026-12-31T15:56:00.7074619Z [36;1mset -eo pipefail[0m
+2026-12-31T15:56:00.7075297Z [36;1m{ go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && go build -o "$RUNNER_TEMP/reefer-news-sync" ./cmd/reefer-news-sync && echo 'PASS integrated and standalone executable builds'; } 2>&1 | tee "$RUNNER_TEMP/rr11/build.log"[0m
+2026-12-31T15:56:00.7110612Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:56:00.7110824Z env:
+2026-12-31T15:56:00.7111038Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:00.7111365Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:00.7111639Z ##[endgroup]
+2026-12-31T15:56:00.7983841Z go: downloading github.com/lib/pq v1.12.0
+2026-12-31T15:56:13.5811288Z PASS integrated and standalone executable builds
+2026-12-31T15:56:13.5848718Z ##[group]Run set -eo pipefail
+2026-12-31T15:56:13.5848987Z [36;1mset -eo pipefail[0m
+2026-12-31T15:56:13.5849410Z [36;1mgo test -race -count=1 -v ./reefer-review -run 'Test(.*News|.*RSS|RR7|RR8|RR11|RRR11)' 2>&1 | tee "$RUNNER_TEMP/rr11/news-tests.log"[0m
+2026-12-31T15:56:13.5849957Z [36;1mgrep -q 'PASS shared disk snapshots' "$RUNNER_TEMP/rr11/news-tests.log"[0m
+2026-12-31T15:56:13.5850390Z [36;1mgrep -q 'PASS concurrent registry withdrawal' "$RUNNER_TEMP/rr11/news-tests.log"[0m
+2026-12-31T15:56:13.5883425Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:56:13.5883633Z env:
+2026-12-31T15:56:13.5883844Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:13.5884173Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:13.5884455Z ##[endgroup]
+2026-12-31T15:56:31.7476849Z === RUN   TestRR11SourceAdminPersistsAndRejectsUnauthorized
+2026-12-31T15:56:31.7509208Z 2026/12/31 15:56:31 reefer_http method=PUT status=503 duration_ms=0
+2026-12-31T15:56:31.7511406Z 2026/12/31 15:56:31 reefer_http method=PUT status=503 duration_ms=0
+2026-12-31T15:56:31.7523519Z 2026/12/31 15:56:31 news_source_admin actor="editor" id="source-a" method="PUT" enabled=true
+2026-12-31T15:56:31.7528700Z --- PASS: TestRR11SourceAdminPersistsAndRejectsUnauthorized (0.01s)
+2026-12-31T15:56:31.7529388Z === RUN   TestRR11SourceAdminRejectsSSRFAndOverlongBody
+2026-12-31T15:56:31.7554310Z --- PASS: TestRR11SourceAdminRejectsSSRFAndOverlongBody (0.00s)
+2026-12-31T15:56:31.7555278Z === RUN   TestRR11SourceRegistryReloads
+2026-12-31T15:56:31.7575477Z --- PASS: TestRR11SourceRegistryReloads (0.00s)
+2026-12-31T15:56:31.7576273Z === RUN   TestRR11EmbeddedPollerSharesAPIStore
+2026-12-31T15:56:31.7582238Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7604247Z 2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T15:56:31.7615041Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7619830Z --- PASS: TestRR11EmbeddedPollerSharesAPIStore (0.00s)
+2026-12-31T15:56:31.7620547Z === RUN   TestNewsHTTPFeedItemSourcesAndTopics
+2026-12-31T15:56:31.7637745Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7642079Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7643643Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7646688Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.7650014Z --- PASS: TestNewsHTTPFeedItemSourcesAndTopics (0.00s)
+2026-12-31T15:56:31.7650742Z === RUN   TestNewsHTTPFailsClosedWithoutNewsService
+2026-12-31T15:56:31.7653565Z 2026/12/31 15:56:31 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T15:56:31.7654136Z --- PASS: TestNewsHTTPFailsClosedWithoutNewsService (0.00s)
+2026-12-31T15:56:31.7658257Z === RUN   TestNewsHTTPRejectsBadLimit
+2026-12-31T15:56:31.7658791Z 2026/12/31 15:56:31 reefer_http method=GET status=400 duration_ms=0
+2026-12-31T15:56:31.7659336Z --- PASS: TestNewsHTTPRejectsBadLimit (0.00s)
+2026-12-31T15:56:31.7659937Z === RUN   TestRR11MalformedPublisherEntityRecovery
+2026-12-31T15:56:31.7662488Z --- PASS: TestRR11MalformedPublisherEntityRecovery (0.00s)
+2026-12-31T15:56:31.7663329Z === RUN   TestRR11MalformedPublisherEntityDoesNotEnableDTD
+2026-12-31T15:56:31.7673330Z --- PASS: TestRR11MalformedPublisherEntityDoesNotEnableDTD (0.00s)
+2026-12-31T15:56:31.7673731Z === RUN   TestRR8ConditionalCheckpointAndRecovery
+2026-12-31T15:56:31.7833577Z 2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T15:56:31.7844912Z 2026/12/31 15:56:31 reefer_rss source=source-a result=not_modified next_attempt=2026-10-07T13:01:00Z
+2026-12-31T15:56:31.7859352Z --- PASS: TestRR8ConditionalCheckpointAndRecovery (0.02s)
+2026-12-31T15:56:31.7860161Z === RUN   TestRR8BackoffAndCircuitBreaker
+2026-12-31T15:56:31.7864248Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-10-07T12:01:00Z
+2026-12-31T15:56:31.7873910Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=2 error="feed http 503" next_attempt=2026-10-07T12:03:00Z
+2026-12-31T15:56:31.7884934Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=3 error="feed http 503" next_attempt=2026-10-07T12:07:00Z
+2026-12-31T15:56:31.7895499Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=4 error="feed http 503" next_attempt=2026-10-07T12:15:00Z
+2026-12-31T15:56:31.7906069Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=5 error="feed http 503" next_attempt=2026-10-07T12:31:00Z
+2026-12-31T15:56:31.7919884Z --- PASS: TestRR8BackoffAndCircuitBreaker (0.01s)
+2026-12-31T15:56:31.7925470Z === RUN   TestRRR11ConcurrentStoreAndPollerRecovery
+2026-12-31T15:56:31.8208634Z 2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T15:56:31.8452787Z 2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-12-31T12:32:00Z
+2026-12-31T15:56:31.8466245Z 2026/12/31 15:56:31 reefer_rss source=source-a result=not_modified next_attempt=2026-12-31T14:01:00Z
+2026-12-31T15:56:31.8521651Z     news_rr11_test.go:179: PASS shared disk snapshots, duplicate polling prevention, restart, backoff/freshness and canonical source policy
+2026-12-31T15:56:31.8526964Z --- PASS: TestRRR11ConcurrentStoreAndPollerRecovery (0.06s)
+2026-12-31T15:56:31.8527815Z === RUN   TestRRR11SourceChangeDuringPoll
+2026-12-31T15:56:31.8558761Z     news_rr11_test.go:229: PASS concurrent registry withdrawal and pending fetch reconciliation
+2026-12-31T15:56:31.8561622Z --- PASS: TestRRR11SourceChangeDuringPoll (0.00s)
+2026-12-31T15:56:31.8562879Z === RUN   TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes
+2026-12-31T15:56:31.8573067Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8574462Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8577526Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8579233Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8581106Z 2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T15:56:31.8581582Z 2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T15:56:31.8582027Z 2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026-12-31T15:56:31.8582405Z 2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T15:56:31.8582775Z 2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T15:56:31.8583139Z 2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T15:56:31.8584123Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8588532Z 2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:31.8589189Z 2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026-12-31T15:56:31.8590047Z 2026/12/31 15:56:31 reefer_http method=GET status=503 duration_ms=0
+2026-12-31T15:56:31.8593434Z --- PASS: TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes (0.00s)
+2026-12-31T15:56:31.8594205Z === RUN   TestCanonicalNewsURLStableIDAndTrackingRemoval
+2026-12-31T15:56:31.8594806Z --- PASS: TestCanonicalNewsURLStableIDAndTrackingRemoval (0.00s)
+2026-12-31T15:56:31.8595306Z === RUN   TestParseRSSAndAtom
+2026-12-31T15:56:31.8604096Z --- PASS: TestParseRSSAndAtom (0.00s)
+2026-12-31T15:56:31.8604588Z === RUN   TestParseNewsFeedRejectsDocumentType
+2026-12-31T15:56:31.8605628Z --- PASS: TestParseNewsFeedRejectsDocumentType (0.00s)
+2026-12-31T15:56:31.8606952Z === RUN   TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary
+2026-12-31T15:56:31.8658570Z --- PASS: TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary (0.01s)
+2026-12-31T15:56:31.8659428Z === RUN   TestNewsCursorCannotBeReusedAcrossFilters
+2026-12-31T15:56:31.8673299Z --- PASS: TestNewsCursorCannotBeReusedAcrossFilters (0.00s)
+2026-12-31T15:56:31.8673969Z === RUN   TestNewsIngestorPersistsRelevantAndRejectsUnrelated
+2026-12-31T15:56:31.8694373Z --- PASS: TestNewsIngestorPersistsRelevantAndRejectsUnrelated (0.00s)
+2026-12-31T15:56:31.8695121Z === RUN   TestNewsSourceRegistryRejectsInsecureFeed
+2026-12-31T15:56:31.8696201Z --- PASS: TestNewsSourceRegistryRejectsInsecureFeed (0.00s)
+2026-12-31T15:56:31.8696702Z === RUN   TestRR7RejectsUnsafeFeedEndpoints
+2026-12-31T15:56:31.8697462Z --- PASS: TestRR7RejectsUnsafeFeedEndpoints (0.00s)
+2026-12-31T15:56:31.8697890Z === RUN   TestRR7RedirectIsNotFollowed
+2026-12-31T15:56:31.8698845Z --- PASS: TestRR7RedirectIsNotFollowed (0.00s)
+2026-12-31T15:56:31.8699585Z === RUN   TestRR7OversizeFeedAndEntityPayloadFailClosed
+2026-12-31T15:56:31.8700710Z --- PASS: TestRR7OversizeFeedAndEntityPayloadFailClosed (0.00s)
+2026-12-31T15:56:31.8701257Z === RUN   TestRR7ParserEntryLimitAndSanitizedExcerpt
+2026-12-31T15:56:31.8922305Z --- PASS: TestRR7ParserEntryLimitAndSanitizedExcerpt (0.02s)
+2026-12-31T15:56:31.8922890Z === RUN   TestRR7SourceExcerptAndImageConsent
+2026-12-31T15:56:31.8923374Z --- PASS: TestRR7SourceExcerptAndImageConsent (0.00s)
+2026-12-31T15:56:31.8932212Z PASS
+2026-12-31T15:56:32.8974863Z ok  	github.com/420integrated/420-integrated/reefer-review	1.165s
+2026-12-31T15:56:32.9527144Z ##[group]Run set -eo pipefail
+2026-12-31T15:56:32.9527595Z [36;1mset -eo pipefail[0m
+2026-12-31T15:56:32.9528314Z [36;1mgo test -race -count=1 -v ./cmd/reefer-review -run '^(TestRRR11RSSRuntimeParityAndChainOutage|TestRRR02StandaloneAndWorkerHealth|TestRRR02IntegratedStartupAndDurableDraft)$' 2>&1 | tee "$RUNNER_TEMP/rr11/runtime-tests.log"[0m
+2026-12-31T15:56:32.9529191Z [36;1mgrep -q 'PASS actual integrated and standalone supervisors' "$RUNNER_TEMP/rr11/runtime-tests.log"[0m
+2026-12-31T15:56:32.9562690Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:56:32.9562895Z env:
+2026-12-31T15:56:32.9563105Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:32.9563445Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:32.9563725Z ##[endgroup]
+2026-12-31T15:56:36.0615463Z === RUN   TestRRR11RSSRuntimeParityAndChainOutage
+2026-12-31T15:56:36.1150657Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:36.1168750Z 2026/12/31 15:56:36 reefer_rss source=rss-test result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026-12-31T15:56:36.1399296Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:36.1402660Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:36.1409945Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:36.1417464Z 2026/12/31 15:56:36 reefer_http method=GET status=403 duration_ms=0
+2026-12-31T15:56:36.1428196Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:36.1431791Z 2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:37.1195936Z 2026/12/31 15:56:37 reefer worker=identity status=degraded
+2026-12-31T15:56:37.1304370Z 2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:37.1319905Z 2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:37.1320497Z 2026/12/31 15:56:37 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T15:56:37.1320995Z 2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+2026-12-31T15:56:37.1322334Z     news_runtime_integration_test.go:131: PASS actual integrated and standalone supervisors, shared durable RSS and independent chain outage availability
+2026-12-31T15:56:37.1335161Z --- PASS: TestRRR11RSSRuntimeParityAndChainOutage (1.07s)
+2026-12-31T15:56:37.1336125Z === RUN   TestRRR02IntegratedStartupAndDurableDraft
+2026-12-31T15:56:37.1498990Z 2026/12/31 15:56:37 reefer_http method=POST status=401 duration_ms=0
+2026-12-31T15:56:37.1533556Z 2026/12/31 15:56:37 reefer_http method=POST status=200 duration_ms=3
+2026-12-31T15:56:37.1587688Z 2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=1
+2026-12-31T15:56:37.1600412Z --- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.03s)
+2026-12-31T15:56:37.1600877Z === RUN   TestRRR02StandaloneAndWorkerHealth
+2026-12-31T15:56:37.1612129Z 2026/12/31 15:56:37 reefer_http method=GET status=404 duration_ms=0
+2026-12-31T15:56:37.1719047Z --- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+2026-12-31T15:56:37.1719464Z PASS
+2026-12-31T15:56:38.1760179Z ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.136s
+2026-12-31T15:56:38.1970886Z ##[group]Run set -eo pipefail
+2026-12-31T15:56:38.1971159Z [36;1mset -eo pipefail[0m
+2026-12-31T15:56:38.1971422Z [36;1mpython3 - <<'PY' | tee "$RUNNER_TEMP/rr11/registry.log"[0m
+2026-12-31T15:56:38.1971705Z [36;1mimport json[0m
+2026-12-31T15:56:38.1971995Z [36;1ms=json.load(open('config/reefer-review-news-sources.json'))['sources'][0m
+2026-12-31T15:56:38.1972431Z [36;1massert {x['id'] for x in s if x['enabled']}=={'marijuana-moment','stratcann','mjbizdaily'}[0m
+2026-12-31T15:56:38.1972855Z [36;1massert {x['id'] for x in s if not x['enabled']}=={'green-market-report'}[0m
+2026-12-31T15:56:38.1973406Z [36;1massert {x['id'] for x in s if x['allow_excerpt']}=={'marijuana-moment'}[0m
+2026-12-31T15:56:38.1973961Z [36;1massert all(not x['allow_image'] and x['attribution'] and x['feed_url'].startswith('https://') and x['home_url'].startswith('https://') for x in s)[0m
+2026-12-31T15:56:38.1974542Z [36;1mprint('PASS reviewed source registry and unchanged content permissions')[0m
+2026-12-31T15:56:38.1974859Z [36;1mPY[0m
+2026-12-31T15:56:38.1975270Z [36;1m{ go vet ./reefer-review ./cmd/reefer-review ./cmd/reefer-news-sync && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr11/vet.log"[0m
+2026-12-31T15:56:38.2008552Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:56:38.2008768Z env:
+2026-12-31T15:56:38.2008977Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:38.2009306Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:38.2009587Z ##[endgroup]
+2026-12-31T15:56:38.2207519Z PASS reviewed source registry and unchanged content permissions
+2026-12-31T15:56:41.4281938Z PASS affected vet
+2026-12-31T15:56:41.4318409Z ##[group]Run set -euo pipefail
+2026-12-31T15:56:41.4318691Z [36;1mset -euo pipefail[0m
+2026-12-31T15:56:41.4318974Z [36;1mexport REEFER_REVIEW_NEWS_DB="$RUNNER_TEMP/rr11-probe/news.json"[0m
+2026-12-31T15:56:41.4319385Z [36;1mexport REEFER_REVIEW_FEED_CHECKPOINT="$RUNNER_TEMP/rr11-probe/checkpoint.json"[0m
+2026-12-31T15:56:41.4319826Z [36;1mexport REEFER_REVIEW_NEWS_SOURCES="$PWD/config/reefer-review-news-sources.json"[0m
+2026-12-31T15:56:41.4320211Z [36;1mexport REEFER_REVIEW_EMBEDDED_POLLING=false[0m
+2026-12-31T15:56:41.4320474Z [36;1mexport REEFER_REVIEW_FEED_MODE=once[0m
+2026-12-31T15:56:41.4320701Z [36;1mset +e[0m
+2026-12-31T15:56:41.4321015Z [36;1mtimeout 90 "$RUNNER_TEMP/reefer-news-sync" > "$RUNNER_TEMP/rr11/publisher-probe.log" 2>&1[0m
+2026-12-31T15:56:41.4321363Z [36;1mresult=$?[0m
+2026-12-31T15:56:41.4321537Z [36;1mset -e[0m
+2026-12-31T15:56:41.4321827Z [36;1mprintf 'PUBLISHER_PROBE_EXIT=%s\n' "$result" >> "$RUNNER_TEMP/rr11/publisher-probe.log"[0m
+2026-12-31T15:56:41.4322234Z [36;1mcat "$RUNNER_TEMP/rr11/publisher-probe.log"[0m
+2026-12-31T15:56:41.4322646Z [36;1mREEFER_REVIEW_FEED_MODE=health "$RUNNER_TEMP/reefer-news-sync" > "$RUNNER_TEMP/rr11/publisher-health.json"[0m
+2026-12-31T15:56:41.4323246Z [36;1mecho 'Remote publisher availability is observational; local qualification is independent of external availability.'[0m
+2026-12-31T15:56:41.4356751Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T15:56:41.4357019Z env:
+2026-12-31T15:56:41.4357233Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:41.4357795Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:41.4358079Z ##[endgroup]
+2026-12-31T15:56:42.4945749Z 2026/12/31 15:56:42 reefer_rss source=marijuana-moment result=success fetched=10 visible=10 rejected=0 inserted=10 updated=0 duplicates=0
+2026-12-31T15:56:42.4946950Z 2026/12/31 15:56:42 reefer_rss source=stratcann result=success fetched=12 visible=11 rejected=1 inserted=12 updated=0 duplicates=0
+2026-12-31T15:56:42.4948075Z 2026/12/31 15:56:42 reefer_rss source=mjbizdaily result=success fetched=30 visible=30 rejected=0 inserted=30 updated=0 duplicates=0
+2026-12-31T15:56:42.4949156Z [{"source_id":"marijuana-moment","fetched":10,"visible":10,"rejected":0,"inserted":10,"updated":0,"duplicate":0},{"source_id":"stratcann","fetched":12,"visible":11,"rejected":1,"inserted":12,"updated":0,"duplicate":0},{"source_id":"mjbizdaily","fetched":30,"visible":30,"rejected":0,"inserted":30,"updated":0,"duplicate":0}]
+2026-12-31T15:56:42.4950316Z PUBLISHER_PROBE_EXIT=0
+2026-12-31T15:56:42.4998162Z Remote publisher availability is observational; local qualification is independent of external availability.
+2026-12-31T15:56:42.5033900Z ##[group]Run mkdir -p "$RUNNER_TEMP/rr11"
+2026-12-31T15:56:42.5034196Z [36;1mmkdir -p "$RUNNER_TEMP/rr11"[0m
+2026-12-31T15:56:42.5034418Z [36;1mcd "$RUNNER_TEMP/rr11"[0m
+2026-12-31T15:56:42.5034784Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-31T15:56:42.5067612Z shell: /usr/bin/bash -e {0}
+2026-12-31T15:56:42.5067817Z env:
+2026-12-31T15:56:42.5068037Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:42.5068362Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:42.5068634Z ##[endgroup]
+2026-12-31T15:56:42.5268325Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T15:56:42.5268571Z with:
+2026-12-31T15:56:42.5268752Z   name: rr-r11-qualification
+2026-12-31T15:56:42.5268967Z   path: /home/runner/work/_temp/rr11
+2026-12-31T15:56:42.5269188Z   if-no-files-found: error
+2026-12-31T15:56:42.5269382Z   compression-level: 6
+2026-12-31T15:56:42.5269565Z   overwrite: false
+2026-12-31T15:56:42.5269845Z   include-hidden-files: false
+2026-12-31T15:56:42.5270036Z env:
+2026-12-31T15:56:42.5270230Z   EXPECTED_SHA: 553e84df7ad09c4cb1e9442c4dcc64ffee83a307
+2026-12-31T15:56:42.5270538Z   CANDIDATE_BRANCH: reefer-review-rr-r11-integration-20261231
+2026-12-31T15:56:42.5270822Z ##[endgroup]
+2026-12-31T15:56:42.6677477Z (node:8500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:56:42.6678197Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:56:42.6733643Z With the provided path, there will be 9 files uploaded
+2026-12-31T15:56:42.6740566Z Artifact name is valid!
+2026-12-31T15:56:42.6741044Z Root directory input is valid!
+2026-12-31T15:56:42.8649154Z Beginning upload of artifact content to blob storage
+2026-12-31T15:56:42.8882808Z (node:8500) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T15:56:42.9355883Z Uploaded bytes 4793
+2026-12-31T15:56:42.9555574Z Finished uploading artifact content to blob storage!
+2026-12-31T15:56:42.9556389Z SHA256 digest of uploaded artifact zip is 324e2fd1f1140285f62dbf7b841d85e835e5f55d31014c7fd77500ba0388c5d1
+2026-12-31T15:56:42.9557188Z Finalizing artifact upload
+2026-12-31T15:56:43.2799569Z Artifact rr-r11-qualification.zip successfully finalized. Artifact ID 18342680373
+2026-12-31T15:56:43.2800501Z Artifact rr-r11-qualification has been successfully uploaded! Final size is 4793 bytes. Artifact ID is 18342680373
+2026-12-31T15:56:43.2807448Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52994750781/artifacts/18342680373
+2026-12-31T15:56:43.2985188Z Post job cleanup.
+2026-12-31T15:56:43.4024464Z (node:8512) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:56:43.4025078Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:56:43.4197643Z Post job cleanup.
+2026-12-31T15:56:43.4958730Z [command]/usr/bin/git version
+2026-12-31T15:56:43.5002265Z git version 2.56.1
+2026-12-31T15:56:43.5037737Z Temporarily overriding HOME='/home/runner/work/_temp/c7a4bc62-30f1-4ce8-9e3b-d3ae3d920ef1' before making global git config changes
+2026-12-31T15:56:43.5038937Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T15:56:43.5045194Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T15:56:43.5102278Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T15:56:43.5138524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T15:56:43.5455860Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T15:56:43.5485989Z http.https://github.com/.extraheader
+2026-12-31T15:56:43.5496588Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T15:56:43.5540589Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T15:56:43.5934400Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T15:56:43.5970290Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T15:56:43.6390640Z Cleaning up orphan processes
+2026-12-31T15:56:43.6693232Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

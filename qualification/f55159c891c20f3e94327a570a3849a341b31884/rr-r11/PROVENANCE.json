@@ -1,0 +1,19 @@
+{
+  "milestone": "RR-R11",
+  "qualified_source_sha": "f55159c891c20f3e94327a570a3849a341b31884",
+  "qualified_tree": "f9a9adec89f60102bb51d1393bbb52afb8b87c6d",
+  "run_id": 52994750781,
+  "job_id": 164085950780,
+  "artifact_id": 18342680373,
+  "archive_run_id": 53029554590,
+  "passed_entries": 29,
+  "live_deployment": false,
+  "publisher_probe": {
+    "enabled_sources": 3,
+    "fetched": 52,
+    "visible": 51,
+    "rejected": 1,
+    "exit_code": 0
+  },
+  "scope": "affected RSS state and HTTP race tests, actual integrated and standalone supervised runtime parity and restart with controlled dependency fixtures, real enabled publisher feeds"
+}

@@ -1,0 +1,92 @@
+=== RUN   TestRR11SourceAdminPersistsAndRejectsUnauthorized
+2026/12/31 15:56:31 reefer_http method=PUT status=503 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=PUT status=503 duration_ms=0
+2026/12/31 15:56:31 news_source_admin actor="editor" id="source-a" method="PUT" enabled=true
+--- PASS: TestRR11SourceAdminPersistsAndRejectsUnauthorized (0.01s)
+=== RUN   TestRR11SourceAdminRejectsSSRFAndOverlongBody
+--- PASS: TestRR11SourceAdminRejectsSSRFAndOverlongBody (0.00s)
+=== RUN   TestRR11SourceRegistryReloads
+--- PASS: TestRR11SourceRegistryReloads (0.00s)
+=== RUN   TestRR11EmbeddedPollerSharesAPIStore
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestRR11EmbeddedPollerSharesAPIStore (0.00s)
+=== RUN   TestNewsHTTPFeedItemSourcesAndTopics
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+--- PASS: TestNewsHTTPFeedItemSourcesAndTopics (0.00s)
+=== RUN   TestNewsHTTPFailsClosedWithoutNewsService
+2026/12/31 15:56:31 reefer_http method=GET status=503 duration_ms=0
+--- PASS: TestNewsHTTPFailsClosedWithoutNewsService (0.00s)
+=== RUN   TestNewsHTTPRejectsBadLimit
+2026/12/31 15:56:31 reefer_http method=GET status=400 duration_ms=0
+--- PASS: TestNewsHTTPRejectsBadLimit (0.00s)
+=== RUN   TestRR11MalformedPublisherEntityRecovery
+--- PASS: TestRR11MalformedPublisherEntityRecovery (0.00s)
+=== RUN   TestRR11MalformedPublisherEntityDoesNotEnableDTD
+--- PASS: TestRR11MalformedPublisherEntityDoesNotEnableDTD (0.00s)
+=== RUN   TestRR8ConditionalCheckpointAndRecovery
+2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 15:56:31 reefer_rss source=source-a result=not_modified next_attempt=2026-10-07T13:01:00Z
+--- PASS: TestRR8ConditionalCheckpointAndRecovery (0.02s)
+=== RUN   TestRR8BackoffAndCircuitBreaker
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-10-07T12:01:00Z
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=2 error="feed http 503" next_attempt=2026-10-07T12:03:00Z
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=3 error="feed http 503" next_attempt=2026-10-07T12:07:00Z
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=4 error="feed http 503" next_attempt=2026-10-07T12:15:00Z
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=5 error="feed http 503" next_attempt=2026-10-07T12:31:00Z
+--- PASS: TestRR8BackoffAndCircuitBreaker (0.01s)
+=== RUN   TestRRR11ConcurrentStoreAndPollerRecovery
+2026/12/31 15:56:31 reefer_rss source=source-a result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 15:56:31 reefer_rss source=source-a result=failed failures=1 error="feed http 503" next_attempt=2026-12-31T12:32:00Z
+2026/12/31 15:56:31 reefer_rss source=source-a result=not_modified next_attempt=2026-12-31T14:01:00Z
+    news_rr11_test.go:179: PASS shared disk snapshots, duplicate polling prevention, restart, backoff/freshness and canonical source policy
+--- PASS: TestRRR11ConcurrentStoreAndPollerRecovery (0.06s)
+=== RUN   TestRRR11SourceChangeDuringPoll
+    news_rr11_test.go:229: PASS concurrent registry withdrawal and pending fetch reconciliation
+--- PASS: TestRRR11SourceChangeDuringPoll (0.00s)
+=== RUN   TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=POST status=404 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=401 duration_ms=0
+2026/12/31 15:56:31 reefer_http method=GET status=503 duration_ms=0
+--- PASS: TestRR11NewsOnlyServerRequiresNoTestnetAndExposesNoEditorialRoutes (0.00s)
+=== RUN   TestCanonicalNewsURLStableIDAndTrackingRemoval
+--- PASS: TestCanonicalNewsURLStableIDAndTrackingRemoval (0.00s)
+=== RUN   TestParseRSSAndAtom
+--- PASS: TestParseRSSAndAtom (0.00s)
+=== RUN   TestParseNewsFeedRejectsDocumentType
+--- PASS: TestParseNewsFeedRejectsDocumentType (0.00s)
+=== RUN   TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary
+--- PASS: TestFileNewsStorePersistsDeduplicatesAndUsesCursorBoundary (0.01s)
+=== RUN   TestNewsCursorCannotBeReusedAcrossFilters
+--- PASS: TestNewsCursorCannotBeReusedAcrossFilters (0.00s)
+=== RUN   TestNewsIngestorPersistsRelevantAndRejectsUnrelated
+--- PASS: TestNewsIngestorPersistsRelevantAndRejectsUnrelated (0.00s)
+=== RUN   TestNewsSourceRegistryRejectsInsecureFeed
+--- PASS: TestNewsSourceRegistryRejectsInsecureFeed (0.00s)
+=== RUN   TestRR7RejectsUnsafeFeedEndpoints
+--- PASS: TestRR7RejectsUnsafeFeedEndpoints (0.00s)
+=== RUN   TestRR7RedirectIsNotFollowed
+--- PASS: TestRR7RedirectIsNotFollowed (0.00s)
+=== RUN   TestRR7OversizeFeedAndEntityPayloadFailClosed
+--- PASS: TestRR7OversizeFeedAndEntityPayloadFailClosed (0.00s)
+=== RUN   TestRR7ParserEntryLimitAndSanitizedExcerpt
+--- PASS: TestRR7ParserEntryLimitAndSanitizedExcerpt (0.02s)
+=== RUN   TestRR7SourceExcerptAndImageConsent
+--- PASS: TestRR7SourceExcerptAndImageConsent (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/reefer-review	1.165s

@@ -1,0 +1,26 @@
+=== RUN   TestRRR11RSSRuntimeParityAndChainOutage
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:36 reefer_rss source=rss-test result=success fetched=1 visible=1 rejected=0 inserted=1 updated=0 duplicates=0
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:36 reefer_http method=GET status=403 duration_ms=0
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:36 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:37 reefer worker=identity status=degraded
+2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 15:56:37 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=0
+    news_runtime_integration_test.go:131: PASS actual integrated and standalone supervisors, shared durable RSS and independent chain outage availability
+--- PASS: TestRRR11RSSRuntimeParityAndChainOutage (1.07s)
+=== RUN   TestRRR02IntegratedStartupAndDurableDraft
+2026/12/31 15:56:37 reefer_http method=POST status=401 duration_ms=0
+2026/12/31 15:56:37 reefer_http method=POST status=200 duration_ms=3
+2026/12/31 15:56:37 reefer_http method=GET status=200 duration_ms=1
+--- PASS: TestRRR02IntegratedStartupAndDurableDraft (0.03s)
+=== RUN   TestRRR02StandaloneAndWorkerHealth
+2026/12/31 15:56:37 reefer_http method=GET status=404 duration_ms=0
+--- PASS: TestRRR02StandaloneAndWorkerHealth (0.01s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	2.136s

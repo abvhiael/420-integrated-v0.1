@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/search/reeferprojection"
+ "github.com/420integrated/420-integrated/notifications/reefernotice"
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
@@ -136,7 +137,8 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	if p.spec.name == "search" && h.Protocol != reeferprojection.Protocol {
 		return h, reefer.ErrIntegrationConfiguration
 	}
-	if p.spec.name == "storage" {
+	if p.spec.name=="notifications"&&h.Protocol!=reefernotice.Protocol{return h,reefer.ErrIntegrationConfiguration}
+ if p.spec.name == "storage" {
 		s := h.Storage
 		if h.Protocol != reefer.CanonicalStorageProtocol || !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
 			return h, reefer.ErrStorageSecurity
@@ -219,6 +221,7 @@ func (p *provider) ListSearchResults(ctx context.Context) ([]searchresult.Result
 func (p *provider) PublishReeferReview(ctx context.Context, req reefer.NotificationPublishRequest) (reefer.NotificationPublishReceipt, error) {
 	var out reefer.NotificationPublishReceipt
 	err := p.call(ctx, http.MethodPost, "publish", req, &out)
+ if err==nil&&!out.Valid(req){err=reefer.ErrNotificationReceipt}
 	return out, err
 }
 

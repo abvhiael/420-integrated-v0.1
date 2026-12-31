@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/search/reeferprojection"
+ "github.com/420integrated/420-integrated/notifications/reefernotice"
 )
 
 type providerConfig struct {
@@ -36,7 +37,8 @@ type integratedConfig struct {
 	Storage              providerConfig `json:"storage"`
 	SearchSourceTokenEnv string         `json:"search_source_token_env"`
 	Search               providerConfig `json:"search"`
-	Notifications        providerConfig `json:"notifications"`
+	NotificationSourceTokenEnv string `json:"notification_source_token_env"`
+ Notifications        providerConfig `json:"notifications"`
 	Mail                 providerConfig `json:"mail"`
 }
 
@@ -164,6 +166,8 @@ func (c runtimeConfig) validateIntegrated() error {
 	if !reeferprojection.ValidToken(sourceToken) || credentials[sourceToken] {
 		return errors.New("distinct Search source credential required")
 	}
+ n:=os.Getenv(i.NotificationSourceTokenEnv)
+ if !reefernotice.ValidSecret(n)||n==sourceToken||credentials[n]{return errors.New("distinct Notifications source credential required")}
 	return nil
 }
 

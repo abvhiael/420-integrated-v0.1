@@ -14,6 +14,7 @@ import (
 
 	mail420 "github.com/420integrated/420-integrated/mail"
 	notifyarch "github.com/420integrated/420-integrated/notifications/architecture"
+ "github.com/420integrated/420-integrated/notifications/reefernotice"
 	searcharch "github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/reeferprojection"
 	searchresult "github.com/420integrated/420-integrated/search/result"
@@ -212,27 +213,8 @@ func (a Search420Adapter) Reconcile(ctx context.Context, store Store) (SearchRec
 	return report, errors.Join(errs...)
 }
 
-type NotificationPublishRequest struct {
-	TargetService  string
-	EventID        string
-	SourceService  string
-	PublicationID  string
-	Revision       int
-	Title          string
-	CanonicalURL   string
-	RightsClaim    string
-	ChainID        uint64
-	BlockNumber    uint64
-	BlockHash      string
-	IdempotencyKey string
-}
-
-type NotificationPublishReceipt struct {
-	DeliveryID string
-	AcceptedAt time.Time
-	Accepted   bool
-	Suppressed bool
-}
+type NotificationPublishRequest = reefernotice.Event
+type NotificationPublishReceipt = reefernotice.Receipt
 
 type NotificationPublishAuthority interface {
 	PublishReeferReview(context.Context, NotificationPublishRequest) (NotificationPublishReceipt, error)
@@ -243,33 +225,32 @@ type Notifications420Adapter struct {
 	ArticleBaseURL string
 }
 
-func (a Notifications420Adapter) Published(ctx context.Context, p Publication) error {
-	if a.Authority == nil {
-		return ErrIntegrationConfiguration
-	}
-	searchAdapter := Search420Adapter{Writer: discardSearchWriter{}, ArticleBaseURL: a.ArticleBaseURL}
-	if _, err := searchAdapter.buildResult(p); err != nil {
-		return err
-	}
-	canonicalURL, err := searchAdapter.articleURL(p.ID)
-	if err != nil {
-		return err
-	}
-	req := NotificationPublishRequest{
+func notificationEvent(p Publication, base string) (NotificationPublishRequest,error) {
+	searchAdapter := Search420Adapter{Writer: discardSearchWriter{}, ArticleBaseURL: base}
+ if _,err:=searchAdapter.buildResult(p);err!=nil{return NotificationPublishRequest{},err}
+ canonicalURL,err:=searchAdapter.articleURL(p.ID);if err!=nil{return NotificationPublishRequest{},err}
+ req:=NotificationPublishRequest{
 		TargetService:  notifyarch.ServiceID,
 		EventID:        fmt.Sprintf("reefer-review:%s:revision:%d", p.ID, p.Revision),
 		SourceService:  ServiceID,
 		PublicationID:  p.ID,
 		Revision:       p.Revision,
-		Title:          strings.TrimSpace(p.Title),
+		Title:          "",
 		CanonicalURL:   canonicalURL,
 		RightsClaim:    p.RightsClaim,
 		ChainID:        p.RightsProvenance.ChainID,
 		BlockNumber:    p.RightsProvenance.BlockNumber,
 		BlockHash:      p.RightsProvenance.BlockHash,
 		IdempotencyKey: integrationKey("notifications", p.ID, p.Revision, ""),
-	}
-	receipt, err := a.Authority.PublishReeferReview(ctx, req)
+ Network:p.RightsProvenance.Network,GenesisHash:p.RightsProvenance.GenesisHash,
+ }
+ if p.PublishedAt!=nil{req.PublishedAt=p.PublishedAt.UTC()}
+ return req,nil
+}
+func (a Notifications420Adapter) Published(ctx context.Context,p Publication)error{
+ if a.Authority==nil{return ErrIntegrationConfiguration}
+ req,err:=notificationEvent(p,a.ArticleBaseURL);if err!=nil{return err}
+ receipt, err := a.Authority.PublishReeferReview(ctx, req)
 	if err != nil {
 		return err
 	}

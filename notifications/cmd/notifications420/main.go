@@ -96,6 +96,10 @@ func main() {
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("SmokeSignals notice config unavailable")};var c notifyruntime.SmokeNoticeConfig
   if json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid SmokeSignals notice config")};h,e:=notifyruntime.NewSmokeNoticeHandlerWithDevices(c,nil,devices);if e!=nil||service.ConfigureSmokeSignalsNotice(h)!=nil{log.Fatal("SmokeSignals notice configuration rejected")}
  }
+ rrKeys:=[]string{"NOTIFICATIONS_REEFER_ROOT","NOTIFICATIONS_REEFER_NETWORK","NOTIFICATIONS_REEFER_SOURCE_ORIGIN","NOTIFICATIONS_REEFER_ARTICLE_BASE","NOTIFICATIONS_REEFER_SOURCE_TOKEN","NOTIFICATIONS_REEFER_PROVIDER_TOKEN"}
+ rrPresent:=0;for _,k:=range rrKeys{if os.Getenv(k)!=""{rrPresent++}}
+ if rrPresent!=0&&rrPresent!=len(rrKeys){log.Fatal("partial ReeferReview Notifications binding")}
+ if rrPresent==len(rrKeys){rr,e:=notifyruntime.OpenReeferNotices(notifyruntime.ReeferNoticeConfig{Root:os.Getenv(rrKeys[0]),Network:os.Getenv(rrKeys[1]),SourceOrigin:os.Getenv(rrKeys[2]),ArticleBase:os.Getenv(rrKeys[3]),SourceToken:os.Getenv(rrKeys[4]),ProviderToken:os.Getenv(rrKeys[5]),Chain:cfg.ChainID},nil);if e!=nil{log.Fatal("ReeferReview notification store unavailable")};defer rr.Close();if service.ConfigureReeferNotices(rr)!=nil{log.Fatal("ReeferReview notification scope unavailable")}}
  mux:=http.NewServeMux();mux.Handle("/",service.Handler())
  if dsn:=os.Getenv("HZ_PROJECTION_DATABASE_URL");dsn!=""{
   c,e:=hzprojection.ConfigFromEnv("notifications",cfg.ChainID,os.Getenv);if e!=nil{log.Fatal("invalid HZ notification configuration")}

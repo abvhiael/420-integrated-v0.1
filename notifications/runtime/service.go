@@ -27,6 +27,7 @@ type Service struct {
  smokeDevices http.Handler
  shutterBudDevices http.Handler
  doobTubeSubscriptions *CreatorSubscriptions
+ reeferNotice *ReeferNotices
 }
 
 func NewService(cfg Config, probe IndexerProbe) (*Service, error) {
@@ -74,8 +75,10 @@ func (s *Service) ConfigureSmokeSignalsNotice(h http.Handler)error{if h==nil||s.
 func(s *Service) ConfigureDoobTubeSubscriptions(h *CreatorSubscriptions)error{
  if h==nil||h.chain!=s.cfg.ChainID||s.doobTubeSubscriptions!=nil{return errors.New("invalid DoobTube subscriptions configuration")};s.doobTubeSubscriptions=h;return nil
 }
+func (s *Service) ConfigureReeferNotices(h *ReeferNotices)error{if h==nil||s.reeferNotice!=nil||h.chain!=s.cfg.ChainID{return errors.New("invalid ReeferReview notification configuration")};s.reeferNotice=h;return nil}
 func (s *Service) Handler() http.Handler {
 	mux := http.NewServeMux()
+ if s.reeferNotice!=nil{h:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){http.Error(w,"not ready",503);return};s.reeferNotice.ServeHTTP(w,r)});mux.Handle("/v1/internal/reefer-review/notifications/",h);mux.Handle("/v1/reefer-review/notifications/",h)}
  if s.doobTubeSubscriptions!=nil{
   h:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.doobTubeSubscriptions.ServeHTTP(w,r)})
   mux.Handle("GET /v1/doobtube/capabilities",h)

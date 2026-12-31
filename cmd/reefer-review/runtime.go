@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/search/reeferprojection"
+ "github.com/420integrated/420-integrated/notifications/reefernotice"
 
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 )
@@ -145,7 +146,8 @@ func composeRuntime(ctx context.Context, c runtimeConfig, client *http.Client) (
 		r.publicationPath = store.Path()
 		mux := http.NewServeMux()
 		mux.Handle(reeferprojection.SourcePath, reefer.SearchProjectionHandler(svc, i.ArticleURL, os.Getenv(i.SearchSourceTokenEnv), i.Network, i.ChainID))
-		mux.Handle("/", api.Handler())
+		mux.Handle(reefernotice.SourcePath,reefer.NotificationAuthorityHandler(svc,reefer.SessionSecurity{Verifier:providers["identity"],ExpectedChainID:i.ChainID,ExpectedNetwork:i.Network},i.ArticleURL,os.Getenv(i.NotificationSourceTokenEnv)))
+ mux.Handle("/", api.Handler())
 		r.handler = h.wrap(mux, c.mode)
 	default:
 		return r, errors.New("unknown runtime mode")

@@ -11,6 +11,18 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	if len(os.Args) == 2 && os.Args[1] == "rights-gateway" {
+		exitOnError(runRRRightsGateway(ctx))
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "rights-subject" {
+		exitOnError(runRRRightsSubject())
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "rights-binding" {
+		exitOnError(runRRRightsBinding(ctx))
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "storage-gateway" {
 		exitOnError(runRRStorageGateway(ctx))
 		return

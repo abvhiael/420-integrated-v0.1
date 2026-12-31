@@ -16,24 +16,36 @@ type RightsAssertionRequest struct {
 	Wallet        string
 	PublicationID string
 	BodyDigest    string
+	Revision      int
+	ChainID       uint64
+	Network       string
 }
 
 type RightsProvenance struct {
-	ServiceID      string    `json:"service_id"`
-	SubjectID      string    `json:"subject_id"`
-	RightID        string    `json:"right_id"`
-	ClaimID        string    `json:"claim_id"`
-	HolderWallet   string    `json:"holder_wallet"`
-	EvidenceHash   string    `json:"evidence_hash"`
-	ProvenanceHash string    `json:"provenance_hash"`
-	BodyDigest     string    `json:"body_digest"`
-	ChainID        uint64    `json:"chain_id"`
-	Network        string    `json:"network"`
-	RegistryRef    string    `json:"registry_ref"`
-	RouterRef      string    `json:"router_ref"`
-	BlockNumber    uint64    `json:"block_number"`
-	BlockHash      string    `json:"block_hash"`
-	VerifiedAt     time.Time `json:"verified_at"`
+	Actor           string    `json:"actor,omitempty"`
+	PublicationID   string    `json:"publication_id,omitempty"`
+	Revision        int       `json:"revision,omitempty"`
+	GenesisHash     string    `json:"genesis_hash,omitempty"`
+	RegistryVersion uint32    `json:"registry_version,omitempty"`
+	ManifestHash    string    `json:"manifest_hash,omitempty"`
+	DependencyRoot  string    `json:"dependency_root,omitempty"`
+	InterfaceHash   string    `json:"interface_hash,omitempty"`
+	RouterCodeHash  string    `json:"router_code_hash,omitempty"`
+	ServiceID       string    `json:"service_id"`
+	SubjectID       string    `json:"subject_id"`
+	RightID         string    `json:"right_id"`
+	ClaimID         string    `json:"claim_id"`
+	HolderWallet    string    `json:"holder_wallet"`
+	EvidenceHash    string    `json:"evidence_hash"`
+	ProvenanceHash  string    `json:"provenance_hash"`
+	BodyDigest      string    `json:"body_digest"`
+	ChainID         uint64    `json:"chain_id"`
+	Network         string    `json:"network"`
+	RegistryRef     string    `json:"registry_ref"`
+	RouterRef       string    `json:"router_ref"`
+	BlockNumber     uint64    `json:"block_number"`
+	BlockHash       string    `json:"block_hash"`
+	VerifiedAt      time.Time `json:"verified_at"`
 }
 
 type RightsProvenanceProvider interface {

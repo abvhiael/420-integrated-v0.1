@@ -142,6 +142,11 @@ func (s Service) putBody(ctx context.Context, owner, digest string, body []byte)
 }
 
 func (s Service) getBody(ctx context.Context, p Publication) ([]byte, error) {
+	if p.Status == StatusPublished {
+		if err := s.verifyPublishedRights(ctx, p); err != nil {
+			return nil, err
+		}
+	}
 	var (
 		body []byte
 		err  error
@@ -160,7 +165,22 @@ func (s Service) getBody(ctx context.Context, p Publication) ([]byte, error) {
 	return body, nil
 }
 
-func (s Service) assertRights(ctx context.Context, actor string, p Publication, digest string) (string, *RightsProvenance, error) {
+func (s Service) assertRights(ctx context.Context, actor string, p Publication, digest string, revision int) (string, *RightsProvenance, error) {
+	if provider, ok := s.Rights.(RevisionRightsProvider); ok {
+		claims, valid := sessionForActor(ctx, actor)
+		if !valid {
+			return "", nil, ErrSessionRequired
+		}
+		req := RightsAssertionRequest{Actor: actor, Wallet: strings.ToLower(claims.Wallet), PublicationID: p.ID, BodyDigest: digest, Revision: revision, ChainID: claims.ChainID, Network: claims.Network}
+		evidence, err := provider.AssertProvenance(ctx, req)
+		if err != nil {
+			return "", nil, err
+		}
+		if err := ValidateRevisionRights(req, evidence); err != nil {
+			return "", nil, err
+		}
+		return evidence.RightID, &evidence, nil
+	}
 	if _, ok := s.Rights.(RightsProvenanceProvider); ok {
 		evidence, err := validateRightsProvenance(ctx, actor, p.ID, digest, s.Rights)
 		if err != nil {
@@ -285,7 +305,7 @@ func (s Service) Publish(ctx context.Context, actor, id string) (Publication, []
 			return Publication{}, nil, err
 		}
 	}
-	claim, provenance, err := s.assertRights(ctx, actor, p, p.BodyDigest)
+	claim, provenance, err := s.assertRights(ctx, actor, p, p.BodyDigest, p.Revision)
 	if err != nil {
 		return Publication{}, nil, err
 	}
@@ -378,7 +398,7 @@ func (s Service) Update(ctx context.Context, actor, id string, req UpdatePublica
 		BodyRef: ref, BodyDigest: digest, Visibility: req.Visibility, CreatedAt: now,
 	}
 	if p.Status == StatusPublished {
-		claim, provenance, e := s.assertRights(ctx, actor, p, digest)
+		claim, provenance, e := s.assertRights(ctx, actor, p, digest, p.Revision+1)
 		if e != nil {
 			return Publication{}, nil, e
 		}
@@ -463,6 +483,9 @@ func (s Service) Moderate(ctx context.Context, actor, id, action, reason string)
 	case "RESTORE":
 		if p.Status != StatusHidden {
 			return Publication{}, ModerationEvent{}, ErrConflict
+		}
+		if err := s.verifyPublishedRights(ctx, p); err != nil {
+			return Publication{}, ModerationEvent{}, err
 		}
 		p.Status = StatusPublished
 	default:
@@ -602,7 +625,38 @@ func (s Service) List(ctx context.Context, offset, limit int) ([]Publication, in
 	if limit < 1 || limit > 100 {
 		return nil, 0, ErrInvalidInput
 	}
-	return s.Store.List(ctx, offset, limit)
+	if _, strict := s.Rights.(RevisionRightsProvider); !strict {
+		return s.Store.List(ctx, offset, limit)
+	}
+	all, err := s.Store.ListAll(ctx)
+	if err != nil {
+		return nil, 0, err
+	}
+	visible := make([]Publication, 0, len(all))
+	for _, p := range all {
+		if p.Status != StatusPublished || p.Visibility != VisibilityPublic {
+			continue
+		}
+		if err := s.verifyPublishedRights(ctx, p); err != nil {
+			if errors.Is(err, ErrRightsInvalidated) {
+				continue
+			}
+			return nil, 0, err
+		}
+		visible = append(visible, p)
+	}
+	total := len(visible)
+	if offset < 0 {
+		return nil, 0, ErrInvalidInput
+	}
+	if offset >= total {
+		return []Publication{}, total, nil
+	}
+	end := offset + limit
+	if end > total {
+		end = total
+	}
+	return visible[offset:end], total, nil
 }
 
 func (s Service) ListEditorial(ctx context.Context, actor string, offset, limit int) ([]Publication, int, error) {

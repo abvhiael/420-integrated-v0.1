@@ -364,6 +364,10 @@ func (h HTTP) respond(w http.ResponseWriter, v any, warns []string, err error) {
 		writeJSON(w, http.StatusForbidden, map[string]string{"error": "UNAUTHORIZED"})
 	case errors.Is(err, ErrNotFound):
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "NOT_FOUND"})
+	case errors.Is(err, ErrRightsInvalidated), errors.Is(err, ErrRightsProvenance):
+		writeJSON(w, http.StatusForbidden, map[string]string{"error": "RIGHTS_INVALID"})
+	case errors.Is(err, ErrRightsUnavailable):
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "RIGHTS_UNAVAILABLE"})
 	case errors.Is(err, ErrConflict):
 		writeJSON(w, http.StatusConflict, map[string]string{"error": "CONFLICT"})
 	default:

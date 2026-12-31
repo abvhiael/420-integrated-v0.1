@@ -1,0 +1,71 @@
+=== RUN   TestFF09BrowserToBrowser
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58828: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58856: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58858: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58860: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58876: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58870: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58926: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58912: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58938: remote error: tls: unknown certificate
+2026/12/31 04:54:53 http: TLS handshake error from 127.0.0.1:58946: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:58948: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:58956: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:58966: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:58998: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59026: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59002: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:58982: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59042: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59054: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59058: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59086: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59088: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59092: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59108: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59100: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59134: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59128: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59162: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59166: remote error: tls: unknown certificate
+2026/12/31 04:54:54 http: TLS handshake error from 127.0.0.1:59168: remote error: tls: unknown certificate
+    ff09_browser_integration_test.go:18: browser qualification exit status 1 node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        locator.selectOption: Timeout 30000ms exceeded.
+        Call log:
+          - waiting for getByLabel('Frame', { exact: true })
+            - locator resolved to <select aria-label="Frame">…</select>
+          - attempting select option action
+            2 × waiting for element to be visible and enabled
+              - element is not visible
+            - retrying select option action
+            - waiting 20ms
+            - waiting for element to be visible and enabled
+          - element was detached from the DOM, retrying
+            - locator resolved to <select aria-label="Frame">…</select>
+          - attempting select option action
+            2 × waiting for element to be visible and enabled
+              - element is not visible
+            - retrying select option action
+            - waiting 20ms
+            2 × waiting for element to be visible and enabled
+              - element is not visible
+            - retrying select option action
+              - waiting 100ms
+            60 × waiting for element to be visible and enabled
+               - element is not visible
+             - retrying select option action
+               - waiting 500ms
+        
+            at /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/test/ff09-browser.mjs:19:120 {
+          name: 'TimeoutError'
+        }
+        
+        Node.js v22.23.5
+        
+--- FAIL: TestFF09BrowserToBrowser (32.47s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	32.513s
+FAIL

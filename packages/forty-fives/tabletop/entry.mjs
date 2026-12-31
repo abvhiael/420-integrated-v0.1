@@ -16,6 +16,7 @@ function pretty(s){return s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());}
 const wide=window.matchMedia('(min-width: 1050px)');
 function syncReferencePanels(){for(const id of ['rank-panel','trick-panel'])el(id).open=wide.matches;}
 syncReferencePanels();wide.addEventListener('change',syncReferencePanels);
+for(const id of ['rank-panel','trick-panel'])el(id).addEventListener('toggle',()=>{if(wide.matches&&!el(id).open)el(id).open=true;});
 const cardLabel=c=>c.slice(0,-1)+symbols[c.at(-1)];
 const cardImage=c=>img(ffCard(suitNames[c.at(-1)],c.slice(0,-1)),cardLabel(c));
 const seatName=i=>i===0?'You':'Computer '+i;

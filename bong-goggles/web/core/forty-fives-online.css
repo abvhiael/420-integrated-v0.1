@@ -20,3 +20,9 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:540px){header h1{font-size:1.25rem;overflow-wrap:anywhere}.ff-roster article{padding:.4rem}.ff-roster h3{font-size:.95rem}.ff-cards[aria-label="Your hand"]{gap:2px}.ff-cards[aria-label="Your hand"] button{font-size:.7rem}}
 @media(min-width:1050px){.ff-trick-history{align-self:start}.ff-trick-history summary{cursor:default;list-style:none;pointer-events:none}.ff-trick-history summary::-webkit-details-marker{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.ff-rank-row{display:flex;gap:4px;flex-wrap:wrap;margin:.35rem 0 .8rem}
+.ff-rank-row span{background:#f7eedb;color:#17251d;border-radius:3px;padding:3px 5px;font-weight:700}
+.ff-table .ff-score{font-size:.95rem}
+@media(min-width:1050px){.ff-trick-history summary{pointer-events:auto}}
+@media(max-width:540px){.ff-score{font-size:.82rem;padding:.4rem}.ff-table .ff-score{font-size:.82rem}.ff-roster{gap:.35rem}.ff-cards[aria-label="Your hand"] button{min-height:44px}}

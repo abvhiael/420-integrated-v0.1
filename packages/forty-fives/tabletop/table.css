@@ -21,3 +21,6 @@ button,select{min-height:44px}
 @media(max-width:650px){.topbar{flex-wrap:wrap}.topbar img{max-height:50px}.config{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}.config select{min-width:0;width:100%}.score{gap:3px}.score span{padding:4px 6px}.hand{gap:4px}.card{max-width:calc((100% - 16px)/5);flex-basis:90px}.trump{padding:5px}.seat{overflow-wrap:anywhere}.backs{min-width:0}.game-reference{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:500px) and (orientation:landscape){.table-grid{min-height:0;grid-template-rows:auto minmax(80px,1fr) auto}.topbar{min-height:0}.topbar img{max-height:40px}.played img{height:48px}.card{max-height:100px}.trump img{height:38px}.portrait{width:32px}}
 @media(prefers-reduced-motion:reduce){.card:enabled:hover,.card.selected{transform:none}}
+
+@media(min-width:1050px){.game-reference summary{pointer-events:auto}.game-reference summary:focus-visible{outline-offset:0}}
+@media(max-width:360px){.topbar a,.topbar button{font-size:.75rem}.table-grid{padding:4px}.hand{gap:3px}.card{max-width:calc((100% - 12px)/5)}}

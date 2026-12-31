@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	worker "github.com/420integrated/420-integrated/compute/worker"
+	walletworker "github.com/420integrated/420-integrated/compute/worker"
 	reefer "github.com/420integrated/420-integrated/reefer-review"
 	rrclient "github.com/420integrated/420-integrated/reefer-review/client"
 	"github.com/420integrated/420-integrated/reefer-review/walletgateway"
@@ -25,7 +25,7 @@ import (
 // The RPC server is a deterministic finalized-chain fixture, not a deployed
 // Identity420 or Names420 contract.
 func TestRRR03CanonicalGatewayRuntimeAndGoClient(t *testing.T) {
-	key, err := worker.NewSecp256k1ExecutionKey(bytes.Repeat([]byte{0x42}, 32))
+	key, err := walletworker.NewSecp256k1ExecutionKey(bytes.Repeat([]byte{0x42}, 32))
 	if err != nil {
 		t.Fatal(err)
 	}

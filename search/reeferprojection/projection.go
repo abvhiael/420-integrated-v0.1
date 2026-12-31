@@ -30,6 +30,7 @@ const ProviderPath = "/v1/internal/reefer-review/"
 const DiscoveryPath = "/v1/discovery/reefer-review"
 const Category = "reefer_review_article"
 const Prefix = "reefer-review:"
+const Authority = "ReeferReview PUBLIC publication derived from qualified 420Rights provenance; ReeferReview remains publication authority"
 const MaxItems = 512
 const MaxBytes = 8 << 20
 
@@ -47,6 +48,7 @@ type Snapshot struct {
  Protocol string `json:"protocol"`
  Chain uint64 `json:"chain_id"`
  Network string `json:"network"`
+ GenesisHash string `json:"genesis_hash,omitempty"`
  Items []Item `json:"items"`
 }
 type Reader interface {
@@ -67,8 +69,9 @@ func Authorized(r *http.Request, token string) bool {
 }
 func validURL(raw string, origin bool) bool {
  u,e:=url.Parse(raw)
- return e==nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.RawQuery==""&&!u.ForceQuery&&u.Fragment==""&&u.RawPath==""&&(!origin||u.Path=="")&&strings.TrimRight(raw,"/")==raw
+ return e==nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.RawQuery==""&&!u.ForceQuery&&u.Fragment==""&&u.RawPath==""&&u.Opaque==""&&(!origin||u.Path=="")&&strings.TrimRight(raw,"/")==raw
 }
+func ValidArticleBase(s string) bool {return validURL(s,false)}
 func New(origin, sourceToken, providerToken, articleBase, network string, chain uint64, reader Reader, client *http.Client)(*Consumer,error){
  if !validURL(origin,true)||!validURL(articleBase,false)||!ValidToken(sourceToken)||!ValidToken(providerToken)||sourceToken==providerToken||network==""||chain==0||reader==nil{return nil,ErrUnavailable}
  c:=http.Client{Transport:&http.Transport{Proxy:nil,TLSHandshakeTimeout:3*time.Second,ResponseHeaderTimeout:10*time.Second,MaxConnsPerHost:4}}
@@ -78,7 +81,7 @@ func New(origin, sourceToken, providerToken, articleBase, network string, chain 
 func (c *Consumer) valid(r result.Result) bool {
  id:=strings.TrimPrefix(r.SourceKey,Prefix)
  p:=r.Provenance
- return r.Validate()==nil&&idPattern.MatchString(id)&&r.SourceKey==Prefix+id&&r.Domain==architecture.DomainAsset&&r.Mode==architecture.SearchModeDiscovery&&r.Presentation.Category==Category&&r.Presentation.CanonicalURL==c.articleBase+"/articles/"+id&&p.Source==architecture.SourceRights&&p.ChainID==c.chain&&p.BlockNumber!=nil&&*p.BlockNumber>0&&hashPattern.MatchString(p.BlockHash)&&p.Finality==result.FinalityFinalized&&p.TransactionHash==""&&p.LogIndex==nil&&p.IndexedHeight==nil&&p.SafeHeight==nil&&p.FinalizedHeight==nil&&!r.Sponsorship.Sponsored&&r.Sponsorship.Label==""&&r.Sponsorship.Campaign==""&&r.Ranking.Ranker=="unranked"&&r.Ranking.Score==0&&len(r.Ranking.Signals)==0&&len(r.Presentation.Tags)==2&&r.Presentation.Tags[0]=="reefer-review"&&r.Presentation.Tags[1]=="article"&&len(r.Presentation.Title)<=1024&&len(r.Presentation.Snippet)<=4096&&len(r.Presentation.Subtitle)<=256
+ return r.Validate()==nil&&idPattern.MatchString(id)&&r.SourceKey==Prefix+id&&r.Domain==architecture.DomainAsset&&r.Mode==architecture.SearchModeDiscovery&&r.Presentation.Category==Category&&r.Presentation.CanonicalURL==c.articleBase+"/articles/"+id&&p.Source==architecture.SourceRights&&p.Authority==Authority&&p.ChainID==c.chain&&p.BlockNumber!=nil&&*p.BlockNumber>0&&hashPattern.MatchString(p.BlockHash)&&p.Finality==result.FinalityFinalized&&p.TransactionHash==""&&p.LogIndex==nil&&p.IndexedHeight==nil&&p.SafeHeight==nil&&p.FinalizedHeight==nil&&!r.Sponsorship.Sponsored&&r.Sponsorship.Label==""&&r.Sponsorship.Campaign==""&&r.Ranking.Ranker=="unranked"&&r.Ranking.Score==0&&len(r.Ranking.Signals)==0&&len(r.Presentation.Tags)==2&&r.Presentation.Tags[0]=="reefer-review"&&r.Presentation.Tags[1]=="article"&&len(r.Presentation.Title)<=1024&&len(r.Presentation.Snippet)<=4096&&len(r.Presentation.Subtitle)<=256
 }
 func (c *Consumer) snapshot(ctx context.Context)(Snapshot,error){
  var s Snapshot
@@ -90,6 +93,7 @@ func (c *Consumer) snapshot(ctx context.Context)(Snapshot,error){
  raw,e:=io.ReadAll(io.LimitReader(resp.Body,MaxBytes+1));if e!=nil||len(raw)>MaxBytes{return s,ErrUnavailable}
  d:=json.NewDecoder(strings.NewReader(string(raw)));d.DisallowUnknownFields()
  if d.Decode(&s)!=nil||d.Decode(new(any))!=io.EOF||s.Service!=Owner||s.Protocol!=Protocol||s.Chain!=c.chain||s.Network!=c.network||s.Items==nil||len(s.Items)>MaxItems{return Snapshot{},ErrUnavailable}
+ if len(s.Items)>0 && (!hashPattern.MatchString(s.GenesisHash)||s.GenesisHash=="0x"+strings.Repeat("0",64)){return Snapshot{},ErrUnavailable}
  seen:=map[string]bool{}
  for _,i:=range s.Items{if i.Revision<1||!c.valid(i.Result)||seen[i.Result.ID]{return Snapshot{},ErrUnavailable};seen[i.Result.ID]=true}
  return s,nil
@@ -98,14 +102,16 @@ func (c *Consumer) Discover(ctx context.Context,q string)([]result.Result,error)
  if c==nil||len(q)<1||len(q)>256||strings.TrimSpace(q)!=q||strings.ContainsAny(q,"\r\n\t\x00"){return nil,ErrUnavailable}
  plan,e:=query.Parse(q);if e!=nil{return nil,e}
  if e=c.reader.Qualified(ctx);e!=nil{return nil,ErrUnavailable}
- st,e:=c.reader.Status(ctx);if e!=nil||st.ChainID!=strconv.FormatUint(c.chain,10)||st.Authoritative{return nil,ErrUnavailable}
+ st,e:=c.reader.Status(ctx);if e!=nil||st.ChainID!=strconv.FormatUint(c.chain,10)||st.Authoritative||!hashPattern.MatchString(st.IndexedHeadHash){return nil,ErrUnavailable}
  safe,e:=strconv.ParseUint(st.Finality.SafeHead,10,64);if e!=nil||safe==0||(st.Finality.Mode!="finalized"&&st.Finality.Mode!="confirmations"){return nil,ErrUnavailable}
+ if st.Finality.Mode=="confirmations"{n,e:=strconv.ParseUint(st.Finality.Confirmations,10,64);if e!=nil||n==0{return nil,ErrUnavailable}}
  head,e:=strconv.ParseUint(st.IndexedHead,10,64);if e!=nil||safe>head{return nil,ErrUnavailable}
  ctx=indexerclient.WithCheckpoint(ctx,st)
  snap,e:=c.snapshot(ctx);if e!=nil{return nil,e}
+ if len(snap.Items)>0{genesis,e:=c.reader.Block(ctx,"0");if e!=nil||genesis.ChainID!=st.ChainID||genesis.Number!="0"||!strings.EqualFold(genesis.Hash,snap.GenesisHash){return nil,ErrUnavailable}}
  out:=make([]result.Result,0)
  blocks:=map[uint64]indexerclient.Block{}
- term:=strings.ToLower(q)
+ term:=strings.ToLower(plan.Normalized)
  for _,i:=range snap.Items{
   r:=i.Result
   if !strings.Contains(strings.ToLower(r.Presentation.Title+" "+r.Presentation.Snippet+" "+r.Presentation.Subtitle),term)&&strings.ToLower(r.SourceKey)!=term{continue}
@@ -121,6 +127,7 @@ func (c *Consumer) Discover(ctx context.Context,q string)([]result.Result,error)
  // never return the earlier snapshot, even when Indexer itself has not moved.
  current,e:=c.snapshot(ctx);if e!=nil{return nil,e}
  b1,_:=json.Marshal(snap);b2,_:=json.Marshal(current);if string(b1)!=string(b2){return nil,ErrUnavailable}
+ after,e=c.reader.Status(ctx);if e!=nil||after.CheckCheckpoint(ctx)!=nil{return nil,ErrUnavailable}
  ranked,e:=ranking.Rank(plan,out);if e!=nil{return nil,e};if len(ranked)>20{ranked=ranked[:20]}
  return ranked,nil
 }
@@ -141,8 +148,9 @@ func (c *Consumer) Handler()http.Handler{
   if r.URL.RawQuery!=""{http.Error(w,"invalid query",400);return}
   op:=strings.TrimPrefix(r.URL.Path,ProviderPath)
   if op=="health"&&r.Method==http.MethodGet{
-   // Configured transport readiness only; source availability is checked on
-   // each projection operation, avoiding a circular startup dependency.
+   // Verify the Indexer boundary. The source is checked on each projection
+   // operation, avoiding a circular startup dependency.
+   if e:=c.reader.Qualified(r.Context());e!=nil{http.Error(w,"indexer unavailable",503);return}
    jsonOut(w,map[string]any{"service_id":Service,"chain_id":c.chain,"network":c.network,"ready":true,"protocol":Protocol});return
   }
   if (op=="list"&&r.Method!=http.MethodGet)||((op=="upsert"||op=="delete")&&r.Method!=http.MethodPost)||(op!="list"&&op!="upsert"&&op!="delete"){http.Error(w,"invalid operation",405);return}

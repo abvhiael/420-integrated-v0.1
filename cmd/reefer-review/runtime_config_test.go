@@ -52,6 +52,8 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	c.Rights = bind("rights", "assert", "revalidate")
 	c.Storage = bind("storage", "put", "get")
 	c.Search = bind("search", "upsert", "delete", "list")
+ c.SearchSourceTokenEnv="RR_CONFIG_SEARCH_SOURCE"
+ t.Setenv(c.SearchSourceTokenEnv,strings.Repeat("s",48))
 	c.Notifications = bind("notifications", "publish")
 	c.Mail = bind("mail", "recipients", "send")
 	path := filepath.Join(dir, "config.json")
@@ -75,7 +77,10 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 	if _, err := loadRuntimeConfig(); err != nil {
 		t.Fatal(err)
 	}
-	c.StorageTopology = "multi-instance"
+	t.Setenv(c.SearchSourceTokenEnv,os.Getenv(c.Search.TokenEnv));write()
+ if _,err:=loadRuntimeConfig();err==nil{t.Fatal("shared Search source credential accepted")}
+ t.Setenv(c.SearchSourceTokenEnv,strings.Repeat("s",48))
+ c.StorageTopology = "multi-instance"
 	write()
 	if _, err := loadRuntimeConfig(); err == nil {
 		t.Fatal("unsupported multi-instance topology accepted")

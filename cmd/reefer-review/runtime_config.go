@@ -111,7 +111,7 @@ func httpsURL(raw string, originOnly bool) bool {
 func (c runtimeConfig) validateIntegrated() error {
 	i := c.integrated
 	if c.mode != "integrated" || i.Network != "local" || i.ChainID == 0 ||
-		!httpsURL(i.ArticleURL, false) || strings.TrimSpace(i.MailSender) == "" {
+		!reeferprojection.ValidArticleBase(i.ArticleURL) || strings.TrimSpace(i.MailSender) == "" {
 		return errors.New("local integrated mode, chain, HTTPS article URL and Mail sender required")
 	}
 	if i.StorageTopology != "" && i.StorageTopology != "single-instance-local" {

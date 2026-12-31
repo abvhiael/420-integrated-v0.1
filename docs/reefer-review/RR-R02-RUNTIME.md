@@ -28,3 +28,5 @@ Qualification candidate also exercises public publication, Rights provenance, St
 RR-R05 supersedes the Storage binding above: integrated mode requires `storage_key_env` and the canonical encrypted owner gateway protocol. See [RR-R05-STORAGE.md](RR-R05-STORAGE.md) for exact admission, backup and retention configuration. Existing news-only mode is unchanged.
 
 RR-R06 supersedes the Rights binding: integrated mode requires the canonical revision-bound Rights gateway protocol and explicit revalidate path. See [RR-R06-RIGHTS.md](RR-R06-RIGHTS.md) for Registry, finalized evidence and live binding configuration.
+
+RR-R07 supersedes the Search binding: `search_source_token_env` is a separate secret used only for the authenticated source snapshot. Search must advertise the canonical ReeferReview projection protocol. See [RR-R07-SEARCH.md](RR-R07-SEARCH.md) for the exact consumer and Indexer bindings.

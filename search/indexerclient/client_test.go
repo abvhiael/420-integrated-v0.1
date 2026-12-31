@@ -150,3 +150,13 @@ func TestInvalidFinalityOrderingFailsClosed(t *testing.T) {
 		t.Fatal("expected invalid finality ordering rejection")
 	}
 }
+
+func TestRRR07CanonicalIndexerHealthEnvelope(t *testing.T) {
+ for _,tc:=range []struct{raw string;ok bool}{
+  {`{"apiVersion":"v1","data":{"status":"ok","apiVersion":"v1"}}`,true},
+  {`{"status":"ok","apiVersion":"v1"}`,true},
+  {`{"apiVersion":"v2","data":{"status":"ok","apiVersion":"v1"}}`,false},
+  {`{"apiVersion":"v1","data":{"status":"ok","apiVersion":"v2"}}`,false},
+  {`{"apiVersion":"v1","error":{"code":"unavailable","message":"not ready"}}`,false},
+ }{srv:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){_,_=w.Write([]byte(tc.raw))}));c,_:=NewWithHTTPClient(srv.URL,420,time.Minute,srv.Client());_,err:=c.Health(context.Background());srv.Close();if (err==nil)!=tc.ok{t.Fatalf("health %s: %v",tc.raw,err)}}
+}

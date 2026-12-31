@@ -16,6 +16,7 @@ import (
 	notifyarch "github.com/420integrated/420-integrated/notifications/architecture"
 	searcharch "github.com/420integrated/420-integrated/search/architecture"
 	searchresult "github.com/420integrated/420-integrated/search/result"
+ "github.com/420integrated/420-integrated/search/reeferprojection"
 )
 
 var (
@@ -100,7 +101,7 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 		searcharch.SearchModeDiscovery,
 		searchresult.Provenance{
 			Source:      searcharch.SourceRights,
-			Authority:   "ReeferReview PUBLIC publication derived from qualified 420Rights provenance; ReeferReview remains publication authority",
+			Authority:   reeferprojection.Authority,
 			ChainID:     rp.ChainID,
 			BlockNumber: blockNumber,
 			BlockHash:   strings.ToLower(strings.TrimSpace(rp.BlockHash)),
@@ -108,9 +109,9 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 			IndexedAt:   searchProjectionTime(p, a.now()),
 		},
 		searchresult.Presentation{
-			Title:        strings.TrimSpace(p.Title),
-			Subtitle:     strings.TrimSpace(p.Author),
-			Snippet:      strings.TrimSpace(p.Summary),
+			Title:        boundedSearchText(p.Title,1024),
+			Subtitle:     boundedSearchText(p.Author,256),
+			Snippet:      boundedSearchText(p.Summary,4096),
 			Category:     ReeferSearchCategory,
 			CanonicalURL: canonicalURL,
 			Tags:         []string{"reefer-review", "article"},
@@ -123,6 +124,11 @@ func (a Search420Adapter) buildResult(p Publication) (searchresult.Result, error
 		return searchresult.Result{}, err
 	}
 	return result, nil
+}
+
+func boundedSearchText(s string,n int) string {
+ s=strings.TrimSpace(s)
+ if len(s)<=n{return s}; for n>0 && (s[n]&0xc0)==0x80 {n--}; return strings.TrimSpace(s[:n])
 }
 
 func (a Search420Adapter) Upsert(ctx context.Context, p Publication) error {
@@ -183,7 +189,7 @@ func (a Search420Adapter) Reconcile(ctx context.Context, store Store) (SearchRec
 	}
 	sort.Slice(actual, func(i, j int) bool { return actual[i].ID < actual[j].ID })
 	for _, item := range actual {
-		if item.Presentation.Category != ReeferSearchCategory || !strings.HasPrefix(strings.ToLower(item.SourceKey), ReeferSearchPrefix) {
+		if item.Validate()!=nil || item.Domain!=searcharch.DomainAsset || item.Provenance.Source!=searcharch.SourceRights || item.Presentation.Category != ReeferSearchCategory || !strings.HasPrefix(strings.ToLower(item.SourceKey), ReeferSearchPrefix) {
 			continue
 		}
 		if _, ok := desired[item.ID]; ok {

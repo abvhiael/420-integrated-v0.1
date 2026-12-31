@@ -1707,7 +1707,7 @@
         {
           "id": "GFX-05.11",
           "title": "Molasses Mortimer — 42 additional standard poses",
-          "status": "qualified-pending-integration",
+          "status": "closed",
           "predecessor": "GFX-05.10",
           "deliverableRefs": [
             "docs/games/a-buds-life/artwork-inventory.json",
@@ -1724,7 +1724,8 @@
             "qualification/abl-gfx05-11/final-native-qualification.json",
             "qualification/abl-gfx05-11/final-anchor-calibration.json",
             "qualification/abl-gfx05-11/abl-contact-gfx-05-molasses-mortimer-all-poses.png",
-            "qualification/abl-gfx05-11/independent-readback.json"
+            "qualification/abl-gfx05-11/independent-readback.json",
+            "qualification/abl-gfx05-11/merge-and-closure.json"
           ],
           "openIssues": [],
           "predecessorClosureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json",
@@ -1737,7 +1738,21 @@
             "Layered jackets, garment wear, embedded furniture/props, seated working and plant-embrace poses retained as static-art variants only.",
             "Six original neutrals preserved exactly, including previously accepted backing pixels.",
             "36 approximate projected scale exceptions accepted for static-art layout; no runtime eligibility."
-          ]
+          ],
+          "closedAt": "2026-12-30",
+          "pullRequest": 1939,
+          "mergeCommit": "49497446c4f99a068554630c1e00014dbefc28da",
+          "closureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
+        },
+        {
+          "id": "GFX-05.12",
+          "title": "Buddy Badger — 42 additional standard poses",
+          "status": "planned-ready",
+          "predecessor": "GFX-05.11",
+          "deliverableRefs": [],
+          "evidenceRefs": [],
+          "openIssues": [],
+          "predecessorClosureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
         }
       ]
     },
@@ -5615,7 +5630,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–10 closed; GFX-05.11 Molasses Mortimer static artwork qualified, integration pending. GFX-05 overall in progress; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–11 closed; GFX-05.12 Buddy Badger ready. GFX-05 overall in progress; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

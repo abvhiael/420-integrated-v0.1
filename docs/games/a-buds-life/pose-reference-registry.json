@@ -74451,7 +74451,7 @@
     "closureReceipt": "qualification/abl-gfx05-10/merge-and-closure.json"
   },
   "molassesMortimerQualification": {
-    "status": "qualified; integration pending",
+    "status": "closed; native artwork and art-only calibration qualified",
     "sourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d",
     "calibrationRef": "qualification/abl-gfx05-11/final-anchor-calibration.json",
     "reviewRepositoryPath": "qualification/abl-gfx05-11/abl-contact-gfx-05-molasses-mortimer-all-poses.png",
@@ -74462,6 +74462,8 @@
       "Six original canonical neutrals retained byte-for-byte, including previously accepted backing pixels.",
       "36 approximate art-only projection exceptions; no production rig, modular prop binding, paired-scene or runtime approval."
     ],
-    "runtimeEligibility": false
+    "runtimeEligibility": false,
+    "mergeCommit": "49497446c4f99a068554630c1e00014dbefc28da",
+    "closureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
   }
 }

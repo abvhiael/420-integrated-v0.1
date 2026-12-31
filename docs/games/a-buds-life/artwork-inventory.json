@@ -92,7 +92,9 @@
     "gfx05MortimerCalibration": "qualification/abl-gfx05-11/final-anchor-calibration.json",
     "gfx05MortimerConsolidatedReview": "qualification/abl-gfx05-11/abl-contact-gfx-05-molasses-mortimer-all-poses.png",
     "gfx05MortimerIndependentReadback": "qualification/abl-gfx05-11/independent-readback.json",
-    "gfx05MortimerStatus": "Qualified static artwork; integration pending."
+    "gfx05MortimerStatus": "Closed; static native artwork and approximate layout registration qualified and integrated.",
+    "gfx05MortimerMergeCommit": "49497446c4f99a068554630c1e00014dbefc28da",
+    "gfx05MortimerClosureReceipt": "qualification/abl-gfx05-11/merge-and-closure.json"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",

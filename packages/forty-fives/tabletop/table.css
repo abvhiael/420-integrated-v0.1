@@ -128,3 +128,15 @@ body.in-game #game{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6
  #rob button{font-size:.76rem}
 }
 @media(max-height:500px) and (orientation:landscape){.table-grid{min-height:0;grid-template-rows:auto minmax(75px,1fr) auto}.opponents .portrait{width:28px}.opponents .backs{height:22px}.card{max-height:88px}.trump img{height:34px}}
+
+@media(min-width:1050px) and (min-height:650px){
+ .middle{align-self:stretch;min-height:0;overflow:auto;align-content:safe center;overscroll-behavior:contain}
+ #summary{max-height:100%;overflow:auto}
+ .stage:has(#rob:not([hidden])) .card{flex-basis:clamp(60px,10vh,110px)}
+ .stage:has(#rob:not([hidden])) .opponents .portrait{width:clamp(28px,4vh,46px)}
+ .stage:has(#rob:not([hidden])) #rob{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+ .stage:has(#rob:not([hidden])) #rob h2,.stage:has(#rob:not([hidden])) #rob p{margin:0}
+ .stage:has(#rob:not([hidden])) #rob h2{font-size:.85rem}
+ .stage:has(#rob:not([hidden])) #rob p{font-size:.73rem}
+}
+@media(max-width:1049px),(max-height:649px){.score-frame{position:sticky;top:0;z-index:4}}

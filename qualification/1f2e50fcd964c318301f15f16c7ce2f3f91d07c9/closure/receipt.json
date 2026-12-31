@@ -1,0 +1,48 @@
+{
+  "milestone": "RR-R04",
+  "status": "CLOSED_REPOSITORY_LOCAL",
+  "repository": "abvhiael/420-integrated-v0.1",
+  "pr": 1941,
+  "qualified_head": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+  "merge_sha": "75ba061158652192ee4a223e5281227bd4451b93",
+  "merge_time": "2026-12-31T02:47:32Z",
+  "merge_parents": [
+    "0c97e644baf3dd7575dbcf3e589ba5ec7e0f67f0",
+    "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9"
+  ],
+  "main_verified": true,
+  "changed_file_blob_matches": 15,
+  "changed_files_expected": 15,
+  "qualification": {
+    "passed": 12,
+    "expected": 12,
+    "browser_tests_passed": 5,
+    "archive_commit": "ab5cb2b8e87f4f1b314b2d2c8dd6c360ba329c0a",
+    "archive_path": "qualification/1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+    "checksummed_files_verified": 25,
+    "sha256sums_digest": "f020b1ce744b892818acc8c9b172ea4ea8d25519a5cc2d54827b1f6435066a48"
+  },
+  "ci": {
+    "manual_dispatches": 0,
+    "resource_protocol_runs": 0,
+    "resource_8a8_runs": 0,
+    "reruns": 0,
+    "main_push_workflows_observed": [],
+    "external_failed_checks": [
+      "Workers Builds: reeferreview",
+      "Workers Builds: 420-integrated-status",
+      "Workers Builds: 420-integrated-explorer",
+      "Workers Builds: shutterbud"
+    ],
+    "scope": "Exact-head ReeferReview and documentation qualification succeeded. Intervening Buddy Badger artwork/documentation/evidence commits do not change application code. New relative links in artwork roadmap remain a separate global documentation publication issue. No enforced protection changed."
+  },
+  "acceptance_scope": "Atomic durable publication metadata/revisions/idempotency and moderation/tombstones, optimistic revision conflicts, schema v2 migration, single-serving-instance lease, process interruption, encrypted backup and validated restoration; retained local regression qualification.",
+  "limitations": [
+    "Legacy fixtures qualified; actual live publication dataset unavailable and not migrated.",
+    "Single local filesystem; no multi-instance or network filesystem qualification.",
+    "No live deployment or provider-wide backup claim; Storage/Rights/outbox recovery remains independently scoped.",
+    "Canonical roadmap not rewritten by evidence-only commit; this receipt and PR closeout record milestone status without restarting application qualification.",
+    "No paid infrastructure provisioned."
+  ],
+  "next": "RR-R05 — Canonical 420 Storage integration"
+}

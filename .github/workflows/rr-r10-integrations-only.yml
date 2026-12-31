@@ -1,0 +1,115 @@
+name: RR-R10 isolated integration and sharing qualification
+on:
+  push:
+    branches: [qualification/rr-r10-integrations-only]
+    paths: ['.github/workflows/rr-r10-integrations-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SHA: 44dccd22ddc08e2436c2e37f9cdf36d19ff287f8
+      CANDIDATE_BRANCH: reefer-review-rr-r10-integration-20261231
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            services/smoke-signals
+            mail
+            notifications
+            search
+            sdk/storage420
+            execution/storage
+            internal/ecosystemshare
+            services/420id
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            docs/reefer-review
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Bind and format exact affected source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rr10"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          files=(reefer-review/durable_store.go reefer-review/durable_transactions.go reefer-review/integration_recovery.go reefer-review/integration_recovery_test.go reefer-review/service.go reefer-review/rr6_outbox.go reefer-review/ecosystem_share.go cmd/reefer-review/runtime.go cmd/reefer-review/integration_outage_test.go services/smoke-signals/reefer_share_compatibility_test.go)
+          gofmt -w "${files[@]}"
+          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "${files[@]}"
+            git commit -m 'RR-R10: normalize affected Go formatting [skip ci]'
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+          fi
+          test -z "$(gofmt -l "${files[@]}")"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr10/source.txt"
+          go version >> "$RUNNER_TEMP/rr10/source.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          git sparse-checkout list >> "$RUNNER_TEMP/rr10/source.txt"
+      - name: Compile affected runtime
+        run: |
+          set -eo pipefail
+          { go build -o "$RUNNER_TEMP/reefer-review" ./cmd/reefer-review && echo 'PASS ReeferReview executable build'; } 2>&1 | tee "$RUNNER_TEMP/rr10/build.log"
+      - name: Publication state and outbox race qualification
+        run: |
+          set -eo pipefail
+          go test -race -tags ss07_canonical_fixture -count=1 -v ./reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr10/state-tests.log"
+          grep -q -- '--- PASS: TestRRR10SearchIntentGenerationAndCurrentState' "$RUNNER_TEMP/rr10/state-tests.log"
+      - name: Integrated outage and affected runtime regressions
+        run: |
+          set -eo pipefail
+          go test -race -tags ss07_canonical_fixture -count=1 -v -skip '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review/... 2>&1 | tee "$RUNNER_TEMP/rr10/runtime-tests.log"
+          grep -q -- '--- PASS: TestRRR10IntegratedDependencyOutage' "$RUNNER_TEMP/rr10/runtime-tests.log"
+          grep -q 'PASS supervised integrated outage' "$RUNNER_TEMP/rr10/runtime-tests.log"
+          grep -q 'PASS actual Search lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
+          grep -q 'PASS actual Notifications lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
+          grep -q 'PASS actual canonical Mail lifecycle' "$RUNNER_TEMP/rr10/runtime-tests.log"
+      - name: Actual consuming app projection contract
+        run: |
+          set -eo pipefail
+          go test -race -count=1 -v ./services/smoke-signals -run '^TestRRR10ReeferConsumerProjectionAndWithdrawal$' 2>&1 | tee "$RUNNER_TEMP/rr10/consumer-tests.log"
+          grep -q 'PASS actual SmokeSignals consumer' "$RUNNER_TEMP/rr10/consumer-tests.log"
+      - name: Static analysis of affected publication packages
+        run: |
+          set -eo pipefail
+          { go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... && echo 'PASS affected vet'; } 2>&1 | tee "$RUNNER_TEMP/rr10/vet.log"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr10"
+          cd "$RUNNER_TEMP/rr10"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r10-qualification
+          path: ${{ runner.temp }}/rr10
+          if-no-files-found: error

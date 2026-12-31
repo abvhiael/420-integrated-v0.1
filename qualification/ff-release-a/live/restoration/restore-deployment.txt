@@ -1,0 +1,9 @@
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+Uploading... (2930/2930)
+✨ Success! Uploaded 0 files (2930 already uploaded) (0.37 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://f6ed30cc.bonggoggles.pages.dev

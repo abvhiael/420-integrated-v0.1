@@ -32,33 +32,30 @@ jobs:
       - name: Verify exact qualification head
         run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
 
-      - name: Verify official live inputs exist and are not templates
+      - name: Validate official reviewed observation package
         shell: bash
+        env:
+          MANIFEST_PATH: ${{ inputs.manifest_path }}
+          DRAFT_PATH: ${{ inputs.evidence_draft_path }}
+          RELEASE_SHA: ${{ github.sha }}
+          TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
         run: |
           set -euo pipefail
-          test -f "${{ inputs.manifest_path }}"
-          test "${{ inputs.manifest_path }}" != "developer-hub/manifests/local.example.json"
-          test -f "${{ inputs.evidence_draft_path }}"
-          test "${{ inputs.evidence_draft_path }}" != "docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.example.json"
-          ! grep -qE 'REPLACE_|PLACEHOLDER' "${{ inputs.manifest_path }}"
-          ! grep -qE 'REPLACE_|PLACEHOLDER' "${{ inputs.evidence_draft_path }}"
-
-      - name: Run REEFER-AUDIT-7 production-equivalent verification
-        shell: bash
-        run: |
-          set -euo pipefail
+          test "$MANIFEST_PATH" = developer-hub/manifests/testnet.json
+          test "$DRAFT_PATH" = docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.json
           mkdir -p artifacts/reefer-review
           python3 scripts/qualify-reefer-review-testnet.py \
-            --manifest "${{ inputs.manifest_path }}" \
-            --evidenceDraft "${{ inputs.evidence_draft_path }}" \
-            --repositorySha "${{ github.sha }}" \
-            --timeoutSeconds "${{ inputs.timeout_seconds }}" \
+            --manifest "$MANIFEST_PATH" \
+            --evidenceDraft "$DRAFT_PATH" \
+            --repositorySha "$RELEASE_SHA" \
+            --timeoutSeconds "$TIMEOUT_SECONDS" \
             --output artifacts/reefer-review/reefer-audit-7-live-testnet.json
+          cp -r docs/audit/live-receipts artifacts/reefer-review/live-receipts
 
       - name: Upload REEFER-AUDIT-7 live evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reefer-audit-7-live-testnet
-          path: artifacts/reefer-review/reefer-audit-7-live-testnet.json
+          path: artifacts/reefer-review
           if-no-files-found: warn

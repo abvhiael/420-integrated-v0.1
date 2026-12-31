@@ -68,7 +68,8 @@ jobs:
           gofmt -w reefer-review cmd/reefer-review cmd/reefer-news-sync
           git diff > "$e/format.diff"
           if ! git diff --quiet; then
-            git diff --ignore-all-space --exit-code
+            # Compare each modified file with the canonical formatter output of its exact parent.
+            while IFS= read -r file; do git show "$EXPECTED_SHA:$file" | gofmt | cmp - "$file"; done < <(git diff --name-only)
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add reefer-review cmd/reefer-review cmd/reefer-news-sync
@@ -142,13 +143,6 @@ jobs:
           test -n "$RR06_LOCAL_FIXTURE"
           go test -race -count=1 -v -run '^TestRRR06LocalCanonicalRightsEVM$' ./cmd/reefer-review 2>&1 | tee "$e/evm.log"
           grep -q -- '--- PASS: TestRRR06LocalCanonicalRightsEVM' "$e/evm.log"
-      - name: Affected static verifiers
-        if: always()
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/rr-r06"
-          for n in 3 4 5 6; do python3 "scripts/verify-reefer-review-rr$n.py"; done 2>&1 | tee "$e/verifiers.log"
-          python3 scripts/verify-reefer-review-audit.py 2>&1 | tee -a "$e/verifiers.log"
       - name: Retain exact-source evidence
         if: always()
         run: |

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"sync/atomic"
@@ -29,7 +30,15 @@ type provider struct {
 	chainID uint64
 	network string
 	ready   atomic.Bool
+	origin  string
 }
+
+type providerResponseError struct {
+	status int
+	code   string
+}
+
+func (e providerResponseError) Error() string { return fmt.Sprintf("provider HTTP %d", e.status) }
 
 type providerHealth struct {
 	ServiceID string                     `json:"service_id"`
@@ -37,10 +46,16 @@ type providerHealth struct {
 	Network   string                     `json:"network"`
 	Ready     bool                       `json:"ready"`
 	Storage   reefer.BlobSecurityProfile `json:"storage_security"`
+	Protocol  string                     `json:"protocol"`
+	Origin    string                     `json:"origin"`
 }
 
 func newProvider(spec providerSpec, c integratedConfig, client *http.Client) *provider {
-	return &provider{spec: spec, token: os.Getenv(spec.config.TokenEnv), client: client, chainID: c.ChainID, network: c.Network}
+	origin := ""
+	if u, err := url.Parse(c.ArticleURL); err == nil {
+		origin = u.Scheme + "://" + u.Host
+	}
+	return &provider{spec: spec, token: os.Getenv(spec.config.TokenEnv), client: client, chainID: c.ChainID, network: c.Network, origin: origin}
 }
 
 func providerHTTPClient() *http.Client {
@@ -54,6 +69,9 @@ func providerHTTPClient() *http.Client {
 
 func (p *provider) call(ctx context.Context, method, operation string, in, out any) error {
 	if operation != "health" && !p.ready.Load() {
+		if p.spec.name == "identity" {
+			return reefer.ErrSessionUnavailable
+		}
 		return errors.New("provider not ready")
 	}
 	path := p.spec.config.Paths[operation]
@@ -83,7 +101,11 @@ func (p *provider) call(ctx context.Context, method, operation string, in, out a
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return fmt.Errorf("%s %s rejected: HTTP %d", p.spec.name, operation, resp.StatusCode)
+		var failure struct {
+			Error string `json:"error"`
+		}
+		_ = json.NewDecoder(io.LimitReader(resp.Body, 4096)).Decode(&failure)
+		return providerResponseError{status: resp.StatusCode, code: failure.Error}
 	}
 	if out == nil {
 		return nil
@@ -103,6 +125,9 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 	if !h.Ready || h.ServiceID != p.spec.service || h.ChainID != p.chainID || h.Network != p.network {
 		return h, fmt.Errorf("%s identity or readiness mismatch", p.spec.name)
 	}
+	if p.spec.name == "identity" && (h.Protocol != reefer.WalletSessionProtocol || h.Origin != p.origin) {
+		return h, errors.New("canonical Wallet gateway protocol required")
+	}
 	if p.spec.name == "storage" {
 		s := h.Storage
 		if !s.Qualified420Storage || !s.EncryptedAtRest || !s.ExternalKeyCustody || !s.OwnerScopedAccess || !s.SHA256Integrity {
@@ -114,11 +139,8 @@ func (p *provider) health(ctx context.Context) (h providerHealth, err error) {
 
 func (p *provider) Verify(ctx context.Context, token string) (reefer.SessionClaims, error) {
 	var claims reefer.SessionClaims
-	err := p.call(ctx, http.MethodPost, "verify", struct {
-		Token    string `json:"token"`
-		Audience string `json:"audience"`
-	}{token, reefer.ServiceID}, &claims)
-	return claims, err
+	err := p.call(ctx, http.MethodPost, "verify", reefer.WalletSessionToken{Token: token, Audience: reefer.ServiceID}, &claims)
+	return claims, sessionProviderError(err)
 }
 
 func (p *provider) Assert(context.Context, string, string) (string, error) {

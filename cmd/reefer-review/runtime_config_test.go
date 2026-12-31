@@ -46,7 +46,7 @@ func TestRRR02ExplicitProviderConfiguration(t *testing.T) {
 		}
 		return providerConfig{URL: "https://" + name + ".example", TokenEnv: key, Paths: paths}
 	}
-	c.Identity = bind("identity", "verify")
+	c.Identity = bind("identity", "verify", "begin", "complete", "logout")
 	c.Rights = bind("rights", "assert")
 	c.Storage = bind("storage", "put", "get")
 	c.Search = bind("search", "upsert", "delete", "list")

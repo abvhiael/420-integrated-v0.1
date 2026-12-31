@@ -20,6 +20,11 @@ import (
 
 func rrRuntimeFixture(t *testing.T) (runtimeConfig, *http.Client, *atomic.Bool) {
 	t.Helper()
+	return rrRuntimeFixtureWithIdentity(t, nil, "writer.420", "0x1111111111111111111111111111111111111111")
+}
+
+func rrRuntimeFixtureWithIdentity(t *testing.T, identityHandler http.Handler, actor, wallet string) (runtimeConfig, *http.Client, *atomic.Bool) {
+	t.Helper()
 	dir := t.TempDir()
 	c := runtimeConfig{
 		mode: "integrated", addr: "127.0.0.1:0", interval: time.Second,
@@ -45,9 +50,15 @@ func rrRuntimeFixture(t *testing.T) (runtimeConfig, *http.Client, *atomic.Bool) 
 			return
 		}
 		name, op := parts[0], parts[1]
+		if name == "identity" && identityHandler != nil {
+			request := r.Clone(r.Context())
+			request.URL.Path = "/" + op
+			identityHandler.ServeHTTP(w, request)
+			return
+		}
 		w.Header().Set("Content-Type", "application/json")
 		if op == "health" {
-			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile})
+			_ = json.NewEncoder(w).Encode(providerHealth{ServiceID: services[name], ChainID: 420, Network: "local", Ready: name != "identity" || !identityDown.Load(), Storage: profile, Protocol: reefer.WalletSessionProtocol, Origin: "https://reefer.example"})
 			return
 		}
 		switch name + "/" + op {
@@ -76,7 +87,7 @@ func rrRuntimeFixture(t *testing.T) (runtimeConfig, *http.Client, *atomic.Bool) 
 				Owner  string
 				Object storage420.ObjectRef
 			}
-			if json.NewDecoder(r.Body).Decode(&in) != nil || in.Owner != "writer.420" {
+			if json.NewDecoder(r.Body).Decode(&in) != nil || in.Owner != actor {
 				w.WriteHeader(http.StatusForbidden)
 				return
 			}
@@ -90,7 +101,7 @@ func rrRuntimeFixture(t *testing.T) (runtimeConfig, *http.Client, *atomic.Bool) 
 			_ = json.NewEncoder(w).Encode(map[string][]byte{"body": body})
 		case "rights/assert":
 			var in reefer.RightsAssertionRequest
-			if json.NewDecoder(r.Body).Decode(&in) != nil || in.Actor != "writer.420" || in.Wallet != "0x1111111111111111111111111111111111111111" {
+			if json.NewDecoder(r.Body).Decode(&in) != nil || in.Actor != actor || in.Wallet != wallet {
 				w.WriteHeader(http.StatusForbidden)
 				return
 			}
@@ -136,7 +147,7 @@ func rrRuntimeFixture(t *testing.T) (runtimeConfig, *http.Client, *atomic.Bool) 
 		}
 		return providerConfig{URL: server.URL, TokenEnv: key, Paths: paths}
 	}
-	c.integrated.Identity = bind("identity", "verify")
+	c.integrated.Identity = bind("identity", "verify", "begin", "complete", "logout")
 	c.integrated.Rights = bind("rights", "assert")
 	c.integrated.Storage = bind("storage", "put", "get")
 	c.integrated.Search = bind("search", "upsert", "delete", "list")

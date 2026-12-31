@@ -14,26 +14,28 @@ const (
 )
 
 var (
-	ErrSessionRequired = errors.New("reefer review: verified Wallet/Identity session required")
-	ErrSessionInvalid  = errors.New("reefer review: invalid session")
-	ErrSessionExpired  = errors.New("reefer review: session expired")
-	ErrSessionRevoked  = errors.New("reefer review: session revoked")
-	ErrSessionScope    = errors.New("reefer review: session scope denied")
+	ErrSessionUnavailable = errors.New("reefer review: session verifier unavailable")
+	ErrSessionRequired    = errors.New("reefer review: verified Wallet/Identity session required")
+	ErrSessionInvalid     = errors.New("reefer review: invalid session")
+	ErrSessionExpired     = errors.New("reefer review: session expired")
+	ErrSessionRevoked     = errors.New("reefer review: session revoked")
+	ErrSessionScope       = errors.New("reefer review: session scope denied")
 )
 
 type SessionClaims struct {
-	SessionID        string
-	Subject          string
-	Wallet           string
-	Audience         string
-	ChainID          uint64
-	Network          string
-	IssuedAt         time.Time
-	ExpiresAt        time.Time
-	Revoked          bool
-	IdentityActive   bool
-	Capabilities     map[string]bool
-	VisibilityGrants map[Visibility]bool
+	SessionID         string
+	Subject           string
+	Wallet            string
+	Audience          string
+	ChainID           uint64
+	Network           string
+	IssuedAt          time.Time
+	ExpiresAt         time.Time
+	Revoked           bool
+	IdentityActive    bool
+	Capabilities      map[string]bool
+	VisibilityGrants  map[Visibility]bool
+	PublicationGrants map[string]map[Visibility]bool
 }
 
 type SessionVerifier interface {
@@ -88,6 +90,11 @@ func (s SessionSecurity) Verify(ctx context.Context, token string) (SessionClaim
 	}
 	claims, err := s.Verifier.Verify(ctx, token)
 	if err != nil {
+		for _, allowed := range []error{ErrSessionUnavailable, ErrSessionExpired, ErrSessionRevoked, ErrSessionScope, ErrSessionInvalid} {
+			if errors.Is(err, allowed) {
+				return SessionClaims{}, allowed
+			}
+		}
 		return SessionClaims{}, ErrSessionRequired
 	}
 	now := s.now()
@@ -161,7 +168,7 @@ type SessionAuthorizer struct{}
 
 func sessionForActor(ctx context.Context, actor string) (SessionClaims, bool) {
 	claims, ok := authenticatedSession(ctx)
-	if !ok || claims.Subject != strings.TrimSpace(actor) || claims.Revoked {
+	if !ok || claims.Subject != strings.TrimSpace(actor) || claims.Revoked || !claims.IdentityActive || !time.Now().UTC().Before(claims.ExpiresAt) {
 		return SessionClaims{}, false
 	}
 	return claims, true
@@ -225,7 +232,7 @@ func (SessionAuthorizer) CanRead(ctx context.Context, actor string, p Publicatio
 	case VisibilityPrivate:
 		return author || publisher, nil
 	case VisibilityFollowers, VisibilityCommunityOnly, VisibilityOrganizationMembers:
-		return publisher || (claims.VisibilityGrants != nil && claims.VisibilityGrants[p.Visibility]), nil
+		return publisher || claims.VisibilityGrants[p.Visibility] || claims.PublicationGrants[p.ID][p.Visibility], nil
 	case VisibilityModerators:
 		return moderator || publisher, nil
 	case VisibilityAdmins:

@@ -17,11 +17,15 @@ type HTTP struct {
 	Security               *SessionSecurity
 	NewsAdminKey           []byte
 	NewsFeedCheckpointPath string
+	WalletSession          http.Handler
 }
 
 func (h HTTP) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/readyz", h.ready)
+	if h.WalletSession != nil {
+		mux.Handle("/v1/wallet/session/", h.WalletSession)
+	}
 	mux.HandleFunc("/v1/ecosystem-shares/", h.ecosystemShare)
 	mux.HandleFunc("/v1/publications", h.publications)
 	mux.HandleFunc("/v1/publications/", h.publication)
@@ -93,6 +97,14 @@ func sessionRequirements(method, path string) ([]string, bool) {
 
 func (h HTTP) sessionMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if h.WalletSession != nil && strings.HasPrefix(r.URL.Path, "/v1/wallet/session/") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if len(r.Header.Values("Authorization")) > 1 {
+			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "INVALID_SESSION"})
+			return
+		}
 		required, protected := sessionRequirements(r.Method, r.URL.Path)
 		header := strings.TrimSpace(r.Header.Get("Authorization"))
 		if !protected && header == "" {
@@ -114,6 +126,10 @@ func (h HTTP) sessionMiddleware(next http.Handler) http.Handler {
 		}
 		claims, err := h.Security.Verify(r.Context(), token)
 		if err != nil {
+			if errors.Is(err, ErrSessionUnavailable) {
+				writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "SESSION_VERIFIER_UNAVAILABLE"})
+				return
+			}
 			code := "INVALID_SESSION"
 			switch {
 			case errors.Is(err, ErrSessionExpired):

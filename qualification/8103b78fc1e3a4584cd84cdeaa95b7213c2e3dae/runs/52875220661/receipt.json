@@ -1,0 +1,97 @@
+{
+  "run": {
+    "id": 52875220661,
+    "name": "420Mail Audit Qualification",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 598,
+    "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875220661/jobs",
+    "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875220661/logs",
+    "workflow_id": 375220615
+  },
+  "jobs": [
+    {
+      "id": 163690219934,
+      "name": "mail-audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52875220661,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Exact head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Go format",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Go test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Go race test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Go vet",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Static audit verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifacts": []
+}

@@ -1,0 +1,468 @@
+﻿2026-12-31T01:01:38.6831392Z Current runner version: '2.338.2'
+2026-12-31T01:01:38.6858334Z ##[group]Runner Image Provisioner
+2026-12-31T01:01:38.6859552Z Hosted Compute Agent
+2026-12-31T01:01:38.6860310Z Version: 20261207.648
+2026-12-31T01:01:38.6860939Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T01:01:38.6861702Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T01:01:38.6862424Z Worker ID: {2ee833fd-e48c-4369-9a52-5d641d5790b3}
+2026-12-31T01:01:38.6863247Z Region: westus3
+2026-12-31T01:01:38.6863897Z Cloud: Azure
+2026-12-31T01:01:38.6864491Z ##[endgroup]
+2026-12-31T01:01:38.6866433Z ##[group]Operating System
+2026-12-31T01:01:38.6867147Z Ubuntu
+2026-12-31T01:01:38.6867672Z 26.04.1
+2026-12-31T01:01:38.6868291Z LTS
+2026-12-31T01:01:38.6868977Z ##[endgroup]
+2026-12-31T01:01:38.6869579Z ##[group]Runner Image
+2026-12-31T01:01:38.6870239Z Image: ubuntu-26.04
+2026-12-31T01:01:38.6870810Z Version: 20261214.36.1
+2026-12-31T01:01:38.6872113Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T01:01:38.6873671Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T01:01:38.6874695Z ##[endgroup]
+2026-12-31T01:01:38.6875955Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T01:01:38.6877885Z Actions: read
+2026-12-31T01:01:38.6878497Z Contents: read
+2026-12-31T01:01:38.6879621Z Metadata: read
+2026-12-31T01:01:38.6880192Z ##[endgroup]
+2026-12-31T01:01:38.6882410Z Secret source: Actions
+2026-12-31T01:01:38.6883485Z Cache mode: write
+2026-12-31T01:01:38.6884156Z Prepare workflow directory
+2026-12-31T01:01:38.7239701Z Prepare all required actions
+2026-12-31T01:01:38.7313289Z Getting action download info
+2026-12-31T01:01:39.1000739Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T01:01:39.2323203Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-31T01:01:39.4017481Z Complete job name: qualify
+2026-12-31T01:01:39.4968395Z ##[group]Run actions/checkout@v4
+2026-12-31T01:01:39.4969998Z with:
+2026-12-31T01:01:39.4970503Z   ref: 8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae
+2026-12-31T01:01:39.4971134Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T01:01:39.4975223Z   token: ***
+2026-12-31T01:01:39.4975647Z   ssh-strict: true
+2026-12-31T01:01:39.4976122Z   ssh-user: git
+2026-12-31T01:01:39.4976563Z   persist-credentials: true
+2026-12-31T01:01:39.4977045Z   clean: true
+2026-12-31T01:01:39.4977485Z   sparse-checkout-cone-mode: true
+2026-12-31T01:01:39.4977994Z   fetch-depth: 1
+2026-12-31T01:01:39.4978430Z   fetch-tags: false
+2026-12-31T01:01:39.4979070Z   show-progress: true
+2026-12-31T01:01:39.4979512Z   lfs: false
+2026-12-31T01:01:39.4979918Z   submodules: false
+2026-12-31T01:01:39.4980358Z   set-safe-directory: true
+2026-12-31T01:01:39.4980853Z   allow-unsafe-pr-checkout: false
+2026-12-31T01:01:39.4981727Z ##[endgroup]
+2026-12-31T01:01:39.6045178Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T01:01:39.6047958Z ##[group]Getting Git version info
+2026-12-31T01:01:39.6049548Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T01:01:39.6051426Z [command]/usr/bin/git version
+2026-12-31T01:01:39.6052309Z git version 2.56.1
+2026-12-31T01:01:39.6074864Z ##[endgroup]
+2026-12-31T01:01:39.6093732Z Temporarily overriding HOME='/home/runner/work/_temp/70839118-2370-4332-9ac9-fef864d7ccaf' before making global git config changes
+2026-12-31T01:01:39.6096830Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T01:01:39.6101638Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:01:39.6172218Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T01:01:39.6183936Z ##[group]Initializing the repository
+2026-12-31T01:01:39.6190645Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:01:39.6380010Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T01:01:39.6382018Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T01:01:39.6383589Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T01:01:39.6385184Z hint: call:
+2026-12-31T01:01:39.6385780Z hint:
+2026-12-31T01:01:39.6386330Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T01:01:39.6386948Z hint:
+2026-12-31T01:01:39.6387803Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T01:01:39.6389732Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T01:01:39.6390971Z hint:
+2026-12-31T01:01:39.6391701Z hint: 	git branch -m <name>
+2026-12-31T01:01:39.6392492Z hint:
+2026-12-31T01:01:39.6393648Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T01:01:39.6395722Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T01:01:39.6411662Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T01:01:39.6494355Z ##[endgroup]
+2026-12-31T01:01:39.6495812Z ##[group]Disabling automatic garbage collection
+2026-12-31T01:01:39.6497102Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T01:01:39.6581041Z ##[endgroup]
+2026-12-31T01:01:39.6582485Z ##[group]Setting up auth
+2026-12-31T01:01:39.6583915Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T01:01:39.6634499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T01:01:39.7099898Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T01:01:39.7135468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T01:01:39.7430232Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T01:01:39.7471150Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T01:01:39.7775243Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T01:01:39.7821136Z ##[endgroup]
+2026-12-31T01:01:39.7822821Z ##[group]Fetching the repository
+2026-12-31T01:01:39.7833273Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae
+2026-12-31T01:05:51.5337811Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T01:05:51.5338900Z  * branch              8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae -> FETCH_HEAD
+2026-12-31T01:05:51.5352985Z ##[endgroup]
+2026-12-31T01:05:51.5353690Z ##[group]Determining the checkout info
+2026-12-31T01:05:51.5354559Z ##[endgroup]
+2026-12-31T01:05:51.5356422Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T01:05:51.5447574Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T01:05:51.5484748Z ##[group]Checking out the ref
+2026-12-31T01:05:51.5485619Z [command]/usr/bin/git checkout --progress --force 8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae
+2026-12-31T01:05:52.7309253Z Updating files:  10% (3122/29262)
+2026-12-31T01:05:53.0805460Z Updating files:  11% (3219/29262)
+2026-12-31T01:05:53.5862139Z Updating files:  12% (3512/29262)
+2026-12-31T01:05:53.6287886Z Updating files:  12% (3762/29262)
+2026-12-31T01:05:53.9792410Z Updating files:  13% (3805/29262)
+2026-12-31T01:05:54.1860693Z Updating files:  14% (4097/29262)
+2026-12-31T01:05:54.2807079Z Updating files:  15% (4390/29262)
+2026-12-31T01:05:54.3750478Z Updating files:  16% (4682/29262)
+2026-12-31T01:05:54.5111243Z Updating files:  17% (4975/29262)
+2026-12-31T01:05:54.5609297Z Updating files:  18% (5268/29262)
+2026-12-31T01:05:54.5856294Z Updating files:  19% (5560/29262)
+2026-12-31T01:05:54.6113146Z Updating files:  19% (5670/29262)
+2026-12-31T01:05:54.6779831Z Updating files:  20% (5853/29262)
+2026-12-31T01:05:54.6984043Z Updating files:  21% (6146/29262)
+2026-12-31T01:05:54.7159429Z Updating files:  22% (6438/29262)
+2026-12-31T01:05:54.8885677Z Updating files:  23% (6731/29262)
+2026-12-31T01:05:55.3932740Z Updating files:  24% (7023/29262)
+2026-12-31T01:05:55.5958176Z Updating files:  25% (7316/29262)
+2026-12-31T01:05:55.8555676Z Updating files:  25% (7456/29262)
+2026-12-31T01:05:55.9384342Z Updating files:  26% (7609/29262)
+2026-12-31T01:05:55.9540223Z Updating files:  27% (7901/29262)
+2026-12-31T01:05:56.0013266Z Updating files:  28% (8194/29262)
+2026-12-31T01:05:56.0587232Z Updating files:  29% (8486/29262)
+2026-12-31T01:05:56.0803909Z Updating files:  30% (8779/29262)
+2026-12-31T01:05:56.0991199Z Updating files:  31% (9072/29262)
+2026-12-31T01:05:56.1192687Z Updating files:  32% (9364/29262)
+2026-12-31T01:05:56.1368598Z Updating files:  33% (9657/29262)
+2026-12-31T01:05:56.1511230Z Updating files:  34% (9950/29262)
+2026-12-31T01:05:56.1698448Z Updating files:  35% (10242/29262)
+2026-12-31T01:05:56.1904234Z Updating files:  36% (10535/29262)
+2026-12-31T01:05:56.2449884Z Updating files:  37% (10827/29262)
+2026-12-31T01:05:56.2658611Z Updating files:  38% (11120/29262)
+2026-12-31T01:05:56.3209853Z Updating files:  39% (11413/29262)
+2026-12-31T01:05:56.3405327Z Updating files:  40% (11705/29262)
+2026-12-31T01:05:56.3604224Z Updating files:  41% (11998/29262)
+2026-12-31T01:05:56.3730620Z Updating files:  42% (12291/29262)
+2026-12-31T01:05:56.3942803Z Updating files:  43% (12583/29262)
+2026-12-31T01:05:56.8422363Z Updating files:  44% (12876/29262)
+2026-12-31T01:05:56.8621368Z Updating files:  44% (13139/29262)
+2026-12-31T01:05:57.3801863Z Updating files:  45% (13168/29262)
+2026-12-31T01:05:57.4046492Z Updating files:  46% (13461/29262)
+2026-12-31T01:05:57.4224138Z Updating files:  47% (13754/29262)
+2026-12-31T01:05:57.5130853Z Updating files:  48% (14046/29262)
+2026-12-31T01:05:57.5314112Z Updating files:  49% (14339/29262)
+2026-12-31T01:05:57.5493057Z Updating files:  50% (14631/29262)
+2026-12-31T01:05:57.5694195Z Updating files:  51% (14924/29262)
+2026-12-31T01:05:57.5856368Z Updating files:  52% (15217/29262)
+2026-12-31T01:05:57.5899875Z Updating files:  52% (15430/29262)
+2026-12-31T01:05:57.6176350Z Updating files:  53% (15509/29262)
+2026-12-31T01:05:57.6434463Z Updating files:  54% (15802/29262)
+2026-12-31T01:05:57.6613331Z Updating files:  55% (16095/29262)
+2026-12-31T01:05:57.6851159Z Updating files:  56% (16387/29262)
+2026-12-31T01:05:58.3067329Z Updating files:  57% (16680/29262)
+2026-12-31T01:05:58.3225575Z Updating files:  58% (16972/29262)
+2026-12-31T01:05:58.3779205Z Updating files:  59% (17265/29262)
+2026-12-31T01:05:58.4287469Z Updating files:  60% (17558/29262)
+2026-12-31T01:05:58.4585225Z Updating files:  61% (17850/29262)
+2026-12-31T01:05:58.4739070Z Updating files:  62% (18143/29262)
+2026-12-31T01:05:58.4917717Z Updating files:  63% (18436/29262)
+2026-12-31T01:05:58.5158202Z Updating files:  64% (18728/29262)
+2026-12-31T01:05:58.5345700Z Updating files:  65% (19021/29262)
+2026-12-31T01:05:58.5542909Z Updating files:  66% (19313/29262)
+2026-12-31T01:05:58.5712238Z Updating files:  67% (19606/29262)
+2026-12-31T01:05:58.5949084Z Updating files:  68% (19899/29262)
+2026-12-31T01:05:58.7284689Z Updating files:  68% (19928/29262)
+2026-12-31T01:05:58.7950539Z Updating files:  69% (20191/29262)
+2026-12-31T01:05:58.9194464Z Updating files:  70% (20484/29262)
+2026-12-31T01:05:58.9363724Z Updating files:  71% (20777/29262)
+2026-12-31T01:05:59.0549389Z Updating files:  72% (21069/29262)
+2026-12-31T01:05:59.1007546Z Updating files:  73% (21362/29262)
+2026-12-31T01:05:59.1402767Z Updating files:  74% (21654/29262)
+2026-12-31T01:05:59.3364497Z Updating files:  75% (21947/29262)
+2026-12-31T01:05:59.4043286Z Updating files:  76% (22240/29262)
+2026-12-31T01:05:59.4220674Z Updating files:  77% (22532/29262)
+2026-12-31T01:05:59.4674325Z Updating files:  78% (22825/29262)
+2026-12-31T01:05:59.5085071Z Updating files:  79% (23117/29262)
+2026-12-31T01:05:59.6548180Z Updating files:  80% (23410/29262)
+2026-12-31T01:05:59.7624770Z Updating files:  81% (23703/29262)
+2026-12-31T01:05:59.9603100Z Updating files:  82% (23995/29262)
+2026-12-31T01:06:00.2147446Z Updating files:  83% (24288/29262)
+2026-12-31T01:06:00.2321050Z Updating files:  84% (24581/29262)
+2026-12-31T01:06:00.3382998Z Updating files:  85% (24873/29262)
+2026-12-31T01:06:00.3604616Z Updating files:  86% (25166/29262)
+2026-12-31T01:06:00.3791466Z Updating files:  87% (25458/29262)
+2026-12-31T01:06:00.4004661Z Updating files:  88% (25751/29262)
+2026-12-31T01:06:00.4228125Z Updating files:  89% (26044/29262)
+2026-12-31T01:06:00.4400739Z Updating files:  90% (26336/29262)
+2026-12-31T01:06:00.4586030Z Updating files:  91% (26629/29262)
+2026-12-31T01:06:00.4815678Z Updating files:  92% (26922/29262)
+2026-12-31T01:06:00.4982349Z Updating files:  93% (27214/29262)
+2026-12-31T01:06:00.5158513Z Updating files:  94% (27507/29262)
+2026-12-31T01:06:00.5865148Z Updating files:  95% (27799/29262)
+2026-12-31T01:06:00.5948409Z Updating files:  95% (27933/29262)
+2026-12-31T01:06:00.6165163Z Updating files:  96% (28092/29262)
+2026-12-31T01:06:00.6329071Z Updating files:  97% (28385/29262)
+2026-12-31T01:06:00.6716657Z Updating files:  98% (28677/29262)
+2026-12-31T01:06:00.7220843Z Updating files:  99% (28970/29262)
+2026-12-31T01:06:00.7221751Z Updating files: 100% (29262/29262)
+2026-12-31T01:06:00.7222254Z Updating files: 100% (29262/29262), done.
+2026-12-31T01:06:00.8489391Z Note: switching to '8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae'.
+2026-12-31T01:06:00.8490347Z 
+2026-12-31T01:06:00.8491042Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T01:06:00.8492409Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T01:06:00.8493955Z state without impacting any branches by switching back to a branch.
+2026-12-31T01:06:00.8494565Z 
+2026-12-31T01:06:00.8494839Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T01:06:00.8495516Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T01:06:00.8495895Z 
+2026-12-31T01:06:00.8496058Z   git switch -c <new-branch-name>
+2026-12-31T01:06:00.8496301Z 
+2026-12-31T01:06:00.8496444Z Or undo this operation with:
+2026-12-31T01:06:00.8496669Z 
+2026-12-31T01:06:00.8496796Z   git switch -
+2026-12-31T01:06:00.8496964Z 
+2026-12-31T01:06:00.8497272Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T01:06:00.8497727Z 
+2026-12-31T01:06:00.8498129Z HEAD is now at 8103b78f RR-R02: reconcile retained Mail audit with schema 12 and exact Go formatting
+2026-12-31T01:06:00.9322056Z ##[endgroup]
+2026-12-31T01:06:00.9375807Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T01:06:00.9405248Z 8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae
+2026-12-31T01:06:00.9949890Z ##[group]Run set -euo pipefail
+2026-12-31T01:06:00.9950308Z [36;1mset -euo pipefail[0m
+2026-12-31T01:06:00.9950719Z [36;1mtest "$(git rev-parse HEAD)" = "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae"[0m
+2026-12-31T01:06:01.0000683Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T01:06:01.0001064Z ##[endgroup]
+2026-12-31T01:06:01.1521189Z ##[group]Run actions/setup-python@v5
+2026-12-31T01:06:01.1521691Z with:
+2026-12-31T01:06:01.1521941Z   python-version: 3.12
+2026-12-31T01:06:01.1522177Z   check-latest: false
+2026-12-31T01:06:01.1524957Z   token: ***
+2026-12-31T01:06:01.1525169Z   update-environment: true
+2026-12-31T01:06:01.1525415Z   allow-prereleases: false
+2026-12-31T01:06:01.1525643Z   freethreaded: false
+2026-12-31T01:06:01.1525859Z ##[endgroup]
+2026-12-31T01:06:01.3042286Z ##[group]Installed versions
+2026-12-31T01:06:01.9463052Z (node:2405) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T01:06:01.9464072Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T01:06:01.9464702Z Successfully set up CPython (3.12.16)
+2026-12-31T01:06:01.9465454Z ##[endgroup]
+2026-12-31T01:06:02.0525815Z ##[group]Run python scripts/verify-reg-audit-1-api-decision.py
+2026-12-31T01:06:02.0526361Z [36;1mpython scripts/verify-reg-audit-1-api-decision.py[0m
+2026-12-31T01:06:02.1931138Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.1931429Z env:
+2026-12-31T01:06:02.1931717Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.1932197Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.1932650Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.1933042Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.1933682Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.1934368Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.1934959Z ##[endgroup]
+2026-12-31T01:06:02.6680750Z {
+2026-12-31T01:06:02.6681307Z   "step": "REG-AUDIT-1",
+2026-12-31T01:06:02.6681853Z   "status": "PASS",
+2026-12-31T01:06:02.6682400Z   "decision": "A_DIRECT_PROTOCOL_REGISTRY_IMPLEMENTATION",
+2026-12-31T01:06:02.6683131Z   "frozenInterfaceSha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224",
+2026-12-31T01:06:02.6683830Z   "canonicalAuthority": "ProtocolRegistry.sol",
+2026-12-31T01:06:02.6684227Z   "adapter": null,
+2026-12-31T01:06:02.6684540Z   "implementationOwnerStep": "REG-AUDIT-2",
+2026-12-31T01:06:02.6684909Z   "errors": []
+2026-12-31T01:06:02.6685156Z }
+2026-12-31T01:06:02.6776402Z ##[group]Run python scripts/verify-reg-audit-2-api-reconciliation.py
+2026-12-31T01:06:02.6776964Z [36;1mpython scripts/verify-reg-audit-2-api-reconciliation.py[0m
+2026-12-31T01:06:02.6814941Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.6815203Z env:
+2026-12-31T01:06:02.6815473Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.6815934Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.6816380Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.6816788Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.6817186Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.6817587Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.6817926Z ##[endgroup]
+2026-12-31T01:06:02.7166188Z {
+2026-12-31T01:06:02.7166778Z   "step": "REG-AUDIT-2",
+2026-12-31T01:06:02.7167373Z   "pass": true,
+2026-12-31T01:06:02.7168517Z   "frozenInterfaceSha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224",
+2026-12-31T01:06:02.7170130Z   "canonicalAuthority": "ProtocolRegistry.sol",
+2026-12-31T01:06:02.7171031Z   "componentInterface": "IProtocolRegistry420 v1.0",
+2026-12-31T01:06:02.7171778Z   "serviceActivityRead": "isServiceActive(bytes32)",
+2026-12-31T01:06:02.7172506Z   "focusedTestFile": "contracts/test/RegistryApiReconciliation420.t.sol",
+2026-12-31T01:06:02.7173152Z   "errors": []
+2026-12-31T01:06:02.7173452Z }
+2026-12-31T01:06:02.7247703Z ##[group]Run python scripts/verify-reg-audit-3-invariant-coverage.py
+2026-12-31T01:06:02.7248262Z [36;1mpython scripts/verify-reg-audit-3-invariant-coverage.py[0m
+2026-12-31T01:06:02.7286413Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.7286675Z env:
+2026-12-31T01:06:02.7286961Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7287425Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.7287872Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7288277Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7288661Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7289174Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.7289720Z ##[endgroup]
+2026-12-31T01:06:02.7634611Z {
+2026-12-31T01:06:02.7635004Z   "step": "REG-AUDIT-3",
+2026-12-31T01:06:02.7635403Z   "pass": true,
+2026-12-31T01:06:02.7635855Z   "canonicalInvariantCount": 12,
+2026-12-31T01:06:02.7636305Z   "namedExecutableInvariantTests": [
+2026-12-31T01:06:02.7636856Z     "test_REG_INV_001_canonical_or_explicit_extension_only",
+2026-12-31T01:06:02.7637524Z     "test_REG_INV_002_versions_are_sequential_and_history_readable",
+2026-12-31T01:06:02.7638108Z     "test_REG_INV_003_genesis_registration_rejects_no_runtime_code",
+2026-12-31T01:06:02.7638969Z     "test_REG_INV_004_runtime_code_hash_is_derived_not_caller_supplied",
+2026-12-31T01:06:02.7639637Z     "test_REG_INV_005_zero_manifest_and_interface_rejected_independently",
+2026-12-31T01:06:02.7640232Z     "test_REG_INV_006_published_profile_is_immutable_for_version",
+2026-12-31T01:06:02.7640789Z     "test_REG_INV_007_only_governance_can_approve_publish_or_deprecate",
+2026-12-31T01:06:02.7641369Z     "test_REG_INV_008_deprecation_fails_closed_and_preserves_history",
+2026-12-31T01:06:02.7641991Z     "test_REG_INV_009_registry_publication_grants_no_real_resident_authority",
+2026-12-31T01:06:02.7642627Z     "test_REG_INV_010_projection_can_reconstruct_from_events_and_reads",
+2026-12-31T01:06:02.7643219Z     "test_REG_INV_011_registry_metadata_cannot_overwrite_identity_state",
+2026-12-31T01:06:02.7643821Z     "test_REG_INV_012_extension_approval_cannot_collide_with_canonical_id"
+2026-12-31T01:06:02.7644287Z   ],
+2026-12-31T01:06:02.7644688Z   "focusedTestFile": "contracts/test/RegistryInvariantCoverage420.t.sol",
+2026-12-31T01:06:02.7645318Z   "canonicalIdCollisionGuard": "CanonicalServiceIdImmutable",
+2026-12-31T01:06:02.7645926Z   "realResidentAuthorizationSeam": "MerchantRegistry420.setStatus",
+2026-12-31T01:06:02.7646749Z   "projectionEvidence": "ServiceVersionPublished + ServiceRegistrationProfilePublished + canonical reads",
+2026-12-31T01:06:02.7647548Z   "domainIsolationEvidence": "Identity420 profile controller",
+2026-12-31T01:06:02.7648044Z   "errors": []
+2026-12-31T01:06:02.7648380Z }
+2026-12-31T01:06:02.7711702Z ##[group]Run python scripts/verify-reg-audit-4-genesis-address-namespace.py
+2026-12-31T01:06:02.7712320Z [36;1mpython scripts/verify-reg-audit-4-genesis-address-namespace.py[0m
+2026-12-31T01:06:02.7749529Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.7749785Z env:
+2026-12-31T01:06:02.7750052Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7750507Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.7750945Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7751337Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7751726Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.7752123Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.7752448Z ##[endgroup]
+2026-12-31T01:06:02.8101836Z {
+2026-12-31T01:06:02.8102279Z   "step": "REG-AUDIT-4",
+2026-12-31T01:06:02.8102745Z   "pass": true,
+2026-12-31T01:06:02.8103306Z   "canonicalRegistry": "0x0000000000000000000000000000000000000434",
+2026-12-31T01:06:02.8103919Z   "errorCount": 0,
+2026-12-31T01:06:02.8104271Z   "errors": []
+2026-12-31T01:06:02.8104590Z }
+2026-12-31T01:06:02.8211506Z ##[group]Run python scripts/test-reg-audit-4-genesis-address-namespace.py
+2026-12-31T01:06:02.8212136Z [36;1mpython scripts/test-reg-audit-4-genesis-address-namespace.py[0m
+2026-12-31T01:06:02.8250283Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.8250546Z env:
+2026-12-31T01:06:02.8250824Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.8251268Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.8251705Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.8252087Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.8252475Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.8253054Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.8253374Z ##[endgroup]
+2026-12-31T01:06:02.9560830Z test_bridge_cannot_collide_with_registry (__main__.RegAudit4NamespaceTests.test_bridge_cannot_collide_with_registry) ... ok
+2026-12-31T01:06:02.9575170Z test_current_repository_namespace_is_clean (__main__.RegAudit4NamespaceTests.test_current_repository_namespace_is_clean) ... ok
+2026-12-31T01:06:02.9589164Z test_deployment_manifest_drift_fails (__main__.RegAudit4NamespaceTests.test_deployment_manifest_drift_fails) ... ok
+2026-12-31T01:06:02.9602862Z test_fixed_assignment_outside_reserved_range_fails (__main__.RegAudit4NamespaceTests.test_fixed_assignment_outside_reserved_range_fails) ... ok
+2026-12-31T01:06:02.9616595Z test_historical_migration_record_cannot_be_promoted (__main__.RegAudit4NamespaceTests.test_historical_migration_record_cannot_be_promoted) ... ok
+2026-12-31T01:06:02.9630054Z test_predeploy_drift_fails (__main__.RegAudit4NamespaceTests.test_predeploy_drift_fails) ... ok
+2026-12-31T01:06:02.9643690Z test_registry_cannot_move_to_retired_0448 (__main__.RegAudit4NamespaceTests.test_registry_cannot_move_to_retired_0448) ... ok
+2026-12-31T01:06:02.9657334Z test_registry_resolved_service_cannot_claim_fixed_address (__main__.RegAudit4NamespaceTests.test_registry_resolved_service_cannot_claim_fixed_address) ... ok
+2026-12-31T01:06:02.9670880Z test_stale_catalogue_example_fails (__main__.RegAudit4NamespaceTests.test_stale_catalogue_example_fails) ... ok
+2026-12-31T01:06:02.9684375Z test_stale_manifest_example_fails (__main__.RegAudit4NamespaceTests.test_stale_manifest_example_fails) ... ok
+2026-12-31T01:06:02.9697788Z test_system_mirror_drift_fails (__main__.RegAudit4NamespaceTests.test_system_mirror_drift_fails) ... ok
+2026-12-31T01:06:02.9711621Z test_wallet_registry_reference_must_match (__main__.RegAudit4NamespaceTests.test_wallet_registry_reference_must_match) ... ok
+2026-12-31T01:06:02.9712366Z 
+2026-12-31T01:06:02.9712569Z ----------------------------------------------------------------------
+2026-12-31T01:06:02.9713040Z Ran 12 tests in 0.018s
+2026-12-31T01:06:02.9713230Z 
+2026-12-31T01:06:02.9713330Z OK
+2026-12-31T01:06:02.9844774Z ##[group]Run python scripts/verify-genesis-canonical-addresses.py
+2026-12-31T01:06:02.9845310Z [36;1mpython scripts/verify-genesis-canonical-addresses.py[0m
+2026-12-31T01:06:02.9884320Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:02.9884592Z env:
+2026-12-31T01:06:02.9884874Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.9885333Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:02.9885770Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.9886162Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.9886555Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:02.9886945Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:02.9887295Z ##[endgroup]
+2026-12-31T01:06:03.0222378Z {
+2026-12-31T01:06:03.0222856Z   "pass": true,
+2026-12-31T01:06:03.0223268Z   "errors": []
+2026-12-31T01:06:03.0223543Z }
+2026-12-31T01:06:03.0299429Z ##[group]Run python scripts/verify-genesis-predeploy-authority.py
+2026-12-31T01:06:03.0299989Z [36;1mpython scripts/verify-genesis-predeploy-authority.py[0m
+2026-12-31T01:06:03.0338460Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:03.0338910Z env:
+2026-12-31T01:06:03.0339237Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0339710Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:03.0340150Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0340551Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0340943Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0341333Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:03.0341859Z ##[endgroup]
+2026-12-31T01:06:03.0673587Z {
+2026-12-31T01:06:03.0674014Z   "pass": true,
+2026-12-31T01:06:03.0674384Z   "errors": []
+2026-12-31T01:06:03.0674722Z }
+2026-12-31T01:06:03.0752043Z ##[group]Run python scripts/verify-wallet-w14-7-1-namespace.py
+2026-12-31T01:06:03.0752576Z [36;1mpython scripts/verify-wallet-w14-7-1-namespace.py[0m
+2026-12-31T01:06:03.0791595Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:03.0791871Z env:
+2026-12-31T01:06:03.0792166Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0792663Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:03.0793142Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0793578Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0794007Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.0794441Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:03.0794807Z ##[endgroup]
+2026-12-31T01:06:03.1130580Z {
+2026-12-31T01:06:03.1131094Z   "pass": true,
+2026-12-31T01:06:03.1131619Z   "phase": "W14.7.1",
+2026-12-31T01:06:03.1132263Z   "addressPolicyOnly": true,
+2026-12-31T01:06:03.1132914Z   "walletReadyForLiveTestnet": false,
+2026-12-31T01:06:03.1133556Z   "errorCount": 0,
+2026-12-31T01:06:03.1134009Z   "errors": []
+2026-12-31T01:06:03.1134419Z }
+2026-12-31T01:06:03.1206193Z ##[group]Run python scripts/test-wallet-w14-7-1-namespace.py
+2026-12-31T01:06:03.1206688Z [36;1mpython scripts/test-wallet-w14-7-1-namespace.py[0m
+2026-12-31T01:06:03.1245421Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:03.1245684Z env:
+2026-12-31T01:06:03.1245961Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.1246433Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:03.1246898Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.1247303Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.1247720Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.1248118Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:03.1248454Z ##[endgroup]
+2026-12-31T01:06:03.1858918Z ..........
+2026-12-31T01:06:03.1859460Z ----------------------------------------------------------------------
+2026-12-31T01:06:03.1860115Z Ran 10 tests in 0.003s
+2026-12-31T01:06:03.1860331Z 
+2026-12-31T01:06:03.1860460Z OK
+2026-12-31T01:06:03.1978303Z ##[group]Run python scripts/audit-genesis-address-collisions.py
+2026-12-31T01:06:03.1979181Z [36;1mpython scripts/audit-genesis-address-collisions.py[0m
+2026-12-31T01:06:03.2017279Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:06:03.2017552Z env:
+2026-12-31T01:06:03.2017837Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.2018315Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-31T01:06:03.2019035Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.2019473Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.2019879Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-31T01:06:03.2020287Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-31T01:06:03.2020628Z ##[endgroup]
+2026-12-31T01:06:03.2351930Z {
+2026-12-31T01:06:03.2352714Z   "pass": true,
+2026-12-31T01:06:03.2353300Z   "mode": "ACTIVE_NAMESPACE_REAL_DATA",
+2026-12-31T01:06:03.2354408Z   "canonicalRegistry": "0x0000000000000000000000000000000000000434",
+2026-12-31T01:06:03.2355223Z   "collisionsAndDrifts": 0,
+2026-12-31T01:06:03.2370895Z   "problems": []
+2026-12-31T01:06:03.2371264Z }
+2026-12-31T01:06:03.2504679Z Post job cleanup.
+2026-12-31T01:06:03.3757414Z (node:2433) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T01:06:03.3759238Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T01:06:03.4013221Z Post job cleanup.
+2026-12-31T01:06:03.4976882Z [command]/usr/bin/git version
+2026-12-31T01:06:03.5029704Z git version 2.56.1
+2026-12-31T01:06:03.5078655Z Temporarily overriding HOME='/home/runner/work/_temp/4aed48dd-3f8e-47b4-ac64-5fa3626ebe4e' before making global git config changes
+2026-12-31T01:06:03.5081437Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T01:06:03.5086105Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:06:03.5139268Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T01:06:03.5183775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T01:06:03.5578196Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T01:06:03.5620154Z http.https://github.com/.extraheader
+2026-12-31T01:06:03.5633853Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T01:06:03.5690454Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T01:06:03.6088019Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T01:06:03.6129517Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T01:06:03.6613096Z Cleaning up orphan processes
+2026-12-31T01:06:03.7101722Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

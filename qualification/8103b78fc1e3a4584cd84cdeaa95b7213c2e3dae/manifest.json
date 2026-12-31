@@ -1,0 +1,110 @@
+{
+  "milestone": "RR-R02",
+  "pull_request": 1937,
+  "implementation_sha": "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+  "original_base_sha": "1d1a1bd5a3fdbb4403f0d1a10cfc31e31b59fe96",
+  "reconciled_main_sha": "70d38feea3e21128069843a83824b60566acc9bf",
+  "base_advancement": "9 unrelated BongGoggles artwork/release/evidence commits; no overlapping implementation or dependent paths.",
+  "result": "PASS — repository-local qualification; no live provider, testnet or production acceptance",
+  "runs": [
+    {
+      "id": 52875220989,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "scope_only": true
+    },
+    {
+      "id": 52875221154,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success",
+      "scope_only": true
+    },
+    {
+      "id": 52875220612,
+      "name": "Reefer Review RR-9",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220808,
+      "name": "Reefer Review Level 2 Integration",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220607,
+      "name": "Reefer Review RR-7",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220788,
+      "name": "Reefer Review RR-2",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220608,
+      "name": "Reefer Review RR-4",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220618,
+      "name": "Reefer Review RR-1",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220604,
+      "name": "Reefer Review RR-6",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220661,
+      "name": "420Mail Audit Qualification",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220605,
+      "name": "Reefer Review RR-3",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220617,
+      "name": "Reefer Review RR-8",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220615,
+      "name": "Reefer Review RR-5",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220614,
+      "name": "Reefer Review Audit",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220777,
+      "name": "420Docs Qualification",
+      "conclusion": "success",
+      "scope_only": false
+    },
+    {
+      "id": 52875220733,
+      "name": "420Registry REG-AUDIT-4",
+      "conclusion": "success",
+      "scope_only": false
+    }
+  ],
+  "scope_exclusions": "Both Resource scope jobs passed exact scheduler-only and known formatting/schema correction proof; six heavy jobs skipped, not claimed passed.",
+  "external_checks": "Cloudflare Workers Builds failures for ReeferReview, status and explorer; separate deployment acceptance outside RR-R02. No enforced main protection/ruleset identified; no deployment requested. No paid resources provisioned.",
+  "evidence": "Original decoded job logs and workflow/job receipts. All listed workflows reported no artifacts. SHA256SUMS covers receipts, logs, and this manifest."
+}

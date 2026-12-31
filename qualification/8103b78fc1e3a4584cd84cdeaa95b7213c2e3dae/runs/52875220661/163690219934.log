@@ -1,0 +1,417 @@
+﻿2026-12-31T01:01:37.6659213Z Current runner version: '2.338.2'
+2026-12-31T01:01:37.6681861Z ##[group]Runner Image Provisioner
+2026-12-31T01:01:37.6682682Z Hosted Compute Agent
+2026-12-31T01:01:37.6683239Z Version: 20261207.648
+2026-12-31T01:01:37.6683840Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T01:01:37.6684600Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T01:01:37.6685230Z Worker ID: {c7dab7b4-242b-4723-bfcd-0af358681405}
+2026-12-31T01:01:37.6685898Z Region: westus3
+2026-12-31T01:01:37.6686407Z Cloud: Azure
+2026-12-31T01:01:37.6686913Z ##[endgroup]
+2026-12-31T01:01:37.6688532Z ##[group]Operating System
+2026-12-31T01:01:37.6689101Z Ubuntu
+2026-12-31T01:01:37.6689606Z 26.04.1
+2026-12-31T01:01:37.6690101Z LTS
+2026-12-31T01:01:37.6690563Z ##[endgroup]
+2026-12-31T01:01:37.6691272Z ##[group]Runner Image
+2026-12-31T01:01:37.6691834Z Image: ubuntu-26.04
+2026-12-31T01:01:37.6692329Z Version: 20261214.36.1
+2026-12-31T01:01:37.6693501Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T01:01:37.6694875Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T01:01:37.6695766Z ##[endgroup]
+2026-12-31T01:01:37.6698667Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T01:01:37.6701174Z Actions: write
+2026-12-31T01:01:37.6701778Z ArtifactMetadata: write
+2026-12-31T01:01:37.6702340Z Attestations: write
+2026-12-31T01:01:37.6702858Z Checks: write
+2026-12-31T01:01:37.6703399Z CodeQuality: write
+2026-12-31T01:01:37.6703905Z Contents: write
+2026-12-31T01:01:37.6704401Z CopilotRequests: write
+2026-12-31T01:01:37.6704968Z Deployments: write
+2026-12-31T01:01:37.6705515Z Discussions: write
+2026-12-31T01:01:37.6706057Z Drives: write
+2026-12-31T01:01:37.6706548Z Issues: write
+2026-12-31T01:01:37.6707111Z Metadata: read
+2026-12-31T01:01:37.6707646Z Models: read
+2026-12-31T01:01:37.6708131Z Packages: write
+2026-12-31T01:01:37.6708650Z Pages: write
+2026-12-31T01:01:37.6709172Z PullRequests: write
+2026-12-31T01:01:37.6709723Z RepositoryProjects: write
+2026-12-31T01:01:37.6710347Z SecurityEvents: write
+2026-12-31T01:01:37.6711143Z Statuses: write
+2026-12-31T01:01:37.6712013Z VulnerabilityAlerts: read
+2026-12-31T01:01:37.6713006Z ##[endgroup]
+2026-12-31T01:01:37.6715936Z Secret source: Actions
+2026-12-31T01:01:37.6717431Z Cache mode: write
+2026-12-31T01:01:37.6718458Z Prepare workflow directory
+2026-12-31T01:01:37.7016462Z Prepare all required actions
+2026-12-31T01:01:37.7082563Z Getting action download info
+2026-12-31T01:01:38.0808788Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T01:01:38.1629133Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-31T01:01:38.8766066Z Complete job name: mail-audit
+2026-12-31T01:01:38.9865280Z ##[group]Run actions/checkout@v4
+2026-12-31T01:01:38.9866692Z with:
+2026-12-31T01:01:38.9867614Z   repository: abvhiael/420-integrated-v0.1
+2026-12-31T01:01:38.9876204Z   token: ***
+2026-12-31T01:01:38.9877103Z   ssh-strict: true
+2026-12-31T01:01:38.9878002Z   ssh-user: git
+2026-12-31T01:01:38.9878925Z   persist-credentials: true
+2026-12-31T01:01:38.9879924Z   clean: true
+2026-12-31T01:01:38.9881061Z   sparse-checkout-cone-mode: true
+2026-12-31T01:01:38.9882130Z   fetch-depth: 1
+2026-12-31T01:01:38.9882972Z   fetch-tags: false
+2026-12-31T01:01:38.9883843Z   show-progress: true
+2026-12-31T01:01:38.9884732Z   lfs: false
+2026-12-31T01:01:38.9885535Z   submodules: false
+2026-12-31T01:01:38.9886473Z   set-safe-directory: true
+2026-12-31T01:01:38.9887479Z   allow-unsafe-pr-checkout: false
+2026-12-31T01:01:38.9888856Z ##[endgroup]
+2026-12-31T01:01:39.0947155Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-31T01:01:39.0949857Z ##[group]Getting Git version info
+2026-12-31T01:01:39.0951831Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T01:01:39.0954030Z [command]/usr/bin/git version
+2026-12-31T01:01:39.0955021Z git version 2.56.1
+2026-12-31T01:01:39.0972564Z ##[endgroup]
+2026-12-31T01:01:39.0981041Z Temporarily overriding HOME='/home/runner/work/_temp/a6a2b360-c7b9-4b63-aa24-2c934c214a3e' before making global git config changes
+2026-12-31T01:01:39.0984194Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T01:01:39.0987223Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:01:39.1050523Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-31T01:01:39.1054920Z ##[group]Initializing the repository
+2026-12-31T01:01:39.1061579Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:01:39.1159787Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T01:01:39.1163603Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T01:01:39.1167380Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T01:01:39.1170224Z hint: call:
+2026-12-31T01:01:39.1171992Z hint:
+2026-12-31T01:01:39.1173902Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T01:01:39.1176235Z hint:
+2026-12-31T01:01:39.1178383Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T01:01:39.1181949Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T01:01:39.1184836Z hint:
+2026-12-31T01:01:39.1186475Z hint: 	git branch -m <name>
+2026-12-31T01:01:39.1188449Z hint:
+2026-12-31T01:01:39.1191006Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T01:01:39.1196333Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-31T01:01:39.1208209Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T01:01:39.1274350Z ##[endgroup]
+2026-12-31T01:01:39.1281247Z ##[group]Disabling automatic garbage collection
+2026-12-31T01:01:39.1284121Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T01:01:39.1294966Z ##[endgroup]
+2026-12-31T01:01:39.1297584Z ##[group]Setting up auth
+2026-12-31T01:01:39.1302288Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T01:01:39.1346469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T01:01:39.1795402Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T01:01:39.1825875Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T01:01:39.2044099Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T01:01:39.2073996Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T01:01:39.2284534Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T01:01:39.2315395Z ##[endgroup]
+2026-12-31T01:01:39.2316953Z ##[group]Fetching the repository
+2026-12-31T01:01:39.2324996Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fb2bfb36b7afe7fba2571189507080b3bfe0499e:refs/remotes/pull/1937/merge
+2026-12-31T01:03:10.9860402Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-31T01:03:10.9861999Z  * [new ref]           fb2bfb36b7afe7fba2571189507080b3bfe0499e -> pull/1937/merge
+2026-12-31T01:03:10.9864274Z ##[endgroup]
+2026-12-31T01:03:10.9864998Z ##[group]Determining the checkout info
+2026-12-31T01:03:10.9867376Z ##[endgroup]
+2026-12-31T01:03:10.9875008Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T01:03:10.9923509Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T01:03:10.9957429Z ##[group]Checking out the ref
+2026-12-31T01:03:10.9960880Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1937/merge
+2026-12-31T01:03:12.1277414Z Updating files:  10% (3145/29301)
+2026-12-31T01:03:12.4698528Z Updating files:  11% (3224/29301)
+2026-12-31T01:03:13.0121907Z Updating files:  12% (3517/29301)
+2026-12-31T01:03:13.0256436Z Updating files:  13% (3810/29301)
+2026-12-31T01:03:13.3755538Z Updating files:  13% (3821/29301)
+2026-12-31T01:03:13.5769549Z Updating files:  14% (4103/29301)
+2026-12-31T01:03:13.6665318Z Updating files:  15% (4396/29301)
+2026-12-31T01:03:13.7562677Z Updating files:  16% (4689/29301)
+2026-12-31T01:03:13.8931046Z Updating files:  17% (4982/29301)
+2026-12-31T01:03:13.9345338Z Updating files:  18% (5275/29301)
+2026-12-31T01:03:13.9765660Z Updating files:  19% (5568/29301)
+2026-12-31T01:03:14.0304729Z Updating files:  20% (5861/29301)
+2026-12-31T01:03:14.0407147Z Updating files:  20% (6020/29301)
+2026-12-31T01:03:14.0555517Z Updating files:  21% (6154/29301)
+2026-12-31T01:03:14.0689411Z Updating files:  22% (6447/29301)
+2026-12-31T01:03:14.2153493Z Updating files:  23% (6740/29301)
+2026-12-31T01:03:14.7389952Z Updating files:  24% (7033/29301)
+2026-12-31T01:03:15.0253324Z Updating files:  25% (7326/29301)
+2026-12-31T01:03:15.1936797Z Updating files:  25% (7499/29301)
+2026-12-31T01:03:15.2674505Z Updating files:  26% (7619/29301)
+2026-12-31T01:03:15.2758419Z Updating files:  27% (7912/29301)
+2026-12-31T01:03:15.3141493Z Updating files:  28% (8205/29301)
+2026-12-31T01:03:15.3744586Z Updating files:  29% (8498/29301)
+2026-12-31T01:03:15.3885202Z Updating files:  30% (8791/29301)
+2026-12-31T01:03:15.4016473Z Updating files:  31% (9084/29301)
+2026-12-31T01:03:15.4152871Z Updating files:  32% (9377/29301)
+2026-12-31T01:03:15.4270214Z Updating files:  33% (9670/29301)
+2026-12-31T01:03:15.4357198Z Updating files:  34% (9963/29301)
+2026-12-31T01:03:15.4487885Z Updating files:  35% (10256/29301)
+2026-12-31T01:03:15.4636363Z Updating files:  36% (10549/29301)
+2026-12-31T01:03:15.5139193Z Updating files:  37% (10842/29301)
+2026-12-31T01:03:15.5305048Z Updating files:  38% (11135/29301)
+2026-12-31T01:03:15.5813076Z Updating files:  39% (11428/29301)
+2026-12-31T01:03:15.5950557Z Updating files:  40% (11721/29301)
+2026-12-31T01:03:15.6097745Z Updating files:  41% (12014/29301)
+2026-12-31T01:03:15.6172481Z Updating files:  42% (12307/29301)
+2026-12-31T01:03:15.6316863Z Updating files:  43% (12600/29301)
+2026-12-31T01:03:16.0874213Z Updating files:  44% (12893/29301)
+2026-12-31T01:03:16.1059676Z Updating files:  44% (13158/29301)
+2026-12-31T01:03:16.5920811Z Updating files:  45% (13186/29301)
+2026-12-31T01:03:16.6103794Z Updating files:  46% (13479/29301)
+2026-12-31T01:03:16.6233531Z Updating files:  47% (13772/29301)
+2026-12-31T01:03:16.7060477Z Updating files:  48% (14065/29301)
+2026-12-31T01:03:16.7179671Z Updating files:  49% (14358/29301)
+2026-12-31T01:03:16.7306682Z Updating files:  50% (14651/29301)
+2026-12-31T01:03:16.7481104Z Updating files:  51% (14944/29301)
+2026-12-31T01:03:16.7633570Z Updating files:  52% (15237/29301)
+2026-12-31T01:03:16.7864461Z Updating files:  53% (15530/29301)
+2026-12-31T01:03:16.8063041Z Updating files:  54% (15823/29301)
+2026-12-31T01:03:16.8190180Z Updating files:  55% (16116/29301)
+2026-12-31T01:03:16.8379297Z Updating files:  56% (16409/29301)
+2026-12-31T01:03:17.1001844Z Updating files:  57% (16702/29301)
+2026-12-31T01:03:17.4386942Z Updating files:  57% (16875/29301)
+2026-12-31T01:03:17.4498898Z Updating files:  58% (16995/29301)
+2026-12-31T01:03:17.5020979Z Updating files:  59% (17288/29301)
+2026-12-31T01:03:17.6283202Z Updating files:  60% (17581/29301)
+2026-12-31T01:03:17.6496817Z Updating files:  61% (17874/29301)
+2026-12-31T01:03:17.6603427Z Updating files:  62% (18167/29301)
+2026-12-31T01:03:17.6730835Z Updating files:  63% (18460/29301)
+2026-12-31T01:03:17.6907897Z Updating files:  64% (18753/29301)
+2026-12-31T01:03:17.7041964Z Updating files:  65% (19046/29301)
+2026-12-31T01:03:17.7188770Z Updating files:  66% (19339/29301)
+2026-12-31T01:03:17.7306406Z Updating files:  67% (19632/29301)
+2026-12-31T01:03:17.8941679Z Updating files:  68% (19925/29301)
+2026-12-31T01:03:17.9759516Z Updating files:  69% (20218/29301)
+2026-12-31T01:03:18.0251744Z Updating files:  70% (20511/29301)
+2026-12-31T01:03:18.0773410Z Updating files:  70% (20541/29301)
+2026-12-31T01:03:18.0892263Z Updating files:  71% (20804/29301)
+2026-12-31T01:03:18.2105002Z Updating files:  72% (21097/29301)
+2026-12-31T01:03:18.2530571Z Updating files:  73% (21390/29301)
+2026-12-31T01:03:18.2909563Z Updating files:  74% (21683/29301)
+2026-12-31T01:03:18.4823597Z Updating files:  75% (21976/29301)
+2026-12-31T01:03:18.5473246Z Updating files:  76% (22269/29301)
+2026-12-31T01:03:18.5604377Z Updating files:  77% (22562/29301)
+2026-12-31T01:03:18.6028905Z Updating files:  78% (22855/29301)
+2026-12-31T01:03:18.6385361Z Updating files:  79% (23148/29301)
+2026-12-31T01:03:18.7093284Z Updating files:  80% (23441/29301)
+2026-12-31T01:03:18.8388431Z Updating files:  81% (23734/29301)
+2026-12-31T01:03:19.0279370Z Updating files:  82% (24027/29301)
+2026-12-31T01:03:19.0367680Z Updating files:  82% (24316/29301)
+2026-12-31T01:03:19.2847727Z Updating files:  83% (24320/29301)
+2026-12-31T01:03:19.2971507Z Updating files:  84% (24613/29301)
+2026-12-31T01:03:19.3921028Z Updating files:  85% (24906/29301)
+2026-12-31T01:03:19.4049355Z Updating files:  86% (25199/29301)
+2026-12-31T01:03:19.4171226Z Updating files:  87% (25492/29301)
+2026-12-31T01:03:19.4289928Z Updating files:  88% (25785/29301)
+2026-12-31T01:03:19.4405721Z Updating files:  89% (26078/29301)
+2026-12-31T01:03:19.4551522Z Updating files:  90% (26371/29301)
+2026-12-31T01:03:19.5642169Z Updating files:  91% (26664/29301)
+2026-12-31T01:03:19.5825358Z Updating files:  92% (26957/29301)
+2026-12-31T01:03:19.5940783Z Updating files:  93% (27250/29301)
+2026-12-31T01:03:19.6070384Z Updating files:  94% (27543/29301)
+2026-12-31T01:03:19.6812842Z Updating files:  95% (27836/29301)
+2026-12-31T01:03:19.6963982Z Updating files:  96% (28129/29301)
+2026-12-31T01:03:19.7074332Z Updating files:  97% (28422/29301)
+2026-12-31T01:03:19.7408441Z Updating files:  98% (28715/29301)
+2026-12-31T01:03:19.7853338Z Updating files:  99% (29008/29301)
+2026-12-31T01:03:19.7853774Z Updating files: 100% (29301/29301)
+2026-12-31T01:03:19.7854076Z Updating files: 100% (29301/29301), done.
+2026-12-31T01:03:19.8515584Z Note: switching to 'refs/remotes/pull/1937/merge'.
+2026-12-31T01:03:19.8516398Z 
+2026-12-31T01:03:19.8517008Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T01:03:19.8517972Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T01:03:19.8519138Z state without impacting any branches by switching back to a branch.
+2026-12-31T01:03:19.8519635Z 
+2026-12-31T01:03:19.8519995Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T01:03:19.8520972Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T01:03:19.8521501Z 
+2026-12-31T01:03:19.8528131Z   git switch -c <new-branch-name>
+2026-12-31T01:03:19.8528518Z 
+2026-12-31T01:03:19.8528653Z Or undo this operation with:
+2026-12-31T01:03:19.8528851Z 
+2026-12-31T01:03:19.8528958Z   git switch -
+2026-12-31T01:03:19.8529115Z 
+2026-12-31T01:03:19.8529365Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T01:03:19.8529820Z 
+2026-12-31T01:03:19.8530236Z HEAD is now at fb2bfb36 Merge 8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae into 70d38feea3e21128069843a83824b60566acc9bf
+2026-12-31T01:03:19.8873116Z ##[endgroup]
+2026-12-31T01:03:19.8915816Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T01:03:19.8937576Z fb2bfb36b7afe7fba2571189507080b3bfe0499e
+2026-12-31T01:03:20.0130443Z ##[group]Run actions/setup-go@v5
+2026-12-31T01:03:20.0131062Z with:
+2026-12-31T01:03:20.0131412Z   go-version-file: go.mod
+2026-12-31T01:03:20.0131678Z   check-latest: false
+2026-12-31T01:03:20.0134380Z   token: ***
+2026-12-31T01:03:20.0134988Z   cache: true
+2026-12-31T01:03:20.0135240Z ##[endgroup]
+2026-12-31T01:03:20.1487558Z Setup go version spec 1.23
+2026-12-31T01:03:20.4061329Z Attempting to download 1.23...
+2026-12-31T01:03:20.4187697Z (node:2415) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T01:03:20.4188899Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T01:03:21.3474343Z matching 1.23...
+2026-12-31T01:03:21.3554089Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-31T01:03:21.9852353Z Extracting Go...
+2026-12-31T01:03:21.9952963Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/78afb348-4819-48de-aa6e-3ab636b45c84 -f /home/runner/work/_temp/7d284723-c435-415d-9ffc-62137aaa2d55
+2026-12-31T01:03:22.9834341Z Successfully extracted go to /home/runner/work/_temp/78afb348-4819-48de-aa6e-3ab636b45c84
+2026-12-31T01:03:22.9835207Z Adding to the cache ...
+2026-12-31T01:03:25.8558707Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-31T01:03:25.8561535Z Added go to the path
+2026-12-31T01:03:25.8563956Z Successfully set up Go version 1.23
+2026-12-31T01:03:25.8737003Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-31T01:03:25.8778503Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-31T01:03:25.8810558Z /home/runner/go/pkg/mod
+2026-12-31T01:03:25.8825248Z /home/runner/.cache/go-build
+2026-12-31T01:03:26.0893669Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-31T01:03:26.1000536Z (node:2415) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T01:03:27.3105917Z Received 51457000 of 51457000 (100.0%), 49.0 MBs/sec
+2026-12-31T01:03:27.3106753Z Cache Size: ~49 MB (51457000 B)
+2026-12-31T01:03:27.3138550Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a0c9df1e-b80c-4e4a-8f26-e8701e59deaf/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-31T01:03:27.6151136Z Cache restored successfully
+2026-12-31T01:03:27.6176036Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-31T01:03:27.6196938Z go version go1.23.12 linux/amd64
+2026-12-31T01:03:27.6197163Z 
+2026-12-31T01:03:27.6197486Z ##[group]go env
+2026-12-31T01:03:27.9983255Z GO111MODULE=''
+2026-12-31T01:03:27.9983683Z GOARCH='amd64'
+2026-12-31T01:03:27.9984014Z GOBIN=''
+2026-12-31T01:03:27.9984342Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-31T01:03:27.9984770Z GOENV='/home/runner/.config/go/env'
+2026-12-31T01:03:27.9985134Z GOEXE=''
+2026-12-31T01:03:27.9985409Z GOEXPERIMENT=''
+2026-12-31T01:03:27.9985718Z GOFLAGS=''
+2026-12-31T01:03:27.9986000Z GOHOSTARCH='amd64'
+2026-12-31T01:03:27.9986294Z GOHOSTOS='linux'
+2026-12-31T01:03:27.9986585Z GOINSECURE=''
+2026-12-31T01:03:27.9986930Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-31T01:03:27.9987347Z GONOPROXY=''
+2026-12-31T01:03:27.9987662Z GONOSUMDB=''
+2026-12-31T01:03:27.9987984Z GOOS='linux'
+2026-12-31T01:03:27.9988317Z GOPATH='/home/runner/go'
+2026-12-31T01:03:27.9988684Z GOPRIVATE=''
+2026-12-31T01:03:27.9989090Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-31T01:03:27.9989861Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-31T01:03:27.9990433Z GOSUMDB='sum.golang.org'
+2026-12-31T01:03:27.9991022Z GOTMPDIR=''
+2026-12-31T01:03:27.9991345Z GOTOOLCHAIN='auto'
+2026-12-31T01:03:27.9992089Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-31T01:03:27.9992485Z GOVCS=''
+2026-12-31T01:03:27.9992695Z GOVERSION='go1.23.12'
+2026-12-31T01:03:27.9992922Z GODEBUG=''
+2026-12-31T01:03:27.9993134Z GOTELEMETRY='local'
+2026-12-31T01:03:27.9993524Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-31T01:03:27.9993839Z GCCGO='gccgo'
+2026-12-31T01:03:27.9994046Z GOAMD64='v1'
+2026-12-31T01:03:27.9994253Z AR='ar'
+2026-12-31T01:03:27.9994446Z CC='gcc'
+2026-12-31T01:03:27.9994654Z CXX='g++'
+2026-12-31T01:03:27.9994855Z CGO_ENABLED='1'
+2026-12-31T01:03:27.9995192Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-31T01:03:27.9995561Z GOWORK=''
+2026-12-31T01:03:27.9995773Z CGO_CFLAGS='-O2 -g'
+2026-12-31T01:03:27.9995998Z CGO_CPPFLAGS=''
+2026-12-31T01:03:27.9996218Z CGO_CXXFLAGS='-O2 -g'
+2026-12-31T01:03:27.9996445Z CGO_FFLAGS='-O2 -g'
+2026-12-31T01:03:27.9996677Z CGO_LDFLAGS='-O2 -g'
+2026-12-31T01:03:27.9996917Z PKG_CONFIG='pkg-config'
+2026-12-31T01:03:27.9997614Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1080262528=/tmp/go-build -gno-record-gcc-switches'
+2026-12-31T01:03:27.9998239Z 
+2026-12-31T01:03:27.9998613Z ##[endgroup]
+2026-12-31T01:03:28.0947366Z ##[group]Run test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+2026-12-31T01:03:28.0947840Z [36;1mtest "$(git rev-parse HEAD)" = "${GITHUB_SHA}"[0m
+2026-12-31T01:03:28.0977642Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:28.0977954Z ##[endgroup]
+2026-12-31T01:03:28.2027845Z ##[group]Run files="$(gofmt -l mail)"
+2026-12-31T01:03:28.2028315Z [36;1mfiles="$(gofmt -l mail)"[0m
+2026-12-31T01:03:28.2028619Z [36;1mif [ -n "$files" ]; then[0m
+2026-12-31T01:03:28.2028888Z [36;1m  printf '%s\n' "$files"[0m
+2026-12-31T01:03:28.2029149Z [36;1m  gofmt -d $files || true[0m
+2026-12-31T01:03:28.2029402Z [36;1m  exit 1[0m
+2026-12-31T01:03:28.2029612Z [36;1mfi[0m
+2026-12-31T01:03:28.2053585Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:28.2053875Z ##[endgroup]
+2026-12-31T01:03:28.3479429Z ##[group]Run go test ./mail/...
+2026-12-31T01:03:28.3479756Z [36;1mgo test ./mail/...[0m
+2026-12-31T01:03:28.3504212Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:28.3504514Z ##[endgroup]
+2026-12-31T01:03:31.8487288Z ?   	github.com/420integrated/420-integrated/mail/client	[no test files]
+2026-12-31T01:03:32.4189159Z ok  	github.com/420integrated/420-integrated/mail	0.564s
+2026-12-31T01:03:32.4644344Z ##[group]Run go test -race ./mail/...
+2026-12-31T01:03:32.4644681Z [36;1mgo test -race ./mail/...[0m
+2026-12-31T01:03:32.4665896Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:32.4666181Z ##[endgroup]
+2026-12-31T01:03:53.0617707Z ?   	github.com/420integrated/420-integrated/mail/client	[no test files]
+2026-12-31T01:03:55.4971087Z ok  	github.com/420integrated/420-integrated/mail	2.428s
+2026-12-31T01:03:55.5311546Z ##[group]Run go vet ./mail/...
+2026-12-31T01:03:55.5311879Z [36;1mgo vet ./mail/...[0m
+2026-12-31T01:03:55.5332924Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:55.5333200Z ##[endgroup]
+2026-12-31T01:03:57.9248048Z ##[group]Run python3 scripts/verify-420mail-audit.py
+2026-12-31T01:03:57.9248467Z [36;1mpython3 scripts/verify-420mail-audit.py[0m
+2026-12-31T01:03:57.9270581Z shell: /usr/bin/bash -e {0}
+2026-12-31T01:03:57.9271261Z ##[endgroup]
+2026-12-31T01:03:57.9671459Z 420Mail audit qualification PASS
+2026-12-31T01:03:57.9672043Z Service: 420/service/mail/v1
+2026-12-31T01:03:57.9673804Z Contracts required: false
+2026-12-31T01:03:57.9674332Z External SMTP default: false
+2026-12-31T01:03:57.9674789Z Live testnet evidence: false
+2026-12-31T01:03:57.9675252Z Genesis catalog promoted: false
+2026-12-31T01:03:57.9675871Z MAIL-2.1 mailbox state model: qualified by app-scoped checks
+2026-12-31T01:03:57.9676602Z MAIL-2.2 durable mail storage: qualified by app-scoped checks
+2026-12-31T01:03:57.9677380Z MAIL-2.3 labels and custom folders: qualified by app-scoped checks
+2026-12-31T01:03:57.9678127Z MAIL-2.4 private mail search: qualified by app-scoped checks
+2026-12-31T01:03:57.9678990Z MAIL-2.5 user filters and rules engine: qualified by app-scoped checks
+2026-12-31T01:03:57.9679952Z MAIL-2.6 blocklists allowlists and trust controls: qualified by app-scoped checks
+2026-12-31T01:03:57.9681026Z MAIL-2.7 spam junk and phishing protection: qualified by app-scoped checks
+2026-12-31T01:03:57.9682346Z MAIL-2.8 threads and conversations: qualified by app-scoped checks
+2026-12-31T01:03:57.9683109Z MAIL-2.9 drafts system: qualified by app-scoped checks
+2026-12-31T01:03:57.9684117Z MAIL-2.10 outbox and delivery queue: qualified by app-scoped checks
+2026-12-31T01:03:57.9684924Z MAIL-2.11 email-as-a-wallet onboarding: qualified by app-scoped checks
+2026-12-31T01:03:57.9685905Z MAIL-2.12 passkey-first security: qualified by app-scoped checks
+2026-12-31T01:03:57.9686975Z MAIL-2.13 wallet functions inside mail: qualified by app-scoped checks
+2026-12-31T01:03:57.9687892Z MAIL-2.14 external integrations framework: qualified by app-scoped checks
+2026-12-31T01:03:57.9688796Z MAIL-2.15 Discord account linking: qualified by app-scoped checks
+2026-12-31T01:03:57.9689612Z MAIL-2.16 Discord to 420Mail sync: qualified by app-scoped checks
+2026-12-31T01:03:57.9690426Z MAIL-2.17 420Mail to Discord delivery: qualified by app-scoped checks
+2026-12-31T01:03:57.9691409Z MAIL-2.18 Discord wallet verification: qualified by app-scoped checks
+2026-12-31T01:03:57.9692185Z MAIL-2.19 Signal integration boundary: qualified by app-scoped checks
+2026-12-31T01:03:57.9693213Z MAIL-2.20 420Mail to Signal notifications: qualified by app-scoped checks
+2026-12-31T01:03:57.9694191Z MAIL-2.21 Signal share and forward: qualified by app-scoped checks
+2026-12-31T01:03:57.9695193Z MAIL-2.22 Signal deep sync: condition unsatisfied and gate qualified by app-scoped checks
+2026-12-31T01:03:57.9696128Z MAIL-2.23 Telegram account linking: qualified by app-scoped checks
+2026-12-31T01:03:57.9696955Z MAIL-2.24 Telegram to 420Mail sync: qualified by app-scoped checks
+2026-12-31T01:03:57.9697778Z MAIL-2.25 420Mail to Telegram delivery: qualified by app-scoped checks
+2026-12-31T01:03:57.9698596Z MAIL-2.26 unified integrations inbox: qualified by app-scoped checks
+2026-12-31T01:03:57.9699475Z MAIL-2.27 cross-platform verified identity: qualified by app-scoped checks
+2026-12-31T01:03:57.9700380Z MAIL-2.28 integration-specific filters: qualified by app-scoped checks
+2026-12-31T01:03:57.9701391Z MAIL-2.29 unified notification routing: qualified by app-scoped checks
+2026-12-31T01:03:57.9702194Z MAIL-2.30 full desktop mail UI: qualified by app-scoped checks
+2026-12-31T01:03:57.9702948Z MAIL-2.31 mail settings center: qualified by app-scoped checks
+2026-12-31T01:03:57.9703727Z MAIL-2.32 connector isolation: qualified by app-scoped checks
+2026-12-31T01:03:57.9704551Z MAIL-2.33 encryption and leakage controls: qualified by app-scoped checks
+2026-12-31T01:03:57.9705532Z MAIL-2.34 phishing and impersonation protection: qualified by app-scoped checks
+2026-12-31T01:03:57.9706553Z MAIL-2.35 abuse controls: qualified by app-scoped checks
+2026-12-31T01:03:57.9707804Z MAIL-2.36 repository qualification: qualified by exact-head app repository checks
+2026-12-31T01:03:57.9806610Z Post job cleanup.
+2026-12-31T01:03:58.0996260Z (node:6292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T01:03:58.0997254Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T01:03:58.1072242Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-31T01:03:58.1149542Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-31T01:03:58.1178339Z /home/runner/go/pkg/mod
+2026-12-31T01:03:58.1198585Z /home/runner/.cache/go-build
+2026-12-31T01:03:58.1205381Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81, not saving cache.
+2026-12-31T01:03:58.1407075Z Post job cleanup.
+2026-12-31T01:03:58.2248037Z [command]/usr/bin/git version
+2026-12-31T01:03:58.2303158Z git version 2.56.1
+2026-12-31T01:03:58.2347257Z Temporarily overriding HOME='/home/runner/work/_temp/4d6a1825-8b2e-42ca-8160-06a08e6aec0a' before making global git config changes
+2026-12-31T01:03:58.2348619Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T01:03:58.2354067Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-31T01:03:58.2393136Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T01:03:58.2425637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T01:03:58.2717713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T01:03:58.2745588Z http.https://github.com/.extraheader
+2026-12-31T01:03:58.2765433Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T01:03:58.2802311Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T01:03:58.3115036Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T01:03:58.3179027Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T01:03:58.3611928Z Cleaning up orphan processes
+2026-12-31T01:03:58.3926608Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

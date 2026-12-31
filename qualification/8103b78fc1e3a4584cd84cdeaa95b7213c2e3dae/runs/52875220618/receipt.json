@@ -1,0 +1,103 @@
+{
+  "run": {
+    "id": 52875220618,
+    "name": "Reefer Review RR-1",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 216,
+    "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875220618/jobs",
+    "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875220618/logs",
+    "workflow_id": 377672965
+  },
+  "jobs": [
+    {
+      "id": 163690222296,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52875220618,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify exact qualification head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Go format",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "RR-1 unit and integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "RR-1 race qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "RR-1 vet",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "RR-1 static verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Retain Reefer Review audit regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifacts": []
+}

@@ -1,0 +1,316 @@
+{
+  "run": {
+    "id": 52875221154,
+    "name": "420ResourceProtocol Audit Qualification",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 842,
+    "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875221154/jobs",
+    "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52875221154/logs",
+    "workflow_id": 373712775
+  },
+  "jobs": [
+    {
+      "id": 163690225745,
+      "name": "grow-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690227026,
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690227789,
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690228961,
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690229142,
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690229932,
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690230278,
+      "name": "hsm-ux01-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690230623,
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690231308,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690232656,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690232934,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690234296,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690235538,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690236215,
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690236387,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690237309,
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690238455,
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690238774,
+      "name": "hsm-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690238861,
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690239479,
+      "name": "dependency-scope",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify isolated application scheduler correction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Test dependency-aware qualification policy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Verify exact dependency evidence per job",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 163690239633,
+      "name": "sb17-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690240341,
+      "name": "hsm-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690240455,
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690240999,
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690828640,
+      "name": "resource-storage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690828971,
+      "name": "resource-security",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690829161,
+      "name": "resource-contract-core",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163690829778,
+      "name": "resource-runtime-sdk",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52875221154,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "artifacts": []
+}

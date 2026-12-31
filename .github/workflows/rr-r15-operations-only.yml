@@ -1,0 +1,94 @@
+name: RR-R15 isolated operational resilience qualification
+on:
+  push:
+    branches: [qualification/rr-r15-operations-only]
+    paths: ['.github/workflows/rr-r15-operations-only.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPECTED_SHA: 3708079ffcd1f9c10eaf8f6db64a18ce91195af8
+      CANDIDATE_BRANCH: reefer-review-rr-r15-integration-20261231
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            cmd/reefer-backup
+            mail
+            notifications
+            search
+            sdk/storage420
+            execution/storage
+            internal/ecosystemshare
+            services/420id
+            doobtube/authgateway
+            internal/hzprojection
+            config
+            docs/reefer-review
+            deployments/reefer-review
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Bind affected source and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rr15"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          files=(reefer-review/http_metrics.go reefer-review/http.go reefer-review/news_standalone.go reefer-review/news_operations.go reefer-review/rr15_operational_metrics_test.go cmd/reefer-review/runtime.go cmd/reefer-review/supervisor.go cmd/reefer-review/rr15_operational_test.go)
+          gofmt -w "${files[@]}"
+          for f in "${files[@]}"; do git show "$EXPECTED_SHA:$f" | gofmt | cmp - "$f"; done
+          if ! git diff --quiet; then
+            git add "${files[@]}"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R15: normalize affected Go formatting [skip ci]'
+            git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+          fi
+          test -z "$(gofmt -l "${files[@]}")"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rr15/source.txt"
+          go version >> "$RUNNER_TEMP/rr15/source.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')): dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+      - name: Focused operational, backup, runtime and retained boundary regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./reefer-review ./cmd/reefer-review ./cmd/reefer-backup -run '^(TestRRR15|TestRR9HTTPMetrics|TestRR9SecurityHeaders|TestRR9NoImplicitCORS|TestRR9RateLimit|TestRR9EncryptedBackup|TestRR9Backup|TestRRR04AtomicConcurrentLifecycleAndBackup|TestRRR04PublicationRuntimeLease|TestRRR04IntegratedHTTPRevisionConflictAndRestart|TestRRR02HealthTransitions|TestRRR02WorkerRetriesAndCancels|TestRRR02GracefulHTTPShutdown|TestRRR02StandaloneAndWorkerHealth|TestRRR02IntegratedStartupAndDurableDraft|TestRR8|TestRRR11|TestNewsSourceRegistry|TestRR7|TestRR4Session|TestRRR13HostedIngress|TestRRR10IntegratedDependencyOutage)' 2>&1 | tee "$RUNNER_TEMP/rr15/operations.log"
+          grep -q -- '--- PASS: TestRRR15MetricsConcurrentAndRedacted' "$RUNNER_TEMP/rr15/operations.log"
+          grep -q -- '--- PASS: TestRRR15OperationalAlertsAndRecovery' "$RUNNER_TEMP/rr15/operations.log"
+          grep -q -- '--- PASS: TestRRR15RSSOperationalHealth' "$RUNNER_TEMP/rr15/operations.log"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/rr15"
+          cd "$RUNNER_TEMP/rr15"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r15-operations
+          path: ${{ runner.temp }}/rr15
+          if-no-files-found: error

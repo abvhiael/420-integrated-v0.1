@@ -1,0 +1,121 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestRRR14BrowserUX
+2026/12/31 21:34:55 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:55 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:55 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:55 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=500 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:57 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:58 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:59 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:59 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:34:59 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:34:59 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:34:59 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:00 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=POST status=200 duration_ms=1
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:00 reefer_http method=PUT status=200 duration_ms=1
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:00 reefer_http method=POST status=200 duration_ms=144
+2026/12/31 21:35:00 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:01 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=4
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=5
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=POST status=200 duration_ms=47
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:02 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:03 news_source_admin actor="0x3333333333333333333333333333333333333333333333333333333333333333" id="rr14-admin-source" method="POST" enabled=false
+2026/12/31 21:35:03 reefer_http method=POST status=200 duration_ms=123
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:03 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:04 news_source_admin actor="0x3333333333333333333333333333333333333333333333333333333333333333" id="rr14-admin-source" method="PUT" enabled=false
+2026/12/31 21:35:04 reefer_http method=PUT status=200 duration_ms=2
+2026/12/31 21:35:04 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:04 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:04 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:04 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:04 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:04 reefer_http method=GET status=404 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=1
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=2
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=70
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:05 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:06 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:06 reefer_http method=POST status=200 duration_ms=365
+2026/12/31 21:35:06 reefer_http method=GET status=200 duration_ms=0
+2026/12/31 21:35:06 reefer_http method=POST status=200 duration_ms=0
+2026/12/31 21:35:07 reefer_http method=GET status=404 duration_ms=1
+2026/12/31 21:35:07 reefer_http method=GET status=404 duration_ms=0
+    browser_ux_integration_test.go:109: PASS accessibility desktop latest (24 rules)
+        PASS accessibility mobile news (25 rules)
+        PASS accessibility mobile editorial (24 rules)
+        PASS accessibility article (25 rules)
+        PASS accessibility moderation (24 rules)
+        PASS accessibility mobile news administration (24 rules)
+        PASS RR14 firefox integrated browser journeys: news, pagination, navigation, Search, Wallet reconnect, editor, moderation, administration, outage/degraded recovery, desktop/mobile, keyboard/accessibility
+        
+--- PASS: TestRRR14BrowserUX (13.47s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/reefer-review	13.477s

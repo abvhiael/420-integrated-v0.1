@@ -1,0 +1,163 @@
+name: FF-11 focused production release qualification
+on:
+  push:
+    branches: ['qualification/ff11-only']
+    paths: ['qualification/ff11/request.json']
+permissions:
+  contents: read
+env:
+  FF11_SOURCE: 513101a6d7376a625240a89f3540aa31bdd3210b
+jobs:
+  backend-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FF11_SOURCE }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Forty-Fives production startup authorization and existing restricted gate regression
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FF11_SOURCE"
+          d="$RUNNER_TEMP/ff11-backend"; mkdir -p "$d"
+          go test -count=1 -v ./cmd/bong-goggles-social -run '^Test(FF08Activation|FF11ProductionActivation)$' | tee "$d/backend.log"
+          grep -F -- '--- PASS: TestFF11ProductionActivation' "$d/backend.log"
+          grep -F -- '--- PASS: TestFF08Activation' "$d/backend.log"
+      - name: Seal backend gate evidence
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/ff11-backend"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/SOURCE"
+          git ls-tree HEAD cmd/bong-goggles-social services/bong-goggles-account-social packages/forty-fives > "$d/source-tree.txt"
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff11-backend-gate
+          path: ${{ runner.temp }}/ff11-backend/
+          retention-days: 7
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FF_A_EVIDENCE: ${{ runner.temp }}/ff11-publication
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FF11_SOURCE }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify release gate and JavaScript syntax
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FF11_SOURCE"
+          mkdir -p "$FF_A_EVIDENCE"
+          node --test test/ff11-release.test.js | tee "$FF_A_EVIDENCE/gate.log"
+          for f in core/{classics,classics-ui,games-ui,forty-fives-release}.js scripts/{build,forty-fives-local-publish,qualify-ff11-online-release,qualify-web}.mjs; do node --check "$f"; done
+      - name: Read actual Cloudflare production configuration without mutation
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/pt16-live
+          node scripts/pt16-pages.mjs prepare
+          cp ../../qualification/pt16-live/{pages-before.json,previous-runtime.json} "$FF_A_EVIDENCE/"
+      - name: Build exact production-local candidate and separately verify dormant online package
+        working-directory: bong-goggles/web
+        env:
+          BG_FORTY_FIVES_ACTIVATION: production-local
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build | tee "$FF_A_EVIDENCE/build.log"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          assert.deepEqual(await read('dist/runtime-config.json'),await read(process.env.FF_A_EVIDENCE+'/previous-runtime.json'),'Existing production runtime flags must remain identical');
+          JS
+          node scripts/qualify-ff-release-a.mjs | tee "$FF_A_EVIDENCE/publication.log"
+          node scripts/qualify-ff11-online-release.mjs | tee "$FF_A_EVIDENCE/online-package.log"
+          grep -F FF11_ONLINE_RELEASE_PACKAGE_PASS "$FF_A_EVIDENCE/online-package.log"
+      - name: Affected production-shaped catalogue and wallet-free local gameplay
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          export FF_A_PLAYWRIGHT="$RUNNER_TEMP/ff11-playwright"
+          npm install --prefix "$FF_A_PLAYWRIGHT" --no-save --no-audit --no-fund playwright@1.56.1
+          "$FF_A_PLAYWRIGHT/node_modules/.bin/playwright" install --with-deps chromium
+          cp ../../qualification/ff-release-a/live/corrected-browser-harness.mjs scripts/ff11-release-browser.mjs
+          node scripts/ff11-release-browser.mjs | tee "$FF_A_EVIDENCE/browser.log"
+      - name: Seal exact production package
+        run: |
+          set -euo pipefail
+          (cd bong-goggles/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$FF_A_EVIDENCE/package.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ff11-production-local-package
+          path: bong-goggles/web/dist/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+      - name: Seal publication evidence
+        if: always()
+        run: |
+          d="$FF_A_EVIDENCE"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/SOURCE"
+          git ls-tree HEAD bong-goggles/web packages/forty-fives > "$d/source-tree.txt"
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ff11-publication-evidence
+          path: ${{ runner.temp }}/ff11-publication/
+          retention-days: 7
+  archive:
+    needs: [backend-gate, publication]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FF11_SOURCE }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ff11-backend-gate
+          path: qualification/ff11/candidate/backend
+      - uses: actions/download-artifact@v4
+        with:
+          name: ff11-publication-evidence
+          path: qualification/ff11/candidate/publication
+      - name: Verify retained FF-10 results and preserve actual candidate outcomes
+        run: |
+          set -euo pipefail
+          for x in evidence corrective postgres; do (cd "qualification/ff10/$x"; sha256sum -c ARCHIVE.sha256); done
+          d=qualification/ff11/candidate
+          for x in backend publication; do test "$(cat "$d/$x/SOURCE")" = "$FF11_SOURCE"; (cd "$d/$x"; sha256sum -c SHA256SUMS); done
+          printf '{"source":"%s","run":"%s","backendGate":"%s","publication":"%s","databaseReadiness":"blocked_http_402_quota_exceeded","publicMultiplayerActivated":false,"productionDeployed":false}\n' "$FF11_SOURCE" "$GITHUB_RUN_ID" "${{ needs.backend-gate.result }}" "${{ needs.publication.result }}" > "$d/STATUS.json"
+          (cd "$d"; find . -type f ! -name ARCHIVE.sha256 -print0 | sort -z | xargs -0 sha256sum > ARCHIVE.sha256; sha256sum -c ARCHIVE.sha256)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$d"
+          git commit -m 'FF-11: retain focused production release evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/ff-11-production-release
+          git fetch --depth=1 origin refs/heads/implementation/ff-11-production-release
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          git archive FETCH_HEAD "$d" | tar -x -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/$d"; sha256sum -c ARCHIVE.sha256)

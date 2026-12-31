@@ -322,7 +322,7 @@ func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,
  case path=="/v1/me"&&r.Method=="GET":
   m,e:=h.Store.MyProfile(ctx,viewer)
   if e!=nil{deny(w,503);return}
-  writeJSON(w,200,map[string]any{"profile":m,"walletRequired":false});return
+  writeJSON(w,200,map[string]any{"profile":m,"walletRequired":false,"fortyFivesOnline":h.FortyFives!=nil});return
  case path=="/v1/me"&&r.Method=="PUT":
   var x struct{DisplayName string `json:"displayName"`;Bio string `json:"bio"`}
   if strictJSON(r,&x)!=nil{deny(w,400);return}

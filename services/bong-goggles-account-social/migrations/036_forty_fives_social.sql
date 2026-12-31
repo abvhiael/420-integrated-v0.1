@@ -12,3 +12,12 @@ CREATE TABLE IF NOT EXISTS bg_account_social.ff_player_results(
  FOREIGN KEY(match_id,seat) REFERENCES bg_account_social.ff_seats(match_id,seat)
 );
 CREATE INDEX IF NOT EXISTS ff_player_results_subject ON bg_account_social.ff_player_results(subject,match_id);
+CREATE TABLE IF NOT EXISTS bg_account_social.ff_rematch_votes(
+ match_id uuid NOT NULL REFERENCES bg_account_social.ff_results(match_id),
+ subject uuid NOT NULL REFERENCES bg_account_social.members(subject),
+ vote boolean NOT NULL, PRIMARY KEY(match_id,subject)
+);
+CREATE TABLE IF NOT EXISTS bg_account_social.ff_rematches(
+ match_id uuid PRIMARY KEY REFERENCES bg_account_social.ff_results(match_id),
+ room_id uuid NOT NULL UNIQUE REFERENCES bg_account_social.classic_rooms(id)
+);

@@ -1,0 +1,67 @@
+{
+  "chain_id": 420,
+  "network": "local",
+  "publication_db": "/tmp/TestRRR16ExecutableLifecycle3146940891/001/publications.json",
+  "storage_key_env": "RR_R02_STORAGE_KEY",
+  "outbox_db": "/tmp/TestRRR16ExecutableLifecycle3146940891/001/outbox.json",
+  "article_url": "https://reefer.example",
+  "mail_source_token_env": "RR09_MAIL_SOURCE_TOKEN",
+  "mail_sender": "publisher.420",
+  "identity": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_IDENTITY",
+    "paths": {
+      "begin": "/identity/begin",
+      "complete": "/identity/complete",
+      "health": "/identity/health",
+      "logout": "/identity/logout",
+      "verify": "/identity/verify"
+    }
+  },
+  "rights": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_RIGHTS",
+    "paths": {
+      "assert": "/rights/assert",
+      "health": "/rights/health",
+      "revalidate": "/rights/revalidate"
+    }
+  },
+  "storage": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_STORAGE",
+    "paths": {
+      "get": "/storage/get",
+      "health": "/storage/health",
+      "put": "/storage/put"
+    }
+  },
+  "search_source_token_env": "RR07_TEST_SOURCE_TOKEN",
+  "search": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_SEARCH",
+    "paths": {
+      "delete": "/search/delete",
+      "health": "/search/health",
+      "list": "/search/list",
+      "upsert": "/search/upsert"
+    }
+  },
+  "notification_source_token_env": "RR08_SOURCE_TOKEN",
+  "notifications": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_NOTIFICATIONS",
+    "paths": {
+      "health": "/notifications/health",
+      "publish": "/notifications/publish"
+    }
+  },
+  "mail": {
+    "url": "https://127.0.0.1:41007",
+    "token_env": "RR_R02_TEST_MAIL",
+    "paths": {
+      "health": "/v1/internal/reefer-review/mail/health",
+      "publish": "/v1/internal/reefer-review/mail/publish"
+    }
+  }
+}

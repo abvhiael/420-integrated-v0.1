@@ -1,0 +1,12 @@
+test_reject_local_scope_duplicate_and_free_text (test_reefer_rr16_evidence.LiveEvidenceTest.test_reject_local_scope_duplicate_and_free_text) ... ok
+test_reject_unofficial_manifest (test_reefer_rr16_evidence.LiveEvidenceTest.test_reject_unofficial_manifest) ... ok
+test_reject_wrong_version_and_tampered_receipt (test_reefer_rr16_evidence.LiveEvidenceTest.test_reject_wrong_version_and_tampered_receipt) ... ok
+test_reviewed_shape_only (test_reefer_rr16_evidence.LiveEvidenceTest.test_reviewed_shape_only) ... ok
+test_local_never_claims_live_and_tamper_changes_provenance (test_reefer_rr16_evidence.LocalEvidenceTest.test_local_never_claims_live_and_tamper_changes_provenance) ... ok
+test_reject_binary_sha_mismatch (test_reefer_rr16_evidence.LocalEvidenceTest.test_reject_binary_sha_mismatch) ... ok
+test_reject_skipped_and_missing (test_reefer_rr16_evidence.LocalEvidenceTest.test_reject_skipped_and_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK

@@ -1,0 +1,14 @@
+{
+  "milestone": "RR-R16",
+  "functional_source_sha": "8c8cc1887e4451160f316cbe6ef46b4562eb0370",
+  "functional_tree": "788abc0fa36cdbb2b427e0f0c27c1efa9d6d6547",
+  "final_source_sha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
+  "final_tree": "2de8fa4dc19b31eb458d9644946c3ec980d476e2",
+  "original_run_id": 53056262985,
+  "corrective_run_id": 53056436564,
+  "archive_run_id": 53056560627,
+  "functional_journeys": 2,
+  "validator_tests": 7,
+  "readiness": "BLOCKED_OFFICIAL_TESTNET_MANIFEST",
+  "liveQualificationComplete": false
+}

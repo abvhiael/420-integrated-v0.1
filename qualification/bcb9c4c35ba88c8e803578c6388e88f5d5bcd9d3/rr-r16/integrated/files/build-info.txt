@@ -1,0 +1,15 @@
+/tmp/tmp.PU8PfMRKtt/reefer-review: go1.23.12
+	path	github.com/420integrated/420-integrated/cmd/reefer-review
+	mod	github.com/420integrated/420-integrated	(devel)	
+	dep	github.com/lib/pq	v1.12.0	h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=8c8cc1887e4451160f316cbe6ef46b4562eb0370
+	build	vcs.time=2026-12-31T23:35:33Z
+	build	vcs.modified=false

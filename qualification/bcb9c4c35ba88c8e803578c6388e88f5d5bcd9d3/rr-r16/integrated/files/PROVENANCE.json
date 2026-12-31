@@ -1,0 +1,22 @@
+{
+  "files": {
+    "binary.sha256": "086cbaaf1026671cafbc220c5f43c90ebaa94505313c4c8d4ffa091709a95ef2",
+    "build-info.txt": "9dd9abeb891a93882fbd07cd21b62dc360a0ecffaed6f2363c63ef2396c2cc1b",
+    "config-digests.txt": "466b8a39ae41e4f025603d1712404ee5e7d0d6f2e10961f35c82041e2b60042d",
+    "fixture-runtime.json": "b94666e069e27c449e856b6c3e66175e1a2ef9d47ca851e88752c17204cdd81d",
+    "fixture-sources.json": "7bd2570e15d2a921d72a528878fbf3a26a93bafa131bced64cd00d71a794cac0",
+    "go-version.txt": "9f161eff18f3e12a2e622b6f0fd90d1f36e4b9b89d8516cfc67ce4442c478c6a",
+    "journeys.jsonl": "7a3093fc6f414f784c2be49b5243241ba6c877c1f80aa430e8da3ea08f8c9ee9",
+    "source-components.txt": "fb35c793c5d303f17605e42c89f224d6a3cdb294044514323e08f1ef90ef026a",
+    "source.txt": "641c49294d97b0863f0283520c42977ddebddee50aa9cc4c66a103d6fce5a164"
+  },
+  "journeys": [
+    "TestRRR10IntegratedDependencyOutage",
+    "TestRRR16ExecutableLifecycle"
+  ],
+  "liveQualificationComplete": false,
+  "repositorySha": "8c8cc1887e4451160f316cbe6ef46b4562eb0370",
+  "schema": "reefer-rr16-local-evidence-v1",
+  "scope": "local-integrated-fixtures",
+  "treeSha": "788abc0fa36cdbb2b427e0f0c27c1efa9d6d6547"
+}

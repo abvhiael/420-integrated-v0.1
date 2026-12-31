@@ -210,3 +210,22 @@ footer{
 .news-section-nav button {border:1px solid currentColor;border-radius:999px;padding:.55rem .8rem;cursor:pointer}
 .news-section-nav button[aria-pressed="true"] {outline:2px solid currentColor;outline-offset:2px}
 .news-section-nav button:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+
+/* RR-R14 responsive and accessible controls */
+[hidden]{display:none!important}
+.brand{min-width:0;max-width:100%}
+.brand span,.session-bar>*,.workspace-panel,.story-card,.editorial-layout>*{min-width:0}
+.story-card,.workspace-panel,.session-bar,.article-reader,.status,.news-admin-source{overflow-wrap:anywhere}
+.session-bar{grid-template-columns:minmax(0,1fr) minmax(0,15rem) minmax(0,9rem) auto auto}
+.editorial-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.health-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;color:var(--muted)}
+.health-row p{flex:1;min-width:12rem;margin:.5rem 0}
+button,a.read-original,.topic-chip{min-height:44px}
+input[type=checkbox]{width:auto;min-width:1.25rem;min-height:1.25rem;margin:.5rem;vertical-align:middle}
+.news-admin-source{border:1px solid var(--line);border-radius:12px;padding:1rem}
+#news-admin-form label{display:block}
+.case-submission button{margin:.3rem .3rem .3rem 0}
+.story-card .actions{flex-wrap:wrap}
+@media(max-width:1000px){.session-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.session-bar>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.filter-bar{position:static}.editorial-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.session-bar{grid-template-columns:minmax(0,1fr)}.brand small{font-size:.8rem}.primary-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}

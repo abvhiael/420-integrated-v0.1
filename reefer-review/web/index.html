@@ -47,7 +47,7 @@
     <aside class="session-bar" aria-labelledby="session-title">
       <div>
         <strong id="session-title">420 Wallet / 420Identity session</strong>
-        <p id="session-state">Not connected. Session credentials stay in memory and are never written to localStorage or sessionStorage.</p>
+        <p id="session-state" role="status">Not connected. Session credentials stay in memory and are never written to localStorage or sessionStorage.</p>
       </div>
       <label for="session-profile">
         <span>Identity420 profile ID</span>
@@ -65,7 +65,7 @@
       <button id="session-disconnect" type="button" class="secondary" disabled>Sign out</button>
     </aside>
 
-    <aside class="filter-bar" aria-label="News filters">
+    <aside id="filter-bar" class="filter-bar" aria-label="News filters">
       <label>
         <span>Source</span>
         <select id="source-filter">
@@ -81,6 +81,7 @@
       <button id="clear-filters" type="button" class="secondary">Clear filters</button>
     </aside>
 
+    <div class="health-row"><p id="service-health" role="status">Checking service availability…</p><button id="health-refresh" type="button" class="secondary">Check service status</button></div>
     <p id="app-status" class="status" role="status" aria-live="polite"></p>
 
     <section id="view-latest" class="view" data-view="latest" aria-labelledby="latest-title">
@@ -212,12 +213,11 @@
     <section id="view-news-admin" class="view" data-view="news-admin" aria-labelledby="news-admin-title" hidden>
       <div class="section-heading"><div><p class="eyebrow">Editorial operations</p><h2 id="news-admin-title">News sources admin</h2></div><button id="news-admin-refresh" type="button" class="secondary">Refresh</button></div>
       <p class="section-note">A verified moderator session is required. New feeds start disabled; validate publisher feed URL and permissions before activation. Publisher headlines always link to their original articles.</p>
-      <label>Standalone RSS administrator key (kept in browser memory only) <input id="news-admin-key" type="password" autocomplete="off" minlength="32" placeholder="Configured deployment admin key"></label>
       <p id="news-admin-status" role="status" aria-live="polite"></p>
       <div id="news-admin-list" class="card-grid" aria-live="polite"></div>
       <form id="news-admin-form" class="workspace-panel">
         <h3>Add or edit an RSS source</h3>
-        <label>Source ID <input id="news-admin-id" required maxlength="64" pattern="[a-z0-9][a-z0-9-]*" placeholder="publisher-id"></label>
+        <label>Source ID <input id="news-admin-id" required maxlength="64" pattern="[a-z0-9][a-z0-9\-]*" placeholder="publisher-id"></label>
         <label>Publisher name <input id="news-admin-name" required maxlength="120"></label>
         <label>RSS / Atom feed URL <input id="news-admin-feed" required type="url" placeholder="https://publisher.example/feed/"></label>
         <label>Publisher homepage <input id="news-admin-home" required type="url" placeholder="https://publisher.example/"></label>

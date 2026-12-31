@@ -1,5 +1,6 @@
 {
-  "scope": "archive only; successful browser and canonical steps, exact artifact 18292723771; no more tests or deployment",
-  "merge": "70d38feea3e21128069843a83824b60566acc9bf",
-  "browserRun": 52875903824
+  "scope": "transfer sealed exact artifact only onto current main; no test or deployment",
+  "artifact": 18292572412,
+  "sha256": "5c95691741ca88be8c800f9208b765cdf9cb58e9b3bd0ffc5783de4970b41572",
+  "previousArchiveRun": 52876284044
 }

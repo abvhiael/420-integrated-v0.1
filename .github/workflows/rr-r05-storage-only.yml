@@ -1,0 +1,106 @@
+name: RR-R05 isolated canonical Storage exact-source qualification
+on:
+  push:
+    branches: ['qualification/rr-r05-storage-only']
+    paths: ['.github/workflows/rr-r05-storage-only.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SHA: b3ab6818833a19fd82f92672762a0731b09f69f5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            reefer-review
+            cmd/reefer-review
+            cmd/reefer-news-sync
+            sdk/storage420
+            execution/storage
+            mail
+            search
+            config
+            scripts
+            docs/reefer-review
+            docs/audit
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and import closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r05"
+          mkdir -p "$e"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD > "$e/source.txt"
+          git rev-parse HEAD^{tree} >> "$e/source.txt"
+          go version > "$e/go-version.txt"
+          python3 - <<'PY'
+          import pathlib,re,subprocess
+          pattern=re.compile(r'"github\.com/420integrated/420-integrated/([^"\s]+)"')
+          seen=set()
+          while True:
+              dirs=set()
+              for f in pathlib.Path('.').rglob('*.go'):
+                  if '.git' in f.parts or f in seen: continue
+                  seen.add(f)
+                  for p in pattern.findall(f.read_text(errors='replace')):
+                      d=pathlib.Path(p)
+                      if not d.is_dir() or not any(d.glob('*.go')):
+                          dirs.add(p)
+              if not dirs: break
+              valid=[p for p in sorted(dirs) if subprocess.run(['git','cat-file','-e','HEAD:'+p],capture_output=True).returncode==0]
+              if not valid: break
+              subprocess.run(['git','sparse-checkout','add',*valid],check=True)
+              if not any(any(pathlib.Path(p).glob('*.go')) for p in valid): break
+          PY
+          git sparse-checkout list >> "$e/source.txt"
+          git diff --exit-code
+      - name: Affected package and actual provider integration race suite
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r05"
+          go test -race -tags ss07_canonical_fixture -count=1 -v ./reefer-review/... ./cmd/reefer-review/... ./cmd/reefer-news-sync/... 2>&1 | tee "$e/app-race.log"
+      - name: Retained SDK contract and executable qualification
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r05"
+          go test ./sdk/storage420 2>&1 | tee "$e/sdk.log"
+          go vet -tags ss07_canonical_fixture ./reefer-review/... ./cmd/reefer-review/... ./cmd/reefer-news-sync/... 2>&1 | tee "$e/vet.log"
+          go build ./cmd/reefer-review ./cmd/reefer-news-sync 2>&1 | tee "$e/build.log"
+          printf 'PASS\n' >> "$e/build.log"
+      - name: Retained affected static checks and Go format
+        if: always()
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/rr-r05"
+          mkdir -p "$e"
+          gofmt -d reefer-review cmd/reefer-review cmd/reefer-news-sync > "$e/gofmt.diff"
+          cat "$e/gofmt.diff"
+          node --check reefer-review/web/app.js
+          for n in 1 2 3 4 5 6; do python3 "scripts/verify-reefer-review-rr$n.py"; done 2>&1 | tee "$e/verifiers.log"
+          python3 scripts/verify-reefer-review-audit.py 2>&1 | tee -a "$e/verifiers.log"
+          test ! -s "$e/gofmt.diff"
+      - name: Retain exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/rr-r05"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs -r sha256sum > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr-r05-exact-source
+          path: ${{ runner.temp }}/rr-r05
+          if-no-files-found: error

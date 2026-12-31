@@ -49,7 +49,7 @@ export class AccountSocialController {
    const normalized=normalizeAccountSocialFeed(page.data);
    if(!normalized)throw Error('Unverified off-chain feed');
    this.wakeAttempts=0;
-   return this.emit({status:'ready',profile:me.data.profile,...normalized,notice:'',comments:{}});
+   return this.emit({status:'ready',profile:me.data.profile,fortyFivesOnline:me.data.fortyFivesOnline===true,...normalized,notice:'',comments:{}});
   }catch(e){
    if(gen===this.generation){
     // Fetch throws TypeError on offline/network failure; keep data private

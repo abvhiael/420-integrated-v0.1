@@ -32,3 +32,24 @@ export function ffCommand(match,type,card,requestId){
  if(move&&!match.state.legalActions.some(a=>a.type===type&&(a.card??'')===(card??''))||!move&&!['heartbeat','disconnect','reconnect','abandon'].includes(type)||!['play','rob'].includes(type)&&card)throw Error('Action unavailable');
  return {version:1,requestId,expectedRevision:match.revision,type,...(card?{card}:{})};
 }
+
+export const FF_ACHIEVEMENTS=Object.freeze([
+ ['First Forty-Five','Win your first completed game.',6],
+ ['The Big Five','Win all five tricks in a single hand.',8],
+ ['Heart of the Maritimes','Win the highest-trump bonus with the Ace of Hearts.',4],
+ ['Highway Robbery','Rob the turned trump and subsequently win a trick with it.',2],
+ ['Holding Your Own','Legally renege and later win with the protected trump.',3],
+ ['Kitchen Party','Complete a six-player partnership game.',0],
+ ['Across the Table','Win ten partnership games.',5],
+ ['Maritime Master','Win 100 completed games.',8],
+ ['Come From Behind','Win after trailing by at least 30 points.',7],
+ ['Old Salt','Complete 500 games.',9]
+].map(([name,description,frame])=>Object.freeze({name,description,frame})));
+export function ffAcceptHistory(x){
+ const s=x?.stats,keys=['completed','wins','losses','ties','abandoned','partnershipWins','tricks'];
+ if(!s||!keys.every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)||s.completed!==s.wins+s.losses+s.ties||s.partnershipWins>s.wins||!Array.isArray(s.achievements)||new Set(s.achievements).size!==s.achievements.length||!s.achievements.every(a=>FF_ACHIEVEMENTS.some(x=>x.name===a)))return false;
+ return Array.isArray(x.history)&&x.history.length<=50&&x.history.every(r=>FF_ID.test(r.id)&&FF_SEATS.includes(r.players)&&['win','loss','tie','abandoned','substituted'].includes(r.outcome)&&typeof r.partnership==='boolean'&&Number.isFinite(Date.parse(r.completedAt))&&Number.isSafeInteger(r.hands)&&r.hands>=0&&Number.isSafeInteger(r.tricks)&&r.tricks>=0&&Array.isArray(r.scores)&&r.scores.length===(r.partnership?2:r.players)&&r.scores.every(Number.isSafeInteger));
+}
+export function ffAcceptRematch(r,n){
+ return !!r&&integer(r.eligible,1,n)&&integer(r.yes,0,r.eligible)&&typeof r.voted==='boolean'&&typeof r.vote==='boolean'&&(!r.roomId||FF_ID.test(r.roomId)&&r.yes===r.eligible);
+}

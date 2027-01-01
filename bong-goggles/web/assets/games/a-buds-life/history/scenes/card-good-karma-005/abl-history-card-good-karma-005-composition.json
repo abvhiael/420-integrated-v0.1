@@ -1,0 +1,65 @@
+{
+  "cardId": "good-karma-005",
+  "template": "CMP-02",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "background": {
+    "path": "history/scenes/card-good-karma-005/abl-history-card-good-karma-005-background.png",
+    "sha256": "4a9cfc999250feeeb5dc41b9a9d54a56f5c86e9525d03cd32ad4acc323294b56"
+  },
+  "pose": "celebrating",
+  "playerSlot": {
+    "anchor": [
+      0.35,
+      0.88
+    ],
+    "height": 0.62,
+    "z": 40
+  },
+  "counterpartSlot": {
+    "anchor": [
+      0.66,
+      0.87
+    ],
+    "height": 0.58,
+    "z": 41
+  },
+  "counterpart": {
+    "path": "supporting-characters/biscuits-the-bobcat-pose-01.png",
+    "sha256": "74abd59cd034e72a172949fa37b137a3c8c6bb029de5e7c2754b6b6c88c5fae6",
+    "ground": [
+      256,
+      500
+    ],
+    "bounds": [
+      111,
+      12,
+      400,
+      498
+    ],
+    "scalePerHeight": 0.00205761316872428
+  },
+  "registry": "cards/good-karma/celebrating.json",
+  "face": {
+    "path": "cards/good-karma/faces/abl-card-good-karma-005-face.png",
+    "sha256": "9fbe3977160d7ac6da11c819e4d7e977a25ce1249e19368d4eb352034da8bfc7"
+  },
+  "window": [
+    132,
+    459,
+    886,
+    888
+  ],
+  "copy": {
+    "eventId": "event-good-karma-005",
+    "fields": [
+      "title",
+      "narrative",
+      "effectText"
+    ],
+    "frame": "cards/frames/abl-card-good-karma-frame.png",
+    "source": "docs/games/a-buds-life/event-registry.json"
+  }
+}

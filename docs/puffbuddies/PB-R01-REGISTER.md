@@ -36,7 +36,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 
 | Gate | Required acceptance evidence | State |
 | --- | --- | --- |
-| PB-R01 | All seven PB-R01 deliverables present and validated; no new runtime qualification asserted. | Records prepared; integration verification pending |
+| PB-R01 | All seven PB-R01 deliverables present and validated; no new runtime qualification asserted. | Documentation qualification PASS; COMPLETE upon verified integration of PR #1964 |
 | PB-R02 | Current interface and authority compatibility recorded; no invented PuffBuddies contract/address/service ID. | OPEN |
 | PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | OPEN |
 | PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | OPEN |

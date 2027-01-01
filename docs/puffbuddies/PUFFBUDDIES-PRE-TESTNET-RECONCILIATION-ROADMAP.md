@@ -1,6 +1,6 @@
 # PuffBuddies pre-testnet reconciliation roadmap
 
-Status: PB-R01 baseline records prepared; integration/closure requires verification. PB-R02–PB-R20 OPEN. Historical PB-0–PB-16 completion remains scoped to its original evidence. PB-17–PB-20 remain the live-release sequence. This roadmap owns pre-testnet implementation deficiencies; do not move achievable work into PB-17.
+Status: PB-R01 baseline documentation qualification PASS; COMPLETE upon verified integration of [PR #1964](https://github.com/abvhiael/420-integrated-v0.1/pull/1964). Next milestone PB-R02. PB-R02–PB-R20 OPEN. Historical PB-0–PB-16 completion remains scoped to its original evidence. PB-17–PB-20 remain the live-release sequence. This roadmap owns pre-testnet implementation deficiencies; do not move achievable work into PB-17.
 
 Baseline: `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. See [baseline inventory](PB-R01-BASELINE.md) and [deficiency and acceptance register](PB-R01-REGISTER.md).
 

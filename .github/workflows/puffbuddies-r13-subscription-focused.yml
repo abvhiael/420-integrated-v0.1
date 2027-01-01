@@ -1,0 +1,48 @@
+name: PuffBuddies PB-R13 subscription focused
+on:
+  push:
+    branches: [puffbuddies-pb-r13-subscriptions-20270101]
+    paths: ['.github/workflows/puffbuddies-r13-subscription-focused.yml']
+permissions:
+  contents: read
+jobs:
+  subscriptions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r puffbuddies/requirements.txt
+      - name: Monthly lifecycle and exact Oracle pricing
+        run: python -m unittest -v puffbuddies.tests.test_pb_r13_subscriptions
+      - name: Actual TLS process checkout, recovery, refunds and consent
+        run: |
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
+          python -m unittest -v puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_tls_checkout_recovery puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_catalogue_and_unconfigured_checkout
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Affected subscription web presentation
+        working-directory: puffbuddies/web
+        run: |
+          node --check app.js
+          node --check api-client.js
+          node --test --test-name-pattern='subscription pricing is displayed|core web MVP and baseline safety controls' test/web.test.js
+  wallet-binding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Actual Wallet owner payment binding
+        run: go test ./puffbuddies/ownerhttp -run '^TestPBSubscriptionPaymentAccount$' -count=1 -v

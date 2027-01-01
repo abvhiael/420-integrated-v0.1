@@ -104,7 +104,9 @@ test("subscription pricing is displayed without unconfigured checkout",()=>{
   assert.match(html,/Checkout is unavailable until current pricing and 420Pay are verified/);
   assert.match(source,/data\.checkoutAvailable===true/);
   assert.match(html,/id="subscription-offers"/);
-  assert.match(source,/BigInt\(offer\.nativeUnits\)/);
+  assert.match(source,/BigInt\(value\)/);
+  assert.match(source,/subscriptionNative\(offer\.nativeUnits\)/);
+  assert.match(source,/subscriptionNative\(pending\.nativeUnits\)/);
   assert.match(source,/offer\.usdCents/);
   assert.match(source,/Checkout is unavailable until current pricing and 420Pay are verified/);
 });

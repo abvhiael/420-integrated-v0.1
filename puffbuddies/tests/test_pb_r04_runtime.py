@@ -62,6 +62,7 @@ class LiveClockFixture(Fixture):
         self.feed="0x"+"77"*32
         self.merchant_id="0x"+"88"*32
         self.assets="0x"+"99"*32
+        self.oracle_stamp=int(time.time())-1
         self.price=1
         self.invoices={}
         self.payments={}
@@ -77,7 +78,7 @@ class LiveClockFixture(Fixture):
             if target==self.registry and selector=="da47d856" and args==ORACLE_SERVICE_KEY:
                 result=abi(self.oracle,CODE_HASH,0,7,950,1)
             elif target==self.oracle and selector==READ_NUMERIC and args==self.feed[2:]:
-                result=abi(self.price,int(time.time())-1,2,10000,0,3)
+                result=abi(self.price,self.oracle_stamp,2,10000,0,3)
             elif target==self.registry and selector=="5c23bdf5":
                 for k in self.pay_pins:
                     if args==COMPONENTS[k]:result=abi(self.pay_pins[k])
@@ -100,7 +101,8 @@ class LiveClockFixture(Fixture):
 
         out=super().rpc(req)
         if req["method"]=="eth_getBlockByNumber" and req["params"][0]=="finalized" and not self.stale:
-            out["result"]["timestamp"]=hex(int(time.time())-1)
+            self.oracle_stamp=int(time.time())-1
+            out["result"]["timestamp"]=hex(self.oracle_stamp)
         return out
 
 class OwnerRPCHandler(Handler):

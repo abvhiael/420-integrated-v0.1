@@ -1,6 +1,6 @@
 # PB-R13 — 420Pay and premium entitlement integration
 
-Status: implementation candidate; focused qualification pending. PB-R13 is not closed.
+Status: focused repository qualification PASS (22 tests and web syntax). Commercial checkout remains disabled; PB-R13 is not closed.
 
 ## Approved boundary and commercial disposition
 
@@ -14,7 +14,7 @@ The executable premium GET route returns the six-category inventory separately f
 - Reject entitlement use before issuance or at/after expiry. Expiry is locally decidable and terminal state does not reactivate after subsequent reads.
 - Preserve exact payment identity, invoice, merchant, asset, amount, payer binding, SETTLED-only grant and any-refund revocation requirements; no persisted payment or wallet linkage is added.
 - Test-only settlement evidence establishes the policy, not an operational commercial payment or actual owner checkout.
-- Focused workflow: [run 53202122968](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53202122968), candidate 5ef4972dfcf1499213f244ca215fab404a4c7ae0. Do not mark PASS before independent result verification.
+- Focused workflow: [run 53202122968](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53202122968), candidate 5ef4972dfcf1499213f244ca215fab404a4c7ae0. Completed successfully: 19 Python policy/authority tests, one actual local HTTPS test and two targeted web tests; web syntax PASS. [Receipt](qualification/PB-R13-QUALIFICATION-RECEIPT.json) and [archived job log](qualification/PB-R13-JOB-164751445473.log) independently read back.
 
 ## Remaining acceptance requirements
 

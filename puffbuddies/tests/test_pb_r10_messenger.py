@@ -71,7 +71,8 @@ class MessengerJourney(PostgreSQLBackendTests):
             import r15_evm as t
         finally:sys.argv=original
         t.config["chain_id"]=420
-        t.deploy("factory","SmartAccountFactory420",t.admin,t.contracts["capabilities"])
+        with patch.object(sys,"argv",["r15_evm",os.environ["PB_MESSENGER_TEST_BIN"]]):
+            t.deploy("factory","SmartAccountFactory420",t.admin,t.contracts["capabilities"])
         factory=t.contracts["factory"]
         t.contracts.pop("factory")
         wallets={}

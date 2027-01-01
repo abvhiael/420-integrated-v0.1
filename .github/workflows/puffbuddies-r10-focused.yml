@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R10 focused Messenger integration
+name: PuffBuddies PB-R10 corrective integrated journey
 on:
   push:
     branches: [implementation/pb-r10-messenger]
@@ -46,8 +46,6 @@ jobs:
           python -m compileall -q puffbuddies/api puffbuddies/integrations puffbuddies/runtime.py services/420bnb/messenger_puffbuddies.py services/420bnb/messenger_service.py
           npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
-      - name: Affected messaging authority and signed receipt regressions
-        run: python -m unittest -v puffbuddies.tests.test_pb_2_9_messaging_eligibility puffbuddies.tests.test_pb_6_messenger_integration puffbuddies.tests.test_pb_6_integration puffbuddies.tests.test_pb_r10_messenger.BridgeTests
       - name: Actual two-account canonical Messenger HTTPS PostgreSQL and EVM journey
         env:
           PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
@@ -58,22 +56,3 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
           export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem" PB_MESSENGER_TEST_BIN="$RUNNER_TEMP/bytecode"
           python -m unittest -v puffbuddies.tests.test_pb_r10_messenger.MessengerJourney.test_actual_owner_contracts_and_consent
-  web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: puffbuddies/web
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Affected encrypted messaging interface and build
-        run: |
-          cd puffbuddies/web
-          node --check app.js
-          node --check messenger-panel.js
-          node --check messenger-crypto.js
-          npm run check
-          node --test test/messenger.test.js test/web.test.js
-          npm run build

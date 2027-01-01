@@ -28,3 +28,14 @@ BAC-01 closed after exact-head qualification and independently verified PR #1967
 | BAC-02.03 | Runtime registry, five felt colours and publication | Passed (177 PNGs) |
 | BAC-02.04 | Chromium, Firefox and WebKit at three viewports | Passed (9/9) |
 | BAC-02.05 | Original artifact integrity and publication readback | Passed |
+
+## BAC-03 — Deterministic engine
+
+The dependency-free JavaScript engine and shared language-neutral vectors are in `packages/baccarat/`. The existing BAC-01 profile and ten original round fixtures are unchanged. Independent exact-source V8 execution passed 63,121 assertions across 10,000 round scenarios, 100 initial-total pairs, 80 Banker matrix cases and 190 parity cases. [Retained evidence](https://github.com/abvhiael/420-integrated-v0.1/blob/d73c823956cc16f18679c2740a5673f2a43678fc/qualification/4dcfb060277939a1ac65493b6e58d85eb1d1ca38/bac03-local/receipt.json). The Node module wrapper is not yet independently executed in a local Node environment. Runtime backend parity belongs to BAC-08; shoe lifecycle and chip accounting belong to BAC-04 and BAC-05. Integration closure requires verification of the implementation and applicable gates.
+
+| Criterion | Evidence | Status |
+| --- | --- | --- |
+| BAC-03.01–04 | 416 physical identities, ranks, suits, modulo scoring, alternating initial deal | Passed |
+| BAC-03.05–08 | Naturals, all drawing decisions, every outcome and card count | Passed |
+| BAC-03.09–11 | Strict phases, command/card validation, immutable replay and recovery validation | Passed |
+| BAC-03.12 | 190 versioned shared language-neutral parity vectors and original fixtures | Passed |

@@ -1,0 +1,1298 @@
+[
+  {
+    "characterId": "benny-beaver",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-flowering-celebrating.png",
+    "sha256": "7b514af85abe5aed18ab40846067b55107660944eb4a81a2bf7286b6bbf0f0bf",
+    "ground": [
+      250,
+      462
+    ],
+    "bounds": [
+      16,
+      16,
+      406,
+      472
+    ],
+    "scalePerHeight": 0.0019238014729286682
+  },
+  {
+    "characterId": "benny-beaver",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-germination-celebrating.png",
+    "sha256": "d2fd84030ff6d0e531289b92e35cb1ade53e89c980bbd1d0d441a3d834a3cd8d",
+    "ground": [
+      236,
+      447
+    ],
+    "bounds": [
+      16,
+      16,
+      385,
+      457
+    ],
+    "scalePerHeight": 0.0019740349176203997
+  },
+  {
+    "characterId": "benny-beaver",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-harvest-celebrating.png",
+    "sha256": "cf8bc45bb74537416a7679019753b79cc3d04578278086a8bf981fe15c0df434",
+    "ground": [
+      266,
+      476
+    ],
+    "bounds": [
+      16,
+      16,
+      434,
+      486
+    ],
+    "scalePerHeight": 0.0018530523168665298
+  },
+  {
+    "characterId": "benny-beaver",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-ripening-celebrating.png",
+    "sha256": "88d5e2e9a340a0b8982eca399a4a3993f80b650cbfebd6a8753842a2591576e3",
+    "ground": [
+      253,
+      474
+    ],
+    "bounds": [
+      16,
+      16,
+      412,
+      484
+    ],
+    "scalePerHeight": 0.0018998666737492852
+  },
+  {
+    "characterId": "benny-beaver",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-taking-root-celebrating.png",
+    "sha256": "59653b8ff15525ee70ed65e92887eef4c6c34151ff99b95f33bd9c576e1f3d3b",
+    "ground": [
+      234,
+      464
+    ],
+    "bounds": [
+      16,
+      16,
+      380,
+      474
+    ],
+    "scalePerHeight": 0.002044852603711759
+  },
+  {
+    "characterId": "benny-beaver",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/benny-beaver/poses/abl-character-benny-beaver-vegetative-growth-celebrating.png",
+    "sha256": "4a584a911b933e762e8793c6856765d42fd5fbaf1ccf7ffa36bb230674607722",
+    "ground": [
+      216,
+      501
+    ],
+    "bounds": [
+      16,
+      16,
+      351,
+      512
+    ],
+    "scalePerHeight": 0.0023976032195582946
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-flowering-celebrating.png",
+    "sha256": "16ed739789dad279d7045c2cd1d68d6f55163e6c4cd50b56a76848f51adadf42",
+    "ground": [
+      235,
+      474
+    ],
+    "bounds": [
+      16,
+      16,
+      411,
+      484
+    ],
+    "scalePerHeight": 0.0018247153928376966
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-germination-celebrating.png",
+    "sha256": "3ebcde95fdf3de6b1d0dc7fab839147e4453ae708f1d0cc3c4c474a072de2d4f",
+    "ground": [
+      215,
+      456
+    ],
+    "bounds": [
+      16,
+      16,
+      376,
+      466
+    ],
+    "scalePerHeight": 0.0022993702168800706
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-harvest-celebrating.png",
+    "sha256": "a377b01d0d96c5d5cc4caf4ba477283f85819cf2a8c2ca70fe6f0a72822e754b",
+    "ground": [
+      248,
+      471
+    ],
+    "bounds": [
+      16,
+      16,
+      435,
+      481
+    ],
+    "scalePerHeight": 0.00208601323767532
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-ripening-celebrating.png",
+    "sha256": "297c24b731f91330005dd14c09c7d95e74897aedac4116b4d7815ac805db810d",
+    "ground": [
+      233,
+      467
+    ],
+    "bounds": [
+      16,
+      16,
+      408,
+      477
+    ],
+    "scalePerHeight": 0.0019223520172150128
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-taking-root-celebrating.png",
+    "sha256": "7c3a5be80dd483df02fad2698958f6a690f142f49aba765d6ed49ff39dfdf5bb",
+    "ground": [
+      212,
+      460
+    ],
+    "bounds": [
+      16,
+      16,
+      371,
+      470
+    ],
+    "scalePerHeight": 0.0022363377572306685
+  },
+  {
+    "characterId": "buddy-badger",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/buddy-badger/poses/abl-character-buddy-badger-vegetative-growth-celebrating.png",
+    "sha256": "76329b40f749b5972507a1e875f8d64b4bf4d47ce3d640cc18c5db5358665265",
+    "ground": [
+      217,
+      464
+    ],
+    "bounds": [
+      16,
+      16,
+      379,
+      474
+    ],
+    "scalePerHeight": 0.0022334325402691376
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-flowering-celebrating.png",
+    "sha256": "5a0e3affeba005d4c0dc47d8b0a05ad230673b6986d79dcd9123051cf8c08a45",
+    "ground": [
+      219.5,
+      545
+    ],
+    "bounds": [
+      36,
+      31,
+      395,
+      552
+    ],
+    "scalePerHeight": 0.0017851722
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-germination-celebrating.png",
+    "sha256": "8fce2140c0e29c4d28bd86b3d69b5c1e15e7884f69960bf0391b1541e6fa239d",
+    "ground": [
+      214,
+      546
+    ],
+    "bounds": [
+      59,
+      39,
+      372,
+      552
+    ],
+    "scalePerHeight": 0.0021025461
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-harvest-celebrating.png",
+    "sha256": "0da08e048c6768baa2196591db23281886d63d875db5078e453c1b9e73a40851",
+    "ground": [
+      217,
+      547
+    ],
+    "bounds": [
+      33,
+      34,
+      398,
+      552
+    ],
+    "scalePerHeight": 0.0018371812
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-ripening-celebrating.png",
+    "sha256": "0a2ca3b98e4cb2bd0b206849383daf573b49f3ec20fc540f5831697bc2809be4",
+    "ground": [
+      218,
+      547
+    ],
+    "bounds": [
+      41,
+      38,
+      390,
+      552
+    ],
+    "scalePerHeight": 0.0018645177
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-taking-root-celebrating.png",
+    "sha256": "abe047b10ed5f26e7dfe22a1ba74ed907a02db22b63272982a2b2feb17222d74",
+    "ground": [
+      224,
+      546
+    ],
+    "bounds": [
+      57,
+      36,
+      375,
+      552
+    ],
+    "scalePerHeight": 0.0018138188
+  },
+  {
+    "characterId": "catastrophe-jack",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/catastrophe-jack/poses/abl-character-catastrophe-jack-vegetative-growth-celebrating.png",
+    "sha256": "f63ecd1afc7532642a5f07bcf769f020cbd7c065ce9858668a9119dfecd89629",
+    "ground": [
+      219,
+      547
+    ],
+    "bounds": [
+      47,
+      40,
+      384,
+      552
+    ],
+    "scalePerHeight": 0.0017376795
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-flowering-celebrating.png",
+    "sha256": "6e8546f89e617adb177dabbd4acea10b86e468b78d4973503ea32864ca788549",
+    "ground": [
+      203,
+      505
+    ],
+    "bounds": [
+      12,
+      12,
+      330,
+      508
+    ],
+    "scalePerHeight": 0.0025408796
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-germination-celebrating.png",
+    "sha256": "9bdacb26fd79d0379a10013b92d2b8045328a00e6d034095b9eb23e01b1b6c0d",
+    "ground": [
+      201.5,
+      467
+    ],
+    "bounds": [
+      12,
+      12,
+      324,
+      474
+    ],
+    "scalePerHeight": 0.002239729
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-harvest-celebrating.png",
+    "sha256": "be0201f691e8c7c35f0a96be40c069a22af4a8d9af5d2223ac37e4adba4bfd0e",
+    "ground": [
+      216,
+      518
+    ],
+    "bounds": [
+      12,
+      12,
+      339,
+      520
+    ],
+    "scalePerHeight": 0.0027338553
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-ripening-celebrating.png",
+    "sha256": "c2779e55b45c9ee58665a63037ded3c68fc182137eaea528282781d0b643439c",
+    "ground": [
+      211,
+      519
+    ],
+    "bounds": [
+      12,
+      12,
+      334,
+      522
+    ],
+    "scalePerHeight": 0.0026201389
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-taking-root-celebrating.png",
+    "sha256": "a0ae305844c0ec935f33956b0e431e9f1f7ddef8760a831f3a1e3e8b9640444b",
+    "ground": [
+      188,
+      415
+    ],
+    "bounds": [
+      12,
+      12,
+      320,
+      420
+    ],
+    "scalePerHeight": 0.0031717288
+  },
+  {
+    "characterId": "fox-mulderp",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-celebrating.png",
+    "sha256": "4238f64ca980109554c65ce6c6846e8f2a369d27935cb85cd985fdb820dcf836",
+    "ground": [
+      202,
+      468
+    ],
+    "bounds": [
+      12,
+      12,
+      328,
+      472
+    ],
+    "scalePerHeight": 0.0024471681
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-flowering-celebrating.png",
+    "sha256": "2251e54ea014e1b98c1bea6c49218c669195a892c38d99ffbbdd8bda0f8349e5",
+    "ground": [
+      226,
+      544
+    ],
+    "bounds": [
+      2,
+      40,
+      430,
+      552
+    ],
+    "scalePerHeight": 0.0016858408
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-germination-celebrating.png",
+    "sha256": "12ec3f8c5553b5f02e654d55a17c0fbd1ab923a8ce838531ecee15415bb4879f",
+    "ground": [
+      223,
+      546
+    ],
+    "bounds": [
+      39,
+      61,
+      393,
+      552
+    ],
+    "scalePerHeight": 0.0023940488
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-harvest-celebrating.png",
+    "sha256": "cb4f1d314dac516482297f08914f2fc178c963fe46a6b1a6e9ab33eeff42c8ad",
+    "ground": [
+      228,
+      544
+    ],
+    "bounds": [
+      8,
+      58,
+      424,
+      552
+    ],
+    "scalePerHeight": 0.0017640825
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-ripening-celebrating.png",
+    "sha256": "60b81b1c0f88032bc8da99657577773244af5c5d572360c6086abc19fd093749",
+    "ground": [
+      240,
+      544
+    ],
+    "bounds": [
+      10,
+      48,
+      421,
+      552
+    ],
+    "scalePerHeight": 0.0015881985
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-celebrating.png",
+    "sha256": "07bdf9dda5afba56fa90ce10cd43c67b75c930591a10c8c9b6e7b5c7967d4889",
+    "ground": [
+      224,
+      544
+    ],
+    "bounds": [
+      12,
+      55,
+      420,
+      552
+    ],
+    "scalePerHeight": 0.0021324918
+  },
+  {
+    "characterId": "marigold-marten",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/marigold-marten/poses/abl-character-marigold-marten-vegetative-growth-celebrating.png",
+    "sha256": "2c51a5a00937342293a6322582c41f4b5e0aa23d36c684c331998225e4a84fda",
+    "ground": [
+      219,
+      546
+    ],
+    "bounds": [
+      36,
+      53,
+      396,
+      552
+    ],
+    "scalePerHeight": 0.0019676057
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-flowering-celebrating.png",
+    "sha256": "56a139d4d09175b30988031fd8d0f461b00a2f2dd6063e0cd6874e8caee2348c",
+    "ground": [
+      220,
+      444
+    ],
+    "bounds": [
+      8,
+      8,
+      342,
+      454
+    ],
+    "scalePerHeight": 0.001581293355346796
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-germination-celebrating.png",
+    "sha256": "9d1de39f2b3c766a1b668cbf79f729cc98b764fec0b5f0e7316e5678d60b3d9c",
+    "ground": [
+      438,
+      1497
+    ],
+    "bounds": [
+      14,
+      14,
+      836,
+      1538
+    ],
+    "scalePerHeight": 0.0005096401473126975
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-harvest-celebrating.png",
+    "sha256": "9d34e89b60532b2b8b80d9b671566cdad67444f768f95ac0707b72af783b8ea7",
+    "ground": [
+      246,
+      448
+    ],
+    "bounds": [
+      8,
+      8,
+      381,
+      458
+    ],
+    "scalePerHeight": 0.0015959030958909422
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-ripening-celebrating.png",
+    "sha256": "373886e900da37fa96a9e36b1a8461f2730c8fad52878fe7840aef282cff50e4",
+    "ground": [
+      222,
+      446
+    ],
+    "bounds": [
+      8,
+      8,
+      345,
+      456
+    ],
+    "scalePerHeight": 0.0014691513374399572
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-taking-root-celebrating.png",
+    "sha256": "8e68a5eb2a24000bb53e5039b2dc12770000fcde5cf56a015b53ac2269209ade",
+    "ground": [
+      222,
+      439
+    ],
+    "bounds": [
+      8,
+      8,
+      340,
+      449
+    ],
+    "scalePerHeight": 0.0016621049724294499
+  },
+  {
+    "characterId": "molasses-mortimer",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/molasses-mortimer/poses/abl-character-molasses-mortimer-vegetative-growth-celebrating.png",
+    "sha256": "83aa2098f1ec9839b79570e76379261e0760a8348b0e4648b25bcc660986262d",
+    "ground": [
+      222,
+      444
+    ],
+    "bounds": [
+      8,
+      8,
+      348,
+      454
+    ],
+    "scalePerHeight": 0.001566115186960465
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-flowering-celebrating.png",
+    "sha256": "b4620c4c44d66fb609b03dce8f33566c07ce86ffd3cb57db50cb424ffef316fb",
+    "ground": [
+      200,
+      460
+    ],
+    "bounds": [
+      16,
+      16,
+      362,
+      470
+    ],
+    "scalePerHeight": 0.0025078998621705295
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-germination-celebrating.png",
+    "sha256": "11b96d2c92594cb0846ff5f8f37719676b793b1468039fbaf5c4644536c0cad4",
+    "ground": [
+      193,
+      447
+    ],
+    "bounds": [
+      16,
+      16,
+      348,
+      457
+    ],
+    "scalePerHeight": 0.002544524370748726
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-harvest-celebrating.png",
+    "sha256": "60e62b313108c9f95aa516c56d1e7d0ff897d9e5ae906e334afa0de001faf885",
+    "ground": [
+      214,
+      460
+    ],
+    "bounds": [
+      16,
+      16,
+      386,
+      470
+    ],
+    "scalePerHeight": 0.0026049242220440765
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-ripening-celebrating.png",
+    "sha256": "60481b161350546d3f0b81c3390eec0a10be13ef41bdaa23c6b9e3b80cc5e679",
+    "ground": [
+      216,
+      458
+    ],
+    "bounds": [
+      16,
+      16,
+      392,
+      468
+    ],
+    "scalePerHeight": 0.0023501493438261105
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-taking-root-celebrating.png",
+    "sha256": "8bae2b8b7cc1e167fdb377a4d33da8dc00d3c32c6772641455cb2db8a2f01b5f",
+    "ground": [
+      206,
+      447
+    ],
+    "bounds": [
+      16,
+      16,
+      372,
+      457
+    ],
+    "scalePerHeight": 0.0027244695680982266
+  },
+  {
+    "characterId": "ophelia-opossum",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/ophelia-opossum/poses/abl-character-ophelia-opossum-vegetative-growth-celebrating.png",
+    "sha256": "7574bcb0d33e627514778c88a97407fdc94dcb48266ab1ee4e3dfb6ffa0bba33",
+    "ground": [
+      200,
+      462
+    ],
+    "bounds": [
+      16,
+      16,
+      360,
+      472
+    ],
+    "scalePerHeight": 0.002650048416579668
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-flowering-celebrating.png",
+    "sha256": "db2073a8295beb715f93a4201ba74ad95ca128b0e3960aa9566a2b3de51b5ebb",
+    "ground": [
+      186.8,
+      452
+    ],
+    "bounds": [
+      12,
+      12,
+      312,
+      454
+    ],
+    "scalePerHeight": 0.0024473487
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-germination-celebrating.png",
+    "sha256": "e7ea7ab983629792052e2fc10e4fe74910c77fd86a990cb97c9e31582640cc60",
+    "ground": [
+      179,
+      450
+    ],
+    "bounds": [
+      12,
+      12,
+      301,
+      451
+    ],
+    "scalePerHeight": 0.0025423784
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-harvest-celebrating.png",
+    "sha256": "a95a61f6829b623935b01dbdd5d8001f5f38b5d865dc5eaa782f734780e84b70",
+    "ground": [
+      196.3,
+      472
+    ],
+    "bounds": [
+      12,
+      12,
+      343,
+      472
+    ],
+    "scalePerHeight": 0.0023721112
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-ripening-celebrating.png",
+    "sha256": "43e24ab974f490138937a24e70b7dc636dc8425bd17b40e460b0a51526101d2b",
+    "ground": [
+      198.5,
+      451
+    ],
+    "bounds": [
+      12,
+      12,
+      335,
+      452
+    ],
+    "scalePerHeight": 0.0023962463
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-taking-root-celebrating.png",
+    "sha256": "a6e44255a0a092b8d57548cad52a16fb0675a7e2775bf999305d63ccd6df3c18",
+    "ground": [
+      179,
+      451
+    ],
+    "bounds": [
+      12,
+      12,
+      301,
+      454
+    ],
+    "scalePerHeight": 0.0022649392
+  },
+  {
+    "characterId": "possum-malone",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/possum-malone/poses/abl-character-possum-malone-vegetative-growth-celebrating.png",
+    "sha256": "dc8d2234b16c530cef4ed3e3516b42a27bda0a7898c4b341295f08f7c6445074",
+    "ground": [
+      181.5,
+      453
+    ],
+    "bounds": [
+      12,
+      12,
+      309,
+      456
+    ],
+    "scalePerHeight": 0.0024532136
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-flowering-celebrating.png",
+    "sha256": "69fbe4ef58fd44498c77e3b85fd296be8e112f9dc831990c7449b2a1a1488b6c",
+    "ground": [
+      231,
+      514
+    ],
+    "bounds": [
+      16,
+      16,
+      427,
+      516
+    ],
+    "scalePerHeight": 0.0011945169737949853
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-germination-celebrating.png",
+    "sha256": "272c08d965a7cba5390a5bbb163a01159875bdfdaa75f1bce9022423e8a7d4a7",
+    "ground": [
+      367,
+      1388
+    ],
+    "bounds": [
+      16,
+      16,
+      834,
+      1392
+    ],
+    "scalePerHeight": 0.0005859583513781136
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-harvest-celebrating.png",
+    "sha256": "e5e4e0c75851e92f87c3a5988667c8d24a8c932d94c8751bed667da044e9f188",
+    "ground": [
+      235,
+      523
+    ],
+    "bounds": [
+      16,
+      16,
+      439,
+      525
+    ],
+    "scalePerHeight": 0.0011125244691425416
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-ripening-celebrating.png",
+    "sha256": "5b740d3db665a27e51cd91028563bb032cd7443b1667ad68a24a5932ddd62eaf",
+    "ground": [
+      357.5,
+      1411
+    ],
+    "bounds": [
+      16,
+      16,
+      886,
+      1414
+    ],
+    "scalePerHeight": 0.00048111247854020156
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-taking-root-celebrating.png",
+    "sha256": "6ba883beb49a6371b2d74c280135a9a473f50124ae6122858233592540221e3f",
+    "ground": [
+      173,
+      454
+    ],
+    "bounds": [
+      16,
+      16,
+      357,
+      458
+    ],
+    "scalePerHeight": 0.001271579204623892
+  },
+  {
+    "characterId": "prairie-dawn",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/prairie-dawn/poses/abl-character-prairie-dawn-vegetative-growth-celebrating.png",
+    "sha256": "25b89e6f38df9b179b34a064668642a018627f247d18eaed2a5b29188fb322d9",
+    "ground": [
+      353,
+      1403
+    ],
+    "bounds": [
+      16,
+      16,
+      856,
+      1406
+    ],
+    "scalePerHeight": 0.000543409953489689
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-flowering-celebrating.png",
+    "sha256": "e9490ffa21d81585f7d82e6385d6fe59b0cc59301b2a9bd5ac1ec3dd594d7fbc",
+    "ground": [
+      242.5,
+      552
+    ],
+    "bounds": [
+      40,
+      50,
+      392,
+      552
+    ],
+    "scalePerHeight": 0.0018823229
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-germination-celebrating.png",
+    "sha256": "3e3de867846f7f82a9f16be41f0523dda046c5219557ca562fdde7869d241fb4",
+    "ground": [
+      125.5,
+      552
+    ],
+    "bounds": [
+      61,
+      47,
+      371,
+      552
+    ],
+    "scalePerHeight": 0.0017870027
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-harvest-celebrating.png",
+    "sha256": "44b1d83ddefdd47b326669c7da57033fd9509d4f24e01d46e6368abc672d44f6",
+    "ground": [
+      262.6,
+      552
+    ],
+    "bounds": [
+      32,
+      42,
+      400,
+      552
+    ],
+    "scalePerHeight": 0.0016552772
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-ripening-celebrating.png",
+    "sha256": "9286e6625560fbf8a01e2432083bf6b99a5e4fd3635d63e989503e7161eb4a7e",
+    "ground": [
+      260.5,
+      552
+    ],
+    "bounds": [
+      39,
+      42,
+      393,
+      552
+    ],
+    "scalePerHeight": 0.0018871508
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-taking-root-celebrating.png",
+    "sha256": "9ffcf4188eb02df4dbebf6181f98c69031166e5c6de8085241945ba7ce622737",
+    "ground": [
+      126.5,
+      552
+    ],
+    "bounds": [
+      54,
+      53,
+      377,
+      552
+    ],
+    "scalePerHeight": 0.0017744093
+  },
+  {
+    "characterId": "prickly-pete",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/prickly-pete/poses/abl-character-prickly-pete-vegetative-growth-celebrating.png",
+    "sha256": "ebab736901f113df068467872667db714c390b0b91a02feb15111079a23eda9d",
+    "ground": [
+      237,
+      552
+    ],
+    "bounds": [
+      49,
+      52,
+      383,
+      552
+    ],
+    "scalePerHeight": 0.001939935
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-celebrating.png",
+    "sha256": "3c3cee78f06637c38b90b305d9ac912e01c68945aa932208d9feb029f545e429",
+    "ground": [
+      231,
+      552
+    ],
+    "bounds": [
+      41,
+      137,
+      390,
+      552
+    ],
+    "scalePerHeight": 0.0018775293
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-celebrating.png",
+    "sha256": "aa0d8fa0ec0fc59edf3707f791693e9980360d4b21238f39e2891f670e2f811f",
+    "ground": [
+      229,
+      552
+    ],
+    "bounds": [
+      50,
+      134,
+      381,
+      552
+    ],
+    "scalePerHeight": 0.0020740569
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-celebrating.png",
+    "sha256": "4d33bc58ca0571d199fbaf38a2b008639f6b3c8cbcea0ea384366d1ef60c7e9d",
+    "ground": [
+      236,
+      552
+    ],
+    "bounds": [
+      41,
+      135,
+      391,
+      552
+    ],
+    "scalePerHeight": 0.0019376059
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-celebrating.png",
+    "sha256": "c3aa84a3b77299e5153b1733dc68107919ba58925414f5bc1b0925ad84673ff8",
+    "ground": [
+      236,
+      552
+    ],
+    "bounds": [
+      43,
+      136,
+      389,
+      552
+    ],
+    "scalePerHeight": 0.0017344817
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-celebrating.png",
+    "sha256": "e2641af6e1e23bb1eeabf8f720cc21fe04ec0820c86750362650eab9c57bb0bd",
+    "ground": [
+      234,
+      551
+    ],
+    "bounds": [
+      45,
+      138,
+      387,
+      552
+    ],
+    "scalePerHeight": 0.0020530106
+  },
+  {
+    "characterId": "racket-raccoon",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+    "sha256": "eed9d87e0c49d94d1f72aa7cb51f65e1a7a9bdbcd8e8cb0a102a3ef83c29cd7b",
+    "ground": [
+      230,
+      552
+    ],
+    "bounds": [
+      42,
+      134,
+      389,
+      552
+    ],
+    "scalePerHeight": 0.0022596486
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "flowering",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-flowering-celebrating.png",
+    "sha256": "2d6b5ffac607b1f799e6d048d6364fab23142960dd12ab76cd2ac998ee3d987e",
+    "ground": [
+      252,
+      518
+    ],
+    "bounds": [
+      8,
+      5,
+      441,
+      520
+    ],
+    "scalePerHeight": 0.0021198691
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "germination",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-germination-celebrating.png",
+    "sha256": "9b424542e0e1a3f317867423612d112fb00689e6d60a1f727c1eb4815d2376f2",
+    "ground": [
+      233.5,
+      484
+    ],
+    "bounds": [
+      8,
+      8,
+      410,
+      485
+    ],
+    "scalePerHeight": 0.0025155431
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "harvest",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-harvest-celebrating.png",
+    "sha256": "3f8be9ee1bb664e112f50f7d90bfe0fa3f75e9a1e3146e2ffe1538d8d9783e70",
+    "ground": [
+      275.5,
+      523
+    ],
+    "bounds": [
+      8,
+      8,
+      467,
+      523
+    ],
+    "scalePerHeight": 0.0018139634
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "ripening",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-ripening-celebrating.png",
+    "sha256": "8b545616185de6da1d53ea97aa2bac51ecb5e34a3e466af516eb9bd1e270a4af",
+    "ground": [
+      257,
+      519
+    ],
+    "bounds": [
+      8,
+      4,
+      442,
+      521
+    ],
+    "scalePerHeight": 0.0019340166
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "taking-root",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-taking-root-celebrating.png",
+    "sha256": "975865e8c424c96f70f3770927bf1d11eb89e3b0231c2bf7b910ebad8215aa23",
+    "ground": [
+      247,
+      493
+    ],
+    "bounds": [
+      8,
+      8,
+      426,
+      493
+    ],
+    "scalePerHeight": 0.0023324043
+  },
+  {
+    "characterId": "skunky-brewster",
+    "stage": "vegetative-growth",
+    "pose": "celebrating",
+    "path": "characters/skunky-brewster/poses/abl-character-skunky-brewster-vegetative-growth-celebrating.png",
+    "sha256": "2750c5666da2e6209157963f7118ec338e3a53fff1aa458e88d10bb8288b5a40",
+    "ground": [
+      260.5,
+      516
+    ],
+    "bounds": [
+      8,
+      8,
+      442,
+      516
+    ],
+    "scalePerHeight": 0.0019937996
+  }
+]

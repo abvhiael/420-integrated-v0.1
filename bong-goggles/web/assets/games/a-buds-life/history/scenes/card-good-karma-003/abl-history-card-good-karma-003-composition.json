@@ -1,0 +1,65 @@
+{
+  "cardId": "good-karma-003",
+  "template": "CMP-02",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "background": {
+    "path": "history/scenes/card-good-karma-003/abl-history-card-good-karma-003-background.png",
+    "sha256": "295591096e402f15f309da8f5ccf22323035ea9fa424c66b68252c826920ee8a"
+  },
+  "pose": "celebrating",
+  "playerSlot": {
+    "anchor": [
+      0.35,
+      0.88
+    ],
+    "height": 0.62,
+    "z": 40
+  },
+  "counterpartSlot": {
+    "anchor": [
+      0.66,
+      0.87
+    ],
+    "height": 0.58,
+    "z": 41
+  },
+  "counterpart": {
+    "path": "supporting-characters/petunia-petal.png",
+    "sha256": "69c772d9edea7c546e5df926417f02245cddf135628d59556be903cb0bf6c8ed",
+    "ground": [
+      256,
+      500
+    ],
+    "bounds": [
+      60,
+      12,
+      451,
+      499
+    ],
+    "scalePerHeight": 0.002053388090349076
+  },
+  "registry": "cards/good-karma/celebrating.json",
+  "face": {
+    "path": "cards/good-karma/faces/abl-card-good-karma-003-face.png",
+    "sha256": "1cc9b99d83632df9db6b5b398d60c913156592cc7a7b3fd9882568069085843b"
+  },
+  "window": [
+    132,
+    459,
+    886,
+    888
+  ],
+  "copy": {
+    "eventId": "event-good-karma-003",
+    "fields": [
+      "title",
+      "narrative",
+      "effectText"
+    ],
+    "frame": "cards/frames/abl-card-good-karma-frame.png",
+    "source": "docs/games/a-buds-life/event-registry.json"
+  }
+}

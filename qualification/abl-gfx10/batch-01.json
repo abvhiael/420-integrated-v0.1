@@ -1,591 +1,104 @@
 {
-  "status": "visual-review",
-  "source": "Independent 828 x 464 crops enlarged to 1920 x 1080",
-  "template": "CMP-02",
+  "status": "review-only",
   "records": [
     {
       "cardId": "good-karma-001",
-      "background": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-001/abl-history-card-good-karma-001-background.png",
-      "backgroundSha256": "ac2bd74d2aef22a58e565af05805a2d3b1e86bb3636c589f3c082222d24ba506",
-      "composition": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-001/abl-history-card-good-karma-001-composition.png",
-      "compositionSha256": "e55f4066611bb30882bc00410605f0982906e259ae56a5f6f75e5428f20bacd3",
-      "layers": [
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-celebrating.png",
-          "sha256": "aa0d8fa0ec0fc59edf3707f791693e9980360d4b21238f39e2891f670e2f811f",
-          "sourceAnchorPixels": [
-            229,
-            552
-          ],
-          "visibleHeightFraction": 0.62,
-          "sceneAnchor": [
-            0.35,
-            0.88
-          ],
-          "sourceFile": "abl-character-racket-raccoon-germination-celebrating.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            50,
-            134,
-            381,
-            552
-          ],
-          "scaleFactor": 1.6019138755980862,
-          "renderedBounds": [
-            381,
-            277,
-            919,
-            954
-          ],
-          "placement": [
-            305,
-            66
-          ],
-          "sceneAnchorErrorPixels": 0.2259,
-          "renderedVisibleHeightFraction": 0.62685
-        },
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/archibald-mcquack-pose-01.png",
-          "sha256": "38bb42a42d045c734cc1601e5bc157522dead12c0d1ac139be6e923168f6eab0",
-          "sourceAnchorPixels": [
-            256,
-            500
-          ],
-          "visibleHeightFraction": 0.58,
-          "sceneAnchor": [
-            0.66,
-            0.87
-          ],
-          "sourceFile": "archibald-mcquack-pose-01.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            106,
-            66,
-            405,
-            500
-          ],
-          "scaleFactor": 1.4433179723502303,
-          "renderedBounds": [
-            1048,
-            310,
-            1486,
-            943
-          ],
-          "placement": [
-            898,
-            218
-          ],
-          "sceneAnchorErrorPixels": 0.3104,
-          "renderedVisibleHeightFraction": 0.58611
-        }
+      "face": "cards/good-karma/faces/abl-card-good-karma-001-face.png",
+      "sha256": "81fb7049d1d50d569c2043b22dcee10a5a1e0354fdcd5249ccf05479fe262232",
+      "window": [
+        132,
+        459,
+        886,
+        888
       ],
-      "face": {
-        "filename": "abl-card-good-karma-001-face.png",
-        "sha256": "aba8cd9a1fb3bef9c639f55471d14ab51e7570abf1a824f6704e5c562893684c",
-        "size": [
-          1024,
-          1536
-        ],
-        "frame": "abl-card-good-karma-frame.png",
-        "frameSha256": "7bffdd7a09d5299b83619efafe086bd5b45aa55bb9158adf52e762b4cf1c5126",
-        "windowBounds": [
-          132,
-          459,
-          886,
-          888
-        ],
-        "narrativeBounds": [
-          185,
-          931,
-          839,
-          1115
-        ],
-        "effectBounds": [
-          215,
-          1163,
-          809,
-          1263
-        ],
-        "headlineSizePx": 46,
-        "bodySizePx": 31,
-        "effectSizePx": 35,
-        "titleLines": [
-          "HELP FROM A FRIEND"
-        ],
-        "narrativeLines": [
-          "A fellow critter notices you could use a hand",
-          "and quietly covers the little expense you were",
-          "dreading. Some debts aren't measured in money."
-        ],
-        "effectLines": [
-          "+$100 Bud Bucks; +2 Karma"
-        ],
-        "typeFit": "pass; actual glyph bounds and exact source copy verified",
-        "contrastMetrics": {
-          "narrative": {
-            "minimumContrast": 9.79,
-            "solidGlyphPixelsSampled": 11610,
-            "medianContrast": 12.56
-          },
-          "effect": {
-            "minimumContrast": 8.87,
-            "solidGlyphPixelsSampled": 4029,
-            "medianContrast": 11.51
-          }
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.79,
+          "solidGlyphPixelsSampled": 11610,
+          "medianContrast": 12.56
         },
-        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
-        "typefaces": {
-          "headline": "Bangers-Regular",
-          "narrative": "ComicNeue-Bold",
-          "effect": "AtkinsonHyperlegible-Bold",
-          "cardNumber": "IBMPlexMono-Regular"
-        },
-        "approvedFontFallbacks": {
-          "headline": [],
-          "narrative": [],
-          "effect": []
-        },
-        "path": "bong-goggles/web/assets/games/a-buds-life/cards/good-karma/faces/abl-card-good-karma-001-face.png",
-        "gitBlob": "36fc4eadb10ce4c809deb7e0438dc1f6ff70f26e"
-      }
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 4029,
+          "medianContrast": 11.51
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-001/abl-history-card-good-karma-001-composition.json"
     },
     {
       "cardId": "good-karma-002",
-      "background": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-002/abl-history-card-good-karma-002-background.png",
-      "backgroundSha256": "ed13a831ad3d5b2c0bd4c4b4c01f4661bb2a39771db6d68cee3b9a941396e8ad",
-      "composition": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-002/abl-history-card-good-karma-002-composition.png",
-      "compositionSha256": "7fe9f6049d56d03ac6db40375e69ef55b4bd831cfb935e56b348f0a155874f61",
-      "layers": [
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/marigold-marten/poses/abl-character-marigold-marten-taking-root-celebrating.png",
-          "sha256": "07bdf9dda5afba56fa90ce10cd43c67b75c930591a10c8c9b6e7b5c7967d4889",
-          "sourceAnchorPixels": [
-            224,
-            544
-          ],
-          "visibleHeightFraction": 0.62,
-          "sceneAnchor": [
-            0.35,
-            0.88
-          ],
-          "sourceFile": "abl-character-marigold-marten-taking-root-celebrating.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            13,
-            57,
-            418,
-            550
-          ],
-          "scaleFactor": 1.3582150101419879,
-          "renderedBounds": [
-            382,
-            285,
-            939,
-            962
-          ],
-          "placement": [
-            368,
-            212
-          ],
-          "sceneAnchorErrorPixels": 0.4017,
-          "renderedVisibleHeightFraction": 0.62685
-        },
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/biscuits-the-bobcat-pose-01.png",
-          "sha256": "74abd59cd034e72a172949fa37b137a3c8c6bb029de5e7c2754b6b6c88c5fae6",
-          "sourceAnchorPixels": [
-            256,
-            500
-          ],
-          "visibleHeightFraction": 0.58,
-          "sceneAnchor": [
-            0.66,
-            0.87
-          ],
-          "sourceFile": "biscuits-the-bobcat-pose-01.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            111,
-            12,
-            400,
-            498
-          ],
-          "scaleFactor": 1.2888888888888888,
-          "renderedBounds": [
-            1077,
-            309,
-            1454,
-            940
-          ],
-          "placement": [
-            937,
-            295
-          ],
-          "sceneAnchorErrorPixels": 0.2115,
-          "renderedVisibleHeightFraction": 0.58426
-        }
+      "face": "cards/good-karma/faces/abl-card-good-karma-002-face.png",
+      "sha256": "9bc71e5b276520af5293536019886bdda534ae53bc9f4fe40beedf33cc36b309",
+      "window": [
+        132,
+        459,
+        886,
+        888
       ],
-      "face": {
-        "filename": "abl-card-good-karma-002-face.png",
-        "sha256": "22d6493d825cc3cfeadd5fc9224bf1fdc56ed19f8322a94eedcd87bd332f56a4",
-        "size": [
-          1024,
-          1536
-        ],
-        "frame": "abl-card-good-karma-frame.png",
-        "frameSha256": "7bffdd7a09d5299b83619efafe086bd5b45aa55bb9158adf52e762b4cf1c5126",
-        "windowBounds": [
-          132,
-          459,
-          886,
-          888
-        ],
-        "narrativeBounds": [
-          185,
-          931,
-          839,
-          1115
-        ],
-        "effectBounds": [
-          215,
-          1163,
-          809,
-          1263
-        ],
-        "headlineSizePx": 46,
-        "bodySizePx": 30,
-        "effectSizePx": 35,
-        "titleLines": [
-          "THE UMBRELLA BRIGADE"
-        ],
-        "narrativeLines": [
-          "You lend a stranger your umbrella during a",
-          "ridiculous downpour. By the time the clouds clear,",
-          "somebody has offered you a dry ride home."
-        ],
-        "effectLines": [
-          "+3 Karma; +2 Happiness"
-        ],
-        "typeFit": "pass; actual glyph bounds and exact source copy verified",
-        "contrastMetrics": {
-          "narrative": {
-            "minimumContrast": 9.67,
-            "solidGlyphPixelsSampled": 12150,
-            "medianContrast": 12.58
-          },
-          "effect": {
-            "minimumContrast": 8.87,
-            "solidGlyphPixelsSampled": 3256,
-            "medianContrast": 11.6
-          }
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.67,
+          "solidGlyphPixelsSampled": 12150,
+          "medianContrast": 12.58
         },
-        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
-        "typefaces": {
-          "headline": "Bangers-Regular",
-          "narrative": "ComicNeue-Bold",
-          "effect": "AtkinsonHyperlegible-Bold",
-          "cardNumber": "IBMPlexMono-Regular"
-        },
-        "approvedFontFallbacks": {
-          "headline": [],
-          "narrative": [],
-          "effect": []
-        },
-        "path": "bong-goggles/web/assets/games/a-buds-life/cards/good-karma/faces/abl-card-good-karma-002-face.png",
-        "gitBlob": "c36c4188a52779356ff82c395acbd6b0ac52b655"
-      }
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3256,
+          "medianContrast": 11.6
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-002/abl-history-card-good-karma-002-composition.json"
     },
     {
       "cardId": "good-karma-003",
-      "background": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-003/abl-history-card-good-karma-003-background.png",
-      "backgroundSha256": "295591096e402f15f309da8f5ccf22323035ea9fa424c66b68252c826920ee8a",
-      "composition": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-003/abl-history-card-good-karma-003-composition.png",
-      "compositionSha256": "45a3d6081eb3cc5ed37947fe5a050ac2f2bc82a6358942035f09ce58ee2ceaef",
-      "layers": [
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/fox-mulderp/poses/abl-character-fox-mulderp-vegetative-growth-celebrating.png",
-          "sha256": "4238f64ca980109554c65ce6c6846e8f2a369d27935cb85cd985fdb820dcf836",
-          "sourceAnchorPixels": [
-            202,
-            468
-          ],
-          "visibleHeightFraction": 0.62,
-          "sceneAnchor": [
-            0.35,
-            0.88
-          ],
-          "sourceFile": "abl-character-fox-mulderp-vegetative-growth-celebrating.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            12,
-            13,
-            328,
-            472
-          ],
-          "scaleFactor": 1.4588235294117649,
-          "renderedBounds": [
-            391,
-            284,
-            859,
-            960
-          ],
-          "placement": [
-            377,
-            268
-          ],
-          "sceneAnchorErrorPixels": 0.4112,
-          "renderedVisibleHeightFraction": 0.62593
-        },
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/petunia-petal.png",
-          "sha256": "69c772d9edea7c546e5df926417f02245cddf135628d59556be903cb0bf6c8ed",
-          "sourceAnchorPixels": [
-            256,
-            500
-          ],
-          "visibleHeightFraction": 0.58,
-          "sceneAnchor": [
-            0.66,
-            0.87
-          ],
-          "sourceFile": "petunia-petal.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            60,
-            12,
-            451,
-            499
-          ],
-          "scaleFactor": 1.2862422997946612,
-          "renderedBounds": [
-            1012,
-            310,
-            1521,
-            941
-          ],
-          "placement": [
-            938,
-            296
-          ],
-          "sceneAnchorErrorPixels": 0.3034,
-          "renderedVisibleHeightFraction": 0.58426
-        }
+      "face": "cards/good-karma/faces/abl-card-good-karma-003-face.png",
+      "sha256": "1cc9b99d83632df9db6b5b398d60c913156592cc7a7b3fd9882568069085843b",
+      "window": [
+        132,
+        459,
+        886,
+        888
       ],
-      "face": {
-        "filename": "abl-card-good-karma-003-face.png",
-        "sha256": "60a4d290e6d2fc10cc6cd5314a730efd84ece9a69ea08c40853c40579b605e20",
-        "size": [
-          1024,
-          1536
-        ],
-        "frame": "abl-card-good-karma-frame.png",
-        "frameSha256": "7bffdd7a09d5299b83619efafe086bd5b45aa55bb9158adf52e762b4cf1c5126",
-        "windowBounds": [
-          132,
-          459,
-          886,
-          888
-        ],
-        "narrativeBounds": [
-          185,
-          931,
-          839,
-          1115
-        ],
-        "effectBounds": [
-          215,
-          1163,
-          809,
-          1263
-        ],
-        "headlineSizePx": 46,
-        "bodySizePx": 34,
-        "effectSizePx": 35,
-        "titleLines": [
-          "THE GROCERY BAG RESCUE"
-        ],
-        "narrativeLines": [
-          "A paper bag gives way halfway across the",
-          "parking lot. You help gather the runaway",
-          "oranges before they make it to the highway."
-        ],
-        "effectLines": [
-          "+2 Karma; +1 Happiness"
-        ],
-        "typeFit": "pass; actual glyph bounds and exact source copy verified",
-        "contrastMetrics": {
-          "narrative": {
-            "minimumContrast": 9.67,
-            "solidGlyphPixelsSampled": 14621,
-            "medianContrast": 12.54
-          },
-          "effect": {
-            "minimumContrast": 8.87,
-            "solidGlyphPixelsSampled": 3210,
-            "medianContrast": 11.61
-          }
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.67,
+          "solidGlyphPixelsSampled": 14621,
+          "medianContrast": 12.54
         },
-        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
-        "typefaces": {
-          "headline": "Bangers-Regular",
-          "narrative": "ComicNeue-Bold",
-          "effect": "AtkinsonHyperlegible-Bold",
-          "cardNumber": "IBMPlexMono-Regular"
-        },
-        "approvedFontFallbacks": {
-          "headline": [],
-          "narrative": [],
-          "effect": []
-        },
-        "path": "bong-goggles/web/assets/games/a-buds-life/cards/good-karma/faces/abl-card-good-karma-003-face.png",
-        "gitBlob": "0255fb636b451d1d1e2637f62858d531ef1fb632"
-      }
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3210,
+          "medianContrast": 11.61
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-003/abl-history-card-good-karma-003-composition.json"
     },
     {
       "cardId": "good-karma-004",
-      "background": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-004/abl-history-card-good-karma-004-background.png",
-      "backgroundSha256": "bfa37ebede9505e0186c8b15aafbcb7bf3bf57836f17170fc1d823311dd11ffd",
-      "composition": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-004/abl-history-card-good-karma-004-composition.png",
-      "compositionSha256": "dc45101d28effbee5829ecd13479c4440ee1d3a98f55055915a7587a73d88c3e",
-      "layers": [
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/buddy-badger/poses/abl-character-buddy-badger-flowering-celebrating.png",
-          "sha256": "16ed739789dad279d7045c2cd1d68d6f55163e6c4cd50b56a76848f51adadf42",
-          "sourceAnchorPixels": [
-            235,
-            474
-          ],
-          "visibleHeightFraction": 0.62,
-          "sceneAnchor": [
-            0.35,
-            0.88
-          ],
-          "sourceFile": "abl-character-buddy-badger-flowering-celebrating.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            19,
-            18,
-            408,
-            472
-          ],
-          "scaleFactor": 1.4748898678414097,
-          "renderedBounds": [
-            349,
-            275,
-            932,
-            966
-          ],
-          "placement": [
-            325,
-            252
-          ],
-          "sceneAnchorErrorPixels": 0.3922,
-          "renderedVisibleHeightFraction": 0.63981
-        },
-        {
-          "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/rusty-strings.png",
-          "sha256": "44884a8ad9cbf2feb76ecf8dc0ae632b2eaacb010a1f0f736c10d59cbad68753",
-          "sourceAnchorPixels": [
-            256,
-            500
-          ],
-          "visibleHeightFraction": 0.58,
-          "sceneAnchor": [
-            0.66,
-            0.87
-          ],
-          "sourceFile": "rusty-strings.png",
-          "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
-          "sourceVisibleBounds": [
-            63,
-            13,
-            448,
-            497
-          ],
-          "scaleFactor": 1.2942148760330578,
-          "renderedBounds": [
-            1015,
-            306,
-            1520,
-            940
-          ],
-          "placement": [
-            936,
-            292
-          ],
-          "sceneAnchorErrorPixels": 0.3307,
-          "renderedVisibleHeightFraction": 0.58704
-        }
+      "face": "cards/good-karma/faces/abl-card-good-karma-004-face.png",
+      "sha256": "d9497ef0e4bf11d81f09f692d4fc5aa06d1badc5f29ad6ff21b3478536c6873b",
+      "window": [
+        132,
+        459,
+        886,
+        888
       ],
-      "face": {
-        "filename": "abl-card-good-karma-004-face.png",
-        "sha256": "95240029b0dc373ddb09bcb1c64e3d11df2e9b99a468a3fd559292068c568f53",
-        "size": [
-          1024,
-          1536
-        ],
-        "frame": "abl-card-good-karma-frame.png",
-        "frameSha256": "7bffdd7a09d5299b83619efafe086bd5b45aa55bb9158adf52e762b4cf1c5126",
-        "windowBounds": [
-          132,
-          459,
-          886,
-          888
-        ],
-        "narrativeBounds": [
-          185,
-          931,
-          839,
-          1115
-        ],
-        "effectBounds": [
-          215,
-          1163,
-          809,
-          1263
-        ],
-        "headlineSizePx": 46,
-        "bodySizePx": 34,
-        "effectSizePx": 35,
-        "titleLines": [
-          "THE LAST CUP OF COFFEE"
-        ],
-        "narrativeLines": [
-          "You give up the last fresh cup to someone",
-          "whose morning has clearly gone to hell. The",
-          "universe occasionally notices the small stuff."
-        ],
-        "effectLines": [
-          "+2 Karma; +1 Happiness"
-        ],
-        "typeFit": "pass; actual glyph bounds and exact source copy verified",
-        "contrastMetrics": {
-          "narrative": {
-            "minimumContrast": 9.54,
-            "solidGlyphPixelsSampled": 13831,
-            "medianContrast": 12.54
-          },
-          "effect": {
-            "minimumContrast": 8.87,
-            "solidGlyphPixelsSampled": 3217,
-            "medianContrast": 11.62
-          }
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 13831,
+          "medianContrast": 12.54
         },
-        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
-        "typefaces": {
-          "headline": "Bangers-Regular",
-          "narrative": "ComicNeue-Bold",
-          "effect": "AtkinsonHyperlegible-Bold",
-          "cardNumber": "IBMPlexMono-Regular"
-        },
-        "approvedFontFallbacks": {
-          "headline": [],
-          "narrative": [],
-          "effect": []
-        },
-        "path": "bong-goggles/web/assets/games/a-buds-life/cards/good-karma/faces/abl-card-good-karma-004-face.png",
-        "gitBlob": "19c61625c453d87677a2704da0b8b9fbc25d01ed"
-      }
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3217,
+          "medianContrast": 11.62
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-004/abl-history-card-good-karma-004-composition.json"
     }
-  ]
+  ],
+  "source": "Independent 828 x 464 backgrounds enlarged to 1920 x 1080",
+  "reviewOnly": "qualification/abl-gfx10/review/",
+  "history": "Save the resolved plan at event time. Preserve pinned assets and event copy. Never substitute the current player on replay."
 }

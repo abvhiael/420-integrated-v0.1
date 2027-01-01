@@ -99,8 +99,18 @@
 
   <section id="discovery" aria-labelledby="discovery-title">
     <h2 id="discovery-title">Discovery</h2>
-    <p>Hard exclusions—eligibility, lifecycle, block, safety, visibility and preferences—must be applied before cards reach this client.</p>
-    <button id="refresh-discovery" type="button">Refresh discovery</button>
+    <p>Find people for dating or friendship based on mutual preferences. Your selected area and compatibility preferences are private.</p>
+    <form id="discovery-preferences-form">
+      <fieldset><legend>Discovery preferences</legend><div class="grid two">
+        <label>Looking for<select name="discoveryModes" multiple size="3" required><option value="DATING">Dating</option><option value="BUDDY">Friendship</option><option value="BOTH">Both</option></select></label>
+        <label>Approved coarse area<select name="coarseArea"><option value="">Disable geographic discovery</option></select></label>
+        <label>Maximum proximity<select name="distanceBand"><option value="LOCAL">Local</option><option value="REGIONAL">Regional</option><option value="WIDE">Wide</option></select></label>
+        <label>Private cannabis compatibility<select name="partnerCompatibility" multiple size="5"><option value="OK_WITH_NON_USER">ok with non user</option><option value="OK_WITH_OCCASIONAL_USE">ok with occasional use</option><option value="OK_WITH_REGULAR_USE">ok with regular use</option><option value="OK_WITH_FREQUENT_USE">ok with frequent use</option><option value="PREFER_SIMILAR_USE">prefer similar use</option><option value="PREFER_NO_USE">prefer no use</option><option value="NO_PREFERENCE">no preference</option></select></label>
+      </div><small>Choose one or more compatible use categories, or one of the preference options. No exact address or GPS location is collected.</small>
+      <div class="toolbar"><button type="button" id="load-discovery-preferences">Load preferences</button><button type="submit">Save discovery preferences</button></div></fieldset>
+    </form>
+    <div class="toolbar"><button id="refresh-discovery" type="button">Refresh recommendations</button><button id="next-discovery" type="button" disabled>Next recommendations</button></div>
+    <div id="discovery-status" role="status" aria-live="polite">Load recommendations when your profile is active.</div>
     <div id="peer-preview" aria-live="polite"></div><div id="discovery-cards" class="grid cards" aria-live="polite"></div>
   </section>
 

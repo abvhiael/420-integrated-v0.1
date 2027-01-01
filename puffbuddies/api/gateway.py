@@ -26,7 +26,7 @@ from puffbuddies.domain.profiles import (
 from puffbuddies.domain.state_machines import Authority, lifecycle_transition
 from puffbuddies.domain.discovery import (
     CoarseDistanceBand, DiscoveryPreferencesRecord, DiscoverySubject, DiscoveryCandidate,
-    discover, persist_discovery_preferences, load_discovery_preferences,
+    discover, persist_discovery_preferences, load_discovery_preferences, common_modes,
 )
 from puffbuddies.domain.matching import (
     load_pair, load_intent, persist_pair, persist_intent, MatchingContext,
@@ -40,6 +40,7 @@ from puffbuddies.domain.premium_entitlements import PremiumFeature, load_entitle
 from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revocation
 from puffbuddies.domain.profile_details import parse_cannabis, cannabis_self, use_for, allowed_for, FIELD_MAP
 from puffbuddies.storage.private_objects import PrivateObjects
+from puffbuddies.domain.discovery_paging import AreaPolicy, Continuations, Position
 
 REF=re.compile(r"^pb-[0-9a-f]{48}$")
 OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,160}$")
@@ -78,7 +79,7 @@ class HandoffPorts:
 
 class DomainGateway:
     def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
-                 ports=None,clock=time.time):
+                 ports=None,clock=time.time,area_links=()):
         self.store,self.providers=store,providers
         self.policy,self.premium_policy=eligibility_policy,premium_policy
         self.cells=frozenset(area_cells)
@@ -87,11 +88,14 @@ class DomainGateway:
         self.ports=ports or HandoffPorts()
         self.clock=clock
         self.objects=PrivateObjects(store)
+        self.areas=AreaPolicy(self.cells,area_links)
+        self.continuations=Continuations(clock)
         self.handlers={
             "session":self.session,"eligibility":self.eligibility,"profile_get":self.profile_get,
             "profile_put":self.profile_put,"profile_media":self.profile_media,
             "profile_preview":self.profile_preview,"media_read":self.media_read,"media_manage":self.media_manage,
-            "discovery":self.discovery,"relationship_action":self.relationship_action,
+            "discovery":self.discovery,"discovery_page":self.discovery_page,
+            "discovery_preferences_get":self.discovery_preferences_get,"discovery_preferences_put":self.discovery_preferences_put,"relationship_action":self.relationship_action,
             "matches":self.matches,"messenger_entry":self.messenger_entry,
             "notifications":self.notifications,"notification_device_post":self.device_post,
             "notification_device_delete":self.device_delete,"safety_action":self.safety_action,
@@ -383,10 +387,7 @@ class DomainGateway:
         return row.values["coarse_discovery_cell"] if row else None
 
     def _distance(self,a,b):
-        x,y=self._location(a),self._location(b)
-        # No invented proximity across cells. Until PB-R08 provides an approved
-        # coarse-area graph, only same configured cell is a known distance.
-        return CoarseDistanceBand.SAME_AREA if x and x==y and x in self.cells else None
+        return self.areas.distance(self._location(a),self._location(b))
 
     def _subject(self,p,actor,record,profile,pair):
         prefs,_=load_discovery_preferences(self.store,p)
@@ -416,28 +417,99 @@ class DomainGateway:
         return {"profileId":str(p),"displayName":fields.get("display_name","Profile"),
                 "summary":fields.get("bio","")}
 
-    def discovery(self,p,payload):
+    def discovery_preferences_get(self,p,payload):
+        if self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        profile,_=self._profile(p)
+        if profile.lifecycle not in EDITABLE_LIFECYCLES:raise ApiDenied("profile unavailable")
+        own=self._present_self(profile)
+        return 200,{"availableAreas":sorted(self.cells),"preferences":{k:own[k] for k in ("intent","coarseArea","distanceBand","discoveryModes","cannabis")}}
+
+    def discovery_preferences_put(self,p,payload):
+        data=shape(payload,(),("coarseArea","distanceBand","discoveryModes","partnerCompatibility"))
+        if not data:raise ApiDenied("preferences required")
+        if self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        profile,_=self._profile(p)
+        update={"displayName":profile.fields.get("display_name",""),"intent":profile.mode.value}
+        update.update({k:v for k,v in data.items() if k!="partnerCompatibility"})
+        if "partnerCompatibility" in data:
+            row=self.store.get("cannabis",str(p))
+            update["cannabis"]=cannabis_self(row.values if row else None)
+            update["cannabis"]["partner_compatibility"]=data["partnerCompatibility"]
+        status,result=self.profile_put(p,{"profile":update})
+        self.continuations.clear(p)
+        own=result["profile"]
+        return status,{"availableAreas":sorted(self.cells),"preferences":{k:own[k] for k in ("intent","coarseArea","distanceBand","discoveryModes","cannabis")}}
+
+    def _recommend(self,p,payload,*,rich):
         current=self._ordinary(p)
+        ar,ap,av=current
+        pref,pv=load_discovery_preferences(self.store,p)
+        if pref is None:raise ApiDenied("preferences required")
+        area=self._location(p)
+        # Cursor contains no client-readable candidate, score, position or geography.
+        # Bound to current profile/preference revision and own coarse selection.
+        scope=(av,pv,area)
+        data=shape(payload,(),("cursor",)) if payload is not None else {}
+        if "cursor" in data:
+            pos=self.continuations.take(p,data["cursor"],scope)
+            if pos is None:return 200,{"items":[],"nextCursor":None,"status":"REFRESH_REQUIRED"}
+        else:
+            self.continuations.clear(p)
+            pos=Position()
+        if area not in self.cells:return 200,{"items":[],"nextCursor":None,"status":"EXHAUSTED"}
+        # Order by approved coarse band, then number of common intentions, then
+        # canonical opaque profile key. No activity inference, exact distance,
+        # hidden compatibility score or candidate count enters the response.
         out=[]
-        checked=0
-        for row in self.store.rows("profile",limit=100):
-            q=ProfileId(row.key)
-            if q==p:continue
-            # Avoid contacting identity for unrelated areas or revoked profiles.
-            if self._distance(p,q) is None or self._state(q)!=LifecycleState.ACTIVE:continue
-            if checked>=12:break
-            checked+=1
-            try:
-                ctx,pair,_=self._context(p,q,actor_current=current)
-                intent,_=load_intent(self.store,p,q)
-                if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED} or (
-                    intent is not None and intent.consent_epoch==pair.consent_epoch):continue
-                for r in discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):
-                    out.append(self._card(r.profile_id,r.presentation))
-            except (PermissionError,ValueError):
-                continue
-            if len(out)>=50:break
-        return 200,{"items":out}
+        scan_budget=256
+        owner_budget=12
+        bucket,after=pos.bucket,pos.after
+        max_bucket=2*(int(pref.max_distance_band)+1)
+        while bucket<max_bucket and scan_budget>0 and owner_budget>0 and len(out)<8:
+            band=bucket//2
+            shared=2-bucket%2
+            rows=self.store.rows("location",limit=min(64,scan_budget),after=after)
+            if not rows:
+                bucket+=1;after="";continue
+            for row in rows:
+                if scan_budget<=0 or owner_budget<=0 or len(out)>=8:break
+                scan_budget-=1;after=row.key
+                q=ProfileId(row.key)
+                if q==p or not self.store.exists(str(q)):continue
+                dist=self.areas.distance(area,row.values["coarse_discovery_cell"])
+                if dist is None or int(dist)!=band or self._state(q)!=LifecycleState.ACTIVE:continue
+                try:
+                    bp,_=self._profile(q)
+                    qp,_=load_discovery_preferences(self.store,q)
+                    if qp is None or not profile_complete(bp) or dist>qp.max_distance_band:continue
+                    common=common_modes(ap.mode,pref,bp.mode,qp)
+                    if len(common)!=shared:continue
+                    pair,_=load_pair(self.store,p,q)
+                    intent,_=load_intent(self.store,p,q)
+                    if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED} or (intent is not None and intent.consent_epoch==pair.consent_epoch):continue
+                    if not any(v.version==bp.visibility_version and v.audience==VisibilityAudience.DISCOVERABLE for v in self._policies(bp)):continue
+                    # Cheap prefilters are not authorization. Revalidate the actual
+                    # owner conclusion and canonical discovery gate before returning.
+                    owner_budget-=1
+                    ctx,_,_=self._context(p,q,actor_current=current)
+                    for result in discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):
+                        card=self._card(result.profile_id,result.presentation)
+                        if rich:
+                            fields=result.presentation
+                            card["presentation"]={k:fields[k] for k in ("mode","prompt_1","prompt_2","prompt_3","lifestyle","interests") if k in fields}
+                        out.append(card)
+                except (PermissionError,ValueError):
+                    continue
+            if len(out)>=8 or scan_budget<=0 or owner_budget<=0:break
+        more=bucket<max_bucket
+        cursor=self.continuations.issue(p,scope,Position(bucket,after)) if more else None
+        return 200,{"items":out,"nextCursor":cursor,"status":"MORE" if more else "EXHAUSTED"}
+
+    def discovery(self,p,payload):
+        return self._recommend(p,None,rich=False)
+
+    def discovery_page(self,p,payload):
+        return self._recommend(p,payload,rich=True)
 
     def relationship_action(self,p,payload):
         data=shape(payload,("profileId","action"))

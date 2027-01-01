@@ -173,7 +173,11 @@ class NotificationJourney(MessengerJourney):
         self.assertFalse(self.by_kind(a,"SAFETY_UPDATE"))
         prefs["safety"]=True;self.ok("/notifications/preferences",a,"PUT",{"preferences":prefs})
         self.assertFalse(self.by_kind(a,"SAFETY_UPDATE"))
-        self.fixture.decisions[p]="INELIGIBLE";self.ok("/eligibility",a)
+        # A feed recheck itself can change authoritative eligibility and supersede
+        # a delivered event; no stale CAS failure or resurrection is permitted.
+        self.assertEqual(len(self.by_kind(a,"ELIGIBILITY_UPDATE")),1)
+        self.fixture.decisions[p]="INELIGIBLE"
+        self.assertFalse(self.by_kind(a,"ELIGIBILITY_UPDATE"))
         self.assertEqual(len(self.by_kind(a,"ELIGIBILITY_UPDATE")),1)
         account=self.by_kind(a,"ACCOUNT_UPDATE")
         if account:

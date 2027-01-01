@@ -105,6 +105,15 @@ class NotificationOwner:
         if set(out)!={"event_id","read"} or out["event_id"]!=eid or type(out["read"]) is not bool:raise DependencyUnavailable("invalid read receipt")
         return out["read"]
 
+def set_status(store,row,status):
+    # Revalidation may itself persist an eligibility transition and suppress
+    # this event. Re-read the canonical row; do not resurrect suppressed events.
+    latest=store.get(TABLE,row.key)
+    if latest is None:return
+    old=latest.values["status"]
+    if old==status or old=="retired" or old=="suppressed" and status=="delivered":return
+    store.put(TABLE,row.key,{**latest.values,"status":status},expected_version=latest.version)
+
 def flush(gateway,recipient=None,limit=8):
     # Caller owns transaction. Delivery owner has no callback to this service;
     # repeat after ambiguous response is idempotent. No user mutation depends on it.
@@ -113,7 +122,7 @@ def flush(gateway,recipient=None,limit=8):
     for row in gateway.store.notice_rows(str(recipient) if recipient else None,status="suppressed",limit=limit):
         try:gateway.notice_owner.cancel(row.values["left_profile_id"],row.key)
         except DependencyUnavailable:continue
-        gateway.store.put(TABLE,row.key,{**row.values,"status":"retired"},expected_version=row.version)
+        set_status(gateway.store,row,"retired")
     for row in gateway.store.notice_rows(str(recipient) if recipient else None,pending=True,limit=limit):
         try:allowed=current(gateway,row)
         except DependencyUnavailable:continue
@@ -121,7 +130,7 @@ def flush(gateway,recipient=None,limit=8):
         else:
             try:status=gateway.notice_owner.deliver(row)
             except DependencyUnavailable:continue
-        gateway.store.put(TABLE,row.key,{**row.values,"status":status},expected_version=row.version)
+        set_status(gateway.store,row,status)
 
 def suppress_pair(store,p,q):
     for recipient,peer in ((p,q),(q,p)):
@@ -137,7 +146,7 @@ def project(gateway,p):
         row=gateway.store.get(TABLE,notice["event_id"])
         if row is None or row.values["left_profile_id"]!=str(p) or row.values["status"]!="delivered":continue
         if not current(gateway,row):
-            gateway.store.put(TABLE,row.key,{**row.values,"status":"suppressed"},expected_version=row.version)
+            set_status(gateway.store,row,"suppressed")
             continue
         kind=row.values["kind"]
         items.append({"notificationId":row.key,"kind":kind.upper(),"label":LABELS[kind],"read":notice["read"],"authoritative":False})

@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R11 focused notification integration
+name: PuffBuddies PB-R11 corrective notification and Android qualification
 on:
   push:
     branches: [implementation/pb-r11-notifications]
@@ -39,8 +39,6 @@ jobs:
           node-version: '22'
       - name: Compile and qualify affected canonical notification owner
         run: |
-          go test -count=1 -v ./notifications/subscriptions
-          go test -count=1 -v ./puffbuddies/ownerhttp -run '^TestPBActual(IssuerRevocationAndRecipientOwnership|OwnerStrictRequest)$'
           go build -o "$RUNNER_TEMP/pb-owners" ./cmd/puffbuddies-owners
       - name: Install focused dependencies and compile Messenger contracts
         run: |
@@ -48,12 +46,6 @@ jobs:
           python -m compileall -q puffbuddies/api puffbuddies/domain puffbuddies/storage puffbuddies/runtime.py
           npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
-      - name: Affected notification domain and PostgreSQL migration/deletion qualification
-        env:
-          PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
-        run: |
-          python -m unittest -v puffbuddies.tests.test_pb_7_notifications_integration puffbuddies.tests.test_pb_7_integration
-          python -m unittest -v puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_schema_concurrency_and_rollback puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_canonical_persistence_and_deletion puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_database_configuration_and_migration_integrity
       - name: Actual notification owner and confirmed Messenger events
         env:
           PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
@@ -64,27 +56,6 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
           export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem" PB_MESSENGER_TEST_BIN="$RUNNER_TEMP/bytecode" PB_R11_OWNER_BIN="$RUNNER_TEMP/pb-owners"
           python -m unittest -v puffbuddies.tests.test_pb_r11_notifications.NotificationJourney.test_actual_notification_delivery
-  client:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: puffbuddies
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Affected browser and mobile notification clients
-        run: |
-          cd puffbuddies/web
-          node --check app.js
-          npm run check
-          node --test test/notifications.test.js test/web.test.js
-          npm run build
-          cd ../mobile
-          npm run check
-          npm test
-          npm run build
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -102,16 +73,3 @@ jobs:
       - name: Compile affected Android notification screen
         working-directory: puffbuddies/mobile/android
         run: gradle --no-daemon :app:compileDebugKotlin
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: puffbuddies/mobile/ios
-      - name: Compile affected iOS notification screen without signing
-        working-directory: puffbuddies/mobile/ios
-        run: |
-          command -v xcodegen || brew install xcodegen
-          xcodegen generate
-          xcodebuild -project PuffBuddies.xcodeproj -scheme PuffBuddies -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

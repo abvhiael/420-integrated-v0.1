@@ -1,0 +1,145 @@
+{
+  "milestone": "BAC-05",
+  "qualifiedHead": "d5afd41320d8a176605338cb62feb8c8253ee610",
+  "pr": 1977,
+  "run": 53183268145,
+  "job": 164691641402,
+  "conclusion": "success",
+  "documentationStages": 41,
+  "accountingEvidence": "23f8a1aa934b431309a4648b37913d4b9a6c6626",
+  "checks": [
+    {
+      "name": "Workers Builds: shutterbud",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Workers Builds: reeferreview",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "grow-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hz-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Workers Builds: 420-integrated-status",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Workers Builds: 420-integrated-explorer",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "mainObserved": "b27a99d64b0de5a3acfad24b81a02714d7742c48",
+  "nonoverlappingMainChanges": 15,
+  "scope": "Documentation only; existing exact-source V8 accounting evidence reused without redundant tests. Node test wrapper not separately executed."
+}

@@ -1,0 +1,69 @@
+{
+  "milestone": "BAC-06",
+  "run": 53191115240,
+  "artifactId": 18422620836,
+  "zipBytes": 21019978,
+  "zipSHA256": "3f647d7881c6eb12e1ab52d70fedbccb3870023bd11f97f1b89da6adab3ab369",
+  "zipIntegrity": "passed",
+  "memberChecksumsVerified": 19,
+  "visualInspection": [
+    "Chromium desktop 1920x900",
+    "Chromium tablet 1024x768 (vertical scroll)",
+    "Chromium mobile 390x844 (stacked and scrollable)"
+  ],
+  "browserResults": [
+    {
+      "browser": "chromium",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "originalZip": "Downloaded and independently checked in the session; binary not embedded in Git. Original Actions artifact subject to retention. Durable raw logs and browser reports retained in repository."
+}

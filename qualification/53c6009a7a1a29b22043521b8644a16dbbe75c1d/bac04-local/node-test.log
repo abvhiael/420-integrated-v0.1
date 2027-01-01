@@ -1,0 +1,17 @@
+TAP version 13
+# {"assertions":60235,"rounds":1943,"restores":145,"shoes":24,"cutCrossings":24,"finalRounds":24,"autoReplacements":12,"voids":1,"uniformIndexBoundaryChecks":830,"secureEntropyTested":true}
+# Subtest: BAC-04 complete shoe lifecycle, conservation, cut, recovery and confidentiality
+ok 1 - BAC-04 complete shoe lifecycle, conservation, cut, recovery and confidentiality
+  ---
+  duration_ms: 15414.685284
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15515.753573

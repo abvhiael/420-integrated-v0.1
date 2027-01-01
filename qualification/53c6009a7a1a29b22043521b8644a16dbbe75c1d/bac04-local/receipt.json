@@ -1,0 +1,22 @@
+{
+  "milestone": "BAC-04",
+  "qualifiedSource": "53c6009a7a1a29b22043521b8644a16dbbe75c1d",
+  "command": "node --test packages/baccarat/shoe.test.mjs",
+  "node": "22.16.0",
+  "assertions": 60235,
+  "completeShoes": 24,
+  "resolvedRounds": 1943,
+  "snapshotRestorations": 145,
+  "cutCrossings": 24,
+  "finalRounds": 24,
+  "seededReplacements": 12,
+  "secureCreationAndReplacement": true,
+  "preDealVoidRecovery": 417,
+  "sourceBlobs": {
+    "packages/baccarat/shoe.mjs": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+    "packages/baccarat/shoe.test.mjs": "f53d455ec9e3a52c34baf13b021e6eb5cc3dcb66",
+    "packages/baccarat/engine.mjs": "93947e6850929259a588b766d98678a4e9dd42e3",
+    "docs/games/classics/baccarat/v1/profile.json": "2a498974de0888fab1feebf58a04ead85574dbde"
+  },
+  "scope": "Private authority shoe and public allowlisted projection. No online transport or persistence adapter deployment. No BAC-03 requalification."
+}

@@ -1,0 +1,40 @@
+2027-01-01T20:08:47.1190123Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T20:08:47.1208151Z 4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad
+2027-01-01T20:08:50.3421396Z PB-11 web static checks: PASS
+2027-01-01T20:08:50.4146813Z ok 1 - notification preferences and opening use current same-origin authority
+2027-01-01T20:08:50.4154230Z ok 2 - browser renders current non-authoritative notification actions and clears hidden views
+2027-01-01T20:08:50.4411224Z ok 3 - authority generation invalidates all derived client state
+2027-01-01T20:08:50.4438609Z ok 4 - stale authority generation fails closed
+2027-01-01T20:08:50.4441134Z ok 5 - sign out clears token and derived state
+2027-01-01T20:08:50.4443869Z ok 6 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T20:08:50.4447602Z ok 7 - API denial does not become successful client authority
+2027-01-01T20:08:50.4450734Z ok 8 - profile media handoff is bounded to supported image types and size
+2027-01-01T20:08:50.4453832Z ok 9 - core web MVP and baseline safety controls are always present
+2027-01-01T20:08:50.4457719Z ok 10 - web surface includes basic accessibility and responsive requirements
+2027-01-01T20:08:50.4476008Z ok 11 - runtime configuration never claims live deployment
+2027-01-01T20:08:50.4479773Z ok 12 - browser source contains no persistent-authority storage primitive
+2027-01-01T20:08:50.4483497Z ok 13 - API action surface delegates protected decisions to server endpoints
+2027-01-01T20:08:50.4557211Z # tests 13
+2027-01-01T20:08:50.4558019Z # pass 13
+2027-01-01T20:08:50.4558291Z # fail 0
+2027-01-01T20:08:50.4558954Z # skipped 0
+2027-01-01T20:08:50.7635055Z PB-11 static build: PASS
+2027-01-01T20:08:50.8692397Z PB-12 mobile static checks: PASS
+2027-01-01T20:08:51.0100745Z ok 1 - authority generation invalidates mobile derived caches
+2027-01-01T20:08:51.0109741Z ok 2 - resume clears derived state before server revalidation
+2027-01-01T20:08:51.0112507Z ok 3 - secure session adapter never exposes alternate persistence
+2027-01-01T20:08:51.0117881Z ok 4 - mobile API requires injected HTTPS and fails closed
+2027-01-01T20:08:51.0132655Z ok 5 - mobile screens cover complete web-equivalent MVP surfaces
+2027-01-01T20:08:51.0135954Z ok 6 - client authority manufacturing is rejected
+2027-01-01T20:08:51.0139045Z ok 7 - device media and push inputs are bounded and opaque
+2027-01-01T20:08:51.0142295Z ok 8 - app links accept only verified HTTPS supported routes
+2027-01-01T20:08:51.0145764Z ok 9 - shell cannot operate network without deployed API config
+2027-01-01T20:08:51.0148445Z ok 10 - protected denial clears mobile derived state
+2027-01-01T20:08:51.0151077Z ok 11 - native projects use device-bound secure storage and no precise-location permission
+2027-01-01T20:08:51.0153532Z ok 12 - iOS and Android source expose baseline safety without premium condition
+2027-01-01T20:08:51.0156361Z ok 13 - mobile notifications preserve only current recipient feed and server-selected navigation
+2027-01-01T20:08:51.0197519Z # tests 13
+2027-01-01T20:08:51.0198119Z # pass 13
+2027-01-01T20:08:51.0198418Z # fail 0
+2027-01-01T20:08:51.0198969Z # skipped 0
+2027-01-01T20:08:51.1197221Z PB-12 repository mobile bundle build: PASS

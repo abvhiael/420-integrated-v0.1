@@ -1,0 +1,60 @@
+# PB-R01 — Deficiency and acceptance register
+
+Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pending applicable remediation/evidence. Confirmed source gaps are distinct from unverified operational obligations; lack of evidence is not a proven exploit or failing test. Severity is release-planning priority, not a vulnerability rating.
+
+| ID | Priority | Classification | Deficiency | Source evidence (under puffbuddies unless noted) | Owner |
+| --- | --- | --- | --- | --- | --- |
+| D01 | Critical | Confirmed | Non-durable storage and logical-only schema | storage/memory.py; persistence/schema.py | PB-R05 |
+| D02 | Critical | Observed gap in app subtree | Injected WSGI/API but no standalone executable composition root in subtree | api/wsgi.py; api/hardening.py | PB-R04 |
+| D03 | Critical | Confirmed | Manual token entry and non-deployed-only runtime | web/index.html; web/app.js; web/runtime-config.json | PB-R06/R14/R17 |
+| D04 | High | Confirmed | Native iOS placeholder destinations | mobile/ios/PuffBuddies/PuffBuddiesApp.swift | PB-R16 |
+| D05 | High | Confirmed | Native Android static labels | mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt | PB-R15 |
+| D06 | High | Confirmed | Native build emits manifest, no installable binary | mobile/scripts/build.mjs | PB-R15/R16 |
+| D07 | High | Confirmed | Manual profile ID for safety; contextual UX incomplete | web/index.html; web/app.js | PB-R12/R14 |
+| D08 | High | Confirmed | Discovery limited to basic text cards; profile load does not populate form | web/app.js; web/index.html | PB-R07/R08/R14 |
+| D09 | High | Unverified current compatibility | Historical dependency interfaces; current contract/provider binding not established | integrations/ecosystem.py; PB-13 specification | PB-R02/R03 |
+| D10 | High | Unverified operational path | Private media storage/authorized delivery lifecycle not proven | web/api-client.js; PB-17 roadmap | PB-R07/R17 |
+| D11 | High | Unverified operational path | Messenger, notifications and moderation end-to-end operation not proven | PB-6/7/8 specifications; web/app.js | PB-R10/R11/R12 |
+| D12 | Medium | Confirmed UI limit | Premium availability display; approved checkout and settlement journey not proven | web/app.js; PB-10 specification | PB-R13 |
+| D13 | High | Confirmed evidence gap | Web tree differs from PB-16; historical job retrieval 404; no current browser/device evidence | Git tree comparison; PB-15/16 records | PB-R19 |
+| D14 | High | Open qualification obligation | Final current-main Level-3 closeout and deployment gates deferred | PB-16 qualification; live roadmap | PB-R17/R18/R20 |
+| D15 | High | Unverified operational path | Durable deletion, backup/restore, revocation propagation and operator readiness not proven | PB-17 roadmap | PB-R05/R12/R18 |
+
+## PB-R01 acceptance
+
+| Gate | Evidence | Status |
+| --- | --- | --- |
+| PB-R01.01 Inventory | PB-R01-BASELINE.md complete non-truncated subtree inventory and component classifications | Recorded |
+| PB-R01.02 Historical milestones | PB-0–PB-16 dispositions in baseline; original records preserved | Recorded |
+| PB-R01.03 Deficiencies | D01–D15 with scope, evidence and owner | Recorded |
+| PB-R01.04 Evidence reconciliation | Exact source tree comparison, PR states, historical records and retrieval limitation | Recorded |
+| PB-R01.05 User-facing inventory | PB-MVP-001–015 and promoted surfaces mapped | Recorded |
+| PB-R01.06 Registers | This register and milestone gates below | Recorded |
+| PB-R01.07 Roadmap | PB-R01–20 scope and exit gates, live roadmap handoff | Recorded |
+
+## Milestone acceptance register
+
+| Gate | Required acceptance evidence | State |
+| --- | --- | --- |
+| PB-R01 | All seven PB-R01 deliverables present and validated; no new runtime qualification asserted. | Records prepared; integration verification pending |
+| PB-R02 | Current interface and authority compatibility recorded; no invented PuffBuddies contract/address/service ID. | OPEN |
+| PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | OPEN |
+| PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | OPEN |
+| PB-R05 | Canonical state persists across restart with transactional invariants and migration/recovery qualification. | OPEN |
+| PB-R06 | Eligible adult can enter normally without copying a token; expiry/revocation and fail-closed decisions verified. | OPEN |
+| PB-R07 | User can create, view, edit and manage authorized photos and preferences; privacy and lifecycle preserved. | OPEN |
+| PB-R08 | Authorized compatible profiles returned and presented; privacy-preserving geography and exclusions verified. | OPEN |
+| PB-R09 | Two independent accounts can match only through reciprocal consent and terminate access. | OPEN |
+| PB-R10 | Matched accounts can communicate through canonical Messenger; revocation and dependency failure honoured. | OPEN |
+| PB-R11 | Applicable events deliver current privacy-minimized notifications and respect preferences/revocation. | OPEN |
+| PB-R12 | Users can invoke safety and account exit; authorized moderators process cases with accountable access. | OPEN |
+| PB-R13 | Approved settlement maps to entitlement only; safety and consent never purchasable; disabled offers explicit. | OPEN |
+| PB-R14 | Complete usable web-first core journey across desktop/tablet/mobile browsers. | OPEN |
+| PB-R15 | Installable Android candidate and supported flows qualified where toolchain exists; external gates explicit. | OPEN |
+| PB-R16 | Compiled iOS candidate and supported flows qualified where toolchain exists; external gates explicit. | OPEN |
+| PB-R17 | All achievable deployment preparation complete; genuine live-only obligations explicitly owned by PB-17. | OPEN |
+| PB-R18 | No unresolved critical/high repository security/privacy defect in intended release scope. | OPEN |
+| PB-R19 | Applicable pre-testnet gates pass with exact-candidate durable evidence; no stale or skipped passes. | OPEN |
+| PB-R20 | Reconciled deployable candidate merged and independently verified; explicit live gates remain, no implementation gaps silently deferred. | OPEN |
+
+Each later closure records candidate SHA, affected tests, actual outcomes, retained evidence applicability, outstanding external gates and integration receipt. Preserve this baseline as historical evidence; update status only after evidence. PB-R01 does not authorize additional scope, product features, spending or deployment. No runtime code changes required for the assigned inventory/reconciliation milestone.

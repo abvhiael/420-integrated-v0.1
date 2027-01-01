@@ -1,7 +1,9 @@
 # PuffBuddies testnet / live-release work roadmap
 
 ## Status
-Repository implementation and repository-side audit work through **PB-16 — Security/privacy audit** is complete.
+Historical repository implementation and repository-side audit work through **PB-16 — Security/privacy audit** is recorded complete within its original scope.
+
+Current pre-testnet implementation deficiencies and qualification are owned by [PB-R01–PB-R20](PUFFBUDDIES-PRE-TESTNET-RECONCILIATION-ROADMAP.md). PB-R20 closure is required before PB-17 entry; achievable implementation must not be deferred as a live gate.
 
 This document is the canonical home for PuffBuddies work that cannot be honestly completed without deployed environments, live credentials, production-equivalent dependencies, operator access, device/store signing, or other external release infrastructure.
 

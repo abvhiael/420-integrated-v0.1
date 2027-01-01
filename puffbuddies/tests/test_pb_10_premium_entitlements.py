@@ -116,4 +116,28 @@ class PB10PremiumTests(unittest.TestCase):
   with self.assertRaises(PremiumDenied):
    assert_entitlement_not_interpersonal_authority({"block_override":True})
 
+ def test_stale_and_future_observations_fail_closed(self):
+  for stamp in (100,402):
+   p=replace(self.payment(),observed_at_epoch=stamp)
+   with self.assertRaises(PremiumDenied):
+    grant_entitlements(profile_id=ProfileId("alice"),account_binding=self.binding(),offer=self.offer(),
+      payment_ref="pay:1",reader=Reader(p),now_epoch=401,current_policy_version="premium-v1")
+   with self.assertRaises(PremiumDenied):
+    reconcile_entitlement(self.grant()[0],offer=self.offer(),payment_ref="pay:1",account_binding=self.binding(),
+      reader=Reader(p),now_epoch=401,current_policy_version="premium-v1")
+
+ def test_expiry_without_pay_dependency_and_terminal_state(self):
+  e=self.grant()[0];r=Reader(self.payment());r.fail=True
+  x=reconcile_entitlement(e,offer=self.offer(),payment_ref="pay:1",account_binding=self.binding(),
+    reader=r,now_epoch=e.expires_at_epoch,current_policy_version="premium-v1")
+  self.assertEqual(x.state,EntitlementState.EXPIRED)
+  self.assertEqual(reconcile_entitlement(x,offer=self.offer(),payment_ref="pay:1",account_binding=self.binding(),
+    reader=r,now_epoch=e.expires_at_epoch+1,current_policy_version="premium-v1"),x)
+  self.assertFalse(feature_allowed(e,profile_id=ProfileId("alice"),feature=e.feature,
+    lifecycle=LifecycleState.ACTIVE,now_epoch=e.issued_at_epoch-1,current_policy_version="premium-v1"))
+
+ def test_noncanonical_feature_denied(self):
+  with self.assertRaises(PremiumDenied):
+   replace(self.offer(),features=frozenset({"FORCE_MATCH"}))
+
 if __name__=="__main__":unittest.main()

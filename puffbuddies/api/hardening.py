@@ -72,6 +72,8 @@ _ROUTE_LIST = (
     _route("matches", "GET", "/matches"),
     _route("messenger_entry", "POST", "/messenger/entry", mutating=True,
            body_limit=JSON_LIMIT, content_types=("application/json",)),
+    _route("messenger_context", "POST", "/messenger/context", mutating=True, body_limit=JSON_LIMIT, content_types=("application/json",)),
+    _route("messenger_exchange", "POST", "/messenger/exchange", mutating=True, body_limit=JSON_LIMIT, content_types=("application/json",)),
     _route("notifications", "GET", "/notifications"),
     _route("notification_device_post", "POST", "/notifications/device", mutating=True,
            body_limit=JSON_LIMIT, content_types=("application/json",)),

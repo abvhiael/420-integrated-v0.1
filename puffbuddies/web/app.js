@@ -1,6 +1,7 @@
 import {clientState} from "./state.js";
 import {createApiClient,ApiError} from "./api-client.js";
 import {WalletLogin} from "./wallet-login.js";
+import {mountMessenger} from "./messenger-panel.js";
 
 const $=(id)=>document.getElementById(id);
 let runtime;
@@ -13,7 +14,7 @@ let discoveryRequest=0;
 let discoveryBusy=false;
 let matchRequest=0;
 let relationshipBusy=false;
-function clearMatchView(){matchRequest++;clientState.matches=[];$("match-list")?.replaceChildren();}
+function clearMatchView(){matchRequest++;clientState.matches=[];$("match-list")?.replaceChildren();$("messenger-panel")?.replaceChildren();}
 function clearDiscoveryView(){
   discoveryRequest++;discoveryCursor=null;discoveryBusy=false;
   clientState.discovery=[];
@@ -205,16 +206,19 @@ async function safety(profileId,action,details,consentEpoch){
 }
 
 async function openMessenger(profileId,consentEpoch){
+  const epoch=authEpoch,revision=matchRequest;
   const data=await guarded(()=>api.messengerEntry(profileId,consentEpoch),"entry-output");
-  if(!data)return;
+  if(!data||epoch!==authEpoch||revision!==matchRequest)return;
   clientState.applyAuthorityGeneration(generationOf(data));
-  if(data.allowed!==true || typeof data.entryRef!=="string") {
-    setOutput("entry-output","Messaging entry denied.",true);return;
-  }
-  const url=new URL(runtime.messengerEntry,location.origin);
-  url.searchParams.set("entry",data.entryRef);
-  location.assign(url.href);
+  if(data.allowed!==true||!data.context){setOutput("entry-output","Canonical Messenger entry unavailable.",true);return;}
+  await guarded(()=>mountMessenger($("messenger-panel"),api,data.context,()=>epoch===authEpoch&&revision===matchRequest),"entry-output");
 }
+$("messenger-device").addEventListener("click",()=>guarded(async()=>{
+  const epoch=authEpoch,revision=matchRequest;
+  const ctx=await api.messengerContext({});
+  if(epoch!==authEpoch||revision!==matchRequest)return;
+  await mountMessenger($("messenger-panel"),api,ctx,()=>epoch===authEpoch&&revision===matchRequest);
+},"entry-output"));
 
 async function loadVerification(){
   const data=await guarded(()=>api.verification(),"profile-output");if(!data)return;
@@ -245,7 +249,7 @@ async function loadDiscovery({next=false}={}){
 }
 async function loadMatches(){
   const epoch=authEpoch,request=++matchRequest;
-  $("match-list").replaceChildren();
+  $("match-list").replaceChildren();$("messenger-panel")?.replaceChildren();
   const data=await guarded(()=>api.matches(),"entry-output");if(!data||epoch!==authEpoch||request!==matchRequest)return;
   clientState.cacheMatches(data.items||[],generationOf(data));
   renderCards("match-list",clientState.matches,"match");

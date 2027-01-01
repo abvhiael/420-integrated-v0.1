@@ -1,0 +1,9 @@
+2027-01-01T19:32:07.1840900Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T19:32:07.1862642Z 02a9db798951ed28061538c30abd865719aa6b3c
+2027-01-01T19:32:22.7897665Z [36;1mpython -m unittest -v puffbuddies.tests.test_pb_r10_messenger.MessengerJourney.test_actual_owner_contracts_and_consent[0m
+2027-01-01T19:32:27.5049023Z test_actual_owner_contracts_and_consent (puffbuddies.tests.test_pb_r10_messenger.MessengerJourney.test_actual_owner_contracts_and_consent) ... FAIL
+2027-01-01T19:32:27.8474098Z FAIL: test_actual_owner_contracts_and_consent (puffbuddies.tests.test_pb_r10_messenger.MessengerJourney.test_actual_owner_contracts_and_consent)
+2027-01-01T19:32:27.8476182Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/tests/test_pb_r10_messenger.py", line 171, in test_actual_owner_contracts_and_consent
+2027-01-01T19:32:27.8479664Z AssertionError: 503 != 200 : ('request', 503, {'error': 'request_denied', 'requestId': '[redacted]'})
+2027-01-01T19:32:27.8480536Z Ran 1 test in 4.495s
+2027-01-01T19:32:27.8481020Z FAILED (failures=1)

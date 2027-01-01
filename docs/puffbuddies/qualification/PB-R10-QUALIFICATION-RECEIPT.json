@@ -1,0 +1,73 @@
+{
+  "schema": "puffbuddies-pb-r10-qualification-v1",
+  "status": "REPOSITORY_MESSENGER_QUALIFICATION_PASS",
+  "baseline": "594b801099abdad8d7c411a0d2c5f23d251c15f8",
+  "initial_source": "a0c03f5b2e61a6a7d7d5bdbb5b8a70ca27531d67",
+  "qualified_source": "aa2fe06046e35e618c04f5cbae9a207715e8f480",
+  "reconciliation_main": "f808f96ad5d003c83431711b34b29291b2343946",
+  "evidence": [
+    {
+      "path": "docs/puffbuddies/qualification/PB-R10-JOB-164707024758.log",
+      "git_blob_sha": "e80662efd39c778e0898588433b90ec091548a76",
+      "source": "a0c03f5b2e61a6a7d7d5bdbb5b8a70ca27531d67",
+      "run": 53188127734,
+      "job": 164707024758,
+      "conclusion": "failure",
+      "retained": "25 domain and signed-receipt tests passed; integrated fixture bytecode-path failure."
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R10-WEB-JOB-164707024926.log",
+      "git_blob_sha": "794981c51330fdb3ebeb5178eaa5ecde97fd8464",
+      "source": "a0c03f5b2e61a6a7d7d5bdbb5b8a70ca27531d67",
+      "run": 53188127734,
+      "job": 164707024926,
+      "conclusion": "success",
+      "retained": "14 web tests, static checks and build passed."
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R10-CORRECTIVE-JOB-164707681226.log",
+      "git_blob_sha": "6750298a71a4f75eb2614bc3af6e0d0f5e6f32e7",
+      "source": "02a9db798951ed28061538c30abd865719aa6b3c",
+      "run": 53188343330,
+      "job": 164707681226,
+      "conclusion": "failure",
+      "retained": "Device registration progressed; conversation preflight failed in unfunded local smart-account fixture; opaque request ID redacted."
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R10-CORRECTIVE-JOB-164708236804.log",
+      "git_blob_sha": "4ab0fbd537ea23e2380c3b52c2cd64817d0d22ff",
+      "source": "aa2fe06046e35e618c04f5cbae9a207715e8f480",
+      "run": 53188520967,
+      "job": 164708236804,
+      "conclusion": "success",
+      "retained": "Actual local two-account TLS Messenger ingress, canonical EVM contracts and PostgreSQL journey passed."
+    }
+  ],
+  "tests": {
+    "domain": 25,
+    "web": 14,
+    "actual_integrated": 1,
+    "total": 40,
+    "passed": 40,
+    "remaining_failures": 0
+  },
+  "corrective_scope": [
+    "puffbuddies/tests/test_pb_r10_messenger.py",
+    ".github/workflows/puffbuddies-r10-focused.yml"
+  ],
+  "limitations": [
+    "Local actual Messenger owner and contracts with test Wallet/Identity session owners and EVM RPC fixture.",
+    "Owner-controlled directory enrollment locally provisioned; production association and approval unverified.",
+    "Web client crypto/API/static qualification, not actual browser/packaged Wallet device qualification.",
+    "Application-scoped owner access revoked immediately; already prepared native chain transactions are not automatically cancelled.",
+    "No production deployment or network finality claimed."
+  ],
+  "ci": {
+    "focused_automatic_runs": 3,
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "passing_web_or_domain_restarts": 0,
+    "additional_live_infrastructure_spend": 0
+  },
+  "disposition": "COMPLETE upon verified repository integration; next PB-R11"
+}

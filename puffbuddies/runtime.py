@@ -1,6 +1,9 @@
 """Executable PB-R04 service composition and strict operator configuration."""
 from dataclasses import dataclass, field
 import ipaddress
+import hmac
+from socketserver import ThreadingMixIn
+from puffbuddies.integrations.messenger_bridge import MessengerBridge,SOURCE
 import json
 import os
 from pathlib import Path
@@ -45,6 +48,10 @@ class RuntimeConfig:
     local_sqlite_qualification: bool=False
     wallet_control_key: str | None=field(default=None,repr=False)
     area_links: tuple=()
+    messenger_config: dict | None=field(default=None,repr=False)
+    messenger_ingress: str | None=field(default=None,repr=False)
+    messenger_source_key: str | None=field(default=None,repr=False)
+    messenger_context_key: str | None=field(default=None,repr=False)
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -99,7 +106,7 @@ class RuntimeConfig:
         with open(config_file,"rb") as f:raw=f.read(65537)
         if len(raw)>65536:raise ValueError("runtime config too large")
         cfg=strict_object(raw)
-        if set(cfg)-{"area_links"}!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
+        if set(cfg)-{"area_links","messenger"}!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
                        "provider_config","private_bindings","eligibility_policy","premium_policy","area_cells","worker_interval"} or cfg["schema"]!="puffbuddies-runtime-v1":
             raise ValueError("invalid runtime configuration")
         if not isinstance(cfg["allowed_hosts"],list) or not all(isinstance(x,str) for x in cfg["allowed_hosts"]) or len(set(cfg["allowed_hosts"]))!=len(cfg["allowed_hosts"]):
@@ -113,7 +120,7 @@ class RuntimeConfig:
                    cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
                    env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
                    env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
-                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()))
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()),cfg.get("messenger"),env.get("PB_MESSENGER_INGRESS"),env.get("PB_MESSENGER_SOURCE_KEY"),env.get("PB_MESSENGER_CONTEXT_KEY"))
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -135,8 +142,11 @@ class Runtime:
             from puffbuddies.storage.postgres import PostgresStore
             self.store=PostgresStore(config.database_url,config.database_fence_dir,
                                       allow_local=config.local_postgres_qualification)
+        messenger=None
+        if config.messenger_config is not None:
+            messenger=MessengerBridge(config.messenger_config,config.messenger_ingress,config.messenger_source_key,config.messenger_context_key,self.providers.chain.config.chain_id,clock)
         self.gateway=DomainGateway(self.store,self.providers,eligibility_policy=config.eligibility_policy,
-            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links)
+            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links,messenger=messenger)
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,
             rate_limiter=self.store,replay_guard=self.store,audit_sink=self.store,allowed_hosts=config.hosts,
             require_https=require_https)
@@ -194,6 +204,19 @@ class Runtime:
 
     def __call__(self,environ,start_response):
         path=environ.get("PATH_INFO","")
+        if path==SOURCE:
+            approved=False;status=403
+            bridge=self.gateway.messenger
+            try:
+                if bridge is None or environ.get("HTTP_HOST") not in self.config.hosts or environ.get("wsgi.url_scheme")!="https" or environ.get("REQUEST_METHOD")!="POST" or environ.get("QUERY_STRING") or environ.get("HTTP_ORIGIN") or environ.get("HTTP_COOKIE") or not hmac.compare_digest(environ.get("HTTP_AUTHORIZATION",""),"Bearer "+bridge.source_key):
+                    raise ValueError("private owner only")
+                size=int(environ.get("CONTENT_LENGTH","0"))
+                if not 1<=size<=4096 or environ.get("CONTENT_TYPE")!="application/json":raise ValueError("invalid request")
+                approved=self.gateway.messenger_source(strict_object(environ["wsgi.input"].read(size)));status=200
+            except Exception:pass
+            body=b'{"approved":true}' if approved else b'{"approved":false}'
+            start_response("200 OK" if status==200 else "403 Forbidden",[("Content-Type","application/json"),("Cache-Control","no-store"),("Content-Length",str(len(body)))])
+            return [body]
         if path in ("/healthz","/readyz"):
             allowed=(environ.get("HTTP_HOST") in self.config.hosts and
                      (not self.require_https or environ.get("wsgi.url_scheme")=="https") and
@@ -226,7 +249,17 @@ class QuietHandler(WSGIRequestHandler):
             env["HTTPS"]="on"
         return env
 
-class PrivateServer(WSGIServer):
+class PrivateServer(ThreadingMixIn,WSGIServer):
+    daemon_threads=True
+    slots=threading.BoundedSemaphore(24)
+    def process_request(self,request,client_address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request);return
+        try:super().process_request(request,client_address)
+        except BaseException:self.slots.release();raise
+    def process_request_thread(self,request,client_address):
+        try:super().process_request_thread(request,client_address)
+        finally:self.slots.release()
     tls_context=None
     def get_request(self):
         conn,addr=super().get_request()

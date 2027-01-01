@@ -41,6 +41,8 @@ from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revoc
 from puffbuddies.domain.profile_details import parse_cannabis, cannabis_self, use_for, allowed_for, FIELD_MAP
 from puffbuddies.storage.private_objects import PrivateObjects
 from puffbuddies.domain.discovery_paging import AreaPolicy, Continuations, Position
+from puffbuddies.integrations.messenger_bridge import DEVICE,PAIR
+from threading import BoundedSemaphore
 
 REF=re.compile(r"^pb-[0-9a-f]{48}$")
 OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,160}$")
@@ -79,7 +81,7 @@ class HandoffPorts:
 
 class DomainGateway:
     def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
-                 ports=None,clock=time.time,area_links=()):
+                 ports=None,clock=time.time,area_links=(),messenger=None):
         self.store,self.providers=store,providers
         self.policy,self.premium_policy=eligibility_policy,premium_policy
         self.cells=frozenset(area_cells)
@@ -87,6 +89,8 @@ class DomainGateway:
             raise ValueError("invalid approved coarse area catalogue")
         self.ports=ports or HandoffPorts()
         self.clock=clock
+        self.messenger=messenger
+        self.messenger_slots=BoundedSemaphore(4)
         self.objects=PrivateObjects(store)
         self.areas=AreaPolicy(self.cells,area_links)
         self.continuations=Continuations(clock)
@@ -97,6 +101,7 @@ class DomainGateway:
             "discovery":self.discovery,"discovery_page":self.discovery_page,
             "discovery_preferences_get":self.discovery_preferences_get,"discovery_preferences_put":self.discovery_preferences_put,"relationship_action":self.relationship_action,
             "matches":self.matches,"messenger_entry":self.messenger_entry,
+            "messenger_context":self.messenger_context,"messenger_exchange":None,
             "notifications":self.notifications,"notification_device_post":self.device_post,
             "notification_device_delete":self.device_delete,"safety_action":self.safety_action,
             "visibility":self.visibility,"lifecycle":self.lifecycle,
@@ -110,6 +115,8 @@ class DomainGateway:
             raise ApiDenied("unknown route")
         if int(self.clock())>=session.expires_at_epoch or session.revoked:
             raise ApiDenied("session expired")
+        if route_id=="messenger_exchange":
+            return self.messenger_exchange(session,payload)
         try:
             # Dependency failure or invalid mutation rolls back local canonical writes.
             # Rate/replay reservation is separate and remains consumed on failure.
@@ -594,12 +601,71 @@ class DomainGateway:
             if len(items)>=50:break
         return 200,{"items":items}
 
+    def _messenger_scope(self,p,data,operation):
+        if self.messenger is None:raise DependencyUnavailable("Messenger owner unconfigured")
+        if operation in DEVICE:
+            if "profileId" in data or "consentEpoch" in data:raise ApiDenied("device scope")
+            self._ordinary(p)
+            return {"actor":str(p),"peer":str(p),"context_id":"device"},None
+        if operation not in PAIR:raise ApiDenied("invalid Messenger operation")
+        q=target(data.get("profileId"))
+        pair,_=load_pair(self.store,p,q)
+        epoch=data.get("consentEpoch")
+        if type(epoch) is not int:raise ApiDenied("consent epoch required")
+        require_consent_epoch(pair,epoch)
+        self._matched(p,q)
+        return self.messenger.scope(str(p),str(q),epoch),epoch
+
+    def messenger_context(self,p,payload):
+        data=shape(payload,(),("profileId","consentEpoch"))
+        scope,epoch=self._messenger_scope(p,data,"keys" if "profileId" in data else "devices")
+        return 200,self.messenger.public_context(scope,epoch)
+
+    def messenger_exchange(self,session,payload):
+        # Never hold the canonical repository lock during an owner callback.
+        if self.messenger is None or not self.messenger_slots.acquire(blocking=False):
+            raise DependencyUnavailable("Messenger owner unavailable")
+        try:
+            data=shape(payload,("operation","payload","walletProof"),("profileId","consentEpoch"))
+            operation=data["operation"]
+            with self.store.transaction():
+                p=ProfileId(self.store.subject(session))
+                scope,_=self._messenger_scope(p,data,operation)
+            result=self.messenger.exchange(scope,operation,data["payload"],data["walletProof"])
+            with self.store.transaction():
+                p=ProfileId(self.store.subject(session))
+                if self._messenger_scope(p,data,operation)[0]!=scope or int(self.clock())>=session.expires_at_epoch:
+                    raise ApiDenied("Messenger authority changed")
+                return GatewayResult(200,result,self.store.marker(str(p)).generation)
+        except (PermissionError,ValueError,TypeError):
+            raise ApiDenied("Messenger operation denied") from None
+        finally:self.messenger_slots.release()
+
+    def messenger_source(self,body):
+        if self.messenger is None:return False
+        try:
+            data=shape(body,("scope","operation"))
+            s=shape(data["scope"],("actor","peer","context_id"))
+            p,q=target(s["actor"]),target(s["peer"])
+            op=data["operation"]
+            with self.store.transaction():
+                if op in DEVICE and p==q and s["context_id"]=="device":
+                    self._ordinary(p);return True
+                if op not in PAIR or p==q:return False
+                pair,_=load_pair(self.store,p,q)
+                self._matched(p,q)
+                return self.messenger.scope(str(p),str(q),pair.consent_epoch)==s
+        except Exception:return False
+
     def messenger_entry(self,p,payload):
         data=shape(payload,("profileId",),("consentEpoch",))
         q=target(data["profileId"])
         pair,_=load_pair(self.store,p,q)
         require_consent_epoch(pair,data.get("consentEpoch"))
         mp,at,am,bt,bm,_=self._matched(p,q)
+        if self.messenger is not None:
+            scope,epoch=self._messenger_scope(p,{"profileId":str(q),"consentEpoch":data.get("consentEpoch")},"keys")
+            return 200,{"allowed":True,"context":self.messenger.public_context(scope,epoch)}
         if self.ports.messenger_bindings is None or self.ports.messenger_entry is None:
             raise DependencyUnavailable("Messenger private handoff unavailable")
         a,b=self.ports.messenger_bindings(p,q)

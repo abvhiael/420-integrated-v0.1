@@ -1,0 +1,349 @@
+{
+  "schema": "reefer-rr17-pretestnet-release-register-v1",
+  "checkpoint": "A",
+  "status": "CHECKPOINT_A_CLOSED",
+  "functionalReferenceSha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
+  "functionalReferenceTree": "2de8fa4dc19b31eb458d9644946c3ec980d476e2",
+  "reconciledBaseSha": "fd9b789b5240d921a6d9328ea3426ae6f5e52b6b",
+  "officialManifest": "developer-hub/manifests/testnet.json",
+  "liveQualificationComplete": false,
+  "launchAuthority": false,
+  "additionalPaidResourcesAuthorized": false,
+  "dependencies": [
+    {
+      "name": "420 Identity",
+      "serviceId": "420/service/identity/v1",
+      "qualification": "RR-R03",
+      "owner": "Wallet/Identity owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official finalized Identity420/Names420 addresses and code hashes; Wallet chain/origin, activation and revocation"
+    },
+    {
+      "name": "420 Rights",
+      "serviceId": "420/service/rights/v1",
+      "qualification": "RR-R06",
+      "owner": "Rights/Registry owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official Registry/Router, ABI/interface/code hashes and finalized provenance"
+    },
+    {
+      "name": "420 Storage",
+      "serviceId": "420/service/resource-protocol/v1",
+      "qualification": "RR-R05",
+      "owner": "Storage owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Qualified encrypted owner-scoped provider, independent retention and integrity recovery"
+    },
+    {
+      "name": "420 Search",
+      "serviceId": "420/service/search/v1",
+      "qualification": "RR-R07",
+      "owner": "Search/Indexer owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official Indexer finality/reorg, public projection and withdrawal"
+    },
+    {
+      "name": "420 Notifications",
+      "serviceId": "420/service/notifications/v1",
+      "qualification": "RR-R08",
+      "owner": "Notifications owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Consent, authenticated authority, delivery receipts and deduplication"
+    },
+    {
+      "name": "420Mail",
+      "serviceId": "420/service/mail/v1",
+      "qualification": "RR-R09",
+      "owner": "Mail owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Authorized internal sender and delivery, opt-in, receipt/replay; external SMTP/newsletters disabled"
+    }
+  ],
+  "evidence": [
+    {
+      "milestones": [
+        "RR-R01",
+        "RR-R02"
+      ],
+      "sourceSha": "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+      "mergeSha": "91cb41733f3bfbc15a9b80ea2184110c64ebb3eb",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1937,
+      "metadataBlob": "11f2d2f41e9cdb1257e13c817965c0590c293dc0",
+      "manifestBlob": "1c9b399b6248135335e4a9d3e34728baa3b4481f",
+      "manifestEntries": 33,
+      "metadataSourceKey": "implementation_sha"
+    },
+    {
+      "milestones": [
+        "RR-R03"
+      ],
+      "sourceSha": "dcc9bcded207327d58459141c15377657dd10a2c",
+      "mergeSha": "4fbb46f6719647be380659dad78936f71756e29d",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/dcc9bcded207327d58459141c15377657dd10a2c",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1940,
+      "metadataBlob": "0ddc08f9a316ad2b3a4eb4dd4f1b16849f8cfffd",
+      "manifestBlob": "ef45e16131e8ce583ad1983c83849c399c2c72ee",
+      "manifestEntries": 25,
+      "metadataSourceKey": "implementation_sha"
+    },
+    {
+      "milestones": [
+        "RR-R04"
+      ],
+      "sourceSha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+      "mergeSha": "75ba061158652192ee4a223e5281227bd4451b93",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1941,
+      "metadataBlob": "0186d73457bf9541ac008cac55a6627dda146e75",
+      "manifestBlob": "29c671575c441cdaddf7a222efe77cc70581ed6a",
+      "manifestEntries": 25,
+      "metadataSourceKey": "implementation_sha"
+    },
+    {
+      "milestones": [
+        "RR-R05"
+      ],
+      "sourceSha": "156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2",
+      "mergeSha": "bfaca21d08a9369365d0e8fc3277a976814ea7f8",
+      "archiveCommit": "1e34077ac71078abf1d715dbfb70126f56d94902",
+      "archivePath": "qualification/156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2/rr-r05",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R05-CLOSURE.md",
+      "metadataBlob": "203804fcbce1062458eed189b6b26ac0d09e8333",
+      "manifestBlob": "73fd7949e490336ac480cce045a50105098793f1",
+      "manifestEntries": 19,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R06"
+      ],
+      "sourceSha": "1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb",
+      "mergeSha": "8fcccbbf68575c503faa7a42b32bf55c6eecd21b",
+      "archiveCommit": "787b05b39d18b11766bc2d91d32aefdd664b190e",
+      "archivePath": "qualification/1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb/rr-r06",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R06-CLOSURE.md",
+      "metadataBlob": "bffa15546c9dd97290b5fecc4999f29a3995f13d",
+      "manifestBlob": "025a397d0e7547cbc53974758ce112654887e45c",
+      "manifestEntries": 40,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R07"
+      ],
+      "sourceSha": "b292a7c5293442c15b21bb0a3978986af3f402b1",
+      "mergeSha": "332c79ec033954b9293ce3a8e649fac1bd86e038",
+      "archiveCommit": "0cef4bb59508928577ec6de76c1ce99e27eb45bd",
+      "archivePath": "qualification/b292a7c5293442c15b21bb0a3978986af3f402b1/rr-r07",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R07-CLOSURE.md",
+      "metadataBlob": "2090e5d486343f60dacde78a42d2e963b0fcfd8d",
+      "manifestBlob": "81ff29be6489ffa87a1be456d1f3540cdab63042",
+      "manifestEntries": 13,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R08"
+      ],
+      "sourceSha": "43cd58512d3ad51c88809f14d10d244cbbfb491d",
+      "mergeSha": "08c6214b9b65eb7adc205de4cf118953433a76ff",
+      "archiveCommit": "508696a15fc700800ecf54d9acc054e05915d26b",
+      "archivePath": "qualification/43cd58512d3ad51c88809f14d10d244cbbfb491d/rr-r08",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R08-CLOSURE.md",
+      "metadataBlob": "47908c8299c6d5e06dec37ef0f4d026d65b4e2c1",
+      "manifestBlob": "f48aa24658c82e0f6457362a7d4e66a0ffd4a68e",
+      "manifestEntries": 21,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R09"
+      ],
+      "sourceSha": "f49f5658d5bc35523704451e58487d8476484deb",
+      "mergeSha": "4411c3c26cac5f6d42940c7d75095c235292238b",
+      "archiveCommit": "da8596ff3949e224f03aeeff6d507a229bf35c7f",
+      "archivePath": "qualification/f49f5658d5bc35523704451e58487d8476484deb/rr-r09",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R09-CLOSURE.md",
+      "metadataBlob": "ecbd962c451ffb43337d57fa9a21927829038398",
+      "manifestBlob": "eed3a585cf8c6cf1b386adce09eee37c81eb5262",
+      "manifestEntries": 33,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R10"
+      ],
+      "sourceSha": "5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc",
+      "mergeSha": "612baa1923b07991ba4df3e0521a487271fdd8e7",
+      "archiveCommit": "ee511ecc017459254d3614162a3273e092eca854",
+      "archivePath": "qualification/5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc/rr-r10",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R10-CLOSURE.md",
+      "metadataBlob": "492056ee457e0dc317ae15658c516d614ac55381",
+      "manifestBlob": "b84b161ea98ebd89170c1a27d9b6c307ef857e58",
+      "manifestEntries": 13,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R11"
+      ],
+      "sourceSha": "f55159c891c20f3e94327a570a3849a341b31884",
+      "mergeSha": "7e655aee54178b696ca11927d71cb50c42c36572",
+      "archiveCommit": "d8ad7f2df25b0ecff42c631ffe043db6823dace4",
+      "archivePath": "qualification/f55159c891c20f3e94327a570a3849a341b31884/rr-r11",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R11-CLOSURE.md",
+      "metadataBlob": "83005149c23a69b6d0e39cd9b47aaa8c8111591f",
+      "manifestBlob": "0d4f66722a7c6b59739a046f5ceea4c9079db5e5",
+      "manifestEntries": 15,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R12"
+      ],
+      "sourceSha": "3f26243e0889eebb1ef6e7a19140c6425d487903",
+      "mergeSha": "736ea455c6325fd68e2831b1e1757d3be2d36834",
+      "archiveCommit": "38d75b65e357f7d63129a08edfe660bf44bbce5f",
+      "archivePath": "qualification/3f26243e0889eebb1ef6e7a19140c6425d487903/rr-r12",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R12-CLOSURE.md",
+      "metadataBlob": "11bbe871921edebdb176c81180bd3b779a6c4676",
+      "manifestBlob": "7926c17ebd31097b9f71931a9841a5bb6cad72c4",
+      "manifestEntries": 22,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R13"
+      ],
+      "sourceSha": "eb4c4805a17588dd451005dbc5f4a7f8d31268b2",
+      "mergeSha": "8bbf4fb915b4f927d01d2c1255c2a7585dbf689a",
+      "archiveCommit": "77ef9efdb1e0ec038f9b14b11eeae92305b61705",
+      "archivePath": "qualification/eb4c4805a17588dd451005dbc5f4a7f8d31268b2/rr-r13",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R13-CLOSURE.md",
+      "metadataBlob": "05dafa42a467e45e4bd2d6bca1e10bfafbaf98f1",
+      "manifestBlob": "90c236813b9765c54edb4248235cf0ac4c8101d8",
+      "manifestEntries": 16,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R14"
+      ],
+      "sourceSha": "41159f101461d6f3972a833c633d5d0faf60373c",
+      "mergeSha": "09576780e245939698803bc3fa8dc1c9fa862e17",
+      "archiveCommit": "a776d4eac23753985bb1f814ec92cb4c0f259b5e",
+      "archivePath": "qualification/41159f101461d6f3972a833c633d5d0faf60373c/rr-r14",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R14-CLOSURE.md",
+      "metadataBlob": "29dff2752f0468dafb65e62e97e4ff9d20ea2d87",
+      "manifestBlob": "caba2922696f69bb4199b45d739c7e484969383e",
+      "manifestEntries": 32,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R15"
+      ],
+      "sourceSha": "816296db678b884bb7d4a280327a8dc5eaa34eb4",
+      "mergeSha": "0ba2e72b9c47fa13349ac1c7d9bb58d8cd6ad935",
+      "archiveCommit": "a1fecb9e119a31ee6ca64baf064751de974cae3d",
+      "archivePath": "qualification/816296db678b884bb7d4a280327a8dc5eaa34eb4/rr-r15",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R15-CLOSURE.md",
+      "metadataBlob": "c06acc6c638422d86cf123496eb0a0348d3bc703",
+      "manifestBlob": "88909ec32ddd1a183bee6a102550c6090b6bb5c0",
+      "manifestEntries": 8,
+      "metadataSourceKey": "qualified_source_sha"
+    },
+    {
+      "milestones": [
+        "RR-R16"
+      ],
+      "sourceSha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
+      "mergeSha": "a154e1bf045ad35e77b6d766514428beafdf0872",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3/rr-r16",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R16-CLOSURE.md",
+      "metadataBlob": "bd0ecb60318fdbaaccde5257d4e0c106c453614b",
+      "manifestBlob": "066b21bcb676bdb079ab6164f9c7993a0f9e944f",
+      "manifestEntries": 27,
+      "metadataSourceKey": "final_source_sha"
+    }
+  ],
+  "security": {
+    "repositoryRegister": "docs/reefer-review/RR-R15-SECURITY.md",
+    "liveGates": [
+      "independent deployed security review",
+      "approved distributed ingress controls",
+      "credential custody and rotation",
+      "hosted alert routing and retention",
+      "mounted-state and remote-provider restore rehearsal",
+      "live RPO/RTO agreement"
+    ],
+    "repositoryDisposition": "CLOSED_REPOSITORY_LOCAL",
+    "independentLiveDisposition": "NOT_RUN"
+  },
+  "allowedNonfunctionalDelta": [
+    "bong-goggles/",
+    "docs/reefer-review/RR-R16-CLOSURE.md",
+    "docs/reefer-review/RR-R16-QUALIFICATION.md",
+    "docs/reefer-review/RR-R-ROADMAP.md",
+    "docs/reefer-review/RR-R17-RELEASE.json",
+    "docs/reefer-review/RR-R17-RUNBOOK.md",
+    "docs/reefer-review/RR-R17-LIVE-HANDOFF.md",
+    "scripts/verify-reefer-review-rr17-release.py"
+  ],
+  "liveMilestones": [
+    "RR-R18",
+    "RR-R19",
+    "RR-R20"
+  ],
+  "integration": {
+    "pullRequest": 1962,
+    "qualifiedSourceSha": "996af27f47d61dc44d840f547336e32cce70a8d4",
+    "qualifiedTree": "3736f3eab7026886fe434fbec74ea51609fee287",
+    "reconciledCandidateSha": "b92939cbe9bca8bbf6de699751ae15fc51f62aec",
+    "releaseSha": "b3591f87703674e25aae94eb075b856d0663ff00",
+    "releaseTree": "1c1488034a61d36036c36b2d859e1d4375b07645",
+    "mergedAt": "2027-01-01T00:45:26Z",
+    "qualificationRun": 53064069247,
+    "qualificationJob": 164315742131,
+    "archiveCommit": "7c7d903c1bd91cbb4e23f2b7de8c60cab31c0512",
+    "archivePath": "qualification/996af27f47d61dc44d840f547336e32cce70a8d4/rr-r17",
+    "independentReadback": "PASS",
+    "temporaryTriggerRetirement": "3f981f27cd5732a4456b71d98129bfcfb2ba638e",
+    "closureReceipt": "docs/reefer-review/RR-R17-CLOSURE.md",
+    "reconciliation": "Only 12 unrelated BongGoggles artwork additions distinguish verified source from merged release. No application, configuration, dependency or release-verifier change."
+  },
+  "next": {
+    "milestone": "RR-R18",
+    "status": "BLOCKED_OFFICIAL_TESTNET_MANIFEST_AND_APPROVED_INFRASTRUCTURE",
+    "liveQualificationComplete": false
+  }
+}

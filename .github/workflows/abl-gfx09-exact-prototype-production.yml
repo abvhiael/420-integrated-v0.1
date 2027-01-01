@@ -1,0 +1,40 @@
+name: ABL GFX-09 exact prototype production 20270101
+on:
+  push:
+    branches:
+      - 'qualification/abl-gfx09-exact-prototypes-20270101-r1'
+    paths:
+      - '.github/workflows/abl-gfx09-exact-prototype-production.yml'
+permissions:
+  contents: write
+jobs:
+  exact-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install only static artwork dependencies
+        run: python -m pip install --disable-pip-version-check pillow==11.3.0 numpy==2.2.6 fonttools==4.59.0
+      - name: Reconstruct exact sources and render artwork and font specimens
+        run: python qualification/abl-gfx09/final/render-prototypes.py
+      - name: Preserve exact output commit on isolated qualification branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bong-goggles/web/assets/games/a-buds-life/history bong-goggles/web/assets/games/a-buds-life/cards
+          git add docs/games/a-buds-life/event-prototype-registry.json docs/games/a-buds-life/font-artwork-registry.json
+          git add qualification/abl-gfx09/final/qualification.json qualification/abl-gfx09/final/card-preview.jpg qualification/abl-gfx09/final/scene-preview.jpg qualification/abl-gfx09/final/font-specimens.jpg
+          git commit -m "Archive exact ABL GFX-09 static prototype output [skip ci]"
+          git push origin HEAD
+      - name: Retain review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: abl-gfx09-exact-prototype-review
+          path: |
+            qualification/abl-gfx09/final/qualification.json
+            qualification/abl-gfx09/final/*preview.jpg
+            qualification/abl-gfx09/final/font-specimens.jpg
+          if-no-files-found: error

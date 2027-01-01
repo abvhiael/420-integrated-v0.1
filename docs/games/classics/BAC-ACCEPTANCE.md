@@ -53,4 +53,17 @@ The private authority shoe module uses the unchanged BAC-03 engine. The normal s
 | BAC-04.11 | Versioned snapshot recovery, replay validation, corruption rejection and repeated pre-deal void recovery | Passed |
 | BAC-04.12 | Allowlisted public projection and future-order noninterference | Passed at module boundary |
 
-Node 22.16.0: 60,235 assertions, 24 complete seeded shoes, 1,943 resolved rounds, 145 snapshot restorations, 24 cut crossings, 24 final rounds, 12 seeded replacements and secure generation/replacement. Recovery after 417 consecutive pre-deal voids passed. [Original qualification log and receipt](https://github.com/abvhiael/420-integrated-v0.1/tree/d2a437bd03f2e232146fcb8d0b59aae74b1132fe/qualification/53c6009a7a1a29b22043521b8644a16dbbe75c1d/bac04-local). Formal integration closure is recorded separately after merge verification.
+Node 22.16.0: 60,235 assertions, 24 complete seeded shoes, 1,943 resolved rounds, 145 snapshot restorations, 24 cut crossings, 24 final rounds, 12 seeded replacements and secure generation/replacement. Recovery after 417 consecutive pre-deal voids passed. [Original qualification log and receipt](https://github.com/abvhiael/420-integrated-v0.1/tree/d2a437bd03f2e232146fcb8d0b59aae74b1132fe/qualification/53c6009a7a1a29b22043521b8644a16dbbe75c1d/bac04-local). BAC-04 was merged and independently verified. [Closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/3e2b278d5ccfa775317cf8bba91edbf7bd87ff3d/qualification/87d7a63b55979e3cdf4df5a6639e7a9b43d3f609/bac04-closure/receipt.json).
+
+## BAC-05 — Virtual chip accounting and settlement
+
+The isolated single-session authority ledger in `packages/baccarat/chips.mjs` uses integer hundredths of a chip and exact BigInt ratio arithmetic, with safe integer bounds and no cash, wallet, purchases, paid replenishment, transfer or redemption. Each session starts with 5,000 chips. A single Player, Banker or Tie selection reserves whole-chip stakes. Draft edits, undo, clear and repeat preserve available plus reserved balance. Confirmation locks the selection and advances the private authority shoe; settlement derives the outcome from the validated resolved shoe and returns the new session and acknowledged shoe together. Consumers must commit the pair atomically and enforce current revisions; multi-seat aggregation, authorization and transactional server persistence remain BAC-08. Void refunds the reserve; free reset is permitted only between rounds and retains the round high-water mark. The private replay log reconstructs balances and verifies round proofs; it is not authentication of storage.
+
+| Criterion | Acceptance evidence | Status |
+| --- | --- | --- |
+| BAC-05.01–03 | 5,000 chips, seven denominations, one selection or abstention | Passed |
+| BAC-05.04–06 | Stake adjustment, undo, clear/repeat and locked authoritative shoe | Passed |
+| BAC-05.07–10 | Player 1:1, Banker 19:20 profit, Tie 8:1, pushes and integer fractional credits | Passed |
+| BAC-05.11–13 | Insufficient balance, duplicate prevention, void refunds and free reset | Passed at module boundary |
+
+Independent exact-source V8 executions each passed 136,399 assertions, 45,000 settlement cases, all 36 canonical fixtures and 63 integrated denomination journeys. The Node test wrapper is provided; these executions directly evaluated the committed JavaScript function bodies, not the Node test runner. [Evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/23f8a1aa934b431309a4648b37913d4b9a6c6626/qualification/3258e5d25bf4d95b478a6a903e37a8580a939824/bac05-local). Integration closure requires applicable documentation qualification and independently verified merge. No live service or monetary economy is claimed.

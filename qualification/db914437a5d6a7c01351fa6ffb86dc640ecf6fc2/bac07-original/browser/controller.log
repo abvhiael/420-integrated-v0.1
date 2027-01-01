@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: draft, balance, shoe, and settled receipt survive reload; locked interruptions reconcile once
+ok 1 - draft, balance, shoe, and settled receipt survive reload; locked interruptions reconcile once
+  ---
+  duration_ms: 64.761454
+  type: 'test'
+  ...
+# Subtest: storage failure and stale writers preserve previous authoritative state
+ok 2 - storage failure and stale writers preserve previous authoritative state
+  ---
+  duration_ms: 3.040635
+  type: 'test'
+  ...
+# Subtest: practice, endurance, bounded displayed history and new game
+ok 3 - practice, endurance, bounded displayed history and new game
+  ---
+  duration_ms: 3352.132843
+  type: 'test'
+  ...
+# Subtest: corrupt storage is rejected without overwriting
+ok 4 - corrupt storage is rejected without overwriting
+  ---
+  duration_ms: 1.018305
+  type: 'test'
+  ...
+# {"rounds":120,"denominations":7}
+# Subtest: BAC-06 controller drives the qualified authority, no fabricated outcomes
+ok 5 - BAC-06 controller drives the qualified authority, no fabricated outcomes
+  ---
+  duration_ms: 149.411385
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3486.370246

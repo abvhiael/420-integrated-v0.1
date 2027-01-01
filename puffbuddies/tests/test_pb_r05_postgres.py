@@ -239,6 +239,8 @@ class PostgreSQLBackendTests(r04.BackendTests):
         # Cleanup must stop the backend before dropping its isolated database.
         self.addCleanup(self.stop_process)
 
+    def subscription_store(self):return self.database.store()
+
     def test_executable_backend_two_profiles_and_recovery(self):
         self.start_process()
         p,_=self.onboard("alice-token","Alice")

@@ -264,6 +264,8 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.ok("/lifecycle",token,"POST",{"action":"REACTIVATE"})["state"],"ACTIVE")
         return p,data
 
+    def subscription_store(self):return RuntimeStore(str(self.state))
+
     def test_subscription_tls_checkout_recovery(self):
         f=self.fixture;f.subscriptions=True
         cfg=f.config(self.origin);cfg["subscription_oracle"]={"feed_id":f.feed,"revision":7,"contract":pin(f.oracle)}
@@ -313,7 +315,7 @@ class BackendTests(unittest.TestCase):
         f.decisions[p]="INELIGIBLE"
         self.assertEqual(self.request(path,"alice-token","POST",{"action":"select","tier":"PREMIUM"})[0],403)
         self.stop_process()
-        store=RuntimeStore(str(self.state))
+        store=self.subscription_store()
         try:
             with store.transaction():
                 record=store.get("subscription",p)

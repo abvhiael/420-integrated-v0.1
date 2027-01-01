@@ -1,0 +1,42 @@
+{
+  "milestone": "BAC-01",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-02",
+  "nextStatus": "ACTIVE",
+  "pr": 1967,
+  "qualifiedHead": "692117a515b20664ad0b1fc59e0fe38cf46fdfc3",
+  "mergeCommit": "d8527be4edb0a7c89128964cd99d1ab6879ff90c",
+  "verifiedMain": "d8527be4edb0a7c89128964cd99d1ab6879ff90c",
+  "mergeTree": "d3d531964f7a22de719fa47a12ea095cda20e73e",
+  "mergeParents": [
+    "55c2cbb483f5a526fba9189197832dd2348f2402",
+    "692117a515b20664ad0b1fc59e0fe38cf46fdfc3"
+  ],
+  "integration": {
+    "matchedChangedBlobs": 14,
+    "expectedChangedBlobs": 14,
+    "interveningUnrelatedFiles": 16,
+    "overlap": 0
+  },
+  "qualification": {
+    "run": 53084086164,
+    "job": 164380328280,
+    "documentationStages": 41,
+    "independentSpecAssertions": 127,
+    "archiveCommit": "ee08e4faa387d67207cd4228d560659b08c74259",
+    "verifiedSHA256": 4,
+    "originalLogExact": true
+  },
+  "incidental": {
+    "bnbPassed": 9,
+    "governanceSkipped": true,
+    "unrelatedWorkersBuildFailures": [
+      "420-integrated-status",
+      "shutterbud",
+      "420-integrated-explorer",
+      "reeferreview"
+    ]
+  },
+  "scope": "Specification and documentation only; artwork and gameplay remain unqualified. No live deployment.",
+  "roadmapStatus": "Closure receipt is authoritative; carry status update into BAC-02 implementation rather than trigger CI for an evidence-only commit."
+}

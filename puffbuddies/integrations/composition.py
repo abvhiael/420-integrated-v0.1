@@ -114,6 +114,16 @@ class ProviderComposition:
             return None
         return self.subscription_oracle.read()
 
+    def payment_account(self,session,profile):
+        from puffbuddies.domain.premium_entitlements import PaymentAccountBinding
+        if self.private.wallet is None:
+            raise ProviderUnavailable("approved Wallet payment account owner unavailable")
+        self.chain.service("420Wallet")
+        binding=self.private.wallet.payment_account(session,profile)
+        if not isinstance(binding,PaymentAccountBinding) or binding.profile_id!=profile:
+            raise ProviderUnavailable("Wallet payment account scope mismatch")
+        return binding
+
     def payment_reader_for(self, payment_ref):
         """Scope the canonical Pay read to an already authorized invoice/payment."""
         return ScopedPaymentReader(self.chain,hex_value(payment_ref,32,nonzero=True))

@@ -93,6 +93,8 @@ _ROUTE_LIST = (
     _route("deletion_status", "GET", "/deletion/status"),
     _route("verification", "GET", "/verification"),
     _route("premium", "GET", "/premium/entitlements"),
+    _route("premium_subscription", "POST", "/premium/subscription", mutating=True,
+           body_limit=JSON_LIMIT, content_types=("application/json",)),
 )
 ROUTES: Mapping[tuple[str, str], RouteSpec] = {(r.method, r.path): r for r in _ROUTE_LIST}
 

@@ -83,6 +83,7 @@ export function createApiClient({apiBase,tokenProvider,epochProvider=()=>0,fetch
     lifecycle:(action)=>request("/lifecycle",{method:"POST",body:{action}}),
     deletionStatus:()=>request("/deletion/status"),
     verification:()=>request("/verification"),
-    premium:()=>request("/premium/entitlements")
+    premium:()=>request("/premium/entitlements"),
+    premiumAction:(body)=>request("/premium/subscription",{method:"POST",body})
   };
 }

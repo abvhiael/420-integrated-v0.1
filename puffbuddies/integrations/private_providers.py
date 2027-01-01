@@ -116,6 +116,20 @@ class WalletClient:
         return SessionContext(ref,subject,expires,
             integer(session["authority_generation"],bits=64),False)
 
+    def payment_account(self,session,profile):
+        from puffbuddies.domain.premium_entitlements import PaymentAccountBinding
+        from .native_transport import hex_value
+        request={"session_ref":bounded(session.session_ref),
+                 "subject_ref":bounded(session.subject_ref),
+                 "authority_generation":integer(session.authority_generation,bits=64)}
+        row=self.client.exchange("subscription-payment-account",request)
+        exact(row,(*request,"payer_ref"))
+        if any(type(row[k]) is not type(v) or row[k]!=v for k,v in request.items()):
+            raise ProviderUnavailable("payment account session binding mismatch")
+        if session.revoked or int(self.client.clock())>=session.expires_at_epoch:
+            raise ProviderUnavailable("payment account session expired")
+        return PaymentAccountBinding(profile,hex_value(row["payer_ref"],20,nonzero=True))
+
 
 class IdentityClient:
     def __init__(self,client):

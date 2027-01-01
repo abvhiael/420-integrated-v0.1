@@ -48,7 +48,7 @@ TABLES={
  COMMON_FORBIDDEN|frozenset({"proof_bytes","credential_payload","government_id_image","biometric_template","wallet_address",
  "reputation_score","trust_score","desirability_score","report_count","block_count","moderation_history","risk_score"})),
 "subscription":TableSpec("subscription","puffbuddies",Sensitivity.PRIVATE,DeleteClass.ORDINARY_DELETE,
- frozenset({"profile_id","desired_tier","active","pending"}),
+ frozenset({"profile_id","desired_tier","active","pending","version"}),
  COMMON_FORBIDDEN|frozenset({"payment_ref","invoice_ref","payer_ref","wallet_address","receipt_hash","settlement_amount","transaction_hash","payment_history"})),
 "entitlement":TableSpec("entitlement","puffbuddies",Sensitivity.PRIVATE,DeleteClass.ORDINARY_DELETE,
  frozenset({"profile_id","feature","offer_id","state","policy_version","source_version","issued_at_epoch","expires_at_epoch","version"}),

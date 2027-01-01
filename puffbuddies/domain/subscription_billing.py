@@ -36,7 +36,7 @@ class InvoiceObservation:
 
 def _empty(profile):
     return {"profile_id":str(profile), "desired_tier":Tier.FREE.value,
-            "active":None, "pending":None}
+            "active":None, "pending":None, "version":0}
 
 
 def _period(value, pending):
@@ -68,6 +68,8 @@ class SubscriptionBilling:
         state=dict(row.values)
         if set(state)!=set(_empty(profile)) or state["profile_id"]!=str(profile):
             raise PremiumDenied("invalid subscription subject")
+        if type(state["version"]) is not int or state["version"]!=row.version:
+            raise PremiumDenied("subscription version mismatch")
         Tier(state["desired_tier"])
         _period(state["active"],False)
         _period(state["pending"],True)
@@ -76,6 +78,7 @@ class SubscriptionBilling:
         return state,row.version
 
     def _save(self, profile, state, version):
+        state["version"]=1 if version is None else version+1
         self.store.put("subscription",str(profile),state,expected_version=version)
 
     def _invoice(self, profile, period):
@@ -185,6 +188,12 @@ class SubscriptionBilling:
         tier=Tier(tier)
         self.reconcile(profile,session)
         state,version=self._load(profile)
+        if version is None:
+            now=int(self.clock())
+            for feature in PremiumFeature:
+                old,_=load_entitlement(self.store,profile,feature)
+                if old is not None and old.state is EntitlementState.ACTIVE and now<old.expires_at_epoch:
+                    raise PremiumDenied("existing legacy paid entitlement requires owner reconciliation")
         state["desired_tier"]=tier.value
         if state["pending"] is not None:
             if tier is Tier.FREE:

@@ -147,6 +147,14 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  var result any
  switch service{
  case "420Wallet":
+  if q.Operation=="subscription-payment-account"{
+   var in struct{Session string `json:"session_ref"`;Subject string `json:"subject_ref"`;Generation uint64 `json:"authority_generation"`}
+   if decode(q.Request,&in)!=nil||!opaquePattern.MatchString(in.Session)||!opaquePattern.MatchString(in.Subject)||in.Generation==0{deny(w,400);return}
+   payer,err:=h.config.Wallet.PaymentAccount(r.Context(),in.Session,in.Subject,in.Generation)
+   if err!=nil{deny(w,403);return}
+   result=map[string]any{"session_ref":in.Session,"subject_ref":in.Subject,"authority_generation":in.Generation,"payer_ref":payer}
+   break
+  }
   var in struct{Token string `json:"token"`}
   if q.Operation!="session-introspection"||decode(q.Request,&in)!=nil||(len(in.Token)<1||len(in.Token)>4096||!printablePattern.MatchString(in.Token)){deny(w,400);return}
   session,err:=h.config.Wallet.Introspect(r.Context(),in.Token)

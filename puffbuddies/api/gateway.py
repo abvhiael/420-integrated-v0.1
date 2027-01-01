@@ -37,7 +37,7 @@ from puffbuddies.domain.messaging_eligibility import MessagingEligibilityPair, r
 from puffbuddies.domain.messenger_integration import prepare_conversation_request, MessengerAccountBinding
 from puffbuddies.domain.verification_reputation import VerificationKind, load_indicator, verification_presentation
 from puffbuddies.domain.premium_entitlements import PremiumFeature, PremiumDenied, load_entitlement, entitlement_features
-from puffbuddies.domain.subscriptions import catalogue, active_tier
+from puffbuddies.domain.subscriptions import catalogue, active_tier, Tier
 from puffbuddies.integrations.native_transport import ProviderUnavailable
 from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revocation
 from puffbuddies.domain.profile_details import parse_cannabis, cannabis_self, use_for, allowed_for, FIELD_MAP
@@ -86,7 +86,7 @@ from puffbuddies.api import reviews
 
 class DomainGateway:
     def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
-                 ports=None,clock=time.time,area_links=(),messenger=None,notice_owner=None):
+                 ports=None,clock=time.time,area_links=(),messenger=None,notice_owner=None,billing=None):
         self.store,self.providers=store,providers
         self.policy,self.premium_policy=eligibility_policy,premium_policy
         self.cells=frozenset(area_cells)
@@ -96,6 +96,7 @@ class DomainGateway:
         self.clock=clock
         self.messenger=messenger
         self.notice_owner=notice_owner
+        self.billing=billing
         if notice_owner is not None:self.store.notification_enabled=True
         self.messenger_slots=BoundedSemaphore(4)
         self.objects=PrivateObjects(store)
@@ -114,6 +115,7 @@ class DomainGateway:
             "notification_device_delete":self.device_delete,"safety_action":self.safety_action,"reviews":self.reviews,
             "visibility":self.visibility,"lifecycle":self.lifecycle,
             "deletion_status":self.deletion_status,"verification":self.verification,"premium":self.premium,
+            "premium_subscription":self.premium_subscription,
         }
         if set(self.handlers)!={r.route_id for r in ROUTES.values()}:
             raise ValueError("route/gateway mismatch")
@@ -132,7 +134,10 @@ class DomainGateway:
                 p=ProfileId(self.store.subject(session,allow_deleted=route_id in {"session","deletion_status"}))
                 if self._state(p) in {LifecycleState.DELETE_REQUESTED,LifecycleState.DELETION_IN_PROGRESS,LifecycleState.DELETION_COMPLETE} and route_id not in {"session","deletion_status"}:
                     raise ApiDenied("deletion state denies participation")
-                status,data=self.handlers[route_id](p,payload)
+                if route_id in {"premium","premium_subscription"}:
+                    status,data=self.handlers[route_id](p,payload,session=session)
+                else:
+                    status,data=self.handlers[route_id](p,payload)
                 if int(self.clock())>=session.expires_at_epoch:
                     raise ApiDenied("session expired")
                 gen=self.store.marker(str(p)).generation
@@ -824,11 +829,20 @@ class DomainGateway:
                     "controls":[{"kind":x.kind.value,"visible":x.user_visible} for x in items
                         if reviews.v.effective_state(x,now_epoch=int(self.clock()))==reviews.v.VerificationState.VERIFIED]}
 
-    def premium(self,p,payload):
+    def premium(self,p,payload,*,session=None):
         self._ordinary(p)
+        managed=self.store.get("subscription",str(p)) is not None
+        subscription=None
+        if managed:
+            if self.billing is None or session is None:
+                raise DependencyUnavailable("subscription owner unavailable")
+            try:
+                subscription=self.billing.view(self.billing.reconcile(p,session))
+            except ProviderUnavailable:
+                raise DependencyUnavailable("current Pay reconciliation unavailable") from None
         items=[r for k in PremiumFeature for r,_ in (load_entitlement(self.store,p,k),) if r is not None]
-        # No active paid feature is exposed without current owner reconciliation.
-        if items:
+        # Legacy grants still require their independently configured owner.
+        if items and not managed:
             if self.ports.premium_reconcile is None:raise DependencyUnavailable("current Pay reconciliation unavailable")
             items=self.ports.premium_reconcile(p,tuple(items))
         allowed=entitlement_features(items,profile_id=p,lifecycle=self._state(p),
@@ -840,8 +854,31 @@ class DomainGateway:
         except (ProviderUnavailable, PremiumDenied):
             price = None
             offers = catalogue(None, now)
+        available=False
+        pending=subscription and subscription["pending"]
+        if self.billing is not None and (price is not None or pending is not None):
+            try:available=self.billing.authority.ready() is True
+            except (ProviderUnavailable,PremiumDenied):pass
         return 200,{"features":sorted(x.value for x in allowed),
                     "featureInventory":sorted(x.value for x in PremiumFeature),
                     "activeTier":active_tier(allowed).value,
-                    "offers":offers, "checkoutAvailable":False,
-                    "checkoutReason":"PAY_OWNER_UNAVAILABLE" if price is not None else "PRICE_UNAVAILABLE"}
+                    "subscription":subscription,
+                    "offers":offers, "checkoutAvailable":available,
+                    "checkoutReason":None if available else ("PAY_OWNER_UNAVAILABLE" if price is not None else "PRICE_UNAVAILABLE")}
+
+    def premium_subscription(self,p,payload,*,session=None):
+        self._ordinary(p)
+        if self.billing is None or session is None:
+            raise DependencyUnavailable("approved subscription merchant unavailable")
+        data=shape(payload,("action",),("tier",))
+        try:
+            if data["action"]=="select" and set(data)=={"action","tier"}:
+                view=self.billing.select(p,session,Tier(data["tier"]))
+            elif data["action"]=="cancel" and set(data)=={"action"}:
+                view=self.billing.select(p,session,Tier.FREE)
+            elif data["action"]=="checkout" and set(data)=={"action"}:
+                view=self.billing.checkout(p,session)
+            else:raise ApiDenied("invalid subscription operation")
+        except ProviderUnavailable:
+            raise DependencyUnavailable("current payment authority unavailable") from None
+        return 200,view

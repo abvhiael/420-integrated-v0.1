@@ -1,0 +1,104 @@
+{
+  "status": "review-only",
+  "records": [
+    {
+      "cardId": "good-karma-001",
+      "face": "cards/good-karma/faces/abl-card-good-karma-001-face.png",
+      "sha256": "81fb7049d1d50d569c2043b22dcee10a5a1e0354fdcd5249ccf05479fe262232",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.79,
+          "solidGlyphPixelsSampled": 11610,
+          "medianContrast": 12.56
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 4029,
+          "medianContrast": 11.51
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-001/abl-history-card-good-karma-001-composition.json"
+    },
+    {
+      "cardId": "good-karma-002",
+      "face": "cards/good-karma/faces/abl-card-good-karma-002-face.png",
+      "sha256": "9bc71e5b276520af5293536019886bdda534ae53bc9f4fe40beedf33cc36b309",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.67,
+          "solidGlyphPixelsSampled": 12150,
+          "medianContrast": 12.58
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3256,
+          "medianContrast": 11.6
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-002/abl-history-card-good-karma-002-composition.json"
+    },
+    {
+      "cardId": "good-karma-003",
+      "face": "cards/good-karma/faces/abl-card-good-karma-003-face.png",
+      "sha256": "1cc9b99d83632df9db6b5b398d60c913156592cc7a7b3fd9882568069085843b",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.67,
+          "solidGlyphPixelsSampled": 14621,
+          "medianContrast": 12.54
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3210,
+          "medianContrast": 11.61
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-003/abl-history-card-good-karma-003-composition.json"
+    },
+    {
+      "cardId": "good-karma-004",
+      "face": "cards/good-karma/faces/abl-card-good-karma-004-face.png",
+      "sha256": "d9497ef0e4bf11d81f09f692d4fc5aa06d1badc5f29ad6ff21b3478536c6873b",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 13831,
+          "medianContrast": 12.54
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3217,
+          "medianContrast": 11.62
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-004/abl-history-card-good-karma-004-composition.json"
+    }
+  ],
+  "source": "Independent 828 x 464 backgrounds enlarged to 1920 x 1080",
+  "reviewOnly": "qualification/abl-gfx10/review/",
+  "history": "Save the resolved plan at event time. Preserve pinned assets and event copy. Never substitute the current player on replay."
+}

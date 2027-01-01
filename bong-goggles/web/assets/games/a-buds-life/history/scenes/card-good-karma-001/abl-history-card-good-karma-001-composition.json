@@ -1,0 +1,65 @@
+{
+  "cardId": "good-karma-001",
+  "template": "CMP-02",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "background": {
+    "path": "history/scenes/card-good-karma-001/abl-history-card-good-karma-001-background.png",
+    "sha256": "ac2bd74d2aef22a58e565af05805a2d3b1e86bb3636c589f3c082222d24ba506"
+  },
+  "pose": "celebrating",
+  "playerSlot": {
+    "anchor": [
+      0.35,
+      0.88
+    ],
+    "height": 0.62,
+    "z": 40
+  },
+  "counterpartSlot": {
+    "anchor": [
+      0.66,
+      0.87
+    ],
+    "height": 0.58,
+    "z": 41
+  },
+  "counterpart": {
+    "path": "supporting-characters/archibald-mcquack-pose-01.png",
+    "sha256": "38bb42a42d045c734cc1601e5bc157522dead12c0d1ac139be6e923168f6eab0",
+    "ground": [
+      256,
+      500
+    ],
+    "bounds": [
+      106,
+      66,
+      405,
+      500
+    ],
+    "scalePerHeight": 0.002304147465437788
+  },
+  "registry": "cards/good-karma/celebrating.json",
+  "face": {
+    "path": "cards/good-karma/faces/abl-card-good-karma-001-face.png",
+    "sha256": "81fb7049d1d50d569c2043b22dcee10a5a1e0354fdcd5249ccf05479fe262232"
+  },
+  "window": [
+    132,
+    459,
+    886,
+    888
+  ],
+  "copy": {
+    "eventId": "event-good-karma-001",
+    "fields": [
+      "title",
+      "narrative",
+      "effectText"
+    ],
+    "frame": "cards/frames/abl-card-good-karma-frame.png",
+    "source": "docs/games/a-buds-life/event-registry.json"
+  }
+}

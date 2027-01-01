@@ -1,0 +1,120 @@
+{
+  "status": "review-only",
+  "records": [
+    {
+      "cardId": "good-karma-005",
+      "face": "cards/good-karma/faces/abl-card-good-karma-005-face.png",
+      "sha256": "9fbe3977160d7ac6da11c819e4d7e977a25ce1249e19368d4eb352034da8bfc7",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 12008,
+          "medianContrast": 12.56
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3253,
+          "medianContrast": 11.6
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-005/abl-history-card-good-karma-005-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-005/abl-history-card-good-karma-005-background.png",
+        "sha256": "4a9cfc999250feeeb5dc41b9a9d54a56f5c86e9525d03cd32ad4acc323294b56"
+      }
+    },
+    {
+      "cardId": "good-karma-006",
+      "face": "cards/good-karma/faces/abl-card-good-karma-006-face.png",
+      "sha256": "346c78695c5a0081b044a78dfd6b066601d527a9f1b230801c079eeb2b8636c1",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 10.23,
+          "solidGlyphPixelsSampled": 12147,
+          "medianContrast": 12.55
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3211,
+          "medianContrast": 11.61
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-006/abl-history-card-good-karma-006-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-006/abl-history-card-good-karma-006-background.png",
+        "sha256": "1e3e355f7afacbedb21c0c15af20356efd59c399c281480b5076455dabe4a54f"
+      }
+    },
+    {
+      "cardId": "good-karma-007",
+      "face": "cards/good-karma/faces/abl-card-good-karma-007-face.png",
+      "sha256": "ea3e5f7e5a03927e3e148d1636c422629db04076695b9deac989e582eeedbd12",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 12684,
+          "medianContrast": 12.55
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 4023,
+          "medianContrast": 11.51
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-007/abl-history-card-good-karma-007-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-007/abl-history-card-good-karma-007-background.png",
+        "sha256": "5df2f24e0598e9c021c63b0efe4c489abf1445ef349f3fcf1316413851a84ec9"
+      }
+    },
+    {
+      "cardId": "good-karma-008",
+      "face": "cards/good-karma/faces/abl-card-good-karma-008-face.png",
+      "sha256": "50c32a5c0709968394376c00257f3b8f1b6977bf9477c8ac2331781285ba476f",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 11301,
+          "medianContrast": 12.59
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3262,
+          "medianContrast": 11.6
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-008/abl-history-card-good-karma-008-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-008/abl-history-card-good-karma-008-background.png",
+        "sha256": "f3d8a72b567cb6d37b34c22a8e9bc1f53358a898944f29ec58343fbe334a1445"
+      }
+    }
+  ],
+  "source": "005\u2013007 independent 944 \u00d7 531 illustrations enlarged to 1920 \u00d7 1080. 008 retains GFX-09 environment.",
+  "reviewOnly": "qualification/abl-gfx10/review/",
+  "history": "Save the resolved plan at event time. Preserve pinned assets and event copy. Never substitute the current player on replay."
+}
